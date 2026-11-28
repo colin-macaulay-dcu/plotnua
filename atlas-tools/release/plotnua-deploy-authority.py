@@ -53,7 +53,8 @@ SITE_CODE = ("worker/", "atlas-tools/release/", "atlas-tools/plotnua_site_build.
 # Where the founder approves: website releases in release-promote.yml (website-production); material plotnua.ie deploys
 # in this workflow's own approval job (plotnua-site-production). Each environment counts only from its own workflow.
 APPROVAL_SOURCES = {"website-production": ".github/workflows/release-promote.yml",
-                    "plotnua-site-production": ".github/workflows/plotnua-site-deploy.yml"}
+                    "plotnua-site-production": ".github/workflows/plotnua-site-deploy.yml",
+                    "plotart-site-production": ".github/workflows/plotart-site-deploy.yml"}
 
 
 def api(path):
@@ -137,8 +138,18 @@ def digits_only(before, after, path):
     return re.sub(r"\d", "0", a.stdout) == re.sub(r"\d", "0", b.stdout)
 
 
+# plotart.ie (same governance, founder decision 28 Nov 2026): what its build publishes (plotart-site-deploy.yml paths)
+PLOTART_PUBLISHED = ["plotart/*", "assets/brand/*", "assets/identity/*", "assets/founder/*", "assets/img/*", "404.html",
+                     "sitemap.xml"]
+PLOTART_CODE = ("atlas-tools/plotart_site_build.py", "atlas-tools/plotart_shell.py", "atlas-tools/plotart_seo.py",
+                "atlas-tools/prove-privacy.mjs", "atlas-tools/serve-site-local.mjs", "atlas-tools/prove-plotart-domain.py")
+SITE = os.environ.get("AUTHORITY_SITE", "plotnua")   # plotnua (plotnua.ie) | plotart (plotart.ie)
+
+
 def published(path, ref):
-    """Could this path be served on plotnua.ie? Only files matching the fail-closed publication allowlist can be."""
+    """Could this path be served on the site? plotnua.ie: only files matching its fail-closed publication allowlist."""
+    if SITE == "plotart":
+        return any(fnmatch.fnmatch(path, pat) for pat in PLOTART_PUBLISHED) or path.startswith(PLOTART_CODE)
     r = git("show", f"{ref}:worker/plotnua-site/publish-allowlist.txt")
     lines = [l.strip() for l in r.stdout.splitlines() if l.strip() and not l.startswith("#")] if not r.returncode else ["*"]
     return any(fnmatch.fnmatch(path, pat) for pat in lines)
