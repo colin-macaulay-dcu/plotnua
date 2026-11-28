@@ -82,8 +82,8 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
       online purchase) and links only to the available-artworks page; with nothing available there is no line.
   L23 Analytics (SEO and analytics package, founder approval 26 Nov 2026, section 1.2): every PlotArt page except the
       four generated former-address redirect pages carries exactly the approved consent and analytics block
-      (plotart_shell.ANALYTICS_HEAD: Consent Mode v2 defaults, Cookiebot b8abbc45..., GA4 G-PKKJ0RK6N8 with
-      content_group 'PlotArt'), once, as the first script in <head>, and loads no other third-party script; the redirect
+      (plotart_shell.ANALYTICS_HEAD: Consent Mode v2 defaults, then the self-hosted consent module for GA4 G-PKKJ0RK6N8 with
+      content group PlotArt; consent architecture of 27 Nov 2026, checked against fixed expectations, module included), once, as the first script in <head>, and loads no other third-party script; the redirect
       pages carry none.
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
@@ -157,6 +157,10 @@ OPP_FILES = {"opportunities/index.html", "commissions/index.html", "assets/plota
 ALLOWED |= OPP_FILES
 ALLOWED |= {"assets/plotart-living.css"}
 ALLOWED |= {"for-artists.html", "assets/plotart-for-artists.css"}   # the For artists page (17 Nov 2026)
+# Issued agreement texts (PR #73, founder approval 27 Nov 2026): standalone, noindex documents linked from the invitation pages.
+# Pinned by the manifest; L23 requires them to carry no script at all (no consent block is needed where nothing is measured).
+LEGAL_DOCS = {"legal/PA-GAA-2026-11-R2.html", "legal/PA-GPIL-2026-11-R2.html"}
+ALLOWED |= LEGAL_DOCS
 # Art Services & Providers (founder brief 19 Nov 2026): the page and its stylesheet, reached by the "Services" tab
 SERVICES_PAGE = "services.html"
 # paused 19 Nov 2026 (founder; both providers asked for changes): the page, its stylesheet and the tab exist ONLY while the
@@ -283,12 +287,30 @@ for name in PAGES:
     for n in demo_names:
         need(not re.search(r"\b%s\b" % re.escape(n), vt) and not re.search(r"\b%s\b" % re.escape(html.escape(n)), s),
              "L3 %s carries demonstration content (text or markup): %s" % (name, n))
-    if name not in SEO.GENERATED_PATHS:
+    if name == OPP.COMMISSIONS:
+        # Commissions price guide (growth round 2, 27 Nov 2026): euro figures only inside the generated artist list, which
+        # L19 proves is exactly OPP.update() of the published galleries (each artist's available-work price range);
+        # outside that region the page, like every other page, carries no euro figure.
+        try:
+            need("€" not in visible_text(OPP.outside(s)) and "&euro;" not in OPP.outside(s), "L3 %s shows a euro price outside its generated list" % name)
+        except ValueError as e:
+            need(False, "L3 " + str(e))
+    elif name not in SEO.GENERATED_PATHS:
         need("€" not in vt and "&euro;" not in s, "L3 %s shows a euro price" % name)
     else:
         try:
             need(C.update(s, name, SEO.public_packages(SITE)) == s, "L3 %s has stale or unapproved collection content" % name)
-            need("€" not in visible_text(C.outside(s)), "L3 %s has an ungoverned price outside its collection" % name)
+            # Original art under €500 (growth package, 27 Nov 2026): that page alone may name its fixed threshold
+            # (C.UNDER_LABEL, i.e. C.UNDER_EUR) outside the collection; any other euro figure there is still refused.
+            _outside_vt = visible_text(C.outside(s))
+            if name == "original-art-under-500/index.html" and C.UNDER_LABEL == "€%d" % C.UNDER_EUR:
+                _outside_vt = _outside_vt.replace(C.UNDER_LABEL, "")
+            # Growth 3 (28 Nov 2026): the same narrow exception for the under-€1,000 page, declared in C.PRICE_LABELS. Only
+            # that page's own threshold, and only while the label is exactly the euro-formatted threshold.
+            _lbl = getattr(C, "PRICE_LABELS", {}).get(name)
+            if name == "original-art-under-1000/index.html" and _lbl and _lbl[0] == "€{:,}".format(_lbl[1]) == "€1,000":
+                _outside_vt = _outside_vt.replace(_lbl[0], "")
+            need("€" not in _outside_vt, "L3 %s has an ungoverned price outside its collection" % name)
         except ValueError as e:
             need(False, "L3 " + str(e))
     need(not re.search(r"example price|demonstration|fictional", vt, re.I), "L3 %s uses demonstration wording" % name)
@@ -367,7 +389,8 @@ need(("No artwork is currently available through PlotArt." in visible_text(home)
 # Founder decision 29 Oct 2026: the introduction is the approved lede, and availability is stated by the
 # Virtual Gallery line and the footer (the "Where PlotArt is now" panel was removed).
 # Three galleries (founder decisions 24 Nov 2026): the homepage has one heading, "A new home for Irish art.", directly above
-# the gallery entrances, and no introductory label or lede (the earlier introduction was retired with the hero).
+# the gallery entrances, and no introductory label or lede (the earlier introduction was retired with the hero). Since 28 Nov
+# 2026 the founder's curatorial statement introduces the entrances (build-plotart-galleries.py; checked by L21).
 need(re.findall(r"<h1\b[^>]*>(.*?)</h1>", home, re.S) == ["A new home for Irish art."] and "Three curated galleries" not in visible_text(home),
      "L6 the homepage heading must be exactly 'A new home for Irish art.' with no added label")
 need(len(demo_names) > 0 or not os.path.exists(cat_path), "L3 demonstration names could not be read")
@@ -429,6 +452,13 @@ need(STATE in STATES, "L8 f25_application_state is missing or not one of %s" % "
 LINE = {"open": "Applications are open.", "paused": "Applications are paused at the moment.", "closed": "Applications have closed."}.get(STATE, "Applications are not yet open.")
 DESC = "PlotArt will select up to 25 artists based or working in Ireland for a free first-year gallery. " + \
        {"open": "Applications are open.", "paused": "Applications are paused at the moment.", "closed": "Applications have closed."}.get(STATE, "Applications are not yet open.")
+# The programme has concluded (founder direction 28 Nov 2026): with applications closed, the page is a historical record and
+# its description says so, exactly. The other states keep their wording.
+F25_CONCLUDED_DESC = ("The Founding 25 programme, which opened the PlotArt Artists’ Gallery in 2026, has concluded. "
+                      "Current information for artists is on the For Artists page.")
+F25_TITLE = "The Founding 25 | PlotArt" if STATE == "closed" else "Founding 25: Free First-Year Artist Galleries | PlotArt"
+if STATE == "closed":
+    DESC = F25_CONCLUDED_DESC
 f25p = os.path.join(PA, "founding-25.html")
 f25 = open(f25p, encoding="utf-8").read() if os.path.exists(f25p) else ""
 f25v = visible_text(f25)
@@ -477,7 +507,10 @@ for name in PAGES:
     need(not OPEN or "room view" not in vt, "L15 %s still promises a room view (the gallery opening removes that promise)" % name)
     need(not re.search(r"no artwork is for sale|nothing is for sale", vt, re.I), "L10 %s uses the unqualified 'not for sale' wording" % name)
     need("Prototype" not in vt and "prototype" not in vt, "L10 %s says Prototype" % name)
-need("<title>Founding 25: Free First-Year Artist Galleries | PlotArt</title>" in f25, "L10 the Founding 25 title is not the approved one")
+need(("<title>%s</title>" % F25_TITLE) in f25, "L10 the Founding 25 title is not the approved one")
+if STATE == "closed":   # the concluded programme (28 Nov 2026): said near the top, the founding entitlements kept, artists pointed to For Artists
+    need("The Founding 25 programme has concluded." in f25v and "Founding Artists’ terms, founding-year entitlements and the Founding Artist badge continue as agreed." in f25v
+         and 'href="for-artists.html">For Artists</a>' in f25, "L10 the concluded Founding 25 page must say it has concluded, keep the founding entitlements and point to For Artists")
 # No Founding Artist may be presented as already selected (founder and SEO workstream,
 # 27 Oct 2026). The one approved sentence that names "the selected Founding Artists" also
 # says plainly that none has been selected; it is removed before the claim check.
@@ -674,6 +707,12 @@ for _rel, _doc in _gx_built.items():
 _gx_sec = re.search(r'<section class="pa-gx".*?</section>', home, re.S)
 _tiles = re.findall(r'<li class="pa-gx-tile" data-pa-gallery="([a-z_]+)">(.*?)</li>', _gx_sec.group(0) if _gx_sec else "", re.S)
 need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery entrances, in order")
+# the curatorial statement (founder wording, 28 Nov 2026): exactly once, in the founder's words, directly above the entrances
+_stmt = '<div class="pa-gt pa-gx-statement"><p class="pa-gt-tag">%s</p>\n  <p class="pa-gt-intro">%s</p></div>\n  <ul class="pa-gx-tiles"' % (
+    html.escape(GX.STATEMENT_LINE, quote=True), html.escape(GX.STATEMENT_TEXT, quote=True))
+need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland."
+     and GX.STATEMENT_TEXT.startswith("PlotArt celebrates originality, artistic integrity and the individual creative voice."),
+     "L21 the homepage curatorial statement must appear once, in the founder's wording, directly above the gallery entrances")
 # the editorial full stop: on the entrance headings, each with the founder's exact tagline
 for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
@@ -836,7 +875,8 @@ f25m, lgm = main_of("founding-25.html"), main_of("living-gallery.html")
 f25mv = re.sub(r"\s+", " ", visible_text(f25m))
 need(SEP in f25mv, "L12 the Founding 25 page must carry the approved separation sentence")
 need("Living Gallery" not in f25mv.replace(SEP, " "), "L12 the Founding 25 page mentions the Living Gallery outside the separation sentence")
-need("Your founding year begins on the day your gallery is first published." in f25mv, "L12 the Founding 25 page must say when the founding year begins")
+need(("A Founding Artist’s founding year begins on the day their gallery is first published." if STATE == "closed" else "Your founding year begins on the day your gallery is first published.") in f25mv,
+     "L12 the Founding 25 page must say when the founding year begins")
 for name, m in (("founding-25.html", f25mv), ("living-gallery.html", re.sub(r"\s+", " ", visible_text(lgm))), ("index.html", re.sub(r"\s+", " ", visible_text(main_of("index.html")))),
                 ("gallery/index.html", re.sub(r"\s+", " ", visible_text(main_of("gallery/index.html"))))):
     need(not re.search(r"priority (?:consideration )?for the (?:Living Gallery|programme)|Founding (?:25 )?Artists? (?:would |will )?(?:receive|get|have) (?:priority|first consideration)|Priority for the Living Gallery", m, re.I),
@@ -949,8 +989,11 @@ if HIRE_ON:
     need(('<meta name="robots" content="index, follow">' in _hp and 'href="https://plotnua.ie/plotart/art-for-hire/"' in _hp) if BUSINESS_ON else ('<meta name="robots" content="noindex, follow">' in _hp and 'rel="canonical"' not in _hp), "L17 the Art for Hire indexing must match the business information switch")
     need(_hp.count(HIRE_BEGIN.decode()) == 1 and _hp.count(HIRE_END.decode()) == 1, "L17 the Art for Hire page needs exactly one catalogue region")
     need("Original art," in _hv and "on hire." in _hv, "L17 the approved headline is missing")
-    for _st in ("PlotArt introduces you to the artist.", "Hire prices are agreed directly with the artist.", "Transport and insurance are arranged between you and the artist.",
-                "Photography and screen use are not automatically included.", "Film and television screen use can’t yet be arranged through PlotArt."):
+    # The approved Art for Hire statements (design standard, 27 Nov 2026): PlotArt coordinates; the artist approves; the hire
+    # agreement is between the business and the artist; screen use is excluded. Without business information, the headline alone.
+    for _st in (("PlotArt selects the work, agrees the terms with the artist and coordinates the placement.", "PlotArt coordinates the placement with the artist.",
+                 "Each artist approves the work, price basis and actual amounts before any proposal.", "The hire agreement itself is between you and the artist",
+                 "Film and television screen use can’t yet be arranged through PlotArt.") if BUSINESS_ON else ()):
         need(_st in _hv, "L17 the Art for Hire page lacks the statement: " + _st)
     _cards = re.findall(r'<li class="pa-hire-card" data-hire-work="([^"]+)" data-hire-ref="PA-([a-z0-9-]+)-\1"[^>]*>', _hp)
     need(len(_cards) == _hp.count('class="pa-hire-card"'), "L17 a card's reference does not match its work")
@@ -1217,15 +1260,44 @@ for _d, _, _fs in os.walk(PA):
             continue
         _rel = os.path.relpath(os.path.join(_d, _f), PA).replace(os.sep, "/")
         _doc = open(os.path.join(_d, _f), encoding="utf-8").read()
+        if _rel in LEGAL_DOCS:
+            need("<script" not in _doc.lower() and '<meta name="robots" content="noindex, nofollow">' in _doc and not re.search(r"(?i)googletagmanager|cookiebot|gtag\(", _doc),
+                 "L23 %s is an agreement text and must carry no script and stay noindex" % _rel)
+            continue
         if _rel in _L23_REDIRECTS:
             need(SHELL.ANALYTICS_HEAD not in _doc and "googletagmanager" not in _doc and "cookiebot" not in _doc.lower(),
                  "L23 %s is a redirect page and must carry no consent or analytics script" % _rel)
         else:
             need(SHELL.analytics_ok(_doc), "L23 %s must carry exactly the approved consent and analytics block, first in <head>, and no other third-party script" % _rel)
-need(SHELL.COOKIEBOT_CBID == "b8abbc45-15b0-4d27-8f95-83ebd240a305" and SHELL.GA4_ID == "G-PKKJ0RK6N8"
-     and "content_group: 'PlotArt'" in SHELL.ANALYTICS_HEAD and "analytics_storage: 'denied'" in SHELL.ANALYTICS_HEAD
-     and SHELL.ANALYTICS_HEAD.index("gtag('consent', 'default'") < SHELL.ANALYTICS_HEAD.index('id="Cookiebot"') < SHELL.ANALYTICS_HEAD.index("googletagmanager"),
-     "L23 the analytics block must be the approved one: consent defaults (denied) first, then Cookiebot b8abbc45..., then GA4 G-PKKJ0RK6N8 (PlotArt)")
+# L23 (consent architecture, founder approval 27 Nov 2026): the self-hosted consent module replaced Cookiebot. The block is
+# checked against fixed expectations here, NOT against whatever plotart_shell currently says, so a changed block is refused:
+#   1. Google Consent Mode defaults first, every signal denied except security_storage; advertising data redacted;
+#   2. then exactly one script, the same-site module /assets/consent/site-consent.js, configured for GA4 G-PKKJ0RK6N8 with the
+#      PlotArt content group and the cookie policy; no Cookiebot and no Google script in the page at all;
+#   3. the module itself loads Google Analytics only from loadAnalytics(), only after an explicit Accept (or a stored Accept),
+#      with advertising signals off, and removes _ga cookies when consent is absent or withdrawn.
+_H = SHELL.ANALYTICS_HEAD
+_pairs = dict(re.findall(r"\b(\w+_storage|ad_user_data|ad_personalization):\s*'(granted|denied)'", _H))
+_srcs = re.findall(r'<script\b[^>]*\bsrc="([^"]+)"', _H)
+need(_H.startswith('<script data-cookieconsent="ignore">') and "gtag('consent', 'default'" in _H
+     and all(_pairs.get(k) == "denied" for k in ("ad_storage", "ad_user_data", "ad_personalization", "analytics_storage", "functionality_storage", "personalization_storage"))
+     and [k for k, v in _pairs.items() if v == "granted"] == ["security_storage"] and "gtag('set', 'ads_data_redaction', true)" in _H,
+     "L23 the consent defaults must come first and deny every signal except security_storage")
+need(len(_srcs) == 1 and re.match(r"^/assets/consent/site-consent\.js(\?v=\d+)?$", _srcs[0]) and _H.index("gtag('consent', 'default'") < _H.index(_srcs[0])
+     and 'data-ga="G-PKKJ0RK6N8"' in _H and 'data-content-group="PlotArt"' in _H and re.search(r'data-policy="[^"]*cookie-policy\.html', _H)
+     and not re.search(r"(?i)cookiebot|googletagmanager|google-analytics\.com|gtag/js", _H),
+     "L23 the analytics block must be the approved one: consent defaults (denied), then only the self-hosted consent module for GA4 G-PKKJ0RK6N8 (PlotArt); no Cookiebot or Google script")
+_mod_path = next((x for x in (os.path.join(SITE, "assets", "consent", "site-consent.js"), os.path.join(ROOT, "assets", "consent", "site-consent.js")) if os.path.exists(x)), "")   # the site's copy, else this repository's (page-only fixtures)
+_mod = re.sub(r"/\*.*?\*/", "", open(_mod_path, encoding="utf-8").read(), flags=re.S) if os.path.exists(_mod_path) else ""   # code only, without block comments
+_la = re.search(r"function loadAnalytics\(\) \{(.*?)\n  \}", _mod, re.S)
+_calls = re.findall(r"loadAnalytics\(\)", _mod)
+need(bool(_la) and _mod.count("googletagmanager.com") == 1 and "googletagmanager.com" in _la.group(1)
+     and len(_calls) == 2 and "if (statistics) loadAnalytics();" in _mod
+     and "if (a === 'accept') choose(true);" in _mod and "apply(choice ? choice.statistics : null);" in _mod
+     and "allow_google_signals: false" in _la.group(1) and "allow_ad_personalization_signals: false" in _la.group(1)
+     and not re.search(r"(ad_storage|ad_user_data|ad_personalization):\s*'granted'", _mod)
+     and "if (!choice) stopAnalytics();" in _mod and not re.search(r"(?i)cookiebot", _mod),
+     "L23 the consent module must load Google Analytics only after Accept, with advertising signals off, and clear analytics cookies without consent")
 
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))

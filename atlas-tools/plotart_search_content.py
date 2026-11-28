@@ -25,7 +25,8 @@ REGION = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
 # photography) are left out.
 ABSTRACT_ARTISTS = frozenset({"leah-hewson", "anna-marie-savage", "carmel-marrinan", "clare-o-connor", "fintan-whelan", "karen-ebbs",
                               "lena-fawaz", "naomi-taitz-duffy", "nessa-mccormack", "olivia-jones"})
-ABSTRACT_SHOWN = 16      # the abstract page's curated grid: up to this many available works, one artist at a time
+# Growth round 2 (27 Nov 2026): the abstract page lists EVERY available abstract work (is_abstract below), no longer a
+# 16-work sample, so it answers "abstract art Ireland" with the whole live selection.
 # Section 2.6: the abstract page links to these artists' galleries ("[artist]'s abstract work") while they are published
 ABSTRACT_LINKED = ("karen-ebbs", "clare-o-connor", "naomi-taitz-duffy", "fintan-whelan")
 E = lambda x: html.escape(str(x), quote=True)
@@ -54,6 +55,116 @@ def is_large(w):
     return max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0)) >= LARGE_CM
 
 
+# Original art under €500 (growth package, 27 Nov 2026): every published, AVAILABLE work with a public asking price
+# (never "price on request") below this, computed from the artist's own published price at every publication.
+UNDER_EUR = 500
+UNDER_LABEL = "€500"      # the threshold as the page writes it (P.euro(UNDER_EUR)); the only fixed figure on that page
+
+
+def is_under(w):
+    return bool(w.get("price_eur")) and not w.get("price_on_request") and float(w["price_eur"]) < UNDER_EUR
+
+
+# Landscape paintings (growth package, 27 Nov 2026). CURATED, NOT COMPUTED: the gallery exports carry no subject field, so
+# PlotArt decided each available work by reading its title, the artist's description and alt text, the artist's own
+# statement and the image (classification record: 13-landscape-classification.md, 27 Nov 2026). A work is here only if it
+# presents a landscape, seascape/coast or a particular place; abstract works whose titles merely mention nature are left
+# out. NEEDS REVIEW whenever works are published or changed: a new work is never added automatically, and a listed work
+# that is sold or withdrawn simply drops off the page. Keyed by artwork id (stable across title and slug edits).
+# Borderline review (growth round 2, 27 Nov 2026; decisions and quotes in 13-landscape-classification.md): Carmel
+# Marrinan's Dos Palmas and Two blue Pools ("Mediterranean abstract"), House in the Garden and Night Garden ("Abstract
+# garden") and Silly Bunch ("Abstract flowers"), and Rasher's Sweat from the Sun, Tears from the Moon ("Two Figures in a
+# landscape": the figures are the subject) all stay OUT.
+LANDSCAPE_WORKS = frozenset({
+    "wlmcbkhe75h",  # Carmel Marrinan: Over the river (alt text: "Abstract landscape"; a stylised river landscape)
+    "wh4ve2xmvb1",  # Carolyn Walsh: Coastal Series 8 (coastal scene; her bio: "inspired by the Irish landscape, coastal settings")
+    "w579di55chn",  # Carolyn Walsh: Coastal series 6
+    "w32zmc2ceav",  # Carolyn Walsh: Coastal Series 4
+    "wrbk7q2jeq1",  # Carolyn Walsh: Coastal Series 5
+    "w33b6qij369",  # Carolyn Walsh: Coastal Series 7
+    "wychp9cm2em",  # Daniel Chester: Forest Fest (a wild bank in Leitrim; statement: "Painter of landscapes")
+    "wfhtcyurvgf",  # Daniel Chester: Foxgloves and Gorse (a wild area at the end of the artist's road)
+    "w98mfl2ia7g",  # Daniel Chester: The Crossing (marshland and river in Sligo town)
+    "w8cfo8lh75j",  # Louise Shearer: A Room with a View (alt text: "Abstracted view of an Irish landscape")
+    "w64kalb4h7x",  # Louise Shearer: Be Here Now (description: "Abstracted landscape")
+})
+
+
+def is_landscape(w):
+    return w["id"] in LANDSCAPE_WORKS
+
+
+# Abstract works (growth round 2, 27 Nov 2026). A DOCUMENTED RULE plus a short curated allowlist, never a keyword guess:
+#   1. every available work by an artist in ABSTRACT_ARTISTS (they call themselves abstract painters/artists in their own
+#      published words: see the note above ABSTRACT_ARTISTS), EXCEPT
+#   2. works on the landscape page (LANDSCAPE_WORKS): presented as landscapes or places, they are listed there instead, so
+#      the two pages never compete for the same work; PLUS
+#   3. ABSTRACT_WORKS: individual works by artists who describe a MIXED practice, included only where the artist's own
+#      words for that work (its alt text or description) call it abstract, or place it in an abstract movement by name
+#      (op art), and the image is non-representational. Works the artist calls "abstract figurative", or that show
+#      figures, objects or places (Disco Ball, Vr Vacation), are left out; so is work the artist never calls abstract.
+# NEEDS REVIEW whenever works are published or changed: a new work by a mixed-practice artist is never added
+# automatically; a listed work that is sold or withdrawn drops off the page. Record: 23-plotart-round2-report.md.
+ABSTRACT_WORKS = frozenset({
+    "wz0d06ew7g0",  # Sarah Fitzgibbon: Figure 8 ("Inspired by the Op Artists of the 1960s"; a geometric double spiral)
+    "watmpkc5ya2",  # Sarah Fitzgibbon: Stratify (alt: "Blue, yellow and red abstract layered screen-print")
+    "wj556tda2xd",  # Sarah Fitzgibbon: Circuit II (alt: "abstract layered concentric circles")
+    "wk5gy6lpm0r",  # Sarah Fitzgibbon: Chromatic Construction I (alt: "Multi coloured abstract geometric halftone screen print")
+    "w017upqj4w2",  # Sarah Fitzgibbon: Boxed in (alt: "Green and Purple abstract halftone screen print")
+    "wlxhll1c2g2",  # Sarah Fitzgibbon: Chromatic Construction II (alt: "Green and pink abstract halftone screen print")
+    "wdnw495vv27",  # Ciaran McCoy (PIGSY): One Two Three (iii) (alt: "Large portrait abstract painting with five red circular forms")
+})
+
+
+def is_abstract(w, pkg):
+    """The abstract page's rule (above): the artist's own words, per artist or per work; landscapes listed elsewhere."""
+    if w.get("id") in LANDSCAPE_WORKS:
+        return False
+    return pkg["artist"]["slug"] in ABSTRACT_ARTISTS or w.get("id") in ABSTRACT_WORKS
+
+
+def abstract_rows(packages):
+    """Every available abstract work, in the artwork collection's own fair order (one artist at a time)."""
+    out = []
+    for pkg, w in collection_order(packages):
+        if is_abstract(w, pkg):
+            out.append((pkg, w))
+    return out
+
+
+def _price_key(row):
+    return float(row[1]["price_eur"])
+
+
+def _plural(n, one, many):
+    return "%d %s" % (n, one if n == 1 else many)
+
+
+def under_note(rows):
+    """What the selection holds, by kind of work, from the artist's own medium wording (P.artwork_kind). Prints are named
+    separately so nobody mistakes an editioned print for a one-off painting."""
+    kinds = [P.artwork_kind(w["medium"]) for _, w in rows]
+    parts = [_plural(kinds.count(k), one, many) for k, one, many in (("Painting", "painting", "paintings"), ("Mixed Media", "mixed-media work", "mixed-media works"),
+                                                                    ("Drawing", "drawing", "drawings"), ("Print", "original print", "original prints")) if kinds.count(k)]
+    other = sum(1 for k in kinds if k is None)
+    if other:
+        parts.append(_plural(other, "other work", "other works"))
+    text = "This selection holds %s." % (parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]) if parts else ""
+    if "Print" in kinds:
+        text += (" An original print is made by the artist through a printmaking process: a monoprint is one of a kind, while a screen "
+                 "print or etching may be one of a small edition. The artwork page gives the artist’s own details.")
+    return '<p class="pa-coll-note">%s</p>' % E(text) if text else ""
+
+
+def size_note(rows):
+    """The range of sizes in the selection, from the artist's published height and width (longest side)."""
+    sides = sorted(max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0)) for _, w in rows)
+    if not sides:
+        return ""
+    span = ("%g cm" % sides[0]) if sides[0] == sides[-1] else ("%g cm to %g cm" % (sides[0], sides[-1]))
+    return '<p class="pa-coll-note">Longest side, from the artist’s own measurements: %s.</p>' % E(span)
+
+
 # One spec per generated collection page. Each lists only published, available works that pass its test; everything
 # else (cards, order, structured data) is shared, so both pages stay one system.
 COLLECTIONS = {
@@ -65,6 +176,16 @@ COLLECTIONS = {
                                   "crumbs": [("Artworks", "artworks/index.html"), ("Large artworks", "large-artworks/index.html")],
                                   "label": "Available large artworks", "count": "original %s of 100 cm or more",
                                   "empty": "No large artworks are available just now."},
+    # growth package (27 Nov 2026): lowest price first (ties keep the fair collection order); the note names the prints
+    "original-art-under-500/index.html": {"keep": is_under, "name": "Original art under €500",
+                                          "crumbs": [("Artworks", "artworks/index.html"), ("Original art under €500", "original-art-under-500/index.html")],
+                                          "label": "Available original artworks under €500", "count": "original %s under €500",
+                                          "empty": "No original works under €500 are available just now.",
+                                          "sort": _price_key, "note": under_note},
+    "landscape-paintings-ireland/index.html": {"keep": is_landscape, "name": "Landscape paintings for sale in Ireland",
+                                               "crumbs": [("Artworks", "artworks/index.html"), ("Landscape paintings", "landscape-paintings-ireland/index.html")],
+                                               "label": "Available landscape, coastal and place-based works", "count": "landscape, coastal and place-based %s",
+                                               "empty": "No landscape works are available just now.", "note": size_note},
 }
 
 
@@ -192,16 +313,22 @@ def collection_data(rows, path="artworks/index.html"):
 def collection(packages, path="artworks/index.html"):
     spec = COLLECTIONS[path]
     rows = collection_order(packages, spec["keep"])
+    if spec.get("sort"):
+        rows = sorted(rows, key=spec["sort"])     # stable: equal keys keep the fair collection order
+    full = rows
+    if spec.get("select"):                         # growth 3 guides: a live selection drawn from the eligible works
+        rows = spec["select"](rows)
     if not rows:
         return ('<p class="pa-coll-count">%s</p>'
                 '<p class="pa-coll-empty">New work is published as artists add it. <a href="../gallery/">Meet the artists in the Artists’ Gallery</a>.</p>'
                 % spec["empty"] + collection_data(rows, path))
     artists = len({pkg["artist"]["slug"] for pkg, _ in rows})
     refine = spec.get("refine") is True
-    return ('<p class="pa-coll-count"%s>%d %s by %d %s</p>%s'
+    return ('<p class="pa-coll-count"%s>%d %s by %d %s</p>%s%s'
             '\n  <ol class="pa-coll-grid" aria-label="%s">%s\n  </ol>%s\n  %s') % (
         ' data-rf-count aria-live="polite"' if refine else "",
         len(rows), spec["count"] % ("work" if len(rows) == 1 else "works"), artists, "artist" if artists == 1 else "artists",
+        (spec["note"](rows, full) if spec.get("select") else spec["note"](rows)) if spec.get("note") else "",
         refine_bar(rows) if refine else "",
         spec["label"], "".join(collection_card(pkg, w, n, refine) for n, (pkg, w) in enumerate(rows, 1)),
         '\n  <p class="pa-rf-none" data-rf-none hidden>No works match these choices. '
@@ -345,8 +472,8 @@ def content(path, packages):
                 'Ask the artist to confirm what applies to the particular work.</p>') % body
     if path != "abstract-contemporary-art-ireland.html":
         raise ValueError("Unknown buyer guide")
-    # the curated grid: available works by the artists above, one from each in turn (the collection's own fair order)
-    rows = collection_order([p for p in packages if p["artist"]["slug"] in ABSTRACT_ARTISTS])[:ABSTRACT_SHOWN]
+    # the live grid: every available abstract work (is_abstract), one artist at a time (the collection's own fair order)
+    rows = abstract_rows(packages)
     by_slug = {p["artist"]["slug"]: p for p in packages}
     linked = ['<a href="artists/%s/">%s’s abstract work</a>' % (E(sl), E(by_slug[sl]["artist"]["display_name"])) for sl in ABSTRACT_LINKED if sl in by_slug]
     further = ('<p>Go further into %s, or see <a href="large-artworks/">large abstract paintings</a> among the works of 100 cm or more.</p>' % series(linked)) if linked else ""
@@ -369,9 +496,14 @@ def content(path, packages):
                          E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(im["alt"]),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
                          E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w))))
-    return ('<p>A selection from the available abstract and contemporary work published on PlotArt. '
-            'Each link opens the artist-supplied details, dimensions, price and enquiry route.</p>'
-            '<ul class="pa-guide-works">%s</ul>%s<p><a class="pa-btn pa-btn--ghost" href="gallery/">Explore all artist galleries →</a></p>%s') % ("".join(cards), further, every)
+    n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
+    return ('<p><strong>%s by %s</strong>, available on PlotArt.</p>'
+            '<p>Every available abstract work published on PlotArt, by artists based or working in Ireland, one artist at a time. '
+            'Each link opens the artist-supplied details, dimensions, price and enquiry route. The selection updates whenever '
+            'artists publish or sell work.</p>%s'
+            '<ul class="pa-guide-works">%s</ul>%s<p><a class="pa-btn pa-btn--ghost" href="gallery/">Explore all artist galleries →</a></p>%s') % (
+                E(plural(len(rows), "abstract work", "abstract works")), E(plural(n_art, "artist", "artists")),
+                under_note(rows).replace('class="pa-coll-note"', 'class="pa-guide-note"'), "".join(cards), further, every)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -405,7 +537,16 @@ def figures(packages):
             "low": min(prices) if prices else None, "high": max(prices) if prices else None,
             "kinds": [many for one, many in KIND_PLURAL if one in kinds],
             "large": len(large), "large_artists": len({p["artist"]["slug"] for p, _ in large}),
-            "large_150": sum(1 for _, w in large if max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0)) >= 150)}
+            "large_150": sum(1 for _, w in large if max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0)) >= 150),
+            "under": _subset(rows, is_under), "landscape": _subset(rows, is_landscape),
+            "abstract": _subset(rows, None, is_abstract)}
+
+
+def _subset(rows, keep, keep_pkg=None):
+    """(works, artists, lowest public price) of the available works that pass keep (or keep_pkg(work, package))."""
+    sub = [(p, w) for p, w in rows if (keep_pkg(w, p) if keep_pkg else keep(w))]
+    prices = [w["price_eur"] for _, w in sub if priced(w)]
+    return len(sub), len({p["artist"]["slug"] for p, _ in sub}), (min(prices) if prices else None)
 
 
 def _home(f):
@@ -433,6 +574,32 @@ def _large(f):
         f["large"], "work" if f["large"] == 1 else "works", plural(f["large_artists"], "artist", "artists"), over)
 
 
+def _under(f):
+    works, artists, low = f["under"]
+    if not works:
+        return "Original art under €500 by artists based or working in Ireland. See each size and price, and enquire with the artist."
+    return "%s under €500 by %s based or working in Ireland, from %s. See sizes and prices, and enquire with the artist." % (
+        plural(works, "original work", "original works"), plural(artists, "artist", "artists"), P.euro(low))
+
+
+def _landscape(f):
+    works, artists, low = f["landscape"]
+    if not works:
+        return "Landscape, coastal and place-based paintings by artists based or working in Ireland. Enquire with the artist."
+    return "%s of landscape, coast and place by %s based or working in Ireland%s. See sizes and prices; enquire with the artist." % (
+        plural(works, "original work", "original works"), plural(artists, "artist", "artists"), (", from " + P.euro(low)) if low is not None else "")
+
+
+def _abstract(f):
+    """Growth round 2: the original wording, with the live number of abstract works, artists and lowest price."""
+    works, artists, low = f["abstract"]
+    if not works:
+        return ("Original Irish abstract art: paintings and prints with sizes and prices, and a short "
+                "guide to choosing abstract art you want to live with.")
+    return "Original Irish abstract art: %s by %s%s, with sizes and prices, and a short guide to choosing abstract art you want to live with." % (
+        plural(works, "available work", "available works"), plural(artists, "artist", "artists"), (", from " + P.euro(low)) if low is not None else "")
+
+
 def _buy(f):
     tail = (" See live prices from %s." % P.euro(f["low"])) if f["low"] is not None else " See the live artwork prices."
     return "Where to buy original Irish art, what it costs, and what to ask about framing, VAT and delivery before you buy." + tail
@@ -442,16 +609,19 @@ HUB_META = {
     "index.html": ("PlotArt | Original & Contemporary Irish Art Online", _home),
     "artworks/index.html": ("Original Irish Art for Sale | Paintings & Prints | PlotArt", _artworks),
     "large-artworks/index.html": ("Large Original Paintings for Sale in Ireland | PlotArt", _large),
+    "original-art-under-500/index.html": ("Original Art Under €500 in Ireland | PlotArt", _under),
+    "landscape-paintings-ireland/index.html": ("Landscape Paintings for Sale in Ireland | PlotArt", _landscape),
     "buy-original-art-ireland.html": ("Buy Original Art in Ireland | Prices & Guide | PlotArt", _buy),
-    "abstract-contemporary-art-ireland.html": ("Abstract Art Ireland | Original Irish Abstract Art | PlotArt",
-                                               lambda f: "Original Irish abstract art: paintings and prints with sizes and prices, and a short "
-                                                         "guide to choosing abstract art you want to live with."),
+    "abstract-contemporary-art-ireland.html": ("Abstract Art Ireland | Original Irish Abstract Art | PlotArt", _abstract),
     "choose-art-for-living-room.html": (LIVING_TITLE, lambda f: LIVING_DESCRIPTION),
 }
 
 
 def hub_meta(path, packages):
     """(title, description) of a generated page, from the published galleries."""
+    if path in LANDING_META:                    # growth 3 landing pages (defined below): descriptions take the packages
+        title, desc = LANDING_META[path]
+        return title, desc(packages)
     title, desc = HUB_META[path]
     return title, desc(figures(packages))
 
@@ -477,3 +647,411 @@ def refresh(root, packages):
         dest = Path(root) / "plotart" / path
         if dest.exists():
             dest.write_text(update(dest.read_text(), path, packages))
+
+
+# =====================================================================================================================
+# Growth 3 landing pages (28 Nov 2026; plan: SEO strategy doc 25, section 3; classification record 28-landing-pages-
+# classification.md). Ten more generated collections on the Large Artworks pattern: same cards, order, structured data
+# and refresh at every publication. Every test below is an explicit rule on the artist's own published fields, or a
+# curated allowlist keyed by artwork id that NEEDS REVIEW whenever works are published or changed (a new work is never
+# added automatically; a listed work that is sold or withdrawn simply drops off). Every figure on these pages (counts,
+# prices, sizes, editions) is computed here and lives inside the generated region or the generated description.
+# ---------------------------------------------------------------------------------------------------------------------
+UNDER_1000_EUR = 1000
+UNDER_1000_LABEL = "€1,000"     # the threshold as that page writes it (P.euro(UNDER_1000_EUR)); its only fixed figure
+SMALL_CM = 60                   # small artworks: at most this on the longest side (strategy doc 25, page 7)
+OFFICE_CM = 80                  # art for offices: at least this on the longest side (meeting rooms as well as receptions)
+# The fixed price thresholds a page may name outside its collection (guard L3): page -> (label, euro value)
+PRICE_LABELS = {"original-art-under-500/index.html": (UNDER_LABEL, UNDER_EUR),
+                "original-art-under-1000/index.html": (UNDER_1000_LABEL, UNDER_1000_EUR)}
+
+
+def longest(w):
+    return max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0))
+
+
+def is_under_1000(w):
+    """A public asking price (never "price on request") below €1,000."""
+    return priced(w) and float(w["price_eur"]) < UNDER_1000_EUR
+
+
+def is_print(w):
+    """An original print: the artist's medium names a printmaking process (P.artwork_kind "Print": screen print,
+    monoprint, intaglio, etching, linocut, woodcut, lithograph, drypoint...). Giclée is refused: it is a digital
+    reproduction method, not an original print."""
+    m = str(w.get("medium") or "").lower()
+    return P.artwork_kind(w.get("medium")) == "Print" and "giclee" not in m and "giclée" not in m
+
+
+def is_oil(w):
+    """An oil painting: the artist's own medium line names oil (oil bar included) and the work is a painting
+    (P.artwork_kind). Mixed-media works that include oil stay on the mixed-media page."""
+    return P.artwork_kind(w.get("medium")) == "Painting" and re.search(r"\boil\b", str(w.get("medium") or ""), re.I) is not None
+
+
+def is_mixed(w):
+    """Mixed media and collage: P.artwork_kind "Mixed Media" (the medium says mixed media or collage, or combines print
+    with paint, ink or pencil). Prints that add collage stay prints."""
+    return P.artwork_kind(w.get("medium")) == "Mixed Media"
+
+
+def is_office(w):
+    return longest(w) >= OFFICE_CM
+
+
+def is_small(w):
+    return 0 < longest(w) <= SMALL_CM
+
+
+def is_gift_size(w):
+    """The gift guide's pool: small (at most SMALL_CM) with a public price under €1,000."""
+    return is_small(w) and is_under_1000(w)
+
+
+# Figurative works. CURATED, NOT COMPUTED: chosen because the artist's own alt text or description presents figures,
+# faces, heads or people (record: 28-landing-pages-classification.md). Abstract works whose titles alone suggest a figure
+# ("Sleeping Acrobat", "Figure 8", "The Creation Of Adam": their alt text is abstract) are left out. NEEDS REVIEW.
+FIGURATIVE_WORKS = frozenset({
+    "wd82l6xepkm",  # Mark Kavanagh (Rasher): Sweat from the Sun, Tears from the Moon (alt: "Two Figures in a landscape")
+    "wnzheau9zfe",  # Mark Kavanagh (Rasher): Vr Vacation (alt: "Three Girls in abstract summer virtual reality scene")
+    "wxf94pphfgy",  # Mark Kavanagh (Rasher): The Universe is in me (alt: "Female Portrait ...")
+    "w1yt3pkcsxk",  # Ciaran McCoy: As I Say It (alt: "Abstract figurative painting ... a pink-and-yellow figure")
+    "w2j298wac6v",  # Ciaran McCoy: Non-Serviam (a skeletal, winged figure with raised hands)
+    "wtjtvws7aq5",  # Ciaran McCoy: Insatiable Greed (a large outlined head in profile)
+    "w63a1qbtp8h",  # Ciaran McCoy: Walk Your Way (a distorted pink-faced figure)
+    "wk4faqb7zs4",  # Ciaran McCoy: Sacred Words (a dark silhouetted profile; "A dark figure faces a vulnerable heart")
+    "wpu1i0j2ule",  # Ciaran McCoy: Hope (a dark figure with raised arms)
+    "whlcnuagvoj",  # Ciaran McCoy: There is Always Another Matthias (a skull-like face flanked by two smaller faces)
+    "wazcdds261l",  # Ciaran McCoy: Suspended (two dark silhouetted figures)
+    "wm9azv7n538",  # Ciaran McCoy: An Offering (two standing silhouettes and a head-like form)
+    "w1s1ro4dw5a",  # Ciaran McCoy: Disconnected Head (a distorted human face)
+    "w8kmsg8kcef",  # Ciaran McCoy: Void (a dark figure with raised arms and a yellow face)
+    "w3a7g1zf1l5",  # Karen Ebbs: 'A World Beyond Words' (alt: translucent "dancing" figures within an abstract field)
+})
+
+# Coastal works. CURATED, NOT COMPUTED: the artist presents each as coastal in its title and alt text, and her published
+# biography names coastal settings as an inspiration. The founder asked for this page with small stock (28 Nov 2026); the
+# copy says the collection is growing. River, garden and Mediterranean works are left out. NEEDS REVIEW.
+COASTAL_WORKS = frozenset({
+    "wh4ve2xmvb1",  # Carolyn Walsh: Coastal Series 8
+    "w579di55chn",  # Carolyn Walsh: Coastal series 6
+    "w32zmc2ceav",  # Carolyn Walsh: Coastal Series 4
+    "wrbk7q2jeq1",  # Carolyn Walsh: Coastal Series 5
+    "w33b6qij369",  # Carolyn Walsh: Coastal Series 7
+})
+
+
+def is_figurative(w):
+    return w["id"] in FIGURATIVE_WORKS
+
+
+def is_coastal(w):
+    return w["id"] in COASTAL_WORKS
+
+
+EDITION = re.compile(r"\b(?:edition|eidtion|editon)\s+of\s+(\d+)\b", re.I)   # the artists' own wording, typos included
+
+
+def edition_label(w):
+    """The edition as the artist states it ("edition of 10"), "one of a kind" for a monoprint or a stated 1 of 1, or None."""
+    text = " ".join(str(w.get(k) or "") for k in ("medium", "materials", "description"))
+    m = EDITION.search(text)
+    if m:
+        return "one of a kind" if m.group(1) == "1" else "edition of %s" % m.group(1)
+    if re.search(r"mono-?print", text, re.I) or re.search(r"\b1 of 1\b", text):
+        return "one of a kind"
+    return None
+
+
+def _lowest_per_artist(rows):
+    """One work per artist: that artist's lowest public asking price among the eligible works, cheapest first."""
+    best = {}
+    for pkg, w in rows:
+        if not priced(w):
+            continue
+        s = pkg["artist"]["slug"]
+        if s not in best or float(w["price_eur"]) < float(best[s][1]["price_eur"]):
+            best[s] = (pkg, w)
+    return sorted(best.values(), key=_price_key)
+
+
+def _span(values, fmt):
+    values = sorted(values)
+    if not values:
+        return ""
+    return fmt(values[0]) if values[0] == values[-1] else "%s to %s" % (fmt(values[0]), fmt(values[-1]))
+
+
+def _facts(rows):
+    """Asking prices and longest sides of the selection, from the artists' own published figures."""
+    prices = _span([w["price_eur"] for _, w in rows if priced(w)], P.euro)
+    sides = _span([longest(w) for _, w in rows], lambda v: "%g cm" % v)
+    out = []
+    if prices:
+        out.append("Asking prices %s." % (("from " + prices) if " to " in prices else ("of " + prices)))
+    if sides:
+        out.append("Longest side %s%s, from the artists’ own measurements." % ("from " if " to " in sides else "", sides))
+    return " ".join(out)
+
+
+def _note(*parts):
+    parts = [p for p in parts if p]
+    return '<p class="pa-coll-note">%s</p>' % " ".join(parts) if parts else ""
+
+
+def _count_kinds(rows, words):
+    """['collage (3)', 'resin (5)', ...] for each word the artists' own medium or materials name."""
+    found = []
+    for word, label in words:
+        n = sum(1 for _, w in rows if re.search(word, str(w.get("medium") or "") + " " + str(w.get("materials") or ""), re.I))
+        if n:
+            found.append("%s (%d)" % (label, n))
+    return found
+
+
+def note_u1000(rows):
+    under = sum(1 for _, w in rows if is_under(w))
+    link = ('%d of these %s under %s: see <a href="../original-art-under-500/">original art under %s</a>.' % (
+        under, "is" if under == 1 else "are", E(P.euro(UNDER_EUR)), E(P.euro(UNDER_EUR)))) if under else ""
+    return _note(E(_facts(rows) + " The highest prices come first."), link)
+
+
+def note_prints(rows):
+    kinds = []
+    for word, one, many in ((r"screen ?print|silkscreen|serigraph", "screen print", "screen prints"),
+                            (r"intaglio|etch", "intaglio print", "intaglio prints"),
+                            (r"mono-?print", "monoprint", "monoprints"), (r"lino ?cut|woodcut", "relief print", "relief prints"),
+                            (r"lithograph", "lithograph", "lithographs")):
+        n = sum(1 for _, w in rows if re.search(word, str(w.get("medium") or ""), re.I))
+        if n:
+            kinds.append(_plural(n, one, many))
+    groups = {}
+    for _, w in rows:
+        groups.setdefault(edition_label(w), []).append(w["title"].strip("'‘’ "))
+    order = lambda label: (label == "one of a kind", int(re.sub(r"\D", "", label) or 0))
+    eds = ["%s: %s" % (label[0].upper() + label[1:], series(sorted(t)) if len(t) <= 5 else "%d works" % len(t))
+           for label, t in sorted(((k, v) for k, v in groups.items() if k), key=lambda x: order(x[0]))]
+    unstated = len(groups.get(None, []))
+    text = ("This selection holds %s. " % series(kinds) if kinds else "") + _facts(rows)
+    ed = ("Editions as the artists state them. " + "; ".join(eds) + ".") if eds else ""
+    if unstated:
+        ed += " %s no edition stated: ask the artist." % ("One work has" if unstated == 1 else "%d works have" % unstated)
+    return _note(E(text), E(ed.strip()))
+
+
+def note_oil(rows):
+    supports = _count_kinds(rows, ((r"\blinen\b", "on linen"), (r"\bcanvas\b", "on canvas"), (r"\bpanel\b|\bdibond\b|\bboard\b", "on panel or board"),
+                                   (r"\btondo\b", "on a round wooden tondo"), (r"\bpaper\b", "on paper"), (r"oil bar", "with oil bar")))
+    return _note(E(_facts(rows)), E(("Supports and materials the artists name, with the number of works: %s." % ", ".join(supports)) if supports else ""))
+
+
+def note_mixed(rows):
+    mats = _count_kinds(rows, ((r"collage", "collage"), (r"resin", "resin"), (r"spray paint", "spray paint"),
+                               (r"oil stick|oil pastel", "oil stick or oil pastel"), (r"\bprint\b", "print"), (r"\bsilk\b", "raw silk"),
+                               (r"\bpastels?\b", "pastel"), (r"\bink\b", "ink"), (r"\bpencil\b", "pencil")))
+    return _note(E(_facts(rows)), E(("Materials the artists name, with the number of works: %s." % ", ".join(mats)) if mats else ""))
+
+
+def note_office(rows):
+    big = sum(1 for _, w in rows if longest(w) >= 150)
+    large = sum(1 for _, w in rows if is_large(w))
+    return _note(E(_facts(rows)), E("%d of these measure 100 cm or more on the longest side%s. The largest come first." % (
+        large, (", %d of them 150 cm or more" % big) if big else "")) if large else E("The largest come first."))
+
+
+def note_small(rows):
+    tiny = sum(1 for _, w in rows if longest(w) <= 40)
+    return _note(E(_facts(rows)), E(("%d %s 40 cm or less on the longest side. The smallest come first." % (
+        tiny, "work is" if tiny == 1 else "works are")) if tiny else "The smallest come first."))
+
+
+def note_collecting(rows, full):
+    return _note(E("One work from each of %s: the lowest published asking price in that artist’s available work, lowest price first. %s" % (
+        _plural(len(rows), "artist", "artists"), _facts(rows))),
+        'For more at the start of a collection, see <a href="../original-art-under-1000/">original art under %s</a> and '
+        '<a href="../original-prints-ireland/">original prints</a>.' % E(UNDER_1000_LABEL))
+
+
+def note_gifts(rows, full):
+    return _note(E("One work from each artist, chosen from %s with a longest side of %d cm or less and a published price under %s, lowest price first. %s" % (
+        _plural(len(full), "available work", "available works"), SMALL_CM, UNDER_1000_LABEL, _facts(rows))),
+        'See more in <a href="../small-artworks/">small original artworks</a>, or browse <a href="../original-art-under-500/">original art under %s</a>.' % E(P.euro(UNDER_EUR)))
+
+
+def note_plain(rows):
+    return _note(E(_facts(rows)))
+
+
+LANDING = {
+    "original-art-under-1000/index.html": {"keep": is_under_1000, "name": "Original art under €1,000", "crumb": "Original art under €1,000",
+                                           "label": "Available original artworks under €1,000", "count": "original %s under €1,000",
+                                           "empty": "No original works under €1,000 are available just now.",
+                                           "sort": lambda r: -float(r[1]["price_eur"]), "note": note_u1000},
+    "original-prints-ireland/index.html": {"keep": is_print, "name": "Original prints and limited editions", "crumb": "Original prints",
+                                           "label": "Available original prints", "count": "original printed %s",
+                                           "empty": "No original prints are available just now.", "note": note_prints},
+    "oil-paintings-ireland/index.html": {"keep": is_oil, "name": "Original oil paintings for sale in Ireland", "crumb": "Oil paintings",
+                                         "label": "Available original oil paintings", "count": "original %s in oil",
+                                         "empty": "No oil paintings are available just now.", "note": note_oil},
+    "mixed-media-art-ireland/index.html": {"keep": is_mixed, "name": "Mixed media and collage art", "crumb": "Mixed media and collage",
+                                           "label": "Available mixed-media and collage works", "count": "original mixed-media and collage %s",
+                                           "empty": "No mixed-media works are available just now.", "note": note_mixed},
+    "art-for-offices/index.html": {"keep": is_office, "name": "Art for offices and workspaces", "crumb": "Art for offices",
+                                   "label": "Available original artworks of 80 cm or more", "count": "original %s of 80 cm or more",
+                                   "empty": "No works of this size are available just now.",
+                                   "sort": lambda r: -longest(r[1]), "note": note_office},
+    "small-artworks/index.html": {"keep": is_small, "name": "Small original artworks", "crumb": "Small artworks",
+                                  "label": "Available original artworks of 60 cm or less", "count": "small original %s of 60 cm or less",
+                                  "empty": "No small works are available just now.", "sort": lambda r: longest(r[1]), "note": note_small},
+    "collecting-art-ireland/index.html": {"keep": priced, "select": _lowest_per_artist, "name": "How to start an art collection in Ireland",
+                                          "crumb": "Starting a collection", "label": "A starting point: one work from each artist",
+                                          "count": "starting points: original %s", "empty": "No priced works are available just now.",
+                                          "note": note_collecting},
+    "art-gifts-ireland/index.html": {"keep": is_gift_size, "select": _lowest_per_artist, "name": "Original art as a gift", "crumb": "Art as a gift",
+                                     "label": "Gift-sized original works, one from each artist", "count": "gift-sized original %s",
+                                     "empty": "No gift-sized works are available just now.", "note": note_gifts},
+    "figurative-art-ireland/index.html": {"keep": is_figurative, "name": "Figurative and portrait art", "crumb": "Figurative art",
+                                          "label": "Available figurative works", "count": "figurative %s",
+                                          "empty": "No figurative works are available just now.", "note": note_plain},
+    "coastal-art-ireland/index.html": {"keep": is_coastal, "name": "Coastal and seascape art", "crumb": "Coastal art",
+                                       "label": "Available coastal works", "count": "coastal %s",
+                                       "empty": "No coastal works are available just now.", "note": note_plain},
+}
+for _path, _spec in LANDING.items():
+    COLLECTIONS[_path] = dict({k: v for k, v in _spec.items() if k != "crumb"},
+                              crumbs=[("Artworks", "artworks/index.html"), (_spec["crumb"], _path)])
+
+# Search titles (at most 60) and descriptions (at most 160) with live figures. Each description tries its fuller wording
+# first and falls back to a shorter one, so a growing collection never publishes an over-long description.
+LANDING_TITLE_LIMIT, LANDING_DESCRIPTION_LIMIT = 60, 160
+
+
+def _fit(*options):
+    for o in options:
+        if len(o) <= LANDING_DESCRIPTION_LIMIT:
+            return o
+    return options[-1][:LANDING_DESCRIPTION_LIMIT - 1].rsplit(" ", 1)[0] + "."
+
+
+def _stats(packages, path):
+    spec = COLLECTIONS[path]
+    rows = collection_order(packages, spec["keep"])
+    if spec.get("select"):
+        rows = spec["select"](rows)
+    prices = [w["price_eur"] for _, w in rows if priced(w)]
+    return {"n": len(rows), "a": len({p["artist"]["slug"] for p, _ in rows}),
+            "low": min(prices) if prices else None, "high": max(prices) if prices else None}
+
+
+def _works(s, one="original work", many="original works"):
+    return "%s by %s" % (_plural(s["n"], one, many), _plural(s["a"], "artist", "artists"))
+
+
+def _from(s):
+    return (", from " + P.euro(s["low"])) if s["low"] is not None else ""
+
+
+def _range(s):
+    if s["low"] is None:
+        return ""
+    return (", %s to %s" % (P.euro(s["low"]), P.euro(s["high"]))) if s["high"] != s["low"] else ", at " + P.euro(s["low"])
+
+
+def _d_u1000(packages):
+    s = _stats(packages, "original-art-under-1000/index.html")
+    if not s["n"]:
+        return "Original art under €1,000 by artists based or working in Ireland. See sizes and prices, and enquire with the artist."
+    return _fit("%s under €1,000 by %s based or working in Ireland%s. Paintings, prints and mixed media for a first significant buy." % (
+        _plural(s["n"], "original work", "original works"), _plural(s["a"], "artist", "artists"), _range(s)),
+        "%s under €1,000%s. Paintings, prints and mixed media; enquire with the artist." % (_works(s), _range(s)))
+
+
+def _d_prints(packages):
+    s = _stats(packages, "original-prints-ireland/index.html")
+    if not s["n"]:
+        return "Original screen prints, etchings and monoprints by artists based or working in Ireland, with edition sizes as the artists state them."
+    return _fit("%s: screen prints, intaglio etchings and one-of-a-kind monoprints%s. Edition sizes as the artists state them." % (
+        _works(s, "original print", "original prints"), _from(s)),
+        "%s%s, with edition sizes. Enquire with the artist." % (_works(s, "original print", "original prints"), _from(s)))
+
+
+def _d_oil(packages):
+    s = _stats(packages, "oil-paintings-ireland/index.html")
+    if not s["n"]:
+        return "Original oil paintings on linen, canvas and panel by artists based or working in Ireland. See sizes and prices; enquire with the artist."
+    return _fit("%s on linen, canvas and panel by %s based or working in Ireland%s. See sizes and prices; enquire with the artist." % (
+        _plural(s["n"], "original oil painting", "original oil paintings"), _plural(s["a"], "artist", "artists"), _from(s)),
+        "%s%s. See sizes and prices; enquire with the artist." % (_works(s, "oil painting", "oil paintings"), _from(s)))
+
+
+def _d_mixed(packages):
+    s = _stats(packages, "mixed-media-art-ireland/index.html")
+    if not s["n"]:
+        return "Original mixed-media and collage art by artists based or working in Ireland: how each work is made, with sizes and prices."
+    return _fit("%s in mixed media, collage, resin and paint%s. See how each is made, its size and price, and enquire." % (_works(s), _from(s)),
+                "%s in mixed media and collage%s. Enquire with the artist." % (_works(s), _from(s)))
+
+
+def _d_office(packages):
+    s = _stats(packages, "art-for-offices/index.html")
+    if not s["n"]:
+        return "Buy original art for receptions, meeting rooms and workspaces in Ireland, with practical guidance on size, light and hanging."
+    return _fit("Original art for receptions, meeting rooms and workspaces: %s of 80 cm or more%s. Guidance on size and hanging." % (_works(s), _from(s)),
+                "Original art for offices: %s of 80 cm or more%s. Enquire with the artist." % (_works(s), _from(s)))
+
+
+def _d_small(packages):
+    s = _stats(packages, "small-artworks/index.html")
+    if not s["n"]:
+        return "Small original artworks of 60 cm or less for hallways, shelves and gallery walls. Sizes and prices from the artists."
+    return _fit("%s of 60 cm or less for hallways, shelves and gallery walls%s. Sizes and prices from the artists." % (
+        _works(s, "small original work", "small original works"), _from(s)),
+        "%s of 60 cm or less%s." % (_works(s, "small original work", "small original works"), _from(s)))
+
+
+def _d_collecting(packages):
+    s = _stats(packages, "collecting-art-ireland/index.html")
+    tail = (" Live picks from %s." % _plural(s["a"], "artist", "artists")) if s["n"] else ""
+    return _fit("A practical guide to starting an art collection: setting a budget, meeting artists, prints or paintings, care and records." + tail,
+                "A practical guide to starting an art collection: budget, artists, prints or paintings, care and records.")
+
+
+def _d_gifts(packages):
+    s = _stats(packages, "art-gifts-ireland/index.html")
+    if not s["n"]:
+        return "How to choose original art as a gift: size, style, budget and timing, with collection or delivery arranged with the artist."
+    return _fit("How to choose original art as a gift: size, style, budget and timing. %s under €1,000%s." % (
+        _works(s, "small original work", "small original works"), _from(s)),
+        "Original art as a gift: %s under €1,000%s." % (_works(s, "small work", "small works"), _from(s)))
+
+
+def _d_fig(packages):
+    s = _stats(packages, "figurative-art-ireland/index.html")
+    if not s["n"]:
+        return "Contemporary figurative art by artists based or working in Ireland: figures, faces and heads in paint and mixed media."
+    return _fit("Contemporary figurative art: %s, with figures, faces and heads in paint and mixed media%s. Enquire with the artist." % (_works(s), _from(s)),
+                "Contemporary figurative art: %s%s. Enquire with the artist." % (_works(s), _from(s)))
+
+
+def _d_coastal(packages):
+    s = _stats(packages, "coastal-art-ireland/index.html")
+    if not s["n"]:
+        return "Coastal and seascape art by artists based or working in Ireland. A small, curated collection that grows as artists publish."
+    return _fit("Coastal and seascape art: %s, layered in paint, print and ink%s. A small, curated collection that is growing." % (_works(s), _from(s)),
+                "Coastal art: %s%s. A small, curated collection." % (_works(s), _from(s)))
+
+
+LANDING_META = {
+    "original-art-under-1000/index.html": ("Original Art Under €1,000 in Ireland | PlotArt", _d_u1000),
+    "original-prints-ireland/index.html": ("Original Prints & Limited Editions in Ireland | PlotArt", _d_prints),
+    "oil-paintings-ireland/index.html": ("Original Oil Paintings for Sale in Ireland | PlotArt", _d_oil),
+    "mixed-media-art-ireland/index.html": ("Mixed Media & Collage Art for Sale in Ireland | PlotArt", _d_mixed),
+    "art-for-offices/index.html": ("Art for Offices & Workspaces in Ireland | PlotArt", _d_office),
+    "small-artworks/index.html": ("Small Original Artworks for Small Spaces | PlotArt", _d_small),
+    "collecting-art-ireland/index.html": ("How to Start an Art Collection in Ireland | PlotArt", _d_collecting),
+    "art-gifts-ireland/index.html": ("Original Art as a Gift in Ireland | PlotArt", _d_gifts),
+    "figurative-art-ireland/index.html": ("Figurative Art for Sale in Ireland | PlotArt", _d_fig),
+    "coastal-art-ireland/index.html": ("Coastal & Seascape Art for Sale in Ireland | PlotArt", _d_coastal),
+}
+# update() sets the generated title and description on every HUB_META page; hub_meta() reads LANDING_META for these
+HUB_META.update({p: (t, None) for p, (t, _d) in LANDING_META.items()})

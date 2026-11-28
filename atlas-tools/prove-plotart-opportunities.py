@@ -61,6 +61,40 @@ def pages(mod, pkg, endpoint):
     return out
 
 
+def without_page_fixes(pkg, k, body):
+    """The page fixes (27 Nov 2026, scratchpad 26-plotart-page-fix-list.md, fixes 5, 6, 9 and 10) add exactly these to a
+    gallery or artwork page, computed by the renderer's own functions, and nothing else: the related-collections line
+    (P.related_line on an artwork page, P.artist_related_line on the gallery page, each once on its own line), the
+    "More by" section (P.more_by, once, after the artwork section) and composed alt text (P.display_alt) where the artist's
+    own alt is weak or repeated. This removes exactly those (each must be present exactly once where the renderer makes
+    it) and restores the export's alt, so the rest of the page is still compared byte for byte with main. Returns None when
+    an expected addition is missing or repeated (the comparison then fails)."""
+    ws = P.shown(pkg)
+    if k == "index":
+        cut, works = (["\n  " + P.artist_related_line(pkg)] if P.artist_related_line(pkg) else []), ws
+    else:
+        w = next(x for x in ws if x["slug"] == k)
+        cut = (["\n      " + P.related_line(pkg, w)] if P.related_line(pkg, w) else []) + ([P.more_by(pkg, w)] if P.more_by(pkg, w) else [])
+        works = [w]
+    for c in cut:
+        if body is None or body.count(c) != 1:
+            return None
+        body = body.replace(c, "", 1)
+    for x in works:
+        for im in x["images"]:
+            alt, raw = P.display_alt(pkg, x, im), im.get("alt") or ""
+            if alt != raw:
+                # only where the rule allows it: the artist's alt is weak, or is the main image's alt repeated word for
+                # word on another of the artist's works (then it is kept in full after the work's own title and artist)
+                repeated = im is P.main_image(x) and sum(1 for y in pkg["works"] if y.get("images") and
+                                                          (P.main_image(y).get("alt") or "").strip().casefold() == raw.strip().casefold()) > 1
+                if not (P._weak_alt(raw, x["title"]) or (repeated and alt.startswith("%s by %s: " % (P.SEO.clean_title(x["title"]), pkg["artist"]["display_name"]))
+                                                         and alt.lower().endswith(" ".join(raw.split()).lower()[1:]))):
+                    return None
+                body = body.replace('alt="%s"' % html.escape(alt, quote=True), 'alt="%s"' % html.escape(raw, quote=True))
+    return body
+
+
 def sample(slug, name, practice, open_to=None, ofc=False, state="approved"):
     """A synthetic published package with no works and no portrait (no images): previews never borrow anyone's art."""
     a = {"slug": slug, "display_name": name, "founding": False, "practice": practice, "medium": "painting", "statement": None,
@@ -142,7 +176,12 @@ for f in pkgs:
                 a[k], b[k] = (re.sub(r'(?m)^ *<div class="pa-aw-cta">.*\n', "", x) if x is not None else x for x in (a[k], b.get(k)))
                 # SEO and analytics package (founder approval 26 Nov 2026, section 2.5): one added line, the two links
                 # (size calculator, available artworks); nothing else may differ
-                b[k] = b[k].replace("      " + P.MORE_LINKS + "\n", "", 1) if b.get(k) is not None else b.get(k)
+                # (27 Nov 2026) only while main's renderer predates that line; once main carries it, nothing is removed
+                if not hasattr(M, "MORE_LINKS"):
+                    b[k] = b[k].replace("      " + P.MORE_LINKS + "\n", "", 1) if b.get(k) is not None else b.get(k)
+            # page fixes (27 Nov 2026): the declared additions only (without_page_fixes), only while main's renderer predates them
+            if not SAME_RENDERER and not hasattr(M, "display_alt"):
+                b[k] = without_page_fixes(pkg, k, b.get(k))
             if a[k] == b.get(k) or (k == "index" and OPP.open_to(pkg)):   # 17 Nov 2026: pills change the gallery page of an artist who shows something
                 same += 1
             else:
@@ -275,9 +314,9 @@ vis = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", regions)))
 check("O4i the wording is interest, never participation or a booking", "Being listed is not a booking, and nothing is confirmed until it’s agreed." in vis
       and not re.search(r"(?i)participating artists|confirmed artists|book now|available now|partner", vis))
 hire = after["art-for-hire/index.html"]
-check("O4j Art for Hire (22 Nov 2026): the artists' mini gallery sits straight after the hero, apart from the works catalogue, which is unchanged; its introduction is the founder's wording and availability is agreed with the artist",
+check("O4j Art for Hire (design standard, 27 Nov 2026): the artists' gallery follows the hero and the offer, apart from the works catalogue, which is unchanged; PlotArt confirms availability with the artist",
       hire.index("</section>") < hire.index(OPP.BEGIN) < hire.index("<!-- pa-hire-catalogue:begin -->") and "afh3-hero" in hire[:hire.index(OPP.BEGIN)]
-      and OPP.HIRE_SAID in html.unescape(hire) and "Availability, rental terms and arrangements are agreed directly with the artist." in html.unescape(hire) and
+      and OPP.HIRE_SAID in html.unescape(hire) and "Rental enquiries come through PlotArt: we confirm availability, price and dates with the artist for you." in html.unescape(hire) and
       re.search(r"<!-- pa-hire-catalogue:begin -->.*?<!-- pa-hire-catalogue:end -->", hire, re.S).group(0) == re.search(r"<!-- pa-hire-catalogue:begin -->.*?<!-- pa-hire-catalogue:end -->", before["art-for-hire/index.html"], re.S).group(0))
 
 print("— O5 the content-only boundary")
@@ -309,8 +348,8 @@ try:
     good = run(["git", "rev-parse", "HEAD"], cwd=wt)[1].strip()
     lgp = os.path.join(wt, "plotart", "living-gallery.html")
     doc = open(lgp, encoding="utf-8").read()
-    assert '<p class="pa-eyebrow">For artists</p>' in doc
-    open(lgp, "w", encoding="utf-8").write(doc.replace('<p class="pa-eyebrow">For artists</p>', '<p class="pa-eyebrow">For all artists</p>', 1))
+    assert '<h2>A home, not a showroom.</h2>' in doc   # a fixed heading outside the list region (the eyebrows went in the design standard, 27 Nov 2026)
+    open(lgp, "w", encoding="utf-8").write(doc.replace('<h2>A home, not a showroom.</h2>', '<h2>A home, not a shop.</h2>', 1))
     gitc("commit", "-qam", "tamper outside")
     c2, o2 = bnd(base_sha, "HEAD")
     gitc("reset", "-q", "--hard", good)
