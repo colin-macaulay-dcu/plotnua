@@ -122,6 +122,7 @@ def main(argv):
     hours = int(argv[argv.index("--hours") + 1]) if "--hours" in argv else 48
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=hours)
+    ack = {a["version_id"]: a for a in json.load(open(HERE.parents[1] / "governance/worker-dashboard-changes.json"))["acknowledged"]}
     problems, checked, cache = [], 0, {}
     strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
     rows = []
@@ -137,6 +138,11 @@ def main(argv):
             checked += 1
             when, src = t(d["created_on"]), (d.get("source") or "?")
             msg = (d.get("annotations") or {}).get("workers/message", "")
+            if src not in ("wrangler", "api") and any(v.get("version_id") in ack for v in d.get("versions", [])):
+                strength["acknowledged-dashboard"] = strength.get("acknowledged-dashboard", 0) + 1
+                rows.append({"worker": name, "deployment": d.get("id"), "time": d["created_on"], "evidence": "acknowledged-dashboard",
+                             "versions": [v.get("version_id") for v in d.get("versions", [])], "run": None, "commit": "", "job": "dashboard"})
+                continue
             if src not in ("wrangler", "api"):
                 problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src} (not by an authorised workflow)")
                 continue
@@ -177,7 +183,7 @@ def main(argv):
     print("  evidence: %d verified by version id, %d verified by commit, %d consistent with a run window only"
           % (strength["verified-version"], strength["verified-commit"], strength["window-only"]))
     for r in rows:
-        print(f"  {r['evidence']:16} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}")
+        print(f"  {r['evidence']:22} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}")
     for p in problems:
         print("  DISCREPANCY  " + p)
     return 1 if problems else 0
