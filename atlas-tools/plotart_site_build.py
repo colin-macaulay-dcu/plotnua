@@ -26,6 +26,8 @@ NEW = "https://plotart.ie"
 PLOTNUA = "https://plotnua.ie/"
 TEXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".svg", ".webmanifest"}
 SKIP_SCHEMES = ("%23", "http:", "https:", "mailto:", "tel:", "data:", "javascript:", "blob:", "#", "//", "{", "$", "`")
+# Social sharing images (founder approval 28 Nov 2026, B1): PlotArt's own share images are served from plotart.ie
+OG_OLD = re.compile(r"https?://(?:www\.)?plotnua\.ie/(assets/og/plotart-[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp))")
 ABS_OLD = re.compile(r"https?://(?:www\.)?plotnua\.ie/plotart(?=/|[\"'<>\s?#)\\]|$)")
 ATTR = re.compile(r'(?P<pre>\b(?:href|src|action|poster|data-src|data-href)=)(?P<q>["\'])(?P<url>[^"\']*)(?P=q)')
 SRCSET = re.compile(r'(?P<pre>\bsrcset=)(?P<q>["\'])(?P<val>[^"\']*)(?P=q)')
@@ -115,6 +117,12 @@ class Site:
 
     def rewrite_text(self, src_rel, text, ext):
         text = ABS_OLD.sub(NEW, text)
+        def og(m):
+            if not os.path.isfile(os.path.join(self.root, m.group(1))):
+                return m.group(0)
+            self.extra.add(m.group(1))
+            return NEW + "/" + m.group(1)
+        text = OG_OLD.sub(og, text)
         if ext in (".html", ".svg"):
             text = ATTR.sub(lambda m: m["pre"] + m["q"] + self.resolve(src_rel, m["url"]) + m["q"], text)
             text = SRCSET.sub(lambda m: m["pre"] + m["q"] + ", ".join(
