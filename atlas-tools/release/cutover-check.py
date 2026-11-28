@@ -214,8 +214,69 @@ def section_maps():
     rec("M Cesium ion accepts the token", s, s == 200 if s != 200 else None)
 
 
+# ---- A4 (route architecture, prepared 28 Nov 2026): absolute assertions on the post-A4 state, one command ----------
+MIME = {".html": "text/html", ".css": "text/css", ".js": "javascript", ".json": "application/json", ".xml": "xml",
+        ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2",
+        ".txt": "text/plain", ".ico": "image/"}
+
+
+def hops(url, limit=6):
+    """Follow redirects by hand: the chain of (status, location) and the final status."""
+    chain = []
+    for _ in range(limit):
+        s, _, h = fetch(url, follow=False)
+        chain.append([s, h.get("location", "")])
+        if s in (301, 302, 307, 308) and h.get("location"):
+            url = urllib.parse.urljoin(url, h["location"])
+            continue
+        return chain, s, url
+    return chain, -1, url                                    # a loop or an over-long chain
+
+
+def section_a4(dist):
+    # HTTPS and redirects: single hop, path and query kept, no loops
+    want = {"http://plotnua.ie/discoveries.html?a=1&b=two": "https://plotnua.ie/discoveries.html?a=1&b=two",
+            "https://www.plotnua.ie/garden-room-prices-ireland.html?x=1": "https://plotnua.ie/garden-room-prices-ireland.html?x=1",
+            "http://www.plotnua.ie/?q=1": "https://plotnua.ie/?q=1",
+            "https://plotnua.ie/plotart/gallery/?s=2": None}         # B1 not active: PlotArt stays on plotnua.ie until then
+    for src, dst in want.items():
+        chain, final, url = hops(src)
+        ok = final not in (-1, 0) and (dst is None or (url == dst and len(chain) - 1 <= (2 if src.startswith("http://www") else 1)))
+        rec(f"A4 redirect {src}", {"chain": chain, "final": final, "url": url}, ok if not ok else None)
+    # served by the Worker, indexable, correct headers, MIME types and caching
+    files = build_paths(dist)
+    sample = []
+    for ext in MIME:
+        sample += [f for f in files if f.endswith(ext)][:2]
+    for rel in sample + ["index.html"]:
+        url = "https://plotnua.ie/" + ("" if rel == "index.html" else urllib.parse.quote(rel))
+        s, body, h = fetch(url)
+        ext = Path(rel).suffix
+        ct, cc, xr = h.get("content-type", ""), h.get("cache-control", ""), h.get("x-robots-tag", "")
+        same = hashlib.sha256(body).hexdigest() == hashlib.sha256((Path(dist) / rel).read_bytes()).hexdigest()
+        ok = s == 200 and MIME[ext] in ct and "noindex" not in xr and same and h.get("server", "").lower() == "cloudflare"
+        rec(f"A4 {rel}", {"status": s, "type": ct, "cache": cc, "x-robots": xr, "identical": same}, ok if not ok else None)
+    s, body, h = fetch("https://plotnua.ie/a4-check-no-such-page-" + str(int(time.time())))
+    rec("A4 unknown page answers 404 with the site's 404 page", {"status": s, "cache": h.get("cache-control", "")},
+        (s == 404 and b"PlotNua" in body) if not (s == 404 and b"PlotNua" in body) else None)
+    s, body, h = fetch("https://plotnua.ie/")
+    sec = {k: h.get(k, "") for k in ("permissions-policy", "x-content-type-options", "referrer-policy", "content-security-policy")}
+    rec("A4 security headers on the homepage", {k: bool(v) for k, v in sec.items()},
+        all(sec[k] for k in ("permissions-policy", "x-content-type-options")) or False)
+    s, body, _ = fetch("https://plotnua.ie/robots.txt")
+    txt = body.decode("utf-8", "replace")
+    allow = "Sitemap:" in txt and not re.search(r"(?ms)^User-agent:\s*\*\s*$\s*^Disallow:\s*/\s*$", txt)
+    rec("A4 robots.txt allows search engines and names the sitemap", {"status": s, "sitemap": "Sitemap:" in txt}, allow or False)
+    # performance: time to first byte over ten pages (recorded; fails only beyond 3 s)
+    times = []
+    for rel in [f for f in files if f.endswith(".html")][:10]:
+        t0 = time.time(); fetch("https://plotnua.ie/" + urllib.parse.quote(rel)); times.append(round((time.time() - t0) * 1000))
+    times.sort()
+    rec("A4 response time ms (median, max)", [times[len(times) // 2], times[-1]], (times[-1] < 3000) or False)
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("baseline", "compare"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("baseline", "compare", "a4"):
         sys.exit(__doc__)
     arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
     dist = arg("--dist")
@@ -229,16 +290,21 @@ def main():
         fn()
     print("— PlotNua website (every published file)")
     section_website(dist)
+    if sys.argv[1] == "a4":
+        print("— A4 assertions (route architecture: redirects, Worker, MIME, caching, 404, headers, robots, speed)")
+        section_a4(dist)
     out["_meta"] = {"mode": sys.argv[1], "started": started, "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     target = arg("--out")
     if target:
         Path(target).write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
     diffs, released = [], []
-    if sys.argv[1] == "compare":
+    if sys.argv[1] in ("compare", "a4"):
         base = json.loads(Path(arg("--baseline")).read_text(encoding="utf-8"))
         for k in sorted(set(base) | set(out)):
-            if k.startswith(("_", "D-info", "R-info")):
+            if k.startswith(("_", "D-info", "R-info")) or k.startswith("A4 "):
                 continue
+            if sys.argv[1] == "a4" and k.startswith("R "):
+                continue          # TLS and redirects change by design at A4: asserted absolutely in the A4 section
             if base.get(k) != out.get(k):
                 if k.startswith("W ") and out.get(k) and out[k][0] == 200:
                     # a website file that changed is accepted only if it is now exactly the file of the current build
@@ -256,7 +322,7 @@ def main():
               base.get("D-info nameservers via google"), "->", out.get("D-info nameservers via google"))
     n = len([k for k in out if not k.startswith("_")])
     print(f"CUTOVER CHECK · {sys.argv[1]} · {n} observations · {len(fails)} failed" +
-          (f" · {len(diffs)} changed since the baseline" if sys.argv[1] == "compare" else ""))
+          (f" · {len(diffs)} changed since the baseline" if sys.argv[1] in ("compare", "a4") else ""))
     sys.exit(1 if fails or diffs else 0)
 
 
