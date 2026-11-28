@@ -1,0 +1,12 @@
+{
+  "what_this_is": "plotart.ie crawler policy (B1 preparation, founder direction 28 Nov 2026): AI-training crawlers are refused; search engines and AI search / user-requested fetchers are allowed. plotart_site_build.py renders robots.txt from this file in live mode, so the policy is explicit and reviewable rather than depending on rule order or on Cloudflare adding its own block. One 'User-agent: *' group only.",
+  "content_signal": "search=yes,ai-train=no,use=reference",
+  "refused_training_crawlers": ["GPTBot", "Google-Extended", "GoogleOther", "Google-CloudVertexBot", "CCBot", "ClaudeBot",
+    "anthropic-ai", "Claude-Web", "Applebot-Extended", "Bytespider", "Amazonbot", "meta-externalagent", "cohere-ai",
+    "MistralAI-Training", "Diffbot", "omgili", "AwarioSmartBot", "AwarioRssBot", "QualifiedBot", "Cotoyogi",
+    "ICC-Crawler", "atlassian-bot", "FishBot", "BorderxBot", "NavuBot", "SemrushBot-SWA", "WARDBot", "magpie-crawler",
+    "KimiBot", "CitibotSiteCrawler"],
+  "allowed_on_purpose": ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "YandexBot", "Baiduspider", "PetalBot",
+    "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User"],
+  "note": "Cloudflare's managed list (28 Nov 2026) also refused Baiduspider and PetalBot, which are search engines; they are allowed here. allowed_on_purpose is documentation: everything not refused is allowed by the single '*' group."
+}

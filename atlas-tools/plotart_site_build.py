@@ -26,6 +26,8 @@ NEW = "https://plotart.ie"
 PLOTNUA = "https://plotnua.ie/"
 TEXT = {".html", ".css", ".js", ".json", ".xml", ".txt", ".svg", ".webmanifest"}
 SKIP_SCHEMES = ("%23", "http:", "https:", "mailto:", "tel:", "data:", "javascript:", "blob:", "#", "//", "{", "$", "`")
+# Social sharing images (founder approval 28 Nov 2026, B1): PlotArt's own share images are served from plotart.ie
+OG_OLD = re.compile(r"https?://(?:www\.)?plotnua\.ie/(assets/og/plotart-[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp))")
 ABS_OLD = re.compile(r"https?://(?:www\.)?plotnua\.ie/plotart(?=/|[\"'<>\s?#)\\]|$)")
 ATTR = re.compile(r'(?P<pre>\b(?:href|src|action|poster|data-src|data-href)=)(?P<q>["\'])(?P<url>[^"\']*)(?P=q)')
 SRCSET = re.compile(r'(?P<pre>\bsrcset=)(?P<q>["\'])(?P<val>[^"\']*)(?P=q)')
@@ -115,6 +117,12 @@ class Site:
 
     def rewrite_text(self, src_rel, text, ext):
         text = ABS_OLD.sub(NEW, text)
+        def og(m):
+            if not os.path.isfile(os.path.join(self.root, m.group(1))):
+                return m.group(0)
+            self.extra.add(m.group(1))
+            return NEW + "/" + m.group(1)
+        text = OG_OLD.sub(og, text)
         if ext in (".html", ".svg"):
             text = ATTR.sub(lambda m: m["pre"] + m["q"] + self.resolve(src_rel, m["url"]) + m["q"], text)
             text = SRCSET.sub(lambda m: m["pre"] + m["q"] + ", ".join(
@@ -137,6 +145,10 @@ def plotart_sitemap(root, mode):
     head = re.search(r"<urlset[^>]*>", doc).group(0)
     rows = re.findall(r"<url>.*?</url>", block, re.S)
     outside = SEO.REGION.sub("", doc)
+    extra = os.path.join(root, "worker", "plotart-site", "sitemap-hand-listed.xml")   # hand-listed rows moved out at the cutover
+    if os.path.exists(extra):
+        with open(extra, encoding="utf-8") as f:
+            outside += f.read()
     rows += [b for b in re.findall(r"<url>.*?</url>", outside, re.S) if ABS_OLD.search(re.search(r"<loc>(.*?)</loc>", b).group(1))]
     seen, out = set(), []
     for block in rows:
@@ -242,8 +254,13 @@ def build(root, out, mode):
         asset_headers.append("  X-Robots-Tag: noindex, nofollow")
     with open(os.path.join(out, "_headers"), "w", encoding="utf-8") as f:
         f.write("".join(f"{rule}\n" + "\n".join(asset_headers) + "\n" for rule in ("/assets/*", "/artists/*/img/*")))
-    robots = ("User-agent: *\nDisallow: /\n" if mode == "test"
-              else "User-agent: *\nAllow: /\n\nSitemap: https://plotart.ie/sitemap.xml\n")
+    if mode == "test":
+        robots = "User-agent: *\nDisallow: /\n"
+    else:   # the explicit crawler policy (worker/plotart-site/crawler-policy.json): one '*' group, named refusals
+        pol = json.load(open(os.path.join(root, "worker/plotart-site/crawler-policy.json"), encoding="utf-8"))
+        robots = ("User-agent: *\nContent-Signal: %s\nAllow: /\n\n" % pol["content_signal"]
+                  + "".join("User-agent: %s\nDisallow: /\n\n" % ua for ua in pol["refused_training_crawlers"])
+                  + "Sitemap: https://plotart.ie/sitemap.xml\n")
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
     leftover, tracking = [], []

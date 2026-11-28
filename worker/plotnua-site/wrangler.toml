@@ -22,7 +22,7 @@ not_found_handling = "none"
 
 [vars]
 INDEXING = "index"            # plotnua.ie is the live site; workers.dev and any test host stay noindex regardless
-PLOTART_ADDRESS = "plotnua.ie" # "plotart.ie" only at the approved cutover (the /plotart 301s)
+PLOTART_ADDRESS = "plotart.ie" # "plotart.ie" only at the approved cutover (the /plotart 301s)
 
 # STAGING (A4/A5 preparation, 28 Nov 2026). Once plotnua.ie is attached to the "plotnua-site" Worker (A4), a deploy of
 # that Worker IS a production deploy. Every test deploy, parity compare and A5 rehearsal therefore goes to this separate
@@ -41,4 +41,4 @@ not_found_handling = "none"
 
 [env.staging.vars]
 INDEXING = "noindex"
-PLOTART_ADDRESS = "plotnua.ie"
+PLOTART_ADDRESS = "plotart.ie"
