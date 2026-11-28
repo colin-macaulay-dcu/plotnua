@@ -1,0 +1,52 @@
+# Independent daily audit of live Cloudflare Worker deployments (founder decision 28 Nov 2026).
+# Every deployment of every Worker in the last 48 hours must fall inside a job of that Worker's own authorised deploy
+# workflow on main; plotnua.ie production deployments must also pass the deploy authority on their own. Anything else
+# (a dashboard or command-line deployment, an unknown Worker, an unauthorised plotnua.ie change) opens an "ops-alert"
+# issue, which GitHub e-mails to the founder. Read-only towards Cloudflare and the repository.
+# A separate out-of-repository check (a scheduled Claude task) confirms daily that this audit ran and passed.
+name: Worker deployment audit
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'look-back window in hours'
+        type: number
+        default: 48
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  issues: write
+concurrency:
+  group: worker-deploy-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: plotart-site   # the existing account-level Workers credential, used read-only here; main branch only
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Audit every Worker deployment against the authorised records
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours || 48 }}
+        run: |
+          set -o pipefail
+          python3 atlas-tools/release/worker-deploy-audit.py --hours "$HOURS" --report "$RUNNER_TEMP/audit.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Alert the founder (discrepancy or audit failure)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY="The daily Worker deployment audit found a discrepancy or could not complete: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Every Cloudflare Worker deployment must come from its authorised workflow on main; investigate before anything else is released."
+          bash atlas-tools/release/ops-alert.sh "Worker deployment audit: discrepancy" "$BODY"
