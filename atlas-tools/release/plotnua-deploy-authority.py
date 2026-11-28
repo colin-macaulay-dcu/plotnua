@@ -46,8 +46,10 @@ SHA = re.compile(r"^[0-9a-f]{40}$")
 FOUNDER = os.environ.get("FOUNDER", "colin-macaulay-dcu")
 REPO = os.environ.get("GITHUB_REPOSITORY", "colin-macaulay-dcu/plotnua")
 # What decides what plotnua.ie serves besides the published files themselves: always material when changed.
-SITE_CODE = ("worker/plotnua-site/", "atlas-tools/plotnua_site_build.py", "atlas-tools/release/flags.json", "_config.yml",
-             ".github/")
+# Deliberately broad: every Worker (worker/, including the shared site-common/serve.js the site imports), every release
+# and deploy tool (atlas-tools/release/), the build and its allowlist, Jekyll's config, dependencies and workflows.
+SITE_CODE = ("worker/", "atlas-tools/release/", "atlas-tools/plotnua_site_build.py", "_config.yml", ".github/",
+             "package.json", "package-lock.json")
 # Where the founder approves: website releases in release-promote.yml (website-production); material plotnua.ie deploys
 # in this workflow's own approval job (plotnua-site-production). Each environment counts only from its own workflow.
 APPROVAL_SOURCES = {"website-production": ".github/workflows/release-promote.yml",
@@ -111,13 +113,14 @@ def changed(before, after):
 
 
 def boundary(before, after, *flags):
-    """The PlotArt content-only boundary exactly as the publisher ran it: the boundary and the generators it compares
-    against are taken from the published commit itself (a later redesign of a page must not turn an old, correctly
-    bounded publication into a "material" change, nor the reverse)."""
+    """The PlotArt content-only boundary as the publisher ran it, with the boundary and its generators taken from the
+    commit BEFORE the publication (main as it stood): a later redesign must not turn an old, correctly bounded
+    publication into a "material" change, and a publication can never vouch for itself by changing the boundary it
+    is judged by."""
     import tempfile, shutil
     tmp = tempfile.mkdtemp(prefix="pn-authority-")
     try:
-        if git("worktree", "add", "--detach", "-q", tmp, after).returncode:
+        if git("worktree", "add", "--detach", "-q", tmp, before).returncode:
             return False
         r = subprocess.run([sys.executable, "atlas-tools/release/plotart-content-boundary.py", before, after, *flags],
                            capture_output=True, text=True, cwd=tmp)
@@ -142,7 +145,9 @@ def published(path, ref):
 
 
 def unpublished_only(before, after, files):
-    return all(not p.startswith(SITE_CODE) and not published(p, before) and not published(p, after) for p in files)
+    def code(p):  # documentation (.md) under those folders configures nothing
+        return p.startswith(SITE_CODE) and not (p.endswith(".md") and not p.startswith(".github/"))
+    return all(not code(p) and not published(p, before) and not published(p, after) for p in files)
 
 
 def classify(u, approved):

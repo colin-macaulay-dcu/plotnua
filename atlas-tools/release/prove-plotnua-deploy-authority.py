@@ -20,12 +20,15 @@ wf = upd(sys.argv[1] + "~1", sys.argv[1], BOT) if len(sys.argv) > 1 else None   
 appr = [{"sha": sha("f82d9a13"), "run": 46136546374}]
 check("1 Studio publication by the Release App", A.classify(studio, set())[0], "routine")
 check("2 founder-approved release", A.classify(release, {a["sha"] for a in appr})[0], "approved")
-check("3 the same release without the founder's approval", A.classify(release, set())[0], "material")
+check("3 code + tools pushed as the Release App without approval (disguised publication)", A.classify(release, set())[0], "material")
 check("4 PR merge of code", A.classify(merge, set())[0], "material")
 check("5 PR merge that changes nothing plotnua.ie serves", A.classify(docs, set())[0], "routine")
 if wf: check("6 workflow change, even pushed as the Release App", A.classify(wf, set())[0], "material")
 check("7 old-token push (github-actions[bot])", A.classify(upd("789e5544d7", "af8a884cbf", "github-actions[bot]"), set())[0], "material")
 check("8 malformed record", A.classify({"before": "x", "after": "y", "actor": {"login": BOT}}, set())[0], "material")
+# a change to the shared serving code (not a published file) is still material
+common = next((l for l in A.git("log", "--format=%H", "-n", "1", "origin/main", "--", "worker/site-common/serve.js").stdout.split()), None)
+if common: check("6b shared serving code (worker/site-common) changed by a PR merge", A.classify(upd(common + "~1", common, FOUNDER, "pr_merge"), set())[0], "material")
 chain = [release, docs]
 check("9 chain approved + unpublished", A.decide(sha("77c6d341"), sha("f54f7b5c"), chain, appr)[1], "approved")
 check("10 chain with a gap in the record", A.decide(sha("77c6d341"), sha("f54f7b5c"), [docs], appr)[1], "material")
