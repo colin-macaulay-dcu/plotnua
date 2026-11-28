@@ -79,11 +79,37 @@ def windows(workflow, since, any_branch=False):
                 if j.get("name") in NON_DEPLOYING:
                     continue
                 if j.get("started_at") and j.get("completed_at") and j.get("conclusion") in ("success", "failure", "cancelled"):
-                    out.append((t(j["started_at"]), t(j["completed_at"]), r["id"], r["head_sha"], j["name"]))
+                    out.append((t(j["started_at"]), t(j["completed_at"]), r["id"], r["head_sha"], j["name"], j["id"]))
         if len(runs) < 100:
             break
         page += 1
     return out
+
+
+_logs = {}
+
+
+def job_log(job_id):
+    """The job's raw log text (cached); '' if GitHub no longer has it."""
+    if job_id not in _logs:
+        r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job_id}/logs"], capture_output=True, text=True)
+        _logs[job_id] = r.stdout if r.returncode == 0 else ""
+    return _logs[job_id]
+
+
+def evidence(d, hit):
+    """How strongly a deployment is tied to its authorised run:
+       verified-version  the run's own log names this deployment's Worker version id;
+       verified-commit   the deployment's message names the run's own commit ("main <sha12>" / "test <sha12>");
+       window-only       consistent with the run's time window only (the workflow does not log the version)."""
+    versions = [v.get("version_id", "") for v in d.get("versions", []) if v.get("version_id")]
+    log = job_log(hit[5])
+    if versions and any(v in log for v in versions):
+        return "verified-version"
+    m = re.fullmatch(r"(?:main|test) ([0-9a-f]{12})", (d.get("annotations") or {}).get("workers/message", ""))
+    if m and hit[3].startswith(m.group(1)):
+        return "verified-commit"
+    return "window-only"
 
 
 def authority():
@@ -97,6 +123,8 @@ def main(argv):
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=hours)
     problems, checked, cache = [], 0, {}
+    strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
+    rows = []
     scripts = [s["id"] for s in cf("/workers/scripts")]
     for name in sorted(scripts):
         deps = cf(f"/workers/scripts/{name}/deployments").get("deployments", [])
@@ -120,6 +148,11 @@ def main(argv):
                 hit = next((w for w in cache[key] if w[0] - SLACK_BEFORE <= when <= w[1] + SLACK_AFTER), None)
                 if hit:
                     break
+            if hit:
+                ev = evidence(d, hit)
+                strength[ev] += 1
+                rows.append({"worker": name, "deployment": d.get("id"), "versions": [v.get("version_id") for v in d.get("versions", [])],
+                             "time": d["created_on"], "run": hit[2], "commit": hit[3], "job": hit[4], "evidence": ev})
             if not hit:
                 problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC ({src}) matches no authorised workflow run on main")
                 continue
@@ -136,11 +169,15 @@ def main(argv):
                 approved_run = any(a["run"] == hit[2] and a.get("environment") == "plotnua-site-production" for a in A.fetch_approved())
                 if decision == "material" and not approved_run:
                     problems.append(f"plotnua-site: {m.group(1)} went live at {when:%Y-%m-%d %H:%M} UTC as a MATERIAL change without the founder's approval")
-    report = {"checked_deployments": checked, "workers": len(scripts), "window_hours": hours, "discrepancies": problems,
+    report = {"evidence": strength, "deployments": rows, "checked_deployments": checked, "workers": len(scripts), "window_hours": hours, "discrepancies": problems,
               "time": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     if "--report" in argv:
         Path(argv[argv.index("--report") + 1]).write_text(json.dumps(report, indent=1))
     print(f"WORKER DEPLOY AUDIT · {len(scripts)} Workers · {checked} deployment(s) in {hours} h · {len(problems)} discrepancy(ies)")
+    print("  evidence: %d verified by version id, %d verified by commit, %d consistent with a run window only"
+          % (strength["verified-version"], strength["verified-commit"], strength["window-only"]))
+    for r in rows:
+        print(f"  {r['evidence']:16} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}")
     for p in problems:
         print("  DISCREPANCY  " + p)
     return 1 if problems else 0
