@@ -267,7 +267,7 @@ ASSESS_NOTE = "Five short questions. No address or personal details required."
 PLOTART_H = "Help bring art into more homes"
 PLOTART_P = ("PlotArt is exploring ways to connect Irish artists with homeowners who have space to display, "
              "exhibit or potentially sell original artwork.")
-PLOTART_B1 = "I have space for art"
+PLOTART_B1 = "Become an Art Host"   # Host Art (founder decision 28 Nov 2026; was "I have space for art")
 PLOTART_B2 = "I&rsquo;m an artist looking for space"
 PLOTART_NOTE = ("Both are expressions of interest only: free, private and non-binding. PlotNua is not currently "
                 "matching participants or arranging exhibitions, and has not verified any space or artist.")

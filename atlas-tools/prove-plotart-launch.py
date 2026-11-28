@@ -824,6 +824,14 @@ for _d, _, _fs in os.walk(PA):
                      and len(re.findall(r'data-pa-track="nav_mobile_gallery"', _nv)) == 1
                      and re.search(r'</details><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_living_gallery">Host Art</a>', _nv) is not None,
                      "L21 %s must carry exactly one Galleries menu (three galleries), no Artists’ Gallery pill, and the Mobile Gallery pill straight after the Galleries menu, before Living Gallery" % os.path.relpath(os.path.join(_d, _f), PA))
+# Host Art terminology (founder decision 28 Nov 2026): no page may carry the former Living Gallery navigation, footer or
+# artist-pill labels (the addresses and tracking ids are unchanged; only the words).
+_HOLD = re.compile("|".join(SHELL.HOST_ART_OLD))
+for _d, _, _fs in os.walk(PA):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _t = open(os.path.join(_d, _f), encoding="utf-8").read()
+            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label instead of the Host Art terms" % os.path.relpath(os.path.join(_d, _f), PA))
 # Beyond the Gallery (founder brief 25 Nov 2026): straight after the three galleries, the Mobile Gallery, Living Gallery and Art
 # for Hire, in that order, each with a picture, a status, a short text and one link to its own page. Every picture is the
 # founder's painting in a disclosed illustration; no gallery is named or implied to take part, and nothing claims a live service.

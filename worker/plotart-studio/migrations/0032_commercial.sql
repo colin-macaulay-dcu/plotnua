@@ -15,6 +15,9 @@
 -- Amounts are stored in euro cents. A business rental selection stores the work's price when proposed and the monthly
 -- charge at 4% split 3% (artist) / 1% (PlotArt), computed by the Studio with the same rounding as the website table.
 -- General hire (PA-AFH) and any introducer / referral share are NOT modelled: neither is active.
+-- Host Art (founder decision 28 Nov 2026): hosting enquiries share this one pipeline, told apart by interest 'hosting' and
+-- space ('home', 'business' or 'venue'); a homeowner's Art Space Register entry arrives as source 'host_register'. Hosting
+-- carries no fee or obligation here: no amount is stored for it.
 --
 -- Personal data: business contact details (name, role, work email and phone) of the person who asked, and the email text
 -- the founder chose to capture. Retention: retain_until = last activity + 24 months; for a lead with an issued invoice,
@@ -37,8 +40,9 @@ CREATE TABLE IF NOT EXISTS commercial_leads (
   contact_phone TEXT CHECK (contact_phone IS NULL OR length(contact_phone) <= 40),
   website TEXT CHECK (website IS NULL OR length(website) <= 300),
   location TEXT CHECK (location IS NULL OR length(location) <= 120),
-  source TEXT NOT NULL CHECK (source IN ('outreach_reply', 'website_form', 'email', 'phone', 'introduction', 'other')),
-  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'unsure')),
+  source TEXT NOT NULL CHECK (source IN ('outreach_reply', 'website_form', 'host_register', 'email', 'phone', 'introduction', 'other')),
+  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'hosting', 'unsure')),
+  space TEXT CHECK (space IS NULL OR space IN ('home', 'business', 'venue')),
   stage TEXT NOT NULL DEFAULT 'new' CHECK (stage IN ('new', 'in_conversation', 'selecting', 'artist_approval', 'proposal_sent',
     'agreed', 'placed', 'renewal_due', 'won', 'not_now', 'lost')),
   next_action TEXT CHECK (next_action IS NULL OR length(next_action) <= 200),
@@ -73,7 +77,7 @@ CREATE TABLE IF NOT EXISTS commercial_selections (
   artist_id TEXT NOT NULL REFERENCES artists(id),
   artwork_id TEXT REFERENCES artworks(id) ON DELETE SET NULL,
   artwork_title TEXT NOT NULL CHECK (length(artwork_title) BETWEEN 1 AND 200),
-  arrangement TEXT NOT NULL CHECK (arrangement IN ('rental', 'purchase', 'project')),
+  arrangement TEXT NOT NULL CHECK (arrangement IN ('rental', 'purchase', 'project', 'hosting')),
   price_cents INTEGER CHECK (price_cents IS NULL OR price_cents > 0),
   monthly_cents INTEGER CHECK (monthly_cents IS NULL OR monthly_cents > 0),
   artist_monthly_cents INTEGER CHECK (artist_monthly_cents IS NULL OR artist_monthly_cents > 0),

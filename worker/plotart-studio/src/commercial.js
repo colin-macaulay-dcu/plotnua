@@ -20,8 +20,12 @@ const one = (env, sql, ...b) => env.DB.prepare(sql).bind(...b).first();
 export const STAGES = ['new', 'in_conversation', 'selecting', 'artist_approval', 'proposal_sent', 'agreed', 'placed', 'renewal_due', 'won', 'not_now', 'lost'];
 export const STAGE_LABEL = { new: 'New', in_conversation: 'In conversation', selecting: 'Selecting works', artist_approval: 'Awaiting artist approval',
   proposal_sent: 'Proposal sent', agreed: 'Agreed', placed: 'Placed', renewal_due: 'Renewal due', won: 'Won (sale)', not_now: 'Not now', lost: 'Lost' };
-const SOURCES = ['outreach_reply', 'website_form', 'email', 'phone', 'introduction', 'other'];
-const INTERESTS = ['rental', 'purchase', 'project', 'unsure'];
+const SOURCES = ['outreach_reply', 'website_form', 'host_register', 'email', 'phone', 'introduction', 'other'];
+export const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'unsure'];
+// Host Art (28 Nov 2026): one pipeline for homeowner, business and venue hosting enquiries, told apart by space.
+export const SPACES = ['home', 'business', 'venue'];
+export const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase', project: 'Project', hosting: 'Art Hosting', unsure: 'Not sure yet' };
+export const SPACE_LABEL = { home: 'Home', business: 'Business', venue: 'Venue' };
 const SECTORS = ['hotel', 'office', 'hospitality', 'retail', 'healthcare', 'property', 'interiors', 'production', 'other'];
 const DOCS = { proposal: ['draft', 'sent', 'accepted', 'declined', 'void'], fee_agreement: ['draft', 'sent', 'signed', 'void'],
   hire_agreement: ['draft', 'sent', 'signed', 'void'], invoice: ['draft', 'issued', 'paid', 'void'], credit_note: ['issued', 'void'] };
@@ -96,6 +100,7 @@ function leadFields(b, partial = false) {
   set('website', () => str(b.website, 300, 'Website'));
   set('location', () => str(b.location, 120, 'Location'));
   set('interest', () => pick(b.interest, INTERESTS, 'an interest', 'unsure'));
+  set('space', () => pick(b.space, SPACES, 'a space', null));
   set('next_action', () => str(b.next_action, 200, 'Next action'));
   set('next_action_on', () => day(b.next_action_on, 'Next action date'));
   set('summary', () => str(b.summary, 600, 'Summary'));
@@ -107,9 +112,9 @@ export async function createLead(env, actor, b, { source, at = now(), thread = n
   const src = pick(source || b.source, SOURCES, 'a source', 'other');
   const id = rid('cl'), ref = reference(), t = now();
   await env.DB.prepare(`INSERT INTO commercial_leads (id, reference, business, sector, contact_name, contact_role, contact_email, contact_phone, website, location,
-    source, interest, stage, next_action, next_action_on, gmail_thread_id, summary, created_at, updated_at, last_activity_at, retain_until)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, ref, f.business, f.sector, f.contact_name, f.contact_role, f.contact_email, f.contact_phone,
-    f.website, f.location, src, f.interest, 'new', f.next_action, f.next_action_on, thread, f.summary, t, t, at, addMonths(at.slice(0, 10), RETAIN_MONTHS)).run();
+    source, interest, space, stage, next_action, next_action_on, gmail_thread_id, summary, created_at, updated_at, last_activity_at, retain_until)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, ref, f.business, f.sector, f.contact_name, f.contact_role, f.contact_email, f.contact_phone,
+    f.website, f.location, src, f.interest, f.space, 'new', f.next_action, f.next_action_on, thread, f.summary, t, t, at, addMonths(at.slice(0, 10), RETAIN_MONTHS)).run();
   await event(env, id, 'note', `Lead created (${src.replace('_', ' ')})`, actor, { at });
   await audit(env, actor, 'commercial_lead_created', { reference: ref, source: src });
   return { id, reference: ref };
@@ -132,14 +137,27 @@ export async function note(env, actor, id, b) {
 }
 
 /* ---- selections and artist approval ------------------------------------------------------------------------------- */
+/* Host Art (28 Nov 2026): an artist's consent is per kind of space and never widened. A work can be proposed for hosting in
+   a home only if its artist chose "Art Hosting at home" (living_gallery), and in a business or venue only if they chose
+   "Art Hosting in businesses and venues" (venues). The artist's own approval of the particular placement is still asked. */
+export const HOSTING_PERMISSION = { home: 'living_gallery', business: 'venues', venue: 'venues' };
+async function hostingConsent(env, l, artistId) {
+  if (!l.space) throw new Bad('Say whether this host is a home, a business or a venue first');
+  const o = await one(env, 'SELECT interests FROM artist_opportunities WHERE artist_id = ?', artistId).catch(() => null);
+  const keys = o ? JSON.parse(o.interests || '[]') : [];
+  if (!keys.includes(HOSTING_PERMISSION[l.space]))
+    throw new Bad(l.space === 'home' ? 'This artist hasn’t chosen Art Hosting at home' : 'This artist hasn’t chosen Art Hosting in businesses and venues');
+}
 export async function addSelection(env, actor, id, b) {
   await need(env); const l = await lead(env, id);
   const w = await one(env, 'SELECT w.id, w.title, w.price_eur, w.artist_id, a.display_name FROM artworks w JOIN artists a ON a.id = w.artist_id WHERE w.id = ?', String(b.artwork_id || ''));
   if (!w) throw new Bad('Choose an artwork');
-  const arrangement = pick(b.arrangement, ['rental', 'purchase', 'project'], 'an arrangement', l.interest === 'purchase' ? 'purchase' : l.interest === 'project' ? 'project' : 'rental');
+  const arrangement = pick(b.arrangement, ['rental', 'purchase', 'project', 'hosting'], 'an arrangement',
+    l.interest === 'purchase' ? 'purchase' : l.interest === 'project' ? 'project' : l.interest === 'hosting' ? 'hosting' : 'rental');
+  if (arrangement === 'hosting') await hostingConsent(env, l, w.artist_id);
   const price = b.price !== undefined && b.price !== '' ? cents(b.price, 'Price') : (w.price_eur ? Math.round(Number(w.price_eur) * 100) : null);
   if (arrangement === 'rental' && !price) throw new Bad('A rental needs the work’s price');
-  const r = arrangement === 'rental' ? rental(price) : { monthly_cents: null, artist_monthly_cents: null, plotart_monthly_cents: null };
+  const r = arrangement === 'rental' ? rental(price) : { monthly_cents: null, artist_monthly_cents: null, plotart_monthly_cents: null };   // hosting: no amount
   const sid = rid('cs'), t = now();
   await env.DB.prepare(`INSERT INTO commercial_selections (id, lead_id, artist_id, artwork_id, artwork_title, arrangement, price_cents, monthly_cents, artist_monthly_cents,
     plotart_monthly_cents, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(sid, l.id, w.artist_id, w.id, w.title, arrangement, price,
@@ -254,7 +272,7 @@ export async function captureGmail(env, messages) {
     if (!l && dir === 'out') { out.skipped++; continue; }
     if (!l) {
       const c = await createLead(env, 'gmail capture', { business: businessFrom(from.name, from.email), contact_name: from.name && from.name.length >= 2 ? from.name.slice(0, 120) : null,
-        contact_email: from.email, summary: subject.replace(/[<>]/g, '') }, { source: 'outreach_reply', at, thread: tid });
+        contact_email: from.email, summary: subject.replace(/[<>]/g, ''), ...interestFromSubject(subject) }, { source: 'outreach_reply', at, thread: tid });
       l = { id: c.id }; out.created.push(c.reference);
     } else await env.DB.prepare('UPDATE commercial_leads SET gmail_thread_id = COALESCE(gmail_thread_id, ?) WHERE id = ?').bind(tid, l.id).run();
     await event(env, l.id, dir === 'in' ? 'email_in' : 'email_out', `${dir === 'in' ? 'From' : 'To'} ${dir === 'in' ? from.email : String(m.to || '').slice(0, 120)}: ${subject}`, 'gmail capture', { body, at, gmail: mid });
@@ -264,12 +282,36 @@ export async function captureGmail(env, messages) {
   return out;
 }
 
+/* The subjects the website's email buttons set ("Art Hosting: business or venue", "Art for Hire: request a selection") tell
+   a captured enquiry's interest apart; anything else stays "not sure yet" for the founder to set. */
+export function interestFromSubject(subject) {
+  const s = String(subject || '');
+  if (/\bArt Hosting\b/i.test(s)) return { interest: 'hosting', space: /\bvenue\b/i.test(s) && !/\bbusiness\b/i.test(s) ? 'venue' : /\bbusiness\b/i.test(s) && !/\bvenue\b/i.test(s) ? 'business' : null };
+  if (/\bArt for Hire\b/i.test(s)) return { interest: 'rental' };
+  return {};
+}
+
+/* ---- a homeowner's Art Space Register entry (Host Art, 28 Nov 2026; switched off until approved) ------------------- */
+// Only what is needed to arrange hosting: first name, email and county. No address is ever sent or kept here.
+export async function hostRegistration(env, b) {
+  await need(env);
+  const ref = str(b && b.reference, 60, 'Register reference', { min: 3, optional: false });
+  const county = str(b.county, 60, 'County', { min: 3, optional: false });
+  const dup = await one(env, "SELECT id, reference FROM commercial_leads WHERE source = 'host_register' AND summary LIKE ?", `%[${ref}]%`);
+  if (dup) return { id: dup.id, reference: dup.reference, duplicate: true };
+  const c = await createLead(env, 'art space register', { business: `Private home, ${county}`.slice(0, 160), contact_name: b.first_name, contact_email: b.email,
+    location: county, interest: 'hosting', space: 'home', summary: `Home hosting registration from the Art Space Register [${ref}]` }, { source: 'host_register' });
+  await event(env, c.id, 'form', 'Registered a home to host art (Art Space Register)', 'art space register');
+  return c;
+}
+
 /* ---- the Art for Hire request form (Phase 2: switched off until approved) --------------------------------------- */
 export async function websiteEnquiry(env, b) {
   await need(env);
   const message = str(b.message, 2000, 'Message', { min: 10, optional: false });
   const c = await createLead(env, 'website form', { business: b.business, contact_name: b.name, contact_role: b.role, contact_email: b.email,
-    contact_phone: b.phone, location: b.location, interest: ['rental', 'purchase', 'project'].includes(b.interest) ? b.interest : 'unsure',
+    contact_phone: b.phone, location: b.location, interest: ['rental', 'purchase', 'project', 'hosting'].includes(b.interest) ? b.interest : 'unsure',
+    space: b.interest === 'hosting' && ['business', 'venue'].includes(b.space) ? b.space : null,
     summary: message.slice(0, 600) }, { source: 'website_form' });
   await event(env, c.id, 'form', 'Request from the Art for Hire page', 'website form', { body: message });
   return c;
@@ -311,7 +353,7 @@ export async function invoiceRent(env, actor, b) {
 
 export async function list(env) {
   if (!(await installed(env))) return { installed: false };
-  const leads = await all(env, `SELECT l.id, l.reference, l.business, l.sector, l.contact_name, l.contact_email, l.source, l.interest, l.stage, l.next_action, l.next_action_on,
+  const leads = await all(env, `SELECT l.id, l.reference, l.business, l.sector, l.contact_name, l.contact_email, l.source, l.interest, l.space, l.stage, l.next_action, l.next_action_on,
     l.last_activity_at, (SELECT COUNT(*) FROM commercial_selections s WHERE s.lead_id = l.id AND s.status NOT IN ('withdrawn','artist_declined','client_declined')) AS works,
     (SELECT COUNT(*) FROM commercial_placements p WHERE p.lead_id = l.id AND p.status IN ('scheduled','active','sale_notice')) AS placed
     FROM commercial_leads l ORDER BY CASE WHEN l.stage IN ('won','lost','not_now') THEN 1 ELSE 0 END, COALESCE(l.next_action_on, '9999'), l.last_activity_at DESC`);
@@ -321,8 +363,10 @@ export async function list(env) {
     JOIN commercial_leads l ON l.id = p.lead_id WHERE p.status IN ('scheduled','active','sale_notice') ORDER BY p.end_on`);
   const approved = await all(env, `SELECT COUNT(DISTINCT artwork_id) AS n FROM commercial_selections WHERE status IN ('artist_approved','client_chosen') AND arrangement = 'rental'`);
   const rent_due = await rentDue(env), renewals = placements.filter(p => ['active', 'sale_notice'].includes(p.status) && p.end_on <= addMonths(t, 1));
-  return { installed: true, stages: STAGES, stage_label: STAGE_LABEL, leads, placements, rent_due, renewals,
-    totals: { open: leads.filter(l => !['won', 'lost', 'not_now'].includes(l.stage)).length, due: leads.filter(l => l.next_action_on && l.next_action_on <= t).length,
+  const hostOpen = leads.filter(l => l.interest === 'hosting' && !['won', 'lost', 'not_now'].includes(l.stage));
+  return { installed: true, stages: STAGES, stage_label: STAGE_LABEL, interest_label: INTEREST_LABEL, space_label: SPACE_LABEL, leads, placements, rent_due, renewals,
+    totals: { hosts_open: { home: hostOpen.filter(l => l.space === 'home').length, business: hostOpen.filter(l => l.space === 'business').length,
+        venue: hostOpen.filter(l => l.space === 'venue').length, unset: hostOpen.filter(l => !l.space).length }, open: leads.filter(l => !['won', 'lost', 'not_now'].includes(l.stage)).length, due: leads.filter(l => l.next_action_on && l.next_action_on <= t).length,
       monthly_cents: placements.filter(p => p.status !== 'scheduled').reduce((s, p) => s + (p.monthly_cents || 0), 0),
       plotart_monthly_cents: placements.filter(p => p.status !== 'scheduled').reduce((s, p) => s + (p.plotart_monthly_cents || 0), 0),
       ending_soon: placements.filter(p => p.end_on <= soon).length, rent_due_cents: rent_due.reduce((x, d) => x + (d.plotart_cents || 0), 0), approved_rental_works: approved[0].n } };
@@ -338,9 +382,13 @@ export async function view(env, id) {
 }
 /* Works the founder can propose: every published, available work of an artist who is open to Art for Hire first. */
 export async function catalogue(env) {
-  const works = await all(env, `SELECT w.id, w.title, w.price_eur, w.artist_id, a.display_name AS artist FROM artworks w JOIN artists a ON a.id = w.artist_id
+  const works = await all(env, `SELECT w.id, w.title, w.price_eur, w.artist_id, a.display_name AS artist,
+    (SELECT o.interests FROM artist_opportunities o WHERE o.artist_id = a.id) AS interests FROM artworks w JOIN artists a ON a.id = w.artist_id
     WHERE a.account_status IN ('invited','active') AND w.archived = 0 AND w.availability = 'available' ORDER BY a.display_name, w.title`);
-  return { works: works.filter(w => !T.isTest(env, w.artist_id)) };   // never an internal test account
+  return { works: works.filter(w => !T.isTest(env, w.artist_id)).map(({ interests, ...w }) => {   // never an internal test account
+    let k = []; try { k = JSON.parse(interests || '[]'); } catch { k = []; }
+    return { ...w, host_home: k.includes('living_gallery'), host_business: k.includes('venues') };
+  }) };
 }
 /* Daily run: delete leads past their retention date (everything attached goes with them). */
 export async function expire(env) {

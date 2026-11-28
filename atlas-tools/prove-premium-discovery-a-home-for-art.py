@@ -53,6 +53,7 @@ BASE_SNAPSHOT_SHA256 = "6855b4d804b830fea5c4fad5db15f469e9c642768ae2147de16497cb
 
 # BASE wording -> (new wording or None when removed, reason). Founder-reviewable.
 EDITORIAL = {
+    "I have space for art I’m an artist looking for space": ("Become an Art Host I’m an artist looking for space", "Host Art: the Living Gallery's call to action, in the next governed Discovery update (founder decision 28 Nov 2026)"),
     "PlotArt is in development.": ("Discover original Irish art with PlotArt.", "Public gallery status and buyer links, visibility work authorised 8 Nov 2026; home matching stays in development"),
     "PlotNua does not publish price guides.": ("Published asking prices describe individual works, rather than market-wide price ranges.", "Published artist-supplied prices are live; no market-wide valuation is offered, 8 Nov 2026"),
     "Company": ("PlotNua", "footer heading: PlotNua is a registered business name, not a company (legal information, founder decision A1-a, 28 Oct 2026)"),
@@ -94,6 +95,7 @@ EDITORIAL = {
 # until the founder approves this change). Each is a sentence and a link target
 # added on purpose, with its reason; P3 and P6 accept exactly these and nothing else.
 ADDED_SENTENCES = {
+    "Become an Art Host I’m an artist looking for space": "the two PlotArt buttons, the first renamed for Host Art (founder decision 28 Nov 2026; BASE text recorded in EDITORIAL)",
     "Legal information": "footer link to the Terms page legal information (legal information, founder decision A1-a, 28 Oct 2026)",
     # written as visible() reads them: a link's closing tag becomes a space before the full stop
     "Discover original Irish art with PlotArt.": "Live gallery and buyer resources, 8 Nov 2026",

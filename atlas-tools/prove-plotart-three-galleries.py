@@ -9,6 +9,7 @@ Galleries menu patch (plotart-galleries-nav.py) and the gallery builder (build-p
 A guard that cannot fail proves nothing."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +48,8 @@ def check(name, ok, detail=""):
     results.append((name, ok, detail))
 
 
+# the homepage availability count, as published (it moves with every content release: 114 → 115 on 28 Nov 2026)
+_AVAIL = int(re.search(r">(\d+) original works by 18 artists, from €100 ", open(os.path.join(ROOT, "plotart", "index.html"), encoding="utf-8").read()).group(1))
 FAULTS = [
     ("F1 an image on the Spaces entrance", "index.html", 'data-pa-placeholder="spaces"', 'data-pa-placeholder="spaces"><img src="assets/hero/founder-01-abstract.webp" alt="x"', "L21 the spaces entrance shows an image but no authorised entrance artwork"),
     ("F2 'Gallery open' on the Being entrance", "index.html", '<p class="pa-gx-status">In preparation</p><h2>Being.</h2>', '<p class="pa-gx-status">Gallery open</p><h2>Being.</h2>', "L21 the being entrance"),
@@ -94,12 +97,15 @@ FAULTS = [
     ("F43 a prospective gallery named as taking part", "index.html", "We’re inviting galleries to join,", "With Artworld and The Doorway Gallery taking part,", "L21 Beyond the Gallery must not name a prospective gallery"),
     ("F44 an artist's artwork on a Beyond tile", "index.html", 'src="assets/living/plotart-living-gallery-colin-macaulay-artwork.webp" width="1564"', 'src="artists/carolyn-walsh/img/coastal-series-8-1-600.webp" width="1564"', "L21 the living-gallery tile may show only its declared illustration"),
     ("F45 the illustration label removed from the Mobile Gallery tile", "index.html", '<span class="pa-chip pa-chip--illus">AI-generated illustration</span> Painting by Colin MacAulay, PlotArt’s founder. Not from', '<span class="pa-chip">Photograph</span> Painting by Colin MacAulay, PlotArt’s founder. Not from', "L21 the mobile-gallery tile's picture must carry its illustration label"),
+    # Host Art (28 Nov 2026): the former labels can't come back through a later publication
+    ("F56 a published page brings back the former footer label", "about.html", 'living-gallery.html">The Living Gallery</a></li>', 'living-gallery.html">Living Gallery</a></li>', "L21 about.html carries a former Living Gallery label"),
+    ("F57 an artist page brings back the former opportunity pill", "artists/carolyn-walsh/index.html", 'artist_opportunity_link">Art Hosting</a>', 'artist_opportunity_link">Living Gallery</a>', "L21 artists/carolyn-walsh/index.html carries a former Living Gallery label"),
     ("F46 the tiles reordered", "index.html", 'data-pa-beyond="mobile-gallery"', 'data-pa-beyond="mobile-gallery-x"', "L21 Beyond the Gallery must show Mobile Gallery, Living Gallery and Art for Hire, in that order"),
     ("F47 Beyond the Gallery not straight after the three galleries", "index.html", "<!-- pa-galleries:end -->\n", "<!-- pa-galleries:end -->\n<p>x</p>\n", "L21 the homepage must carry 'Beyond the Gallery.' straight after the three galleries"),
     ("F48 'Not offered for hire' dropped from the Art for Hire picture", "index.html", "PlotArt’s founder. Not offered for hire.", "PlotArt’s founder.", "L21 the Art for Hire picture must say"),
     ("F14 a Galleries menu link changed on the homepage", "index.html", 'href="being/" data-pa-track="nav_gallery_being">Being<span', 'href="being/" data-pa-track="nav_gallery_being">Beings<span', "L11 index.html must carry the one Galleries menu"),
     # the homepage availability line (Commercial Conversion Sprint 1, 26 Nov 2026): guard L22 recomputes it independently
-    ("F49 an availability figure inflated", "index.html", ">114 original works by 18 artists, from €100 ", ">150 original works by 18 artists, from €100 ", "L22 the availability line must read"),
+    ("F49 an availability figure inflated", "index.html", ">%d original works by 18 artists, from €100 " % _AVAIL, ">%d original works by 18 artists, from €100 " % (_AVAIL + 36), "L22 the availability line must read"),
     ("F50 a lower starting price than the published data holds", "index.html", "by 18 artists, from €100 ", "by 18 artists, from €50 ", "L22 the availability line must read"),
     ("F51 the line claims the artists are Irish", "index.html", "by 18 artists, from €100 ", "by 18 Irish artists, from €100 ", "L22 the availability line claims more than the published data shows"),
     ("F52 the line claims online purchase", "index.html", "Browse available artworks<", "Buy online<", "L22 the availability line claims more than the published data shows"),

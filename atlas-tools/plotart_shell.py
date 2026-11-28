@@ -120,6 +120,13 @@ def mobile_gallery_pill(href, current=False):
     return '<a class="pa-pill" href="%s"%s data-pa-track="nav_mobile_gallery">Mobile Gallery</a>' % (href, ' aria-current="page"' if current else "")
 
 
+# Host Art (founder decision 28 Nov 2026): labels no PlotArt page may carry again. The launch guard (L21) refuses any page
+# with one, so a later Studio publication or generator change cannot bring the old terminology back.
+HOST_ART_OLD = (r'data-pa-track="nav_living_gallery(?:_menu)?">Living Gallery</a>',
+                r'<li><a href="[^"]*living-gallery\.html">Living Gallery</a></li>',
+                r'data-pa-track="artist_opportunity_link">(?:Living Gallery|Hotels and workplaces)</a>')
+
+
 def menu_items(nav):
     """The phone Menu links, in header order, from the header navigation (pills and Galleries menu links alike)."""
     import re as _re

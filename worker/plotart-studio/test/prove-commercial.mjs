@@ -121,16 +121,55 @@ check('C19 a website request creates a lead (source website form) with the messa
   && (await S.db.prepare("SELECT COUNT(*) AS n FROM mail_capture WHERE to_addr <> 'hello@plotnua.ie'").first()).n === 0, JSON.stringify(f1));
 const hp = await form({ ...good, fax_number: 'x' });
 check('C20 the honeypot is silently dropped (no lead)', hp.s === 200 && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_leads').first()).n === 2);
+
+/* Host Art (28 Nov 2026): homeowner, business and venue hosting enquiries in the same pipeline, told apart; consent per space */
+const hcap = await capture([{ message_id: 'g-h1', thread_id: 'g-th1', date: '2026-11-28T20:00:00Z', from: 'Vera Venue <vera@harbour-hotel.example>', to: 'hello@plotnua.ie', subject: 'Art Hosting: business or venue', body: 'Our hotel lobby could host work.' }]);
+const H1 = await S.db.prepare("SELECT * FROM commercial_leads WHERE gmail_thread_id = 'g-th1'").first();
+check('H1 an email from the website’s “Business or venue? Enquire” button becomes an Art Hosting lead (space left for the founder to set)',
+  hcap.s === 200 && H1 && H1.interest === 'hosting' && H1.space === null && H1.source === 'outreach_reply', JSON.stringify(H1));
+const hireCap = await capture([{ message_id: 'g-h2', thread_id: 'g-th2', date: '2026-11-28T20:05:00Z', from: 'Fay <fay@office.example>', to: 'hello@plotnua.ie', subject: 'Art for Hire: request a selection', body: 'Reception art.' }]);
+check('H1b an Art for Hire email becomes a rental lead, so the two stay distinguishable', hireCap.s === 200 && (await S.db.prepare("SELECT interest FROM commercial_leads WHERE gmail_thread_id = 'g-th2'").first()).interest === 'rental');
+const HTOKEN = TOKEN + '-host';
+const S3 = await start({ port: 8894, enquiry: { HOST_REGISTER_ENABLED: 'true', HOST_REGISTER_TOKEN: HTOKEN } });
+const reg = (b, auth = `Bearer ${HTOKEN}`) => S3.mf.dispatchFetch('http://enquiry.local/v1/host-register', { method: 'POST', headers: { Authorization: auth, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(async r => ({ s: r.status, j: await r.json() }));
+const homeReg = { reference: 'ASR-2026-0007', first_name: 'Hannah', email: 'hannah@example.test', county: 'Galway' };
+check('H2 a home registration with a wrong token, or carrying an address, is refused', (await reg(homeReg, 'Bearer nope')).s === 401 && (await reg({ ...homeReg, address: '1 Main St' })).s === 400);
+const r1 = await reg(homeReg), r2 = await reg(homeReg);
+const H2 = await S3.db.prepare("SELECT * FROM commercial_leads WHERE source = 'host_register'").first();
+check('H3 an Art Space Register home becomes one Art Hosting lead (space home, no address), never twice',
+  r1.s === 200 && r2.j.duplicate === true && H2 && H2.interest === 'hosting' && H2.space === 'home' && H2.location === 'Galway' && H2.contact_name === 'Hannah'
+  && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 1, JSON.stringify([r1, r2, H2]));
+await S3.mf.dispose();
+// consent per space: the seeded artist chose only "Art Hosting at home"
+const nowIso = new Date().toISOString();
+await S.db.prepare("INSERT INTO artist_opportunities (artist_id, interests, created_at, updated_at, updated_by) VALUES ('acom', '[\"living_gallery\"]', ?, ?, 'com@example.test')").bind(nowIso, nowIso).run();
+const homeLead = (await api('POST', '/api/admin/commercial/leads', { business: 'Private home, Dublin', interest: 'hosting', space: 'home', source: 'email' })).j.lead;
+const venueLead = (await api('POST', '/api/admin/commercial/leads', { business: 'Harbour Hotel', interest: 'hosting', space: 'venue', source: 'email' })).j.lead;
+const unsetLead = (await api('POST', '/api/admin/commercial/leads', { business: 'Somewhere Ltd', interest: 'hosting', source: 'email' })).j.lead;
+const propose = (lid) => api('POST', `/api/admin/commercial/leads/${lid}/selections`, { artwork_id: works[1].id });
+const pHome = await propose(homeLead.id), pVenue = await propose(venueLead.id), pUnset = await propose(unsetLead.id);
+const selHome = await S.db.prepare('SELECT * FROM commercial_selections WHERE lead_id = ?').bind(homeLead.id).first();
+check('H4 a home host can be offered a work whose artist chose Art Hosting at home (hosting, no amount; the artist is still asked)',
+  pHome.s === 200 && selHome && selHome.arrangement === 'hosting' && selHome.monthly_cents === null && selHome.status !== 'client_chosen', JSON.stringify([pHome.s, pHome.j, selHome]));
+check('H5 consent is never widened: the same artist’s work is refused for a venue, and for a host whose space isn’t set',
+  pVenue.s === 400 && /businesses and venues/.test(pVenue.j.error || '') && pUnset.s === 400 && /home, a business or a venue/.test(pUnset.j.error || '')
+  && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_selections WHERE lead_id IN (?, ?)').bind(venueLead.id, unsetLead.id).first()).n === 0, JSON.stringify([pVenue, pUnset]));
+const ov = (await api('GET', '/api/admin/commercial')).j;
+check('H6 the overview counts open Art Host enquiries by space (home, business, venue, to sort)',
+  ov.totals && ov.totals.hosts_open.home === 1 && ov.totals.hosts_open.venue === 1 && ov.totals.hosts_open.unset === 2 && ov.leads.some(l => l.space === 'home'), JSON.stringify(ov.totals));
+const cat = (await api('GET', '/api/admin/commercial/catalogue')).j;
+check('H7 the catalogue marks each work with its artist’s hosting choices (home yes, businesses and venues no)', cat.works.length > 0 && cat.works.every(w => w.host_home === true && w.host_business === false), JSON.stringify(cat.works[0]));
 await S.mf.dispose();
 
 /* switched off by default */
 const S2 = await start({ port: 8893, enquiry: {} });
 const off1 = await S2.mf.dispatchFetch('http://enquiry.local/v1/lead-capture', { method: 'POST', headers: { Authorization: 'Bearer x' }, body: '{}' });
 const off2 = await S2.mf.dispatchFetch('http://enquiry.local/v1/business-enquiry', { method: 'POST', headers: { Origin: ORIGIN }, body: '{}' });
-check('C21 both inbound routes stay closed (503) unless switched on', off1.status === 503 && off2.status === 503, `${off1.status} ${off2.status}`);
+const off3 = await S2.mf.dispatchFetch('http://enquiry.local/v1/host-register', { method: 'POST', headers: { Authorization: 'Bearer x' }, body: '{}' });
+check('C21 all three inbound routes stay closed (503) unless switched on', off1.status === 503 && off2.status === 503 && off3.status === 503, `${off1.status} ${off2.status} ${off3.status}`);
 await S2.mf.dispose();
 const toml = readFileSync(new URL('../wrangler.enquiry.toml', import.meta.url), 'utf8');
-check('C22 production configuration keeps both switched off', /LEAD_CAPTURE_ENABLED = "false"/.test(toml) && /BUSINESS_ENQUIRIES_ENABLED = "false"/.test(toml));
+check('C22 production configuration keeps all three switched off', /LEAD_CAPTURE_ENABLED = "false"/.test(toml) && /BUSINESS_ENQUIRIES_ENABLED = "false"/.test(toml) && /HOST_REGISTER_ENABLED = "false"/.test(toml));
 
 console.log(`PROVE COMMERCIAL · ${results.length} checks, ${results.filter(Boolean).length} passed, ${results.filter(x => !x).length} failed`);
 process.exit(results.every(Boolean) ? 0 : 1);
