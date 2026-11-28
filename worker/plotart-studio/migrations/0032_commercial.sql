@@ -17,7 +17,9 @@
 -- General hire (PA-AFH) and any introducer / referral share are NOT modelled: neither is active.
 -- Host Art (founder decision 28 Nov 2026): hosting enquiries share this one pipeline, told apart by interest 'hosting' and
 -- space ('home', 'business' or 'venue'); a homeowner's Art Space Register entry arrives as source 'host_register'. Hosting
--- carries no fee or obligation here: no amount is stored for it.
+-- carries no fee or obligation here: no amount is stored for it. Interests stay separate (founder decision 28 Nov 2026):
+-- rental (Art for Hire), purchase (sales), project (commissions and projects), hosting (Host Art), partnership (other
+-- commercial partnerships), unsure.
 --
 -- Personal data: business contact details (name, role, work email and phone) of the person who asked, and the email text
 -- the founder chose to capture. Retention: retain_until = last activity + 24 months; for a lead with an issued invoice,
@@ -41,7 +43,7 @@ CREATE TABLE IF NOT EXISTS commercial_leads (
   website TEXT CHECK (website IS NULL OR length(website) <= 300),
   location TEXT CHECK (location IS NULL OR length(location) <= 120),
   source TEXT NOT NULL CHECK (source IN ('outreach_reply', 'website_form', 'host_register', 'email', 'phone', 'introduction', 'other')),
-  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'hosting', 'unsure')),
+  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'hosting', 'partnership', 'unsure')),
   space TEXT CHECK (space IS NULL OR space IN ('home', 'business', 'venue')),
   stage TEXT NOT NULL DEFAULT 'new' CHECK (stage IN ('new', 'in_conversation', 'selecting', 'artist_approval', 'proposal_sent',
     'agreed', 'placed', 'renewal_due', 'won', 'not_now', 'lost')),

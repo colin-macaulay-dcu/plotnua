@@ -271,13 +271,44 @@ function unknownKeyIn(body) {
    SHIPPED OFF: needs STUDIO_HOST_FORWARD = "true", STUDIO_HOST_URL and the secret STUDIO_HOST_TOKEN, set only once the
    founder approves (with the privacy wording). It can never stop or delay a registration: any failure is ignored, and
    the register stays the record of the registration itself. */
-async function forwardToStudio(env, lead) {
-  if (env.STUDIO_HOST_FORWARD !== 'true' || !env.STUDIO_HOST_URL || !env.STUDIO_HOST_TOKEN) return false;
-  try {
-    const r = await fetch(env.STUDIO_HOST_URL, { method: 'POST', signal: AbortSignal.timeout(4000),
-      headers: { authorization: 'Bearer ' + env.STUDIO_HOST_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(lead) });
-    return r.ok;
-  } catch (e) { return false; }
+// Reliability (founder requirement, 28 Nov 2026): up to three quick attempts per registration; a refusal (4xx other than
+// 429) is not retried. Anything still not delivered is picked up by the six-hourly reconciliation below, which re-sends
+// every registration of the last RECONCILE_DAYS days; Studio keeps exactly one lead per registration (by its record id
+// and email), so a re-send never makes a duplicate and a Studio outage never loses one.
+const FORWARD_TRIES = [0, 400, 1500];
+export const RECONCILE_DAYS = 7;
+// Only registrations made under the privacy notice that tells homeowners about Studio (STUDIO_HOST_PRIVACY_VERSION, the
+// notice's version) are ever sent: earlier registrations stay in the register only.
+function forwardOn(env) { return env.STUDIO_HOST_FORWARD === 'true' && !!env.STUDIO_HOST_URL && !!env.STUDIO_HOST_TOKEN && !!env.STUDIO_HOST_PRIVACY_VERSION; }
+async function forwardToStudio(env, lead, tries = FORWARD_TRIES) {
+  if (!forwardOn(env)) return false;
+  for (const wait of tries) {
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    try {
+      const r = await fetch(env.STUDIO_HOST_URL, { method: 'POST', signal: AbortSignal.timeout(4000),
+        headers: { authorization: 'Bearer ' + env.STUDIO_HOST_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(lead) });
+      if (r.ok) return true;
+      if (r.status >= 400 && r.status < 500 && r.status !== 429) return false;   // refused: retrying can't help
+    } catch (e) { /* network or timeout: try again */ }
+  }
+  return false;
+}
+async function reconcileStudio(env) {
+  if (!forwardOn(env) || !writesEnabled(env)) return { sent: 0, failed: 0 };
+  const f = encodeURIComponent("IS_AFTER({submitted_at}, DATEADD(NOW(), -" + RECONCILE_DAYS + ", 'days'))");
+  const out = { sent: 0, failed: 0 };
+  let offset = '';
+  do {
+    const j = await atRequest(env, 'GET', '/' + encodeURIComponent(T_HOSTS) + '?filterByFormula=' + f + '&pageSize=100' +
+      '&fields%5B%5D=first_name&fields%5B%5D=email&fields%5B%5D=county&fields%5B%5D=privacy_version' + (offset ? '&offset=' + encodeURIComponent(offset) : ''));
+    for (const rec of (j && j.records) || []) {
+      const x = rec.fields || {};
+      if (!x.first_name || !x.email || !x.county || x.privacy_version !== env.STUDIO_HOST_PRIVACY_VERSION) continue;
+      (await forwardToStudio(env, { reference: rec.id, first_name: x.first_name, email: x.email, county: x.county }, [0])) ? out.sent++ : out.failed++;
+    }
+    offset = j && j.offset ? j.offset : '';
+  } while (offset);
+  return out;
 }
 
 async function handleHost(env, body, now, cors) {
@@ -342,7 +373,7 @@ async function handleHost(env, body, now, cors) {
           at: utcStamp(now), actor: 'system', reason: 'submission_accepted'
         });
       }
-      if (recId) await forwardToStudio(env, { reference: recId, first_name, email, county });
+      if (recId && env.PRIVACY_VERSION === env.STUDIO_HOST_PRIVACY_VERSION) await forwardToStudio(env, { reference: recId, first_name, email, county });
       await atCreate(env, T_CONSENT, {
         email_hash: await sha256Hex(emailKey),
         privacy_version: env.PRIVACY_VERSION,
@@ -995,13 +1026,17 @@ export default {
     if (url.pathname === F25_ROUTE) return handleFounding25(env, body, now, cors);
     if (url.pathname === GA_ROUTE) return handleGalleryApplication(env, body, now, cors);
     return NOT_FOUND(cors);
+  },
+  /* Six-hourly reconciliation with PlotArt Studio (does nothing while forwarding is off). */
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(reconcileStudio(env).catch(() => null));
   }
 };
 
 /* EXPORTED FOR TESTS ONLY. Nothing here reaches the network. */
 export const __test = {
   EMAIL_RE,
-  V, ALLOWED_KEYS, CONSENT_TEXT, SUBMIT_STATUS, ROUTE, writesEnabled,
+  V, ALLOWED_KEYS, CONSENT_TEXT, SUBMIT_STATUS, ROUTE, writesEnabled, reconcileStudio, forwardToStudio, RECONCILE_DAYS,
   allowedOrigin, fetchMetadataOk, sha256Hex, pickWays, cleanText,
   MAX_BODY_BYTES, MAX_NOTE_CHARS, DAILY_CAP,
   VA, ARTIST_ALLOWED_KEYS, ARTIST_CONSENT_TEXT, ARTIST_ROUTE, ARTIST_DAILY_CAP, artistWritesEnabled,

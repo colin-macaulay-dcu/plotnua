@@ -206,7 +206,7 @@ check('S7 worker name is its own', /name = "plotnua-art-space-register"/.test(to
 existing = false; failWith = 0; recent = 0;
 r = await run(ON, req(R, good({ host_note: 'Big hall wall', space: T.V && T.V.space ? T.V.space[0] : undefined })));
 check('H1 forwarding is off by default: a registration makes no call outside Airtable', r.s === 200 && calls.every(c => c.url.startsWith('https://api.airtable.com/')), JSON.stringify(calls.map(c => c.url)));
-const FWD = { ...ON, STUDIO_HOST_FORWARD: 'true', STUDIO_HOST_URL: 'https://studio.example/v1/host-register', STUDIO_HOST_TOKEN: 'tok-test' };
+const FWD = { ...ON, STUDIO_HOST_FORWARD: 'true', STUDIO_HOST_URL: 'https://studio.example/v1/host-register', STUDIO_HOST_TOKEN: 'tok-test', STUDIO_HOST_PRIVACY_VERSION: ON.PRIVACY_VERSION };
 r = await run(FWD, req(R, good({ host_note: 'Big hall wall' })));
 const fw = calls.filter(c => c.url === FWD.STUDIO_HOST_URL);
 check('H2 switched on, a new registration sends Studio only first name, email, county and the register id (no note, address or answers), with the token',
@@ -221,6 +221,42 @@ r = await run(FWD, req(R, good()));
 globalThis.fetch = realFetch;
 check('H4 if Studio is unreachable the registration still succeeds', r.s === 200 && r.j && r.j.state === 'received', JSON.stringify(r.j));
 check('H5 production configuration keeps forwarding off', /STUDIO_HOST_FORWARD = "false"/.test(toml));
+
+/* retries and reconciliation: a Studio outage never loses a registration, and re-sends never duplicate */
+let studioDown = 2, studioCalls = [];
+const real2 = globalThis.fetch;
+globalThis.fetch = async (url, init = {}) => {
+  if (String(url) === FWD.STUDIO_HOST_URL) { studioCalls.push(JSON.parse(init.body)); if (studioDown > 0) { studioDown--; return new Response('{}', { status: 503 }); } return new Response('{"ok":true}', { status: 200 }); }
+  return real2(url, init);
+};
+r = await run(FWD, req(R, good()));
+check('H6 two Studio failures in a row are retried and the third attempt delivers', r.s === 200 && studioCalls.length === 3, String(studioCalls.length));
+studioCalls = []; studioDown = 0;
+globalThis.fetch = async (url, init = {}) => {
+  if (String(url) === FWD.STUDIO_HOST_URL) { studioCalls.push(JSON.parse(init.body)); return new Response('{}', { status: 400 }); }
+  return real2(url, init);
+};
+r = await run(FWD, req(R, good()));
+check('H7 a refusal (400) is not retried', r.s === 200 && studioCalls.length === 1, String(studioCalls.length));
+studioCalls = [];
+globalThis.fetch = async (url, init = {}) => {
+  if (String(url) === FWD.STUDIO_HOST_URL) { studioCalls.push(JSON.parse(init.body)); return new Response('{"ok":true}', { status: 200 }); }
+  if (String(url).startsWith('https://api.airtable.com/') && (!init.method || init.method === 'GET'))
+    return new Response(JSON.stringify({ records: [{ id: 'recAAA', fields: { first_name: 'Ann', email: 'ann@example.test', county: 'cork', privacy_version: FWD.PRIVACY_VERSION } },
+      { id: 'recBBB', fields: { first_name: 'Bo', email: 'bo@example.test', county: 'kerry', privacy_version: FWD.PRIVACY_VERSION } },
+      { id: 'recOLD', fields: { first_name: 'Old', email: 'old@example.test', county: 'clare', privacy_version: '2026-10-PHASE2-V5-OLDER' } }] }), { status: 200 });
+  return real2(url, init);
+};
+const rec = await T.reconcileStudio(FWD);
+check('H8 the reconciliation re-sends recent registrations (only those made under the notice that mentions Studio) with only first name, email, county and record id',
+  rec.sent === 2 && studioCalls.length === 2 && studioCalls.every(b => JSON.stringify(Object.keys(b).sort()) === JSON.stringify(['county', 'email', 'first_name', 'reference'])), JSON.stringify([rec, studioCalls]));
+studioCalls = [];
+const recOff = await T.reconcileStudio(ON);
+check('H9 the reconciliation does nothing while forwarding is off', recOff.sent === 0 && studioCalls.length === 0);
+globalThis.fetch = real2;
+r = await run({ ...FWD, STUDIO_HOST_PRIVACY_VERSION: 'a-later-version' }, req(R, good()));
+check('H11 a registration made under an earlier notice is never sent to Studio', r.s === 200 && calls.every(c => c.url !== FWD.STUDIO_HOST_URL));
+check('H10 the reconciliation runs every six hours (cron declared)', /crons = \["17 \*\/6 \* \* \*"\]/.test(toml));
 
 console.log(out.join('\n'));
 console.log('\n  ' + pass + ' passed, ' + fail + ' failed');

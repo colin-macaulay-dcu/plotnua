@@ -22,8 +22,13 @@
   const DOCS = { proposal: ['Proposal', ['draft', 'sent', 'accepted', 'declined', 'void']], fee_agreement: ['PlotArt fee agreement', ['draft', 'sent', 'signed', 'void']],
     hire_agreement: ['Hire agreement (artist and business)', ['draft', 'sent', 'signed', 'void']], invoice: ['Invoice', ['draft', 'issued', 'paid', 'void']], credit_note: ['Credit note', ['issued', 'void']] };
   const PL = { scheduled: 'Scheduled', active: 'On the wall', sale_notice: 'Sale notice given', sold: 'Sold', replaced: 'Replaced', ended: 'Ended', renewed: 'Renewed' };
-  const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'unsure'], SPACES = ['home', 'business', 'venue'];
-  const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase', project: 'Project', hosting: 'Art Hosting', unsure: 'Not sure yet' };
+  const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'partnership', 'unsure'], SPACES = ['home', 'business', 'venue'];
+  const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase (sale)', project: 'Commission or project', hosting: 'Art Hosting', partnership: 'Partnership', unsure: 'Not sure yet' };
+  // Founder decision, 28 Nov 2026: which route fits (shown on every lead and on the overview)
+  const ROUTE_GUIDE = `<details class="st-muted" style="margin:6px 0 0"><summary>Hosting or hire?</summary><ul style="margin:6px 0 0 18px">
+    <li><b>Art for Hire</b>: the business wants original art to enhance its own premises, chosen for an agreed rental period (PA-BHR, 4% a month). Recommend this for offices, hotels and restaurants furnishing their own rooms.</li>
+    <li><b>Art Hosting</b>: a venue offers artists real exhibition, discovery or sales value. Each placement is agreed individually and approved by the artist. Never present it as free art or a free alternative to hire.</li>
+    <li>No new commission, fee or obligation without the founder’s separate approval. Residential and business/venue hosting are separate artist permissions.</li></ul></details>`;
   const SPACE_LABEL = { home: 'Home', business: 'Business', venue: 'Venue' };
   const kind = l => l.interest === 'hosting' ? `Art Hosting · ${l.space ? SPACE_LABEL[l.space] : 'space not set'}` : (INTEREST_LABEL[l.interest] || l.interest);
   const opts = (list, cur, label = x => x) => list.map(v => `<option value="${E(v)}"${v === cur ? ' selected' : ''}>${E(label(v))}</option>`).join('');
@@ -50,7 +55,7 @@
         <td>${eur(r.plotart_cents)}</td><td>${eur(r.artist_cents)}</td><td><form data-rent class="st-row"><input type="hidden" name="placement_id" value="${E(r.placement_id)}"><input type="hidden" name="period_from" value="${E(r.period_from)}">
         <input class="st-in" name="number" placeholder="Invoice no." required minlength="3" maxlength="40" size="10"><button class="st-btn st-btn--small">Record invoice</button></form></td></tr>`).join('')}</tbody></table></div></section>` : ''}
     ${d.renewals.length ? `<section class="st-card"><h2 class="st-sub">Renewals to discuss</h2><ul class="cm-tl">${d.renewals.map(p => `<li><a href="#/lead/${E(p.lead_id)}">${E(p.business)}</a>: ${E(p.artwork_title)} (${E(p.artist)}) ends ${E(when(p.end_on))}</li>`).join('')}</ul></section>` : ''}
-    <section class="st-card"><h2 class="st-sub">Leads</h2>
+    <section class="st-card"><h2 class="st-sub">Leads</h2>${ROUTE_GUIDE}
       ${d.leads.length ? `<div class="st-scroll"><table class="st-table"><thead><tr><th>Business</th><th>Stage</th><th>Next action</th><th>Works</th><th>Last activity</th></tr></thead><tbody>
       ${d.leads.map(l => `<tr><td><a href="#/lead/${E(l.id)}"><b>${E(l.business)}</b></a><br><span class="st-muted">${E(l.contact_name || l.contact_email || '')} · ${E(SOURCES[l.source] || l.source)}</span><br><span class="st-muted">${E(kind(l))}</span></td>
         <td>${pill(d.stage_label[l.stage], stageKind(l.stage))}</td>
@@ -85,7 +90,7 @@
         <label class="st-f"><span class="st-lab">Stage</span><select class="st-in" name="stage">${opts(d.stages, l.stage, s => d.stage_label[s])}</select></label>
         <label class="st-f"><span class="st-lab">Next action</span><input class="st-in" name="next_action" maxlength="200" value="${E(l.next_action)}"></label>
         <label class="st-f"><span class="st-lab">Due</span><input class="st-in" type="date" name="next_action_on" value="${E(l.next_action_on)}"></label>
-        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(INTERESTS, l.interest, k => INTEREST_LABEL[k])}</select></label>
+        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(INTERESTS, l.interest, k => INTEREST_LABEL[k])}</select>${ROUTE_GUIDE}</label>
         <label class="st-f"><span class="st-lab">Space (Art Hosting)</span><select class="st-in" name="space"><option value="">—</option>${opts(SPACES, l.space, k => SPACE_LABEL[k])}</select></label>
         <label class="st-f"><span class="st-lab">Business</span><input class="st-in" name="business" value="${E(l.business)}"></label>
         <label class="st-f"><span class="st-lab">Sector</span><select class="st-in" name="sector"><option value="">—</option>${opts(SECTORS, l.sector)}</select></label>
@@ -147,6 +152,9 @@
     app.querySelector('[data-addsel]').onsubmit = go((f, v) => api('POST', `/api/admin/commercial/leads/${id}/selections`, v), 'Work proposed');
     app.querySelector('[data-adddoc]').onsubmit = go((f, v) => api('POST', `/api/admin/commercial/leads/${id}/documents`, v), 'Added');
     const pl = app.querySelector('[data-addpl]'); if (pl) pl.onsubmit = go((f, v) => api('POST', `/api/admin/commercial/leads/${id}/placements`, v), 'Placed');
+    app.insertAdjacentHTML('beforeend', `<section class="st-card"><h2 class="st-sub">Delete on request</h2><p class="st-muted">Only when the person asks us to delete their details (or, for an Art Space Register home, when their register record is deleted). Type ${E(l.reference)} to confirm. A lead with an issued invoice is kept for Revenue records.</p>
+      <form data-del class="st-row"><input class="st-in" name="confirm" required maxlength="40" placeholder="${E(l.reference)}" aria-label="Lead reference"><button class="st-btn st-btn--small">Delete this lead</button></form></section>`);
+    app.querySelector('[data-del]').onsubmit = async ev => { ev.preventDefault(); const f = ev.target; try { await api('DELETE', '/api/admin/commercial/leads/' + id, form(f)); say('Deleted'); location.hash = '#/'; } catch (e) { fail(f, e.message); } };
     app.querySelectorAll('[data-sel]').forEach(f => f.onsubmit = go((f, v) => api('PATCH', '/api/admin/commercial/selections/' + f.dataset.sel, v), 'Updated'));
     app.querySelectorAll('[data-doc]').forEach(f => f.onsubmit = go((f, v) => api('PATCH', '/api/admin/commercial/documents/' + f.dataset.doc, v), 'Updated'));
     app.querySelectorAll('[data-pay]').forEach(f => f.onsubmit = go((f, v) => api('POST', `/api/admin/commercial/documents/${f.dataset.pay}/payments`, v), 'Payment recorded'));

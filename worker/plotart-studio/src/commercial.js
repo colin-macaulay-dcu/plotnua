@@ -21,10 +21,10 @@ export const STAGES = ['new', 'in_conversation', 'selecting', 'artist_approval',
 export const STAGE_LABEL = { new: 'New', in_conversation: 'In conversation', selecting: 'Selecting works', artist_approval: 'Awaiting artist approval',
   proposal_sent: 'Proposal sent', agreed: 'Agreed', placed: 'Placed', renewal_due: 'Renewal due', won: 'Won (sale)', not_now: 'Not now', lost: 'Lost' };
 const SOURCES = ['outreach_reply', 'website_form', 'host_register', 'email', 'phone', 'introduction', 'other'];
-export const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'unsure'];
+export const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'partnership', 'unsure'];
 // Host Art (28 Nov 2026): one pipeline for homeowner, business and venue hosting enquiries, told apart by space.
 export const SPACES = ['home', 'business', 'venue'];
-export const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase', project: 'Project', hosting: 'Art Hosting', unsure: 'Not sure yet' };
+export const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase (sale)', project: 'Commission or project', hosting: 'Art Hosting', partnership: 'Partnership', unsure: 'Not sure yet' };
 export const SPACE_LABEL = { home: 'Home', business: 'Business', venue: 'Venue' };
 const SECTORS = ['hotel', 'office', 'hospitality', 'retail', 'healthcare', 'property', 'interiors', 'production', 'other'];
 const DOCS = { proposal: ['draft', 'sent', 'accepted', 'declined', 'void'], fee_agreement: ['draft', 'sent', 'signed', 'void'],
@@ -32,7 +32,7 @@ const DOCS = { proposal: ['draft', 'sent', 'accepted', 'declined', 'void'], fee_
 const SEL_STATUS = ['proposed', 'artist_asked', 'artist_approved', 'artist_declined', 'client_chosen', 'client_declined', 'withdrawn'];
 const PLACE_STATUS = ['scheduled', 'active', 'sale_notice', 'sold', 'replaced', 'ended', 'renewed'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const RETAIN_MONTHS = 24, INVOICE_YEARS = 6;
+const RETAIN_MONTHS = 24, INVOICE_YEARS = 6, HOST_RETAIN_MONTHS = 12;   // privacy notice V21: a home registration's Studio record follows the register's 12 months
 
 export async function installed(env) { try { await env.DB.prepare('SELECT 1 FROM commercial_leads LIMIT 1').all(); return true; } catch { return false; } }
 async function need(env) { if (!(await installed(env))) throw new Bad('Commercial leads aren’t installed yet (migration 0032)', 503); }
@@ -66,9 +66,9 @@ export function rental(priceCents) {
 }
 const today = () => new Date().toISOString().slice(0, 10);
 const reference = () => `PA-CL-${today().slice(2).replace(/-/g, '')}-${[...crypto.getRandomValues(new Uint8Array(3))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
-async function retain(env, leadId) {   // last activity + 24 months; the end of the sixth year after an issued invoice
-  const l = await one(env, 'SELECT last_activity_at FROM commercial_leads WHERE id = ?', leadId);
-  let until = addMonths(l.last_activity_at.slice(0, 10), RETAIN_MONTHS);
+async function retain(env, leadId) {   // last activity + 24 months (a home registration: 12, as the register); the end of the sixth year after an issued invoice
+  const l = await one(env, 'SELECT last_activity_at, source FROM commercial_leads WHERE id = ?', leadId);
+  let until = addMonths(l.last_activity_at.slice(0, 10), l.source === 'host_register' ? HOST_RETAIN_MONTHS : RETAIN_MONTHS);
   const inv = await one(env, "SELECT MAX(issued_on) AS d FROM commercial_documents WHERE lead_id = ? AND kind IN ('invoice','credit_note') AND status IN ('issued','paid')", leadId);
   if (inv && inv.d) { const y = `${Number(inv.d.slice(0, 4)) + INVOICE_YEARS}-12-31`; if (y > until) until = y; }
   await env.DB.prepare('UPDATE commercial_leads SET retain_until = ? WHERE id = ?').bind(until, leadId).run();
@@ -114,7 +114,7 @@ export async function createLead(env, actor, b, { source, at = now(), thread = n
   await env.DB.prepare(`INSERT INTO commercial_leads (id, reference, business, sector, contact_name, contact_role, contact_email, contact_phone, website, location,
     source, interest, space, stage, next_action, next_action_on, gmail_thread_id, summary, created_at, updated_at, last_activity_at, retain_until)
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, ref, f.business, f.sector, f.contact_name, f.contact_role, f.contact_email, f.contact_phone,
-    f.website, f.location, src, f.interest, f.space, 'new', f.next_action, f.next_action_on, thread, f.summary, t, t, at, addMonths(at.slice(0, 10), RETAIN_MONTHS)).run();
+    f.website, f.location, src, f.interest, f.space, 'new', f.next_action, f.next_action_on, thread, f.summary, t, t, at, addMonths(at.slice(0, 10), src === 'host_register' ? HOST_RETAIN_MONTHS : RETAIN_MONTHS)).run();
   await event(env, id, 'note', `Lead created (${src.replace('_', ' ')})`, actor, { at });
   await audit(env, actor, 'commercial_lead_created', { reference: ref, source: src });
   return { id, reference: ref };
@@ -297,12 +297,29 @@ export async function hostRegistration(env, b) {
   await need(env);
   const ref = str(b && b.reference, 60, 'Register reference', { min: 3, optional: false });
   const county = str(b.county, 60, 'County', { min: 3, optional: false });
-  const dup = await one(env, "SELECT id, reference FROM commercial_leads WHERE source = 'host_register' AND summary LIKE ?", `%[${ref}]%`);
+  const mail = email(b.email);
+  // exactly one lead per registration: by its register record id, or by the same email from the register (a re-send after
+  // an outage, or the six-hourly reconciliation, never makes a second lead)
+  const dup = await one(env, "SELECT id, reference FROM commercial_leads WHERE source = 'host_register' AND (summary LIKE ? OR lower(contact_email) = lower(?))", `%[${ref}]%`, mail || '');
   if (dup) return { id: dup.id, reference: dup.reference, duplicate: true };
-  const c = await createLead(env, 'art space register', { business: `Private home, ${county}`.slice(0, 160), contact_name: b.first_name, contact_email: b.email,
-    location: county, interest: 'hosting', space: 'home', summary: `Home hosting registration from the Art Space Register [${ref}]` }, { source: 'host_register' });
+  const place = county.charAt(0).toUpperCase() + county.slice(1);
+  const c = await createLead(env, 'art space register', { business: `Private home, ${place}`.slice(0, 160), contact_name: b.first_name, contact_email: b.email,
+    location: place, interest: 'hosting', space: 'home', summary: `Home hosting registration from the Art Space Register [${ref}]` }, { source: 'host_register' });
   await event(env, c.id, 'form', 'Registered a home to host art (Art Space Register)', 'art space register');
   return c;
+}
+
+/* ---- erasure on request (privacy notice: a person can ask us to delete their record) ------------------------------- */
+// The founder types the lead's reference to confirm. A lead with an issued invoice is kept for Revenue records (the
+// notice says so); everything else goes at once, with its events, selections, documents and placements (cascade).
+export async function deleteLead(env, actor, id, b) {
+  await need(env); const l = await lead(env, id);
+  if (!b || String(b.confirm || '').trim() !== l.reference) throw new Bad('Type the lead’s reference to confirm');
+  const inv = await one(env, "SELECT COUNT(*) AS n FROM commercial_documents WHERE lead_id = ? AND kind IN ('invoice','credit_note') AND status IN ('issued','paid')", l.id);
+  if (inv && inv.n) throw new Bad('This lead has an issued invoice, which must be kept for Revenue records until its retention date');
+  await env.DB.prepare('DELETE FROM commercial_leads WHERE id = ?').bind(l.id).run();
+  await audit(env, actor, 'commercial_lead_deleted', { reference: l.reference, source: l.source });   // no personal data in the audit
+  return { deleted: l.reference };
 }
 
 /* ---- the Art for Hire request form (Phase 2: switched off until approved) --------------------------------------- */

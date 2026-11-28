@@ -1435,6 +1435,7 @@ async function route(req, env) {
       if ((mm = p.match(/^\/api\/admin\/commercial\/leads\/(cl[0-9a-z]+)$/))) {
         if (m === 'GET') return json({ ok: true, ...(await CM.view(env, mm[1])) });
         if (m === 'PATCH') return json({ ok: true, ...(await CM.updateLead(env, me.email, mm[1], await body())) });
+        if (m === 'DELETE') return json({ ok: true, ...(await CM.deleteLead(env, me.email, mm[1], await body())) });
       }
       if ((mm = p.match(/^\/api\/admin\/commercial\/leads\/(cl[0-9a-z]+)\/(notes|selections|documents|placements)$/)) && m === 'POST') {
         const f = { notes: CM.note, selections: CM.addSelection, documents: CM.addDocument, placements: CM.addPlacement }[mm[2]];

@@ -1520,7 +1520,7 @@ CREATE TABLE IF NOT EXISTS commercial_leads (
   website TEXT CHECK (website IS NULL OR length(website) <= 300),
   location TEXT CHECK (location IS NULL OR length(location) <= 120),
   source TEXT NOT NULL CHECK (source IN ('outreach_reply', 'website_form', 'host_register', 'email', 'phone', 'introduction', 'other')),
-  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'hosting', 'unsure')),
+  interest TEXT NOT NULL DEFAULT 'unsure' CHECK (interest IN ('rental', 'purchase', 'project', 'hosting', 'partnership', 'unsure')),
   space TEXT CHECK (space IS NULL OR space IN ('home', 'business', 'venue')),
   stage TEXT NOT NULL DEFAULT 'new' CHECK (stage IN ('new', 'in_conversation', 'selecting', 'artist_approval', 'proposal_sent',
     'agreed', 'placed', 'renewal_due', 'won', 'not_now', 'lost')),

@@ -99,6 +99,9 @@ APP_PRIVACY_VERSION = ""
 # Workers Logs. The code itself logs nothing (no console calls, no IP, no
 # user agent). Takes effect on the next `npx wrangler deploy` (writes stay off).
 # ---------------------------------------------------------------------------
+[triggers]
+crons = ["17 */6 * * *"]   # Host Art (28 Nov 2026): reconcile home registrations with PlotArt Studio; does nothing while STUDIO_HOST_FORWARD is "false"
+
 [observability]
 enabled = false
 
