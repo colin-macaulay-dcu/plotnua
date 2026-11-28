@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'baseline (before the change) or compare (after it)'
+        description: 'baseline (before the change), compare (after it), or a4 (compare plus the absolute A4 assertions)'
         type: choice
-        options: [baseline, compare]
+        options: [baseline, compare, a4]
         default: baseline
       baseline_run_id:
         description: 'compare only: the run ID of the baseline run'
@@ -53,22 +53,22 @@ jobs:
           path: ${{ runner.temp }}/cutover-baseline.json
           retention-days: 30
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'compare'
+        if: inputs.mode == 'compare' || inputs.mode == 'a4'
         with:
           name: cutover-baseline
           run-id: ${{ inputs.baseline_run_id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/base
-      - name: Compare with the baseline
-        if: inputs.mode == 'compare'
+      - name: Compare with the baseline (a4 adds the absolute A4 assertions)
+        if: inputs.mode == 'compare' || inputs.mode == 'a4'
         run: |
           set -o pipefail
           [[ "${{ inputs.baseline_run_id }}" =~ ^[0-9]+$ ]] || { echo "give the baseline run ID"; exit 1; }
-          python3 atlas-tools/release/cutover-check.py compare --dist "$RUNNER_TEMP/dist" --baseline "$RUNNER_TEMP/base/cutover-baseline.json" \
+          python3 atlas-tools/release/cutover-check.py "${{ inputs.mode }}" --dist "$RUNNER_TEMP/dist" --baseline "$RUNNER_TEMP/base/cutover-baseline.json" \
             --out "$RUNNER_TEMP/cutover-after.json" | tee "$RUNNER_TEMP/log.txt"
-          grep -E "CHANGED|FAIL|note|delegation|CUTOVER CHECK" "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E "CHANGED|FAIL|note|delegation|CUTOVER CHECK|A4" "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.mode == 'compare'
+        if: always() && (inputs.mode == 'compare' || inputs.mode == 'a4')
         with:
           name: cutover-after-${{ github.run_id }}
           path: ${{ runner.temp }}/cutover-after.json
