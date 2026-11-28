@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""INDEPENDENT DAILY AUDIT OF LIVE CLOUDFLARE WORKER DEPLOYMENTS (founder decision 28 Nov 2026)
+
+    python3 atlas-tools/release/worker-deploy-audit.py [--hours 48] [--report out.json]
+
+Every deployment of every Worker in the account within the look-back window must be traceable to an authorised record:
+a job of that Worker's own deploy workflow, run on main by GitHub Actions, whose run time encloses the deployment.
+For plotnua-site (production, after A5) the deployed commit must also pass the deploy authority independently
+(plotnua-deploy-authority.py, from this checkout): routine, founder-approved, or approved in plotnua-site-production.
+
+Anything else is a DISCREPANCY: a dashboard or command-line deployment, a deployment outside every authorised run, an
+unknown Worker, a Worker with no deploy workflow, or a plotnua.ie deployment the authority would not have allowed.
+Discrepancies exit 1, and the workflow opens (or comments on) an "ops-alert" issue, which GitHub e-mails to the
+founder. Reads only: Cloudflare (account-level Workers read through the existing token), GitHub's public run records.
+
+Env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GH_TOKEN (read), GITHUB_REPOSITORY. Logs are public: no identifier,
+e-mail address or credential is printed.
+"""
+import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = os.environ.get("GITHUB_REPOSITORY", "colin-macaulay-dcu/plotnua")
+# Worker -> the workflows allowed to deploy it (all on main, all already behind their own approval rules)
+AUTHORISED = {
+    "plotnua-site": ["plotnua-site-deploy.yml"],
+    "plotnua-site-staging": ["plotnua-site-deploy.yml"],
+    "plotart-site": ["plotart-site-deploy.yml"],
+    "plotart-studio": ["studio-deploy.yml"],
+    "plotart-checkout": ["plotart-checkout-deploy.yml"],
+    "plotart-checkout-test": ["plotart-checkout-deploy.yml", "plotart-basket-test.yml", "plotart-checkout-stripe-test.yml",
+                              "plotart-checkout-test-setup.yml"],
+    "plotart-studio-test": ["plotart-checkout-deploy.yml", "plotart-basket-test.yml", "plotart-checkout-stripe-test.yml",
+                            "plotart-checkout-test-setup.yml"],
+    "plotart-enquiry": ["plotart-enquiry-relay-deploy.yml"],
+    "plotnua-garden-board": ["plotnua-garden-deploy.yml"],
+    "plotnua-garden-lead": ["garden-lead-deploy.yml"],
+    "plotnua-garden-register": ["garden-register-pause.yml"],
+    "plotnua-ideas": ["plotnua-ideas-deploy.yml"],
+    "plotart-application-review": ["application-review-deploy.yml"],
+}
+NON_DEPLOYING = {"host", "check", "preview", "approval", "authority"}   # jobs that never hold the credential
+SLACK_BEFORE, SLACK_AFTER = dt.timedelta(seconds=60), dt.timedelta(seconds=180)
+
+
+def cf(path):
+    req = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/%s%s" % (os.environ["CLOUDFLARE_ACCOUNT_ID"], path),
+                                 headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        d = json.load(r)
+    if not d.get("success"):
+        raise RuntimeError("Cloudflare API refused %s" % path.split("?")[0].rsplit("/", 2)[-2:])
+    return d["result"]
+
+
+def gh(path):
+    out = subprocess.run(["gh", "api", path], capture_output=True, text=True)
+    if out.returncode:
+        raise RuntimeError("GitHub API %s unreadable" % path.split("?")[0])
+    return json.loads(out.stdout)
+
+
+def t(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def windows(workflow, since):
+    """(start, end, run, head_sha) for every job of the workflow on main since `since` that ran far enough to deploy."""
+    out, page = [], 1
+    while page <= 5:
+        runs = gh(f"repos/{REPO}/actions/workflows/{workflow}/runs?branch=main&per_page=100&page={page}&created=>={since.strftime('%Y-%m-%dT%H:%M:%SZ')}")["workflow_runs"]
+        for r in runs:
+            if r.get("head_branch") != "main" or r.get("path", "").rsplit("/", 1)[-1] != workflow:
+                continue
+            for j in gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100")["jobs"]:
+                if j.get("name") in NON_DEPLOYING:
+                    continue
+                if j.get("started_at") and j.get("completed_at") and j.get("conclusion") in ("success", "failure"):
+                    out.append((t(j["started_at"]), t(j["completed_at"]), r["id"], r["head_sha"], j["name"]))
+        if len(runs) < 100:
+            break
+        page += 1
+    return out
+
+
+def authority():
+    spec = importlib.util.spec_from_file_location("auth", HERE / "plotnua-deploy-authority.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def main(argv):
+    hours = int(argv[argv.index("--hours") + 1]) if "--hours" in argv else 48
+    now = dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(hours=hours)
+    problems, checked, cache = [], 0, {}
+    scripts = [s["id"] for s in cf("/workers/scripts")]
+    for name in sorted(scripts):
+        deps = cf(f"/workers/scripts/{name}/deployments").get("deployments", [])
+        recent = [d for d in deps if t(d["created_on"]) >= since]
+        if name not in AUTHORISED:
+            if recent:
+                problems.append(f"{name}: {len(recent)} deployment(s) but no deploy workflow is authorised for this Worker")
+            continue
+        for d in recent:
+            checked += 1
+            when, src = t(d["created_on"]), (d.get("source") or "?")
+            msg = (d.get("annotations") or {}).get("workers/message", "")
+            if src not in ("wrangler", "api"):
+                problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src} (not by an authorised workflow)")
+                continue
+            hit = None
+            for wf in AUTHORISED[name]:
+                if wf not in cache:
+                    cache[wf] = windows(wf, since - dt.timedelta(hours=2))
+                hit = next((w for w in cache[wf] if w[0] - SLACK_BEFORE <= when <= w[1] + SLACK_AFTER), None)
+                if hit:
+                    break
+            if not hit:
+                problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC ({src}) matches no authorised workflow run on main")
+                continue
+            # plotnua.ie production: the deployed commit must pass the deploy authority on its own
+            m = re.fullmatch(r"main ([0-9a-f]{12})", msg)
+            if name == "plotnua-site" and m and hit[4] == "production":
+                A = authority()
+                head = A.git("rev-parse", m.group(1)).stdout.strip()
+                prev = next((re.fullmatch(r"main ([0-9a-f]{12})", (x.get("annotations") or {}).get("workers/message", ""))
+                             for x in deps if t(x["created_on"]) < when and (x.get("annotations") or {}).get("workers/message", "").startswith("main ")), None)
+                live = A.git("rev-parse", prev.group(1)).stdout.strip() if prev else \
+                    json.load(open(HERE / "flags.json")).get("plotnua_worker_baseline", "")
+                lines, decision = A.decide(live, head, A.fetch_updates(), A.fetch_approved())
+                approved_run = any(a["run"] == hit[2] and a.get("environment") == "plotnua-site-production" for a in A.fetch_approved())
+                if decision == "material" and not approved_run:
+                    problems.append(f"plotnua-site: {m.group(1)} went live at {when:%Y-%m-%d %H:%M} UTC as a MATERIAL change without the founder's approval")
+    report = {"checked_deployments": checked, "workers": len(scripts), "window_hours": hours, "discrepancies": problems,
+              "time": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if "--report" in argv:
+        Path(argv[argv.index("--report") + 1]).write_text(json.dumps(report, indent=1))
+    print(f"WORKER DEPLOY AUDIT · {len(scripts)} Workers · {checked} deployment(s) in {hours} h · {len(problems)} discrepancy(ies)")
+    for p in problems:
+        print("  DISCREPANCY  " + p)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv))
+    except Exception as e:  # an audit that cannot read its sources is itself an alert
+        print(f"WORKER DEPLOY AUDIT · could not complete: {e}")
+        sys.exit(2)
