@@ -63,10 +63,15 @@
    "dhash": "8f93a4f1bb3bcb9e",
    "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
    "stem": "the-creation-of-adam-1"
+  },
+  {
+   "dhash": "0e464653514d4664",
+   "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
+   "stem": "welcome-to-inch-island-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-21T08:49:34.980Z",
+  "approved_at": "2026-11-28T19:15:12.847Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T22:41:57.876Z",
   "licence_accepted_at": "2026-11-19T16:23:00.626Z",
@@ -74,7 +79,7 @@
   "permission_ref": "PA-PERM-a4p7ruywdrw",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -301,6 +306,62 @@
    "title": "The Creation Of Adam",
    "w_cm": 50,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 100,
+   "id": "wfpou83mwne",
+   "images": [
+    {
+     "alt": "Dream, surrealist landscape with figures.",
+     "aspect": 1.39852,
+     "derivatives": [
+      {
+       "file": "welcome-to-inch-island-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        429
+       ]
+      },
+      {
+       "file": "welcome-to-inch-island-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        858
+       ]
+      },
+      {
+       "file": "welcome-to-inch-island-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1430
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5292,
+      3784
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 9250,
+   "price_on_request": false,
+   "slug": "welcome-to-inch-island",
+   "title": "Welcome To Inch Island",
+   "w_cm": 140,
+   "year": 2021
   }
  ]
 }
