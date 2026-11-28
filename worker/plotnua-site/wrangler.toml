@@ -41,4 +41,4 @@ not_found_handling = "none"
 
 [env.staging.vars]
 INDEXING = "noindex"
-PLOTART_ADDRESS = "plotnua.ie"
+PLOTART_ADDRESS = "plotart.ie"
