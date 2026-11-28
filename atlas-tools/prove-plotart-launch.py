@@ -888,7 +888,7 @@ need('href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art_
 # public Studio address
 art = re.search(r'<section class="pa-sec pa-sec--deep" id="artists">.*?</section>', lgm, re.S)
 artv = re.sub(r"\s+", " ", visible_text(art.group(0))) if art else ""
-for _lg_need in ("Your art. In someone’s home.", "Imagine your work becoming part of someone’s everyday life.",
+for _lg_need in ("Your art. In someone’s space.", "Imagine your work becoming part of someone’s everyday life.",
                  "Taking part is entirely optional.", "agreed before anything proceeds.",
                  "If you’re already a PlotArt artist, you can register your interest through the Opportunities section of your Artist Studio."):
     need(_lg_need in artv, "L12 the Living Gallery artist section is not the approved wording (missing: %s)" % _lg_need)
