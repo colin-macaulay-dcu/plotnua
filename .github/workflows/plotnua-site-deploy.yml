@@ -41,6 +41,10 @@ on:
         description: 'rehearse only: make the live check fail on purpose, to prove the automatic rollback'
         type: boolean
         default: false
+      rehearse_approval:
+        description: 'rehearse only: hold a material change for approval as production would (off = staging tests run unattended)'
+        type: boolean
+        default: true
       ref:
         description: 'what to build: main (default), or a development branch dev/... to TEST on workers.dev before it is released'
         type: string
@@ -199,7 +203,7 @@ jobs:
     # security, privacy, workflows: anything outside the content-only boundaries). Routine artist publications and
     # releases he already approved in release-promote.yml never stop here. No steps touch anything; no secrets.
     needs: host
-    if: needs.host.outputs.decision == 'material' && (needs.host.outputs.host == 'worker' || inputs.mode == 'rehearse')
+    if: needs.host.outputs.decision == 'material' && (needs.host.outputs.host == 'worker' || (inputs.mode == 'rehearse' && inputs.rehearse_approval))
     runs-on: ubuntu-latest
     permissions: {}
     timeout-minutes: 5
@@ -214,7 +218,8 @@ jobs:
     if: >-
       always() && needs.host.result == 'success' &&
       (needs.host.outputs.host == 'worker' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearse')) &&
-      (needs.host.outputs.decision == 'routine' || needs.host.outputs.decision == 'approved' || needs.approval.result == 'success')
+      (needs.host.outputs.decision == 'routine' || needs.host.outputs.decision == 'approved' || needs.approval.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearse' && !inputs.rehearse_approval))
     concurrency:
       group: plotnua-site-cloudflare
       cancel-in-progress: false
@@ -245,7 +250,7 @@ jobs:
             echo "SUPERSEDED: main is now ${HEAD::12}; ${GITHUB_SHA::12} is not deployed (the newer run deploys, with its own authority check)" | tee -a "$GITHUB_STEP_SUMMARY"
           else echo "stale=false" >> "$GITHUB_OUTPUT"; fi
       - name: Material change? Re-check the founder's approval of THIS run (fail closed)
-        if: steps.fresh.outputs.stale == 'false' && needs.host.outputs.decision == 'material'
+        if: steps.fresh.outputs.stale == 'false' && needs.host.outputs.decision == 'material' && needs.approval.result == 'success'
         env:
           APPROVAL_ENV: plotnua-site-production
         run: bash atlas-tools/release/verify-founder-approval.sh "${{ github.run_id }}"

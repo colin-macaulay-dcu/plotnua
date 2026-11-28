@@ -26,7 +26,7 @@ AUTHORISED = {
     "plotnua-site": ["plotnua-site-deploy.yml"],
     "plotnua-site-staging": ["plotnua-site-deploy.yml"],
     "plotart-site": ["plotart-site-deploy.yml"],
-    "plotart-studio": ["studio-deploy.yml"],
+    "plotart-studio": ["studio-deploy.yml", "plotart-checkout-deploy.yml"],   # the checkout release also redeploys the Studio
     "plotart-checkout": ["plotart-checkout-deploy.yml"],
     "plotart-checkout-test": ["plotart-checkout-deploy.yml", "plotart-basket-test.yml", "plotart-checkout-stripe-test.yml",
                               "plotart-checkout-test-setup.yml"],
@@ -38,7 +38,10 @@ AUTHORISED = {
     "plotnua-garden-register": ["garden-register-pause.yml"],
     "plotnua-ideas": ["plotnua-ideas-deploy.yml"],
     "plotart-application-review": ["application-review-deploy.yml"],
+    "plotnua-art-space-register": ["application-review-deploy.yml"],
 }
+# Test Workers (no public traffic) may be deployed by their test workflows from development branches too
+TEST_WORKERS = {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
 NON_DEPLOYING = {"host", "check", "preview", "approval", "authority"}   # jobs that never hold the credential
 SLACK_BEFORE, SLACK_AFTER = dt.timedelta(seconds=60), dt.timedelta(seconds=180)
 
@@ -64,18 +67,18 @@ def t(s):
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def windows(workflow, since):
+def windows(workflow, since, any_branch=False):
     """(start, end, run, head_sha) for every job of the workflow on main since `since` that ran far enough to deploy."""
     out, page = [], 1
     while page <= 5:
         runs = gh(f"repos/{REPO}/actions/workflows/{workflow}/runs?branch=main&per_page=100&page={page}&created=>={since.strftime('%Y-%m-%dT%H:%M:%SZ')}")["workflow_runs"]
         for r in runs:
-            if r.get("head_branch") != "main" or r.get("path", "").rsplit("/", 1)[-1] != workflow:
+            if (r.get("head_branch") != "main" and not any_branch) or r.get("path", "").rsplit("/", 1)[-1] != workflow:
                 continue
-            for j in gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100")["jobs"]:
+            for j in gh(f"repos/{REPO}/actions/runs/{r['id']}/jobs?filter=all&per_page=100")["jobs"]:   # every attempt
                 if j.get("name") in NON_DEPLOYING:
                     continue
-                if j.get("started_at") and j.get("completed_at") and j.get("conclusion") in ("success", "failure"):
+                if j.get("started_at") and j.get("completed_at") and j.get("conclusion") in ("success", "failure", "cancelled"):
                     out.append((t(j["started_at"]), t(j["completed_at"]), r["id"], r["head_sha"], j["name"]))
         if len(runs) < 100:
             break
@@ -111,9 +114,10 @@ def main(argv):
                 continue
             hit = None
             for wf in AUTHORISED[name]:
-                if wf not in cache:
-                    cache[wf] = windows(wf, since - dt.timedelta(hours=2))
-                hit = next((w for w in cache[wf] if w[0] - SLACK_BEFORE <= when <= w[1] + SLACK_AFTER), None)
+                key = (wf, name in TEST_WORKERS)
+                if key not in cache:
+                    cache[key] = windows(wf, since - dt.timedelta(hours=2), any_branch=name in TEST_WORKERS)
+                hit = next((w for w in cache[key] if w[0] - SLACK_BEFORE <= when <= w[1] + SLACK_AFTER), None)
                 if hit:
                     break
             if not hit:
