@@ -254,8 +254,13 @@ def build(root, out, mode):
         asset_headers.append("  X-Robots-Tag: noindex, nofollow")
     with open(os.path.join(out, "_headers"), "w", encoding="utf-8") as f:
         f.write("".join(f"{rule}\n" + "\n".join(asset_headers) + "\n" for rule in ("/assets/*", "/artists/*/img/*")))
-    robots = ("User-agent: *\nDisallow: /\n" if mode == "test"
-              else "User-agent: *\nAllow: /\n\nSitemap: https://plotart.ie/sitemap.xml\n")
+    if mode == "test":
+        robots = "User-agent: *\nDisallow: /\n"
+    else:   # the explicit crawler policy (worker/plotart-site/crawler-policy.json): one '*' group, named refusals
+        pol = json.load(open(os.path.join(root, "worker/plotart-site/crawler-policy.json"), encoding="utf-8"))
+        robots = ("User-agent: *\nContent-Signal: %s\nAllow: /\n\n" % pol["content_signal"]
+                  + "".join("User-agent: %s\nDisallow: /\n\n" % ua for ua in pol["refused_training_crawlers"])
+                  + "Sitemap: https://plotart.ie/sitemap.xml\n")
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
     leftover, tracking = [], []
