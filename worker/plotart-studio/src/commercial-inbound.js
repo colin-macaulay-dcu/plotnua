@@ -6,7 +6,11 @@
                              Refused (503) unless LEAD_CAPTURE_ENABLED is "true". Records each message once.
    POST /v1/business-enquiry The Art for Hire "Request a selection" form (Phase 2). From the PlotArt website only (Origin
                              checked); refused (503) unless BUSINESS_ENQUIRIES_ENABLED is "true". Creates a lead
-                             (source: website form) and, once a mailer is approved, tells hello@ that it arrived. */
+                             (source: website form) and, once a mailer is approved, tells hello@ that it arrived.
+   POST /v1/host-register    Host Art (28 Nov 2026): the PlotNua Art Space Register Worker forwards a homeowner's hosting
+                             registration (first name, email, county, its register reference; never an address) with
+                             "Authorization: Bearer <HOST_REGISTER_TOKEN>". Refused (503) unless HOST_REGISTER_ENABLED is
+                             "true". Creates one lead per registration (interest hosting, space home). */
 import * as CM from './commercial.js';
 import { send } from './mailer.js';
 import { Bad } from './lib.js';
@@ -33,6 +37,18 @@ export async function leadCapture(req, env) {
   catch (e) { return j(e instanceof Bad ? e.status : 500, { ok: false, error: e instanceof Bad ? e.message : 'Failed' }); }
 }
 
+const HOST_KEYS = ['reference', 'first_name', 'email', 'county'];
+export async function hostRegister(req, env) {
+  if (req.method !== 'POST') return j(405, { ok: false });
+  if (env.HOST_REGISTER_ENABLED !== 'true' || !env.HOST_REGISTER_TOKEN) return j(503, { ok: false, error: 'Host registration forwarding is not switched on' });
+  if (!(await safeEqual(req.headers.get('Authorization') || '', `Bearer ${env.HOST_REGISTER_TOKEN}`))) return j(401, { ok: false });
+  const raw = await req.text();
+  if (raw.length > 4000) return j(413, { ok: false, error: 'Too large' });
+  let b; try { b = JSON.parse(raw); } catch { return j(400, { ok: false, error: 'Not JSON' }); }
+  if (!b || typeof b !== 'object' || Object.keys(b).some(k => !HOST_KEYS.includes(k))) return j(400, { ok: false, error: 'Refused' });   // never an address
+  try { return j(200, { ok: true, ...(await CM.hostRegistration(env, b)) }); }
+  catch (e) { return j(e instanceof Bad ? e.status || 400 : 500, { ok: false, error: e instanceof Bad ? e.message : 'Failed' }); }
+}
 export async function businessEnquiry(req, env, origin, { allowed, cors }) {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env, origin) });
   const reply = (s, body) => j(s, body, cors(env, origin));

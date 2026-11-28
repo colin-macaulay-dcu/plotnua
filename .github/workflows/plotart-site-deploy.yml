@@ -66,6 +66,32 @@ env:
   WORKERS_DEV: https://plotart-site.colin-a41.workers.dev
 
 jobs:
+  authority:
+    # SHADOW MODE (prepared 28 Nov 2026, founder direction: plotart.ie under the same governance as plotnua.ie). Records
+    # the decision the deploy authority WOULD take for this push (routine artist publication, founder-approved release,
+    # or material change needing approval in plotart-site-production). It holds no credential and blocks nothing until
+    # the founder separately approves making it binding.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Deploy authority (shadow)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHORITY_SITE: plotart
+        run: |
+          LIVE="${{ github.event.before }}"
+          [[ "$LIVE" =~ ^[0-9a-f]{40}$ ]] || LIVE=$(git rev-parse HEAD~1)
+          python3 atlas-tools/release/plotnua-deploy-authority.py "$LIVE" "$GITHUB_SHA" --fetch | tee "$RUNNER_TEMP/a.txt" || true
+          { echo "### plotart.ie deploy authority (shadow): $(sed -n 's/^DECISION=//p' "$RUNNER_TEMP/a.txt" | tail -1)"; echo '```'; cat "$RUNNER_TEMP/a.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   verify:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

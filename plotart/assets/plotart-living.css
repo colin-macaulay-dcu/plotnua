@@ -103,3 +103,67 @@ body.pa .pa-lg-link{ color:var(--ivory); font-size:15.5px; text-decoration:under
 body.pa .pa-lg-how, body.pa #host, body.pa .pa-lg-aah, body.pa #artists{ padding-top:clamp(56px,6.4vw,96px); padding-bottom:clamp(56px,6.4vw,96px); }
 body.pa #artists .pa-muted{ font-size:16.5px; color:var(--stone); }
 body.pa .pa-lg-promises li{ font-size:16px; }
+
+/* Host Art (founder brief 28 Nov 2026; refined 28 Nov 2026): The Living Gallery stays the brand; "Host Art" leads the page.
+   Who can host and How hosting works come first, in one section, before the artists; then becoming an Art Host and how
+   hosting differs. Tighter rhythm (about a fifth shorter) and larger supporting text; the artwork-led wall is unchanged. */
+body.pa .pa-lg-h1 .pa-lg-brand{ display:block; font-size:.42em; line-height:1.2; letter-spacing:0; margin:0 0 .35em; color:var(--stone); }
+body.pa .pa-lg-h1 .pa-lg-tag{ display:block; }
+body.pa .pa-lg-hero .pa-wrap{ padding-bottom:clamp(32px, 4vw, 56px); }
+body.pa .pa-lg-intro{ padding:clamp(48px, 5.5vw, 80px) 0 clamp(40px, 4.5vw, 64px); }
+body.pa .pa-lg-block + .pa-lg-block{ margin-top:clamp(48px, 5.5vw, 80px); }
+body.pa .pa-lg-intro .pa-sec-head, body.pa .pa-lg-diff .pa-sec-head{ margin-bottom:clamp(22px, 2.8vw, 36px); }
+body.pa .pa-lg-intro .pa-sec-head h2, body.pa .pa-lg-diff .pa-sec-head h2{ font-size:clamp(38px, 4vw, 58px); }
+body.pa .pa-lg-intro .pa-sec-head p, body.pa .pa-lg-diff .pa-sec-head p, body.pa #host .pa-sec-head p{ font-size:17.5px; line-height:1.55; max-width:46ch; color:var(--ivory); }
+body.pa #how .pa-steps{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0 clamp(24px, 3vw, 48px); border-top:0; }
+body.pa #how .pa-steps li{ display:block; padding:20px 0 0; border-top:1px solid var(--line-2); border-bottom:0; }
+body.pa #how .pa-steps li::before{ display:block; margin:0 0 12px; }
+body.pa #how .pa-steps h3{ font-size:24px; }
+body.pa #how .pa-steps p, .pa-lg-hosts p, body.pa #host .pa-tier p:last-child{ font-size:16.5px; line-height:1.6; max-width:40ch; }
+body.pa #open-artists.pa-lgg{ padding:clamp(48px, 5.5vw, 80px) 0 clamp(44px, 5vw, 72px); }
+body.pa #host, body.pa #artists{ padding:clamp(48px, 5.5vw, 80px) 0; }
+body.pa .pa-lg-diff{ padding:clamp(40px, 4.5vw, 64px) 0; }
+.pa-lg-hosts, .pa-lg-ways{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1px solid var(--line-2); }
+.pa-lg-ways{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.pa-lg-hosts li, .pa-lg-ways > div{ padding:20px clamp(20px, 2.4vw, 36px) 0; border-left:1px solid var(--line); }
+.pa-lg-hosts li:first-child, .pa-lg-ways > div:first-child{ border-left:0; padding-left:0; }
+body.pa .pa-lg-hosts h3{ font-size:clamp(26px, 2.3vw, 32px); line-height:1.1; margin:0 0 8px; }
+.pa-lg-hosts p, .pa-lg-ways dd{ margin:0; }
+.pa-lg-ways dt{ font-family:var(--serif); font-size:clamp(22px, 1.9vw, 26px); line-height:1.15; margin:0 0 8px; }
+.pa-lg-ways dt a{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+.pa-lg-ways dd{ color:var(--stone); font-size:16px; line-height:1.55; max-width:30ch; }
+.pa-lg-aah-line{ margin:clamp(28px, 3vw, 40px) 0 0; padding-top:20px; border-top:1px solid var(--line); font-size:16.5px; line-height:1.6; max-width:80ch; color:var(--stone); }
+.pa-lg-aah-line a{ color:var(--ivory); white-space:nowrap; text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+@media (max-width:720px){
+  body.pa #how .pa-steps, .pa-lg-hosts, .pa-lg-ways{ grid-template-columns:1fr; }
+  body.pa #how .pa-steps li{ padding-bottom:18px; }
+  .pa-lg-hosts li, .pa-lg-ways > div{ border-left:0; padding:16px 0; border-bottom:1px solid var(--line); }
+}
+/* Length (refined 28 Nov 2026): headline on fewer lines, the room picture at 16:9 (the painting kept whole and centred),
+   and the artists' works in square spaces (still never cropped), so the page is about a fifth shorter. */
+body.pa .pa-lg-hero .pa-wrap{ padding-top:clamp(40px, 5vw, 72px); }
+body.pa .pa-lg-h1{ font-size:clamp(48px, 6vw, 92px); max-width:none; }
+body.pa .pa-lg-hero .pa-lg-feature img{ aspect-ratio:16 / 9; object-fit:cover; object-position:50% 40%; }
+.pa-lgg .pa-afg-art{ aspect-ratio:1 / 1; }
+.pa-lgg .pa-afg-art img{ max-height:calc(100cqw - 2 * var(--p)); }
+body.pa .pa-lgg .pa-afg-head{ margin-bottom:clamp(28px, 3.5vw, 44px); }
+.pa-lgg .pa-afg-grid{ row-gap:clamp(32px, 3.5vw, 48px); }
+body.pa #artists .pa-lede{ font-size:20px; }
+body.pa .pa-lg-hero .pa-wrap{ padding-bottom:clamp(24px, 3vw, 40px); }
+body.pa .pa-lg-intro{ padding:clamp(40px, 4.5vw, 64px) 0 clamp(36px, 4vw, 56px); }
+body.pa .pa-lg-block + .pa-lg-block{ margin-top:clamp(40px, 4.5vw, 64px); }
+body.pa #open-artists.pa-lgg{ padding:clamp(40px, 4.5vw, 64px) 0; }
+body.pa #host, body.pa #artists{ padding:clamp(40px, 4.5vw, 64px) 0; }
+body.pa .pa-lg-diff{ padding:clamp(36px, 4vw, 56px) 0; }
+@media (max-width:640px){
+  .pa-lg-ways{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0 16px; }
+  .pa-lg-ways > div{ padding:14px 0; }
+  .pa-lg-hosts li{ padding:12px 0; }
+}
+@media (min-width:721px) and (max-width:1023px){ .pa-lg-ways{ grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:20px; } .pa-lg-ways > div:nth-child(3){ border-left:0; padding-left:0; } }
+@media (max-width:640px){
+  body.pa #host .pa-tier{ padding:18px 0 20px; }
+  body.pa #how .pa-steps li{ padding:14px 0 12px; }
+  body.pa #how .pa-steps li::before{ margin:0 0 6px; }
+  body.pa .pa-lg-intro .pa-sec-head, body.pa .pa-lg-diff .pa-sec-head, body.pa #host .pa-sec-head{ margin-bottom:18px; }
+}

@@ -17,11 +17,15 @@
   const fail = (f, msg) => { let b = f.querySelector('[data-err]'); if (!b) { b = document.createElement('p'); b.className = 'st-err'; b.dataset.err = ''; b.setAttribute('role', 'alert'); f.appendChild(b); } b.textContent = msg; b.hidden = false; };
   const form = f => Object.fromEntries(new FormData(f).entries());
   const SECTORS = ['hotel', 'office', 'hospitality', 'retail', 'healthcare', 'property', 'interiors', 'production', 'other'];
-  const SOURCES = { outreach_reply: 'Outreach reply', email: 'Email', phone: 'Phone', introduction: 'Introduction', website_form: 'Website form', other: 'Other' };
+  const SOURCES = { outreach_reply: 'Outreach reply', email: 'Email', phone: 'Phone', introduction: 'Introduction', website_form: 'Website form', host_register: 'Art Space Register (home)', other: 'Other' };
   const SEL = { proposed: 'Proposed', artist_asked: 'Artist asked', artist_approved: 'Artist approved', artist_declined: 'Artist declined', client_chosen: 'Chosen by the business', client_declined: 'Not chosen', withdrawn: 'Withdrawn' };
   const DOCS = { proposal: ['Proposal', ['draft', 'sent', 'accepted', 'declined', 'void']], fee_agreement: ['PlotArt fee agreement', ['draft', 'sent', 'signed', 'void']],
     hire_agreement: ['Hire agreement (artist and business)', ['draft', 'sent', 'signed', 'void']], invoice: ['Invoice', ['draft', 'issued', 'paid', 'void']], credit_note: ['Credit note', ['issued', 'void']] };
   const PL = { scheduled: 'Scheduled', active: 'On the wall', sale_notice: 'Sale notice given', sold: 'Sold', replaced: 'Replaced', ended: 'Ended', renewed: 'Renewed' };
+  const INTERESTS = ['rental', 'purchase', 'project', 'hosting', 'unsure'], SPACES = ['home', 'business', 'venue'];
+  const INTEREST_LABEL = { rental: 'Art for Hire (rental)', purchase: 'Purchase', project: 'Project', hosting: 'Art Hosting', unsure: 'Not sure yet' };
+  const SPACE_LABEL = { home: 'Home', business: 'Business', venue: 'Venue' };
+  const kind = l => l.interest === 'hosting' ? `Art Hosting · ${l.space ? SPACE_LABEL[l.space] : 'space not set'}` : (INTEREST_LABEL[l.interest] || l.interest);
   const opts = (list, cur, label = x => x) => list.map(v => `<option value="${E(v)}"${v === cur ? ' selected' : ''}>${E(label(v))}</option>`).join('');
   const pill = (t, k) => `<span class="st-pill${k ? ' st-pill--' + k : ''}">${E(t)}</span>`;
   const stageKind = s => ['won', 'placed', 'agreed'].includes(s) ? 'ok' : ['lost', 'not_now'].includes(s) ? 'bad' : ['renewal_due', 'artist_approval'].includes(s) ? 'warn' : '';
@@ -36,6 +40,7 @@
         <div class="st-kpi"><b>${t.open}</b><span>open leads</span></div>
         <div class="st-kpi"><b>${t.due}</b><span>actions due</span></div>
         <div class="st-kpi"><b>${t.approved_rental_works}</b><span>works approved for rental (aim 10–20)</span></div>
+        <div class="st-kpi"><b>${t.hosts_open.home + t.hosts_open.business + t.hosts_open.venue + t.hosts_open.unset}</b><span>open Art Host enquiries (${t.hosts_open.home} home · ${t.hosts_open.business} business · ${t.hosts_open.venue} venue${t.hosts_open.unset ? ` · ${t.hosts_open.unset} to sort` : ''})</span></div>
         <div class="st-kpi"><b>${eur(t.monthly_cents)}</b><span>monthly rent on the wall (${eur(t.plotart_monthly_cents)} PlotArt)</span></div>
         <div class="st-kpi"><b>${t.ending_soon}</b><span>placements ending within a month</span></div>
         <div class="st-kpi"><b>${eur(t.rent_due_cents)}</b><span>PlotArt fees to invoice</span></div></div></section>
@@ -47,7 +52,7 @@
     ${d.renewals.length ? `<section class="st-card"><h2 class="st-sub">Renewals to discuss</h2><ul class="cm-tl">${d.renewals.map(p => `<li><a href="#/lead/${E(p.lead_id)}">${E(p.business)}</a>: ${E(p.artwork_title)} (${E(p.artist)}) ends ${E(when(p.end_on))}</li>`).join('')}</ul></section>` : ''}
     <section class="st-card"><h2 class="st-sub">Leads</h2>
       ${d.leads.length ? `<div class="st-scroll"><table class="st-table"><thead><tr><th>Business</th><th>Stage</th><th>Next action</th><th>Works</th><th>Last activity</th></tr></thead><tbody>
-      ${d.leads.map(l => `<tr><td><a href="#/lead/${E(l.id)}"><b>${E(l.business)}</b></a><br><span class="st-muted">${E(l.contact_name || l.contact_email || '')} · ${E(SOURCES[l.source] || l.source)}</span></td>
+      ${d.leads.map(l => `<tr><td><a href="#/lead/${E(l.id)}"><b>${E(l.business)}</b></a><br><span class="st-muted">${E(l.contact_name || l.contact_email || '')} · ${E(SOURCES[l.source] || l.source)}</span><br><span class="st-muted">${E(kind(l))}</span></td>
         <td>${pill(d.stage_label[l.stage], stageKind(l.stage))}</td>
         <td>${l.next_action ? E(l.next_action) : '<span class="st-muted">—</span>'}${l.next_action_on ? `<br><span class="${l.next_action_on <= today ? 'st-err' : 'st-muted'}">${E(when(l.next_action_on))}</span>` : ''}</td>
         <td>${l.works}${l.placed ? ` · ${l.placed} placed` : ''}</td><td>${E(when(l.last_activity_at))}</td></tr>`).join('')}</tbody></table></div>`
@@ -62,7 +67,8 @@
         <label class="st-f"><span class="st-lab">Contact name</span><input class="st-in" name="contact_name" maxlength="120"></label>
         <label class="st-f"><span class="st-lab">Contact email</span><input class="st-in" name="contact_email" type="email" maxlength="200"></label>
         <label class="st-f"><span class="st-lab">Source</span><select class="st-in" name="source">${opts(Object.keys(SOURCES), 'email', k => SOURCES[k])}</select></label>
-        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(['rental', 'purchase', 'project', 'unsure'], 'unsure')}</select></label>
+        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(INTERESTS, 'unsure', k => INTEREST_LABEL[k])}</select></label>
+        <label class="st-f"><span class="st-lab">Space (Art Hosting)</span><select class="st-in" name="space"><option value="">—</option>${opts(SPACES, '', k => SPACE_LABEL[k])}</select></label>
         <div class="st-actions"><button class="st-btn st-btn--solid">Add lead</button></div></form></section>`;
     app.querySelectorAll('[data-rent]').forEach(f => f.onsubmit = async ev => { ev.preventDefault(); try { await api('POST', '/api/admin/commercial/rent-invoices', form(f)); say('Invoice recorded'); list(); } catch (e) { fail(f, e.message); } });
     app.querySelector('[data-new]').onsubmit = async ev => { ev.preventDefault(); const f = ev.target;
@@ -79,7 +85,8 @@
         <label class="st-f"><span class="st-lab">Stage</span><select class="st-in" name="stage">${opts(d.stages, l.stage, s => d.stage_label[s])}</select></label>
         <label class="st-f"><span class="st-lab">Next action</span><input class="st-in" name="next_action" maxlength="200" value="${E(l.next_action)}"></label>
         <label class="st-f"><span class="st-lab">Due</span><input class="st-in" type="date" name="next_action_on" value="${E(l.next_action_on)}"></label>
-        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(['rental', 'purchase', 'project', 'unsure'], l.interest)}</select></label>
+        <label class="st-f"><span class="st-lab">Interest</span><select class="st-in" name="interest">${opts(INTERESTS, l.interest, k => INTEREST_LABEL[k])}</select></label>
+        <label class="st-f"><span class="st-lab">Space (Art Hosting)</span><select class="st-in" name="space"><option value="">—</option>${opts(SPACES, l.space, k => SPACE_LABEL[k])}</select></label>
         <label class="st-f"><span class="st-lab">Business</span><input class="st-in" name="business" value="${E(l.business)}"></label>
         <label class="st-f"><span class="st-lab">Sector</span><select class="st-in" name="sector"><option value="">—</option>${opts(SECTORS, l.sector)}</select></label>
         <label class="st-f"><span class="st-lab">Contact</span><input class="st-in" name="contact_name" value="${E(l.contact_name)}"></label>
@@ -101,7 +108,7 @@
           <input class="st-in" name="evidence" placeholder="Artist’s answer (e.g. email 28 Nov)" maxlength="300"><button class="st-btn st-btn--small">Update</button></form></td></tr>`).join('')}
       </tbody></table></div>` : '<p class="st-muted">No works proposed yet.</p>'}
       <form data-addsel class="cm-grid"><label class="st-f" style="grid-column:span 2"><span class="st-lab">Add a work</span><select class="st-in" name="artwork_id" data-cat><option value="">Loading works…</option></select></label>
-        <label class="st-f"><span class="st-lab">Arrangement</span><select class="st-in" name="arrangement">${opts(['rental', 'purchase', 'project'], l.interest === 'purchase' ? 'purchase' : l.interest === 'project' ? 'project' : 'rental')}</select></label>
+        <label class="st-f"><span class="st-lab">Arrangement</span><select class="st-in" name="arrangement">${opts(['rental', 'purchase', 'project', 'hosting'], l.interest === 'purchase' ? 'purchase' : l.interest === 'project' ? 'project' : l.interest === 'hosting' ? 'hosting' : 'rental')}</select></label>
         <div class="st-actions"><button class="st-btn">Propose work</button></div></form></section>
 
     <section class="st-card"><h2 class="st-sub">Proposal, agreements and invoices</h2>
@@ -146,7 +153,8 @@
     app.querySelectorAll('[data-pl]').forEach(f => f.onsubmit = go((f, v) => api('PATCH', '/api/admin/commercial/placements/' + f.dataset.pl, v), 'Updated'));
     try { cat = cat || await api('GET', '/api/admin/commercial/catalogue'); } catch { cat = { works: [] }; }
     const sel = app.querySelector('[data-cat]');
-    if (sel) sel.innerHTML = '<option value="">Choose a work</option>' + cat.works.map(w => `<option value="${E(w.id)}">${E(w.artist)}: ${E(w.title)}${w.price_eur ? ` (€${w.price_eur.toLocaleString('en-IE')})` : ''}</option>`).join('');
+    const L = l, hostOk = w => !L || L.interest !== 'hosting' || (L.space === 'home' ? w.host_home : L.space ? w.host_business : false);
+    if (sel) sel.innerHTML = (L && L.interest === 'hosting' ? `<option value="">${L.space ? 'Choose a work (artists who chose Art Hosting ' + (L.space === 'home' ? 'at home' : 'in businesses and venues') + ')' : 'Set the space (home, business or venue) first'}</option>` : '<option value="">Choose a work</option>') + cat.works.filter(hostOk).map(w => `<option value="${E(w.id)}">${E(w.artist)}: ${E(w.title)}${w.price_eur ? ` (€${w.price_eur.toLocaleString('en-IE')})` : ''}</option>`).join('');
   }
 
   const route = () => { const m = /^#\/lead\/(cl[0-9a-z]+)$/.exec(location.hash); m ? lead(m[1]) : list(); window.scrollTo(0, 0); };

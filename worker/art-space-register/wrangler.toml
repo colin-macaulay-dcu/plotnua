@@ -26,6 +26,7 @@ EXTRA_ORIGINS   = "https://plotart.ie"   # domain migration R1, test go-live: pr
 # DRAFT — governance/PRIVACY-VERSION-2026-10-PHASE2-V4-DRAFT.md. It must be
 # approved AND published on plotnua.ie before writes are ever enabled.
 PRIVACY_VERSION = "2026-10-PHASE2-V5"
+STUDIO_HOST_FORWARD = "false"   # Host Art (28 Nov 2026): send new home registrations to PlotArt Studio → Commercial; OFF until the founder approves (with STUDIO_HOST_URL and the secret STUDIO_HOST_TOKEN)
 
 # ---------------------------------------------------------------------------
 # ARTIST REGISTER (PlotArt) · OPEN. Founder approval to BUILD: 14 Oct 2026;

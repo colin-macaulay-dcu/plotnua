@@ -202,6 +202,26 @@ check('S5 wrangler: EMAIL_ENABLED "false"; WRITES_ENABLED exactly "true" or "fal
 check('S6 no secret, token or base id in wrangler.toml', !/pat[A-Za-z0-9]{10}|app[A-Za-z0-9]{14}/.test(toml));
 check('S7 worker name is its own', /name = "plotnua-art-space-register"/.test(toml));
 
+/* ---- Host Art (28 Nov 2026): forwarding a NEW home registration to PlotArt Studio → Commercial ---- */
+existing = false; failWith = 0; recent = 0;
+r = await run(ON, req(R, good({ host_note: 'Big hall wall', space: T.V && T.V.space ? T.V.space[0] : undefined })));
+check('H1 forwarding is off by default: a registration makes no call outside Airtable', r.s === 200 && calls.every(c => c.url.startsWith('https://api.airtable.com/')), JSON.stringify(calls.map(c => c.url)));
+const FWD = { ...ON, STUDIO_HOST_FORWARD: 'true', STUDIO_HOST_URL: 'https://studio.example/v1/host-register', STUDIO_HOST_TOKEN: 'tok-test' };
+r = await run(FWD, req(R, good({ host_note: 'Big hall wall' })));
+const fw = calls.filter(c => c.url === FWD.STUDIO_HOST_URL);
+check('H2 switched on, a new registration sends Studio only first name, email, county and the register id (no note, address or answers), with the token',
+  r.s === 200 && fw.length === 1 && fw[0].auth === 'Bearer tok-test' && JSON.stringify(Object.keys(fw[0].body).sort()) === JSON.stringify(['county', 'email', 'first_name', 'reference']), JSON.stringify(fw));
+existing = true;
+r = await run(FWD, req(R, good()));
+check('H3 a repeat address sends nothing to Studio (and reveals nothing)', r.s === 200 && calls.every(c => c.url !== FWD.STUDIO_HOST_URL));
+existing = false;
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init) => String(url) === FWD.STUDIO_HOST_URL ? (() => { throw new Error('down'); })() : realFetch(url, init);
+r = await run(FWD, req(R, good()));
+globalThis.fetch = realFetch;
+check('H4 if Studio is unreachable the registration still succeeds', r.s === 200 && r.j && r.j.state === 'received', JSON.stringify(r.j));
+check('H5 production configuration keeps forwarding off', /STUDIO_HOST_FORWARD = "false"/.test(toml));
+
 console.log(out.join('\n'));
 console.log('\n  ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

@@ -265,6 +265,21 @@ function unknownKeyIn(body) {
 }
 
 /* ------------------------------------------------------------ the handler -- */
+/* Host Art (founder decision 28 Nov 2026): homeowner, business and venue hosting enquiries are managed in one place,
+   PlotArt Studio → Commercial. A NEW home registration is also sent there as an Art Hosting lead (space: home) with only
+   its first name, email, county and this register's record id: never the address, Property Check answers or notes.
+   SHIPPED OFF: needs STUDIO_HOST_FORWARD = "true", STUDIO_HOST_URL and the secret STUDIO_HOST_TOKEN, set only once the
+   founder approves (with the privacy wording). It can never stop or delay a registration: any failure is ignored, and
+   the register stays the record of the registration itself. */
+async function forwardToStudio(env, lead) {
+  if (env.STUDIO_HOST_FORWARD !== 'true' || !env.STUDIO_HOST_URL || !env.STUDIO_HOST_TOKEN) return false;
+  try {
+    const r = await fetch(env.STUDIO_HOST_URL, { method: 'POST', signal: AbortSignal.timeout(4000),
+      headers: { authorization: 'Bearer ' + env.STUDIO_HOST_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify(lead) });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
 async function handleHost(env, body, now, cors) {
   if (!CONSENT_TEXT) return NOT_OPEN(cors);
 
@@ -327,6 +342,7 @@ async function handleHost(env, body, now, cors) {
           at: utcStamp(now), actor: 'system', reason: 'submission_accepted'
         });
       }
+      if (recId) await forwardToStudio(env, { reference: recId, first_name, email, county });
       await atCreate(env, T_CONSENT, {
         email_hash: await sha256Hex(emailKey),
         privacy_version: env.PRIVACY_VERSION,

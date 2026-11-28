@@ -636,12 +636,12 @@ if os.path.exists(smp):
 # straight after Discover PlotArt and be exactly the shell's (checked below, with its current link).
 # Mobile Gallery is its own pill again, straight after the Galleries menu and before Living Gallery and Art for Hire, the order
 # of the homepage's Beyond the Gallery tiles (founder decisions, 25 Nov 2026).
-NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "Living Gallery", "PlotNua ↗"]
+NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "Host Art", "PlotNua ↗"]   # Host Art: the Living Gallery page (founder brief 28 Nov 2026)
 if HIRE_ON:
     NAV_WANT.insert(3, "Art for Hire")                                                    # the fourth gallery tab (3B-6)
 if SERVICES_ON:
     NAV_WANT.insert(len(NAV_WANT) - 1, "Services")                                        # Art Services & Providers (19 Nov 2026)
-NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": "Living Gallery", "founding-25.html": None, "invitation.html": None, "about.html": None,
+NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": "Host Art", "founding-25.html": None, "invitation.html": None, "about.html": None,
                "mobile-gallery/index.html": "Mobile Gallery", "mobile-gallery/gallery.html": "Mobile Gallery", "spaces/index.html": None, "being/index.html": None}
 # the page each Galleries menu link is current on (the menu itself is then marked as the current section)
 DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being"}
@@ -822,8 +822,16 @@ for _d, _, _fs in os.walk(PA):
                 _nv = _navm.group(1) if _navm else ""
                 need(_t.count("data-pa-dd") == 1 and 'data-pa-track="nav_virtual_gallery' not in _t
                      and len(re.findall(r'data-pa-track="nav_mobile_gallery"', _nv)) == 1
-                     and re.search(r'</details><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_living_gallery">Living Gallery</a>', _nv) is not None,
+                     and re.search(r'</details><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_living_gallery">Host Art</a>', _nv) is not None,
                      "L21 %s must carry exactly one Galleries menu (three galleries), no Artists’ Gallery pill, and the Mobile Gallery pill straight after the Galleries menu, before Living Gallery" % os.path.relpath(os.path.join(_d, _f), PA))
+# Host Art terminology (founder decision 28 Nov 2026): no page may carry the former Living Gallery navigation, footer or
+# artist-pill labels (the addresses and tracking ids are unchanged; only the words).
+_HOLD = re.compile("|".join(SHELL.HOST_ART_OLD))
+for _d, _, _fs in os.walk(PA):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _t = open(os.path.join(_d, _f), encoding="utf-8").read()
+            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label instead of the Host Art terms" % os.path.relpath(os.path.join(_d, _f), PA))
 # Beyond the Gallery (founder brief 25 Nov 2026): straight after the three galleries, the Mobile Gallery, Living Gallery and Art
 # for Hire, in that order, each with a picture, a status, a short text and one link to its own page. Every picture is the
 # founder's painting in a disclosed illustration; no gallery is named or implied to take part, and nothing claims a live service.
@@ -888,7 +896,7 @@ need('href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art_
 # public Studio address
 art = re.search(r'<section class="pa-sec pa-sec--deep" id="artists">.*?</section>', lgm, re.S)
 artv = re.sub(r"\s+", " ", visible_text(art.group(0))) if art else ""
-for _lg_need in ("Your art. In someone’s home.", "Imagine your work becoming part of someone’s everyday life.",
+for _lg_need in ("Your art. In someone’s space.", "Imagine your work becoming part of someone’s everyday life.",
                  "Taking part is entirely optional.", "agreed before anything proceeds.",
                  "If you’re already a PlotArt artist, you can register your interest through the Opportunities section of your Artist Studio."):
     need(_lg_need in artv, "L12 the Living Gallery artist section is not the approved wording (missing: %s)" % _lg_need)

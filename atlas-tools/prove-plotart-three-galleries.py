@@ -9,6 +9,7 @@ Galleries menu patch (plotart-galleries-nav.py) and the gallery builder (build-p
 A guard that cannot fail proves nothing."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +48,8 @@ def check(name, ok, detail=""):
     results.append((name, ok, detail))
 
 
+# the homepage availability count, as published (it moves with every content release: 114 → 115 on 28 Nov 2026)
+_AVAIL = int(re.search(r">(\d+) original works by 18 artists, from €100 ", open(os.path.join(ROOT, "plotart", "index.html"), encoding="utf-8").read()).group(1))
 FAULTS = [
     ("F1 an image on the Spaces entrance", "index.html", 'data-pa-placeholder="spaces"', 'data-pa-placeholder="spaces"><img src="assets/hero/founder-01-abstract.webp" alt="x"', "L21 the spaces entrance shows an image but no authorised entrance artwork"),
     ("F2 'Gallery open' on the Being entrance", "index.html", '<p class="pa-gx-status">In preparation</p><h2>Being.</h2>', '<p class="pa-gx-status">Gallery open</p><h2>Being.</h2>', "L21 the being entrance"),
@@ -57,7 +60,7 @@ FAULTS = [
     ("F7 the gallery tabs removed from Contemporary", "gallery/index.html", '<nav class="pa-gtabs"', '<nav class="pa-gtabs-gone"', "L21 gallery/index.html must carry the gallery tabs"),
     ("F8 the Contemporary heading reverted", "gallery/index.html", 'id="vgH">Contemporary.</h1>', 'id="vgH">Contemporary Art.</h1>', "L21 gallery/index.html must open with the shared heading block"),
     ("F9 an extra label under the homepage heading", "index.html", "A new home for Irish art.</h1>", "A new home for Irish art.</h1><p>Three curated galleries</p>", "L6 the homepage heading must be exactly"),
-    ("F10 'Real art. Real homes.' restored", "index.html", "<h3>Living Gallery</h3>", "<h3>Real art. Real homes.</h3>", "L21 the homepage must present the Living Gallery"),
+    ("F10 'Real art. Real homes.' restored", "index.html", "<h3>The Living Gallery</h3>", "<h3>Real art. Real homes.</h3>", "L21 the homepage must present the Living Gallery"),
     ("F11 Art for Hire enquiries wording removed", "index.html", " Hire enquiries are not yet open.</p>", "</p>", "L21 the homepage must say Art for Hire enquiries are not yet open"),
     ("F12 an Artists' Gallery pill back on an artwork page", "artists/carolyn-walsh/coastal-series-8.html", 'data-pa-track="nav_mobile_gallery">Mobile Gallery</a>',
      'data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="../../gallery/" data-pa-track="nav_virtual_gallery">Artists’ Gallery</a>', "L21 artists/carolyn-walsh/coastal-series-8.html must carry exactly one Galleries menu"),
@@ -87,19 +90,22 @@ FAULTS = [
     ("F38 the gallery heading style removed", "assets/plotart-galleries.css", ".pa-gt .pa-gt-tag{", ".pa-gt-tag-old{", "L21 the gallery heading block (pa-gt) must be styled once"),
     # Mobile Gallery restored (25 Nov 2026): its own pill straight after the Galleries menu, before Living Gallery
     ("F39 the Mobile Gallery pill removed from a page", "about.html", '<a class="pa-pill" href="mobile-gallery/" data-pa-track="nav_mobile_gallery">Mobile Gallery</a>', '', "L21 about.html must carry exactly one Galleries menu"),
-    ("F40 the Mobile Gallery pill moved after Living Gallery", "join.html", '<a class="pa-pill" href="mobile-gallery/" data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="living-gallery.html" data-pa-track="nav_living_gallery">Living Gallery</a>',
-     '<a class="pa-pill" href="living-gallery.html" data-pa-track="nav_living_gallery">Living Gallery</a><a class="pa-pill" href="mobile-gallery/" data-pa-track="nav_mobile_gallery">Mobile Gallery</a>', "L21 join.html must carry exactly one Galleries menu"),
+    ("F40 the Mobile Gallery pill moved after Living Gallery", "join.html", '<a class="pa-pill" href="mobile-gallery/" data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="living-gallery.html" data-pa-track="nav_living_gallery">Host Art</a>',
+     '<a class="pa-pill" href="living-gallery.html" data-pa-track="nav_living_gallery">Host Art</a><a class="pa-pill" href="mobile-gallery/" data-pa-track="nav_mobile_gallery">Mobile Gallery</a>', "L21 join.html must carry exactly one Galleries menu"),
     ("F41 the homepage claims Mobile Gallery appointments are available", "index.html", " so appointments can’t yet be arranged through PlotArt.", " and appointments are available now.", "L21 Beyond the Gallery must keep the Mobile Gallery and Living Gallery status sentences"),
     ("F42 Beyond the Gallery heading changed", "index.html", '<h2 id="beyondH">Beyond the Gallery.</h2>', '<h2 id="beyondH">Experiences.</h2>', "L21 the homepage must carry 'Beyond the Gallery.'"),
     ("F43 a prospective gallery named as taking part", "index.html", "We’re inviting galleries to join,", "With Artworld and The Doorway Gallery taking part,", "L21 Beyond the Gallery must not name a prospective gallery"),
     ("F44 an artist's artwork on a Beyond tile", "index.html", 'src="assets/living/plotart-living-gallery-colin-macaulay-artwork.webp" width="1564"', 'src="artists/carolyn-walsh/img/coastal-series-8-1-600.webp" width="1564"', "L21 the living-gallery tile may show only its declared illustration"),
     ("F45 the illustration label removed from the Mobile Gallery tile", "index.html", '<span class="pa-chip pa-chip--illus">AI-generated illustration</span> Painting by Colin MacAulay, PlotArt’s founder. Not from', '<span class="pa-chip">Photograph</span> Painting by Colin MacAulay, PlotArt’s founder. Not from', "L21 the mobile-gallery tile's picture must carry its illustration label"),
+    # Host Art (28 Nov 2026): the former labels can't come back through a later publication
+    ("F56 a published page brings back the former footer label", "about.html", 'living-gallery.html">The Living Gallery</a></li>', 'living-gallery.html">Living Gallery</a></li>', "L21 about.html carries a former Living Gallery label"),
+    ("F57 an artist page brings back the former opportunity pill", "artists/carolyn-walsh/index.html", 'artist_opportunity_link">Art Hosting</a>', 'artist_opportunity_link">Living Gallery</a>', "L21 artists/carolyn-walsh/index.html carries a former Living Gallery label"),
     ("F46 the tiles reordered", "index.html", 'data-pa-beyond="mobile-gallery"', 'data-pa-beyond="mobile-gallery-x"', "L21 Beyond the Gallery must show Mobile Gallery, Living Gallery and Art for Hire, in that order"),
     ("F47 Beyond the Gallery not straight after the three galleries", "index.html", "<!-- pa-galleries:end -->\n", "<!-- pa-galleries:end -->\n<p>x</p>\n", "L21 the homepage must carry 'Beyond the Gallery.' straight after the three galleries"),
     ("F48 'Not offered for hire' dropped from the Art for Hire picture", "index.html", "PlotArt’s founder. Not offered for hire.", "PlotArt’s founder.", "L21 the Art for Hire picture must say"),
     ("F14 a Galleries menu link changed on the homepage", "index.html", 'href="being/" data-pa-track="nav_gallery_being">Being<span', 'href="being/" data-pa-track="nav_gallery_being">Beings<span', "L11 index.html must carry the one Galleries menu"),
     # the homepage availability line (Commercial Conversion Sprint 1, 26 Nov 2026): guard L22 recomputes it independently
-    ("F49 an availability figure inflated", "index.html", ">114 original works by 18 artists, from €100 ", ">150 original works by 18 artists, from €100 ", "L22 the availability line must read"),
+    ("F49 an availability figure inflated", "index.html", ">%d original works by 18 artists, from €100 " % _AVAIL, ">%d original works by 18 artists, from €100 " % (_AVAIL + 36), "L22 the availability line must read"),
     ("F50 a lower starting price than the published data holds", "index.html", "by 18 artists, from €100 ", "by 18 artists, from €50 ", "L22 the availability line must read"),
     ("F51 the line claims the artists are Irish", "index.html", "by 18 artists, from €100 ", "by 18 Irish artists, from €100 ", "L22 the availability line claims more than the published data shows"),
     ("F52 the line claims online purchase", "index.html", "Browse available artworks<", "Buy online<", "L22 the availability line claims more than the published data shows"),
