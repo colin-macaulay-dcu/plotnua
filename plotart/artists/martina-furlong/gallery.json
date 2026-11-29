@@ -30,7 +30,7 @@
   "practice": "Painter",
   "slug": "martina-furlong",
   "statement": null,
-  "website": "https://www.martinafurlong.com/"
+  "website": "https://www.google.com/url?q=http://martinafurlong.com&source=gmail&ust=1796042422867000&sa=E"
  },
  "provenance_sources": [
   {
@@ -55,7 +55,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-29T09:59:02.247Z",
+  "approved_at": "2026-11-29T18:06:55.467Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-29T09:59:02.247Z",
   "licence_accepted_at": "2026-11-29T09:18:39.975Z",
@@ -63,7 +63,7 @@
   "permission_ref": "PA-PERM-a01dpqtlq1x",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
