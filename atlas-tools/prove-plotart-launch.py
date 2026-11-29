@@ -662,7 +662,11 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
         s = open(p, encoding="utf-8").read()
         head = re.search(r'<header class="pa-head[^"]*">.*?</header>', s, re.S)
         _depth = name.count("/")
-        _want = SHELL.std_header("../" * _depth, "../" * (_depth + 1), CHROME.current_for(name), HIRE_ON)
+        try:
+            _want = SHELL.std_header("../" * _depth, "../" * (_depth + 1), CHROME.current_for(name), HIRE_ON)
+        except ValueError as _e:          # a gallery state the shell refuses (L21 reports it)
+            _want = None
+            need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
         need(_labels == ["Contemporary", "Spaces", "Being", "Host Art"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
@@ -715,13 +719,18 @@ for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
     need(("<h2>%s.</h2>" % _g["title"]) in _t and ("<p>%s</p>" % html.escape(_g["text"], quote=True)) in _t,
          "L21 the %s panel must read '%s.' with its approved tagline" % (_k, _g["title"]))
-_equal = all(SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k) for _k in GX.HREF)
+def _gstate(_k):
+    try:
+        return SHELL.gallery_state(_k)
+    except ValueError:
+        return None                        # refused above (L21 Spaces and Being must stay in_preparation)
+_equal = all(_gstate(_k) == "open" and GX.opening_work(SITE, _k) for _k in GX.HREF)
 need((' class="pa-gx-panels is-equal"' in home) == _equal, "L21 the three gallery panels must be equal exactly when every gallery is open with its opening")
 for _k, _t in _tiles:
     _imgs = re.findall(r"<img\b[^>]*>", _t)
     _tv = visible_text(_t)
     _links = re.findall(r'href="([^"]+)"', _t)
-    if SHELL.gallery_state(_k) == "open":
+    if _gstate(_k) == "open":
         _w = GX.opening_work(SITE, _k)
         need(_w is not None and len(_imgs) == 1 and ('src="%s"' % _w[0]) in _imgs[0] and _links == [GX.HREF[_k]] and "In preparation" not in _tv,
              "L21 the %s panel must show the first work of its curated opening and enter %s" % (_k, GX.HREF[_k]))
@@ -1272,7 +1281,10 @@ need(bool(_la) and _mod.count("googletagmanager.com") == 1 and "googletagmanager
 _l24 = []
 for _rel in CHROME.pages(SITE):
     _t = open(os.path.join(PA, _rel), encoding="utf-8").read()
-    _std = CHROME.standard(_rel, _t)
+    try:
+        _std = CHROME.standard(_rel, _t)
+    except ValueError as _e:              # a gallery state the shell refuses (L21 reports it); the page cannot be the standard
+        _std = ""
     if _std is not None and _std != _t:
         _l24.append(_rel)
     need('class="pa-pills' not in _t and "data-pa-dd" not in _t and 'class="pa-gtabs"' not in _t and "pa-vg2-close" not in _t,
