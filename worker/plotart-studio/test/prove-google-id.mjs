@@ -19,7 +19,7 @@ const v = (t, o = {}) => verifyGoogleIdToken(t, { aud: AUD, email: EMAIL, now, f
 check('G1 a genuine identity token for the founder and this Apps Script is accepted', !!(await v(await jwt(good))));
 check('G2 a token signed by any other key is refused', !(await v(await jwt(good, { key: other.privateKey }))));
 check('G3 a token for another app (audience) is refused', !(await v(await jwt({ ...good, aud: 'someone-else.apps.googleusercontent.com' }))));
-check('G4 another Google account, or an unverified email, is refused', !(await v(await jwt({ ...good, email: 'someone@gmail.com' }))) && !(await v(await jwt({ ...good, email_verified: false }))));
+check('G4 another Google account, or an unverified email, is refused', !(await v(await jwt({ ...good, email: 'someone@example.org' }))) && !(await v(await jwt({ ...good, email_verified: false }))));
 check('G5 an expired token is refused', !(await v(await jwt({ ...good, iat: now - 7200, exp: now - 3600 }))));
 check('G6 a token not issued by Google is refused', !(await v(await jwt({ ...good, iss: 'https://evil.example' }))));
 check('G7 an unknown key id or a non-RS256 token is refused', !(await v(await jwt(good, { kid: 'nope' }))) && !(await v(await jwt(good, { alg: 'HS256' }))));
