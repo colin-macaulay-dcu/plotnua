@@ -32,6 +32,11 @@ on:
         required: true
         type: boolean
         default: true
+      founder_approval:
+        description: "Always wait for the founder's approval, even for a routine change (can only make the route stricter)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,10 +87,12 @@ jobs:
         env:
           STUDIO_LIVE_COMMIT: ${{ steps.live.outputs.commit }}
           COMMIT: ${{ inputs.commit }}
+          FORCE_FOUNDER: ${{ inputs.founder_approval }}
         run: |
           LIVE="${STUDIO_LIVE_COMMIT:-$(sed -n 's/^BASELINE=\([0-9a-f]\{40\}\).*/\1/p' atlas-tools/release/studio/guard.sh)}"
           E="studio-production."; A=false
-          if CLS=$(python3 atlas-tools/release/risk-classify.py "$LIVE" "$COMMIT" "$STUDIO_SCOPE" 2>&1); then E="$AUTO_ENV"; A=true; fi
+          if [ "$FORCE_FOUNDER" != true ] && CLS=$(python3 atlas-tools/release/risk-classify.py "$LIVE" "$COMMIT" "$STUDIO_SCOPE" 2>&1); then E="$AUTO_ENV"; A=true; fi
+          [ "$FORCE_FOUNDER" != true ] || CLS="founder approval requested for this run"
           echo "environment=$E" >> "$GITHUB_OUTPUT"; echo "auto=$A" >> "$GITHUB_OUTPUT"
           { echo "### Approval route"; echo "- Environment: \`$E\` ($([ $A = true ] && echo 'routine: no approval' || echo 'founder approval'))"
             echo "$CLS" | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
@@ -169,7 +176,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 "$RUNNER_TEMP/trusted/atlas-tools/release/studio/cf-token-scope.py" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail   # fix 29 Nov 2026: without it the tee hid a failed scope check and the job went on
+          python3 "$RUNNER_TEMP/trusted/atlas-tools/release/studio/cf-token-scope.py" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Production configuration (identifiers from the environment, never printed)
         env:
           STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}

@@ -35,9 +35,12 @@ J = sd["jobs"]
 ok("studio-deploy check runs only on main", J["check"].get("if") == "github.ref == 'refs/heads/main'")
 ok("deploy's environment comes only from check (main's classifier)", J["deploy"]["environment"] == "${{ needs.check.outputs.environment }}")
 route = next(s for s in J["check"]["steps"] if s.get("id") == "route")["run"]
-ok("check routes to the auto environment only when risk-classify.py exits 0, else to the founder", 'E="studio-production."; A=false' in route and re.search(r'if CLS=\$\(python3 atlas-tools/release/risk-classify\.py [^\n]*\); then E="\$AUTO_ENV"; A=true; fi', route) is not None)
+ok("check routes to the auto environment only when risk-classify.py exits 0, else to the founder", 'E="studio-production."; A=false' in route and re.search(r'if \[ "\$FORCE_FOUNDER" != true \] && CLS=\$\(python3 atlas-tools/release/risk-classify\.py [^\n]*\); then E="\$AUTO_ENV"; A=true; fi', route) is not None)
 ok("check uses main's checkout (no ref: the dispatched main), the deploy job re-classifies with main's copy", "ref" not in (J["check"]["steps"][0].get("with") or {}) and "git archive origin/main atlas-tools/release/risk-classify.py" in txt)
 ok("the auto deploy verifies the token's scope before deploying", txt.index("cf-token-scope.py\" | tee") < txt.index("- name: Deploy the Worker"))
+_sc = next(st for st in J["deploy"]["steps"] if "cf-token-scope.py\" | tee" in str(st.get("run", "")))["run"]
+ok("a failed scope check stops the deploy job (pipefail before the tee; fix 29 Nov 2026)", "set -o pipefail" in _sc.split("cf-token-scope.py")[0])
+ok("the founder can always require approval for a run (stricter only)", 'if [ "$FORCE_FOUNDER" != true ] && CLS=' in route)
 ok("rollback runs when the routine production check fails, and marks the run failed",
    "needs.order-after.result != 'success'" in J["rollback"]["if"] and J["rollback"]["steps"][-1]["run"].strip() == "exit 1")
 ok("pipeline credentials for the auto route live in release-automation, not in the deploy environment",
