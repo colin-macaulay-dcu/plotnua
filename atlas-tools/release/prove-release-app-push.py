@@ -15,7 +15,8 @@ its release/auto/ branch with the "PlotNua Release" App token, and nothing may d
   A7  "Release to production" not leaving the self-promoting publishers' branches (and their rollbacks) to them
   A8  the App key referenced anywhere outside those environment-scoped jobs
   A12 the freshness canceller (release-freshness.yml, job stale): the only job allowed actions: write, and only to run
-      refresh-stale-candidates.sh --cancel, with no secret, no App token and no push (27 Nov 2026)
+      refresh-stale-candidates.sh --cancel (and, freshness v2 29 Nov 2026, --after-promote "$RUN_ID"), with no secret,
+      no App token and no push (27 Nov 2026)
   A11 promote.sh pushing main or a prod/ tag other than as the App, in one atomic push (Stage 2, 21 Nov 2026)
 
   python3 atlas-tools/release/prove-release-app-push.py [--self-test]
@@ -203,9 +204,9 @@ def check(workflows, texts, tools):
     if rf is not None:
         sj = (rf.get("jobs") or {}).get("stale") or {}
         runs = [str(x.get("run", "")) for x in (sj.get("steps") or []) if x.get("run")]
-        if (sj.get("permissions") or {}).get("actions") != "write" or runs != ["bash atlas-tools/release/refresh-stale-candidates.sh --cancel"] \
+        if (sj.get("permissions") or {}).get("actions") != "write" or runs not in A12_STALE_RUNS \
                 or "secrets." in json.dumps(sj) or sj.get("environment") or any(x.get("id") == "app" for x in (sj.get("steps") or [])):
-            errs.append("A12 release-freshness.yml/stale must only run refresh-stale-candidates.sh --cancel, with actions: write and no secret or App token")
+            errs.append("A12 release-freshness.yml/stale must only run refresh-stale-candidates.sh --cancel (and, freshness v2, --after-promote \"$RUN_ID\"), with actions: write and no secret or App token")
         for jn, jj in (rf.get("jobs") or {}).items():
             if jn != "stale" and (jj.get("permissions") or {}).get("actions") == "write":
                 errs.append("A12 release-freshness.yml/%s must not hold actions: write" % jn)
@@ -220,6 +221,13 @@ def check(workflows, texts, tools):
         if "RELEASE_APP_KEY" in t and os.path.basename(path) not in allowed:
             errs.append("A8 %s references the release App key" % os.path.relpath(path, ROOT))
     return errs
+
+
+# A12: the stale job's exact commands. Freshness v2 (founder approval 29 Nov 2026) adds the second step, which also only
+# reads runs and lists a stale candidate: no secret, no App token, no push.
+A12_STALE_RUNS = (["bash atlas-tools/release/refresh-stale-candidates.sh --cancel"],
+                  ["bash atlas-tools/release/refresh-stale-candidates.sh --cancel",
+                   'bash atlas-tools/release/refresh-stale-candidates.sh --after-promote "$RUN_ID"'])
 
 
 def gather():
@@ -279,6 +287,8 @@ def self_test():
     case("a third unapproved release job added", lambda w,t,tl: w["release-promote.yml"]["jobs"].__setitem__("promote-fast", {"runs-on": "ubuntu-latest", "steps": []}), "A10")
     case("freshness canceller given the App key", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"].append({"id": "app", "uses": PIN}), "A12")
     case("freshness canceller runs more than the cancel", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"].append({"run": "gh workflow run x"}), "A12")
+    case("freshness canceller runs the refresher (v2 allows only --cancel and --after-promote)", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"][-1].__setitem__("run", "bash atlas-tools/release/refresh-stale-candidates.sh --refresh x"), "A12")
+    case("freshness canceller after-promote step given a secret", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"][-1].setdefault("env", {}).__setitem__("T", "${{ secrets.RELEASE_APP_KEY }}"), "A12")
     case("freshness refresh given actions: write", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["refresh"]["permissions"].__setitem__("actions", "write"), "A4")
     case("freshness refresh without the release-automation environment", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["refresh"].__setitem__("environment", "x"), "A1")
     case("refresh script pushes main", lambda w,t,tl: tl.__setitem__(os.path.join(REL, "refresh-stale-candidates.sh"), tl[os.path.join(REL, "refresh-stale-candidates.sh")] + "\ngit push origin HEAD:refs/heads/main\n"), "A12")
