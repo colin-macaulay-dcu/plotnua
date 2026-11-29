@@ -1037,6 +1037,8 @@ html.pa-lb-on{ overflow:hidden; }
   .pa-head--std .pa-wrap{ min-height:64px; padding-top:4px; padding-bottom:4px; }
   .pa-head--std .pa-logo{ height:56px; }
   .pa-head--std{ --pn-sm-top:72px; }
+  .pa-head--std a.pa-ig{ margin-left:auto; }
+  .pa-head--std .pa-ig + .pn-sm{ margin-left:6px; }
 }
 .pa-foot--std{ padding:56px 0 36px; }
 .pa-foot--std .pa-wrap{ grid-template-columns:1.3fr repeat(5, 1fr); gap:28px; }
@@ -1047,6 +1049,13 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 :where(body.pa) .pa-foot--std a{ color:var(--stone); font-size:15px; }
 :where(body.pa) .pa-foot--std a:hover{ color:var(--ivory); }
 .pa-foot--std .pa-foot-brand a{ font-size:inherit; text-decoration:underline; }
+/* PlotArt Instagram (29 Nov 2026): quiet monochrome icon in the header on every width; secondary text link in the footer */
+:where(body.pa) .pa-head--std a.pa-ig{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:999px; color:var(--stone); text-decoration:none; }
+:where(body.pa) .pa-head--std a.pa-ig:hover, :where(body.pa) .pa-head--std a.pa-ig:focus-visible{ color:var(--ivory); background:rgba(242,235,224,.06); }
+@media (min-width:721px){ .pa-head--std .pa-util + a.pa-ig{ margin-left:calc(8px - clamp(20px, 3vw, 44px)); } }
+.pa-foot--std .pa-foot-brand .pa-foot-social{ margin-top:16px; }
+:where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a{ display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--stone); font-size:14.5px; }
+:where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a:hover, :where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a:focus-visible{ color:var(--ivory); }
 @media (max-width:1100px){ .pa-foot--std .pa-wrap{ grid-template-columns:repeat(3, 1fr); } .pa-foot--std .pa-foot-brand{ grid-column:1 / -1; } }
 @media (max-width:600px){ .pa-foot--std .pa-wrap{ grid-template-columns:1fr 1fr; gap:28px 20px; } :where(body.pa) .pa-foot--std a{ display:inline-block; padding:3px 0; } }
 .pa-textlink{ color:var(--ivory); text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px; font-size:15px; }
