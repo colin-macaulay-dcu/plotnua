@@ -368,7 +368,10 @@ home = open(os.path.join(PA, "index.html"), encoding="utf-8").read() if os.path.
 # entrance artwork of a gallery in preparation); no founder painting, illustration, campaign or interior is shown.
 _open_w = GX.opening_work(SITE, "contemporary")
 _home_imgs = [i for i in re.findall(r"<img\b[^>]*>", home) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
-need(_open_w is not None and len(_home_imgs) == 1 + GX_ART_COUNT and ('src="%s"' % _open_w[0]) in _home_imgs[0]
+# Phase E (29 Nov 2026): an OPEN Spaces or Being panel adds exactly one image, the first work of its own curated opening (L21)
+_open_more = [GX.opening_work(SITE, _k) for _k in ("spaces", "being") if SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k)]
+need(_open_w is not None and len(_home_imgs) == 1 + GX_ART_COUNT + len(_open_more) and ('src="%s"' % _open_w[0]) in _home_imgs[0]
+     and all(any(('src="%s"' % _w[0]) in _i for _i in _home_imgs[1:]) for _w in _open_more)
      and not any(x in home for x in HERO_IMAGES | CAMPAIGN_IMAGES | {LG_IMAGE, "mg-hero-colin-macaulay", "dfb125ba9dd7cd87"}),
      "L6 the homepage's only artwork must be the first work of the Contemporary gallery's curated opening (design standard, 29 Nov 2026)")
 need("pa-home-featured" not in home and "pa-home-feat" not in home and "plotart-home.css" not in home and "data-pa-home-item" not in home
@@ -763,10 +766,28 @@ _gx_css = open(os.path.join(PA, "assets", "plotart-galleries.css"), encoding="ut
 _pa_css = open(os.path.join(PA, "assets", "plotart.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart.css")) else ""
 need("object-fit:cover" not in _gx_css.replace(" ", "") and re.search(r"\.pa-gxp-art img\{[^}]*object-fit:contain", _pa_css) is not None,
      "L21 gallery panel artwork must be shown whole (object-fit:contain), never cropped")
-# the holding pages: in preparation, nothing published in them, nothing implying they are open
+# the holding pages: in preparation, nothing published in them, nothing implying they are open. An OPEN Spaces or Being page
+# (Phase E, founder decision 29 Nov 2026) is checked like the Contemporary page instead: both generated regions exactly what
+# its own arrangement renders from the published galleries, a verified membership record, only published images and links,
+# and nothing saying it is in preparation.
 for _rel in GX_PAGES:
     _fp = os.path.join(PA, _rel)
     _s = open(_fp, encoding="utf-8").read() if os.path.exists(_fp) else ""
+    if _gstate(_rel.split("/")[0]) == "open":
+        _mv = re.sub(r"\s+", " ", visible_text(_s.split("<main", 1)[-1].split("</main>")[0]))
+        try:
+            _ok = FEAT.consistent(_s, SEO.public_packages(os.path.dirname(PA)))
+            _rec = FEAT.arrangement_in(_s)
+        except ValueError:
+            _ok, _rec = False, {"members": None}
+        need(bool(_s) and _ok and _rec["members"] is not None and "In preparation" not in _mv and "pa-gh-status" not in _s,
+             "L21 %s is open: its gallery must be exactly what its arrangement renders from the published galleries, with a verified "
+             "membership record, and nothing saying it is in preparation" % _rel)
+        for _sl, _f in re.findall(r'src="\.\./artists/([a-z0-9-]+)/img/([a-z0-9-]+\.webp)"', _s):
+            need(os.path.exists(os.path.join(PA, "artists", _sl, "img", _f)), "L21 %s: an image is not a published file: %s/%s" % (_rel, _sl, _f))
+        for _h in re.findall(r'href="\.\./(artists/[^"#]+)"', _s):
+            need(os.path.exists(os.path.join(PA, _h if not _h.endswith("/") else _h + "index.html")), "L21 %s links to a page that is not published: %s" % (_rel, _h))
+        continue
     _m = _s.split("<main", 1)[-1].split("</main>")[0]
     _mv = re.sub(r"\s+", " ", visible_text(_m))
     need(bool(_s) and "In preparation" in _mv and not re.findall(r"<img\b", _m) and "artists/" not in _m and "pa-vg-collection" not in _s
@@ -800,7 +821,8 @@ for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces
     need(_s.count('class="pa-gt"') == 1 and _blk in _s and _s.count("<h1") == 1,
          "L21 %s must open with the shared heading block: '%s.', its tagline and its introduction" % (_rel, _w[0]))
     if _key != "contemporary":
-        need(("<title>%s | In Preparation | PlotArt</title>" % _w[0]) in _s, "L21 %s must carry the approved name in its title" % _rel)
+        _tt = ("<title>%s | Original Irish Art | PlotArt</title>" if _gstate(_key) == "open" else "<title>%s | In Preparation | PlotArt</title>") % _w[0]
+        need(_tt in _s, "L21 %s must carry the approved name in its title" % _rel)
 # the shared heading block has one style for all three galleries
 need(re.search(r"\.pa-gt \.pa-gt-h\{", _gx_css) is not None and re.search(r"\.pa-gt \.pa-gt-tag\{", _gx_css) is not None
      and re.search(r"\.pa-gt \.pa-gt-intro\{", _gx_css) is not None, "L21 the gallery heading block (pa-gt) must be styled once, for all three galleries")

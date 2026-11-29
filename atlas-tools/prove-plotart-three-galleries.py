@@ -53,11 +53,12 @@ _m = re.search(r">(\d+) original works by (\d+) artists, from €100 ", open(os.
 _AVAIL, _ARTISTS = int(_m.group(1)), int(_m.group(2))   # both move with content releases (18 → 19 artists on 29 Nov 2026)
 FAULTS = [
     # Design standard (founder approval 29 Nov 2026): the homepage gallery panels, the standard header and footer, no tabs.
-    ("F1 an image on the Spaces panel", "index.html", '<li class="pa-gxp" data-pa-gallery="spaces"><a href="spaces/" data-pa-track="home_gallery_spaces">', '<li class="pa-gxp" data-pa-gallery="spaces"><a href="spaces/" data-pa-track="home_gallery_spaces"><img src="assets/hero/founder-01-abstract.webp" alt="x">', "L21 the spaces panel shows an image but no authorised entrance artwork"),
+    ("F1 an image on the Being panel (in preparation)", "index.html", '<li class="pa-gxp" data-pa-gallery="being"><a href="being/" data-pa-track="home_gallery_being">', '<li class="pa-gxp" data-pa-gallery="being"><a href="being/" data-pa-track="home_gallery_being"><img src="assets/hero/founder-01-abstract.webp" alt="x">', "L21 the being panel shows an image but no authorised entrance artwork"),
     ("F2 'Opening 2027' on the Being panel", "index.html", '<h2>Being.</h2><p>Life, identity, emotion and existence.</p><small>In preparation</small>', '<h2>Being.</h2><p>Life, identity, emotion and existence.</p><small>Opening 2027</small>', "L21 the being panel must say In preparation"),
-    ("F3 an Artists in Focus section on a holding page", "spaces/index.html", '<p class="pa-gh-status">In preparation</p>', '<p class="pa-gh-status">In preparation</p><h2>Artists in Focus</h2>', "L21 spaces/index.html must be a holding page"),
+    ("F3 an Artists in Focus section on a holding page", "being/index.html", '<p class="pa-gh-status">In preparation</p>', '<p class="pa-gh-status">In preparation</p><h2>Artists in Focus</h2>', "L21 being/index.html must be a holding page"),
+    ("F3b an open gallery page doctored outside its arrangement (an extra artist card)", "spaces/index.html", '<!-- pa-held: -->', '<!-- pa-held: --><li class="pa-fa-item" data-pa-curated="leah-hewson:auto"></li>', "L21 spaces/index.html is open: its gallery must be exactly what its arrangement renders"),
     ("F4 an artist's artwork on a holding page", "being/index.html", '<p class="pa-gh-status">In preparation</p>', '<p class="pa-gh-status">In preparation</p><img src="../artists/carolyn-walsh/img/coastal-series-8-1-600.webp" alt="x">', "L21 being/index.html must be a holding page"),
-    ("F5 a holding page made indexable", "spaces/index.html", '<meta name="robots" content="noindex, follow">', '<meta name="robots" content="index, follow">', "L21 spaces/index.html must be noindex"),
+    ("F5 a holding page made indexable", "being/index.html", '<meta name="robots" content="noindex, follow">', '<meta name="robots" content="index, follow">', "L21 being/index.html must be noindex"),
     ("F6 panel artwork cropped", "assets/plotart.css", "max-width:100%; object-fit:contain;", "max-width:100%; object-fit:cover;", "L21 gallery panel artwork must be shown whole"),
     ("F7 gallery tabs brought back on Contemporary", "gallery/index.html", '<!-- pa-gallery-tabs:begin --><!-- pa-gallery-tabs:end -->', '<!-- pa-gallery-tabs:begin --><nav class="pa-gtabs"></nav><!-- pa-gallery-tabs:end -->', "L21 gallery/index.html carries gallery tabs"),
     ("F8 the Contemporary heading reverted", "gallery/index.html", 'id="vgH">Contemporary.</h1>', 'id="vgH">Contemporary Art.</h1>', "L21 gallery/index.html must open with the shared heading block"),
@@ -115,13 +116,13 @@ def main():
             out = guard(site)
             check(name + " → refused", "PLOTART LAUNCH · FAILED" in out and want in out, "" if want in out else out[:300])
         sw = json.load(open(SW, encoding="utf-8"))
-        sw["spaces_gallery_state"] = "open"
+        sw["being_gallery_state"] = "open"
         swp = os.path.join(tmp, "switches-open.json")
         json.dump(sw, open(swp, "w", encoding="utf-8"))
         out = guard(copy_site(tmp, 99), swp)
         # Phase E (founder decision 29 Nov 2026): Spaces may be opened, but only together with its built open page; a switch
         # flipped without rebuilding the pages is still refused
-        check("F15 Spaces switched open without its open gallery page being built → refused", "L21 spaces/index.html is not exactly what build-plotart-galleries.py writes" in out, out[:300])
+        check("F15 Being switched open without its open gallery page being built → refused", "L21 being/index.html is not exactly what build-plotart-galleries.py writes" in out, out[:300])
         sw = json.load(open(SW, encoding="utf-8")); sw["environment_gallery_state"] = "in_preparation"
         swp2 = os.path.join(tmp, "switches-legacy.json"); json.dump(sw, open(swp2, "w", encoding="utf-8"))
         out = guard(copy_site(tmp, 98), swp2)
@@ -135,11 +136,11 @@ def main():
         cases = [("F18 entrance artwork with a provenance record and per-use consent → accepted, shown whole", dict(good), True, ""),
                  ("F19 entrance artwork without a consent reference → refused", dict(good, consent_ref=""), False, "no consent_ref"),
                  ("F20 the artist's portrait photograph as entrance artwork → refused", dict(good, image="artists/carolyn-walsh/img/portrait-600.webp", width=398, height=600),
-                  False, "L21 the spaces panel artwork must be an artist's published artwork")]
+                  False, "L21 the being panel artwork must be an artist's published artwork")]
         for n, (name, art, ok, want) in enumerate(cases, 200):
             site = copy_site(tmp, n)
             ent = os.path.join(tmp, "entrances-%d.json" % n)
-            d = json.load(open(GX.ENTRANCES, encoding="utf-8")); d["spaces"]["artwork"] = art
+            d = json.load(open(GX.ENTRANCES, encoding="utf-8")); d["being"]["artwork"] = art
             json.dump(d, open(ent, "w", encoding="utf-8"))
             try:
                 built = GX.home_region(GX.entrances(ent))
