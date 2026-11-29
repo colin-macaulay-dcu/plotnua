@@ -6,25 +6,26 @@
  * relabelled "PlotArt Lead/In Studio", so later replies in that thread are picked up on the next run as long as the thread
  * keeps either label. Nothing is sent to anyone; Gmail itself is not changed except for the two labels.
  *
- * Setup (once, about three minutes; nothing to type except one paste):
- *   1. script.google.com → New project → paste this file → Save.
- *   2. Run setup() and allow access to Gmail when Google asks. It creates the labels, the 10-minute trigger and a random
- *      capture token (kept only in this project's Script properties), and points the script at Studio.
- *   3. Run showTokenOnce(), copy the token from the execution log, and save it as the secret LEAD_CAPTURE_TOKEN in the
- *      GitHub environment "studio-production." (Settings → Environments → studio-production. → Add secret). The workflow
- *      "Commercial capture configuration" (step lead_capture_token) then installs it in Cloudflare; nobody else sees it.
- *      showTokenOnce() works only once; run rotateToken() and repeat this step to replace it.
+ * Authentication (29 Nov 2026): no token, password or secret exists. Each call carries the founder's own Google
+ * identity token (ScriptApp.getIdentityToken(), signed by Google, valid about an hour); Studio checks Google's signature,
+ * that it is colin@plotnua.ie, and that it was issued to this Apps Script project (its OAuth client id, which is not a
+ * secret). Nothing can be copied out of a log and reused elsewhere.
+ *
+ * Setup (once, about three minutes):
+ *   1. script.google.com → New project → paste this file. Project Settings → tick "Show appsscript.json"; replace it with
+ *      the manifest at the end of this file (it adds the openid and email scopes the identity token needs).
+ *   2. Run setup() and allow access when Google asks (Gmail, sending requests, and your email address).
+ *   3. Run showAudience(). It logs this project's client id (not a secret). Paste it as "google_aud" when approving the
+ *      "Commercial capture configuration" step lead_capture_google in GitHub. That is the only value you ever copy.
  *   4. In Gmail, label a reply "PlotArt Lead" (or add a filter that labels replies to your outreach subjects).
  */
 const LABEL = 'PlotArt Lead', DONE = 'PlotArt Lead/In Studio', BATCH = 40, BODY_MAX = 6000;
 
 const STUDIO_CAPTURE_URL = 'https://plotart-enquiry.colin-a41.workers.dev/v1/lead-capture';
 
-function newToken_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }   // 64 hex characters
 function setup() {
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('STUDIO_URL')) props.setProperty('STUDIO_URL', STUDIO_CAPTURE_URL);
-  if (!props.getProperty('LEAD_CAPTURE_TOKEN')) { props.setProperty('LEAD_CAPTURE_TOKEN', newToken_()); props.deleteProperty('TOKEN_SHOWN'); }
   GmailApp.getUserLabelByName(LABEL) || GmailApp.createLabel(LABEL);
   GmailApp.getUserLabelByName(DONE) || GmailApp.createLabel(DONE);
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'sync').forEach(t => ScriptApp.deleteTrigger(t));
@@ -32,22 +33,17 @@ function setup() {
   sync();
 }
 
-/* Shows the capture token once, in this project's own execution log, so it can be saved as a GitHub environment secret. */
-function showTokenOnce() {
-  const props = PropertiesService.getScriptProperties();
-  if (props.getProperty('TOKEN_SHOWN')) throw new Error('The token was already shown. Run rotateToken() to make a new one.');
-  props.setProperty('TOKEN_SHOWN', new Date().toISOString());
-  console.log('Save this as the GitHub environment secret LEAD_CAPTURE_TOKEN, then clear this log: ' + props.getProperty('LEAD_CAPTURE_TOKEN'));
-}
-function rotateToken() {
-  const props = PropertiesService.getScriptProperties();
-  props.setProperty('LEAD_CAPTURE_TOKEN', newToken_()); props.deleteProperty('TOKEN_SHOWN');
-  console.log('New token made. Run showTokenOnce(), update the GitHub secret, and run the lead_capture_token step again.');
+/* Logs this project's OAuth client id (the identity token's audience). It is an identifier, not a secret. */
+function showAudience() {
+  const p = ScriptApp.getIdentityToken().split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const body = JSON.parse(Utilities.newBlob(Utilities.base64Decode(p + '==='.slice((p.length + 3) % 4))).getDataAsString());
+  console.log('google_aud for GitHub: ' + body.aud + '   (signed in as ' + body.email + ')');
 }
 
 function sync() {
-  const props = PropertiesService.getScriptProperties(), url = props.getProperty('STUDIO_URL'), token = props.getProperty('LEAD_CAPTURE_TOKEN');
-  if (!url || !token) throw new Error('Set STUDIO_URL and LEAD_CAPTURE_TOKEN in Script properties');
+  const url = PropertiesService.getScriptProperties().getProperty('STUDIO_URL') || STUDIO_CAPTURE_URL;
+  const token = ScriptApp.getIdentityToken();   // Google-signed, short-lived; no stored secret
+  if (!token) throw new Error('No Google identity token: check the openid and email scopes in appsscript.json');
   const sent = PropertiesService.getUserProperties();   // message ids already accepted by Studio (Studio also refuses duplicates)
   const done = GmailApp.getUserLabelByName(DONE) || GmailApp.createLabel(DONE);
   const threads = GmailApp.search(`label:"${LABEL}" OR (label:"${DONE}" newer_than:30d)`, 0, 50);
@@ -85,3 +81,19 @@ function stripQuoted(text) {
   }
   return out.join('\n').trim();
 }
+
+/* appsscript.json (Project Settings → Show "appsscript.json"):
+{
+  "timeZone": "Europe/Dublin",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/gmail.labels",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "openid"
+  ]
+}
+*/

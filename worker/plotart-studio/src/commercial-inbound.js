@@ -14,6 +14,7 @@
 import * as CM from './commercial.js';
 import { send } from './mailer.js';
 import { Bad } from './lib.js';
+import { verifyGoogleIdToken } from './google-id.js';
 
 export const BUSINESS_NOTICE = 'PA-ENQ-BUSINESS-2026-12';
 const KEYS = ['notice', 'name', 'email', 'business', 'role', 'phone', 'location', 'interest', 'message', 'fax_number'];
@@ -27,9 +28,15 @@ async function safeEqual(a, b) {   // constant-time comparison of the bearer tok
 
 export async function leadCapture(req, env) {
   if (req.method !== 'POST') return j(405, { ok: false });
-  if (env.LEAD_CAPTURE_ENABLED !== 'true' || !env.LEAD_CAPTURE_TOKEN) return j(503, { ok: false, error: 'Lead capture is not switched on' });
+  // Preferred (29 Nov 2026): the founder's Google identity token, verified against Google's keys; no shared secret exists.
+  // Fallback: a shared LEAD_CAPTURE_TOKEN, if one has been installed.
+  const google = !!(env.LEAD_CAPTURE_GOOGLE_AUD && env.LEAD_CAPTURE_GOOGLE_EMAIL);
+  if (env.LEAD_CAPTURE_ENABLED !== 'true' || (!google && !env.LEAD_CAPTURE_TOKEN)) return j(503, { ok: false, error: 'Lead capture is not switched on' });
   const auth = req.headers.get('Authorization') || '';
-  if (!(await safeEqual(auth, `Bearer ${env.LEAD_CAPTURE_TOKEN}`))) return j(401, { ok: false });
+  const bearer = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const byGoogle = google && bearer.split('.').length === 3
+    ? await verifyGoogleIdToken(bearer, { aud: env.LEAD_CAPTURE_GOOGLE_AUD, email: env.LEAD_CAPTURE_GOOGLE_EMAIL }).catch(() => null) : null;
+  if (!byGoogle && !(env.LEAD_CAPTURE_TOKEN && await safeEqual(auth, `Bearer ${env.LEAD_CAPTURE_TOKEN}`))) return j(401, { ok: false });
   const raw = await req.text();
   if (raw.length > 600_000) return j(413, { ok: false, error: 'Too large' });
   let b; try { b = JSON.parse(raw); } catch { return j(400, { ok: false, error: 'Not JSON' }); }
