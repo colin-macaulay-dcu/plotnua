@@ -6,21 +6,43 @@
  * relabelled "PlotArt Lead/In Studio", so later replies in that thread are picked up on the next run as long as the thread
  * keeps either label. Nothing is sent to anyone; Gmail itself is not changed except for the two labels.
  *
- * Setup (once, about five minutes):
- *   1. script.google.com → New project → paste this file.
- *   2. Project Settings → Script properties: STUDIO_URL = https://plotart-enquiry.<account>.workers.dev/v1/lead-capture
- *      and LEAD_CAPTURE_TOKEN = the token set as the Worker secret (never put it in this file).
- *   3. Run setup() once and allow access to Gmail. It creates the labels and the 10-minute trigger.
+ * Setup (once, about three minutes; nothing to type except one paste):
+ *   1. script.google.com → New project → paste this file → Save.
+ *   2. Run setup() and allow access to Gmail when Google asks. It creates the labels, the 10-minute trigger and a random
+ *      capture token (kept only in this project's Script properties), and points the script at Studio.
+ *   3. Run showTokenOnce(), copy the token from the execution log, and save it as the secret LEAD_CAPTURE_TOKEN in the
+ *      GitHub environment "studio-production." (Settings → Environments → studio-production. → Add secret). The workflow
+ *      "Commercial capture configuration" (step lead_capture_token) then installs it in Cloudflare; nobody else sees it.
+ *      showTokenOnce() works only once; run rotateToken() and repeat this step to replace it.
  *   4. In Gmail, label a reply "PlotArt Lead" (or add a filter that labels replies to your outreach subjects).
  */
 const LABEL = 'PlotArt Lead', DONE = 'PlotArt Lead/In Studio', BATCH = 40, BODY_MAX = 6000;
 
+const STUDIO_CAPTURE_URL = 'https://plotart-enquiry.colin-a41.workers.dev/v1/lead-capture';
+
+function newToken_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }   // 64 hex characters
 function setup() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('STUDIO_URL')) props.setProperty('STUDIO_URL', STUDIO_CAPTURE_URL);
+  if (!props.getProperty('LEAD_CAPTURE_TOKEN')) { props.setProperty('LEAD_CAPTURE_TOKEN', newToken_()); props.deleteProperty('TOKEN_SHOWN'); }
   GmailApp.getUserLabelByName(LABEL) || GmailApp.createLabel(LABEL);
   GmailApp.getUserLabelByName(DONE) || GmailApp.createLabel(DONE);
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'sync').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('sync').timeBased().everyMinutes(10).create();
   sync();
+}
+
+/* Shows the capture token once, in this project's own execution log, so it can be saved as a GitHub environment secret. */
+function showTokenOnce() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('TOKEN_SHOWN')) throw new Error('The token was already shown. Run rotateToken() to make a new one.');
+  props.setProperty('TOKEN_SHOWN', new Date().toISOString());
+  console.log('Save this as the GitHub environment secret LEAD_CAPTURE_TOKEN, then clear this log: ' + props.getProperty('LEAD_CAPTURE_TOKEN'));
+}
+function rotateToken() {
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty('LEAD_CAPTURE_TOKEN', newToken_()); props.deleteProperty('TOKEN_SHOWN');
+  console.log('New token made. Run showTokenOnce(), update the GitHub secret, and run the lead_capture_token step again.');
 }
 
 function sync() {

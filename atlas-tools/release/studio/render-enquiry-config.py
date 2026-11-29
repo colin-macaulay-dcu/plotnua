@@ -12,7 +12,9 @@ if not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
     sys.exit("REFUSED: environment variable STUDIO_D1_DATABASE_ID is missing or not in the expected form")
 src = open(os.path.join(W, "wrangler.enquiry.toml")).read()
 prod = json.load(open(os.path.join(W, "enquiry-production.json")))
-allowed = {"ENQUIRIES_ENABLED": ("true", "false"), "MAILER": ("resend", "none"), "GARDEN_ENQUIRIES_ENABLED": ("true", "false")}
+allowed = {"ENQUIRIES_ENABLED": ("true", "false"), "MAILER": ("resend", "none"), "GARDEN_ENQUIRIES_ENABLED": ("true", "false"),
+           # Commercial Studio capture (founder, 29 Nov 2026): Gmail capture and Art Space Register home hosts, OFF until switched on here
+           "LEAD_CAPTURE_ENABLED": ("true", "false"), "HOST_REGISTER_ENABLED": ("true", "false")}
 if set(prod["vars"]) != set(allowed):
     sys.exit("REFUSED: enquiry-production.json must set exactly %s" % ", ".join(sorted(allowed)))
 def setvar(text, key, value):
@@ -32,4 +34,4 @@ open(os.path.join(W, "wrangler.enquiry.production.toml"), "w").write(out)
 json.dump({"vars": cfg["vars"], "d1": {b["binding"]: b["database_id"] for b in cfg["d1_databases"]}, "secrets_required": prod.get("secrets_required", [])},
           open(os.path.join(W, "enquiry-expected.json"), "w"))
 v = cfg["vars"]
-print("enquiry relay configuration rendered (ENQUIRIES_ENABLED=%s, MAILER=%s, GARDEN_ENQUIRIES_ENABLED=%s)" % (v["ENQUIRIES_ENABLED"], v["MAILER"], v["GARDEN_ENQUIRIES_ENABLED"]))
+print("enquiry relay configuration rendered (ENQUIRIES_ENABLED=%s, MAILER=%s, GARDEN_ENQUIRIES_ENABLED=%s, LEAD_CAPTURE_ENABLED=%s, HOST_REGISTER_ENABLED=%s)" % (v["ENQUIRIES_ENABLED"], v["MAILER"], v["GARDEN_ENQUIRIES_ENABLED"], v["LEAD_CAPTURE_ENABLED"], v["HOST_REGISTER_ENABLED"]))

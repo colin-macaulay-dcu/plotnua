@@ -32,13 +32,13 @@ AUTHORISED = {
                               "plotart-checkout-test-setup.yml"],
     "plotart-studio-test": ["plotart-checkout-deploy.yml", "plotart-basket-test.yml", "plotart-checkout-stripe-test.yml",
                             "plotart-checkout-test-setup.yml"],
-    "plotart-enquiry": ["plotart-enquiry-relay-deploy.yml"],
+    "plotart-enquiry": ["plotart-enquiry-relay-deploy.yml", "commercial-capture-config.yml"],   # capture tokens (29 Nov 2026)
     "plotnua-garden-board": ["plotnua-garden-deploy.yml"],
     "plotnua-garden-lead": ["garden-lead-deploy.yml"],
     "plotnua-garden-register": ["garden-register-pause.yml"],
     "plotnua-ideas": ["plotnua-ideas-deploy.yml"],
     "plotart-application-review": ["application-review-deploy.yml"],
-    "plotnua-art-space-register": ["application-review-deploy.yml"],
+    "plotnua-art-space-register": ["application-review-deploy.yml", "commercial-capture-config.yml"],   # forwarding switch and token
 }
 # Test Workers (no public traffic) may be deployed by their test workflows from development branches too
 TEST_WORKERS = {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
