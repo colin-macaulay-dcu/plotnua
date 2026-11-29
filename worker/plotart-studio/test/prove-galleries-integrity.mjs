@@ -80,7 +80,8 @@ await db.prepare(`INSERT INTO artwork_placements (artwork_id, artist_id, gallery
   VALUES ('waben2','aana','spaces','live','x','2026-11-24T00:00:00.000Z','x','2026-11-24T00:00:00.000Z','2026-11-24T00:00:00.000Z','2026-11-24T00:00:00.000Z')`).run();
 const l1 = await pg('spaces'), anaView = (await call('GET', '/api/galleries', A)).j, adm = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
 check('I1.4 even a corrupt row naming the wrong artist is ignored everywhere: not in the gallery, not in either artist’s view, not in the founder’s list',
-  !l1.works.some(w => w.work === 'work-2' && w.artist === 'ben-test') && !anaView.placements.some(p => p.artwork_id === 'waben2') && !adm.placements.some(p => p.artwork_id === 'waben2'),
+  // (29 Nov 2026) Ben's own works are available in Spaces automatically as a member; the corrupt row adds nothing to Ana
+  l1.works.filter(w => w.artist === 'ana-test').length === 3 && l1.works.filter(w => w.artist === 'ben-test').length === 2 && !anaView.placements.some(p => p.artwork_id === 'waben2') && !adm.placements.some(p => p.artwork_id === 'waben2'),
   JSON.stringify(l1.works));
 await db.prepare("DELETE FROM artwork_placements WHERE artwork_id = 'waben2'").run();
 
@@ -88,8 +89,9 @@ await db.prepare("DELETE FROM artwork_placements WHERE artwork_id = 'waben2'").r
 await placeLive('waben1', B, 'spaces');
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waben1' }] });
 check('I2.1 Artists in Focus refuses an artist paired with another artist’s work', r.s === 409 && (await G.features(env, 'spaces')).length === 0);
+await call('POST', '/api/admin/galleries/spaces/artworks/waana2/withdraw', FOUNDER);   // excluded from Spaces by the founder
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waana2' }] });
-check('I2.2 … and the artist’s own work that is not placed in this gallery', r.s === 409);
+check('I2.2 … and the artist’s own work that is excluded from this gallery', r.s === 409);
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waana1' }, { artist_id: 'aben', artwork_id: 'waben1' }] });
 check('I2.3 their own placed works are accepted', r.s === 200 && r.j.features.length === 2);
 await db.prepare("INSERT INTO gallery_features (gallery_id, position, artist_id, artwork_id, updated_at, updated_by) VALUES ('spaces', 3, 'acara', 'waana2', '2026-11-24T00:00:00.000Z', 'x')").run();
@@ -179,9 +181,9 @@ await call('POST', '/api/galleries/being/withdraw', D);
 await call('POST', '/api/admin/galleries/being/members', FOUNDER, { artist_id: 'adia' });
 const after5 = await pg('being');
 p = await pstate('wadia1', 'being');
-check('I5.4 leaving a gallery closes the artist’s placements, order position and Artists in Focus there; re-joining later revives none of them',
-  before5.works.length === 1 && before5.order.length === 1 && before5.features.length === 1 && p.state === 'withdrawn'
-  && after5.artists.includes('dia-test') && after5.works.length === 0 && after5.order.length === 0 && after5.features.length === 0, JSON.stringify({ before5, after5 }));
+check('I5.4 leaving a gallery closes the artist’s placements, order position and Artists in Focus there; re-joining later revives none of them (their published works are simply available again, 29 Nov 2026)',
+  before5.works.length === 2 && before5.order.length === 1 && before5.features.length === 1 && p.state === 'withdrawn'
+  && after5.artists.includes('dia-test') && after5.works.length === 2 && after5.order.length === 0 && after5.features.length === 0, JSON.stringify({ before5, after5 }));
 
 /* ---- I6 · simultaneous requests cannot bypass the transitions ---- */
 // Forced interleavings: the competing request runs exactly between this request's read and its write.

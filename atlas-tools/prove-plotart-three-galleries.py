@@ -119,7 +119,9 @@ def main():
         swp = os.path.join(tmp, "switches-open.json")
         json.dump(sw, open(swp, "w", encoding="utf-8"))
         out = guard(copy_site(tmp, 99), swp)
-        check("F15 Spaces switched open before Phase E → refused", "L21 Spaces and Being must stay in_preparation" in out, out[:300])
+        # Phase E (founder decision 29 Nov 2026): Spaces may be opened, but only together with its built open page; a switch
+        # flipped without rebuilding the pages is still refused
+        check("F15 Spaces switched open without its open gallery page being built → refused", "L21 spaces/index.html is not exactly what build-plotart-galleries.py writes" in out, out[:300])
         sw = json.load(open(SW, encoding="utf-8")); sw["environment_gallery_state"] = "in_preparation"
         swp2 = os.path.join(tmp, "switches-legacy.json"); json.dump(sw, open(swp2, "w", encoding="utf-8"))
         out = guard(copy_site(tmp, 98), swp2)

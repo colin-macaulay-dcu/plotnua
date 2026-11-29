@@ -6,7 +6,10 @@
   plotart/gallery/index.html       the gallery tabs (pa-gallery-tabs markers) and the heading region (pa-gallery-hero
                                    markers): "Contemporary.", its tagline and its curatorial introduction. The collection,
                                    order and Featured Artists are untouched. The address gallery/ is unchanged.
-  plotart/spaces/index.html        the holding page of a gallery in preparation (whole page, from the shared shell)
+  plotart/spaces/index.html        the holding page of a gallery in preparation (whole page, from the shared shell); once its
+                                   launch switch is open (Phase E, founder decision 29 Nov 2026), the open gallery page: the
+                                   heading block, then the two generated regions the publisher fills from the founder's Curate
+                                   arrangement (opening row and the gallery), kept exactly as last published
   plotart/being/index.html         the same
   plotart/environment/index.html, plotart/landscape/index.html, plotart/places-and-spaces/index.html,
   plotart/portraiture/index.html   redirect pages for the former names (Environment, Landscape Art, Places & Spaces →
@@ -191,6 +194,33 @@ def tabs_region(current):
     return TABS_BEGIN + TABS_END
 
 
+def open_page(key, root):
+    """An open Spaces or Being page (Phase E, founder decision 29 Nov 2026): the same heading block, then the opening row
+    region and the gallery region, exactly as on the Contemporary page. This builder never writes their CONTENT: it keeps
+    both regions as the publisher (plotart-gallery-publish.py) last wrote them from the founder's arrangement in Studio."""
+    import plotart_featured as FEAT
+    import plotart_gallery_pages as GP
+    g = GALLERY[key]
+    path = HREF[key] + "index.html"
+    feat, vg = FEAT.FEAT_BEGIN + FEAT.FEAT_END, GP.VG_BEGIN + "\n  <!-- pa-held: -->\n  " + GP.VG_END
+    fp = os.path.join(root, "plotart", path)
+    if os.path.exists(fp):
+        cur = open(fp, encoding="utf-8").read()
+        if FEAT.REGION.search(cur) and GP.vg_region(cur):
+            feat = FEAT.region(cur)
+            a, b = GP.vg_region(cur)
+            vg = cur[a:b]
+    body = (tabs_region(key) + '\n\n<section class="pa-vg2-hero"><div class="pa-wrap pa-vg2-hero-row">\n  %s\n'
+            '  <p class="pa-vg2-act pa-vg2-browse"><a class="pa-textlink" href="../artworks/" data-pa-track="%s_browse_artworks">All artworks</a></p>\n'
+            '</div></section>\n\n%s\n\n<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">\n  %s\n</div></section>\n'
+            ) % (title_block(key, "ghH"), key, feat, vg)
+    title = "%s | Original Irish Art | PlotArt" % g["title"]
+    desc = "%s at PlotArt: original Irish art. %s %s" % (g["title"], g["text"], g["intro"])
+    _p, doc = S.artist_page(path, title, desc, body, current=key, fine=OPEN_FINE,
+                            styles=("../assets/plotart-galleries.css", "../assets/plotart-featured.css"))
+    return path, doc
+
+
 def holding_page(key):
     g = GALLERY[key]
     path = HREF[key] + "index.html"
@@ -263,7 +293,7 @@ def plan(root, entrances_path=None):
     vg = replace_region(vg, TABS_BEGIN, TABS_END, tabs_region("contemporary"), "gallery/index.html")
     out["gallery/index.html"] = replace_region(vg, HERO_BEGIN, HERO_END, hero_region(), "gallery/index.html")
     for key in ("spaces", "being"):
-        path, doc = holding_page(key)
+        path, doc = open_page(key, root) if S.gallery_state(key) == "open" else holding_page(key)
         out[path] = doc
     for rel in LEGACY:
         out[rel] = legacy_redirect(rel)

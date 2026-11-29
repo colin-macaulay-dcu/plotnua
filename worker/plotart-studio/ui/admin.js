@@ -1085,7 +1085,9 @@
     // Unified curation (migration 0029): one ordered list per gallery. Places 1-3 are the opening row; everyone else follows.
     let cu = null, arr = [], dirtyC = false, pick = null;
     const CUG = () => cu && cu.installed ? cu.galleries.find(x => x.gallery_id === g) : null;
-    function loadArr() { const x = CUG(); arr = x ? x.draft.filter(r => !r.hidden).map(r => ({ artist_id: r.artist_id, artwork_id: r.artwork_id, new: !!r.new })) : []; dirtyC = false; pick = null; }
+    function loadArr() { const x = CUG(); arr = x ? x.draft.filter(r => !r.hidden).map(r => ({ artist_id: r.artist_id, artwork_id: r.artwork_id, new: !!r.new, auto: !!r.automatic_arrangement })) : []; dirtyC = false; pick = null;
+      // an opening place always shows an artwork: the artist's first available one until you choose (29 Nov 2026)
+      arr.forEach((r, k) => { if (k < 3 && !r.artwork_id && x) { const a = x.artists.find(z => z.artist_id === r.artist_id), w = a && a.works.find(v => v.eligible); if (w) r.artwork_id = w.artwork_id; } }); }
     function moveTo(i, j) {
       if (j < 0 || j >= arr.length || i === j) return;
       const x = CUG(), it = { ...arr.splice(i, 1)[0], new: false }; arr.splice(j, 0, it);   // placed by the founder: no longer "new"
@@ -1101,7 +1103,7 @@
       const gone = x.draft.filter(r => r.hidden);
       const pubNotice = new Map(x.published.filter(r => r.notice).map(r => [r.artist_id, r.notice]));
       const row = (it, i) => { const a = A(it.artist_id), w = shownOf(it, i), open = i < 3;
-        const note = open && !w ? 'Opening row: choose an available artwork' : it.new ? 'Newly published: added at the end' : (!open && !it.artwork_id && w ? `Automatic: “${E(w.title)}” (their first available work)` : (pubNotice.get(it.artist_id) && !dirtyC ? E(pubNotice.get(it.artist_id)) : ''));
+        const note = open && !w ? 'Opening row: choose an available artwork' : it.auto ? 'Selected automatically: keep it, or choose another' : it.new ? 'Newly published: added at the end' : (!open && !it.artwork_id && w ? `Automatic: “${E(w.title)}” (their first available work)` : (pubNotice.get(it.artist_id) && !dirtyC ? E(pubNotice.get(it.artist_id)) : ''));
         return `<li class="st-cu-row${open ? ' is-open' : ''}" data-i="${i}">
           <span class="st-cu-n">${String(i + 1).padStart(2, '0')}</span>
           <button type="button" class="st-cu-thumb" data-cu="pick" data-i="${i}" aria-label="Choose the artwork for ${E(a ? a.display_name : '')}">${w && w.image ? `<img src="/api/admin/featured/image/${E(w.image.id)}" alt="">` : '<span class="st-gm-noimg" aria-hidden="true"></span>'}</button>
@@ -1177,7 +1179,7 @@
             <label>Artists <input class="st-in" type="number" min="0" max="500" name="target_artists" value="${x.target_artists}" inputmode="numeric"></label>
             <label>Works <input class="st-in" type="number" min="0" max="5000" name="target_works" value="${x.target_works}" inputmode="numeric"></label>
             <button class="st-btn st-btn--small" type="submit">Save targets</button></form></div>
-          <p class="st-muted st-gm-note">Counts include only published artists and works placed live in ${TITLE[g]}. ${x.status === 'open' ? `Opened ${when(x.opened_at)}.` : ''} Opening records your decision in the Studio; the public ${TITLE[g]} page opens only in a separate website release you approve.</p>
+          <p class="st-muted st-gm-note">Counts include published members and their works not excluded from ${TITLE[g]}. Targets are a guide only. ${x.status === 'open' ? `Opened ${when(x.opened_at)}.` : ''} When it is open, publishing its arrangement in Curate opens the public ${TITLE[g]} page.</p>
           <div class="st-row">${x.status !== 'open' ? `<button class="st-btn st-btn--solid st-btn--small" data-status="open">Open ${TITLE[g]}…</button>` : ''}
             ${x.status === 'open' ? '<button class="st-btn st-btn--small" data-status="paused">Pause</button>' : ''}
             ${x.status !== 'in_preparation' ? '<button class="st-btn st-btn--small" data-status="in_preparation">Back to preparation</button>' : ''}</div>`
@@ -1212,14 +1214,12 @@
             return `<li class="st-gm-work">${img(w)}<div><p class="st-work-t">${E(w.title)}</p><p class="st-work-s">${out ? 'Taken out of Contemporary' : 'In Contemporary'}</p></div>
             <button class="st-btn st-btn--small" data-w="${out ? 'restore' : 'withdraw'}" data-id="${w.id}">${out ? 'Put back' : 'Take out…'}</button></li>`; }).join('')}</ul></details>`).join('') || '<p class="st-muted">No published galleries yet.</p>'}</section>`;
       }
-      return `<section class="st-card"><h2>Works</h2><p class="st-muted">Only members’ published works can be placed. Placing a work takes effect at once; the artist isn’t asked.</p>
-        ${members.length ? members.map(p => `<details class="st-gm-artist" open><summary>${E(p.display_name)}</summary><ul class="st-gm-works">${p.works.map(w => { const pl = placeOf(w.id), st = pl ? pl.state : null;
-          const acts = !st || ['declined', 'withdrawn', 'refused'].includes(st) ? `<button class="st-btn st-btn--small" data-w="place" data-id="${w.id}">Place in ${TITLE[g]}</button>`
-            : st === 'artist_accepted' || st === 'proposed' ? `<button class="st-btn st-btn--solid st-btn--small" data-w="place" data-id="${w.id}">Place</button><button class="st-btn st-btn--small" data-w="refuse" data-id="${w.id}">Don’t place</button>`
-            : st === 'live' ? `<button class="st-btn st-btn--small" data-w="withdraw" data-id="${w.id}">Withdraw…</button>`
-            : `<button class="st-btn st-btn--solid st-btn--small" data-w="place" data-id="${w.id}">Place now</button><button class="st-btn st-btn--small" data-w="withdraw" data-id="${w.id}">Cancel</button>`;
-          return `<li class="st-gm-work">${img(w)}<div><p class="st-work-t">${E(w.title)}${w.year ? ', ' + E(w.year) : ''}</p><p class="st-work-s">${st ? E(PLACE[st]) : 'Not in ' + TITLE[g]}</p></div><div class="st-row">${acts}</div></li>`; }).join('')}</ul></details>`).join('')
-          : `<p class="st-muted">Works can be placed once an artist is a member and their gallery is published.</p>`}</section>`;
+      // Spaces and Being (29 Nov 2026): every published work of a member is available automatically; excluding is optional
+      const inG = new Set(G().members.flatMap(m => m.work_ids || []));
+      return `<section class="st-card"><h2>Works</h2><p class="st-muted">Every published work of a member is available in ${TITLE[g]} automatically. Exclude a work only if you want to keep it out; the artist isn’t asked.</p>
+        ${members.length ? members.map(p => `<details class="st-gm-artist"><summary>${E(p.display_name)} <span class="st-muted">· ${p.works.filter(w => inG.has(w.id)).length} of ${p.works.length}</span></summary><ul class="st-gm-works">${p.works.map(w => { const on = inG.has(w.id);
+          return `<li class="st-gm-work">${img(w)}<div><p class="st-work-t">${E(w.title)}${w.year ? ', ' + E(w.year) : ''}</p><p class="st-work-s">${on ? 'In ' + TITLE[g] : 'Excluded from ' + TITLE[g]}</p></div><div class="st-row"><button class="st-btn st-btn--small" data-w="${on ? 'withdraw' : 'place'}" data-id="${w.id}">${on ? 'Exclude' : 'Include'}</button></div></li>`; }).join('')}</ul></details>`).join('')
+          : `<p class="st-muted">Works appear here once an artist is a member and their gallery is published.</p>`}</section>`;
     }
     function orderCard() {
       const x = G();
@@ -1293,7 +1293,7 @@
         const want = b.dataset.status, x = G();
         if (want === 'open') {
           const word = `OPEN ${TITLE[g].toUpperCase()}`;
-          if (!confirmTyped(word, `Open ${TITLE[g]} in the Studio? ${x.live_artists} of ${x.target_artists} artists and ${x.live_works} of ${x.target_works} works. The public page changes only in a separate release you approve.`)) return;
+          if (!confirmTyped(word, `Open ${TITLE[g]} in the Studio? ${x.live_artists} of ${x.target_artists} artists and ${x.live_works} of ${x.target_works} works. Targets are a guide only. The public page follows once you publish its arrangement in Curate.`)) return;
           return act(() => api('POST', `/api/admin/galleries/${g}/status`, { status: 'open', confirm: word, below_target: !x.ready }), `${TITLE[g]} recorded as open`);
         }
         if (!confirm(want === 'paused' ? `Pause ${TITLE[g]}?` : `Move ${TITLE[g]} back to preparation?`)) return;
@@ -1306,7 +1306,7 @@
       }
       if (b.dataset.w) {
         const how = b.dataset.w;
-        return act(() => api('POST', `/api/admin/galleries/${g}/artworks/${b.dataset.id}/${how}`), { place: `Placed in ${TITLE[g]}`, refuse: 'Not placed', withdraw: 'Withdrawn', restore: 'Put back in Contemporary' }[how]);
+        return act(() => api('POST', `/api/admin/galleries/${g}/artworks/${b.dataset.id}/${how}`), { place: g === 'contemporary' ? `Placed in ${TITLE[g]}` : `Included in ${TITLE[g]}`, refuse: 'Not placed', withdraw: g === 'contemporary' ? 'Withdrawn' : `Excluded from ${TITLE[g]}`, restore: 'Put back in Contemporary' }[how]);
       }
       if (b.dataset.o) { const i = +b.dataset.i, j = b.dataset.o === 'up' ? i - 1 : i + 1; [order[i], order[j]] = [order[j], order[i]]; dirtyO = true; return draw(); }
       if (b.dataset.f) { const i = +b.dataset.i; if (b.dataset.f === 'rm') focus.splice(i, 1); else { const j = b.dataset.f === 'up' ? i - 1 : i + 1; [focus[i], focus[j]] = [focus[j], focus[i]]; } dirtyF = true; return draw(); }

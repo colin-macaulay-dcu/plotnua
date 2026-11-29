@@ -118,10 +118,12 @@ check('S2 the founder uses the founder routes, not an artist’s', founderAsArti
 r = await call('POST', '/api/admin/galleries/spaces/artworks/waaoife2/place', FOUNDER);
 check('P1 the founder places an artist’s work in Spaces: live at once (curatorial)', r.s === 200 && r.j.placements.find(p => p.artwork_id === 'waaoife2').state === 'live');
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('P2 the work is in Spaces without an artist step', gal('spaces').live_works === 1);
+// founder operating model (29 Nov 2026): every published work of a live member is available in Spaces automatically
+const aoifeN = () => (gal('contemporary').members.find(m => m.artist_id === 'aaoife') || {}).works;
+check('P2 the work is in Spaces without an artist step, and so are the member\'s other published works (automatic availability)', gal('spaces').live_works === aoifeN() && aoifeN() > 1, `${gal('spaces').live_works}/${aoifeN()}`);
 r = await call('POST', '/api/galleries/spaces/artworks/waaoife2/accept', 'aoife@example.test');
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('P3 nothing for the artist to accept; the work is in Spaces AND still in Contemporary', r.s === 409 && gal('spaces').live_works === 1 && gal('contemporary').live_works === 5);
+check('P3 nothing for the artist to accept; the work is in Spaces AND still in Contemporary', r.s === 409 && gal('spaces').live_works === aoifeN() && gal('contemporary').live_works === 5);
 r = await call('POST', '/api/admin/galleries/spaces/artworks/wabrian1/place', FOUNDER);
 check('P4 a work cannot be placed in a gallery its artist is not a member of', r.s === 409);
 r = await call('POST', '/api/galleries/being/artworks/wabrian1/propose', 'brian@example.test');
@@ -155,9 +157,12 @@ check('O5 there is no 25-position limit (position 4000 is accepted), and the dat
 // F · independent Artists in Focus
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aaoife', artwork_id: 'waaoife2' }] });
 check('F1 Spaces has its own Artists in Focus, from works placed in it', r.s === 200 && r.j.features.length === 1);
+const ex1 = await call('POST', '/api/admin/galleries/spaces/artworks/waaoife1/withdraw', FOUNDER);   // excluded by the founder (optional control)
+v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
+check('F1b the founder can exclude one work from Spaces; the member\'s other works stay available', ex1.s === 200 && gal('spaces').live_works === aoifeN() - 1, ex1.t.slice(0, 200));
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aaoife', artwork_id: 'waaoife1' }] });
 const r5 = await call('PUT', '/api/admin/galleries/contemporary/features', FOUNDER, { items: [] });
-check('F2 a work not placed in that gallery is refused; Contemporary keeps its existing Artists in Focus route', r.s === 409 && r5.s === 409);
+check('F2 a work excluded from that gallery is refused; Contemporary keeps its existing Artists in Focus route', r.s === 409 && r5.s === 409);
 const featuredAfter = (await call('GET', '/api/pipeline/featured-artists', null, undefined, PIPE)).j;
 check('F3 Contemporary’s Artists in Focus (homepage_features) is unchanged', JSON.stringify(featuredAfter) === JSON.stringify(featuredBefore));
 
@@ -182,7 +187,7 @@ check('C5 a request can only name the artist’s own artworks', r.s === 409);
 r = await call('PUT', '/api/admin/galleries/spaces/targets', FOUNDER, { target_artists: 1, target_works: 1 });
 check('R1 the founder edits the readiness targets; readiness is measured against them', r.s === 200 && r.j.gallery.target_artists === 1 && r.j.gallery.target_works === 1);
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('R2 readiness counts only published members: Spaces has 1 published live artist (the newly invited one is not published yet) and 1 live work, and is ready', gal('spaces').live_artists === 1 && gal('spaces').live_works === 1 && gal('spaces').ready === true);
+check('R2 readiness counts only published members: Spaces has 1 published live artist (the newly invited one is not published yet) and their works not excluded, and is ready', gal('spaces').live_artists === 1 && gal('spaces').live_works === aoifeN() - 1 && gal('spaces').ready === true);
 r = await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'open' });
 const r6 = await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'open', confirm: 'OPEN SPACES' });
 check('R3 opening needs the founder’s typed confirmation', r.s === 409 && r6.s === 200 && r6.j.gallery.status === 'open' && !!r6.j.gallery.opened_at);
@@ -190,12 +195,13 @@ r = await call('PUT', '/api/admin/galleries/being/targets', FOUNDER, { target_ar
 r = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING' });
 const r7 = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING', below_target: true });
 const r8 = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'in_preparation' });
-check('R4 below its target a gallery opens only when the founder confirms that too; it can be returned to In preparation', r.s === 409 && r7.s === 200 && r8.s === 200 && r8.j.gallery.status === 'in_preparation' && r8.j.gallery.opened_at === null);
+check('R4 targets are advisory (29 Nov 2026): below its target a gallery opens on the typed confirmation alone; it can be returned to In preparation', r.s === 200 && r7.s === 200 && r8.s === 200 && r8.j.gallery.status === 'in_preparation' && r8.j.gallery.opened_at === null);
 r = await call('POST', '/api/admin/galleries/contemporary/status', FOUNDER, { status: 'paused' });
 const r9 = await call('PUT', '/api/admin/galleries/contemporary/targets', FOUNDER, { target_artists: 1, target_works: 1 });
 check('R5 Contemporary cannot be paused, closed or re-targeted here (it stays open, as today)', r.s === 409 && r9.s === 409);
-check('R6 the Studio record of an opened gallery does not change the public site: the launch switches still say in_preparation',
-  JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).spaces_gallery_state === 'in_preparation');
+check('R6 the public state of each gallery is its launch switch: Spaces in preparation or open (Phase E, founder decision 29 Nov 2026), Being still in preparation',
+  ['in_preparation', 'open'].includes(JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).spaces_gallery_state)
+  && JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).being_gallery_state === 'in_preparation');
 
 // W · leaving a gallery
 r = await call('POST', '/api/galleries/spaces/withdraw', 'aoife@example.test');

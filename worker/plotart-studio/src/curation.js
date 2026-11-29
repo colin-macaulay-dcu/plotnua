@@ -15,6 +15,10 @@
      - a newly published member who is not in the arrangement is added at the end (never in the opening row, never
        displacing anyone), with a notice;
      - an internal test account never appears; Spaces and Being are published only while open.
+   Automatic defaults (founder operating model, 29 Nov 2026): a gallery that has never been arranged (no saved rows) starts
+   from a default arrangement: its first three members with an available work make the opening row, each with their first
+   available work, and everyone else follows. An opening place saved without an artwork takes the artist's first available
+   work. The founder can override any of it at any time; nothing is ever required before Publish.
    Historical data (homepage_features, gallery_features, gallery_positions, gallery_order) is kept and never written here. */
 import { Bad, now } from './lib.js';
 import * as G from './galleries.js';
@@ -79,9 +83,23 @@ async function explain(env, g, r, mem, published) {
 
 /* The arrangement for one stage as the page would show it: stored rows explained, then members not yet placed (added at
    the end, never in the opening row). */
+/* The default arrangement of a gallery that has never been arranged: gallery order where one is saved, then the rest of
+   the members in published order; the first three with an available work open the gallery with it. */
+async function defaults(env, g, mem) {
+  const ord = (await all(env, 'SELECT artist_id FROM gallery_order WHERE gallery_id = ? ORDER BY position', g)).map(r => r.artist_id).filter(id => mem.has(id));
+  const ids = [...ord, ...[...mem.keys()].filter(id => !ord.includes(id))], rows = [];
+  const opening = ids.filter(id => mem.get(id).works.some(w => w.eligible)).slice(0, OPEN);
+  opening.forEach((id, i) => rows.push({ position: i + 1, artist_id: id, artwork_id: mem.get(id).works.find(w => w.eligible).artwork_id, opening: true }));
+  ids.filter(id => !opening.includes(id)).forEach((id, i) => rows.push({ position: OPEN + 1 + i, artist_id: id, artwork_id: null, opening: false }));
+  return rows;
+}
+async function stageRows(env, g, stage, mem) {
+  const rows = await stored(env, g, stage);
+  return rows.length || stage !== 'draft' ? { rows, auto: false } : { rows: await defaults(env, g, mem), auto: true };
+}
 async function arrangement(env, g, stage, mem, published) {
-  const rows = await stored(env, g, stage), out = [];
-  for (const r of rows) out.push(await explain(env, g, r, mem, published));
+  const { rows, auto } = await stageRows(env, g, stage, mem), out = [];
+  for (const r of rows) out.push({ ...(await explain(env, g, r, mem, published)), ...(auto ? { automatic_arrangement: true } : {}) });
   const placed = new Set(rows.map(r => r.artist_id));
   let next = Math.max(OPEN, ...rows.map(r => r.position)) + 1;
   for (const m of mem.values()) if (!placed.has(m.artist_id))
@@ -123,6 +141,7 @@ export async function saveDraft(env, founder, g, body, published) {
     const m = mem.get(artist);
     if (!m) throw new Bad(`An artist in position ${i + 1} isn’t a published member of ${G.TITLES[g]}`, 409);
     if (i < OPEN) {
+      if (!work) { const f = m.works.find(x => x.eligible); if (f) return { position: i + 1, artist_id: artist, artwork_id: f.artwork_id }; }
       const e = work && elig.get(work);
       if (!e || e.artist_id !== artist) throw new Bad(`Position ${i + 1} is in the opening row: choose an available artwork by ${m.display_name}`, 409);
     } else if (work) {
@@ -151,8 +170,15 @@ export async function publish(env, founder, g, published) {
   const st = (await G.settings(env))[g].status;
   if (st !== 'open') throw new Bad(`${G.TITLES[g]} is ${st.replace('_', ' ')}: its arrangement can be prepared, but it is published only once the gallery is open`, 409);
   const elig = await SC.eligible(env, g, published);
-  const open = await all(env, "SELECT position, artist_id, artwork_id FROM gallery_showcase WHERE gallery_id = ? AND stage = 'draft' ORDER BY position", g);
-  if (!open.length) throw new Bad('Save the arrangement first: the opening row is empty', 409);
+  let open = await all(env, "SELECT position, artist_id, artwork_id FROM gallery_showcase WHERE gallery_id = ? AND stage = 'draft' ORDER BY position", g);
+  if (!open.length && !(await all(env, "SELECT 1 FROM gallery_curation WHERE gallery_id = ? AND stage = 'draft' LIMIT 1", g)).length) {
+    // never arranged: the default arrangement is saved as the draft first (29 Nov 2026), so Publish needs no other step
+    const mem = await members(env, g, published), d = await defaults(env, g, mem);
+    if (!d.some(r => r.opening)) throw new Bad(`${G.TITLES[g]} has no member with an available, published artwork yet`, 409);
+    await saveDraft(env, founder, g, { items: d.map(r => ({ artist_id: r.artist_id, artwork_id: r.artwork_id })) }, published);
+    open = await all(env, "SELECT position, artist_id, artwork_id FROM gallery_showcase WHERE gallery_id = ? AND stage = 'draft' ORDER BY position", g);
+  }
+  if (!open.length) throw new Bad('Choose at least one artist for the opening row and save', 409);
   const bad = open.filter(d => { const e = elig.get(d.artwork_id); return !e || e.artist_id !== d.artist_id || T.isTest(env, d.artist_id); });
   if (bad.length) throw new Bad(`Not published: opening position${bad.length > 1 ? 's' : ''} ${bad.map(b => b.position).join(' and ')} ${bad.length > 1 ? 'are' : 'is'} no longer eligible. Choose again and save.`, 409);
   const at = now();
@@ -182,7 +208,10 @@ export async function pipeline(env, published) {
       .map(r => ({ position: r.position, artist: mem.get(r.artist_id).slug, work: r.artwork_id }));
     const rest = rows.filter(r => !r.opening && mem.has(r.artist_id)).map(r => {
       const m = mem.get(r.artist_id), w = r.artwork_id && m.works.find(x => x.artwork_id === r.artwork_id && x.eligible);
-      return { artist: m.slug, work: w ? w.artwork_id : null };
+      // Spaces and Being: the page is told the work itself (chosen, else the first available IN THIS GALLERY), so an
+      // excluded work is never chosen by the page's own fallback. Contemporary keeps null = automatic, as before.
+      const auto = g === 'contemporary' ? null : (m.works.find(x => x.eligible) || {}).artwork_id || null;
+      return { artist: m.slug, work: w ? w.artwork_id : auto };
     });
     // artists who hold an opening place whose work is not eligible now: their place stays empty and they are not
     // appended below either (the founder decides; nothing moves automatically)

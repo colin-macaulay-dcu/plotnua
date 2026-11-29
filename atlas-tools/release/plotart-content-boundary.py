@@ -169,6 +169,22 @@ def main(base, rel, instant):
             except (ValueError, TypeError) as e:
                 refused.append(path + ": " + str(e))
             continue
+        if path in ("plotart/spaces/index.html", "plotart/being/index.html") and st == "M":
+            # An open Spaces or Being page (Phase E, founder decision 29 Nov 2026): exactly like the Contemporary page, only its
+            # two generated regions may change, and only to exactly what its arrangement renders from the published galleries.
+            # A holding page (no regions) can never change here: opening a gallery is a code release.
+            try:
+                a, b = show(base, path).decode(), show(rel, path).decode()
+                if GRID.sub(b"<grid/>", FEAT.outside(a).encode()) != GRID.sub(b"<grid/>", FEAT.outside(b).encode()):
+                    refused.append("%s: changed outside its opening row and gallery regions" % path)
+                else:
+                    names = git("ls-tree", "-r", "--name-only", rel, "plotart/artists").splitlines()
+                    packages = [json.loads(show(rel, n)) for n in names if re.fullmatch(r"plotart/artists/[a-z0-9-]+/gallery.json", n)]
+                    if not FEAT.consistent(b, packages):
+                        refused.append(path + ": the gallery differs from what its arrangement renders from the published galleries")
+            except (ValueError, TypeError) as e:
+                refused.append(path + ": " + str(e))
+            continue
         if path in {"plotart/" + p for p in SEO.GENERATED_PATHS} and st == "M":
             try:
                 a, b = show(base, path).decode(), show(rel, path).decode()

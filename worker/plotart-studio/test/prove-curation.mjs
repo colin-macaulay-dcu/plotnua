@@ -58,15 +58,19 @@ const d1 = (await rows('gallery_showcase', 'draft')) + '|' + (await rows('galler
 const bad = [
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items, { artist_id: 'adan', artwork_id: null }] }),                         // an artist twice
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: TEST, artwork_id: 'watestacct1' }] }),                          // test account
-  await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: null }, ...items.slice(1, 4)] }),          // opening without an artwork
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: 'waben1' }] }),                             // another artist's work
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items.slice(0, 3), { artist_id: 'aeve', artwork_id: 'waann2' }] }),       // 4+ another artist's work
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items.slice(0, 3), { artist_id: 'azzz', artwork_id: null }] }),           // not a member
   await call('PUT', '/api/admin/curation/contemporary', 'ann@example.test', { items }),                                                                 // an artist
 ];
-check('C4 refused, changing nothing: an artist twice, a test account, an opening place without an available artwork, another artist\'s work (opening or later), a non-member; only the founder can save',
-  bad.slice(0, 6).every(x => x.s === 400 || x.s === 409) && bad[6].s === 403 && (await rows('gallery_showcase', 'draft')) + '|' + (await rows('gallery_curation', 'draft')) === d1,
+check('C4 refused, changing nothing: an artist twice, a test account, another artist\'s work (opening or later), a non-member; only the founder can save',
+  bad.slice(0, 5).every(x => x.s === 400 || x.s === 409) && bad[5].s === 403 && (await rows('gallery_showcase', 'draft')) + '|' + (await rows('gallery_curation', 'draft')) === d1,
   JSON.stringify(bad.map(x => x.s)));
+// founder operating model (29 Nov 2026): an opening place saved without an artwork takes the artist's first available work
+const auto1 = await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: null }, ...items.slice(1, 4)] });
+check('C4b an opening place without a chosen artwork is saved with the artist\'s first available work (selected automatically)',
+  auto1.s === 200 && (await rows('gallery_showcase', 'draft')).startsWith('1:ann=waann1,'), auto1.t.slice(0, 200));
+await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items });   // back to the draft above
 const old = [await call('PUT', '/api/admin/showcase/contemporary', FOUNDER, { items: [{ position: 1, artist_id: 'aann', artwork_id: 'waann1' }] }), await call('POST', '/api/admin/showcase/contemporary/publish', FOUNDER)];
 check('C5 the separate showcase writes are closed once curation is installed (no partial update outside Curate)', old.every(x => x.s === 409) && (await rows('gallery_showcase', 'draft')).startsWith('1:dan'), JSON.stringify(old.map(x => x.s)));
 let dup = 'refused'; try { await db.prepare("INSERT INTO gallery_curation VALUES ('contemporary','draft',9,'adan',NULL,'2026-11-26T00:00:00.000Z','f@x.ie')").run(); dup = 'ok'; } catch { /* */ }

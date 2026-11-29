@@ -83,7 +83,7 @@ FOOT_ARTISTS = '<li><a href="%s" data-pa-track="footer_artist_studio">Artist Stu
 GALLERIES = (("contemporary", "gallery/", "Contemporary", "nav_gallery_contemporary"),
              ("spaces", "spaces/", "Spaces", "nav_gallery_spaces"),
              ("being", "being/", "Being", "nav_gallery_being"))
-GALLERY_STATES = ("in_preparation",)   # Phase A: no new gallery can be opened; opening is Phase E (guard L21)
+GALLERY_STATES = ("in_preparation", "open")   # Phase E (founder decision 29 Nov 2026): Spaces opens; guard L21 checks each state
 FOOT_GALLERIES = ('<li><a href="{R}gallery/">Contemporary</a></li><li><a href="{R}spaces/">Spaces</a></li>'
                   '<li><a href="{R}being/">Being</a></li><li><a href="{R}mobile-gallery/">Mobile Gallery</a></li>')
 PREP_NOTE = '<span class="pa-dd-note">In preparation</span>'
@@ -95,7 +95,7 @@ def gallery_state(key):
         return "open"
     st = SEO.switches().get(key + "_gallery_state")
     if st not in GALLERY_STATES:
-        raise ValueError("%s_gallery_state must be one of %s in Phase A, not %r" % (key, GALLERY_STATES, st))
+        raise ValueError("%s_gallery_state must be one of %s, not %r" % (key, GALLERY_STATES, st))
     return st
 
 

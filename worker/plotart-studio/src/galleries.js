@@ -10,15 +10,18 @@
      and every work of a live Contemporary member is in Contemporary unless an explicit 'withdrawn' placement row takes
      it out. Nothing is ever written for existing artists or artworks; the first time an artist who has no rows is given
      any membership row, their Contemporary membership is first written down as it already was (live, 'existing_contemporary').
-   - Spaces and Being start empty. Nobody is assigned to them automatically. A work is placed there only with
-     the founder's approval and the artist's acceptance, and only while the artist is a live member of that gallery.
+   - Spaces and Being start empty. Nobody is assigned to them automatically. Membership is the founder's curatorial
+     decision. Since 29 Nov 2026 (founder operating model): every published work of a live member is AVAILABLE in that
+     gallery automatically, exactly as in Contemporary, unless it is excluded: a placement row closed (withdrawn, declined
+     or refused, by the founder or the artist) AFTER the artist's membership began. Rows closed before it (an earlier
+     membership) no longer count, so a re-joining starts afresh. Placing a work individually is optional, never required.
    - Order: unlimited per gallery. Contemporary keeps positions 01-25 in gallery_positions (unchanged and still guarded
      by its own checks); gallery_order holds Contemporary positions from 26 and every position of the other two galleries.
    - Artists in Focus: Spaces and Being each have their own selection of up to six (gallery_features);
      Contemporary keeps homepage_features (featured.js), unchanged.
    - Image-use consent: per use, recorded, optional (licence PA-GPIL §3.2, no standing opt-in). image_use_consents is
      append-only: this module never updates or deletes a consent row; a withdrawal is a new 'no'.
-   - Readiness targets are editable and advisory; opening a gallery is the founder's explicit act (typed confirmation).
+   - Readiness targets are editable and advisory only (never a refusal); opening a gallery is the founder's explicit act (typed confirmation).
      Contemporary is always open. Opening here changes the Studio's record only: the public site shows a gallery as
      open only when its own launch switch is changed in a separate, approved release (Phase E).
    This module writes only the seven migration-0023 tables and the audit log. It never changes an artist, artwork, image,
@@ -86,8 +89,6 @@ export async function setStatus(env, founder, g, body, visibleSql) {
   if (s.status === want) return { changed: false, gallery: (await readiness(env, visibleSql))[g] };
   if (want === 'open') {
     if (body.confirm !== `OPEN ${TITLES[g].toUpperCase()}`) throw new Bad(`To open it, type OPEN ${TITLES[g].toUpperCase()}`, 409);
-    const r = (await readiness(env, visibleSql))[g];
-    if (!r.ready && body.below_target !== true) throw new Bad(`${TITLES[g]} has ${r.live_artists} of ${r.target_artists} artists and ${r.live_works} of ${r.target_works} works. Confirm opening below the target to continue.`, 409);
     s.opened_at = now(); s.opened_by = founder;
   }
   if (want === 'in_preparation') { s.opened_at = null; s.opened_by = null; }
@@ -473,6 +474,8 @@ export async function founderPlacement(env, founder, g, artworkId, action) {
   } else if (action === 'place') {
     if (!(await isLive(env, w.artist_id, g))) throw new Bad(`The artist isn’t a member of ${TITLES[g]} yet`, 409);
     if (cur && cur.state === 'live') throw new Bad('Already placed', 409);
+    // (29 Nov 2026) a member's work is available automatically; placing it explicitly is optional and records the founder's
+    // curatorial inclusion (live at once), and is how an excluded work is put back
     // Founder-controlled curation (29 Nov 2026): placing a member's published work in a gallery is curatorial and is live at
     // once, including an earlier placement still waiting for the artist. artist_accepted_at holds the placement date (the table
     // requires one for a live row); the audit entry records it as the founder's placement. The artist can still take it out.
@@ -480,6 +483,13 @@ export async function founderPlacement(env, founder, g, artworkId, action) {
     await commit(env, [placementUpsert(env, w, g, { state: 'live', proposed_by: asked ? cur.proposed_by : founder,
       founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: asked || at }, cur, true),
       ...(await hasProv(env) ? [provWork(env, w.id, g, asked ? null : at)] : [])], 0);
+  } else if (action === 'withdraw' && (!cur || CLOSED.includes(cur.state))) {
+    // Exclude a work that is available automatically (no row, or a row closed before this membership began)
+    if (cur && excluded(cur, effective(await rowsFor(env, w.artist_id), g))) throw new Bad(`Already excluded from ${TITLES[g]}`, 409);
+    await commit(env, [cur
+      ? env.DB.prepare(`UPDATE artwork_placements SET state='withdrawn', closed_by=?, closed_at=?, updated_at=? WHERE ${PLACE_CAS}`).bind(founder, at, at, w.id, g, cur.state, cur.updated_at)
+      : env.DB.prepare(`INSERT INTO artwork_placements (artwork_id, artist_id, gallery_id, state, proposed_by, proposed_at, closed_by, closed_at, updated_at)
+          VALUES (?,?,?,'withdrawn',?,?,?,?,?) ON CONFLICT(artwork_id, gallery_id) DO NOTHING`).bind(w.id, w.artist_id, g, founder, at, founder, at, at), unfeature(env, w, g)], 0);
   } else if (action === 'refuse' || action === 'withdraw') {
     if (!cur || !(action === 'refuse' ? ['proposed', 'artist_accepted'] : [...OPEN_STATES, 'live']).includes(cur.state)) throw new Bad('Nothing to ' + action, 409);
     await commit(env, [env.DB.prepare(`UPDATE artwork_placements SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${PLACE_CAS}`)
@@ -518,10 +528,15 @@ export async function placementView(env, artistId) {
 }
 
 /* ---- who and what is in each gallery (published galleries only) ------------------------------------------------------ */
+// Spaces and Being (founder operating model, 29 Nov 2026): a live member's published work is available unless excluded by a
+// placement row closed after the membership began (see the header).
+const CLOSED = ['withdrawn', 'declined', 'refused'];
+export const memberSince = e => (e && (e.founder_placed_at || e.artist_accepted_at || e.founder_approved_at)) || '';
+export function excluded(p, e) { return !!p && CLOSED.includes(p.state) && String(p.closed_at || '') >= memberSince(e); }
 // published: [{artist_id, slug, display_name, works:[{id, slug, ...}]}] from featured.js (latest published version, shown works).
 export async function contents(env, published) {
   const rows = await all(env, 'SELECT * FROM gallery_memberships');
-  const pl = await all(env, `SELECT p.artwork_id, p.artist_id, p.gallery_id, p.state ${PLACEMENTS}`);
+  const pl = await all(env, `SELECT p.artwork_id, p.artist_id, p.gallery_id, p.state, p.closed_at ${PLACEMENTS}`);
   const out = Object.fromEntries(GALLERIES.map(g => [g, { artists: [], works: [] }]));
   for (const a of published) {
     const mine = rows.filter(r => r.artist_id === a.artist_id);
@@ -530,8 +545,8 @@ export async function contents(env, published) {
       if (!e || e.state !== 'live') continue;
       const works = a.works.filter(w => g === 'contemporary'
         ? !pl.some(p => p.artwork_id === w.id && p.artist_id === a.artist_id && p.gallery_id === 'contemporary')
-        : pl.some(p => p.artwork_id === w.id && p.artist_id === a.artist_id && p.gallery_id === g && p.state === 'live'));
-      out[g].artists.push({ artist_id: a.artist_id, slug: a.slug, display_name: a.display_name, works: works.length });
+        : !excluded(pl.find(p => p.artwork_id === w.id && p.artist_id === a.artist_id && p.gallery_id === g), e));
+      out[g].artists.push({ artist_id: a.artist_id, slug: a.slug, display_name: a.display_name, works: works.length, work_ids: works.map(w => w.id) });
       out[g].works.push(...works.map(w => ({ artist_id: a.artist_id, artist: a.slug, work: w.slug, artwork_id: w.id })));
     }
   }

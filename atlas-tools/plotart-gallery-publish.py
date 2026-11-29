@@ -144,6 +144,47 @@ def home_from_opening():
         open(home, "w", encoding="utf-8").write(doc)
 
 
+NEW_PAGES = {"spaces": "spaces/index.html", "being": "being/index.html"}
+
+
+def regrid_open_galleries():
+    """Spaces and Being, once open (Phase E, founder decision 29 Nov 2026): each open gallery page is re-rendered from the
+    founder's published arrangement for it in Studio (GET /api/pipeline/gallery-curation) and its verified live members
+    (GET /api/pipeline/galleries), exactly as the Contemporary page. Only open pages (switch open, and the Studio says open)
+    that already carry both generated regions are touched; when the Studio cannot answer, the page is kept unchanged.
+    Returns the pages changed (paths under plotart/)."""
+    changed = []
+    todo = [g for g in NEW_PAGES if S.gallery_state(g) == "open"]
+    if not todo:
+        return changed
+    try:
+        cur, gal = _get("/api/pipeline/gallery-curation"), _get("/api/pipeline/galleries")
+    except Exception:                                # noqa: BLE001 - an unavailable Studio keeps the pages as they are
+        return changed
+    if not (cur or {}).get("installed") or not (gal or {}).get("installed"):
+        return changed
+    pkgs = published()
+    pub = sorted(p["artist"]["slug"] for p in pkgs if p.get("publication", {}).get("state") == "approved")
+    for g in todo:
+        a = next((x for x in cur.get("galleries", []) if x.get("gallery") == g), None)
+        m = next((x for x in gal.get("galleries", []) if x.get("gallery") == g), None)
+        if a is None or m is None or a.get("status") != "open" or not isinstance(m.get("artists"), list):
+            continue
+        path = os.path.join(ROOT, "plotart", NEW_PAGES[g])
+        doc = open(path, encoding="utf-8").read()
+        if P.vg_region(doc) is None or not FEAT.REGION.search(doc):
+            continue
+        members = sorted(set(m["artists"]) & set(pub))
+        arr = FEAT.check_arrangement({"opening": sorted(a.get("opening", []), key=lambda i: i.get("position", 0)), "rest": a.get("rest", []),
+                                      "held": a.get("held", []), "members": members, "outside": [s_ for s_ in pub if s_ not in members]})
+        new = FEAT.update(doc, arr, pkgs)
+        if new != doc:
+            open(path, "w", encoding="utf-8").write(new)
+            changed.append(NEW_PAGES[g])
+        print("PLOTART CONTENT · %s gallery · %d members, %d opening · %s" % (g, len(members), len(arr["opening"]), "updated" if new != doc else "unchanged"), flush=True)
+    return changed
+
+
 def regrid(arr=None):
     """Rebuild the Contemporary gallery page from the published galleries and the founder's arrangement (one curated
     gallery, 26 Nov 2026): the opening row, then the rest, each MEMBER once. With no arrangement from the Studio this run,
@@ -354,12 +395,13 @@ def publish_item(q, final=True):
             sm.write_text(SEO.update_sitemap(sm.read_text(), published(), SEO.switches()))
             C.refresh(ROOT, published())
             regrid()                            # the founder's arrangement: opening row and Explore the Gallery, published work only
+            regrid_open_galleries()             # Spaces and Being, once open: the same, from their own arrangement and members
             home_from_opening()                 # design standard (29 Nov 2026): the homepage Contemporary panel is the opening's first work
             OPP.refresh(ROOT, published())     # the opportunity lists (only published artists, only what they chose to show), with the same representative artworks
     except Exception as e:                       # noqa: BLE001 - any failure refuses this item, never a half-publish
         why = "refused: %s: %s" % (type(e).__name__, e)
     if why is None:
-        git("add", "-A", "plotart/artists", "plotart/gallery/index.html", "image-provenance-records.json", "sitemap.xml", *["plotart/" + p for p in SEO.GENERATED_PATHS],
+        git("add", "-A", "plotart/artists", "plotart/gallery/index.html", *["plotart/" + p for p in NEW_PAGES.values()], "image-provenance-records.json", "sitemap.xml", *["plotart/" + p for p in SEO.GENERATED_PATHS],
             *["plotart/" + p for p in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", p))])
         git("-c", "user.name=PlotArt content pipeline", "-c", "user.email=hello@plotnua.ie", "commit", "-q", "-m",
             "PlotArt content: %s · version %d · %s (Studio queue %s)" % (q["artist_id"], q["version"], q["kind"], q["id"]))
@@ -407,6 +449,12 @@ def curation_sync(final=True):
         before = open(os.path.join(ROOT, page), encoding="utf-8").read()
         opp = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))}
         regrid()
+        news = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in NEW_PAGES.values()}
+        regrid_open_galleries()            # Spaces and Being, once open (Phase E, 29 Nov 2026)
+        for q, b in news.items():
+            a2 = open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()
+            if a2 != b and FEAT.outside(b[:P.vg_region(b)[0]] + P.VG_BEGIN + P.VG_END + b[P.vg_region(b)[1]:]) != FEAT.outside(a2[:P.vg_region(a2)[0]] + P.VG_BEGIN + P.VG_END + a2[P.vg_region(a2)[1]:]):
+                raise ValueError("the arrangement update would change plotart/%s outside its two generated regions" % q)
         OPP.refresh(ROOT, published())     # the representative artworks mirror to Living Gallery, Art for Hire and the lists
         after = open(os.path.join(ROOT, page), encoding="utf-8").read()
         blank = lambda d: FEAT.outside(d[:P.vg_region(d)[0]] + P.VG_BEGIN + P.VG_END + d[P.vg_region(d)[1]:])
@@ -416,12 +464,12 @@ def curation_sync(final=True):
             if OPP.outside(b) != OPP.outside(open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()):
                 raise ValueError("the arrangement update would change plotart/%s outside its opportunity region" % q)
     except Exception as e:                           # noqa: BLE001
-        subprocess.run(["git", "checkout", "-q", "--", page, *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))]], cwd=ROOT)
+        subprocess.run(["git", "checkout", "-q", "--", page, *["plotart/" + q for q in NEW_PAGES.values()], *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))]], cwd=ROOT)
         print("PLOTART CONTENT · gallery arrangement · FAILED · %s" % e)
         return 1, False
     if not git("status", "--porcelain"):
         return 0, False
-    git("add", page, *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))])
+    git("add", page, *["plotart/" + q for q in NEW_PAGES.values()], *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))])
     git("-c", "user.name=PlotArt content pipeline", "-c", "user.email=hello@plotnua.ie", "commit", "-q", "-m",
         "PlotArt content: gallery arrangement (founder's Curate in PlotArt Studio)")
     why = guards(base, False)
