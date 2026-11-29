@@ -1824,6 +1824,7 @@ async function route(req, env) {
       // Three galleries (Phase B): an optional choice of galleries at invitation. Absent: Contemporary by default, as today.
       if (b.galleries !== undefined && !G.validInviteGalleries(b.galleries)) throw new Bad('Choose one or more galleries');
       if (b.galleries !== undefined && !(await G.installed(env))) throw new Bad('Gallery choice at invitation needs the three-gallery records (migration 0023)', 503);
+      if (b.galleries !== undefined) await G.hasProv(env);   // founder placement provenance (0033), read once before the batch
       const id = rid('a'), at = now();
       const writes = [
         foundingException && foundingReservation

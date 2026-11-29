@@ -1627,3 +1627,8 @@ CREATE INDEX IF NOT EXISTS commercial_placements_end ON commercial_placements(st
 CREATE TRIGGER IF NOT EXISTS commercial_placements_chosen BEFORE INSERT ON commercial_placements
   WHEN NOT EXISTS (SELECT 1 FROM commercial_selections s WHERE s.id = NEW.selection_id AND s.lead_id = NEW.lead_id AND s.status = 'client_chosen')
   BEGIN SELECT RAISE(ABORT, 'commercial_placements: only a work the artist approved and the business chose can be placed'); END;
+
+-- PlotArt Studio · migration 0033 · Founder placement provenance (29 Nov 2026). NOT APPLIED IN PRODUCTION until approved.
+-- See migrations/0033_founder_placement_provenance.sql. founder_placed_at set = the founder's curatorial placement (not consent).
+ALTER TABLE gallery_memberships ADD COLUMN founder_placed_at TEXT CHECK (founder_placed_at IS NULL OR length(founder_placed_at) BETWEEN 20 AND 30);
+ALTER TABLE artwork_placements ADD COLUMN founder_placed_at TEXT CHECK (founder_placed_at IS NULL OR length(founder_placed_at) BETWEEN 20 AND 30);
