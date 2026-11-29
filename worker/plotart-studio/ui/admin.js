@@ -316,16 +316,16 @@
       const cur = x => x.state !== 'live' ? '—' : [x.curate.published ? `Published place ${x.curate.published}` : 'Not placed yet (added at the end)',
         x.curate.draft && x.curate.draft !== x.curate.published ? `draft place ${x.curate.draft}` : ''].filter(Boolean).join(' · ');
       box.innerHTML = `<p class="st-em-h">Galleries for <b>${E(d.artist.display_name)}</b> <span class="st-muted">· gallery ${d.artist.published ? 'published' : 'not published yet'}</span></p>
-        <p class="st-muted st-em-note">Your choice here is your approval. Spaces, Being and any later invitation to Contemporary go live only when the artist accepts in their Studio; a request from the artist is their acceptance. Changing galleries never changes their Studio access, agreement, Founding status, commission, artworks, biography, images, gallery address, opportunities or delivery preferences, and needs no new account or unpublishing.</p>
+        <div class="st-muted st-em-note">Invitations go live when the artist accepts. <details class="st-gm-more"><summary>More</summary>Your choice is your approval. Spaces, Being and any later invitation to Contemporary are live only once the artist accepts in their Studio; a request from the artist is their acceptance. A move keeps the current gallery until they accept the new one. Changing galleries never changes their Studio access, agreement, Founding status, commission, artworks, biography, images, gallery address, opportunities or delivery preferences, and needs no new account or unpublishing.</details></div>
         <div class="st-scroll"><table class="st-table st-gm-table"><thead><tr><th>Gallery</th><th>Membership</th><th>On the website</th><th>Curate</th><th></th></tr></thead><tbody>
         ${d.galleries.map(x => `<tr data-gmrow="${x.gallery_id}"><td><b style="color:var(--ivory)">${GT[x.gallery_id]}</b>${x.gallery_status !== 'open' ? '<br><span class="st-muted">In preparation</span>' : ''}</td>
-          <td><span class="st-gm-state st-gm-${E(x.state)}">${E(x.label)}</span>${x.implicit ? '<br><span class="st-muted">Default membership from joining</span>' : ''}${x.invited_at && x.awaiting_artist ? `<br><span class="st-muted">Invited ${when(x.invited_at)}</span>` : ''}${x.accepted_at && x.state === 'live' && !x.implicit ? `<br><span class="st-muted">Accepted ${when(x.accepted_at)}</span>` : ''}${x.contemporary_position ? `<br><span class="st-muted">Holds Contemporary position ${x.contemporary_position}</span>` : ''}</td>
+          <td><span class="st-gm-state st-gm-${E(x.state)}">${E(x.label)}</span>${x.implicit ? '<br><span class="st-muted">Default membership from joining</span>' : ''}${x.invited_at && x.awaiting_artist ? `<br><span class="st-muted">Invited ${when(x.invited_at)} · not yet a member</span>` : ''}${x.move_from ? `<br><span class="st-gm-move-note">Move: leaves ${GT[x.move_from]} when they accept</span>` : ''}${x.accepted_at && x.state === 'live' && !x.implicit ? `<br><span class="st-muted">Accepted ${when(x.accepted_at)}</span>` : ''}${x.contemporary_position ? `<br><span class="st-muted">Holds Contemporary position ${x.contemporary_position}</span>` : ''}</td>
           <td>${E(why(x))}</td><td>${E(cur(x))}</td>
           <td class="st-row">${x.actions.map(k => `<button class="st-btn st-btn--small${k === 'remove' || k === 'refuse' ? ' st-btn--danger' : k === 'add' || k === 'approve' ? ' st-btn--solid' : ''}" data-gmact="${k}" data-gmg="${x.gallery_id}">${E(GM_ACT[k](x.gallery_id))}</button>`).join('')}</td></tr>`).join('')}
         </tbody></table></div>
         ${d.can_move_from.length && d.galleries.some(x => x.state !== 'live') ? `<div class="st-row st-gm-move"><label>Move from <select data-gmfrom>${d.can_move_from.map(g => `<option value="${g}">${GT[g]}</option>`).join('')}</select></label>
           <label>to <select data-gmto>${d.galleries.filter(x => x.state !== 'live').map(x => `<option value="${x.gallery_id}">${GT[x.gallery_id]}</option>`).join('')}</select></label><button class="st-btn st-btn--small" data-gmmove>Move</button>
-          <span class="st-muted">Invites to the new gallery, then removes from the old one.</span></div>` : ''}
+          <span class="st-muted">Invites to the new gallery; they stay in the current one until they accept.</span></div>` : ''}
         <p class="st-err" role="alert" data-gmerr></p>`;
       const sum = $(`[data-gmsum="${d.artist.id}"]`); if (sum) sum.textContent = ' · ' + gmSummary(d);
     };
@@ -342,8 +342,8 @@
         if (b.dataset.gmmove !== undefined) {
           const from = $('[data-gmfrom]', box).value, to = $('[data-gmto]', box).value;
           if (from === to) { err.textContent = 'Choose two different galleries.'; return; }
-          if (!confirm(`Move ${name} from ${GT[from]} to ${GT[to]}? They are invited to ${GT[to]} (live once they accept in their Studio) and removed from ${GT[from]} now, including its curated arrangement. Nothing else about the artist changes.`)) return;
-          b.disabled = true; gmPanel(box, await api('POST', `/api/admin/artists/${id}/galleries/move`, { from, to })); say('Moved');
+          if (!confirm(`Invite ${name} to ${GT[to]} as a move from ${GT[from]}? They stay in ${GT[from]} until they accept ${GT[to]} in their Studio; then they leave ${GT[from]} and its curated arrangement. If they decline, nothing changes. Nothing else about the artist changes.`)) return;
+          b.disabled = true; gmPanel(box, await api('POST', `/api/admin/artists/${id}/galleries/move`, { from, to })); say('Invitation sent as a move');
         } else {
           const k = b.dataset.gmact, g = b.dataset.gmg;
           if (['remove', 'refuse', 'cancel'].includes(k) && !confirm(`${GM_ACT[k](g)} for ${name}? ${k === 'remove' ? `They leave ${GT[g]} and its curated arrangement now. ` : ''}Their account, agreement, artworks and gallery address stay exactly as they are.`)) return;

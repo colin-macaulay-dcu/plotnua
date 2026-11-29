@@ -97,14 +97,39 @@ r = await act('abrian', 'contemporary', 'add');
 check('F8 Invite back to Contemporary: waits for the artist; then live after they accept', r.s === 200 && st(r.j, 'contemporary').state === 'founder_approved'
   && (await call('POST', '/api/galleries/contemporary/accept', 'brian@example.test')).s === 200 && (await members('contemporary')).includes('brian-test'));
 
-/* ---- V · move ---- */
+/* ---- V · move: an invitation that keeps the current membership until the artist accepts ---- */
+const aud = async (id, action) => (await db.prepare('SELECT COUNT(*) n FROM audit WHERE artist_id = ? AND action = ?').bind(id, action).first()).n;
 r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'spaces' });
-check('V1 Move Contemporary → Spaces: invited to Spaces, removed from Contemporary, in one action', r.s === 200 && st(r.j, 'spaces').state === 'founder_approved' && st(r.j, 'contemporary').state === 'withdrawn');
-r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
-check('V2 a move from a gallery the artist isn’t in is refused and changes nothing', r.s === 409 && await L(o1) === 'contemporary:withdrawn,spaces:founder_approved,being:none');
+check('V1 Move Contemporary → Spaces: an invitation to Spaces marked as a move; still a live Contemporary member (pending is not membership)',
+  r.s === 200 && st(r.j, 'spaces').state === 'founder_approved' && st(r.j, 'spaces').move_from === 'contemporary' && st(r.j, 'contemporary').state === 'live'
+  && (await members('contemporary')).length >= 0 && !(await members('spaces')).includes('one-contemporary'), JSON.stringify(r.j).slice(0, 300));
+r = await call('POST', '/api/galleries/spaces/accept', 'one@example.test');
+d = await gm(o1);
+check('V2 the artist accepts: Spaces live, Contemporary ends now (withdrawn), the move marker is cleared, and the move is in the audit trail',
+  r.s === 200 && st(d, 'spaces').state === 'live' && st(d, 'contemporary').state === 'withdrawn' && st(d, 'spaces').move_from === null
+  && await aud(o1, 'gallery_move_requested') === 1 && await aud(o1, 'gallery_move_completed') === 1);
+r = await call('POST', `/api/admin/artists/${o4}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
+const dec = await call('POST', '/api/galleries/being/decline', 'four@example.test');
+check('V3 the artist declines the move: Being declined, Contemporary untouched (still live)', r.s === 200 && dec.s === 200 && await L(o4) === 'contemporary:live,spaces:none,being:declined');
+r = await call('POST', `/api/admin/artists/${o4}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'spaces' });
+const can = await act(o4, 'spaces', 'cancel');
+check('V4 the founder cancels the move’s invitation: Contemporary untouched', r.s === 200 && can.s === 200 && await L(o4) === 'contemporary:live,spaces:withdrawn,being:declined');
+r = await call('POST', `/api/admin/artists/${o4}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
+const rm = await act(o4, 'contemporary', 'remove');
+const acc = await call('POST', '/api/galleries/being/accept', 'four@example.test');
+check('V5 interrupted move: the founder removed Contemporary separately meanwhile; acceptance simply makes Being live, nothing else changes',
+  r.s === 200 && rm.s === 200 && acc.s === 200 && await L(o4) === 'contemporary:withdrawn,spaces:withdrawn,being:live' && st(await gm(o4), 'being').move_from === null);
 r = await call('POST', `/api/admin/artists/aaoife/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
-check('V3 a move whose removal is refused (Contemporary position held) says exactly what happened: invited to Being, still in Contemporary',
-  r.s === 409 && /Being: done/.test(r.j.error || '') && await L('aaoife') === 'contemporary:live,spaces:none,being:founder_approved');
+check('V6 a move from Contemporary is refused while the artist holds a Contemporary position 01-25, and nothing is written', r.s === 409 && /position/i.test(r.j.error || '') && st(await gm('aaoife'), 'being').state === 'none');
+await call('POST', '/api/galleries/spaces/request', 'three@example.test').catch(() => null);
+const o5 = (await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Five Requester', email: 'five@example.test', founding: false, galleries: ['contemporary'] })).j.id;
+await call('POST', '/api/galleries/being/request', 'five@example.test');
+r = await call('POST', `/api/admin/artists/${o5}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
+check('V7 the artist had already asked to join Being: the move completes at once (their request is their acceptance)', r.s === 200 && await L(o5) === 'contemporary:withdrawn,spaces:none,being:live');
+r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
+check('V8 a move from a gallery the artist isn’t in is refused and changes nothing', r.s === 409 && await L(o1) === 'contemporary:withdrawn,spaces:live,being:none');
+r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, 'one@example.test', { from: 'spaces', to: 'being' });
+check('V9 only the founder can move an artist', r.s === 403 || r.s === 401);
 
 /* ---- M · Martina’s correction path: she stays in Spaces (waiting for her acceptance), is never in Contemporary, and the
    founder needs to do nothing else; accepting puts her live in Spaces (shown only when Spaces opens) ---- */
@@ -115,6 +140,9 @@ check('M1 once she accepts, Spaces is live; Contemporary still none; nothing sho
 check('M2 the pipeline lists her as a Spaces member (for when Spaces opens) and not in Contemporary', (await members('spaces')).includes('maeve-synthetic'));
 
 /* ---- X · only the founder ---- */
+check('X0 every membership change is in the audit trail (founder and artist actions, with who and which gallery)',
+  await aud('abrian', 'gallery_membership_proposed') >= 1 && await aud('abrian', 'gallery_membership_withdrawn') >= 1 && await aud('abrian', 'gallery_membership_approved') >= 1
+  && (await db.prepare("SELECT COUNT(*) n FROM audit WHERE action = 'gallery_membership_accept' AND role = 'artist'").first()).n >= 1);
 r = await call('POST', `/api/admin/artists/${M}/galleries/contemporary/add`, 'maeve@example.test');
 check('X1 an artist can’t use the founder’s gallery controls', r.s === 403 || r.s === 401);
 r = await act(M, 'sculpture', 'add');

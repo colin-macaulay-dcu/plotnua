@@ -37,11 +37,13 @@ REGION = re.compile(re.escape(FEAT_BEGIN) + r".*?" + re.escape(FEAT_END), re.S)
 OPEN_ITEM = re.compile(r'data-pa-opening="([a-z0-9-]+):([a-z0-9]+)"')
 CUR_ITEM = re.compile(r'data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)"')
 HELD = re.compile(r"<!-- pa-held:([a-z0-9,-]*) -->")
-# Gallery membership (founder brief 29 Nov 2026, "Gallery Membership Investigation"): published artists who are NOT live
-# members of Contemporary in PlotArt Studio (for example an artist invited to Spaces only). They are never shown in the
-# Contemporary gallery: never appended at the end, never in the opening row or the curated list. Recorded on the page
-# (only when there are any) so a later rebuild without the Studio keeps respecting the membership.
-NOT_MEMBERS = re.compile(r"<!-- pa-not-members:([a-z0-9,-]*) -->")
+# Gallery membership is authoritative (founder approval 29 Nov 2026): the page shows ONLY the gallery's live members in PlotArt
+# Studio, as last verified by the publisher (GET /api/pipeline/galleries), recorded on the page. There is no catch-all: a
+# published artist who is not a recorded member is never shown, never appended, never in the opening row. A page without the
+# record is the earlier, unverified page; the publisher never writes one, and refuses to publish an artist whose membership it
+# cannot verify (see plotart-gallery-publish.py).
+MEMBERS = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
+OUTSIDE = re.compile(r"<!-- pa-outside:([a-z0-9,-]*) -->")     # published artists verified as NOT members at the same time
 PAGE = "gallery/index.html"           # under plotart/
 BASE = "../"                         # from plotart/gallery/ to plotart/
 OPEN_MAX = 3
@@ -101,34 +103,40 @@ def check_arrangement(arr):
     once, at most three opening places. An arrangement already checked is returned as it is."""
     if isinstance(arr, dict) and arr.get("_checked"):
         return arr
-    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held", "not_members"}:
+    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held", "members", "outside"}:
         raise ValueError("the gallery arrangement carries an unexpected field")
-    op, rest, held, nm = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or [], arr.get("not_members") or []
-    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list) or not isinstance(nm, list):
+    op, rest, held, mem = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or [], arr.get("members")
+    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list) or not (mem is None or isinstance(mem, list)):
         raise ValueError("the gallery arrangement is malformed")
-    out = {"opening": [], "rest": [], "held": [], "not_members": []}
-    for s_ in nm:
-        if not isinstance(s_, str) or not SLUG.match(s_):
-            raise ValueError("a non-member is not a gallery address")
-    out["not_members"] = sorted(set(nm))
-    skip = set(out["not_members"])
+    out = {"opening": [], "rest": [], "held": [], "members": None, "outside": []}
+    outside = arr.get("outside") or []
+    if mem is not None:
+        for s_ in list(mem) + list(outside):
+            if not isinstance(s_, str) or not SLUG.match(s_):
+                raise ValueError("a gallery member is not a gallery address")
+        if set(mem) & set(outside):
+            raise ValueError("an artist is recorded both as a member and as not a member")
+        out["members"], out["outside"] = sorted(set(mem)), sorted(set(outside))
+    elif outside:
+        raise ValueError("non-members recorded without the members they were verified with")
+    keep = (lambda s_: True) if out["members"] is None else (lambda s_, m=set(out["members"]): s_ in m)
     for it in op:
         if not isinstance(it, dict) or set(it) - {"position", "artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not isinstance(it.get("work"), str) or not WORK_ID.match(it["work"]):
             raise ValueError("an opening place carries an unexpected field or value: %r" % (it,))
-        if it["artist"] not in skip:            # never a non-member, whatever the arrangement says
+        if keep(it["artist"]):                  # never a non-member, whatever the arrangement says
             out["opening"].append((it["artist"], it["work"]))
     for it in rest:
         w = it.get("work") if isinstance(it, dict) else None
         if not isinstance(it, dict) or set(it) - {"artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not (w is None or (isinstance(w, str) and WORK_ID.match(w))):
             raise ValueError("a gallery place carries an unexpected field or value: %r" % (it,))
-        if it["artist"] not in skip:
+        if keep(it["artist"]):
             out["rest"].append((it["artist"], w))
     for s in held:
         if not isinstance(s, str) or not SLUG.match(s):
             raise ValueError("a held opening place is not a gallery address")
-        if s not in skip:
+        if keep(s):
             out["held"].append(s)
     names = [s for s, _ in out["opening"]] + [s for s, _ in out["rest"]]
     if len(names) != len(set(names)):
@@ -203,9 +211,11 @@ def resolve(arr, packages):
         w = next((x for x in pkg["works"] if x.get("id") == wid), None) if pkg else None
         if w is not None and _eligible(pkg, w):
             opening.append((pkg, w, _main(w)))
-    named = {s for s, _ in a["opening"]} | {s for s, _ in a["rest"]} | set(a["held"]) | set(a["not_members"])
+    named = {s for s, _ in a["opening"]} | {s for s, _ in a["rest"]} | set(a["held"])
+    # members not yet placed are added at the end; with no verified record (the earlier page only) every published artist was
+    members = (lambda s_: True) if a["members"] is None else (lambda s_, m=set(a["members"]): s_ in m)
     rest = []
-    for slug, choice in a["rest"] + [(p["artist"]["slug"], None) for p in P.gallery_order(list(by.values())) if p["artist"]["slug"] not in named]:
+    for slug, choice in a["rest"] + [(p["artist"]["slug"], None) for p in P.gallery_order(list(by.values())) if p["artist"]["slug"] not in named and members(p["artist"]["slug"])]:
         pkg = by.get(slug)
         if pkg:
             w, im = representative(pkg, choice)
@@ -232,7 +242,7 @@ def collection(arr, packages, base=BASE):
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
     pkgs = [p for p in packages if p.get("publication", {}).get("state") == "approved"]
     # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
-    nm = ("\n  <!-- pa-not-members:%s -->" % ",".join(a["not_members"])) if a["not_members"] else ""
+    nm = ("\n  <!-- pa-members:%s -->\n  <!-- pa-outside:%s -->" % (",".join(a["members"]), ",".join(a["outside"]))) if a["members"] is not None else ""
     return "%s\n  <!-- pa-held:%s -->%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, ol, P.VG_END)
 
 
@@ -249,11 +259,12 @@ def arrangement_in(doc):
     if span is None:
         raise ValueError("the gallery collection region is missing or repeated")
     reg = doc[span[0]:span[1]]
-    h, n = HELD.search(reg), NOT_MEMBERS.search(reg)
+    h, n, o = HELD.search(reg), MEMBERS.search(reg), OUTSIDE.search(reg)
     return {"opening": [{"artist": s, "work": w} for s, w in OPEN_ITEM.findall(region(doc))],
             "rest": [{"artist": s, "work": None if w == "auto" else w} for s, w in CUR_ITEM.findall(reg)],
             "held": [x for x in (h.group(1).split(",") if h else []) if x],
-            "not_members": [x for x in (n.group(1).split(",") if n else []) if x]}
+            "members": [x for x in n.group(1).split(",") if x] if n else None,
+            "outside": [x for x in (o.group(1).split(",") if o else []) if x]}
 
 
 def choices_in(doc):

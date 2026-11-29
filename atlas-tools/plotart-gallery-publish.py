@@ -146,10 +146,19 @@ def home_from_opening():
 
 def regrid(arr=None):
     """Rebuild the Contemporary gallery page from the published galleries and the founder's arrangement (one curated
-    gallery, 26 Nov 2026): the opening row, then Explore the Gallery, each artist once. With no arrangement from the
-    Studio this run, the page's own arrangement is kept (so withdrawn or unpublished work drops out, and newly published
-    artists are added at the end, on every publication)."""
-    FEAT.refresh(ROOT, published(), ARRANGEMENT if arr is None else arr)
+    gallery, 26 Nov 2026): the opening row, then the rest, each MEMBER once. With no arrangement from the Studio this run,
+    the page's own arrangement is kept. Gallery membership is applied every time (membership(); founder approval 29 Nov
+    2026): only verified members are shown, newly published members are added at the end, and a publication whose
+    membership cannot be verified stops (MembershipUnverified) rather than guess."""
+    base = ARRANGEMENT if arr is None else arr
+    if base is None:
+        base = FEAT.arrangement_in(open(VG, encoding="utf-8").read())
+    members, outside, _verified = membership()
+    base = {k: v for k, v in (base.items() if not base.get("_checked") else
+            {"opening": [{"artist": s_, "work": w} for s_, w in base["opening"]], "rest": [{"artist": s_, "work": w} for s_, w in base["rest"]],
+             "held": base["held"]}.items()) if k in ("opening", "rest", "held")}
+    base.update(members=members, outside=outside)
+    FEAT.refresh(ROOT, published(), base)
 
 
 def records(slug, new):
@@ -449,21 +458,43 @@ def _get(path):
         raise
 
 
-def not_members():
-    """Gallery membership (founder brief 29 Nov 2026): the published artists who are NOT live members of Contemporary in
-    PlotArt Studio (GET /api/pipeline/galleries: each gallery's live, published members, gallery addresses only). Without
-    that answer, the membership the page already records is kept (never widened by default)."""
+class MembershipUnverified(Exception):
+    """No reliable membership: the affected publication stops (never a guess, founder approval 29 Nov 2026)."""
+
+
+def membership():
+    """Gallery membership is authoritative (founder approval 29 Nov 2026). Returns (members, outside, verified) for
+    Contemporary: the published artists who are live Contemporary members in PlotArt Studio and those who are not, as
+    gallery addresses. From GET /api/pipeline/galleries when the Studio answers with a complete, plausible record for all
+    three galleries; otherwise the record last verified and kept on the page (verified=False), which is never widened and
+    never shrunk without the Studio. Raises MembershipUnverified when there is neither, or when a published artist's
+    membership is unknown (published since the last verified record while the Studio is unavailable)."""
     pub = sorted(p["artist"]["slug"] for p in published() if p.get("publication", {}).get("state") == "approved")
-    r = _get("/api/pipeline/galleries")
-    g = next((x for x in (r or {}).get("galleries", []) if x.get("gallery") == "contemporary"), None) if (r or {}).get("installed") else None
-    if g is None:
-        doc = open(os.path.join(ROOT, "plotart", FEAT.PAGE), encoding="utf-8").read()
-        return FEAT.arrangement_in(doc)["not_members"]
-    members = set(g.get("artists") or [])
-    out = [s for s in pub if s not in members]
-    print("PLOTART CONTENT · Contemporary membership · %d published, %d members%s" % (len(pub), len(pub) - len(out),
-          (" · not in Contemporary: " + ", ".join(out)) if out else ""), flush=True)
-    return out
+    doc = open(os.path.join(ROOT, "plotart", FEAT.PAGE), encoding="utf-8").read()
+    last = FEAT.arrangement_in(doc)
+    try:
+        r = _get("/api/pipeline/galleries")
+    except Exception:                                # noqa: BLE001 - an unavailable Studio is a missing answer, never an empty one
+        r = None
+    gal = {x.get("gallery"): x for x in (r or {}).get("galleries", [])} if (r or {}).get("installed") is True else {}
+    ok = set(gal) >= {"contemporary", "spaces", "being"} and all(isinstance(gal[g].get("artists"), list) for g in ("contemporary", "spaces", "being"))
+    if ok:
+        members = sorted(set(gal["contemporary"]["artists"]) & set(pub))
+        if last["members"] and not members:
+            raise MembershipUnverified("the Studio reported no Contemporary members at all while %d are recorded: refused as implausible" % len(last["members"]))
+        outside = [s_ for s_ in pub if s_ not in members]
+        for g in ("contemporary", "spaces", "being"):
+            print("PLOTART CONTENT · %s membership (verified) · %s" % (g, ", ".join(sorted(set(gal[g]["artists"]) & set(pub))) or "none"), flush=True)
+        if outside:
+            print("PLOTART CONTENT · published, not in Contemporary · %s" % ", ".join(outside), flush=True)
+        return members, outside, True
+    if last["members"] is None:
+        raise MembershipUnverified("the Studio's gallery membership is unavailable and no verified membership is recorded yet")
+    unknown = [s_ for s_ in pub if s_ not in set(last["members"]) | set(last["outside"])]
+    if unknown:
+        raise MembershipUnverified("gallery membership unavailable for %s (published since the last verified record)" % ", ".join(unknown))
+    print("PLOTART CONTENT · Studio membership unavailable: the last verified membership is kept unchanged", flush=True)
+    return [s_ for s_ in last["members"] if s_ in pub], [s_ for s_ in last["outside"] if s_ in pub], False
 
 
 def arrangement():
@@ -480,7 +511,7 @@ def arrangement():
         if g is None or g.get("status") != "open":
             return None
         return FEAT.check_arrangement({"opening": sorted(g.get("opening", []), key=lambda i: i.get("position", 0)),
-                                       "rest": g.get("rest", []), "held": g.get("held", []), "not_members": not_members()})
+                                       "rest": g.get("rest", []), "held": g.get("held", [])})
     lay = layout()
     if lay is None:
         return None

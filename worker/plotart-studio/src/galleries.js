@@ -36,6 +36,10 @@ export const SCOPES = ['homepage_feature', 'promotional_campaign', 'social_media
 export const SOURCES = ['founder_invitation', 'application', 'founder_curation', 'artist_request'];
 export const FEATURE_MAX = 6;
 const OPEN_STATES = ['proposed', 'founder_approved', 'artist_accepted'];
+// A move (founder approval 29 Nov 2026) is an invitation to the new gallery that remembers which gallery the artist leaves
+// once they accept: the existing membership stays until then. Kept on the invitation's own row (application_ref is free for
+// non-application sources), so it disappears with that row's state: declined, cancelled or re-proposed rows start afresh.
+const MOVE_PREFIX = 'MOVE-FROM-';
 const APP_REF = /^(F25|PA-AP)-\d{6}-[A-Z0-9]{6}$/;
 const all = async (env, sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results;
 const one = (env, sql, ...b) => env.DB.prepare(sql).bind(...b).first();
@@ -163,13 +167,15 @@ export async function founderPropose(env, founder, g, body) {
   const source = body.source || 'founder_curation';
   if (!['founder_invitation', 'application', 'founder_curation'].includes(source)) throw new Bad('Unknown source');
   if (source === 'application' && !APP_REF.test(String(body.application_ref || ''))) throw new Bad('An application needs its reference (PA-AP-… or F25-…)');
+  if (body.move_from !== undefined && (!GALLERIES.includes(body.move_from) || body.move_from === g)) throw new Bad('Unknown gallery to move from');
   const a = await artistById(env, body.artist_id), rows = await rowsFor(env, a.id), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g);
   if (eff && ['live', 'founder_approved'].includes(eff.state)) throw new Bad(`${a.display_name} is already ${eff.state === 'live' ? 'a member of' : 'invited to'} ${TITLES[g]}`, 409);
   // Only a CURRENT request from the artist counts as their acceptance; a declined, refused or withdrawn row starts afresh.
   const at = now(), accepted = cur && cur.state === 'artist_accepted' ? cur.artist_accepted_at : null;
   const state = accepted ? 'live' : 'founder_approved';
   await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state, source: accepted ? cur.source : source,
-    application_ref: source === 'application' ? body.application_ref : (cur && cur.application_ref) || null, proposed_by: founder, proposed_at: at,
+    application_ref: source === 'application' ? body.application_ref : body.move_from ? MOVE_PREFIX + body.move_from
+      : (cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null), proposed_by: founder, proposed_at: at,
     founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted, updated_at: at }, cur)], 1);
   await audit(env, founder, 'founder', 'gallery_membership_' + (accepted ? 'approved' : 'proposed'), a.id, { gallery: g, source, state });
   return membershipView(env, a.id);
@@ -184,6 +190,7 @@ export async function founderApprove(env, founder, g, artistId) {
   await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state=?, founder_approved_by=?, founder_approved_at=?, updated_at=? WHERE ${MEMBER_CAS}`)
     .bind(live ? 'live' : 'founder_approved', founder, at, at, ...memberCas(artistId, g, cur))], 0);
   await audit(env, founder, 'founder', 'gallery_membership_approved', artistId, { gallery: g, live });
+  if (live) await completeMove(env, artistId, g, founder, 'founder');
   return membershipView(env, artistId);
 }
 export async function founderClose(env, founder, g, artistId, how) {
@@ -219,6 +226,7 @@ export async function artistAct(env, artist, g, action) {
   } else if (action === 'accept') {
     if (!cur || cur.state !== 'founder_approved') throw new Bad('There is no invitation to accept', 409);
     await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state='live', artist_accepted_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(at, at, ...memberCas(artist.id, g, cur))], 0);
+    await completeMove(env, artist.id, g, artist.email, 'artist');
   } else if (action === 'decline' || action === 'withdraw') {
     if (action === 'decline' ? !cur || cur.state !== 'founder_approved' : !eff || ![...OPEN_STATES, 'live'].includes(eff.state)) throw new Bad('Nothing to ' + action, 409);
     const was = action === 'decline' ? cur : eff;
@@ -272,6 +280,7 @@ export async function artistGalleries(env, artistId, published) {
     return { gallery_id: g, title: TITLES[g], gallery_status: s[g].status, state: st, label: STATE_LABEL[st] || st, implicit: !!(e && e.implicit),
       source: e ? e.source : null, invited_at: e && e.founder_approved_at || null, accepted_at: e && e.artist_accepted_at || null, closed_at: e && e.closed_at || null,
       awaiting_artist: st === 'founder_approved', awaiting_founder: ['proposed', 'artist_accepted'].includes(st),
+      move_from: e && String(e.application_ref || '').startsWith(MOVE_PREFIX) && OPEN_STATES.includes(st) ? e.application_ref.slice(MOVE_PREFIX.length) : null,
       shown_publicly: live && !!pub && s[g].status === 'open',
       curate: { draft: where('draft'), published: where('published') },
       contemporary_position: g === 'contemporary' && pos ? pos.position : null,
@@ -291,19 +300,45 @@ export async function founderArtistAction(env, founder, artistId, g, action, pub
   else throw new Bad('Unknown action', 404);
   return artistGalleries(env, artistId, published);
 }
-/* Move: add (invite) to the new gallery first, then remove from the old one, so the artist is never left in neither by a
-   refusal halfway; if the removal is refused, the invitation stands and the founder is told exactly what happened. */
+/* Move (founder approval 29 Nov 2026): an invitation to the new gallery that keeps the existing membership until the artist
+   accepts. On acceptance the old membership ends automatically (completeMove). If the artist declines, or the founder cancels
+   the invitation, nothing about the old membership changes. An immediate removal is a separate, explicit founder action. */
 export async function founderMove(env, founder, artistId, body, published) {
   await need(env);
   const from = gallery(String(body && body.from || '')), to = gallery(String(body && body.to || ''));
   if (from === to) throw new Bad('Choose two different galleries');
-  const before = effective(await rowsFor(env, artistId), from);
-  if (!before || before.state !== 'live') throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
-  const tgt = effective(await rowsFor(env, artistId), to);
-  if (!tgt || !['live', 'founder_approved'].includes(tgt.state)) await founderPropose(env, founder, to, { artist_id: artistId, source: 'founder_curation' });
-  try { await founderClose(env, founder, from, artistId, 'withdrawn'); }
-  catch (e) { throw new Bad(`${TITLES[to]}: done. ${TITLES[from]}: not removed. ${e.message}`, e.status || 409); }
+  const rows = await rowsFor(env, artistId), src = effective(rows, from), tgt = effective(rows, to);
+  if (!src || src.state !== 'live') throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
+  if (tgt && tgt.state === 'live') throw new Bad(`The artist is already in ${TITLES[to]}: use Remove from ${TITLES[from]} instead`, 409);
+  if (from === 'contemporary' && await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId))
+    throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then move them.', 409);
+  if (tgt && tgt.state === 'founder_approved') {           // already invited: the same invitation now also carries the move
+    await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET application_ref = ?, updated_at = ? WHERE ${MEMBER_CAS}`)
+      .bind(MOVE_PREFIX + from, now(), ...memberCas(artistId, to, tgt))], 0);
+  } else await founderPropose(env, founder, to, { artist_id: artistId, source: 'founder_curation', move_from: from });
+  await audit(env, founder, 'founder', 'gallery_move_requested', artistId, { from, to });
+  await completeMove(env, artistId, to, founder, 'founder');   // an artist's own earlier request to join counts as acceptance
   return artistGalleries(env, artistId, published);
+}
+/* When a move's invitation becomes live: end the old membership (and its curated places), then clear the marker. Never while
+   the artist holds a Contemporary position 01-25 (the founder is told; both memberships stay). */
+async function completeMove(env, artistId, to, by, role) {
+  const rows = await rowsFor(env, artistId), t = rows.find(r => r.gallery_id === to);
+  if (!t || t.state !== 'live' || !String(t.application_ref || '').startsWith(MOVE_PREFIX)) return;
+  const from = t.application_ref.slice(MOVE_PREFIX.length), src = effective(rows, from), at = now();
+  const clear = env.DB.prepare('UPDATE gallery_memberships SET application_ref = NULL WHERE artist_id = ? AND gallery_id = ? AND application_ref = ?').bind(artistId, to, t.application_ref);
+  if (!GALLERIES.includes(from) || !src || src.state !== 'live') { await env.DB.batch([clear]); return; }
+  if (from === 'contemporary' && await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId)) {
+    await env.DB.batch([clear]);
+    await audit(env, by, role, 'gallery_move_incomplete', artistId, { from, to, reason: 'holds a Contemporary position' });
+    return;
+  }
+  const a = await one(env, 'SELECT id, created_at, licence_accepted_at FROM artists WHERE id = ?', artistId);
+  await commit(env, [settleStmt(env, a, by, at),
+    env.DB.prepare(`UPDATE gallery_memberships SET state='withdrawn', closed_by=?, closed_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(by, at, at, ...memberCas(artistId, from, src)),
+    ...closeStmts(env, from, artistId, by, at), clear], 1);
+  await dropCuration(env, from, artistId);
+  await audit(env, by, role, 'gallery_move_completed', artistId, { from, to });
 }
 
 export async function membershipView(env, artistId) {

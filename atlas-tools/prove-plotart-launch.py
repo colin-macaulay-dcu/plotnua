@@ -585,22 +585,28 @@ if vg:
          "L11 the Artists' Gallery shows the founding positions index again (removed from public view 21 Nov 2026)")
     need("pa-vgc-count" not in vg and not re.search(r"\d+ of 25 galleries", vgv), "L11 the Artists' Gallery still shows the 25-gallery counter")
     need(OPEN or not _cards, "L15 an artist gallery is published but the gallery opening switch is off")
-    # every published artist exactly once: the opening row, then the cards; an artist whose opening place is empty (held)
-    # is left out only while held, and a published artist who is not a Contemporary member in PlotArt Studio (recorded on
-    # the page as not-members, gallery membership 29 Nov 2026) is never shown there
+    # gallery membership is authoritative (founder approval 29 Nov 2026): every recorded Contemporary member who is published
+    # appears exactly once (opening row, then cards; an empty opening place is held), and NO ONE ELSE; every published artist
+    # is recorded either as a member or as verified not a member (no unverified artist can slip in). A page without the
+    # record is the earlier page, before the first verified publication: every published artist then appears once.
     try:
         _arr = FEAT.arrangement_in(vg)
-        _opening = [x["artist"] for x in _arr["opening"]]; _held = _arr["held"]; _notm = _arr["not_members"]
+        _opening = [x["artist"] for x in _arr["opening"]]; _held = _arr["held"]; _mem = _arr["members"]; _out = _arr["outside"]
     except ValueError:
-        _opening, _held, _notm = [], [], []
+        _opening, _held, _mem, _out = [], [], None, []
         need(False, "L11 the Contemporary gallery's opening row or collection region is missing or duplicated")
     _all = _opening + _cards
-    need(len(set(_all)) == len(_all) and sorted(set(_all) | set(_held) | set(_notm)) == sorted(GALLERY_SLUGS) and not set(_held) & set(_all)
-         and not set(_notm) & (set(_all) | set(_held)) and set(_notm) <= set(GALLERY_SLUGS),
-         "L11 the gallery must introduce every published Contemporary member exactly once and no one else (opening %s, cards %s, held %s, not members %s, galleries %s)"
-         % (_opening, _cards, _held, _notm, GALLERY_SLUGS))
-    need(not re.search(r'href="\.\./artists/(%s)/' % "|".join(map(re.escape, _notm)), vg.split("<main", 1)[-1].split("</main>")[0]) if _notm else True,
-         "L11 the Contemporary gallery links to an artist who is not a Contemporary member")
+    _want = sorted(GALLERY_SLUGS) if _mem is None else sorted(set(_mem) & set(GALLERY_SLUGS))
+    need(len(set(_all)) == len(_all) and sorted(set(_all) | set(_held)) == _want and not set(_held) & set(_all),
+         "L11 the gallery must introduce every published Contemporary member exactly once and no one else (opening %s, cards %s, held %s, members %s, galleries %s)"
+         % (_opening, _cards, _held, _mem, GALLERY_SLUGS))
+    if _mem is not None:
+        need(not set(_mem) & set(_out) and set(GALLERY_SLUGS) <= set(_mem) | set(_out),
+             "L11 every published artist must be recorded as a verified Contemporary member or as verified not a member (unverified: %s)"
+             % sorted(set(GALLERY_SLUGS) - set(_mem) - set(_out)))
+        _nonm = sorted(set(GALLERY_SLUGS) - set(_mem))
+        need(not _nonm or not re.search(r'href="\.\./artists/(%s)/' % "|".join(map(re.escape, _nonm)), vg.split("<main", 1)[-1].split("</main>")[0]),
+             "L11 the Contemporary gallery links to an artist who is not a Contemporary member")
     try:
         _vg_nf = FEAT.outside(vg)
     except ValueError:

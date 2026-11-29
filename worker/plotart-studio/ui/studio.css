@@ -629,3 +629,6 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-gm-none, .st-gm-withdrawn, .st-gm-declined, .st-gm-refused{ color:var(--mute); }
 .st-gm-move{ margin-top:12px; align-items:center; gap:10px; flex-wrap:wrap; }
 .st-gm-move select{ margin-left:6px; }
+.st-gm-more{ display:inline; } .st-gm-more summary{ display:inline; cursor:pointer; text-decoration:underline; margin-left:4px; }
+.st-gm-more[open]{ display:block; margin-top:6px; }
+.st-gm-move-note{ color:#E7D7A6; font-size:13px; }
