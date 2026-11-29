@@ -85,6 +85,11 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
       (plotart_shell.ANALYTICS_HEAD: Consent Mode v2 defaults, then the self-hosted consent module for GA4 G-PKKJ0RK6N8 with
       content group PlotArt; consent architecture of 27 Nov 2026, checked against fixed expectations, module included), once, as the first script in <head>, and loads no other third-party script; the redirect
       pages carry none.
+  L24 The PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page provides
+      content, the footer provides supporting links. Every PlotArt page with a header carries exactly the ONE standard
+      header and footer (plotart_shell.std_header / std_footer, applied by plotart-standard-chrome.py): logo (home) ·
+      Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; the five-column footer.
+      No page carries pills, a Galleries menu, gallery tabs or a second navigation band.
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
@@ -97,6 +102,9 @@ import plotart_opportunities as OPP
 import plotart_featured as FEAT
 import plotart_shell as SHELL
 import importlib.util as _ilu
+_ch_spec = _ilu.spec_from_file_location("plotart_standard_chrome", os.path.join(os.path.dirname(os.path.abspath(__file__)), "plotart-standard-chrome.py"))
+CHROME = _ilu.module_from_spec(_ch_spec)
+_ch_spec.loader.exec_module(CHROME)
 _gx_spec = _ilu.spec_from_file_location("build_plotart_galleries", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-plotart-galleries.py"))
 GX = _ilu.module_from_spec(_gx_spec); _gx_spec.loader.exec_module(GX)
 # the founder's entrance artwork for the galleries in preparation (null until an authorised work is supplied; L6, L21)
@@ -354,30 +362,25 @@ for name in PAGES:
     need(not re.search(r"workers\.dev|airtable", ep_ok), "L7 %s references a live endpoint outside the approved form" % name)
 
 home = open(os.path.join(PA, "index.html"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "index.html")) else ""
-need(all(('src="%s"' % x) in home for x in HERO_IMAGES) and "Original artwork by Colin MacAulay, founder of PlotArt." in visible_text(home)
-     and len(re.findall(r'<img [^>]*alt="Painting by Colin MacAulay', home)) == 1 and len(re.findall(r"<img\b", home)) == 6 + GX_ART_COUNT + home.count("plotnua-mark-master.svg") + home.count('<img class="pa-logo" ') + home.count('<img class="pa-pn-p" ')   # + the PlotArt logo in the header (31 Oct 2026) and the PlotNua house P in the PlotNua link (19 Nov 2026)
-     and len(re.findall(r'<img src="mobile-gallery/img/mg-hero-colin-macaulay-880\.webp"', home)) == 1   # the Mobile Gallery illustration (25 Nov 2026)
-     , "L6 the homepage images must be exactly the founder's credited painting, the Living Gallery visualisation, the Mobile Gallery illustration, the three-room calculator invitation, the A Home for Art image"
-     " and the founder's painting in the Art for Hire film-set illustration (Beyond the Gallery, 25 Nov 2026)"
-     " (no featured section: Featured Artists moved to the Artists' Gallery, 17 Nov 2026)")
-need("pa-home-featured" not in home and "pa-home-feat" not in home and "plotart-home.css" not in home and "data-pa-home-item" not in home,
-     "L6 the homepage still carries the featured artworks section (moved to the Artists' Gallery, founder brief 17 Nov 2026)")
-need(all(x in home for x in CAMPAIGN_IMAGES) and 'aria-labelledby="sizePromoH"' in home
-     and 'href="art-size-calculator.html" aria-label="Try the PlotArt art size calculator"' in home
-     and 'These are illustrative rooms, not photographs of real homes. The painting is not offered for sale.' in visible_text(home),
-     "L6 the calculator campaign must be complete, linked, credited and visibly disclosed")
+# Design standard (founder approval 29 Nov 2026): the homepage is the entrance, not another gallery. Its only artwork is the
+# Contemporary panel's image, which is the first work of the Studio-curated opening on gallery/ (and any authorised
+# entrance artwork of a gallery in preparation); no founder painting, illustration, campaign or interior is shown.
+_open_w = GX.opening_work(SITE, "contemporary")
+_home_imgs = [i for i in re.findall(r"<img\b[^>]*>", home) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
+need(_open_w is not None and len(_home_imgs) == 1 + GX_ART_COUNT and ('src="%s"' % _open_w[0]) in _home_imgs[0]
+     and not any(x in home for x in HERO_IMAGES | CAMPAIGN_IMAGES | {LG_IMAGE, "mg-hero-colin-macaulay", "dfb125ba9dd7cd87"}),
+     "L6 the homepage's only artwork must be the first work of the Contemporary gallery's curated opening (design standard, 29 Nov 2026)")
+need("pa-home-featured" not in home and "pa-home-feat" not in home and "plotart-home.css" not in home and "data-pa-home-item" not in home
+     and "Available now" not in visible_text(home) and "Selected works" not in visible_text(home),
+     "L6 the homepage carries a selected or featured works section (none: the galleries are the collection, 29 Nov 2026)")
 LG_CAP = "Original artwork by Colin MacAulay. The room is an AI-generated interior visualisation for PlotArt, not a real home."
-for _n, _s in (("index.html", home), ("living-gallery.html", open(os.path.join(PA, "living-gallery.html"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "living-gallery.html")) else "")):
-    need(_s.count(LG_IMAGE) == 1 and LG_CAP in visible_text(_s) and "AI-generated illustration" in visible_text(_s),
-         "L6 %s must show the Living Gallery visualisation once, credited and labelled as an AI-generated illustration" % _n)
-# Art at Home (founder, 29 Oct 2026): the existing A Home for Art Discovery image, reused (not a new image),
-# linked to the Discovery and captioned as an illustration.
-need(re.search(r'<a href="\.\./discovery-a-home-for-art\.html"[^>]*><img src="\.\./assets/img/dfb125ba9dd7cd87\.jpg"', home) is not None
-     and "Illustration · not a real home" in visible_text(home), "L6 the Art at Home image must be the Discovery's image, linked to it and captioned as an illustration")
+_lgs = open(os.path.join(PA, "living-gallery.html"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "living-gallery.html")) else ""
+need(_lgs.count(LG_IMAGE) == 1 and LG_CAP in visible_text(_lgs) and "AI-generated illustration" in visible_text(_lgs),
+     "L6 living-gallery.html must show the Living Gallery visualisation once, credited and labelled as an AI-generated illustration")
 # Three galleries (24 Nov 2026): the gallery entrances replaced the hero; the founder's painting is now the Contemporary Art
 # entrance and must still carry no AI-image label.
-_hero = re.search(r'<section class="pa-gx".*?</section>', home, re.S)
-need(_hero is not None and not re.search(r"(?i)AI-generated|conceptual image", visible_text(_hero.group(0))), "L6 the homepage gallery entrances carry an AI-image label (the Contemporary Art entrance is the founder's painting)")
+_hero = re.search(r'<section class="pa-gx[^"]*".*?</section>', home, re.S)
+need(_hero is not None and not re.search(r"(?i)AI-generated|conceptual image|illustration", visible_text(_hero.group(0))), "L6 the homepage gallery panels carry an illustration or AI-image label (they show artists' own work only)")
 need(not re.search(r'pa-vg-card|pa-vg-grid|pa-vg-count|galleries reserved|waiting for their artists', home), "L6 the homepage shows empty gallery slots or counters (removed, 29 Oct 2026)")
 # The application link is required only while applications are open. The state is read here directly: STATE itself is
 # defined with L8 below, and this line raised a NameError in every state but "open" (found closing Founding 25, 13 Nov 2026).
@@ -469,7 +472,8 @@ _badge = re.findall(r'<span class="pa-open-badge[^"]*">([^<]*)</span>', home)
 # gallery_application_state (L18); the Founding 25 state is then shown only on the Founding 25 page.
 _HOME_STATE = "open" if GA_OPEN else STATE        # closed recruitment: the homepage keeps the closed Founding 25 band
 _HOME_LINE = {"open": "Applications are open.", "paused": "Applications are paused at the moment.", "closed": "Applications have closed."}.get(_HOME_STATE, "Applications are not yet open.")
-need(len(_badge) == 1 and html.unescape(_badge[0]) == ("Submissions open" if GA_OPEN else "Applications open" if _HOME_STATE == "open" else _HOME_LINE), "L8 the homepage badge is not the %s wording" % _HOME_STATE)
+# design standard (29 Nov 2026): while submissions are open the homepage carries one understated line and no badge
+need((len(_badge) == 0) if GA_OPEN else (len(_badge) == 1 and html.unescape(_badge[0]) == ("Applications open" if _HOME_STATE == "open" else _HOME_LINE)), "L8 the homepage badge is not the %s wording" % _HOME_STATE)
 for other in {"Applications are open.", "Applications are paused at the moment.", "Applications have closed.", "Applications are not yet open."} - {_HOME_LINE}:
     need(other not in visible_text(home), "L8 the homepage shows another state's line: %s" % other)
 if STATE == "open":
@@ -631,7 +635,7 @@ if os.path.exists(smp):
     _azlinks = re.findall(r'<a href="../artists/([a-z0-9-]+)/" data-pa-track="vg_artist_az">([^<]+)</a>', _az.group(1)) if _az else []
     _azwant = [(p["artist"]["slug"], html.escape(p["artist"]["display_name"], quote=True))
                for p in sorted(_packages, key=lambda p: (p["artist"]["display_name"].casefold(), p["artist"]["slug"]))]
-    need(_azlinks == _azwant and (bool(_az) == bool(_packages)), "L11 artist A-Z must match approved public names exactly")
+    need(_az is None, "L11 the gallery carries an Artists A–Z list (removed: every artist appears once above, design standard 29 Nov 2026)")
 # Three galleries (24 Nov 2026): the Artists' Gallery and Mobile Gallery pills became the one Galleries menu, which must sit
 # straight after Discover PlotArt and be exactly the shell's (checked below, with its current link).
 # Mobile Gallery is its own pill again, straight after the Galleries menu and before Living Gallery and Art for Hire, the order
@@ -649,27 +653,21 @@ NAV_CURRENT.update({p: None for p in SEO.GENERATED_PATHS + SEO.EDITORIAL_PATHS +
 NAV_CURRENT.update({"join.html": None, "curatorial-policy.html": None})
 NAV_CURRENT[HIRE_PAGE] = "Art for Hire"
 NAV_CURRENT[SERVICES_PAGE] = "Services"
+# Design standard (founder approval 29 Nov 2026): every page carries the ONE standard header (plotart_shell.std_header):
+# logo (home) · Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
 for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
     p = os.path.join(PA, name)
     if os.path.exists(p):
         s = open(p, encoding="utf-8").read()
-        head = re.search(r'<header class="pa-head[^"]*">(.*?)</header>', s, re.S)
-        nav = re.search(r'<nav class="pa-pills%s" aria-label="PlotArt">(.*?)</nav>' % (" pa-pills--hire" if HIRE_ON else ""), head.group(1) if head else "", re.S)
-        links = [(h, c, re.sub(r"<[^>]+>", "", t)) for h, c, t in re.findall(r'<a class="pa-pill[^"]*" href="([^"]+)"( aria-current="page")?[^>]*>(.*?)</a>', nav.group(1))] if nav else []
-        labels = [html.unescape(x[2]) for x in links]
-        need(labels == NAV_WANT, "L11 %s navigation is %s, not %s" % (name, labels, NAV_WANT))
-        cur = [html.unescape(x[2]) for x in links if x[1]]
-        need(cur == ([NAV_CURRENT[name]] if NAV_CURRENT[name] else []), "L11 %s current pill is %s, not %s" % (name, cur, NAV_CURRENT[name]))
-        depth = "../" * name.count("/")
-        mg_href = "index.html" if name.startswith("mobile-gallery/") else depth + "mobile-gallery/"
-        want_hrefs = [depth + "index.html", mg_href, depth + "living-gallery.html"] + ([depth + "art-for-hire/"] if HIRE_ON else []) + ([depth + "services.html"] if SERVICES_ON else []) + [depth + "../index.html"]
-        need(len(links) == len(want_hrefs) and [x[0] for x in links] == want_hrefs,
-             "L11 %s pills must link to the PlotArt homepage, Mobile Gallery, the Living Gallery, Art for Hire, Services and the PlotNua homepage" % name)
-        _dd = SHELL.galleries_menu(depth, DD_CURRENT.get(name), mg_href=mg_href)
-        need(nav is not None and nav.group(1).count("data-pa-dd") == 1 and re.match(r'<a class="pa-pill"[^>]*>Discover PlotArt</a>' + re.escape(_dd), nav.group(1)) is not None,
-             "L11 %s must carry the one Galleries menu, exactly as the shell writes it, straight after Discover PlotArt" % name)
-        hv = visible_text(head.group(1)) if head else ""
-        need("Founding 25" not in hv and "About" not in hv, "L11 %s header still offers Founding 25 or About" % name)
+        head = re.search(r'<header class="pa-head[^"]*">.*?</header>', s, re.S)
+        _depth = name.count("/")
+        _want = SHELL.std_header("../" * _depth, "../" * (_depth + 1), CHROME.current_for(name), HIRE_ON)
+        need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
+        _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
+        need(_labels == ["Contemporary", "Spaces", "Being", "Host Art"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        hv = visible_text(head.group(0)) if head else ""
+        need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
+             "L11 %s header offers a destination that belongs in the footer" % name)
 
 if not SERVICES_ON:
     for _d, _, _fs in os.walk(PA):
@@ -703,47 +701,47 @@ for _rel, _doc in _gx_built.items():
     _fp = os.path.join(PA, _rel)
     need(os.path.exists(_fp) and open(_fp, encoding="utf-8").read() == _doc,
          "L21 %s is not exactly what build-plotart-galleries.py writes (run it, then re-pin)" % _rel)
-# the homepage entrances: three, in order; only Contemporary Art shows artwork, and only the founder's credited painting
-_gx_sec = re.search(r'<section class="pa-gx".*?</section>', home, re.S)
-_tiles = re.findall(r'<li class="pa-gx-tile" data-pa-gallery="([a-z_]+)">(.*?)</li>', _gx_sec.group(0) if _gx_sec else "", re.S)
-need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery entrances, in order")
-# the curatorial statement (founder wording, 28 Nov 2026): exactly once, in the founder's words, directly above the entrances
-_stmt = '<div class="pa-gt pa-gx-statement"><p class="pa-gt-tag">%s</p>\n  <p class="pa-gt-intro">%s</p></div>\n  <ul class="pa-gx-tiles"' % (
-    html.escape(GX.STATEMENT_LINE, quote=True), html.escape(GX.STATEMENT_TEXT, quote=True))
-need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland."
-     and GX.STATEMENT_TEXT.startswith("PlotArt celebrates originality, artistic integrity and the individual creative voice."),
-     "L21 the homepage curatorial statement must appear once, in the founder's wording, directly above the gallery entrances")
-# the editorial full stop: on the entrance headings, each with the founder's exact tagline
+# the homepage gallery panels (design standard, 29 Nov 2026): three, in order; an open gallery shows the first work of its own
+# Studio-curated opening and links to its page; a gallery in preparation is a quiet text panel saying so
+_gx_sec = re.search(r'<section class="pa-gx[^"]*".*?</section>', home, re.S)
+_tiles = re.findall(r'<li class="pa-gxp[^"]*" data-pa-gallery="([a-z_]+)">(.*?)</li>', _gx_sec.group(0) if _gx_sec else "", re.S)
+need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery panels, in order")
+_stmt = '<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n  <p class="pa-gx-line">%s</p>\n  <ul class="pa-gx-panels' % html.escape(GX.STATEMENT_LINE, quote=True)
+need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland." and home.count("<h1") == 1
+     and GX.STATEMENT_TEXT not in home and "Original work by artists in Ireland" not in home,
+     "L21 the homepage must open with the heading and the one line 'Independently curated. Artist-led. Rooted in Ireland.', and nothing else, above the galleries")
 for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
-    need(("<h2>%s.</h2>" % _g["title"]) in _t and ('<p class="pa-gx-text">%s</p>' % html.escape(_g["text"], quote=True)) in _t,
-         "L21 the %s entrance must read '%s.' with its approved tagline" % (_k, _g["title"]))
+    need(("<h2>%s.</h2>" % _g["title"]) in _t and ("<p>%s</p>" % html.escape(_g["text"], quote=True)) in _t,
+         "L21 the %s panel must read '%s.' with its approved tagline" % (_k, _g["title"]))
+_equal = all(SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k) for _k in GX.HREF)
+need((' class="pa-gx-panels is-equal"' in home) == _equal, "L21 the three gallery panels must be equal exactly when every gallery is open with its opening")
 for _k, _t in _tiles:
     _imgs = re.findall(r"<img\b[^>]*>", _t)
     _tv = visible_text(_t)
-    if _k == "contemporary":
-        need(len(_imgs) == 1 and 'src="assets/hero/founder-01-abstract.webp"' in _imgs[0] and "Gallery open" in _tv and 'href="gallery/"' in _t,
-             "L21 the Contemporary Art entrance must show only the founder's credited painting and enter gallery/")
+    _links = re.findall(r'href="([^"]+)"', _t)
+    if SHELL.gallery_state(_k) == "open":
+        _w = GX.opening_work(SITE, _k)
+        need(_w is not None and len(_imgs) == 1 and ('src="%s"' % _w[0]) in _imgs[0] and _links == [GX.HREF[_k]] and "In preparation" not in _tv,
+             "L21 the %s panel must show the first work of its curated opening and enter %s" % (_k, GX.HREF[_k]))
     else:
         _a = _gx_arts.get(_k)
-        need("In preparation" in _tv and "Gallery open" not in _tv and not re.search(r'href="[^"]*artists/', _t) and ('href="%s"' % GX.HREF[_k]) in _t,
-             "L21 the %s entrance must say In preparation, link only to its holding page and never to an artist" % _k)
+        need("In preparation" in _tv and not re.search(r"open\b|opening 20\d\d|coming soon", _tv, re.I) and _links == [GX.HREF[_k]],
+             "L21 the %s panel must say In preparation, link only to its holding page and never to an artist" % _k)
         if not _a:
-            need(not _imgs, "L21 the %s entrance shows an image but no authorised entrance artwork is recorded" % _k)
+            need(not _imgs, "L21 the %s panel shows an image but no authorised entrance artwork is recorded" % _k)
         else:
-            # authorised artwork only (founder refinement 24 Nov 2026): one of the artist's own published images with an
-            # ARTIST_SUPPLIED_ARTWORK provenance record for an artwork, the per-use consent reference, and a credit
             _rec = next((r for r in PROV_RECORDS if r.get("asset") == "plotart/" + _a["image"]), None)
             need(len(_imgs) == 1 and ('src="%s"' % _a["image"]) in _imgs[0] and os.path.exists(os.path.join(PA, _a["image"]))
                  and _rec is not None and _rec.get("class") == "ARTIST_SUPPLIED_ARTWORK" and _rec.get("subject") == "artwork"
                  and _rec.get("artist_slug") == _a["artist_slug"] and _rec.get("work_slug")
-                 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{5,}", str(_a["consent_ref"])) is not None
-                 and html.escape(_a["credit"], quote=True) in _t and _a["credit"].strip(),
-                 "L21 the %s entrance artwork must be an artist's published artwork with a provenance record, a per-use consent reference and a credit" % _k)
+                 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{5,}", str(_a["consent_ref"])) is not None,
+                 "L21 the %s panel artwork must be an artist's published artwork with a provenance record and a per-use consent reference" % _k)
 # artwork in an entrance is shown whole: the galleries stylesheet never crops (object-fit:cover) and contains the image
 _gx_css = open(os.path.join(PA, "assets", "plotart-galleries.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart-galleries.css")) else ""
-need("object-fit:cover" not in _gx_css.replace(" ", "") and re.search(r"\.pa-gx-art img\{[^}]*object-fit:contain", _gx_css) is not None,
-     "L21 gallery entrance artwork must be shown whole (object-fit:contain), never cropped")
+_pa_css = open(os.path.join(PA, "assets", "plotart.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart.css")) else ""
+need("object-fit:cover" not in _gx_css.replace(" ", "") and re.search(r"\.pa-gxp-art img\{[^}]*object-fit:contain", _pa_css) is not None,
+     "L21 gallery panel artwork must be shown whole (object-fit:contain), never cropped")
 # the holding pages: in preparation, nothing published in them, nothing implying they are open
 for _rel in GX_PAGES:
     _fp = os.path.join(PA, _rel)
@@ -754,11 +752,12 @@ for _rel in GX_PAGES:
          and "pa-featured-artists" not in _s and not re.search(r"Artists in Focus|Explore More Artists|Gallery open|now open|is open\b", _mv),
          "L21 %s must be a holding page: In preparation, with no artist, artwork, image or gallery section, and nothing saying it is open" % _rel)
     need('<meta name="robots" content="noindex, follow">' in _s, "L21 %s must be noindex while in preparation" % _rel)
-# the gallery tabs: the same three tabs on the three gallery pages, the page's own tab current
-for _rel, _key in (("gallery/index.html", "contemporary"), ("spaces/index.html", "spaces"), ("being/index.html", "being")):
-    _fp = os.path.join(PA, _rel)
-    _s = open(_fp, encoding="utf-8").read() if os.path.exists(_fp) else ""
-    need(_s.count('<nav class="pa-gtabs"') == 1 and SHELL.gallery_tabs("../", _key) in _s, "L21 %s must carry the gallery tabs with its own tab current" % _rel)
+# no gallery tabs (design standard, 29 Nov 2026): the header names the three galleries; no page repeats them as tabs
+for _d, _, _fs in os.walk(PA):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            need('class="pa-gtabs"' not in open(os.path.join(_d, _f), encoding="utf-8").read(),
+                 "L21 %s carries gallery tabs (the header is the navigation)" % os.path.relpath(os.path.join(_d, _f), PA))
 # final curatorial identity (agreed by the founder 25 Nov 2026): the founder's exact headings, taglines and introductions
 _GX_WORDS = {"contemporary": ("Contemporary", "Abstraction, expression and experimentation.", None),   # no introduction (founder, 26 Nov 2026)
              "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.",
@@ -811,19 +810,7 @@ for _d, _, _fs in os.walk(PA):
         if _f.endswith(".html") and _rp not in GX_LEGACY:
             _t = open(os.path.join(_d, _f), encoding="utf-8").read()
             need(not _OLD.search(_t), "L21 %s still uses a former gallery name or links to a former gallery address" % _rp)
-# every PlotArt page with a header carries the one Galleries menu (the three galleries only), no Artists' Gallery pill, and
-# Mobile Gallery exactly once, as its own pill straight after the Galleries menu and before Living Gallery (founder decisions, 25 Nov 2026)
-for _d, _, _fs in os.walk(PA):
-    for _f in _fs:
-        if _f.endswith(".html"):
-            _t = open(os.path.join(_d, _f), encoding="utf-8").read()
-            if 'class="pa-pills' in _t:
-                _navm = re.search(r'<nav class="pa-pills[^"]*" aria-label="PlotArt">(.*?)</nav>', _t, re.S)
-                _nv = _navm.group(1) if _navm else ""
-                need(_t.count("data-pa-dd") == 1 and 'data-pa-track="nav_virtual_gallery' not in _t
-                     and len(re.findall(r'data-pa-track="nav_mobile_gallery"', _nv)) == 1
-                     and re.search(r'</details><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_mobile_gallery">Mobile Gallery</a><a class="pa-pill" href="[^"]*"(?: aria-current="page")? data-pa-track="nav_living_gallery">Host Art</a>', _nv) is not None,
-                     "L21 %s must carry exactly one Galleries menu (three galleries), no Artists’ Gallery pill, and the Mobile Gallery pill straight after the Galleries menu, before Living Gallery" % os.path.relpath(os.path.join(_d, _f), PA))
+# (The Galleries menu and pills were retired by the design standard, 29 Nov 2026: L24 requires the one standard header.)
 # Host Art terminology (founder decision 28 Nov 2026): no page may carry the former Living Gallery navigation, footer or
 # artist-pill labels (the addresses and tracking ids are unchanged; only the words).
 _HOLD = re.compile("|".join(SHELL.HOST_ART_OLD))
@@ -832,44 +819,23 @@ for _d, _, _fs in os.walk(PA):
         if _f.endswith(".html"):
             _t = open(os.path.join(_d, _f), encoding="utf-8").read()
             need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label instead of the Host Art terms" % os.path.relpath(os.path.join(_d, _f), PA))
-# Beyond the Gallery (founder brief 25 Nov 2026): straight after the three galleries, the Mobile Gallery, Living Gallery and Art
-# for Hire, in that order, each with a picture, a status, a short text and one link to its own page. Every picture is the
-# founder's painting in a disclosed illustration; no gallery is named or implied to take part, and nothing claims a live service.
-_bg = re.search(r'<!-- pa-galleries:end -->\s*<!-- pa-beyond:begin.*?-->(.*?)<!-- pa-beyond:end -->', home, re.S)
-need(_bg is not None and '<h2 id="beyondH">Beyond the Gallery.</h2>' in (_bg.group(1) if _bg else ""),
-     "L21 the homepage must carry 'Beyond the Gallery.' straight after the three galleries")
-if _bg:
-    _bgt = _bg.group(1)
-    _tiles = re.findall(r'<li class="pa-bg-tile" data-pa-beyond="([a-z-]+)">(.*?)</li>', _bgt, re.S)
-    need([k for k, _ in _tiles] == ["mobile-gallery", "living-gallery", "art-for-hire"],
-         "L21 Beyond the Gallery must show Mobile Gallery, Living Gallery and Art for Hire, in that order")
-    _bg_href = {"mobile-gallery": "mobile-gallery/", "living-gallery": "living-gallery.html", "art-for-hire": "art-for-hire/"}
-    _bg_img = {"mobile-gallery": {"mobile-gallery/img/mg-hero-colin-macaulay-880.webp", "mobile-gallery/img/mg-hero-colin-macaulay-600.webp"},
-               "living-gallery": {"assets/living/plotart-living-gallery-colin-macaulay-artwork.webp"},
-               "art-for-hire": {"assets/hero/founder-01-abstract.webp"}}
-    for _k, _t in _tiles:
-        if _k not in _bg_href:
-            continue                                   # already refused by the order rule above
-        _links = re.findall(r'<a [^>]*href="([^"]+)"', _t)
-        _imgs = set(re.findall(r'<img [^>]*src="([^"]+)"', _t)) | set(u.split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', _t) for u in ss.split(", "))
-        need(_links == [_bg_href[_k]], "L21 the %s tile must link only to its own page (%s)" % (_k, _links))
-        need(bool(_imgs) and _imgs <= _bg_img[_k], "L21 the %s tile may show only its declared illustration (%s)" % (_k, sorted(_imgs)))
-        need(re.search(r'<span class="pa-chip pa-chip--illus">(AI-generated illustration|Illustration)</span>', _t) is not None and "Colin MacAulay" in _t,
-             "L21 the %s tile's picture must carry its illustration label and the founder's credit" % _k)
-        need('<p class="pa-bg-status">' in _t and "<h3>" in _t, "L21 the %s tile needs its status and title" % _k)
-    _bgv = re.sub(r"\s+", " ", visible_text(_bgt))
-    need(not re.search(r"Artworld|Doorway|Sol Art|Gormley|Trinity Gallery|Gallery Kinsale|participat|partner|book (a|an|your)|appointments? (are|is) available", _bgv, re.I),
-         "L21 Beyond the Gallery must not name a prospective gallery or imply a gallery, booking or appointment is confirmed")
-    need("appointments can’t yet be arranged through PlotArt" in _bgv and "no homes are taking part yet" in _bgv,
-         "L21 Beyond the Gallery must keep the Mobile Gallery and Living Gallery status sentences")
-    need("Not offered for hire." in _bgv, "L21 the Art for Hire picture must say the founder's painting is not offered for hire")
-
-# the homepage states the real status of the Living Gallery and Art for Hire (founder decision 5, 24 Nov 2026)
+# Art for Hire and Host Art on the homepage (design standard, founder approval 29 Nov 2026): one compact band after the
+# galleries, one sentence each, linking only to their own pages, keeping the approved distinction (Host Art is exposure,
+# discovery and sales; Art for Hire is the customer's own premises for an agreed rental period) and promising nothing.
+need("pa-beyond" not in home and "Beyond the Gallery" not in visible_text(home) and "pa-aah" not in home and "sizePromoH" not in home and "buyerGuideH" not in home,
+     "L21 the homepage carries a section the design standard removed (Beyond the Gallery, guides, calculator, More from PlotArt, Art at Home)")
+_hsv = re.search(r'<!-- pa-home-services:begin.*?-->(.*?)<!-- pa-home-services:end -->', home, re.S)
+_hsvv = re.sub(r"\s+", " ", visible_text(_hsv.group(1))) if _hsv else ""
+need(_hsv is not None and home.index("<!-- pa-galleries:end -->") < home.index("<!-- pa-home-services:begin")
+     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else []) + ["living-gallery.html"]
+     and "for an agreed rental period" in _hsvv and "seen, discovered and sold" in _hsvv,
+     "L21 the homepage must carry the Art for Hire and Host Art band after the galleries, each linking only to its own page")
+need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirmed|no homes", _hsvv, re.I),
+     "L21 the homepage Art for Hire and Host Art band promises availability, a booking or free art")
 _hv = re.sub(r"\s+", " ", visible_text(home))
-need("no homes are taking part yet" in _hv and not re.search(r"Real art\. Real homes\.|displayed in real homes", _hv),
-     "L21 the homepage must present the Living Gallery as a programme in development (no homes are taking part yet)")
-need(("Hire enquiries are not yet open." in _hv) == (not HIRE_FORM) and (not HIRE_ON or 'href="art-for-hire/"' in home),
-     "L21 the homepage must say Art for Hire enquiries are not yet open exactly while the enquiry form is off")
+need(not re.search(r"Real art\. Real homes\.|displayed in real homes|appointments? (?:are|is) available", _hv),
+     "L21 the homepage presents a programme in development as operational")
+need('href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art"' in home, "L21 the homepage must keep its compact link to A Home for Art")
 
 # L12 · the Founding 25 and the Living Gallery are separate programmes (founder decision 28 Oct 2026)
 SEP = "The Founding 25 is the PlotArt Artists’ Gallery. The Living Gallery is a separate, proposed programme. Taking part in it is optional, and it is never a condition of being a Founding Artist."
@@ -897,11 +863,10 @@ need('href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art_
 art = re.search(r'<section class="pa-sec pa-sec--deep" id="artists">.*?</section>', lgm, re.S)
 artv = re.sub(r"\s+", " ", visible_text(art.group(0))) if art else ""
 for _lg_need in ("Your art. In someone’s space.", "Imagine your work becoming part of someone’s everyday life.",
-                 "Taking part is entirely optional.", "agreed before anything proceeds.",
+                 "Taking part is entirely optional.", "agreed with you before anything proceeds.",
                  "If you’re already a PlotArt artist, you can register your interest through the Opportunities section of your Artist Studio."):
     need(_lg_need in artv, "L12 the Living Gallery artist section is not the approved wording (missing: %s)" % _lg_need)
 need(art is not None and not re.search(r'href="https?://|workers\.dev|<form\b', art.group(0)), "L12 the Living Gallery artist section must not link out, expose a Studio address or carry a form")
-need(art is not None and 'href="gallery/" data-pa-track="living_artists_gallery">Explore the Artists’ Gallery</a>' in art.group(0), "L12 the Living Gallery artist section must link to the Artists' Gallery")
 need(not re.search(r"confirmed placement|placement is confirmed|will be placed|we will place", artv, re.I), "L12 the Living Gallery artist section implies a confirmed placement")
 need(not re.search(r"priority|guarantee|apply now|applications are open|book|sign up", artv, re.I), "L12 the Living Gallery artist section implies priority, a guarantee or an operational service")
 need("25 artists. A new home for Irish art." in f25mv, "L12 the Founding 25 programme headline is not the approved wording")
@@ -1120,22 +1085,16 @@ else:
     need(_band is not None and home.count("<!-- pa-artist-apply:begin -->") == 1 and "f25InviteH" not in home, "L18 open: the homepage carries the artist band once, in place of the closed Founding 25 band")
     if _band:
         _bv = re.sub(r"\s+", " ", visible_text(_band.group(1)))
-        need('href="join.html"' in _band.group(1) and 'href="gallery/"' in _band.group(1) and "Artist Submissions" in _bv,
-             "L18 the homepage band must be the invitation, linking to Join PlotArt and the gallery")
+        need(re.findall(r'href="([^"]+)"', _band.group(1)) == ["join.html"] and re.sub(r"\s+([.,:])", r"\1", _bv).strip() == "Artists working in Ireland: artist submissions.",
+             "L18 the homepage artist line must be the one understated line linking to Join PlotArt (design standard, 29 Nov 2026)")
         need(not re.search(r"\d|%|€|commission|fee|exclusiv|deserves", _bv, re.I), "L18 the homepage band carries figures, commercial terms or promotional wording")
     # the Artists' Gallery application link (founder decisions 16 Nov 2026; moved 21 Nov 2026, artwork first): once, as a
     # discreet link in the closing section, after the collection, linking to Join PlotArt's "A gallery of your own." section;
     # never in the introduction, which is the heading and then the artwork
-    _ghero = re.search(r'<section class="pa-vg2-hero">.*?</section>', _gal, re.S)
-    _gclose = re.search(r'<section class="pa-vg2-close">.*?</section>', _gal, re.S)
-    need(_gband is not None and _gal.count("<!-- pa-artist-apply-gallery:begin -->") == 1 and _ghero is not None and _gclose is not None
-         and "pa-artist-apply" not in _ghero.group(0) and "<!-- pa-artist-apply-gallery:begin -->" in _gclose.group(0)
-         and _gal.index("<!-- pa-artist-apply-gallery:begin -->") > _gal.index("<!-- pa-vg-collection:end -->"),
-         "L18 open: the Artists' Gallery carries the application link once, in its closing section, after the collection (not in the introduction)")
-    if _gband:
-        _gv = re.sub(r"\s+", " ", visible_text(_gband.group(1)))
-        need('href="../join.html#your-gallery"' in _gband.group(1) and _gv.strip() == "Artist submissions →", "L18 the Artists' Gallery link must read 'Artist submissions →' and link to Join PlotArt's gallery section")
-        need(not re.search(r"\d|%|€|commission|fee|exclusiv|deserves", _gv, re.I), "L18 the Artists' Gallery button carries figures, commercial terms or promotional wording")
+    # design standard (29 Nov 2026): the gallery page carries no closing link band and no application link; Artist
+    # submissions is a footer link on every page while submissions are open (L24)
+    need(_gband is None and "pa-vg2-close" not in _gal, "L18 open: the gallery page carries a closing link band or application link (footer only, 29 Nov 2026)")
+    need('data-pa-track="footer_join">Artist submissions</a>' in home, "L18 open: the footer must link to Artist submissions")
     need(re.search(r'<section class="pa-jn-sec" id="your-gallery">\s*<div class="pa-wrap pa-jn-grid">\s*<p class="pa-jn-k">The gallery</p>\s*<div><h2>A gallery of your own\.</h2>', _join) is not None, "L18 Join PlotArt must carry the your-gallery anchor on 'A gallery of your own.'")
     need(_ptr is not None and bool(_ptr.group(1).strip()), "L18 open: the Founding 25 page points to Join PlotArt")
     need("<form" not in _pol and "pa-apply.js" not in _pol, "L18 the curatorial policy has no form")
@@ -1233,8 +1192,8 @@ if os.path.exists(os.path.join(PA, "index.html")):
     _b, _e = "<!-- pa-guide-collection:begin -->", "<!-- pa-guide-collection:end -->"
     need(_h.count(_b) == 1 and _h.count(_e) == 1, "L22 index.html must carry exactly one availability region")
     if _h.count(_b) == 1 and _h.count(_e) == 1:
-        need(re.search(r'<h1 class="pa-gx-h1" id="homeH">A new home for Irish art\.</h1>\s*' + re.escape(_b), _h) is not None,
-             "L22 the availability line must sit directly under the homepage heading")
+        need(re.search(r'</ul>\s*' + re.escape(_b), _h) is not None and _h.index('<ul class="pa-gx-panels') < _h.index(_b),
+             "L22 the availability line must sit directly after the gallery panels (design standard, 29 Nov 2026)")
         _reg = _h[_h.index(_b) + len(_b):_h.index(_e)]
         _works, _artists, _prices = 0, set(), []
         _adir = os.path.join(PA, "artists")
@@ -1307,9 +1266,19 @@ need(bool(_la) and _mod.count("googletagmanager.com") == 1 and "googletagmanager
      and "if (!choice) stopAnalytics();" in _mod and not re.search(r"(?i)cookiebot", _mod),
      "L23 the consent module must load Google Analytics only after Accept, with advertising signals off, and clear analytics cookies without consent")
 
+# L24 · the design standard (founder approval 29 Nov 2026): one header, one footer, no second navigation
+_l24 = []
+for _rel in CHROME.pages(SITE):
+    _t = open(os.path.join(PA, _rel), encoding="utf-8").read()
+    _std = CHROME.standard(_rel, _t)
+    if _std is not None and _std != _t:
+        _l24.append(_rel)
+    need('class="pa-pills' not in _t and "data-pa-dd" not in _t and 'class="pa-gtabs"' not in _t and "pa-vg2-close" not in _t,
+         "L24 %s carries pills, a Galleries menu, gallery tabs or a closing navigation band" % _rel)
+need(not _l24, "L24 %d page(s) do not carry the standard header and footer: %s (run atlas-tools/plotart-standard-chrome.py)" % (len(_l24), ", ".join(_l24[:8])))
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L23 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L24 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))

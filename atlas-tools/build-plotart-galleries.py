@@ -110,26 +110,49 @@ def title_block(key, hid):
             % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro))
 
 
-def tile(key, arts):
-    """One entrance. The artwork mount has the same shape on every entrance and holds its own credit, so the status,
-    title and description of the three entrances line up whatever is shown above them. Artwork is shown whole."""
+# The design standard (founder approval 29 Nov 2026): the homepage is the entrance to PlotArt, not another gallery. Each
+# gallery panel shows the FIRST work of that gallery's own Studio-curated opening (its page's pa-op row), read from the
+# published gallery page, so there is no separate homepage curation: when the founder changes the opening in Studio, the
+# publication rebuilds this region (plotart-gallery-publish.py) and the homepage follows. A gallery with no opening yet
+# (Spaces and Being, in preparation) is a quiet text panel: no placeholder artwork, no date, nothing saying it is open.
+# Once every gallery has an opening, the three panels are equal (is-equal).
+_OPENING = re.compile(r'<li class="pa-op-item" data-pa-opening="[^"]*"><figure class="pa-op-fig"><a class="pa-op-art" href="([^"]+)"[^>]*>'
+                      r'<img src="([^"]+)"[^>]*?width="(\d+)" height="(\d+)" alt="([^"]*)"[^>]*></a><figcaption[^>]*>.*?<i>(.*?)</i>.*?'
+                      r'<h[23] class="pa-fa-name">(.*?)</h[23]>', re.S)
+
+
+def opening_work(root, key):
+    """(img src, width, height, alt, title, artist) of the first work of a gallery's Studio-curated opening, paths relative to
+    plotart/; None when the gallery page has no opening (or does not exist)."""
+    p = os.path.join(root, "plotart", HREF[key], "index.html")
+    if not os.path.exists(p):
+        return None
+    m = _OPENING.search(open(p, encoding="utf-8").read())
+    if not m:
+        return None
+    fix = lambda u: os.path.normpath(os.path.join(HREF[key], u)).replace(os.sep, "/")
+    return fix(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5), m.group(6), m.group(7)
+
+
+def tile(key, arts, work=None):
+    """One gallery panel. work: opening_work() for an open gallery (Contemporary today)."""
     g, state = GALLERY[key], S.gallery_state(key)
-    if state == "open":       # Contemporary: the existing gallery
-        art = '<figure class="pa-gx-art">%s<figcaption class="pa-gx-credit">%s</figcaption></figure>' % (FOUNDER_IMG, FOUNDER_CREDIT)
-        status = '<p class="pa-gx-status pa-gx-status--open">Gallery open</p>'
-        label = "Enter the %s gallery" % E(g["title"])
-    else:
-        a = arts.get(key)
-        if a:                 # authorised artwork supplied by the founder (L21 checks provenance and consent)
-            art = ('<figure class="pa-gx-art" data-pa-entrance-art="%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">'
-                   '<figcaption class="pa-gx-credit">%s</figcaption></figure>') % (key, E(a["image"]), int(a["width"]), int(a["height"]), E(a["alt"]), E(a["credit"]))
-        else:
-            art = '<figure class="pa-gx-art">%s</figure>' % prep_panel(key, "home")
-        status = '<p class="pa-gx-status">In preparation</p>'
-        label = "About the %s gallery, in preparation" % E(g["title"])
-    return ('    <li class="pa-gx-tile" data-pa-gallery="%s">\n      %s\n      <div class="pa-gx-body">%s<h2>%s.</h2>'
-            '<p class="pa-gx-text">%s</p><a class="pa-gx-go" href="%s" data-pa-track="home_gallery_%s" aria-label="%s">'
-            '<span aria-hidden="true">→</span></a></div>\n    </li>\n') % (key, art, status, E(g["title"]), E(g["text"]), HREF[key], key, label)
+    if state == "open" and work:
+        img, w, h, alt, title, artist = work
+        art = ('<span class="pa-gxp-art"><img src="%s" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="high"></span>'
+               % (E(img), w, h, alt))
+        cap = '<small>%s, %s</small>' % (title, artist)
+        return ('    <li class="pa-gxp pa-gxp--art" data-pa-gallery="%s"><a href="%s" data-pa-track="home_gallery_%s">%s<span class="pa-gxp-t">'
+                '<h2>%s.</h2><p>%s</p>%s</span></a></li>\n') % (key, HREF[key], key, art, E(g["title"]), E(g["text"]), cap)
+    a = arts.get(key) if state != "open" else None
+    art = ""
+    if a:                 # authorised entrance artwork supplied by the founder (L21 checks provenance and consent)
+        art = ('<span class="pa-gxp-art" data-pa-entrance-art="%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></span>'
+               % (key, E(a["image"]), int(a["width"]), int(a["height"]), E(a["alt"])))
+    status = "In preparation" if state == "in_preparation" else ""
+    return ('    <li class="pa-gxp%s" data-pa-gallery="%s"><a href="%s" data-pa-track="home_gallery_%s">%s<span class="pa-gxp-t">'
+            '<h2>%s.</h2><p>%s</p>%s</span></a></li>\n') % (" pa-gxp--art" if a else "", key, HREF[key], key, art, E(g["title"]), E(g["text"]),
+                                                          '<small>%s</small>' % status if status else "")
 
 
 # The curatorial statement (founder wording, 28 Nov 2026; not to be altered). It introduces the three gallery entrances:
@@ -142,24 +165,30 @@ STATEMENT_TEXT = ("PlotArt celebrates originality, artistic integrity and the in
 
 
 def statement():
-    return ('  <div class="pa-gt pa-gx-statement"><p class="pa-gt-tag">%s</p>\n  <p class="pa-gt-intro">%s</p></div>'
-            % (E(STATEMENT_LINE), E(STATEMENT_TEXT)))
+    # Design standard (29 Nov 2026): the homepage keeps only the heading and this one line; STATEMENT_TEXT is no longer shown.
+    return '  <p class="pa-gx-line">%s</p>' % E(STATEMENT_LINE)
 
 
-def home_region(arts=None, avail=None):
+def home_region(arts=None, avail=None, root=None):
     """avail: the homepage availability line's generated region (Commercial Conversion Sprint 1, founder approval 26 Nov
-    2026), directly under the heading. This builder never writes its CONTENT: it keeps the region exactly as the
-    publishing pipeline last refreshed it (plotart_search_content, checked by L3 and recomputed by L22)."""
+    2026): the discreet "Browse available artworks" link with its figures, directly after the gallery panels (design
+    standard, 29 Nov 2026). This builder never writes its CONTENT: it keeps the region exactly as the publishing pipeline
+    last refreshed it (plotart_search_content, checked by L3 and recomputed by L22)."""
     arts = entrances() if arts is None else arts
     avail = (C.BEGIN + "\n" + C.END) if avail is None else avail
-    return (HOME_BEGIN + '\n<section class="pa-gx" aria-labelledby="homeH"><div class="pa-wrap">\n'
-            '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + avail + '\n' + statement() + '\n'
-            '  <ul class="pa-gx-tiles" aria-label="PlotArt galleries">\n' + "".join(tile(k, arts) for k, *_ in S.GALLERIES) +
-            '  </ul>\n</div></section>\n' + HOME_END)
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    works = {k: (opening_work(root, k) if S.gallery_state(k) == "open" else None) for k, *_ in S.GALLERIES}
+    equal = all(works.values())
+    return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">\n'
+            '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
+            '  <ul class="pa-gx-panels%s" aria-label="PlotArt galleries">\n' % (" is-equal" if equal else "") +
+            "".join(tile(k, arts, works[k]) for k, *_ in S.GALLERIES) + '  </ul>\n' + avail + '\n</div></section>\n' + HOME_END)
 
 
 def tabs_region(current):
-    return TABS_BEGIN + "\n" + S.gallery_tabs("../", current) + "\n" + TABS_END
+    # Design standard (29 Nov 2026): no gallery tabs; the header names the three galleries. The empty region stays so a
+    # later build can never put a second gallery navigation back unnoticed (guard L24).
+    return TABS_BEGIN + TABS_END
 
 
 def holding_page(key):
@@ -167,20 +196,16 @@ def holding_page(key):
     path = HREF[key] + "index.html"
     # For artists: the same in every application state (L18 keeps recruitment links to the Join page while it is open only),
     # so this section points to the For artists page, which always exists.
-    artists = ('\n<section class="pa-gh-artists" aria-labelledby="ghArtH"><div class="pa-wrap">\n'
-               '  <div><p class="pa-eyebrow">For artists</p><h2 id="ghArtH">%s artists</h2></div>\n'
-               '  <div><p>%s</p>\n'
-               '  <p><a class="pa-btn pa-btn--ghost" href="../for-artists.html" data-pa-track="%s_for_artists">How PlotArt works with artists <span aria-hidden="true">→</span></a></p></div>\n'
-               '</div></section>') % (E(g["title"]), E(g["artists"]), key)
-    body = (tabs_region(key) + '\n\n<section class="pa-gh" aria-labelledby="ghH"><div class="pa-wrap pa-gh-grid">\n'
-            '  <div>%s\n'
+    # Design standard (29 Nov 2026): heading block, "In preparation", one discreet link and one compact line for artists. No
+    # placeholder artwork, no second navigation, no buttons.
+    body = (tabs_region(key) + '\n\n<section class="pa-gh pa-gh--std" aria-labelledby="ghH"><div class="pa-wrap">\n'
+            '  %s\n'
             '  <p class="pa-gh-status">In preparation</p>\n'
-            '  <p class="pa-gh-note">This gallery is being prepared. It will open once PlotArt has selected its artists and artworks. '
-            'Until then, no artists or artworks are shown here.</p>\n'
-            '  <div class="pa-gh-acts"><a class="pa-btn pa-btn--solid" href="../gallery/" data-pa-track="%s_to_contemporary">Explore Contemporary <span aria-hidden="true">→</span></a>'
-            '<a class="pa-btn pa-btn--ghost" href="../artworks/" data-pa-track="%s_to_artworks">Browse All Artworks <span aria-hidden="true">→</span></a></div></div>\n'
-            '  <figure class="pa-gh-art">%s</figure>\n'
-            '</div></section>%s\n') % (title_block(key, "ghH"), key, key, prep_panel(key, "page"), artists)
+            '  <p class="pa-gh-next"><a class="pa-textlink" href="../gallery/" data-pa-track="%s_to_contemporary">Visit Contemporary</a></p>\n'
+            '</div></section>\n'
+            '<section class="pa-gh-artists pa-gh-artists--std" aria-label="For artists"><div class="pa-wrap">\n'
+            '  <p>%s <a class="pa-textlink" href="../for-artists.html" data-pa-track="%s_for_artists">How PlotArt works with artists</a></p>\n'
+            '</div></section>\n') % (title_block(key, "ghH"), key, E(g["artists"]), key)
     title = "%s | In Preparation | PlotArt" % g["title"]          # plain text: the shell escapes the title and description
     desc = g.get("desc") or "%s at PlotArt: a gallery of original Irish art, in preparation. %s" % (g["title"], g["text"])
     fine = OPEN_FINE + " %s is in preparation: no artists or artworks are shown in it yet." % E(g["title"])
@@ -233,7 +258,7 @@ def plan(root, entrances_path=None):
     if len(kept) > 1:
         raise ValueError("index.html: more than one availability region")
     avail = kept[0] if kept else C.BEGIN + "\n" + C.content("index.html", SEO.public_packages(root)) + "\n" + C.END
-    out["index.html"] = replace_region(home, HOME_BEGIN, HOME_END, home_region(entrances(entrances_path), avail), "index.html")
+    out["index.html"] = replace_region(home, HOME_BEGIN, HOME_END, home_region(entrances(entrances_path), avail, root), "index.html")
     vg = open(os.path.join(pa, "gallery", "index.html"), encoding="utf-8").read()
     vg = replace_region(vg, TABS_BEGIN, TABS_END, tabs_region("contemporary"), "gallery/index.html")
     out["gallery/index.html"] = replace_region(vg, HERO_BEGIN, HERO_END, hero_region(), "gallery/index.html")

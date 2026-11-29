@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page provides content, the footer
+provides supporting links. Applies the ONE header and ONE footer (plotart_shell.std_header / std_footer) to every PlotArt page
+that carries a PlotArt header: hand-built pages, generated pages and already-published artist pages alike. Each page keeps its
+own fine print (the <p class="fine"> of its footer) and is marked current in the navigation by its address.
+
+  python3 atlas-tools/plotart-standard-chrome.py ROOT            write
+  python3 atlas-tools/plotart-standard-chrome.py ROOT --check    exit 1 if any page's header or footer is not the standard
+
+Pages without a PlotArt header (the four generated former-address redirect pages, the legal documents) are left alone.
+The launch guard (L24) runs the same check, so no generator, Studio publication or hand edit can bring back a second
+navigation, pills, a Galleries menu or a different footer."""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plotart_seo as SEO  # noqa: E402
+import plotart_shell as S  # noqa: E402
+
+HEAD = re.compile(r'<header class="pa-head[^"]*">.*?</header>', re.S)
+FOOT = re.compile(r'<footer class="pa-foot[^"]*">.*?</footer>', re.S)
+FINE = re.compile(r'<p class="fine">(.*?)</p>', re.S)
+
+
+def current_for(rel):
+    if rel == "gallery/index.html":
+        return "contemporary"
+    if rel.startswith("spaces/"):
+        return "spaces"
+    if rel.startswith("being/"):
+        return "being"
+    if rel == "living-gallery.html":
+        return "lg"
+    if rel.startswith("art-for-hire/"):
+        return "hire"
+    if rel.startswith("artists/"):
+        return "vg"
+    return None
+
+
+def standard(rel, doc):
+    """doc with the standard header and footer, or None when the page carries no PlotArt header."""
+    if not HEAD.search(doc):
+        return None
+    depth = rel.count("/")
+    R, T = "../" * depth, "../" * (depth + 1)
+    foot = FOOT.search(doc)
+    fine = FINE.search(foot.group(0)) if foot else None
+    hire = SEO.switches().get("art_for_hire_page") is True
+    doc = HEAD.sub(lambda m: S.std_header(R, T, current_for(rel), hire), doc, count=1)
+    new_foot = S.std_footer(R, T, fine.group(1) if fine else "")
+    doc = FOOT.sub(lambda m: new_foot, doc, count=1) if foot else doc.replace("</main>", "</main>\n" + new_foot, 1)
+    return doc
+
+
+def pages(root):
+    pa = os.path.join(root, "plotart")
+    for d, dirs, files in os.walk(pa):
+        dirs[:] = sorted(x for x in dirs if x not in ("assets", "downloads"))
+        for f in sorted(files):
+            if f.endswith(".html"):
+                yield os.path.relpath(os.path.join(d, f), pa)
+
+
+def main(root, check=False):
+    pa = os.path.join(root, "plotart")
+    n, stale = 0, []
+    for rel in pages(root):
+        p = os.path.join(pa, rel)
+        cur = open(p, encoding="utf-8").read()
+        new = standard(rel, cur)
+        if new is None:
+            continue
+        n += 1
+        if new != cur:
+            stale.append(rel)
+            if not check:
+                open(p, "w", encoding="utf-8").write(new)
+    print("PLOTART STANDARD HEADER AND FOOTER · %d pages, %d %s" % (n, len(stale), "not standard" if check else "updated")
+          + (": " + ", ".join(stale[:12]) + (" …" if len(stale) > 12 else "") if stale else ""))
+    return 1 if (check and stale) else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    sys.exit(main(sys.argv[1], "--check" in sys.argv))

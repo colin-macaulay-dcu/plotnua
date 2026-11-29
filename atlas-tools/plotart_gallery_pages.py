@@ -704,9 +704,10 @@ def vg_collection(pkgs, spaces=25, layout=None, featured=()):
     # numbered twenty-five-position table) was removed on 21 Nov 2026 (founder brief "Remove public Founding positions
     # section"): a public presentation change only. The founding records, numbers, agreements, the Studio's Gallery order
     # and Review Desk, and the Founding 25 page are unchanged; the positions still order the wall above.
+    # Design standard (founder approval 29 Nov 2026): no Artists A–Z list under the gallery; every artist already appears
+    # once above (artist_index is kept for reference only and is not published).
     return """%s%s
-  %s
-  %s""" % (VG_BEGIN, hang, artist_index(pkgs), VG_END)
+  %s""" % (VG_BEGIN, hang, VG_END)
 
 
 def vg_region(html_text):

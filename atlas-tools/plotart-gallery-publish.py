@@ -131,6 +131,19 @@ def layout():
     return {"positions": r.get("positions", []), "extra": r.get("extra", [])}
 
 
+def home_from_opening():
+    """The homepage gallery panels (build-plotart-galleries.py, pa-galleries region) after the opening may have changed: the
+    Contemporary panel shows the first work of the Studio-curated opening (founder approval 29 Nov 2026)."""
+    import importlib.util as _u
+    spec = _u.spec_from_file_location("build_plotart_galleries", os.path.join(ROOT, "atlas-tools", "build-plotart-galleries.py"))
+    gx = _u.module_from_spec(spec)
+    spec.loader.exec_module(gx)
+    home = os.path.join(ROOT, "plotart", "index.html")
+    doc = gx.plan(ROOT)["index.html"]
+    if open(home, encoding="utf-8").read() != doc:
+        open(home, "w", encoding="utf-8").write(doc)
+
+
 def regrid(arr=None):
     """Rebuild the Contemporary gallery page from the published galleries and the founder's arrangement (one curated
     gallery, 26 Nov 2026): the opening row, then Explore the Gallery, each artist once. With no arrangement from the
@@ -332,6 +345,7 @@ def publish_item(q, final=True):
             sm.write_text(SEO.update_sitemap(sm.read_text(), published(), SEO.switches()))
             C.refresh(ROOT, published())
             regrid()                            # the founder's arrangement: opening row and Explore the Gallery, published work only
+            home_from_opening()                 # design standard (29 Nov 2026): the homepage Contemporary panel is the opening's first work
             OPP.refresh(ROOT, published())     # the opportunity lists (only published artists, only what they chose to show), with the same representative artworks
     except Exception as e:                       # noqa: BLE001 - any failure refuses this item, never a half-publish
         why = "refused: %s: %s" % (type(e).__name__, e)

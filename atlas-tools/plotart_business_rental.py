@@ -14,12 +14,29 @@ BRIEF = "mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief"
 # PlotArt communication standard (founder approval, 27 Nov 2026): the approved 16 Nov terms, presented as the offer at a
 # glance, two ways to hire, a numbered process and clear monthly pricing, with PlotArt coordinating every placement.
 # Every rate, split, term and protection is kept; the long explanations live in the bounded terms region (expandable).
+# Design standard (founder approval 29 Nov 2026): one pricing section carries the prominent figures (4% a month, six months,
+# one contact) with the split and the price table, directly after where Art for Hire stands; the separate figures band and
+# the repeated €2,000 example are gone. Every rate, split, term and protection is unchanged.
 REGION = BEGIN + """
-<section class="afx-sec" id="business-rentals" aria-label="Business rental at a glance"><div class="pa-wrap">
+<section class="afx-sec afx-sec--wall" id="pricing" aria-labelledby="afx-price-h"><div class="pa-wrap">
+  <h2 class="afx-h2" id="afx-price-h">Clear monthly pricing.</h2>
   <div class="afx-figs">
     <div class="afx-fig"><span class="afx-num">4<small>%</small></span><p>of the artwork’s price, per month.</p></div>
     <div class="afx-fig"><span class="afx-num">6<small>months</small></span><p>Initial term. Replacements if a work sells.</p></div>
     <div class="afx-fig"><span class="afx-num">1<small>contact</small></span><p>PlotArt coordinates the placement with the artist.</p></div>
+  </div>
+  <div class="afx-price">
+    <div>
+      <p class="afx-split"><strong>3% to the artist and 1% to PlotArt</strong>: on a €2,000 painting, €60 and €20 of the €80 a month.</p>
+      <p class="afx-note">Transport, installation, insurance and any VAT are quoted separately and paid by the business. Rent is not credited towards buying a work. Your written proposal shows the actual total before you commit.</p>
+      <p class="afx-note">Not sure what size suits the wall? <a href="../art-size-calculator.html" data-pa-track="hire_size_calculator">Use the art size calculator</a>.</p>
+    </div>
+    <div>
+      <table class="afx-table"><caption class="pa-skip">Monthly rental by artwork price</caption>
+        <thead><tr><th scope="col">Artwork price</th><th scope="col">Per month</th><th scope="col">Six months</th></tr></thead>
+        <tbody><tr><th scope="row">€1,000</th><td>€40</td><td>€240</td></tr><tr><th scope="row">€2,000</th><td>€80</td><td>€480</td></tr><tr><th scope="row">€3,000</th><td>€120</td><td>€720</td></tr><tr><th scope="row">€5,000</th><td>€200</td><td>€1,200</td></tr></tbody>
+      </table>
+    </div>
   </div>
 </div></section>
 
@@ -47,23 +64,6 @@ REGION = BEGIN + """
     <li><span class="n">03</span><h3>Agree it once</h3><p>One written placement agreement, with transport, installation and insurance confirmed before anything moves.</p></li>
     <li><span class="n">04</span><h3>Live with it</h3><p>If a work sells, we arrange a replacement, or that placement ends without penalty.</p></li>
   </ol>
-</div></section>
-
-<section class="afx-sec afx-sec--wall" id="pricing" aria-labelledby="afx-price-h"><div class="pa-wrap">
-  <div class="afx-price">
-    <div>
-      <h2 class="afx-h2" id="afx-price-h">Clear monthly pricing.</h2>
-      <p class="afx-eg">A €2,000 painting<b>€80 a month</b></p>
-      <p class="afx-split"><strong>3% to the artist and 1% to PlotArt</strong>: €60 and €20 of the €80.</p>
-    </div>
-    <div>
-      <table class="afx-table"><caption class="pa-skip">Monthly rental by artwork price</caption>
-        <thead><tr><th scope="col">Artwork price</th><th scope="col">Per month</th><th scope="col">Six months</th></tr></thead>
-        <tbody><tr><th scope="row">€1,000</th><td>€40</td><td>€240</td></tr><tr><th scope="row">€2,000</th><td>€80</td><td>€480</td></tr><tr><th scope="row">€3,000</th><td>€120</td><td>€720</td></tr><tr><th scope="row">€5,000</th><td>€200</td><td>€1,200</td></tr></tbody>
-      </table>
-      <p class="afx-note">Transport, installation, insurance and any VAT are quoted separately and paid by the business. Rent is not credited towards buying a work. Your written proposal shows the actual total before you commit.</p>
-    </div>
-  </div>
 </div></section>
 """ + END
 TERMS = TERMS_BEGIN + """

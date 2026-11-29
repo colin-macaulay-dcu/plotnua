@@ -308,14 +308,9 @@ HB, HE = "<!-- pa-artist-apply:begin -->", "<!-- pa-artist-apply:end -->"
 
 def home_band():
     # Built only in the "open" state. An invitation, not an advertisement: no figures, no terms, no selling points.
+    # Design standard (founder approval 29 Nov 2026): one understated line, no band, badge or buttons.
     return f"""{HB}
-<section class="pa-jn-band" aria-labelledby="joinInviteH"><div class="pa-wrap pa-jn-band-grid">
-  <div class="pa-jn-band-head"><p class="pa-jn-k">For artists</p>
-  <h2 id="joinInviteH">Artist Submissions</h2></div>
-  <div class="pa-jn-band-body"><p class="pa-jn-lede">We welcome expressions of interest from artists whose work may complement our Contemporary, Spaces or Being galleries.</p>
-  <div class="pa-jn-acts"><a class="pa-jn-btn" href="join.html" data-pa-track="home_join">Submit Your Portfolio</a><a class="pa-jn-link" href="gallery/" data-pa-track="home_join_gallery">Explore the gallery</a></div>
-  <p class="pa-jn-status"><span class="pa-open-badge">{BADGE}</span></p></div>
-</div></section>
+<p class="pa-home-line">Artists working in Ireland: <a href="join.html" data-pa-track="home_join">artist submissions</a>.</p>
 {HE}"""
 
 
@@ -385,16 +380,14 @@ def gallery_page(s):
         if s[a - 1:a] == "\n":           # the earlier placement in the introduction sat on its own line
             a -= 1
         s = s[:a] + s[b:]
-    if not OPEN:
-        return s
-    if s.count(G_ANCHOR) != 1:
-        raise SystemExit("gallery/index.html: the closing 'Visit the Living Gallery' link not found exactly once")
-    return s.replace(G_ANCHOR, G_ANCHOR + gallery_band())
+    # Design standard (founder approval 29 Nov 2026): the gallery page carries no closing link band; Artist submissions is
+    # a footer link on every page while applications are open (plotart_shell.std_footer_columns).
+    return s
 
 
 LB, LE = "<!-- pa-artist-apply-living:begin -->", "<!-- pa-artist-apply-living:end -->"
 # 17 Nov 2026 (founder decision): the two links became the PlotArt buttons: outlined secondary, off-white primary.
-L_ANCHOR = '<a class="pa-btn pa-btn--ghost" href="gallery/" data-pa-track="living_artists_gallery">Explore the Artists’ Gallery</a>'
+L_ANCHOR = '<div class="pa-actions pa-lg-artist-acts">'   # design standard (29 Nov 2026): the Artists' Gallery button is gone; the link opens the row
 L_LINK = '<a class="pa-btn pa-btn--solid" href="join.html" data-pa-track="living_artists_join">Artist submissions</a>'   # straight to the form (17 Nov 2026)
 
 
@@ -407,7 +400,7 @@ def living_page(s):
     if not OPEN:
         return s
     if s.count(L_ANCHOR) != 1:
-        raise SystemExit("living-gallery.html: the Artists' Gallery link in the For artists section not found exactly once")
+        raise SystemExit("living-gallery.html: the For artists actions row not found exactly once")
     return s.replace(L_ANCHOR, L_ANCHOR + LB + L_LINK + LE)
 
 

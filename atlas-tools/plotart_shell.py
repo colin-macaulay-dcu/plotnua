@@ -146,35 +146,91 @@ def gallery_tabs(R, current):
     return ('<nav class="pa-gtabs" aria-label="PlotArt galleries"><div class="pa-wrap"><ul class="pa-gtabs-list">%s</ul></div></nav>' % tabs)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# PlotArt design standard (founder approval 29 Nov 2026, "PlotArt — Final simplification approval"):
+#   the header provides navigation, the page provides content, the footer provides supporting links.
+# ONE header and ONE footer for every public PlotArt page. This module writes them; atlas-tools/plotart-standard-chrome.py
+# applies exactly the same markup to hand-built and already-published pages, and the launch guard (L24) refuses any PlotArt
+# page whose header or footer differs from std_header()/std_footer(). No other navigation is added: no Galleries menu,
+# no gallery tabs, no pills; Mobile Gallery (View art at home), Services, guides and the Studio are footer links.
+NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being"}
+NAV_COMMERCIAL = (("lg", "living-gallery.html", "Host Art", "nav_living_gallery"),
+                  ("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"))
+PLOTNUA_PILL = ('<a class="pa-pill pa-pill--out" href="%sindex.html" data-pa-track="cross_plotnua_home"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap">'
+                '<img class="pa-pn-p" src="/assets/brand/plotnua-icon-transparent.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em">'
+                '<span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a>')
+STD_LOGIN = '<a class="pa-ulogin" href="%s" data-pa-track="nav_artist_login">Artist login</a>' % STUDIO
+_MENU_ICON = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">'
+              '<path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg>')
+
+
+def std_nav_current(current):
+    """The principal-navigation key a page's 'current' marks: a gallery key, 'lg' (Host Art), 'hire' or None."""
+    return NAV_GALLERY_KEYS.get(current, current if current in ("lg", "hire") else None)
+
+
+def std_header(R, T, current=None, hire_nav=None):
+    """The one PlotArt header. R: relative path to plotart/; T: to the site root. current: see std_nav_current."""
+    hire_nav = HIRE_NAV if hire_nav is None else hire_nav
+    cur = std_nav_current(current)
+    links, menu = [], []
+    for key, href, label, track in GALLERIES:
+        ac = (' aria-current="page"' if current == key else ' aria-current="true"') if key == cur else ""
+        links.append('<a class="pa-nav-g" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
+        menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s%s</a>' % (
+            R, href, ac, track, label, PREP_NOTE if gallery_state(key) == "in_preparation" else ""))
+    for key, href, label, track in NAV_COMMERCIAL:
+        if key == "hire" and not hire_nav:
+            continue
+        ac = ' aria-current="page"' if key == cur else ""
+        links.append('<a class="pa-nav-c" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
+        menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s</a>' % (R, href, ac, track, label))
+    pill = PLOTNUA_PILL % T
+    menu.append(pill.replace('class="pa-pill pa-pill--out"', 'class="pn-sm-link is-out"').replace('"cross_plotnua_home"', '"cross_plotnua_home_menu"'))
+    menu.append(STD_LOGIN.replace('class="pa-ulogin"', 'class="pn-sm-link"').replace('"nav_artist_login"', '"nav_artist_login_menu"'))
+    return ('<header class="pa-head pa-head--std">\n  <div class="pa-wrap">\n'
+            '    <a class="pa-brand" href="%sindex.html" aria-label="PlotArt home" data-pa-track="nav_logo_home"><img class="pa-logo" src="/assets/brand/plotart-logo-stacked.svg" width="63" height="62" alt=""></a>\n'
+            '    <nav class="pa-nav" aria-label="PlotArt">%s</nav>\n'
+            '    <div class="pa-util">%s%s</div>\n'
+            '    <details class="pn-sm" data-pn-menu><summary class="pn-sm-btn">%s<span>Menu</span></summary><div class="pn-sm-panel">%s</div></details>\n'
+            '  </div>\n</header>') % (R, "".join(links), pill, STD_LOGIN, _MENU_ICON, "".join(menu))
+
+
+def std_footer_columns(R, T):
+    sw = SEO.switches()
+    L = lambda href, label, track=None: '<li><a href="%s"%s>%s</a></li>' % (href, ' data-pa-track="%s"' % track if track else "", label)
+    galleries = [L(R + h, l) for _k, h, l, _t in GALLERIES] + [L(R + "artworks/", "All artworks", "footer_all_artworks")]
+    buying = [L(R + "buy-original-art-ireland.html", "Buying original art"), L(R + "art-size-calculator.html", "Art size calculator"),
+              L(R + "mobile-gallery/", "View art at home", "footer_view_at_home"), L(R + "large-artworks/", "Large artworks"),
+              L(R + "abstract-contemporary-art-ireland.html", "Abstract and contemporary art"), L(R + "choose-art-for-living-room.html", "Art for a living room")]
+    services = ([L(R + "art-for-hire/", "Art for Hire")] if sw.get("art_for_hire_page") is True else []) + [
+        L(R + "living-gallery.html", "Host Art"), L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
+        [L(R + "services.html", "Art services")] if sw.get("services_page") is True else [])
+    artists = ([L(R + "join.html", "Artist submissions", "footer_join")] if sw.get("gallery_application_state") == "open" else []) + [
+        L(R + "for-artists.html", "How PlotArt works with artists", "footer_for_artists"), L(STUDIO, "Artist Studio", "footer_artist_studio"),
+        L(R + "about.html", "About PlotArt")]
+    plotnua = [L(T + "discovery-a-home-for-art.html", "A Home for Art", "cross_home_for_art"), L(T + "discoveries.html", "Discovery Library", "cross_discoveries"),
+               L(T + "contact.html", "Contact"), L(T + "privacy.html", "Privacy"), L(T + "terms.html#legal-information", "Terms and legal information")]
+    return (("Galleries", galleries), ("Buying art", buying), ("Services", services), ("For artists", artists), ("PlotNua", plotnua))
+
+
+def std_footer(R, T, fine):
+    """The one PlotArt footer: brand line, five columns of supporting links, then the page's own fine print."""
+    cols = "".join('\n    <div><h2>%s</h2><ul>%s</ul></div>' % (h, "".join(ls)) for h, ls in std_footer_columns(R, T))
+    return ('<footer class="pa-foot pa-foot--std">\n  <div class="pa-wrap">\n'
+            '    <div class="pa-foot-brand"><img src="/assets/brand/plotart-logo-stacked.svg" width="44" height="43" alt=""><p>Independently curated. Artist-led. Rooted in Ireland.</p>'
+            '<p>Part of <a href="%sindex.html" data-pa-track="cross_plotnua_footer">PlotNua</a>, the Irish home-discovery platform.</p></div>%s\n'
+            '%s  </div>\n</footer>') % (T, cols, '    <p class="fine">%s</p>\n' % fine if fine else "")
+
+
 def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", hire_nav=None, fine=ARTIST_FINE, styles=(), services_nav=None):
     hire_nav = HIRE_NAV if hire_nav is None else hire_nav
     services_nav = SERVICES_NAV if services_nav is None else services_nav
     depth = path.count("/")
     R = "../" * depth
     T = "../" * (depth + 1)
-    pill = lambda key, href, lbl, track: '<a class="pa-pill" href="%s"%s data-pa-track="%s">%s</a>' % (href, ' aria-current="page"' if key == current else "", track, lbl)
-    header = ('<header class="pa-head pa-head--pills">\n  <div class="pa-wrap">\n'
-              '    <a class="pa-brand" href="%sindex.html" aria-label="PlotArt home"><img class="pa-logo" src="/assets/brand/plotart-logo-stacked.svg" width="63" height="62" alt=""></a>\n'
-              '    <nav class="pa-pills%s" aria-label="PlotArt">%s%s%s%s%s</nav>\n  </div>\n</header>') % (
-        R, " pa-pills--hire" if hire_nav else "", pill("home", R + "index.html", "Discover PlotArt", "nav_discover_plotart"),
-        galleries_menu(R, current) + mobile_gallery_pill(R + "mobile-gallery/", current == "mg"),
-        pill("lg", R + "living-gallery.html", "Host Art", "nav_living_gallery"),   # Host Art (founder brief 28 Nov 2026): the Living Gallery page, same address
-        (pill(HIRE_PILL[0], R + HIRE_PILL[1], HIRE_PILL[2], HIRE_PILL[3]) if hire_nav else "")
-        + (pill(SERVICES_PILL[0], R + SERVICES_PILL[1], SERVICES_PILL[2], SERVICES_PILL[3]) if services_nav else ""),
-        '<a class="pa-pill pa-pill--out" href="%sindex.html" data-pa-track="cross_plotnua_home"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap"><img class="pa-pn-p" src="/assets/brand/plotnua-icon-transparent.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em"><span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a>' % T)
-    # Phone Menu (founder approval 30 Oct 2026): the same links in the shared one-row Menu
-    import re as _re
-    _nav = _re.search(r'<nav class="pa-pills[^"]*"[^>]*>(.*?)</nav>', header, _re.S).group(1)
-    _items = menu_items(_nav)
-    _menu = ('<details class="pn-sm" data-pn-menu><summary class="pn-sm-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" '
-             'stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/>'
-             '<path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary>'
-             '<div class="pn-sm-panel">%s</div></details>') % "".join(_items)
-    header = header.replace('</nav>\n  </div>\n</header>', '</nav>\n    ' + LOGIN + '\n    ' + _menu + '\n  </div>\n</header>', 1)
+    header = std_header(R, T, current, hire_nav)
     sc = "".join('<script src="%sassets/%s" defer></script>' % (R, s) for s in scripts)
-    footlinks = (FOOT_GALLERIES + '<li><a href="{R}living-gallery.html">The Living Gallery</a></li>'
-                 + ('<li><a href="{R}art-for-hire/">Art for Hire</a></li>' if hire_nav else '') + ('<li><a href="{R}services.html">Services</a></li>' if services_nav else '') +
-                 '<li><a href="{R}about.html">About PlotArt</a></li>' + FOOT_ARTISTS).format(R=R)
     robots = SEO.head(path, title, desc)
     return path, """<!DOCTYPE html>
 <html lang="en-IE" class="no-js">
@@ -200,27 +256,10 @@ def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", 
 <main id="main">
 {body}
 </main>
-<footer class="pa-foot">
-  <div class="pa-wrap">
-    <div>
-      <p style="font-family:var(--serif);font-size:30px;letter-spacing:.02em;color:var(--ivory);margin:0 0 6px">PlotArt</p>
-      <p style="margin:0 0 14px">Original Art. Real Homes. New Possibilities.</p>
-      <p style="margin:0">Part of <a href="{T}index.html">PlotNua</a>, the Irish home-discovery platform.</p>
-    </div>
-    <div>
-      <h2>PlotArt</h2>
-      <ul>{footlinks}</ul>
-    </div>
-    <div>
-      <h2>PlotNua</h2>
-      <ul><li><a href="{T}discovery-a-home-for-art.html" data-pa-track="cross_home_for_art">A Home for Art</a></li><li><a href="{T}discoveries.html" data-pa-track="cross_discoveries">Discovery Library</a></li><li><a href="{T}privacy.html">Privacy</a></li><li><a href="{T}terms.html#legal-information">Terms &amp; legal information</a></li><li><a href="{T}contact.html">Contact</a></li></ul>
-    </div>
-    <p class="fine">{fine}</p>
-  </div>
-</footer>
+{footer}
 {sc}
 <script src="/assets/identity/pn-menu.js?v=1" defer></script>
 </body>
 </html>
-""".format(analytics=ANALYTICS_HEAD, title=E(title), desc=E(desc), robots=robots, R=R, T=T, header=header, body=body, footlinks=footlinks, fine=fine, sc=sc,
+""".format(analytics=ANALYTICS_HEAD, title=E(title), desc=E(desc), robots=robots, R=R, T=T, header=header, body=body, footer=std_footer(R, T, fine), sc=sc,
            styles="".join('\n<link rel="stylesheet" href="%s">' % s for s in styles))

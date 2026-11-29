@@ -141,7 +141,7 @@ def _credit(w, im, page):
 def _text(pkg, gallery, cls=""):
     a = pkg["artist"]
     meta, words = P.meta_line(a), intro(a.get("bio"))
-    return ('<div class="pa-fa-text%s"><h3 class="pa-fa-name">%s</h3>%s%s'
+    return ('<div class="pa-fa-text%s"><h2 class="pa-fa-name">%s</h2>%s%s'
             '<p class="pa-fa-act"><a class="pa-fa-cta" href="%s" data-pa-track="gallery_card_artist">View Gallery <span aria-hidden="true">&rarr;</span>'
             '<span class="pa-vgc-sr"> of %s</span></a></p></div>') % (
         cls, E(a["display_name"]), ('<p class="pa-fa-practice">%s</p>' % E(meta)) if meta else "",
@@ -218,7 +218,8 @@ def collection(arr, packages, base=BASE):
     cards = "".join(_card(p, w, im, base, c) for p, w, im, c in rest)
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
     pkgs = [p for p in packages if p.get("publication", {}).get("state") == "approved"]
-    return "%s\n  <!-- pa-held:%s -->%s\n  %s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), ol, P.artist_index(P.gallery_order(pkgs)), P.VG_END)
+    # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
+    return "%s\n  <!-- pa-held:%s -->%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), ol, P.VG_END)
 
 
 def region(doc):
