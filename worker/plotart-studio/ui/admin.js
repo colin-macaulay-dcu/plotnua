@@ -1105,7 +1105,9 @@
     function pubLine(x) {
       const p = x.publication || {}, t = v => v ? new Date(v).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }) : '';
       if (p.state === 'live') return `<p class="st-cu-pub is-live" role="status"><b>Live on the website.</b> The public ${E(x.title)} page shows this arrangement (confirmed ${t(p.checked_at)}).</p>`;
-      if (p.state === 'failed') return `<p class="st-cu-pub st-err" role="status"><b>Publication failed.</b> ${E(p.detail || '')} It is retried automatically; the website still shows the earlier arrangement.</p>`;
+      if (p.state === 'failed') return p.retries_exhausted
+        ? `<p class="st-cu-pub st-err" role="status"><b>Publication failed after ${p.retries} automatic retries.</b> ${E(p.detail || '')} The website still shows the earlier arrangement. ${p.alerted ? 'A notification has been sent.' : ''} Publish again to retry.</p>`
+        : `<p class="st-cu-pub st-err" role="status"><b>Publication failed.</b> ${E(p.detail || '')} It is retried automatically (${p.retries || 0} of 3 so far); the website still shows the earlier arrangement.</p>`;
       if (p.state === 'publishing') return `<p class="st-cu-pub" role="status"><b>Publishing…</b> Started ${t(p.since)}. The website usually updates within ten minutes; this line changes to Live once the public page shows it.</p>`;
       return x.status === 'open' ? '' : `<p class="st-cu-pub st-muted" role="status">Not on the website while ${E(x.title)} is ${x.status === 'paused' ? 'paused' : 'in preparation'}.</p>`;
     }

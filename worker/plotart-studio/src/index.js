@@ -1351,7 +1351,12 @@ async function route(req, env) {
         const rec = { status: b.status === 'failed' ? 'failed' : 'live', detail: String(b.detail || '').slice(0, 400), live };
         if (JSON.stringify(rec).length <= 3900) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, rec);
         else await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, { status: rec.status, detail: 'report too large to record', live: {} });
-        return json({ ok: true });
+        // persistent failure (founder requirement 29 Nov 2026): once a gallery's automatic retries are used up and it is still
+        // not live, the publisher is asked to raise ONE notification for that published arrangement (never repeated)
+        const pubState = await CU.publication(env, await HP.published(env, pubSql(env)));
+        const stuck = Object.entries(pubState).filter(([, x]) => x.state === 'failed' && x.retries_exhausted && !x.alerted).map(([g]) => g);
+        for (const g of stuck) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_alerted', null, { gallery: g });
+        return json({ ok: true, ...(stuck.length ? { alert: { title: 'PlotArt gallery publication failed', body: `The published arrangement of ${stuck.join(' and ')} is not live after ${CU.MAX_RETRIES} automatic retries. Last reason: ${rec.detail || 'not recorded'}. Open PlotArt Studio → Galleries → Curate to see the status; publishing again retries.` } } : {}) });
       }
       await audit(env, 'pipeline', 'pipeline', b.status === 'published' ? 'gallery_order_published' : 'gallery_order_failed', null, { detail: String(b.detail || '').slice(0, 2000) });
       return json({ ok: true });
@@ -1509,7 +1514,9 @@ async function route(req, env) {
       const v = await CU.view(env, await HP.published(env, pubSql(env)));
       // Automatic retry (29 Nov 2026): a publication still not live (or failed) after 12 minutes starts the publisher again,
       // at most every 10 minutes, so a transient failure never needs a manual step.
-      if (v.installed && v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) {
+      // bounded: at most CU.MAX_RETRIES automatic retries per published arrangement; one publisher run at a time (the
+      // workflow's own concurrency queue), and every run publishes the LATEST published arrangement, never an older one
+      if (v.installed && v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && !x.publication.retries_exhausted && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) {
         const lastReq = await one(env, "SELECT at FROM audit WHERE action = 'gallery_publish_requested' ORDER BY at DESC LIMIT 1");
         if (!lastReq || Date.now() - Date.parse(lastReq.at) > 10 * 60e3) {
           const r = await requestGalleryPublish(env);

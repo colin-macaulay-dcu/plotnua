@@ -112,23 +112,28 @@ async function arrangement(env, g, stage, mem, published) {
    after every run, from the pages on main, which are verified live before main moves) shows exactly the founder's
    published arrangement; Publication failed when the latest report after Publish says the release was refused; otherwise
    Publishing. The Studio never calls a gallery live because its database changed. */
+export const MAX_RETRIES = 3;
 const arrKey = (op, rest) => JSON.stringify({ op: op.map(x => [x[0], x[1] || null]), rest: rest.map(x => [x[0], x[1] || null]) });
 export async function publication(env, published) {
   const audits = async (action, n) => (await all(env, 'SELECT at, detail FROM audit WHERE action = ? ORDER BY at DESC LIMIT ?', action, n))
     .map(r => { try { return { at: r.at, ...JSON.parse(r.detail) }; } catch { return { at: r.at }; } });
   const report = (await audits('gallery_publication_report', 1))[0] || null;
   const pubs = await audits('gallery_curation_published', 50);
+  const retries = (await audits('gallery_publish_requested', 50)).filter(x => x.reason === 'automatic retry');
+  const alerts = await audits('gallery_publication_alerted', 50);
   const pipe = await pipeline(env, published), out = {};
   for (const g of G.GALLERIES) {
     const p = (pipe.galleries || []).find(x => x.gallery === g);
     const last = pubs.find(x => x.gallery === g) || null;
+    // bounded retries (founder requirement 29 Nov 2026): counted per published arrangement; a new Publish starts afresh
+    const n = retries.filter(x => !last || x.at > last.at).length, alerted = alerts.some(x => x.gallery === g && (!last || x.at > last.at));
     if (!p || p.status !== 'open') { out[g] = { state: 'not_public', since: null, checked_at: report && report.at }; continue; }
     const want = arrKey(p.opening.map(o => [o.artist, o.work]), p.rest.map(r => [r.artist, r.work]));
     const live = report && report.live && report.live[g];
     const got = live ? arrKey(live.opening, live.rest.slice(0, p.rest.length)) : null;
     if (got !== null && got === want) out[g] = { state: 'live', since: report.at, checked_at: report.at };
-    else if (report && report.status === 'failed' && (!last || report.at >= last.at)) out[g] = { state: 'failed', since: last && last.at, checked_at: report.at, detail: report.detail || '' };
-    else out[g] = { state: 'publishing', since: last ? last.at : null, checked_at: report && report.at };
+    else if (report && report.status === 'failed' && (!last || report.at >= last.at)) out[g] = { state: 'failed', since: last && last.at, checked_at: report.at, detail: report.detail || '', retries: n, retries_exhausted: n >= MAX_RETRIES, alerted };
+    else out[g] = { state: 'publishing', since: last ? last.at : null, checked_at: report && report.at, retries: n, retries_exhausted: n >= MAX_RETRIES, alerted };
   }
   return out;
 }
