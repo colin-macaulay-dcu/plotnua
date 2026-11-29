@@ -109,6 +109,23 @@ const cl = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { st
 const pc = (await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'being');
 check('H3 returning Being to preparation is reported to the website at once (it then takes the public page down)', cl.s === 200 && pc.status === 'in_preparation' && pc.opening.length === 0);
 
+// 6c · publication status comes from the website's own report, never from the database alone (29 Nov 2026)
+const pubOf = async g => (await call('GET', '/api/admin/curation', FOUNDER)).j.galleries.find(x => x.gallery_id === g).publication;
+const pipeS = (await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'spaces');
+check('P1 after Publish, Spaces is Publishing (not Live) until the website reports it', (await pubOf('spaces')).state === 'publishing', JSON.stringify(await pubOf('spaces')));
+const liveOf = p => ({ opening: p.opening.map(o => [o.artist, o.work]), rest: p.rest.map(r => [r.artist, r.work]) });
+await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'live', detail: 'main abc', live: { spaces: { opening: [['old-artist', 'wold1234']], rest: [] } } }, PIPE);
+check('P2 a website report showing an older arrangement keeps it Publishing', (await pubOf('spaces')).state === 'publishing');
+await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'failed', detail: 'PlotArt launch guard refused: L3', live: { spaces: { opening: [['old-artist', 'wold1234']], rest: [] } } }, PIPE);
+let ps = await pubOf('spaces');
+check('P3 a refused publication after Publish is shown as Publication failed, with the reason', ps.state === 'failed' && /launch guard/.test(ps.detail), JSON.stringify(ps));
+await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'live', detail: 'main def', live: { spaces: liveOf(pipeS), being: null } }, PIPE);
+ps = await pubOf('spaces');
+check('P4 when the website reports exactly the published arrangement, Spaces is Live', ps.state === 'live', JSON.stringify(ps));
+check('P5 a gallery that is not open is shown as not on the website', (await pubOf('being')).state === 'not_public');
+const bad = await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'live', live: { spaces: { opening: [['<script>', 'x']], rest: [] } } }, PIPE);
+check('P6 a malformed report is refused and recorded nowhere (only gallery addresses and artwork ids are accepted)', bad.s === 400 && (await pubOf('spaces')).state === 'live');
+
 // 7 · a test account is never available; nobody else's work is ever attributed
 await call('POST', '/api/admin/galleries/spaces/members', FOUNDER, { artist_id: TEST });
 c = await cur();

@@ -108,14 +108,39 @@ async function arrangement(env, g, stage, mem, published) {
   return out;
 }
 
+/* Publication status (founder requirement 29 Nov 2026): Live only when the website's own report (sent by the publisher
+   after every run, from the pages on main, which are verified live before main moves) shows exactly the founder's
+   published arrangement; Publication failed when the latest report after Publish says the release was refused; otherwise
+   Publishing. The Studio never calls a gallery live because its database changed. */
+const arrKey = (op, rest) => JSON.stringify({ op: op.map(x => [x[0], x[1] || null]), rest: rest.map(x => [x[0], x[1] || null]) });
+export async function publication(env, published) {
+  const audits = async (action, n) => (await all(env, 'SELECT at, detail FROM audit WHERE action = ? ORDER BY at DESC LIMIT ?', action, n))
+    .map(r => { try { return { at: r.at, ...JSON.parse(r.detail) }; } catch { return { at: r.at }; } });
+  const report = (await audits('gallery_publication_report', 1))[0] || null;
+  const pubs = await audits('gallery_curation_published', 50);
+  const pipe = await pipeline(env, published), out = {};
+  for (const g of G.GALLERIES) {
+    const p = (pipe.galleries || []).find(x => x.gallery === g);
+    const last = pubs.find(x => x.gallery === g) || null;
+    if (!p || p.status !== 'open') { out[g] = { state: 'not_public', since: null, checked_at: report && report.at }; continue; }
+    const want = arrKey(p.opening.map(o => [o.artist, o.work]), p.rest.map(r => [r.artist, r.work]));
+    const live = report && report.live && report.live[g];
+    const got = live ? arrKey(live.opening, live.rest.slice(0, p.rest.length)) : null;
+    if (got !== null && got === want) out[g] = { state: 'live', since: report.at, checked_at: report.at };
+    else if (report && report.status === 'failed' && (!last || report.at >= last.at)) out[g] = { state: 'failed', since: last && last.at, checked_at: report.at, detail: report.detail || '' };
+    else out[g] = { state: 'publishing', since: last ? last.at : null, checked_at: report && report.at };
+  }
+  return out;
+}
+
 export async function view(env, published) {
   if (!(await installed(env))) return { installed: false };
-  const s = await G.settings(env), out = [];
+  const s = await G.settings(env), out = [], pubState = await publication(env, published);
   for (const g of G.GALLERIES) {
     const mem = await members(env, g, published);
     const draft = await arrangement(env, g, 'draft', mem, published), pub = await arrangement(env, g, 'published', mem, published);
     const key = a => JSON.stringify(a.filter(x => !x.new).map(x => [x.artist_id, x.artwork_id, x.opening]));
-    out.push({ gallery_id: g, title: G.TITLES[g], status: s[g].status, draft, published: pub, unpublished_changes: key(draft) !== key(pub),
+    out.push({ gallery_id: g, title: G.TITLES[g], status: s[g].status, draft, published: pub, unpublished_changes: key(draft) !== key(pub), publication: pubState[g],
       notices: s[g].status === 'open' ? pub.filter(x => x.notice && !x.hidden).map(x => ({ position: x.position, opening: x.opening, display_name: x.display_name, title: x.title, notice: x.notice })) : [],
       artists: [...mem.values()].sort((a, b) => a.display_name.localeCompare(b.display_name, 'en-IE')) });
   }

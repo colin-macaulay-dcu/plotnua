@@ -610,6 +610,8 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-cu-grid img, .st-cu-grid .st-gm-noimg{ width:100%; height:110px; object-fit:contain; display:block; }
 .st-cu-grid p{ margin:6px 0 0; font-size:13px; }
 .st-cu-save{ margin-top:12px; }
+.st-cu-pub{ margin:10px 0 0; font-size:14px; line-height:1.5; }
+.st-cu-pub.is-live b{ color:var(--sage, #9fbf8a); }
 @media (max-width:720px){ .st-cu-row{ grid-template-columns:2em 52px minmax(0,1fr); } .st-cu-ctl{ grid-column:1 / -1; justify-content:flex-start; } .st-cu-thumb{ width:52px; height:52px; } }
 
 /* Commercial (migration 0030): compact forms and timeline */
