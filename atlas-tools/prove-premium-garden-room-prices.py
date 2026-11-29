@@ -46,7 +46,7 @@ ROOT = pathlib.Path(sys.argv[sys.argv.index("--dir") + 1]).resolve() if "--dir" 
 PAGE = "garden-room-prices-ireland.html"
 BASE = "d9db752c72f1b6b0dda4240e17f957e89074cad6"
 SNAP = TOOLS / "premium-discovery" / "garden-room-prices-ireland-base.json"
-BASE_SNAPSHOT_SHA256 = "31d2e27e6ddf2a551230b2c01ec1a2fb4dc4f1292910e7c6202b164d5cf75607"
+BASE_SNAPSHOT_SHA256 = "ebcc7f9eb5c49beaa074c1c668fa91816dadd0a245ce1b40bcb433ae99a292e0"
 REGIONS = ["JSONLD", "ASOF", "UPDATED", "LEAD", "SPECIALISED", "TABLE", "HELD", "NOAVG", "COMPARE", "FAQ", "METHOD",
            "CHECKED", "VAT", "EXTRAS"]   # the last three: Stage 2 pricing refresh (founder decision, 6 Nov 2026)
 
