@@ -2,6 +2,6 @@
 
 Founder approval, 29 Nov 2026: PlotNua's Instagram link changes from `https://instagram.com/plotnua` to `https://www.instagram.com/plot.nua/` on every PlotNua page and Premium Discovery snapshot. PlotArt (`@plotart.ie`) is separate and untouched.
 
-The only change is that one string, replaced everywhere it occurs (37 pages, 9 snapshots). Two snapshots carry a pinned fingerprint, and both were re-pinned after checking that the old pin matched the old file and that old→new differs only by this string:
-- `prove-premium-garden-room-prices.py` (raw-bytes sha256);
-- `prove-premium-discovery-a-home-for-art.py` (canonical-JSON sha256).
+The only change is that one string, replaced in 37 pages and 8 Premium snapshots.
+- `prove-premium-garden-room-prices.py`: its fingerprinted snapshot was re-pinned after checking that the old pin matched the old file and that old→new differs only by this string.
+- `prove-premium-discovery-a-home-for-art.py`: its snapshot must equal the page as released at 0cb456d, so the snapshot is unchanged. Instead, the guard's existing BASE-link mapping (`seo_gr2_home`) also maps the old Instagram URL to the new one, exactly once. Nothing else is relaxed.
