@@ -26830,6 +26830,99 @@
       "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
       "subject": "artwork",
       "work_slug": "stone-wall-to-the-sea"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-600.webp",
+      "bytes": 63498,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        481
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e4b8a679a3faf7bfe1455b0d0a3bd10bbef926bab90f94221909c66a1e1d146d",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-1200.webp",
+      "bytes": 250298,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        962
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0d8f7a3df8a1b892ce64ac790d7a9004821c9c6da956bd3f025b37e4aa219acc",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-2000.webp",
+      "bytes": 639600,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1604
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "69b869fcc45c10e666d52fb667c70e5d59cf4c747a7222b4a662ba9fd2c21b97",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
     }
   ],
   "legacy_undeclared": [
