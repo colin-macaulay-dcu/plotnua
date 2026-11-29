@@ -49,7 +49,8 @@ def check(name, ok, detail=""):
 
 
 # the homepage availability count, as published (it moves with every content release: 114 → 115 on 28 Nov 2026)
-_AVAIL = int(re.search(r">(\d+) original works by 18 artists, from €100 ", open(os.path.join(ROOT, "plotart", "index.html"), encoding="utf-8").read()).group(1))
+_m = re.search(r">(\d+) original works by (\d+) artists, from €100 ", open(os.path.join(ROOT, "plotart", "index.html"), encoding="utf-8").read())
+_AVAIL, _ARTISTS = int(_m.group(1)), int(_m.group(2))   # both move with content releases (18 → 19 artists on 29 Nov 2026)
 FAULTS = [
     # Design standard (founder approval 29 Nov 2026): the homepage gallery panels, the standard header and footer, no tabs.
     ("F1 an image on the Spaces panel", "index.html", '<li class="pa-gxp" data-pa-gallery="spaces"><a href="spaces/" data-pa-track="home_gallery_spaces">', '<li class="pa-gxp" data-pa-gallery="spaces"><a href="spaces/" data-pa-track="home_gallery_spaces"><img src="assets/hero/founder-01-abstract.webp" alt="x">', "L21 the spaces panel shows an image but no authorised entrance artwork"),
@@ -94,9 +95,9 @@ FAULTS = [
     ("F47 a closing link band back on the gallery", "gallery/index.html", "</main>", '<section class="pa-vg2-close"><p>Art begins with discovery.</p></section></main>', "L24 gallery/index.html carries pills, a Galleries menu, gallery tabs or a closing navigation band"),
     ("F56 a published page brings back the former footer label", "about.html", 'living-gallery.html">Host Art</a></li>', 'living-gallery.html">Living Gallery</a></li>', "L21 about.html carries a former Living Gallery label"),
     ("F57 an artist page brings back the former opportunity pill", "artists/carolyn-walsh/index.html", 'artist_opportunity_link">Art Hosting</a>', 'artist_opportunity_link">Living Gallery</a>', "L21 artists/carolyn-walsh/index.html carries a former Living Gallery label"),
-    ("F49 an availability figure inflated", "index.html", ">%d original works by 18 artists, from €100 " % _AVAIL, ">%d original works by 18 artists, from €100 " % (_AVAIL + 36), "L22 the availability line must read"),
-    ("F50 a lower starting price than the published data holds", "index.html", "by 18 artists, from €100 ", "by 18 artists, from €50 ", "L22 the availability line must read"),
-    ("F51 the line claims the artists are Irish", "index.html", "by 18 artists, from €100 ", "by 18 Irish artists, from €100 ", "L22 the availability line claims more than the published data shows"),
+    ("F49 an availability figure inflated", "index.html", ">%d original works by %d artists, from €100 " % (_AVAIL, _ARTISTS), ">%d original works by %d artists, from €100 " % (_AVAIL + 36, _ARTISTS), "L22 the availability line must read"),
+    ("F50 a lower starting price than the published data holds", "index.html", "by %d artists, from €100 " % _ARTISTS, "by %d artists, from €50 " % _ARTISTS, "L22 the availability line must read"),
+    ("F51 the line claims the artists are Irish", "index.html", "by %d artists, from €100 " % _ARTISTS, "by %d Irish artists, from €100 " % _ARTISTS, "L22 the availability line claims more than the published data shows"),
     ("F52 the line claims online purchase", "index.html", "Browse available artworks<", "Buy online<", "L22 the availability line claims more than the published data shows"),
     ("F53 the line links somewhere else", "index.html", '<a href="artworks/" data-pa-track="home_browse_artworks">', '<a href="large-artworks/" data-pa-track="home_browse_artworks">', "L22 the availability line must link to the available-artworks page only"),
     ("F54 the line moved away from the galleries", "index.html", '  </ul>\n<!-- pa-guide-collection:begin -->', '  </ul>\n<p>x</p>\n<!-- pa-guide-collection:begin -->', "L22 the availability line must sit directly after the gallery panels"),
