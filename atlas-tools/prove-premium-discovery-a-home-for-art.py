@@ -49,7 +49,7 @@ ROOT = pathlib.Path(sys.argv[sys.argv.index("--dir") + 1]).resolve() if "--dir" 
 PAGE = "discovery-a-home-for-art.html"
 BASE = "0cb456d9b0263e54cdcbbf9363fa4b9dc39ce576"
 SNAP = TOOLS / "premium-discovery" / "a-home-for-art-base.json"
-BASE_SNAPSHOT_SHA256 = "5fc477d75ac1397c04e5db6d6715474604edf399f1d9e49a49aaa10192213037"
+BASE_SNAPSHOT_SHA256 = "6855b4d804b830fea5c4fad5db15f469e9c642768ae2147de16497cb35888e39"
 
 # BASE wording -> (new wording or None when removed, reason). Founder-reviewable.
 EDITORIAL = {
@@ -165,7 +165,10 @@ class Refused(Exception): pass
 def seo_gr2_home(h):
     """SEO-GR2 (founder approval 8 Nov 2026): a homepage link "index.html[#x]" is now "/[#x]", the
     homepage's canonical URL. Declared mapping applied to the BASE links; nothing else is relaxed."""
-    return "/" + h[len("index.html"):] if h == "index.html" or h.startswith(("index.html#", "index.html?")) else h
+    h = "/" + h[len("index.html"):] if h == "index.html" or h.startswith(("index.html#", "index.html?")) else h
+    # PlotNua Instagram correction (founder approval 29 Nov 2026): the footer link to the old handle is now @plot.nua.
+    # Declared mapping applied to the BASE links; nothing else is relaxed.
+    return "https://www.instagram.com/plot.nua/" if h == "https://instagram.com/plotnua" else h
 
 COOKIEBOT_OLD, COOKIEBOT_NEW = "8a5219c1-0f84-4a7e-9c17-d22fab76adc1", "b8abbc45-15b0-4d27-8f95-83ebd240a305"
 import sys as _sys, os as _os
