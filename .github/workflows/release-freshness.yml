@@ -5,10 +5,18 @@
 #   refresh  merges main into each stale candidate and pushes it as a new release/auto/ branch with the PlotNua Release
 #            App (contents only): new gate, new approval. It never touches main, never forces, never carries an approval
 #            over, and stops after three refreshes of one candidate.
+# Freshness v2 (founder approval 29 Nov 2026, after run #813): on a push to main the stale job also finds candidates
+# still IN their gate; and when a "Release to production" run completes, it refreshes that run's candidate once if (and
+# only if) its preview refused because main had moved on and nothing has replaced it yet. The refresh job waits for main
+# to be quiet (180 s, at most 900 s in all). The concurrency group serialises every run, so two triggers can never push
+# two replacements; the refresher also refuses if a replacement already exists.
 name: Release candidate freshness
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Release to production"]
+    types: [completed]
 concurrency:
   group: release-freshness
   cancel-in-progress: false
@@ -23,23 +31,31 @@ jobs:
       actions: write      # only to cancel a waiting run whose candidate went stale
       issues: write
     outputs:
-      stale: ${{ steps.find.outputs.stale }}
+      stale: ${{ steps.find.outputs.stale || steps.after.outputs.stale }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Cancel waiting releases whose candidate no longer contains main
+      - name: Cancel waiting releases and running gates whose candidate no longer contains main
+        if: github.event_name == 'push'
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash atlas-tools/release/refresh-stale-candidates.sh --cancel
+      - name: After a release run, refresh its candidate once if its preview refused because main moved on
+        if: github.event_name == 'workflow_run'
+        id: after
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: bash atlas-tools/release/refresh-stale-candidates.sh --after-promote "$RUN_ID"
 
   refresh:
     needs: stale
     if: needs.stale.outputs.stale != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25   # includes the main-quiet window (at most 15 minutes)
     permissions:
       contents: read
       issues: write
