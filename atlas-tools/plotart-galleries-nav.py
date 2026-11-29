@@ -15,6 +15,10 @@ Strict: a page whose PlotArt navigation does not hold exactly one Artists’ Gal
 the same two links once in the phone Menu and at most once in the footer, stops the run with nothing written.
 Idempotent: running it twice changes nothing the second time. The markup is the shell's own (galleries_menu, menu_items,
 FOOT_GALLERIES), so the pages the publisher writes and the pages patched here cannot drift apart."""
+import sys as _sys
+if __name__ == "__main__":
+    _sys.exit("RETIRED (29 Nov 2026): PlotArt pages carry the one standard header and footer (plotart_shell.std_header/std_footer;\n"
+              "atlas-tools/plotart-standard-chrome.py; guard L24). This pill-navigation patch must not be run.")
 import os
 import re
 import sys

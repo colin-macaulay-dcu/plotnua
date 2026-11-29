@@ -1029,7 +1029,7 @@ html.pa-lb-on{ overflow:hidden; }
 :where(body.pa) a.pa-ulogin:hover{ color:var(--ivory); text-decoration:underline; }
 @media (max-width:1100px) and (min-width:721px){
   .pa-head--std .pa-wrap{ flex-wrap:wrap; row-gap:0; }
-  .pa-head--std .pa-nav{ order:3; flex-basis:100%; border-top:1px solid var(--line); padding:6px 0 4px; }
+  .pa-head--std .pa-nav{ order:3; flex-basis:100%; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
   .pa-head--std .pa-logo{ height:60px; }
 }
 @media (max-width:720px){

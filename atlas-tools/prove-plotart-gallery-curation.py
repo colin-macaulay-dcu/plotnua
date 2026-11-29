@@ -34,7 +34,7 @@ cards = re.findall(r'<li class="pa-fa-item[^"]*" data-pa-curated="([a-z0-9-]+):(
 opens = re.findall(r'<li class="pa-op-item" data-pa-opening="([a-z0-9-]+):([a-z0-9]+)">(.*?)</li>', doc0, re.S)
 def complete(slug, body):
     a = by[slug]["artist"]
-    return ('<h3 class="pa-fa-name">%s</h3>' % F.E(a["display_name"]) in body and "View Gallery" in body and 'href="../artists/%s/"' % slug in body
+    return ('<h2 class="pa-fa-name">%s</h2>' % F.E(a["display_name"]) in body and "View Gallery" in body and 'href="../artists/%s/"' % slug in body
             and (not P.meta_line(a) or F.E(P.meta_line(a)) in body) and (not F.intro(a.get("bio")) or F.E(F.intro(a.get("bio"))) in body))
 check("B3 every artist (opening three included) is introduced the same way: artwork with title and year, name, practice and public location, the introduction from their own biography, View Gallery",
       all(complete(s, b) for s, _, b in cards + opens) and all("<i>" in b and "<img" in b for s, _, b in opens), [s for s, _, b in cards + opens if not complete(s, b)])

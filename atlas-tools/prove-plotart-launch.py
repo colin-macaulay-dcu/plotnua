@@ -835,7 +835,8 @@ need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirm
 _hv = re.sub(r"\s+", " ", visible_text(home))
 need(not re.search(r"Real art\. Real homes\.|displayed in real homes|appointments? (?:are|is) available", _hv),
      "L21 the homepage presents a programme in development as operational")
-need('href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art"' in home, "L21 the homepage must keep its compact link to A Home for Art")
+need('Thinking about art at home? <a href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art">A Home for Art</a>, from PlotNua.' in home,
+     "L21 the homepage must keep its compact link to A Home for Art")
 
 # L12 · the Founding 25 and the Living Gallery are separate programmes (founder decision 28 Oct 2026)
 SEP = "The Founding 25 is the PlotArt Artists’ Gallery. The Living Gallery is a separate, proposed programme. Taking part in it is optional, and it is never a condition of being a Founding Artist."

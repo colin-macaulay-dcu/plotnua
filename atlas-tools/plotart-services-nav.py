@@ -14,6 +14,10 @@ Follows the launch switch services_page: adding refuses while it is off, removin
 
 Strict: a page whose PlotArt navigation does not have exactly one Art for Hire pill and one Menu link stops the run with
 nothing written. Idempotent: a page that already has the tab is left alone."""
+import sys as _sys
+if __name__ == "__main__":
+    _sys.exit("RETIRED (29 Nov 2026): PlotArt pages carry the one standard header and footer (plotart_shell.std_header/std_footer;\n"
+              "atlas-tools/plotart-standard-chrome.py; guard L24). This pill-navigation patch must not be run.")
 import os
 import re
 import sys

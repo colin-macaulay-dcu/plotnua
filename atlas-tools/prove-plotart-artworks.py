@@ -462,7 +462,7 @@ for _p in C.LANDING:
           and ('<link rel="canonical" href="%s">' % SEO.canonical(_p)) in _doc
           and ("<loc>%s</loc>" % SEO.canonical(_p)) in (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     check("G3 %s: never in the main navigation" % _p, ('href="%s"' % SEO.canonical(_p)) not in (ROOT / "plotart/index.html").read_text(encoding="utf-8")
-          and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-pills.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
+          and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-nav.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
     _empty = C.collection([], _p)
     check("G3 %s: graceful empty state" % _p, C.COLLECTIONS[_p]["empty"] in _empty and "pa-coll-grid" not in _empty and "../gallery/" in _empty)
     check("G3 %s: no nationality claim and no meta keywords" % _p, "Irish artist" not in _doc and 'name="keywords"' not in _doc)
