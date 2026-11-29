@@ -19,7 +19,8 @@ import * as BP from './basket-public.js';
 import * as BG from './basket-staging-gallery.js';     // multi-artist basket on the same checkout (development 21 Nov 2026): test mode only, off by default
 import * as CO from './checkout.js';   // managed checkout pilot (development 16 Nov 2026): test mode only, off by default
 import * as O from './opportunities.js';   // Opportunities & delivery (development 13 Nov 2026): expressions of interest only
-import * as G from './galleries.js';   // Three galleries (Phase B, migration 0023): memberships, placements, order, Artists in Focus, image-use consent
+import * as G from './galleries.js';
+import * as RN from './rental.js';   // business rental: standing per-work permission and one-tap placement answers (0034)   // Three galleries (Phase B, migration 0023): memberships, placements, order, Artists in Focus, image-use consent
 import * as LOC from './location.js';   // Artist location and delivery coverage (Phase C, migration 0025), kept apart
 import * as T from './test-artists.js';
 import * as SC from './showcase.js';
@@ -1991,6 +1992,10 @@ async function route(req, env) {
   if (p === '/' || p === '/index.html') return html(A.STUDIO_HTML);
   /* Three galleries (Phase B, migration 0023): the artist's own memberships, placements and image-use requests only. */
   if (p === '/api/galleries' && m === 'GET') return json({ ok: true, ...(await G.artistView(env, artist)) });
+  // Business rental (Option A, 29 Nov 2026; migration 0034): the artist's standing permission per work, and one-tap placement answers
+  if (p === '/api/rental' && m === 'GET') return json({ ok: true, ...(await RN.artistView(env, artist, await HP.published(env, pubSql(env)))) });
+  if (p === '/api/rental' && m === 'PUT') return json({ ok: true, ...(await RN.save(env, artist, await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+  { const rq = p.match(/^\/api\/rental\/requests\/(cs[0-9a-z]+)\/(approve|decline)$/); if (rq && m === 'POST') return json({ ok: true, ...(await RN.answer(env, artist, rq[1], rq[2], await HP.published(env, pubSql(env)))) }); }
   { const g3 = p.match(/^\/api\/galleries\/([a-z_]+)\/(request|accept|decline|withdraw)$/);
     if (g3 && m === 'POST') return json({ ok: true, ...(await G.artistAct(env, artist, g3[1], g3[2])) }); }
   { const g3 = p.match(/^\/api\/galleries\/([a-z_]+)\/artworks\/(w[0-9a-z]+)\/(propose|accept|decline|withdraw)$/);

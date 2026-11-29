@@ -110,6 +110,7 @@
       </section>
       <section class="st-card st-os" id="os-card" aria-labelledby="os-h" hidden></section>
       <section class="st-card st-yg" id="yg-card" aria-labelledby="yg-h" hidden></section>
+      <section class="st-card st-rn" id="rn-card" aria-labelledby="rn-h" hidden></section>
       ${ME.opportunities === 'confirm' ? `<section class="st-card st-opp-ask" id="opp-confirm-home" aria-labelledby="opp-cf-h"><p class="st-muted" style="margin:0">Loading…</p></section>` : ''}
       ${ME.opportunities === 'unanswered' ? `<section class="st-card st-opp-ask" aria-labelledby="opp-ask-h"><h3 id="opp-ask-h">Opportunities &amp; delivery</h3>
         <p class="st-muted" style="margin:0">Let us know which future opportunities you’d like to hear about and how your work could travel. It takes a couple of minutes and doesn’t commit you to anything.</p>
@@ -117,6 +118,7 @@
     $('[data-act=add]', app)?.addEventListener('click', addWork);
     onlineSalesCard($('#os-card', app));
     galleriesCard($('#yg-card', app));
+    rentalCard($('#rn-card', app));
     const cf = $('#opp-confirm-home', app);
     if (cf) api('GET', '/api/opportunities').then(d => oppConfirm(cf, d, () => dashboard())).catch(() => { cf.remove(); });
   }
@@ -126,6 +128,37 @@
      opened, accepts or proposes works for a gallery they belong to, and answers image-use requests. Every decision is the
      artist's own and can be undone; nothing here changes their own gallery, prices, agreements or Contemporary position.
      Shown only once the three-gallery records are installed; on any error the card simply stays hidden. */
+  /* Business rental (Option A, 29 Nov 2026): one standing permission per work, and a one-tap answer for each placement.
+     Everything else (price, size, images, the amounts) is already in PlotArt. Hidden when there is nothing to show. */
+  async function rentalCard(box) {
+    if (!box) return;
+    let d; try { d = await api('GET', '/api/rental'); } catch { return; }
+    if (!box.isConnected || !d.installed || (!d.works.length && !d.requests.length)) return;
+    const eur = c => '€' + (c / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const draw = () => {
+      box.hidden = false;
+      box.innerHTML = `<h3 id="rn-h">Business rental</h3>
+        <p class="st-muted" style="margin:0">Businesses rent original work for six months at 4% of its price a month: <b>3% to you</b>, 1% to PlotArt. Your work stays for sale, the business pays transport, installation and insurance, and you approve each placement before anything moves. <a href="https://plotnua.ie/plotart/art-for-hire/" target="_blank" rel="noopener">Terms (${E(d.terms)})</a></p>
+        ${d.requests.length ? `<ul class="st-yg-works" style="margin-top:12px">${d.requests.map(r => `<li><div><p class="st-work-t" style="margin:0">${E(r.artwork_title)} · ${E(r.business)}${r.location ? ', ' + E(r.location) : ''}</p><p class="st-work-s" style="margin:2px 0 0">Six months · ${eur(r.artist_monthly_cents)} a month to you</p></div>
+          <div class="st-row"><button class="st-btn st-btn--small st-btn--solid" data-rq="approve" data-id="${r.id}">Approve</button><button class="st-btn st-btn--small" data-rq="decline" data-id="${r.id}">Decline</button></div></li>`).join('')}</ul>` : ''}
+        ${d.works.length ? `<p class="st-muted" style="margin:14px 0 6px">Works PlotArt may offer to businesses. Untick a work to stop future offers; current placements are unaffected.</p>
+          <ul class="st-yg-works">${d.works.map(w => `<li><label class="st-row" style="gap:10px;align-items:center"><input type="checkbox" data-rw="${w.id}"${w.approved ? ' checked' : ''}><span>${E(w.title)} <span class="st-muted">· ${eur(w.artist_monthly_cents)} a month to you</span></span></label></li>`).join('')}</ul>
+          <div class="st-actions"><button class="st-btn st-btn--small" data-rall>Approve all</button><button class="st-btn st-btn--small st-btn--solid" data-rsave>Save</button></div>` : ''}`;
+    };
+    draw();
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      try {
+        if (b.dataset.rall !== undefined) { box.querySelectorAll('[data-rw]').forEach(i => i.checked = true); return; }
+        if (b.dataset.rsave !== undefined) {
+          const ap = [], wd = []; box.querySelectorAll('[data-rw]').forEach(i => { const w = d.works.find(x => x.id === i.dataset.rw); if (i.checked && !w.approved) ap.push(w.id); if (!i.checked && w.approved) wd.push(w.id); });
+          if (!ap.length && !wd.length) { say('Nothing has changed'); return; }
+          b.disabled = true; d = await api('PUT', '/api/rental', { approve: ap, withdraw: wd }); draw(); say('Saved'); return;
+        }
+        if (b.dataset.rq) { b.disabled = true; d = await api('POST', `/api/rental/requests/${b.dataset.id}/${b.dataset.rq}`); draw(); say(b.dataset.rq === 'approve' ? 'Approved' : 'Declined'); }
+      } catch (err) { say(err.message, true); b.disabled = false; }
+    });
+  }
   async function galleriesCard(box) {
     if (!box || !ME.galleries_available) return;
     let d; try { d = await api('GET', '/api/galleries'); } catch { return; }

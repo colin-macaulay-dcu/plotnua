@@ -1632,3 +1632,23 @@ CREATE TRIGGER IF NOT EXISTS commercial_placements_chosen BEFORE INSERT ON comme
 -- See migrations/0033_founder_placement_provenance.sql. founder_placed_at set = the founder's curatorial placement (not consent).
 ALTER TABLE gallery_memberships ADD COLUMN founder_placed_at TEXT CHECK (founder_placed_at IS NULL OR length(founder_placed_at) BETWEEN 20 AND 30);
 ALTER TABLE artwork_placements ADD COLUMN founder_placed_at TEXT CHECK (founder_placed_at IS NULL OR length(founder_placed_at) BETWEEN 20 AND 30);
+
+-- PlotArt Studio · migration 0034 · Standing business-rental permission per artwork (29 Nov 2026). NOT APPLIED IN PRODUCTION until approved.
+-- See migrations/0034_rental_permissions.sql.
+CREATE TABLE IF NOT EXISTS rental_permissions (
+  artwork_id TEXT PRIMARY KEY REFERENCES artworks(id) ON DELETE CASCADE,
+  artist_id TEXT NOT NULL REFERENCES artists(id) ON DELETE CASCADE,
+  status TEXT NOT NULL CHECK (status IN ('approved', 'withdrawn')),
+  terms_version TEXT NOT NULL CHECK (length(terms_version) BETWEEN 6 AND 40),
+  decided_by TEXT NOT NULL,
+  decided_at TEXT NOT NULL CHECK (length(decided_at) BETWEEN 20 AND 30),
+  updated_at TEXT NOT NULL CHECK (length(updated_at) BETWEEN 20 AND 30)
+);
+CREATE INDEX IF NOT EXISTS rental_permissions_artist ON rental_permissions(artist_id, status);
+-- The database refuses a permission recorded against another artist's work.
+CREATE TRIGGER IF NOT EXISTS rental_permissions_own_work BEFORE INSERT ON rental_permissions
+  WHEN NOT EXISTS (SELECT 1 FROM artworks w WHERE w.id = NEW.artwork_id AND w.artist_id = NEW.artist_id)
+  BEGIN SELECT RAISE(ABORT, 'rental_permissions: the work must belong to the artist'); END;
+CREATE TRIGGER IF NOT EXISTS rental_permissions_own_work_upd BEFORE UPDATE ON rental_permissions
+  WHEN NEW.artist_id <> OLD.artist_id OR NEW.artwork_id <> OLD.artwork_id
+  BEGIN SELECT RAISE(ABORT, 'rental_permissions: a permission cannot move to another work or artist'); END;

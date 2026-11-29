@@ -162,7 +162,10 @@
     try { cat = cat || await api('GET', '/api/admin/commercial/catalogue'); } catch { cat = { works: [] }; }
     const sel = app.querySelector('[data-cat]');
     const L = l, hostOk = w => !L || L.interest !== 'hosting' || (L.space === 'home' ? w.host_home : L.space ? w.host_business : false);
-    if (sel) sel.innerHTML = (L && L.interest === 'hosting' ? `<option value="">${L.space ? 'Choose a work (artists who chose Art Hosting ' + (L.space === 'home' ? 'at home' : 'in businesses and venues') + ')' : 'Set the space (home, business or venue) first'}</option>` : '<option value="">Choose a work</option>') + cat.works.filter(hostOk).map(w => `<option value="${E(w.id)}">${E(w.artist)}: ${E(w.title)}${w.price_eur ? ` (€${w.price_eur.toLocaleString('en-IE')})` : ''}</option>`).join('');
+    if (sel) sel.innerHTML = (L && L.interest === 'hosting' ? `<option value="">${L.space ? 'Choose a work (artists who chose Art Hosting ' + (L.space === 'home' ? 'at home' : 'in businesses and venues') + ')' : 'Set the space (home, business or venue) first'}</option>` : '<option value="">Choose a work</option>') + (() => { const rent = !L || L.interest !== 'hosting', opt = w => `<option value="${E(w.id)}">${E(w.artist)}: ${E(w.title)}${w.price_eur ? ` (€${w.price_eur.toLocaleString('en-IE')}${rent && w.monthly_cents ? ` · €${(w.monthly_cents / 100).toFixed(2)}/month` : ''})` : ''}</option>`, ws = cat.works.filter(hostOk);
+      // business rental (0034): works whose artists already approved them for rental come first, so no one is asked twice
+      const yes = rent ? ws.filter(w => w.rental_approved) : [], rest = rent ? ws.filter(w => !w.rental_approved) : ws;
+      return yes.length ? `<optgroup label="Approved by the artist for business rental">${yes.map(opt).join('')}</optgroup><optgroup label="Other works (the artist is asked first)">${rest.map(opt).join('')}</optgroup>` : rest.map(opt).join(''); })();
   }
 
   const route = () => { const m = /^#\/lead\/(cl[0-9a-z]+)$/.exec(location.hash); m ? lead(m[1]) : list(); window.scrollTo(0, 0); };

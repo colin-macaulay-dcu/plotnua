@@ -409,9 +409,10 @@ export async function catalogue(env) {
   const works = await all(env, `SELECT w.id, w.title, w.price_eur, w.artist_id, a.display_name AS artist,
     (SELECT o.interests FROM artist_opportunities o WHERE o.artist_id = a.id) AS interests FROM artworks w JOIN artists a ON a.id = w.artist_id
     WHERE a.account_status IN ('invited','active') AND w.archived = 0 AND w.availability = 'available' ORDER BY a.display_name, w.title`);
+  let ok = new Set(); try { ok = new Set((await all(env, "SELECT artwork_id FROM rental_permissions WHERE status = 'approved'")).map(r => r.artwork_id)); } catch { /* 0034 not installed */ }
   return { works: works.filter(w => !T.isTest(env, w.artist_id)).map(({ interests, ...w }) => {   // never an internal test account
     let k = []; try { k = JSON.parse(interests || '[]'); } catch { k = []; }
-    return { ...w, host_home: k.includes('living_gallery'), host_business: k.includes('venues') };
+    return { ...w, host_home: k.includes('living_gallery'), host_business: k.includes('venues'), rental_approved: ok.has(w.id), ...(w.price_eur ? rental(Math.round(Number(w.price_eur) * 100)) : {}) };
   }) };
 }
 /* Daily run: delete leads past their retention date (everything attached goes with them). */
