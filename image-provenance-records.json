@@ -25993,6 +25993,254 @@
       "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
       "subject": "artwork",
       "work_slug": "welcome-to-inch-island"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/portrait-600.webp",
+      "bytes": 54334,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "758bf6ee8c5b6b8ebceec7af6479705d293d79f42cdda93a6c198138d69d1f64",
+      "source_sha256": "69222c9bf3ba5b67038083a675fafa2c94fb4421a84bf7a67a6e8f7ff5ac128d",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-1-600.webp",
+      "bytes": 53130,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        413,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3f114646c5cd3052fae57487b0c63bd1cb8a9076d806727d74c21a6fcc1cfb48",
+      "source_sha256": "6635d3a53966faf706ec1df4334ba7955fe962a06ee8f4c71c4c2baa4a040c7a",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-1-1200.webp",
+      "bytes": 194554,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        826,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "921faab307017ced997e7991262a0ef571920b4daf2d7ac315a6f527d14f8634",
+      "source_sha256": "6635d3a53966faf706ec1df4334ba7955fe962a06ee8f4c71c4c2baa4a040c7a",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-1-2000.webp",
+      "bytes": 471852,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1376,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5ef316241fa47f983b9eb7515671fbf4b4dc0b07f406b9a4ab50a388f340e077",
+      "source_sha256": "6635d3a53966faf706ec1df4334ba7955fe962a06ee8f4c71c4c2baa4a040c7a",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-2-600.webp",
+      "bytes": 79134,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "999ee9cbfd21bec7da672453ac5c457f1ac66aaae13576d2a35ac378de18f8aa",
+      "source_sha256": "b632c1ac91e1ffaf5b40bd79ae742c1264d9a5e35b8109d5031982f6e24e8914",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-2-2000.webp",
+      "bytes": 793284,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bf5b1b7a445bfca2fa9d32514b96fc4cbe11da79815195dd0f74a116855a4616",
+      "source_sha256": "b632c1ac91e1ffaf5b40bd79ae742c1264d9a5e35b8109d5031982f6e24e8914",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-3-600.webp",
+      "bytes": 101898,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b0341ad68e745be583e882b60108760fac1b94884c41a441879f8a9ebd8d6f07",
+      "source_sha256": "a55ad428150b85abf7e2556b23d6de2105e9a8a8cef5e0a2008d9745f7472ec5",
+      "subject": "artwork",
+      "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/my-perception-3-2000.webp",
+      "bytes": 1254548,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bb1a7ffa261c66161c6c8d25ba322bd33451f0a923bfc9a13c9f9df332715472",
+      "source_sha256": "a55ad428150b85abf7e2556b23d6de2105e9a8a8cef5e0a2008d9745f7472ec5",
+      "subject": "artwork",
+      "work_slug": "my-perception"
     }
   ],
   "legacy_undeclared": [
