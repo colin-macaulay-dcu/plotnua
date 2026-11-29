@@ -67,8 +67,9 @@ const sc = async (name, bindings, expect, when = 'before', must) => {
   const s = await settings(bindings, when);
   check(`${name} → ${expect ? 'deploy proceeds' : 'deploy REFUSED'}`, (s.code === 0) === expect && noLeak(s.out) && (!must || must.test(s.out)), s.out.trim().split('\n').pop());
 };
-await sc("today's live relay (29 Oct: open, email on, no garden switch yet)", TODAY, true, 'before', /will be added, with no change in behaviour: GARDEN_ENQUIRIES_ENABLED="false", HIRE_ENQUIRIES_ENABLED="false", HIRE_TERMS_ENABLED="false", HIRE_SCREEN_USE="false", LEAD_CAPTURE_ENABLED="false", BUSINESS_ENQUIRIES_ENABLED="false", HOST_REGISTER_ENABLED="false"/);
-const HIRE_OFF = ['HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE', 'LEAD_CAPTURE_ENABLED', 'BUSINESS_ENQUIRIES_ENABLED', 'HOST_REGISTER_ENABLED'].map(k => plain(k, 'false'));
+await sc("today's live relay (29 Oct: open, email on, no garden switch yet)", TODAY, true, 'before', /will be added, with no change in behaviour: GARDEN_ENQUIRIES_ENABLED="false", HIRE_ENQUIRIES_ENABLED="false", HIRE_TERMS_ENABLED="false", HIRE_SCREEN_USE="false", BUSINESS_ENQUIRIES_ENABLED="false"/);
+const WANT = JSON.parse(readFileSync(join(wt, 'enquiry-expected.json'), 'utf8')).vars;   // the commercial capture switches follow enquiry-production.json
+const HIRE_OFF = ['HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE', 'LEAD_CAPTURE_ENABLED', 'BUSINESS_ENQUIRIES_ENABLED', 'HOST_REGISTER_ENABLED'].map(k => plain(k, WANT[k]));
 // domain migration R1: the two settings as wrangler.enquiry.toml declares them ("" = unchanged; "https://plotart.ie" once approved)
 const TOML_VAR = k => (readFileSync(join(HERE, '../../../worker/plotart-studio/wrangler.enquiry.toml'), 'utf8').match(new RegExp('^' + k + '\\s*=\\s*"([^"]*)"', 'm')) || [])[1];
 const DOMAIN_NOW = [plain('EXTRA_ORIGINS', TOML_VAR('EXTRA_ORIGINS')), plain('PUBLIC_GALLERY_URL', TOML_VAR('PUBLIC_GALLERY_URL'))];
@@ -81,7 +82,11 @@ await sc('live Art for Hire enquiries ON: the deploy would close them', [...TODA
 await sc('after the deploy: the garden switch missing', TODAY, false, 'after');
 await sc('live relay with email OFF (MAILER none): the deploy would switch it on', TODAY.map(b => b.name === 'MAILER' ? plain('MAILER', 'none') : b), false);
 await sc('live relay CLOSED: the deploy would open it', TODAY.map(b => b.name === 'ENQUIRIES_ENABLED' ? plain('ENQUIRIES_ENABLED', 'false') : b), false);
-await sc('live lead capture ON: the deploy would switch it off', [...TODAY, plain('LEAD_CAPTURE_ENABLED', 'true')], false);
+// commercial capture switches follow enquiry-production.json (founder-approved release) and are reported; nothing else may change
+{ const want = JSON.parse(readFileSync(join(wt, 'enquiry-expected.json'), 'utf8')).vars, other = v => v === 'true' ? 'false' : 'true';
+  await sc('commercial capture switch differs live: follows enquiry-production.json and is reported', [...TODAY, plain('LEAD_CAPTURE_ENABLED', other(want.LEAD_CAPTURE_ENABLED)), plain('HOST_REGISTER_ENABLED', other(want.HOST_REGISTER_ENABLED))], true, 'before', /founder-approved switch \(enquiry-production\.json\): LEAD_CAPTURE_ENABLED .* → .*HOST_REGISTER_ENABLED/);
+  await sc('a commercial capture switch with an odd live value → deploy REFUSED', [...TODAY, plain('LEAD_CAPTURE_ENABLED', 'yes')], false);
+  await sc('Gmail capture account already live as another address → deploy REFUSED', [...TODAY, plain('LEAD_CAPTURE_GOOGLE_EMAIL', 'someone@example.com')], false); }
 await sc('after the deploy: a commercial inbound switch missing', [...TODAY, plain('GARDEN_ENQUIRIES_ENABLED', 'false'), ...HIRE_OFF.slice(0, -1), ...DOMAIN_NOW], false, 'after');
 await sc('live garden route ON: the deploy would close it', [...TODAY, plain('GARDEN_ENQUIRIES_ENABLED', 'true')], false);
 await sc('a live variable the deploy would drop', [...TODAY, plain('EXTRA_SWITCH', 'x')], false);

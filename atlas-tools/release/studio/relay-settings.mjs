@@ -39,14 +39,22 @@ const ADDABLE = { GARDEN_ENQUIRIES_ENABLED: 'false', HIRE_ENQUIRIES_ENABLED: 'fa
   LEAD_CAPTURE_ENABLED: 'false', BUSINESS_ENQUIRIES_ENABLED: 'false', HOST_REGISTER_ENABLED: 'false' }, added = [];
 // Domain migration R1 (26 Nov 2026): these two may be added or changed, but only to exactly these values. Empty means
 // today's behaviour; "https://plotart.ie" is set only by a founder-approved release and this deploy's own approval.
+// Commercial capture (founder, 29 Nov 2026): these two switches follow enquiry-production.json, which only a founder-approved
+// release can change, and this deploy waits for his approval too. Each may move between "false" and "true" (both 503 until their
+// token or Google audience is installed by commercial-capture-config.yml); every change is printed. The Gmail capture account
+// may be added, but only as exactly colin@plotnua.ie (it does nothing until LEAD_CAPTURE_GOOGLE_AUD is set).
+const SWITCHED = ['LEAD_CAPTURE_ENABLED', 'HOST_REGISTER_ENABLED'], switched = [];
+ADDABLE.LEAD_CAPTURE_GOOGLE_EMAIL = 'colin@plotnua.ie';
 const DOMAIN = { EXTRA_ORIGINS: ['', 'https://plotart.ie'], PUBLIC_GALLERY_URL: ['', 'https://plotart.ie'] }, domain = [];
 for (const [k, v] of Object.entries(want.vars)) {
   if (plain[k] === v) continue;
+  if (when === 'before' && SWITCHED.includes(k) && ['true', 'false'].includes(v) && (!(k in plain) || ['true', 'false'].includes(plain[k]))) { switched.push(`${k} ${k in plain ? plain[k] : '(not set)'} → ${v}`); continue; }
   if (when === 'before' && k in DOMAIN && DOMAIN[k].includes(v) && (!(k in plain) || DOMAIN[k].includes(plain[k]))) { domain.push(`${k}=${JSON.stringify(v)}`); continue; }
   if (when === 'before' && !(k in plain) && ADDABLE[k] === v) { added.push(`${k}=${JSON.stringify(v)}`); continue; }
   problems.push(`${k} would change from ${k in plain ? JSON.stringify(plain[k]) : '(not set)'} to ${JSON.stringify(v)}`);
 }
 if (domain.length) console.log(`  domain migration setting (approved values only): ${domain.join(', ')}`);
+if (switched.length) console.log(`  founder-approved switch (enquiry-production.json): ${switched.join(', ')}`);
 if (added.length) console.log(`  will be added, with no change in behaviour: ${added.join(', ')}`);
 for (const k of Object.keys(plain)) if (!(k in want.vars)) problems.push(`live variable ${k} would be removed`);
 for (const b of d1) if (want.d1[b.name] !== b.id) problems.push(`database binding ${b.name} would ${b.name in want.d1 ? 'point elsewhere' : 'be removed'}`);
