@@ -191,7 +191,7 @@ def std_header(R, T, current=None, hire_nav=None):
     return ('<header class="pa-head pa-head--std">\n  <div class="pa-wrap">\n'
             '    <a class="pa-brand" href="%sindex.html" aria-label="PlotArt home" data-pa-track="nav_logo_home"><img class="pa-logo" src="/assets/brand/plotart-logo-stacked.svg" width="63" height="62" alt=""></a>\n'
             '    <nav class="pa-nav" aria-label="PlotArt">%s</nav>\n'
-            '    <div class="pa-util">%s%s</div>\n'
+            '    <div class="pa-util">%s%s</div>\n' + '    ' + HEAD_IG + '\n' +
             '    <details class="pn-sm" data-pn-menu><summary class="pn-sm-btn">%s<span>Menu</span></summary><div class="pn-sm-panel">%s</div></details>\n'
             '  </div>\n</header>') % (R, "".join(links), pill, STD_LOGIN, _MENU_ICON, "".join(menu))
 
@@ -214,12 +214,24 @@ def std_footer_columns(R, T):
     return (("Galleries", galleries), ("Buying art", buying), ("Services", services), ("For artists", artists), ("PlotNua", plotnua))
 
 
+# PlotArt's official Instagram (founder, 29 Nov 2026): a quiet icon in the header (visible on every width, outside the mobile menu)
+# and a secondary text link in the footer. PlotNua's own @plot.nua links live on PlotNua pages only.
+IG_URL = "https://www.instagram.com/plotart.ie/"
+IG_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+           'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+           '<circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>')
+HEAD_IG = ('<a class="pa-ig" href="%s" target="_blank" rel="noopener" aria-label="PlotArt on Instagram (opens in a new tab)" '
+           'data-pa-track="nav_instagram">%s</a>' % (IG_URL, IG_ICON))
+FOOT_SOCIAL = ('<p class="pa-foot-social"><a href="%s" target="_blank" rel="noopener" data-pa-track="footer_instagram">%s'
+               '<span>Follow PlotArt on Instagram</span><span class="pa-sr"> (opens in a new tab)</span></a></p>' % (IG_URL, IG_ICON))
+
+
 def std_footer(R, T, fine):
     """The one PlotArt footer: brand line, five columns of supporting links, then the page's own fine print."""
     cols = "".join('\n    <div><h2>%s</h2><ul>%s</ul></div>' % (h, "".join(ls)) for h, ls in std_footer_columns(R, T))
     return ('<footer class="pa-foot pa-foot--std">\n  <div class="pa-wrap">\n'
             '    <div class="pa-foot-brand"><img src="/assets/brand/plotart-logo-stacked.svg" width="44" height="43" alt=""><p>Independently curated. Artist-led. Rooted in Ireland.</p>'
-            '<p>Part of <a href="%sindex.html" data-pa-track="cross_plotnua_footer">PlotNua</a>, the Irish home-discovery platform.</p></div>%s\n'
+            '<p>Part of <a href="%sindex.html" data-pa-track="cross_plotnua_footer">PlotNua</a>, the Irish home-discovery platform.</p>' + FOOT_SOCIAL + '</div>%s\n'
             '%s  </div>\n</footer>') % (T, cols, '    <p class="fine">%s</p>\n' % fine if fine else "")
 
 
