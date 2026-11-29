@@ -6,6 +6,7 @@ own fine print (the <p class="fine"> of its footer) and is marked current in the
 
   python3 atlas-tools/plotart-standard-chrome.py ROOT            write
   python3 atlas-tools/plotart-standard-chrome.py ROOT --check    exit 1 if any page's header or footer is not the standard
+  ... --switches FILE   use these launch switches instead of the repository's (proofs and previews of another state)
 
 Pages without a PlotArt header (the four generated former-address redirect pages, the legal documents) are left alone.
 The launch guard (L24) runs the same check, so no generator, Studio publication or hand edit can bring back a second
@@ -82,7 +83,15 @@ def main(root, check=False):
     return 1 if (check and stale) else 0
 
 
+def use_switches(path):
+    """Read the launch switches from path (a proof's or preview's own state) for everything this module writes."""
+    import json
+    SEO.switches = lambda: json.load(open(path, encoding="utf-8"))
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if "--switches" in sys.argv:
+        use_switches(sys.argv[sys.argv.index("--switches") + 1])
     sys.exit(main(sys.argv[1], "--check" in sys.argv))

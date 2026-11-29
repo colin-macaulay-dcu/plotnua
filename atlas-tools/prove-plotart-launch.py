@@ -128,6 +128,7 @@ def need(ok, msg):
 # branch (where plotart/ holds only the published pages) pass --switches FILE.
 SWITCHES = sys.argv[sys.argv.index("--switches") + 1] if "--switches" in sys.argv else os.path.join(ROOT, "plotart", "data", "launch.json")
 launch = json.load(open(SWITCHES, encoding="utf-8"))
+SEO.switches = lambda: launch   # every generator this guard compares against renders the state being checked (29 Nov 2026)
 ENDPOINT = launch.get("f25_form_endpoint")
 PAGES = ["index.html", "founding-25.html", "living-gallery.html", "gallery/index.html", "invitation.html", "about.html",
          "mobile-gallery/index.html", "mobile-gallery/gallery.html"] + (["join.html", "curatorial-policy.html"] if launch.get("gallery_application_state") == "open" else []) + list(SEO.GENERATED_PATHS) + list(SEO.EDITORIAL_PATHS) + list(SEO.TOOL_PATHS)  # invitation.html: private Founding Artist invitation (noindex, mailto only, no form)
