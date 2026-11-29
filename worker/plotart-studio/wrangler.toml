@@ -47,7 +47,7 @@ bucket_name = "plotart-applications"
 jurisdiction = "eu"
 
 [triggers]
-crons = ["23 3 * * *"]           # daily clean-up: enquiries past 24 months; removed photographs after 30 days
+crons = ["8,23,38,53 * * * *"]   # every 15 minutes: gallery publication retries (bounded); the daily clean-up still runs only at 03:23 UTC
 
 [observability]
 enabled = false

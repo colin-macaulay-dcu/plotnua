@@ -436,9 +436,15 @@ def report_live(arr_failed):
         except (OSError, ValueError):
             live[g] = None                           # a holding page: not public
     try:
-        call("POST", "/api/pipeline/gallery-order/result", {"status": "failed" if arr_failed else "live", "live": live,
+        r = call("POST", "/api/pipeline/gallery-order/result", {"status": "failed" if arr_failed else "live", "live": live,
              "detail": (re.sub(r"\s+", " ", LAST_WHY[0])[:400] or "the publication was not released") if arr_failed
              else "main %s%s" % (git("rev-parse", "HEAD")[:12], " (simulated)" if SIMULATE else "")})
+        # persistent failure: the Studio asks for ONE notification per published arrangement; the workflow raises it
+        al = (r or {}).get("alert") if isinstance(r, dict) else None
+        if al and os.environ.get("RUNNER_TEMP"):
+            json.dump({"title": str(al.get("title", ""))[:120], "body": str(al.get("body", ""))[:1500]},
+                      open(os.path.join(os.environ["RUNNER_TEMP"], "plotart-publication-alert.json"), "w", encoding="utf-8"))
+            print("PLOTART CONTENT · persistent publication failure: notification requested", flush=True)
     except Exception:                                # noqa: BLE001
         pass
 

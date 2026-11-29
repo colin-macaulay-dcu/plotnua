@@ -27,6 +27,7 @@ permissions:
   contents: write
   pages: write        # to request the GitHub Pages build after a publish (see the last step)
   actions: read       # promote-after-gate.sh reads gate results; nothing is dispatched any more (Stage 1)
+  issues: write       # one ops-alert issue when a gallery publication still fails after its bounded automatic retries
 
 concurrency:
   group: plotart-content-publish
@@ -108,3 +109,16 @@ jobs:
           else
             echo "nothing published: no Pages build requested"
           fi
+      # Persistent failure (founder requirement 29 Nov 2026): when PlotArt Studio reports that a published gallery arrangement
+      # is still not live after its bounded automatic retries, ONE notification is raised (an ops-alert issue, which GitHub
+      # e-mails to the owner; a repeat for the same open issue only adds a comment). The Studio asks for it once per arrangement.
+      - name: Notify a persistent gallery publication failure (once)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="$RUNNER_TEMP/plotart-publication-alert.json"
+          [ -f "$F" ] || { echo "no notification requested"; exit 0; }
+          T=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["title"])' "$F")
+          B=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["body"])' "$F")
+          bash "$RUNNER_TEMP/release-tools/ops-alert.sh" "$T" "$B See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
