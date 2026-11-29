@@ -14,11 +14,20 @@ git config user.name t; git config user.email t@t; git checkout -q -b main
 echo a > a.html; git add -A; git commit -qm base; git push -q origin main
 git checkout -q -b release/auto/topic-x; echo b > b.html; echo c >> a.html; git add -A; git commit -qm "Release title"; git push -q origin release/auto/topic-x
 S=$(git rev-parse HEAD)
-pv() { GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$@" > "$T/log" 2>&1; }
+pv() { NO_ROUTINE=1 GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$@" > "$T/log" 2>&1; }
 : > "$T/sum"; : > "$T/out"; pv "$S" release/auto/topic-x; rc=$?
 ok "preview: a releasable commit is offered for approval (release=true)" '[ $rc = 0 ] && grep -qx release=true "$T/out"'
 ok "preview: the summary shows the full commit, its title, main and every changed file" 'grep -q "$S" "$T/sum" && grep -q "Release title" "$T/sum" && grep -q "a.html" "$T/sum" && grep -q "b.html" "$T/sum" && grep -q "| Files changed | 2 |" "$T/sum"'
 ok "preview: it says rejecting changes nothing and a moved main is refused" 'grep -q "Reject" "$T/sum" && grep -q "never merged over the newer work" "$T/sum"'
+# governance (29 Nov 2026): with the routine route ON, the same plain-content release goes to promote-routine, and a
+# release that touches a protected file is still offered for approval with the classifier's reasons
+pvr() { GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$@" > "$T/log" 2>&1; }
+: > "$T/sum"; : > "$T/out"; pvr "$S" release/auto/topic-x; rc=$?
+ok "preview (routine on): a plain content release is routine (routine=true, release=false: no approval)" '[ $rc = 0 ] && grep -qx routine=true "$T/out" && grep -qx release=false "$T/out" && ! grep -qx release=true "$T/out"'
+git checkout -q -b release/auto/prot main; git merge -q --ff-only "$S" 2>/dev/null; mkdir -p .github/workflows; echo x > .github/workflows/x.yml; git add -A; git commit -qm prot; P=$(git rev-parse HEAD); git push -q origin release/auto/prot
+: > "$T/sum"; : > "$T/out"; pvr "$P" release/auto/prot; rc=$?
+ok "preview (routine on): a workflow change waits for approval and says why" '[ $rc = 0 ] && grep -qx release=true "$T/out" && ! grep -qx routine=true "$T/out" && grep -q "protected: .github/workflows/x.yml" "$T/sum"'
+git checkout -q release/auto/topic-x
 ok "preview: nothing was pushed or changed on main" '[ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse main)" ]'
 : > "$T/out"; pv "${S:0:7}" release/auto/topic-x; rc=$?
 ok "preview: a bad commit id is refused, no approval requested" '[ $rc = 1 ] && grep -qx release=false "$T/out"'
