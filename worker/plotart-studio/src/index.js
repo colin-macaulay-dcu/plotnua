@@ -1343,6 +1343,16 @@ async function route(req, env) {
     }
     if (p === '/api/pipeline/gallery-order/result' && m === 'POST') {
       const b = await req.json();
+      if (b && b.live && typeof b.live === 'object') {
+        // what each gallery page on the live site shows (gallery addresses and artwork ids only), for the publication status
+        const ok = x => x === null || (x && Array.isArray(x.opening) && Array.isArray(x.rest) && [...x.opening, ...x.rest].every(i => Array.isArray(i) && /^[a-z0-9-]{1,80}$/.test(i[0]) && (i[1] === null || /^w[0-9a-z]{4,30}$/.test(i[1]))));
+        if (Object.keys(b.live).some(g => !['contemporary', 'spaces', 'being'].includes(g) || !ok(b.live[g]))) return json({ ok: false, error: 'Refused' }, 400);
+        const live = Object.fromEntries(['contemporary', 'spaces', 'being'].filter(g => g in b.live).map(g => [g, b.live[g]]));
+        const rec = { status: b.status === 'failed' ? 'failed' : 'live', detail: String(b.detail || '').slice(0, 400), live };
+        if (JSON.stringify(rec).length <= 3900) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, rec);
+        else await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, { status: rec.status, detail: 'report too large to record', live: {} });
+        return json({ ok: true });
+      }
       await audit(env, 'pipeline', 'pipeline', b.status === 'published' ? 'gallery_order_published' : 'gallery_order_failed', null, { detail: String(b.detail || '').slice(0, 2000) });
       return json({ ok: true });
     }
@@ -1495,11 +1505,25 @@ async function route(req, env) {
     if (p === '/api/admin/showcase' && m === 'GET') return json({ ok: true, ...(await SC.view(env, await HP.published(env, pubSql(env)))) });
     // Unified curation (0029): one arrangement per gallery; the separate showcase writes are closed once it is installed,
     // so the opening row and the rest are only ever saved and published together.
-    if (p === '/api/admin/curation' && m === 'GET') return json({ ok: true, ...(await CU.view(env, await HP.published(env, pubSql(env)))) });
+    if (p === '/api/admin/curation' && m === 'GET') {
+      const v = await CU.view(env, await HP.published(env, pubSql(env)));
+      // Automatic retry (29 Nov 2026): a publication still not live (or failed) after 12 minutes starts the publisher again,
+      // at most every 10 minutes, so a transient failure never needs a manual step.
+      if (v.installed && v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) {
+        const lastReq = await one(env, "SELECT at FROM audit WHERE action = 'gallery_publish_requested' ORDER BY at DESC LIMIT 1");
+        if (!lastReq || Date.now() - Date.parse(lastReq.at) > 10 * 60e3) {
+          const r = await requestGalleryPublish(env);
+          await audit(env, me.email, 'founder', 'gallery_publish_requested', null, { reason: 'automatic retry', result: r });
+        }
+      }
+      return json({ ok: true, ...v });
+    }
     if ((mm = p.match(/^\/api\/admin\/curation\/([a-z]+)$/)) && m === 'PUT') return json({ ok: true, ...(await CU.saveDraft(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
     if ((mm = p.match(/^\/api\/admin\/curation\/([a-z]+)\/publish$/)) && m === 'POST') {
       const r = await CU.publish(env, me.email, mm[1], await HP.published(env, pubSql(env)));
-      return json({ ok: true, ...r, publish: await requestGalleryPublish(env) });
+      const publish = await requestGalleryPublish(env);
+      await audit(env, me.email, 'founder', 'gallery_publish_requested', null, { reason: 'Publish in Curate', gallery: mm[1], result: publish });
+      return json({ ok: true, ...(await CU.view(env, await HP.published(env, pubSql(env)))), publish });
     }
     if (p.startsWith('/api/admin/showcase/') && ['PUT', 'POST'].includes(m) && await CU.installed(env)) throw new Bad('The opening row is now part of Curate: arrange the whole gallery there', 409);
     if ((mm = p.match(/^\/api\/admin\/showcase\/([a-z]+)$/)) && m === 'PUT') return json({ ok: true, ...(await SC.saveDraft(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });

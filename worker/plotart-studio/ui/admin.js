@@ -1082,6 +1082,12 @@
     const SIDE = { 1: 'Left', 2: 'Centre', 3: 'Right' };
     const SCG = () => sc && sc.installed ? sc.galleries.find(x => x.gallery_id === g) : null;
     async function loadSc() { try { sc = await api('GET', '/api/admin/showcase'); } catch { sc = null; } try { cu = await api('GET', '/api/admin/curation'); } catch { cu = null; } }
+    // while a gallery is publishing, the status line refreshes itself every minute (never over unsaved changes)
+    const pubPoll = setInterval(async () => {
+      if (!document.querySelector('.st-cu')) return clearInterval(pubPoll);
+      if (dirtyC || !(cu && cu.installed && cu.galleries.some(x => ['publishing', 'failed'].includes((x.publication || {}).state)))) return;
+      try { cu = await api('GET', '/api/admin/curation'); draw(); } catch { /* next minute */ }
+    }, 60000);
     // Unified curation (migration 0029): one ordered list per gallery. Places 1-3 are the opening row; everyone else follows.
     let cu = null, arr = [], dirtyC = false, pick = null;
     const CUG = () => cu && cu.installed ? cu.galleries.find(x => x.gallery_id === g) : null;
@@ -1094,6 +1100,14 @@
       // anyone now in the opening row needs an artwork: keep theirs, or start from the one the gallery shows for them
       arr.forEach((r, k) => { if (k < 3 && !r.artwork_id) { const a = x.artists.find(z => z.artist_id === r.artist_id), w = a && a.works.find(v => v.eligible); if (w) r.artwork_id = w.artwork_id; } });
       dirtyC = true; pick = null;
+    }
+    // Publication status (29 Nov 2026): from the website's own report, never from the Studio's database alone
+    function pubLine(x) {
+      const p = x.publication || {}, t = v => v ? new Date(v).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }) : '';
+      if (p.state === 'live') return `<p class="st-cu-pub is-live" role="status"><b>Live on the website.</b> The public ${E(x.title)} page shows this arrangement (confirmed ${t(p.checked_at)}).</p>`;
+      if (p.state === 'failed') return `<p class="st-cu-pub st-err" role="status"><b>Publication failed.</b> ${E(p.detail || '')} It is retried automatically; the website still shows the earlier arrangement.</p>`;
+      if (p.state === 'publishing') return `<p class="st-cu-pub" role="status"><b>Publishing…</b> Started ${t(p.since)}. The website usually updates within ten minutes; this line changes to Live once the public page shows it.</p>`;
+      return x.status === 'open' ? '' : `<p class="st-cu-pub st-muted" role="status">Not on the website while ${E(x.title)} is ${x.status === 'paused' ? 'paused' : 'in preparation'}.</p>`;
     }
     function curateCard() {
       const x = CUG(); if (!x) return '';
@@ -1126,7 +1140,8 @@
           ${rest.length ? `<p class="st-lab" style="margin:16px 0 6px">Explore the Gallery</p><ol class="st-cu-grid">${rest.map(v => `<li>${v.w && v.w.image ? `<img src="/api/admin/featured/image/${E(v.w.image.id)}" alt="">` : '<span class="st-gm-noimg" aria-hidden="true"></span>'}<p class="st-work-t">${E(v.a.display_name)}</p></li>`).join('')}</ol>` : ''}</details>
         <div class="st-row st-cu-save"><button type="button" class="st-btn st-btn--small${dirtyC ? ' st-btn--solid' : ''}" data-cu-save${dirtyC ? '' : ' disabled'}>Save draft</button>
           <button type="button" class="st-btn st-btn--small${!dirtyC && x.unpublished_changes && !prep ? ' st-btn--solid' : ''}" data-cu-publish${dirtyC || prep ? ' disabled' : ''}>Publish…</button>
-          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : x.unpublished_changes ? 'The saved draft differs from the published gallery.' : 'The draft matches the published gallery.'}</span></div></section>`;
+          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : x.unpublished_changes ? 'The saved draft differs from the published arrangement.' : 'The draft matches the published arrangement.'}</span></div>
+        ${pubLine(x)}</section>`;
     }
     function loadShow() { const x = SCG(); show = [1, 2, 3].map(p => { const r = x && x.draft.find(d => d.position === p); return r ? { position: p, artist_id: r.artist_id, artwork_id: r.artwork_id, eligible: r.eligible, reason: r.reason, title: r.title } : { position: p, artist_id: '', artwork_id: '' }; }); dirtyS = false; }
     function showcaseCard() {
@@ -1287,7 +1302,7 @@
       }
       if (b.hasAttribute('data-cu-publish')) {
         if (!confirm(`Publish this arrangement on the ${TITLE[g]} page? The opening row and the whole gallery order change together, through the usual protected publishing.`)) return;
-        return act(() => api('POST', `/api/admin/curation/${g}/publish`), 'Published: the website updates through the publishing workflow');
+        return act(async () => { const r = await api('POST', `/api/admin/curation/${g}/publish`); if (r && r.galleries) cu = r; }, 'Publishing started: the website updates within minutes');
       }
       if (b.dataset.status) {
         const want = b.dataset.status, x = G();

@@ -414,10 +414,33 @@ def main():
                 break
             print("PLOTART CONTENT · %s v%d · main moved during the release: rebuilding on the new main (attempt %d of %d)"
                   % (q["artist_id"], q["version"], n + 1, REBUILDS), flush=True)
-    failed += with_rebuilds("gallery arrangement", curation_sync)
+    arr_failed = with_rebuilds("gallery arrangement", curation_sync)
+    failed += arr_failed
+    report_live(arr_failed)
     if not items:
         print("PLOTART CONTENT · nothing to publish")
     return 1 if failed else 0
+
+
+def report_live(arr_failed):
+    """Publication status for PlotArt Studio (founder requirement 29 Nov 2026): after every run, tell the Studio what each
+    gallery page on main (the live site: every release is verified live before main moves) actually shows, as gallery
+    addresses and artwork ids only. The Studio compares it with the founder's published arrangement and says Live,
+    Publishing or Publication failed; it never infers "live" from its own database. Best-effort: a missing report leaves
+    the Studio saying Publishing, never Live."""
+    live = {}
+    for g, rel in (("contemporary", FEAT.PAGE), ("spaces", NEW_PAGES["spaces"]), ("being", NEW_PAGES["being"])):
+        try:
+            a = FEAT.arrangement_in(open(os.path.join(ROOT, "plotart", rel), encoding="utf-8").read())
+            live[g] = {"opening": [[x["artist"], x["work"]] for x in a["opening"]], "rest": [[x["artist"], x["work"]] for x in a["rest"]]}
+        except (OSError, ValueError):
+            live[g] = None                           # a holding page: not public
+    try:
+        call("POST", "/api/pipeline/gallery-order/result", {"status": "failed" if arr_failed else "live", "live": live,
+             "detail": (re.sub(r"\s+", " ", LAST_WHY[0])[:400] or "the publication was not released") if arr_failed
+             else "main %s%s" % (git("rev-parse", "HEAD")[:12], " (simulated)" if SIMULATE else "")})
+    except Exception:                                # noqa: BLE001
+        pass
 
 
 def with_rebuilds(label, once):
@@ -526,6 +549,7 @@ def curation_sync(final=True):
         subprocess.run(["git", "checkout", "-q", "--", "plotart", SWITCHES_FILE, MANIFEST_FILE], cwd=ROOT)
         subprocess.run(["git", "clean", "-qfd", "plotart"], cwd=ROOT)
         print("PLOTART CONTENT · gallery arrangement · FAILED · %s" % e)
+        LAST_WHY[0] = str(e)
         return 1, False
     if not git("status", "--porcelain"):
         return 0, False
@@ -550,11 +574,14 @@ def curation_sync(final=True):
              "detail": (why or "commit %s%s" % (sha[:12], " (simulated)" if SIMULATE else ""))[:1900]})
     except Exception:                                # noqa: BLE001
         pass
+    if why:
+        LAST_WHY[0] = why
     print("PLOTART CONTENT · gallery arrangement · %s" % ("FAILED · " + why[:300] if why else ("published " if PUSH else "verified (simulated) ") + sha[:12]))
     return (1, moved) if why else (0, False)
 
 
 ARRANGEMENT = None   # the founder's arrangement for Contemporary, read once per run
+LAST_WHY = [""]      # why the last arrangement publication was refused (for the Studio's status line)
 
 
 def _get(path):
