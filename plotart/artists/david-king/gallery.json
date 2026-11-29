@@ -1,0 +1,1754 @@
+{
+ "artist": {
+  "bio": "My artistic practice uses painting and sculpture to explore the construction of identity and the relationship between individual consciousness and the wider structures of human existence. I am interested in the question of how much of who we are is self-determined and how much is shaped by the psychological, cultural, social and political environments we inhabit. Through my work, I investigate the self as an evolving and often contradictory condition, formed through memory, emotion, experience, cultural inheritance and systems of power.\n\nI am particularly interested in the relationship between internal and external structures: the psychological architecture of the individual and the institutional frameworks of state, society, education, economics and culture. These systems establish boundaries and identities, offering both security and constraint. Against their apparent permanence exists the fluidity of lived experience, where memory, sensation, emotion and collective human presence continually negotiate, resist and reshape the structures they inhabit.\n\nThrough painting and sculpture, I explore these relationships as an ongoing visual and material enquiry. I am drawn to the tension between structure and spontaneity, control and freedom, permanence and transformation. Neither medium is intended to provide a fixed interpretation; rather, both offer opportunities to investigate how form, space, material and process might express the instability and complexity of human experience.\n\nUltimately, my practice seeks to create a contemplative space in which these contradictions can be encountered rather than resolved. I consider art a means of questioning our assumptions about identity, our relationship with others and our position within a greater totality. The work invites viewers to bring their own experiences and interpretations to this enquiry, recognising the self not as a completed or autonomous entity, but as something continually becoming through its encounter with the world.",
+  "county": null,
+  "display_name": "David King",
+  "founding": true,
+  "instagram": "davegregking",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "open_to": [
+   "exhibitions",
+   "living_gallery",
+   "art_for_hire",
+   "mobile_gallery",
+   "venues",
+   "commissions",
+   "talks"
+  ],
+  "portrait": {
+   "alt": "The artist.",
+   "aspect": 0.56471,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      339,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    2304,
+    4080
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter - Sculptor",
+  "slug": "david-king",
+  "statement": "I use painting and sculpture as an exploration of what it means to be human, using both forms to open a space for contemplation on identity, memory, power and the relationship between the individual and the greater totality of existence.",
+  "website": null
+ },
+ "provenance_sources": [
+  {
+   "dhash": "0001c1e121cc92f8",
+   "source_sha256": "06a0841e3cdec44c8fb8b16b7d6634cbc88465b2c02a5dec66840940baa234b4",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "65a8b9e9686cecc8",
+   "source_sha256": "fd9c95754f04420c82d8e5193d7b80098b32e6246a8870de0c9b1e4becd17791",
+   "stem": "configuration-series-purple-pink-blue-1"
+  },
+  {
+   "dhash": "98989a9a9a9b8c1b",
+   "source_sha256": "102cfb6cb812d4308a7eb5defb84bafaf2bca2d2a491e5f7262c68b00e9b9d40",
+   "stem": "configuration-series-purple-pink-blue-2"
+  },
+  {
+   "dhash": "2569f96969696913",
+   "source_sha256": "fe999bea169995067323c5239413ced880a22c11ddf5186878fff3cffc191bb9",
+   "stem": "configuration-series-purple-pink-blue-3"
+  },
+  {
+   "dhash": "c0dce2fc9ccefc7c",
+   "source_sha256": "f0892c6692255a1d82121fd4638c155285008f7ae220b24f0047ba080d97f64f",
+   "stem": "configuration-series-purple-pink-blue-4"
+  },
+  {
+   "dhash": "3c64ccc2d29ee031",
+   "source_sha256": "3c3a1555b06e18a3aeca4d6c327b108d10569b706aa6796d80be9c6b0dd91ff5",
+   "stem": "configuration-series-red-blue-1"
+  },
+  {
+   "dhash": "31f086b4accc4943",
+   "source_sha256": "7c1cd99f6c6d62c8995fbd0dffc9b1155e923121814f7c4fe932e5a853710794",
+   "stem": "configuration-series-red-blue-2"
+  },
+  {
+   "dhash": "c6d9909292ccec62",
+   "source_sha256": "a3f4ba06a53deaa76bfb56849822036b6640ca8a84ca581f74d929edf720e4f5",
+   "stem": "configuration-series-red-blue-3"
+  },
+  {
+   "dhash": "31c8ccb6b6f66404",
+   "source_sha256": "325f1b49470762dd3a7be579e5ff4e08f9136adc17252eb51dbb7184bf2c22b9",
+   "stem": "configuration-series-red-blue-4"
+  },
+  {
+   "dhash": "19a4929accc8f44d",
+   "source_sha256": "d0689de558fa8bb084075b6d3a000361c48d46c524d59fdda8019b9ea17bcbf5",
+   "stem": "configuration-blue-orange-1"
+  },
+  {
+   "dhash": "41d0de64ccd8f0c3",
+   "source_sha256": "e39065c3c41c6e8ee198a7d73e4ff6223845f5f3a71f9f617965990cdbd660c1",
+   "stem": "configuration-blue-orange-2"
+  },
+  {
+   "dhash": "191c1e9e9c8c8ccd",
+   "source_sha256": "3ca6fd94ac84266e09582c76e28228c743e1e5f2c9e17cda0dc1a4ab94772ec9",
+   "stem": "configuration-blue-orange-3"
+  },
+  {
+   "dhash": "8eca8a9e8e8e8c9e",
+   "source_sha256": "00b1986d9655e5eb951d7e15d74e7b5f640c2e2af822eabd2c2b0d9cc33fa216",
+   "stem": "configuration-group-example-1"
+  },
+  {
+   "dhash": "39c8ccb6b6f66404",
+   "source_sha256": "ac19f6879b999208125a4c76e9ce38d2c5ef5bdec572f1ab334ef498bd013563",
+   "stem": "configuration-group-example-2"
+  },
+  {
+   "dhash": "79495155556d6379",
+   "source_sha256": "a4f5ecbdbebdd7da89a6b8997a0da37b4404f9a9ed1623b66c59c997b935b612",
+   "stem": "configuration-group-example-3"
+  },
+  {
+   "dhash": "34c202769c3408c1",
+   "source_sha256": "8320873321374af575c23216245963edc248cde0ece2f82d2d2cec0b6eb753a6",
+   "stem": "configuration-group-example-4"
+  },
+  {
+   "dhash": "d0d0d4d0f0f43f3b",
+   "source_sha256": "f004507ae24f23c428ea2175ce547073527b5850f0f4d2301982ffdee5633bc4",
+   "stem": "forms-of-passage-1"
+  },
+  {
+   "dhash": "5c39cecccedf3a73",
+   "source_sha256": "d01eb573b1d6d88798d271bc1df52d0ff0c64669aa9ca609f0311fc6d7d168ce",
+   "stem": "forms-of-passage-2"
+  },
+  {
+   "dhash": "8ea7c4e6e4a6e6e4",
+   "source_sha256": "c7a5c29d7b54b9734aa3ec840eef273518ca072b1236c3cf45c91d8b3c203588",
+   "stem": "forms-of-passage-3"
+  },
+  {
+   "dhash": "1e8e8ccccccccfff",
+   "source_sha256": "e6d1a7399f569abdfdeba5ba949adc9b42fb07fdfbe1918fb0205edd680eb9e0",
+   "stem": "forms-of-passage-4"
+  },
+  {
+   "dhash": "d86060e8f0f0e8e0",
+   "source_sha256": "e66a61f5ab96264a1f8dd5ddd724166cb0baef3ecfe2d271725a9fc3d29bb5e5",
+   "stem": "becoming-series-1"
+  },
+  {
+   "dhash": "e46260e8f0fce0e8",
+   "source_sha256": "5f8ceb93060497566158ef2a188c099849786b5f67ef286a14e3a05b1e915a11",
+   "stem": "becoming-series-2"
+  },
+  {
+   "dhash": "80b8b8b8b8b09092",
+   "source_sha256": "b3e6253592e652e680618f0d3fb5e8e843f9202cea6d61052db57735344b39d6",
+   "stem": "painting-glow-and-sculpture-stack-studio-1"
+  },
+  {
+   "dhash": "a08682ac8e828eb2",
+   "source_sha256": "022f8a82025678bbc701ee56f47e66b69a9455d9044e7e0aeb1ae470020ab27a",
+   "stem": "painting-glow-and-sculpture-stack-studio-2"
+  },
+  {
+   "dhash": "b6960f864f0f4d0d",
+   "source_sha256": "1c9399d6c8a406b857fc3e6a949cbc5eb92a983c83f8d18d463fc8a2cc8736b2",
+   "stem": "painting-glow-and-sculpture-stack-studio-3"
+  },
+  {
+   "dhash": "181818181b1bb9b0",
+   "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+   "stem": "painting-glow-and-sculpture-stack-studio-4"
+  },
+  {
+   "dhash": "f3d252f3ebdfffff",
+   "source_sha256": "80c88f152e9c120fb859f3932e708e8762c5086dbf8e08f41b4e35d882211947",
+   "stem": "black-earth-works-series-1"
+  },
+  {
+   "dhash": "8f86e3b3b3b1e0c3",
+   "source_sha256": "8a8f50df02ad79492550b6f0eb79165199878ad0735bd1fe3e26fddb20055944",
+   "stem": "black-earth-works-series-2"
+  },
+  {
+   "dhash": "b0b49939aeccccd9",
+   "source_sha256": "a65fd616da708e7b713d94d43fd9476525df412eb93cc9626093c460518bbd2b",
+   "stem": "black-earth-works-series-3"
+  },
+  {
+   "dhash": "e3e1f4c7d5c9c1c0",
+   "source_sha256": "24b3f5d870fca28b508a2e974385c3bebbc6d8ec2d8d807dab18eefaa38b857c",
+   "stem": "black-earth-works-series-4"
+  },
+  {
+   "dhash": "0f0d313131310511",
+   "source_sha256": "a73c6b534e2aa505b8e7c5c3511b3a998f18942576449f6c29c3712ae7cfd85d",
+   "stem": "arena-series-no1-early-1"
+  },
+  {
+   "dhash": "4347733333734f37",
+   "source_sha256": "bfa263f15f085f091e02b42838d677ba004532f234fea787721c75458b63f377",
+   "stem": "arena-1"
+  },
+  {
+   "dhash": "8249b69696698602",
+   "source_sha256": "a641fcb66dec0277fb4e25f1d7e50c6a7d2019b32f679dfc64e0577ba9cde53e",
+   "stem": "arena-2"
+  },
+  {
+   "dhash": "1d3e3f3b333f1f1f",
+   "source_sha256": "ab4ea1e60d9a51f1848366bc3a184f4883db96b45ee575d2180cd1c605d4a29c",
+   "stem": "arena-3"
+  },
+  {
+   "dhash": "cc0e1e0618c48cae",
+   "source_sha256": "f7cf6f3abfc78385c841bc86ebca7f7bddc59fca47c42c3e3b2c64a00488a7c7",
+   "stem": "black-earth-works-1"
+  },
+  {
+   "dhash": "ed8c37573a9626b7",
+   "source_sha256": "1bad9775154336ae22f022ebfc201e36638f1147b63f74233313db3605c6017e",
+   "stem": "black-earth-works-2"
+  },
+  {
+   "dhash": "0613bd29388be776",
+   "source_sha256": "3c3d473ff61dc0fb631b0a8ae158aed925d0c01e22065292647f0bcf1993e77e",
+   "stem": "black-earth-works-3"
+  },
+  {
+   "dhash": "001454060604082c",
+   "source_sha256": "fd624500f6a1815b416d746b14a0246ae3ca6bae745b43a6d71730562972e1d2",
+   "stem": "black-earth-works-4"
+  },
+  {
+   "dhash": "3236333333333030",
+   "source_sha256": "489a8357f9116d283098760255e757f5abc5ff3d5e606b51fc54fda16c30ecca",
+   "stem": "sculptures-structures-of-balance-1"
+  },
+  {
+   "dhash": "848585832c361301",
+   "source_sha256": "482c6ba3532076e65f64dd7f1ee92d37afe26ba802e0b6b371b3ede562e7b1e0",
+   "stem": "sculptures-structures-of-balance-2"
+  },
+  {
+   "dhash": "e4e3c3460606e036",
+   "source_sha256": "76cc873fae77798d1388ea8d3ac40535e4abc7460c83844e0a0c042cbe26aa93",
+   "stem": "sculptures-structures-of-balance-3"
+  },
+  {
+   "dhash": "181818181b1bb9b0",
+   "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+   "stem": "sculptures-structures-of-balance-4"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-11-29T16:21:42.363Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-11-29T16:21:42.363Z",
+  "licence_accepted_at": "2026-11-19T17:33:30.327Z",
+  "licence_version": "PA-GPIL-2026-11",
+  "permission_ref": "PA-PERM-a8fhh3shjbx",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The work does not have one prescribed orientation. It can be hung in any orientation, up, down, side. It does not have one fixed relationship or one authoritative reading. Its meaning changes through placement, proximity, separation, context and the viewer's encounter with it.",
+   "h_cm": 70.5,
+   "id": "wbm2ro3505r",
+   "images": [
+    {
+     "alt": "Configuration Series - Purple -Pink-Blue",
+     "aspect": 1.46701,
+     "derivatives": [
+      {
+       "file": "configuration-series-purple-pink-blue-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        409
+       ]
+      },
+      {
+       "file": "configuration-series-purple-pink-blue-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        818
+       ]
+      },
+      {
+       "file": "configuration-series-purple-pink-blue-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1363
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3380,
+      2304
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Configuration Series - Purple -Pink-Blue (Detail)",
+     "aspect": 1.52648,
+     "derivatives": [
+      {
+       "file": "configuration-series-purple-pink-blue-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        393
+       ]
+      },
+      {
+       "file": "configuration-series-purple-pink-blue-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1310
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2018,
+      1322
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration Series - Purple -Pink-Blue",
+     "aspect": 1.44157,
+     "derivatives": [
+      {
+       "file": "configuration-series-purple-pink-blue-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        416
+       ]
+      },
+      {
+       "file": "configuration-series-purple-pink-blue-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1387
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3121,
+      2165
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration - Black-grey-Pink",
+     "aspect": 0.70443,
+     "derivatives": [
+      {
+       "file": "configuration-series-purple-pink-blue-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        423,
+        600
+       ]
+      },
+      {
+       "file": "configuration-series-purple-pink-blue-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1409,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1623,
+      2304
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "configuration-series-purple-pink-blue",
+   "title": "Configuration Series - Purple -Pink-Blue",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The work does not have one prescribed orientation. It can be hung in any orientation, up, down, side. It does not have one fixed relationship or one authoritative reading. Its meaning changes through placement, proximity, separation, context and the viewer's encounter with it.",
+   "h_cm": 50,
+   "id": "wp4cotrbb8j",
+   "images": [
+    {
+     "alt": "Configuration  - Red-Blue",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "configuration-series-red-blue-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "configuration-series-red-blue-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        900
+       ]
+      },
+      {
+       "file": "configuration-series-red-blue-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4080,
+      3060
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Configuration  - Red-Blue",
+     "aspect": 1.36115,
+     "derivatives": [
+      {
+       "file": "configuration-series-red-blue-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        441
+       ]
+      },
+      {
+       "file": "configuration-series-red-blue-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1469
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2186,
+      1606
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration  - Red-Blue",
+     "aspect": 0.73468,
+     "derivatives": [
+      {
+       "file": "configuration-series-red-blue-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        441,
+        600
+       ]
+      },
+      {
+       "file": "configuration-series-red-blue-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1469,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1606,
+      2186
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration  - Red-Blue",
+     "aspect": 0.73468,
+     "derivatives": [
+      {
+       "file": "configuration-series-red-blue-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        441,
+        600
+       ]
+      },
+      {
+       "file": "configuration-series-red-blue-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1469,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1606,
+      2186
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic on Archive cotton paper.",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "configuration-series-red-blue",
+   "title": "Configuration Series -  Red-Blue",
+   "w_cm": 70.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "Lines, planes, boundaries and interruptions become gestures through which ideas of order, resistance, vulnerability, continuity and transformation are explored.",
+   "h_cm": 50,
+   "id": "wtnv76j1gn1",
+   "images": [
+    {
+     "alt": "Configuration  Blue - Orange",
+     "aspect": 1.46314,
+     "derivatives": [
+      {
+       "file": "configuration-blue-orange-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        410
+       ]
+      },
+      {
+       "file": "configuration-blue-orange-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        820
+       ]
+      },
+      {
+       "file": "configuration-blue-orange-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1367
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3295,
+      2252
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Configuration   Blue - Orange",
+     "aspect": 0.68325,
+     "derivatives": [
+      {
+       "file": "configuration-blue-orange-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        410,
+        600
+       ]
+      },
+      {
+       "file": "configuration-blue-orange-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1367,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2252,
+      3296
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration  Blue - Orange",
+     "aspect": 3.46266,
+     "derivatives": [
+      {
+       "file": "configuration-blue-orange-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        173
+       ]
+      },
+      {
+       "file": "configuration-blue-orange-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        578
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2133,
+      616
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic on Archive cotton paper.",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "configuration-blue-orange",
+   "title": "Configuration Blue-Orange",
+   "w_cm": 70.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The work does not have one prescribed orientation. It can be hung in any orientation, up, down, side. It does not have one fixed relationship or one authoritative reading. Its meaning changes through placement, proximity, separation, context and the viewer's encounter with it.\nEach panel 70.5x50 total size in main image 141 cm x 100cm.",
+   "h_cm": 70.5,
+   "id": "wvq4on1vmdx",
+   "images": [
+    {
+     "alt": "Configuration (Group example).",
+     "aspect": 0.71765,
+     "derivatives": [
+      {
+       "file": "configuration-group-example-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        431,
+        600
+       ]
+      },
+      {
+       "file": "configuration-group-example-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        861,
+        1200
+       ]
+      },
+      {
+       "file": "configuration-group-example-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1435,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2013,
+      2805
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Configuration Red-Blue (example up).",
+     "aspect": 0.73468,
+     "derivatives": [
+      {
+       "file": "configuration-group-example-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        441,
+        600
+       ]
+      },
+      {
+       "file": "configuration-group-example-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1469,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1606,
+      2186
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration Red- Blue (example down framed).",
+     "aspect": 0.71785,
+     "derivatives": [
+      {
+       "file": "configuration-group-example-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        431,
+        600
+       ]
+      },
+      {
+       "file": "configuration-group-example-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1436,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1987,
+      2768
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Configuration  Yellow- Mauve (example - detail).",
+     "aspect": 1.77083,
+     "derivatives": [
+      {
+       "file": "configuration-group-example-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        339
+       ]
+      },
+      {
+       "file": "configuration-group-example-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1129
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4080,
+      2304
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic on Archive cotton paper.",
+   "price_eur": null,
+   "price_on_request": true,
+   "slug": "configuration-group-example",
+   "title": "Configuration (Group example)",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The works exist as independent forms while remaining open to changing relationships with one another. Their arrangement is not prescribed, allowing space, proximity, separation and orientation to influence how they are encountered. Lines, planes, boundaries and interruptions become gestures through which ideas of order, resistance, vulnerability, continuity and transformation are explored.",
+   "h_cm": 160,
+   "id": "we102jooo0i",
+   "images": [
+    {
+     "alt": "Multi layered painting on archive cotton paper.",
+     "aspect": 1.36455,
+     "derivatives": [
+      {
+       "file": "forms-of-passage-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        440
+       ]
+      },
+      {
+       "file": "forms-of-passage-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        879
+       ]
+      },
+      {
+       "file": "forms-of-passage-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1466
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4080,
+      2990
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Studio view",
+     "aspect": 1.86465,
+     "derivatives": [
+      {
+       "file": "forms-of-passage-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        322
+       ]
+      },
+      {
+       "file": "forms-of-passage-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1073
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3761,
+      2017
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Two movements - Yellow -Black",
+     "aspect": 1.5434,
+     "derivatives": [
+      {
+       "file": "forms-of-passage-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        389
+       ]
+      },
+      {
+       "file": "forms-of-passage-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1296
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2738,
+      1774
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Examples",
+     "aspect": 2.01481,
+     "derivatives": [
+      {
+       "file": "forms-of-passage-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        298
+       ]
+      },
+      {
+       "file": "forms-of-passage-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        993
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4080,
+      2025
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "forms-of-passage",
+   "title": "Forms of Passage",
+   "w_cm": 225.8,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The work offers an invitation to look beyond the familiar boundaries of the self, to become more attentive to the presence of others and the interconnected nature of existence. It suggests the possibility of a less ego-centred way of being, in which personal identity is not diminished but understood as part of something larger. Rather than directing the viewer towards a particular conclusion, I hope to encourage a moment of recognition, stillness and openness — an opportunity to reconsider not only how we see the world, but how we participate in it.",
+   "h_cm": 81,
+   "id": "wv6763ja1ez",
+   "images": [
+    {
+     "alt": "The Conditions of Becoming",
+     "aspect": 1.61446,
+     "derivatives": [
+      {
+       "file": "becoming-series-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        372
+       ]
+      },
+      {
+       "file": "becoming-series-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        743
+       ]
+      },
+      {
+       "file": "becoming-series-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1239
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3371,
+      2088
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Becoming (Series). Between",
+     "aspect": 1.60293,
+     "derivatives": [
+      {
+       "file": "becoming-series-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        374
+       ]
+      },
+      {
+       "file": "becoming-series-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1248
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3496,
+      2181
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic",
+   "price_eur": 3200,
+   "price_on_request": false,
+   "slug": "becoming-series",
+   "title": "Becoming (Series)",
+   "w_cm": 122,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "A painting on linen with a deep stretcher, in which a glowing pink circular form rises from the lower edge into a field of deep blue. Applied through bold, expressionistic brushwork, the painting holds a sense of movement, emergence and inner luminosity. Along the edges, glimpses of layered underpainting reveal traces of colour and the accumulation of decisions over time. The work explores the relationship between light and darkness, presence and absence, and the shifting nature of emotional and internal states.\n2. Sculpture – Stack\nA precarious arrangement of rough stones, interrupted by sharply angled, geometric cuts and areas of vivid colour. The contrast between the irregularity of natural stone and the deliberate precision of the altered surfaces creates a tension between nature and imposed structure. Balanced delicately upon one another, the stones suggest instability, transformation and the fragile structures through which we construct meaning, identity and a sense of belonging.",
+   "h_cm": 152.4,
+   "id": "w4i2witgscw",
+   "images": [
+    {
+     "alt": "Rising Pink",
+     "aspect": 1.46305,
+     "derivatives": [
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        410
+       ]
+      },
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        820
+       ]
+      },
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1367
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3049,
+      2084
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Glow (series) - Rising Pink",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2216,
+      2216
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Glow (series)",
+     "aspect": 2.95858,
+     "derivatives": [
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        203
+       ]
+      },
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        676
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      676
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Stack - Stone, paint and steel.",
+     "aspect": 0.562,
+     "derivatives": [
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        337,
+        600
+       ]
+      },
+      {
+       "file": "painting-glow-and-sculpture-stack-studio-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1124,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2171,
+      3863
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Painting - Acrylic on Linen. Stack - Stone, steel and paint.",
+   "medium": "Acrylic - Stone, steel.",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "painting-glow-and-sculpture-stack-studio",
+   "title": "Painting - Glow and Sculpture stack (studio).",
+   "w_cm": 152.4,
+   "year": 2022
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 170,
+   "description": "Dimensions are variable.",
+   "h_cm": 170,
+   "id": "wrbrhg5ljmi",
+   "images": [
+    {
+     "alt": "Black Earth Works Series",
+     "aspect": 1.2987,
+     "derivatives": [
+      {
+       "file": "black-earth-works-series-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        462
+       ]
+      },
+      {
+       "file": "black-earth-works-series-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        924
+       ]
+      },
+      {
+       "file": "black-earth-works-series-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1540
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1540
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Black Earth Works Series",
+     "aspect": 1.50263,
+     "derivatives": [
+      {
+       "file": "black-earth-works-series-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        399
+       ]
+      },
+      {
+       "file": "black-earth-works-series-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1331
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1331
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Black Earth Works Series",
+     "aspect": 1.50263,
+     "derivatives": [
+      {
+       "file": "black-earth-works-series-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        399
+       ]
+      },
+      {
+       "file": "black-earth-works-series-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1331
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1331
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Black Earth Works Series",
+     "aspect": 1.33345,
+     "derivatives": [
+      {
+       "file": "black-earth-works-series-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "black-earth-works-series-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3727,
+      2795
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Corten Steel",
+   "medium": "Corten Steel",
+   "price_eur": null,
+   "price_on_request": true,
+   "slug": "black-earth-works-series",
+   "title": "Black Earth Works Series",
+   "w_cm": 170,
+   "year": 2015
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "Arena series. Small studies for Panel paintings.",
+   "h_cm": 17,
+   "id": "wt6dd6kc5zy",
+   "images": [
+    {
+     "alt": "Arena 1 (Early)",
+     "aspect": 0.88747,
+     "derivatives": [
+      {
+       "file": "arena-series-no1-early-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        532,
+        600
+       ]
+      },
+      {
+       "file": "arena-series-no1-early-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1065,
+        1200
+       ]
+      },
+      {
+       "file": "arena-series-no1-early-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1775,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1877,
+      2115
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic on Archive cotton paper.",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "arena-series-no1-early",
+   "title": "Arena Series -  No1 - Early",
+   "w_cm": 8,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": "The work does not have one prescribed orientation. It can be hung in any orientation, up, down, side. It does not have one fixed relationship or one authoritative reading. Its meaning changes through placement, proximity, separation, context and the viewer's encounter with it.",
+   "h_cm": 46,
+   "id": "wqye6fzot3z",
+   "images": [
+    {
+     "alt": "Arena - small works example.",
+     "aspect": 0.8789,
+     "derivatives": [
+      {
+       "file": "arena-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        527,
+        600
+       ]
+      },
+      {
+       "file": "arena-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1055,
+        1200
+       ]
+      },
+      {
+       "file": "arena-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1758,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1887,
+      2147
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Arena series",
+     "aspect": 2.77939,
+     "derivatives": [
+      {
+       "file": "arena-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        216
+       ]
+      },
+      {
+       "file": "arena-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        720
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4019,
+      1446
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Arena series",
+     "aspect": 3.48276,
+     "derivatives": [
+      {
+       "file": "arena-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        172
+       ]
+      },
+      {
+       "file": "arena-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        574
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3131,
+      899
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on Archive cotton paper.",
+   "medium": "Acrylic",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "arena",
+   "title": "Arena",
+   "w_cm": 41.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 48.8,
+   "description": "Sculpture – Line, Structure and Space\nA sculptural arrangement in which linear stainless-steel forms rise and loop through space, supported by a rectangular Corten steel base. The base acts as a grounding structure, its solid, weathered surface contrasting with the openness, fluidity and reflective quality of the lines above. The forms carry an echo of drawn gesture, translating the language of painting into three-dimensional space, where a line becomes physical, occupies space and establishes its own relationship with gravity, balance and the viewer.\n\nThe looping structures suggest movement, continuity and the uncertain boundaries between intention and instinct. Their openness allows space to become an active part of the work, with the surrounding environment, light and viewer continually altering the experience of the sculpture. The contrast between the grounded industrial base and the seemingly free movement of the stainless-steel forms reflects an ongoing interest in the tension between structure and freedom, control and surrender, the constructed self and the possibility of transformation.",
+   "h_cm": 170,
+   "id": "wytl4uxgwev",
+   "images": [
+    {
+     "alt": "Corten steel base - Stainless steel top.",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "black-earth-works-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "black-earth-works-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        900
+       ]
+      },
+      {
+       "file": "black-earth-works-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      2250
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Solid Oak base - Stainless steel top.",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "black-earth-works-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "black-earth-works-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1650,
+      2200
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Corten steel base - Stainless steel top. Side view",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "black-earth-works-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "black-earth-works-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1875,
+      2500
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Corten steel Painted sculpture.",
+     "aspect": 0.8355,
+     "derivatives": [
+      {
+       "file": "black-earth-works-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        501,
+        600
+       ]
+      },
+      {
+       "file": "black-earth-works-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1671,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1671,
+      2000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Corten Steel and Stainless Steel",
+   "medium": "Corten Steel and Stainless Steel",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "black-earth-works",
+   "title": "Black Earth Works",
+   "w_cm": 185,
+   "year": 2005
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 22.4,
+   "description": "Sculpture – Structures of Balance\nThese sculptural works bring together natural stone, Corten steel, bone and horn, exploring the tension between organic forms and the structures we impose upon the world. Rough, irregular surfaces meet sharply cut geometric planes, with occasional fields of vivid colour interrupting the natural material. The works occupy a space between the instinctive and the constructed, the ancient and the contemporary, the enduring and the fragile.\n\nArrangements of stone appear precariously balanced, suggesting structures that are simultaneously held together and on the verge of collapse. They evoke the fragile systems through which we construct identity, establish boundaries and seek a sense of stability within a constantly shifting world. The introduction of bone and horn brings an additional sense of the bodily, the ancestral and the remnants of lived experience, while Corten steel introduces associations of permanence, industrial structure and the passage of time.",
+   "h_cm": 150,
+   "id": "w1ql44bz8o9",
+   "images": [
+    {
+     "alt": "Stack - Stone, Steel, Paint.",
+     "aspect": 0.59678,
+     "derivatives": [
+      {
+       "file": "sculptures-structures-of-balance-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        358,
+        600
+       ]
+      },
+      {
+       "file": "sculptures-structures-of-balance-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        716,
+        1200
+       ]
+      },
+      {
+       "file": "sculptures-structures-of-balance-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1194,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2078,
+      3482
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Stack. Bone and Horn line.",
+     "aspect": 0.77278,
+     "derivatives": [
+      {
+       "file": "sculptures-structures-of-balance-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        464,
+        600
+       ]
+      },
+      {
+       "file": "sculptures-structures-of-balance-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1546,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1840,
+      2381
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Stack - Bone line",
+     "aspect": 0.547,
+     "derivatives": [
+      {
+       "file": "sculptures-structures-of-balance-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        328,
+        600
+       ]
+      },
+      {
+       "file": "sculptures-structures-of-balance-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1094,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1094,
+      2000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Stack- Stone, Steel, Paint.",
+     "aspect": 0.562,
+     "derivatives": [
+      {
+       "file": "sculptures-structures-of-balance-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        337,
+        600
+       ]
+      },
+      {
+       "file": "sculptures-structures-of-balance-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1124,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2171,
+      3863
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Stone-Steel-Bone-Horn",
+   "medium": "Stone-Steel-Bone-Horn",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "sculptures-structures-of-balance",
+   "title": "Sculptures - Structures of Balance",
+   "w_cm": 20,
+   "year": null
+  }
+ ]
+}

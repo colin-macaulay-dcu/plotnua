@@ -26923,6 +26923,2951 @@
       "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
       "subject": "artwork",
       "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/portrait-600.webp",
+      "bytes": 11332,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        339,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c7b91a0277f18e4c9ee593ba7831afa20da297b43f091e75f2087067920916a8",
+      "source_sha256": "06a0841e3cdec44c8fb8b16b7d6634cbc88465b2c02a5dec66840940baa234b4",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-1-600.webp",
+      "bytes": 15348,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        409
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ed2eb3ac69cebf5d95aed38c3983ebf5cffbcc53c36cf8754a271d6b252badbf",
+      "source_sha256": "fd9c95754f04420c82d8e5193d7b80098b32e6246a8870de0c9b1e4becd17791",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-1-1200.webp",
+      "bytes": 34936,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        818
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "64b8980cb4e0ea5210f5104412482b5c4a3142a605ae127fe44c6284fa9fa188",
+      "source_sha256": "fd9c95754f04420c82d8e5193d7b80098b32e6246a8870de0c9b1e4becd17791",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-1-2000.webp",
+      "bytes": 68254,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1363
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1a6fc13dd447d2956e0bd2c3bc6b0a0f28454ee0af0268672c53243c301e0fae",
+      "source_sha256": "fd9c95754f04420c82d8e5193d7b80098b32e6246a8870de0c9b1e4becd17791",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-2-600.webp",
+      "bytes": 11614,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        393
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b6c6ecbcc55ccdfd35296b2416a5b533135dc9360cce081bde74e9ee2a960d41",
+      "source_sha256": "102cfb6cb812d4308a7eb5defb84bafaf2bca2d2a491e5f7262c68b00e9b9d40",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-2-2000.webp",
+      "bytes": 58036,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1310
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0314d9314e8686a72c345d980a1c8234ec3299c6aa78bf94af50793acae9368c",
+      "source_sha256": "102cfb6cb812d4308a7eb5defb84bafaf2bca2d2a491e5f7262c68b00e9b9d40",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-3-600.webp",
+      "bytes": 20664,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        416
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "74d84237530a2e4ea7090a4403e255db77c7a2d4170e7e7473b91452400230ec",
+      "source_sha256": "fe999bea169995067323c5239413ced880a22c11ddf5186878fff3cffc191bb9",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-3-2000.webp",
+      "bytes": 123112,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1387
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "20addfc21054a2947937844e9b97179ad8eb8e6628c7debe9d305b6486e1b2dd",
+      "source_sha256": "fe999bea169995067323c5239413ced880a22c11ddf5186878fff3cffc191bb9",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-4-600.webp",
+      "bytes": 12602,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        423,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9b64f9ebb7eff8e7fab03d2b8938a03631ebd4aba06573cffc1c0fea859408f5",
+      "source_sha256": "f0892c6692255a1d82121fd4638c155285008f7ae220b24f0047ba080d97f64f",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-purple-pink-blue-4-2000.webp",
+      "bytes": 58324,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1409,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6048a9532aee514646e908678bb526742e9698e989fd6cd6c7b7c268faccbe99",
+      "source_sha256": "f0892c6692255a1d82121fd4638c155285008f7ae220b24f0047ba080d97f64f",
+      "subject": "artwork",
+      "work_slug": "configuration-series-purple-pink-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-1-600.webp",
+      "bytes": 17304,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8d15e998e24da854149bd2328d051db5b6c9cc9c81104f0d9fa9bf2dfe544e9d",
+      "source_sha256": "3c3a1555b06e18a3aeca4d6c327b108d10569b706aa6796d80be9c6b0dd91ff5",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-1-1200.webp",
+      "bytes": 45948,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        900
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e5c45d7be67355a1178b40fab70395daf80c6b643501ff78b2d962c29c6c0f68",
+      "source_sha256": "3c3a1555b06e18a3aeca4d6c327b108d10569b706aa6796d80be9c6b0dd91ff5",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-1-2000.webp",
+      "bytes": 113792,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "548aacf52d0383dde5962e649f075f06ba515b146e21b903ec211bbcfbaaea7d",
+      "source_sha256": "3c3a1555b06e18a3aeca4d6c327b108d10569b706aa6796d80be9c6b0dd91ff5",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-2-600.webp",
+      "bytes": 15824,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        441
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "45fd1cbf79a943e3c5267ca775d40ecd97b4ebf620fc1482008819c9e7beaf73",
+      "source_sha256": "7c1cd99f6c6d62c8995fbd0dffc9b1155e923121814f7c4fe932e5a853710794",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-2-2000.webp",
+      "bytes": 87168,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1469
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b1e395cdf4d6d2fde2e8481542a581ca5a75dfd9e8f866078f791187695c603e",
+      "source_sha256": "7c1cd99f6c6d62c8995fbd0dffc9b1155e923121814f7c4fe932e5a853710794",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-3-600.webp",
+      "bytes": 15156,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        441,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b6bc0d92c95bce7947bcd34456097a6abf7edae86e3f052f1f2ceaa3ce161edf",
+      "source_sha256": "a3f4ba06a53deaa76bfb56849822036b6640ca8a84ca581f74d929edf720e4f5",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-3-2000.webp",
+      "bytes": 83824,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1469,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "78c42549175cde22b3cba4ba419b7ca3b7428b857beca1f77f8af7ab79d53396",
+      "source_sha256": "a3f4ba06a53deaa76bfb56849822036b6640ca8a84ca581f74d929edf720e4f5",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-4-600.webp",
+      "bytes": 15234,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        441,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6f213297e4b3f155c140fd0270bce704055b329072d29173ae0021aa2af8307b",
+      "source_sha256": "325f1b49470762dd3a7be579e5ff4e08f9136adc17252eb51dbb7184bf2c22b9",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-series-red-blue-4-2000.webp",
+      "bytes": 84418,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1469,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "98b53bb819a5acb09fac92a99ce915035de497d18d6e6385c50dba6d4462f82e",
+      "source_sha256": "325f1b49470762dd3a7be579e5ff4e08f9136adc17252eb51dbb7184bf2c22b9",
+      "subject": "artwork",
+      "work_slug": "configuration-series-red-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-1-600.webp",
+      "bytes": 15858,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        410
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cb446da402ff1038092257aa9d17f02e9b5f4f42c688dff9deab040df35a108f",
+      "source_sha256": "d0689de558fa8bb084075b6d3a000361c48d46c524d59fdda8019b9ea17bcbf5",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-1-1200.webp",
+      "bytes": 41910,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        820
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "949e13d24dad053982dacd4c936299b39e9958952fe22f040e2ceed9d02c85c0",
+      "source_sha256": "d0689de558fa8bb084075b6d3a000361c48d46c524d59fdda8019b9ea17bcbf5",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-1-2000.webp",
+      "bytes": 91836,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1367
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5fc06bad3647acddf3c5b7be9603500cf29ac3938e4110a3b68d6237c64c1899",
+      "source_sha256": "d0689de558fa8bb084075b6d3a000361c48d46c524d59fdda8019b9ea17bcbf5",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-2-600.webp",
+      "bytes": 15822,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        410,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "83eca88c5fa71e66258b72d2e8c56843544b6d43692adbd1780bdf1443183e42",
+      "source_sha256": "e39065c3c41c6e8ee198a7d73e4ff6223845f5f3a71f9f617965990cdbd660c1",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-2-2000.webp",
+      "bytes": 86716,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1367,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0b4e35811b2ed481877721762e9b968c0fa2b6f3d6fed095d6794d3f620dfb2f",
+      "source_sha256": "e39065c3c41c6e8ee198a7d73e4ff6223845f5f3a71f9f617965990cdbd660c1",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-3-600.webp",
+      "bytes": 5394,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        173
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "47d2f31fafa99b5538b8e47a0103063bff05efae0fe255903b78e72404d92070",
+      "source_sha256": "3ca6fd94ac84266e09582c76e28228c743e1e5f2c9e17cda0dc1a4ab94772ec9",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-blue-orange-3-2000.webp",
+      "bytes": 36060,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        578
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "780bff615a6a8297288b983d61e445a3923e2115a77def756fcabcc6c6d922fb",
+      "source_sha256": "3ca6fd94ac84266e09582c76e28228c743e1e5f2c9e17cda0dc1a4ab94772ec9",
+      "subject": "artwork",
+      "work_slug": "configuration-blue-orange"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-1-600.webp",
+      "bytes": 23630,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        431,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4070fa3bf0a9f9b65df2b911ba73175f60c3b1e297832fba898e55821e461996",
+      "source_sha256": "00b1986d9655e5eb951d7e15d74e7b5f640c2e2af822eabd2c2b0d9cc33fa216",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-1-1200.webp",
+      "bytes": 52092,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        861,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6313cb85f8cbe58a5c9f63fcaa94fe327784db5b41b417536236df5c27e649d9",
+      "source_sha256": "00b1986d9655e5eb951d7e15d74e7b5f640c2e2af822eabd2c2b0d9cc33fa216",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-1-2000.webp",
+      "bytes": 99548,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1435,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dafc63617656dd9b6e519b75003296582c4c06a217497cfb966e09683ee8a411",
+      "source_sha256": "00b1986d9655e5eb951d7e15d74e7b5f640c2e2af822eabd2c2b0d9cc33fa216",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-2-600.webp",
+      "bytes": 15050,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        441,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b04062bd906d58f48d3a673080ba985b868f527052745a24f34b8bf5de26713a",
+      "source_sha256": "ac19f6879b999208125a4c76e9ce38d2c5ef5bdec572f1ab334ef498bd013563",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-2-2000.webp",
+      "bytes": 87208,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1469,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5a1d34b61949dbb203ad75a789c88fd64df6342fc1827e64918a77997cee06ef",
+      "source_sha256": "ac19f6879b999208125a4c76e9ce38d2c5ef5bdec572f1ab334ef498bd013563",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-3-600.webp",
+      "bytes": 24082,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        431,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "25efd070ff67390d350e890354d5ec4ec35a95b13e9d940b53deb7b33b2a4529",
+      "source_sha256": "a4f5ecbdbebdd7da89a6b8997a0da37b4404f9a9ed1623b66c59c997b935b612",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-3-2000.webp",
+      "bytes": 199368,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1436,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a40a5487289599c680bff57fca65a638473e70423670fd914b261315d754c1ae",
+      "source_sha256": "a4f5ecbdbebdd7da89a6b8997a0da37b4404f9a9ed1623b66c59c997b935b612",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-4-600.webp",
+      "bytes": 13950,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        339
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "960e437661a8f4181f792bf4f6fd57dc3b15c5a4e3384728af95c9c9cce179e3",
+      "source_sha256": "8320873321374af575c23216245963edc248cde0ece2f82d2d2cec0b6eb753a6",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/configuration-group-example-4-2000.webp",
+      "bytes": 67624,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1129
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "513b41155946325b24f7c14c86d2bb0820669eeec6cc834c6118c666dffc1282",
+      "source_sha256": "8320873321374af575c23216245963edc248cde0ece2f82d2d2cec0b6eb753a6",
+      "subject": "artwork",
+      "work_slug": "configuration-group-example"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-1-600.webp",
+      "bytes": 48608,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        440
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c6aebbe6413db1019fc06631ab34fc13aaee7b697453aea4e78b751a7bc69eb0",
+      "source_sha256": "f004507ae24f23c428ea2175ce547073527b5850f0f4d2301982ffdee5633bc4",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-1-1200.webp",
+      "bytes": 150334,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        879
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6ef1018f7c72460a3b08244f0dcc5f79f3cc97e0c33daeb58f4b8673164a5ca9",
+      "source_sha256": "f004507ae24f23c428ea2175ce547073527b5850f0f4d2301982ffdee5633bc4",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-1-2000.webp",
+      "bytes": 313356,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1466
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4f10ffa753a14588e1c12252d312cf2e720578fcd130deba8216e86f615970f3",
+      "source_sha256": "f004507ae24f23c428ea2175ce547073527b5850f0f4d2301982ffdee5633bc4",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-2-600.webp",
+      "bytes": 29830,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        322
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f55b932422bd329e86cf070a5425c5dae37562f3a463194fbb6d87470d33dc45",
+      "source_sha256": "d01eb573b1d6d88798d271bc1df52d0ff0c64669aa9ca609f0311fc6d7d168ce",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-2-2000.webp",
+      "bytes": 212242,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1073
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c1b466ff42c7d19a76ec753de98976a9ef99300b3ea390c8ae5953df2f561d92",
+      "source_sha256": "d01eb573b1d6d88798d271bc1df52d0ff0c64669aa9ca609f0311fc6d7d168ce",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-3-600.webp",
+      "bytes": 46160,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        389
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bf5759769df51feb28ebde0c23134de4d60d7e9c3631cac42f2c8894fd568db6",
+      "source_sha256": "c7a5c29d7b54b9734aa3ec840eef273518ca072b1236c3cf45c91d8b3c203588",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-3-2000.webp",
+      "bytes": 474486,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1296
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "463de3b54a67905a745c3f0952da777c41432f2b4de2e5fbea214eaa617dc5be",
+      "source_sha256": "c7a5c29d7b54b9734aa3ec840eef273518ca072b1236c3cf45c91d8b3c203588",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-4-600.webp",
+      "bytes": 22546,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        298
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "614bb5dd00f1a6db87e246f8aa32a39beb3ebbbad71dce40ef11266f4817800c",
+      "source_sha256": "e6d1a7399f569abdfdeba5ba949adc9b42fb07fdfbe1918fb0205edd680eb9e0",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/forms-of-passage-4-2000.webp",
+      "bytes": 172828,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        993
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d033dce70780f9fbed510d716be7928129e1b08fc215445f873bdd710d2e3231",
+      "source_sha256": "e6d1a7399f569abdfdeba5ba949adc9b42fb07fdfbe1918fb0205edd680eb9e0",
+      "subject": "artwork",
+      "work_slug": "forms-of-passage"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/becoming-series-1-600.webp",
+      "bytes": 45650,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        372
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "037cc74f653eacdd37757b3b50c25d33afee544ec233a81b4670496dd088075c",
+      "source_sha256": "e66a61f5ab96264a1f8dd5ddd724166cb0baef3ecfe2d271725a9fc3d29bb5e5",
+      "subject": "artwork",
+      "work_slug": "becoming-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/becoming-series-1-1200.webp",
+      "bytes": 152762,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        743
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "20ce9f0e786254293b603d314b61403ecb8b8b1cbe325eeadaba5e9b0e445a96",
+      "source_sha256": "e66a61f5ab96264a1f8dd5ddd724166cb0baef3ecfe2d271725a9fc3d29bb5e5",
+      "subject": "artwork",
+      "work_slug": "becoming-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/becoming-series-1-2000.webp",
+      "bytes": 340946,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1239
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a9e52bf9b5409faed7afc4a6356c03641a9d5b0c07fb00899396b83bda191ff4",
+      "source_sha256": "e66a61f5ab96264a1f8dd5ddd724166cb0baef3ecfe2d271725a9fc3d29bb5e5",
+      "subject": "artwork",
+      "work_slug": "becoming-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/becoming-series-2-600.webp",
+      "bytes": 45252,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        374
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9bc9516b762b3cca262e13d6e14d40612393672f420048121e79c18ed37fd37a",
+      "source_sha256": "5f8ceb93060497566158ef2a188c099849786b5f67ef286a14e3a05b1e915a11",
+      "subject": "artwork",
+      "work_slug": "becoming-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/becoming-series-2-2000.webp",
+      "bytes": 352020,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1248
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "44a5326dedf2ddf48e513ecadef67d079c55a879b84660e69362481b3a32665e",
+      "source_sha256": "5f8ceb93060497566158ef2a188c099849786b5f67ef286a14e3a05b1e915a11",
+      "subject": "artwork",
+      "work_slug": "becoming-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-1-600.webp",
+      "bytes": 13122,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        410
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "145a1308c57a9f5e3e4c5eb2a282c88b2eb195aa2d365abba86028163cc25c91",
+      "source_sha256": "b3e6253592e652e680618f0d3fb5e8e843f9202cea6d61052db57735344b39d6",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-1-1200.webp",
+      "bytes": 49010,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        820
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e067bb68eb81a49fb62ea859857e1c130ccc8f33e991e1991e0dc944c5512cbd",
+      "source_sha256": "b3e6253592e652e680618f0d3fb5e8e843f9202cea6d61052db57735344b39d6",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-1-2000.webp",
+      "bytes": 147878,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1367
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ce0bfd427c60df0d6ebc124169ae2c33b2f31d98d3e915c032f4f0e7cec05fe2",
+      "source_sha256": "b3e6253592e652e680618f0d3fb5e8e843f9202cea6d61052db57735344b39d6",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-2-600.webp",
+      "bytes": 58510,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3a5e0f95c6ac5773824d2099b8161fb47156deb290cafaa06c86715f6300f373",
+      "source_sha256": "022f8a82025678bbc701ee56f47e66b69a9455d9044e7e0aeb1ae470020ab27a",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-2-2000.webp",
+      "bytes": 663370,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "353e2b4bd10cecb03b69cf330bd803a9d819336c587c7c631e7c257a4a39fedc",
+      "source_sha256": "022f8a82025678bbc701ee56f47e66b69a9455d9044e7e0aeb1ae470020ab27a",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-3-600.webp",
+      "bytes": 21408,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        203
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6ed86bcf608b9d2cfbaeeab525bf2139ff4e37ee402c73cf7d4cafc2495399d3",
+      "source_sha256": "1c9399d6c8a406b857fc3e6a949cbc5eb92a983c83f8d18d463fc8a2cc8736b2",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-3-2000.webp",
+      "bytes": 228470,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        676
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fa389f078fb296726593de2839257bfe6345ca3b9d3eeaecadddadc3dc80a81a",
+      "source_sha256": "1c9399d6c8a406b857fc3e6a949cbc5eb92a983c83f8d18d463fc8a2cc8736b2",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-4-600.webp",
+      "bytes": 9776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        337,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "00a3cd60e3544ec2aab43bb753ad445cc7348478c480a0ccc1a17f0a622f322c",
+      "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/painting-glow-and-sculpture-stack-studio-4-2000.webp",
+      "bytes": 89230,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1124,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fc3c2a8b034e8b06789e7df0d40fc466e11f05cee64b1a650baf96aa0cd31186",
+      "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+      "subject": "artwork",
+      "work_slug": "painting-glow-and-sculpture-stack-studio"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-1-600.webp",
+      "bytes": 28148,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        462
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "320ea8f4258b86ab888cb4562ee872b947b978bb4b14ca1ae135476d6f002b18",
+      "source_sha256": "80c88f152e9c120fb859f3932e708e8762c5086dbf8e08f41b4e35d882211947",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-1-1200.webp",
+      "bytes": 64490,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        924
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f45dbdc7ba08f3aba4bf2f8652102c91e3cfee8494b252ab3e3346d5780ce84e",
+      "source_sha256": "80c88f152e9c120fb859f3932e708e8762c5086dbf8e08f41b4e35d882211947",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-1-2000.webp",
+      "bytes": 122256,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1540
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "740e3d79d0eaa54e80da3ea4c92083854e8a5008db80ba352d008b548d806f72",
+      "source_sha256": "80c88f152e9c120fb859f3932e708e8762c5086dbf8e08f41b4e35d882211947",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-2-600.webp",
+      "bytes": 39954,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        399
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a44964495e977df14e97eb809d79c6082f27784b5c163e86f413f0252b107bf6",
+      "source_sha256": "8a8f50df02ad79492550b6f0eb79165199878ad0735bd1fe3e26fddb20055944",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-2-2000.webp",
+      "bytes": 167274,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1331
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "39a628be85df66183b856162c8462e315813ac02fa43bd0c271046a80c8025e9",
+      "source_sha256": "8a8f50df02ad79492550b6f0eb79165199878ad0735bd1fe3e26fddb20055944",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-3-600.webp",
+      "bytes": 31526,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        399
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4eaf99f83672c16b1ee42b8767203cefce2cc7a389871da5abdbd543928d7ae4",
+      "source_sha256": "a65fd616da708e7b713d94d43fd9476525df412eb93cc9626093c460518bbd2b",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-3-2000.webp",
+      "bytes": 133192,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1331
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aa6f89da78acb08745fd29b249819d68ac63f1ada697a9cb1abd491f9405f561",
+      "source_sha256": "a65fd616da708e7b713d94d43fd9476525df412eb93cc9626093c460518bbd2b",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-4-600.webp",
+      "bytes": 123912,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "91583c8e740735baad32da8ca64684b042d576eb35fb4f577134d337620d14bc",
+      "source_sha256": "24b3f5d870fca28b508a2e974385c3bebbc6d8ec2d8d807dab18eefaa38b857c",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-series-4-2000.webp",
+      "bytes": 793946,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d9f42be754c1e5a056bc43fd5813ba93a1a267520fbccef6a9a911eed677ae58",
+      "source_sha256": "24b3f5d870fca28b508a2e974385c3bebbc6d8ec2d8d807dab18eefaa38b857c",
+      "subject": "artwork",
+      "work_slug": "black-earth-works-series"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-series-no1-early-1-600.webp",
+      "bytes": 12974,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        532,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5d7093656132b8d43d69e6bcce1b1f3824199bcceb46c41b88333fa15cd00958",
+      "source_sha256": "a73c6b534e2aa505b8e7c5c3511b3a998f18942576449f6c29c3712ae7cfd85d",
+      "subject": "artwork",
+      "work_slug": "arena-series-no1-early"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-series-no1-early-1-1200.webp",
+      "bytes": 52332,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1065,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a370be29e31406214a277fea50072c1f862435447bb0e2b4b2b7de71e07431a4",
+      "source_sha256": "a73c6b534e2aa505b8e7c5c3511b3a998f18942576449f6c29c3712ae7cfd85d",
+      "subject": "artwork",
+      "work_slug": "arena-series-no1-early"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-series-no1-early-1-2000.webp",
+      "bytes": 124144,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1775,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d9bc08ba0c469b5aa5c7f3876e60e68b7e1038475446b8306e8d142df1adbfa0",
+      "source_sha256": "a73c6b534e2aa505b8e7c5c3511b3a998f18942576449f6c29c3712ae7cfd85d",
+      "subject": "artwork",
+      "work_slug": "arena-series-no1-early"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-1-600.webp",
+      "bytes": 15826,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        527,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "11fdf38d8b2fe296080b2fa2c62f2cb742e12cecd330ef7ffd3ff1cb2fb8c281",
+      "source_sha256": "bfa263f15f085f091e02b42838d677ba004532f234fea787721c75458b63f377",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-1-1200.webp",
+      "bytes": 62216,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1055,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2d76187769a195e2a5a6f0a177a646f9d3ed8f74058ae8cd928c5fd8630fd267",
+      "source_sha256": "bfa263f15f085f091e02b42838d677ba004532f234fea787721c75458b63f377",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-1-2000.webp",
+      "bytes": 137256,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1758,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "272e48ee8e8c1775eb8a8e4567829780a31b6eb99304abd9ceecd2a6d2d9f04e",
+      "source_sha256": "bfa263f15f085f091e02b42838d677ba004532f234fea787721c75458b63f377",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-2-600.webp",
+      "bytes": 9930,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        216
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ed03d2ca7ccbc6abf4eadec4fd109c02c1d8011dd8d76f7084ddf288f7862ff0",
+      "source_sha256": "a641fcb66dec0277fb4e25f1d7e50c6a7d2019b32f679dfc64e0577ba9cde53e",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-2-2000.webp",
+      "bytes": 107304,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        720
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6dc5667efb0b002c8d63a0493be064622e46aaf3cef7857cb1f28cafde8da980",
+      "source_sha256": "a641fcb66dec0277fb4e25f1d7e50c6a7d2019b32f679dfc64e0577ba9cde53e",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-3-600.webp",
+      "bytes": 11610,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        172
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5d864c0f4fa5357a286e63391fa4bde275b5e18cfb96d2e77d1c7a7f7bae8acb",
+      "source_sha256": "ab4ea1e60d9a51f1848366bc3a184f4883db96b45ee575d2180cd1c605d4a29c",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/arena-3-2000.webp",
+      "bytes": 92060,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        574
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b7685ba44b74a8546e2a8d4e6e6fe284c41917354ce4e073361ff6705dfb7d00",
+      "source_sha256": "ab4ea1e60d9a51f1848366bc3a184f4883db96b45ee575d2180cd1c605d4a29c",
+      "subject": "artwork",
+      "work_slug": "arena"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-1-600.webp",
+      "bytes": 71634,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9bfdca668f340bd98a4bb8b71c922ca0d79dde05dbb200ac55fa302044a980a1",
+      "source_sha256": "f7cf6f3abfc78385c841bc86ebca7f7bddc59fca47c42c3e3b2c64a00488a7c7",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-1-1200.webp",
+      "bytes": 173508,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        900
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "173b41efe41e481cccb964d40601bad496b0afedc936def238e98e6794a450c6",
+      "source_sha256": "f7cf6f3abfc78385c841bc86ebca7f7bddc59fca47c42c3e3b2c64a00488a7c7",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-1-2000.webp",
+      "bytes": 317610,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0eee70084a3cf50c5e2565dc5c3a224869f1aca5e6a35d9300779fb34cdba63a",
+      "source_sha256": "f7cf6f3abfc78385c841bc86ebca7f7bddc59fca47c42c3e3b2c64a00488a7c7",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-2-600.webp",
+      "bytes": 64582,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "62627532f725e2515b90b3d1cda6a990f849c48979e3fc6569e3535f3d64aa72",
+      "source_sha256": "1bad9775154336ae22f022ebfc201e36638f1147b63f74233313db3605c6017e",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-2-2000.webp",
+      "bytes": 265378,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5e88ceb64221fb4f0341e4d6253d21ba83e037a91eceaef968c9d56c24449a6f",
+      "source_sha256": "1bad9775154336ae22f022ebfc201e36638f1147b63f74233313db3605c6017e",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-3-600.webp",
+      "bytes": 45474,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c26e8fc2c83380240db5fd256d86a5501149e74f8d35a78e0b1451bf1d95db66",
+      "source_sha256": "3c3d473ff61dc0fb631b0a8ae158aed925d0c01e22065292647f0bcf1993e77e",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-3-2000.webp",
+      "bytes": 201516,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ab0a61902821dd5b9d1989a42a29b9d227a3763a26968e6289edd9eca92cd83e",
+      "source_sha256": "3c3d473ff61dc0fb631b0a8ae158aed925d0c01e22065292647f0bcf1993e77e",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-4-600.webp",
+      "bytes": 31010,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        501,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f16e0e638ddcaeb95006083261cd3a242440e6f8b5fc10ceeee585f2000ac2d0",
+      "source_sha256": "fd624500f6a1815b416d746b14a0246ae3ca6bae745b43a6d71730562972e1d2",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/black-earth-works-4-2000.webp",
+      "bytes": 124232,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1671,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "04885c4a4f291fa2d0a2a8c679f2d78cada5c09a21fc3f36863b8ba3f3963b8e",
+      "source_sha256": "fd624500f6a1815b416d746b14a0246ae3ca6bae745b43a6d71730562972e1d2",
+      "subject": "artwork",
+      "work_slug": "black-earth-works"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-1-600.webp",
+      "bytes": 10528,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        358,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3ed7ca77c8ee4307e9a23b567704b1f1a7d4546cc42cd3b6db11ec59babbb8e6",
+      "source_sha256": "489a8357f9116d283098760255e757f5abc5ff3d5e606b51fc54fda16c30ecca",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-1-1200.webp",
+      "bytes": 37822,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        716,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3fae992eed5e3e744ef41114398576e878fcc570fea84c449a3353bd386a63b3",
+      "source_sha256": "489a8357f9116d283098760255e757f5abc5ff3d5e606b51fc54fda16c30ecca",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-1-2000.webp",
+      "bytes": 93642,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1194,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "edc7f0cb4411e7581a3c4165de1b8196d7fddf14ccfd1c05f1c00da718ea0a6f",
+      "source_sha256": "489a8357f9116d283098760255e757f5abc5ff3d5e606b51fc54fda16c30ecca",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-2-600.webp",
+      "bytes": 14060,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        464,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "29f027ec2ea0a97e963ed0519a5e7a3d87bbc6a97a179a3b6e420e1a8dac7b28",
+      "source_sha256": "482c6ba3532076e65f64dd7f1ee92d37afe26ba802e0b6b371b3ede562e7b1e0",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-2-2000.webp",
+      "bytes": 72542,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1546,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ff596ae471ac37baa4f5ff9642e600f01321f0812ae1ec4829646c2538cb9366",
+      "source_sha256": "482c6ba3532076e65f64dd7f1ee92d37afe26ba802e0b6b371b3ede562e7b1e0",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-3-600.webp",
+      "bytes": 4390,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        328,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8d9d5f25ed43430dcf046a79ec9ee485e124164097ac058458118db6e5b897e1",
+      "source_sha256": "76cc873fae77798d1388ea8d3ac40535e4abc7460c83844e0a0c042cbe26aa93",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-3-2000.webp",
+      "bytes": 24850,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1094,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7eea7b07e736267067ccdeef96ca7eb2effc0fc22711168c50c19f01d77794dd",
+      "source_sha256": "76cc873fae77798d1388ea8d3ac40535e4abc7460c83844e0a0c042cbe26aa93",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-4-600.webp",
+      "bytes": 9776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        337,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "00a3cd60e3544ec2aab43bb753ad445cc7348478c480a0ccc1a17f0a622f322c",
+      "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "david-king",
+      "asset": "plotart/artists/david-king/img/sculptures-structures-of-balance-4-2000.webp",
+      "bytes": 89230,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a8fhh3shjbx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1124,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fc3c2a8b034e8b06789e7df0d40fc466e11f05cee64b1a650baf96aa0cd31186",
+      "source_sha256": "8821e92dd25affe19b386cd77b8ccd9fa332884d3dda8ab746bb376a3fa7c62c",
+      "subject": "artwork",
+      "work_slug": "sculptures-structures-of-balance"
     }
   ],
   "legacy_undeclared": [
