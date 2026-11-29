@@ -172,13 +172,14 @@
       <section class="st-card"><h2>Enquiries</h2><p class="st-muted">Buyer enquiries go straight to the artist (Reply-To the buyer). This is the record of founding-period enquiries.</p>
         <div id="enq"><p class="st-muted">Loading…</p></div></section>
       <section class="st-card"><h2>Artists</h2><div class="st-scroll"><table class="st-table"><thead><tr><th>Artist</th><th>Status</th><th>Agreement</th><th>Works</th><th>To do</th><th></th></tr></thead><tbody>
-        ${o.artists.map(a => `<tr><td><b style="color:var(--ivory)">${E(a.display_name)}</b>${TB(a.id)}${a.founding ? ' <span class="pa-gcard-badge" style="display:inline-block">Founding</span>' : a.programme === 'gallery_artist' ? ' <span class="pa-gcard-badge" style="display:inline-block">Gallery Artist</span>' : ''}<br><span class="st-muted">${E(a.email)}${a.application_ref ? ' · ' + E(a.application_ref) : ''}</span>
+        ${o.artists.map(a => `<tr><td><b style="color:var(--ivory)">${E(a.display_name)}</b>${TB(a.id)}<span class="st-gm-sum" data-gmsum="${a.id}"></span>${a.founding ? ' <span class="pa-gcard-badge" style="display:inline-block">Founding</span>' : a.programme === 'gallery_artist' ? ' <span class="pa-gcard-badge" style="display:inline-block">Gallery Artist</span>' : ''}<br><span class="st-muted">${E(a.email)}${a.application_ref ? ' · ' + E(a.application_ref) : ''}</span>
           <details class="st-ids"><summary>Identifiers</summary><span class="st-muted">Studio ID</span> <code>${E(a.id)}</code> <button type="button" class="st-linkbtn" data-copy="${E(a.id)}">Copy</button><br><span class="st-muted">Gallery address</span> <code>${E(a.slug)}</code> <button type="button" class="st-linkbtn" data-copy="${E(a.slug)}">Copy</button></details>${TEST.has(a.id) && a.programme !== 'gallery_artist' ? `<button type="button" class="st-btn st-btn--small" data-testprog="${E(a.id)}" style="margin-top:6px">Correct to Gallery Artist (test account)</button>` : ''}</td>
           <td>${a.account_status === 'suspended' ? '<span class="st-flag">Suspended</span>' : E(STATE[stateOf(a)])}${a.account_status === 'invited' ? '<br><span class="st-muted">Not signed in yet</span>' : ''}</td>
           <td>${agrCell(a)}</td><td>${a.works}</td><td>${a.problems ? `<button class="st-btn st-btn--small st-todo-btn" data-ck="${a.id}" aria-expanded="false" aria-controls="ck-${a.id}">${a.problems} item${a.problems > 1 ? 's' : ''}</button>` : '✓'}</td>
           <td class="st-row"><a class="st-btn st-btn--small" href="/admin/preview/d-${a.id}/index.html" target="_blank" rel="noopener" title="The artist’s saved draft, unpublished, read-only">Preview draft</a>
           ${a.account_status === 'suspended' ? `<button class="st-btn st-btn--small" data-act="reactivate" data-id="${a.id}">Reactivate</button>` : `<button class="st-btn st-btn--small" data-act="suspend" data-id="${a.id}">Suspend</button>`}
           ${a.live_version ? `<button class="st-btn st-btn--small st-btn--danger" data-act="unpublish" data-id="${a.id}">Unpublish</button>` : ''}
+          <button class="st-btn st-btn--small" data-gm="${a.id}" aria-expanded="false" aria-controls="gm-${a.id}">Manage galleries</button>
           <button class="st-btn st-btn--small" data-email="${a.id}" aria-expanded="false" aria-controls="em-${a.id}">Change email</button>
           ${a.account_status !== 'ended' ? `<button class="st-btn st-btn--small" data-pf="${a.id}" aria-expanded="false" aria-controls="pf-${a.id}">Start profile from application</button>` : ''}</td></tr>
           <tr id="pf-${a.id}" class="st-em-row" hidden><td colspan="6"><form class="st-em" data-pfform="${a.id}" novalidate>
@@ -187,6 +188,7 @@
             <p class="st-muted st-em-note">Fills only the empty biography, medium, county, website and Instagram fields, using the Studio’s normal checks. Nothing already written is replaced. The county stays hidden from the public, application images and additional information are never copied, and no email is sent: let the artist know yourself.</p>
             <div class="st-row"><button type="submit" class="st-btn st-btn--solid st-btn--small">Start profile</button><button type="button" class="st-btn st-btn--small" data-pfcancel="${a.id}">Cancel</button></div>
             <p class="st-err" role="alert" data-pferr></p></form></td></tr>
+          <tr id="gm-${a.id}" class="st-em-row" hidden><td colspan="6"><div class="st-gm-admin" data-gmbox="${a.id}" aria-live="polite"><p class="st-muted">Loading…</p></div></td></tr>
           <tr id="ck-${a.id}" class="st-em-row" hidden><td colspan="6"><div class="st-ck-admin" data-ckbox="${a.id}"><p class="st-muted">Loading…</p></div></td></tr>
           <tr id="em-${a.id}" class="st-em-row" hidden><td colspan="6"><form class="st-em" data-emform="${a.id}" novalidate>
             <p class="st-em-h">Correct the sign-in email for <b>${E(a.display_name)}</b></p>
@@ -301,6 +303,60 @@
           : `Nothing to fill: those fields already hold information. No email was sent.`); home();
       } catch (e) { err.textContent = e.message; }
     }));
+    // Manage galleries (founder brief 29 Nov 2026): from each artist's record, the founder adds, removes, moves and approves
+    // gallery memberships. Every rule is the server's (galleries.js); the browser only shows the answer and asks before a removal.
+    const GT = { contemporary: 'Contemporary', spaces: 'Spaces', being: 'Being' };
+    const GM_ACT = { add: g => `Invite to ${GT[g]}`, approve: () => 'Approve request', refuse: () => 'Decline request',
+      cancel: () => 'Cancel invitation', remove: g => `Remove from ${GT[g]}` };
+    const gmSummary = d => d.galleries.filter(x => x.state === 'live' || x.awaiting_artist || x.awaiting_founder)
+      .map(x => `${GT[x.gallery_id]}${x.state === 'live' ? '' : x.awaiting_artist ? ' (invited)' : ' (request)'}`).join(' · ') || 'No gallery';
+    const gmPanel = (box, d) => {
+      const why = x => x.shown_publicly ? 'Shown in this gallery' : x.state !== 'live' ? '—' : !d.artist.published ? 'Not shown: their gallery isn’t published yet'
+        : x.gallery_status !== 'open' ? `Not shown: ${GT[x.gallery_id]} is in preparation` : 'Not shown';
+      const cur = x => x.state !== 'live' ? '—' : [x.curate.published ? `Published place ${x.curate.published}` : 'Not placed yet (added at the end)',
+        x.curate.draft && x.curate.draft !== x.curate.published ? `draft place ${x.curate.draft}` : ''].filter(Boolean).join(' · ');
+      box.innerHTML = `<p class="st-em-h">Galleries for <b>${E(d.artist.display_name)}</b> <span class="st-muted">· gallery ${d.artist.published ? 'published' : 'not published yet'}</span></p>
+        <p class="st-muted st-em-note">Your choice here is your approval. Spaces, Being and any later invitation to Contemporary go live only when the artist accepts in their Studio; a request from the artist is their acceptance. Changing galleries never changes their Studio access, agreement, Founding status, commission, artworks, biography, images, gallery address, opportunities or delivery preferences, and needs no new account or unpublishing.</p>
+        <div class="st-scroll"><table class="st-table st-gm-table"><thead><tr><th>Gallery</th><th>Membership</th><th>On the website</th><th>Curate</th><th></th></tr></thead><tbody>
+        ${d.galleries.map(x => `<tr data-gmrow="${x.gallery_id}"><td><b style="color:var(--ivory)">${GT[x.gallery_id]}</b>${x.gallery_status !== 'open' ? '<br><span class="st-muted">In preparation</span>' : ''}</td>
+          <td><span class="st-gm-state st-gm-${E(x.state)}">${E(x.label)}</span>${x.implicit ? '<br><span class="st-muted">Default membership from joining</span>' : ''}${x.invited_at && x.awaiting_artist ? `<br><span class="st-muted">Invited ${when(x.invited_at)}</span>` : ''}${x.accepted_at && x.state === 'live' && !x.implicit ? `<br><span class="st-muted">Accepted ${when(x.accepted_at)}</span>` : ''}${x.contemporary_position ? `<br><span class="st-muted">Holds Contemporary position ${x.contemporary_position}</span>` : ''}</td>
+          <td>${E(why(x))}</td><td>${E(cur(x))}</td>
+          <td class="st-row">${x.actions.map(k => `<button class="st-btn st-btn--small${k === 'remove' || k === 'refuse' ? ' st-btn--danger' : k === 'add' || k === 'approve' ? ' st-btn--solid' : ''}" data-gmact="${k}" data-gmg="${x.gallery_id}">${E(GM_ACT[k](x.gallery_id))}</button>`).join('')}</td></tr>`).join('')}
+        </tbody></table></div>
+        ${d.can_move_from.length && d.galleries.some(x => x.state !== 'live') ? `<div class="st-row st-gm-move"><label>Move from <select data-gmfrom>${d.can_move_from.map(g => `<option value="${g}">${GT[g]}</option>`).join('')}</select></label>
+          <label>to <select data-gmto>${d.galleries.filter(x => x.state !== 'live').map(x => `<option value="${x.gallery_id}">${GT[x.gallery_id]}</option>`).join('')}</select></label><button class="st-btn st-btn--small" data-gmmove>Move</button>
+          <span class="st-muted">Invites to the new gallery, then removes from the old one.</span></div>` : ''}
+        <p class="st-err" role="alert" data-gmerr></p>`;
+      const sum = $(`[data-gmsum="${d.artist.id}"]`); if (sum) sum.textContent = ' · ' + gmSummary(d);
+    };
+    const gmLoad = async id => { const box = $(`[data-gmbox="${id}"]`); try { gmPanel(box, await api('GET', `/api/admin/artists/${id}/galleries`)); } catch (e) { box.innerHTML = `<p class="st-err">${E(e.message)}</p>`; } };
+    app.querySelectorAll('[data-gm]').forEach(b => b.addEventListener('click', async () => {
+      const row = $(`#gm-${b.dataset.gm}`), open = row.hidden; row.hidden = !open; b.setAttribute('aria-expanded', String(open));
+      if (open) await gmLoad(b.dataset.gm);
+    }));
+    app.querySelectorAll('[data-gmbox]').forEach(box => box.addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-gmact],[data-gmmove]'); if (!b) return;
+      const id = box.dataset.gmbox, err = $('[data-gmerr]', box), name = $('.st-em-h b', box).textContent;
+      err.textContent = '';
+      try {
+        if (b.dataset.gmmove !== undefined) {
+          const from = $('[data-gmfrom]', box).value, to = $('[data-gmto]', box).value;
+          if (from === to) { err.textContent = 'Choose two different galleries.'; return; }
+          if (!confirm(`Move ${name} from ${GT[from]} to ${GT[to]}? They are invited to ${GT[to]} (live once they accept in their Studio) and removed from ${GT[from]} now, including its curated arrangement. Nothing else about the artist changes.`)) return;
+          b.disabled = true; gmPanel(box, await api('POST', `/api/admin/artists/${id}/galleries/move`, { from, to })); say('Moved');
+        } else {
+          const k = b.dataset.gmact, g = b.dataset.gmg;
+          if (['remove', 'refuse', 'cancel'].includes(k) && !confirm(`${GM_ACT[k](g)} for ${name}? ${k === 'remove' ? `They leave ${GT[g]} and its curated arrangement now. ` : ''}Their account, agreement, artworks and gallery address stay exactly as they are.`)) return;
+          b.disabled = true; gmPanel(box, await api('POST', `/api/admin/artists/${id}/galleries/${g}/${k}`)); say('Saved');
+        }
+      } catch (e2) { err.textContent = e2.message; b.disabled = false; }
+    }));
+    // the membership line under every artist's name (one read for the whole desk; a convenience only)
+    (async () => { try { const v = await api('GET', '/api/admin/galleries'); if (!v.installed) return;
+      for (const a of o.artists) { const rows = v.memberships.filter(m => m.artist_id === a.id), el = $(`[data-gmsum="${a.id}"]`); if (!el) continue;
+        const live = rows.filter(m => m.state === 'live').map(m => GT[m.gallery_id]), inv = rows.filter(m => m.state === 'founder_approved').map(m => GT[m.gallery_id] + ' (invited)'),
+          req = rows.filter(m => ['proposed', 'artist_accepted'].includes(m.state)).map(m => GT[m.gallery_id] + ' (request)');
+        el.textContent = ' · ' + ([...(rows.length ? live : ['Contemporary']), ...inv, ...req].join(' · ') || 'No gallery'); } } catch { /* convenience only */ } })();
     // Change email (PLOTART-STUDIO-ACCESS-002): founder-only, typed twice and confirmed; the server re-checks everything
     const emRow = id => $(`#em-${id}`);
     app.querySelectorAll('[data-email]').forEach(b => b.addEventListener('click', () => {

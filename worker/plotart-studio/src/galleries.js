@@ -201,6 +201,7 @@ export async function founderClose(env, founder, g, artistId, how) {
   await commit(env, [settleStmt(env, a, founder, at),
     env.DB.prepare(`UPDATE gallery_memberships SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(how, founder, at, at, ...memberCas(artistId, g, cur)),
     ...closeStmts(env, g, artistId, founder, at)], 1);
+  await dropCuration(env, g, artistId);
   await audit(env, founder, 'founder', 'gallery_membership_' + how, artistId, { gallery: g, was: cur.state });
   return membershipView(env, artistId);
 }
@@ -226,9 +227,85 @@ export async function artistAct(env, artist, g, action) {
         .bind(action === 'decline' ? 'declined' : 'withdrawn', artist.email, at, at, ...memberCas(artist.id, g, was)),
       ...closeStmts(env, g, artist.id, artist.email, at)], 1);
   } else throw new Bad('Refused');
+  if (action === 'withdraw' || action === 'decline') await dropCuration(env, g, artist.id);
   await audit(env, artist.email, 'artist', 'gallery_membership_' + action, artist.id, { gallery: g });
   return membershipView(env, artist.id);
 }
+/* Gallery membership and Curate (founder brief 29 Nov 2026): when a membership ends, the artist leaves that gallery's curated
+   arrangement too (draft and published: the opening row and the list), so they can never stay in its curated display or
+   artist index. Only after the membership change itself has been written; best-effort where Curate (migration 0029) is not
+   installed. The public page already shows only live, published members. */
+async function dropCuration(env, g, artistId) {
+  if (!(await one(env, "SELECT name FROM sqlite_master WHERE type='table' AND name='gallery_curation'"))) return;
+  if (await isLive(env, artistId, g)) return;
+  await env.DB.batch([env.DB.prepare('DELETE FROM gallery_curation WHERE gallery_id = ? AND artist_id = ?').bind(g, artistId),
+    env.DB.prepare('DELETE FROM gallery_showcase WHERE gallery_id = ? AND artist_id = ?').bind(g, artistId)]);
+}
+
+/* ---- Manage galleries: one artist's record (founder brief 29 Nov 2026) --------------------------------------------------
+   The founder's administrative control over which galleries one artist appears in, from that artist's record. It uses the
+   same rules as everything above (no new consent model): the founder's selection is the founder's approval; Spaces, Being and
+   any later invitation to Contemporary are live only once the artist accepts in their Studio (a request from the artist is
+   their acceptance). Nothing here touches the artist's identifier, Studio access, agreements, Founding status, commission,
+   artworks, biography, images, gallery address, Stripe, opportunities or delivery preferences. */
+const STATE_LABEL = { none: 'Not in this gallery', live: 'In this gallery', founder_approved: 'Invited · waiting for the artist to accept',
+  artist_accepted: 'Requested by the artist · waiting for you', proposed: 'Proposed · waiting for you', declined: 'Declined by the artist',
+  withdrawn: 'Removed or left', refused: 'Not accepted' };
+function actionsFor(e) {
+  const st = e ? e.state : 'none';
+  if (st === 'live') return ['remove'];
+  if (st === 'founder_approved') return ['cancel'];
+  if (['proposed', 'artist_accepted'].includes(st)) return ['approve', 'refuse'];
+  return ['add'];
+}
+export async function artistGalleries(env, artistId, published) {
+  await need(env);
+  const a = await one(env, 'SELECT id, slug, display_name, account_status FROM artists WHERE id = ?', artistId);
+  if (!a) throw new Bad('No such artist', 404);
+  const rows = await rowsFor(env, artistId), s = await settings(env), pub = (published || []).find(p => p.artist_id === artistId);
+  const pos = await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId);
+  let cur = [];
+  try { cur = [...await all(env, "SELECT gallery_id, stage, position FROM gallery_showcase WHERE artist_id = ?", artistId), ...await all(env, "SELECT gallery_id, stage, position FROM gallery_curation WHERE artist_id = ?", artistId)]; } catch { cur = []; }
+  const galleries = GALLERIES.map(g => {
+    const e = effective(rows, g), st = e ? e.state : 'none', live = st === 'live';
+    const where = stage => { const r = cur.find(x => x.gallery_id === g && x.stage === stage); return r ? r.position : null; };
+    return { gallery_id: g, title: TITLES[g], gallery_status: s[g].status, state: st, label: STATE_LABEL[st] || st, implicit: !!(e && e.implicit),
+      source: e ? e.source : null, invited_at: e && e.founder_approved_at || null, accepted_at: e && e.artist_accepted_at || null, closed_at: e && e.closed_at || null,
+      awaiting_artist: st === 'founder_approved', awaiting_founder: ['proposed', 'artist_accepted'].includes(st),
+      shown_publicly: live && !!pub && s[g].status === 'open',
+      curate: { draft: where('draft'), published: where('published') },
+      contemporary_position: g === 'contemporary' && pos ? pos.position : null,
+      actions: actionsFor(e) };
+  });
+  const liveIn = galleries.filter(x => x.state === 'live').map(x => x.gallery_id);
+  return { installed: true, artist: { id: a.id, slug: a.slug, display_name: a.display_name, account_status: a.account_status, published: !!pub },
+    galleries, can_move_from: liveIn, labels: STATE_LABEL };
+}
+/* One founder action on one artist's gallery, from the artist's record. */
+export async function founderArtistAction(env, founder, artistId, g, action, published) {
+  await need(env); gallery(g);
+  if (action === 'add') await founderPropose(env, founder, g, { artist_id: artistId, source: 'founder_curation' });
+  else if (action === 'approve') await founderApprove(env, founder, g, artistId);
+  else if (action === 'refuse') await founderClose(env, founder, g, artistId, 'refused');
+  else if (action === 'cancel' || action === 'remove') await founderClose(env, founder, g, artistId, 'withdrawn');
+  else throw new Bad('Unknown action', 404);
+  return artistGalleries(env, artistId, published);
+}
+/* Move: add (invite) to the new gallery first, then remove from the old one, so the artist is never left in neither by a
+   refusal halfway; if the removal is refused, the invitation stands and the founder is told exactly what happened. */
+export async function founderMove(env, founder, artistId, body, published) {
+  await need(env);
+  const from = gallery(String(body && body.from || '')), to = gallery(String(body && body.to || ''));
+  if (from === to) throw new Bad('Choose two different galleries');
+  const before = effective(await rowsFor(env, artistId), from);
+  if (!before || before.state !== 'live') throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
+  const tgt = effective(await rowsFor(env, artistId), to);
+  if (!tgt || !['live', 'founder_approved'].includes(tgt.state)) await founderPropose(env, founder, to, { artist_id: artistId, source: 'founder_curation' });
+  try { await founderClose(env, founder, from, artistId, 'withdrawn'); }
+  catch (e) { throw new Bad(`${TITLES[to]}: done. ${TITLES[from]}: not removed. ${e.message}`, e.status || 409); }
+  return artistGalleries(env, artistId, published);
+}
+
 export async function membershipView(env, artistId) {
   const rows = await rowsFor(env, artistId);
   return { artist_id: artistId, galleries: GALLERIES.map(g => { const e = effective(rows, g); return { gallery_id: g, title: TITLES[g], state: e ? e.state : 'none', source: e ? e.source : null, implicit: !!(e && e.implicit) }; }) };

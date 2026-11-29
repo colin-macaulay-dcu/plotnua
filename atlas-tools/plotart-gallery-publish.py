@@ -449,6 +449,23 @@ def _get(path):
         raise
 
 
+def not_members():
+    """Gallery membership (founder brief 29 Nov 2026): the published artists who are NOT live members of Contemporary in
+    PlotArt Studio (GET /api/pipeline/galleries: each gallery's live, published members, gallery addresses only). Without
+    that answer, the membership the page already records is kept (never widened by default)."""
+    pub = sorted(p["artist"]["slug"] for p in published() if p.get("publication", {}).get("state") == "approved")
+    r = _get("/api/pipeline/galleries")
+    g = next((x for x in (r or {}).get("galleries", []) if x.get("gallery") == "contemporary"), None) if (r or {}).get("installed") else None
+    if g is None:
+        doc = open(os.path.join(ROOT, "plotart", FEAT.PAGE), encoding="utf-8").read()
+        return FEAT.arrangement_in(doc)["not_members"]
+    members = set(g.get("artists") or [])
+    out = [s for s in pub if s not in members]
+    print("PLOTART CONTENT · Contemporary membership · %d published, %d members%s" % (len(pub), len(pub) - len(out),
+          (" · not in Contemporary: " + ", ".join(out)) if out else ""), flush=True)
+    return out
+
+
 def arrangement():
     """The founder's arrangement for Contemporary, as gallery addresses and artwork ids only.
     - A Studio with unified curation (migration 0029): GET /api/pipeline/gallery-curation (published stage; opening places
@@ -463,7 +480,7 @@ def arrangement():
         if g is None or g.get("status") != "open":
             return None
         return FEAT.check_arrangement({"opening": sorted(g.get("opening", []), key=lambda i: i.get("position", 0)),
-                                       "rest": g.get("rest", []), "held": g.get("held", [])})
+                                       "rest": g.get("rest", []), "held": g.get("held", []), "not_members": not_members()})
     lay = layout()
     if lay is None:
         return None

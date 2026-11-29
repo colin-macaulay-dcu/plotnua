@@ -37,6 +37,11 @@ REGION = re.compile(re.escape(FEAT_BEGIN) + r".*?" + re.escape(FEAT_END), re.S)
 OPEN_ITEM = re.compile(r'data-pa-opening="([a-z0-9-]+):([a-z0-9]+)"')
 CUR_ITEM = re.compile(r'data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)"')
 HELD = re.compile(r"<!-- pa-held:([a-z0-9,-]*) -->")
+# Gallery membership (founder brief 29 Nov 2026, "Gallery Membership Investigation"): published artists who are NOT live
+# members of Contemporary in PlotArt Studio (for example an artist invited to Spaces only). They are never shown in the
+# Contemporary gallery: never appended at the end, never in the opening row or the curated list. Recorded on the page
+# (only when there are any) so a later rebuild without the Studio keeps respecting the membership.
+NOT_MEMBERS = re.compile(r"<!-- pa-not-members:([a-z0-9,-]*) -->")
 PAGE = "gallery/index.html"           # under plotart/
 BASE = "../"                         # from plotart/gallery/ to plotart/
 OPEN_MAX = 3
@@ -96,27 +101,35 @@ def check_arrangement(arr):
     once, at most three opening places. An arrangement already checked is returned as it is."""
     if isinstance(arr, dict) and arr.get("_checked"):
         return arr
-    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held"}:
+    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held", "not_members"}:
         raise ValueError("the gallery arrangement carries an unexpected field")
-    op, rest, held = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or []
-    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list):
+    op, rest, held, nm = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or [], arr.get("not_members") or []
+    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list) or not isinstance(nm, list):
         raise ValueError("the gallery arrangement is malformed")
-    out = {"opening": [], "rest": [], "held": []}
+    out = {"opening": [], "rest": [], "held": [], "not_members": []}
+    for s_ in nm:
+        if not isinstance(s_, str) or not SLUG.match(s_):
+            raise ValueError("a non-member is not a gallery address")
+    out["not_members"] = sorted(set(nm))
+    skip = set(out["not_members"])
     for it in op:
         if not isinstance(it, dict) or set(it) - {"position", "artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not isinstance(it.get("work"), str) or not WORK_ID.match(it["work"]):
             raise ValueError("an opening place carries an unexpected field or value: %r" % (it,))
-        out["opening"].append((it["artist"], it["work"]))
+        if it["artist"] not in skip:            # never a non-member, whatever the arrangement says
+            out["opening"].append((it["artist"], it["work"]))
     for it in rest:
         w = it.get("work") if isinstance(it, dict) else None
         if not isinstance(it, dict) or set(it) - {"artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not (w is None or (isinstance(w, str) and WORK_ID.match(w))):
             raise ValueError("a gallery place carries an unexpected field or value: %r" % (it,))
-        out["rest"].append((it["artist"], w))
+        if it["artist"] not in skip:
+            out["rest"].append((it["artist"], w))
     for s in held:
         if not isinstance(s, str) or not SLUG.match(s):
             raise ValueError("a held opening place is not a gallery address")
-        out["held"].append(s)
+        if s not in skip:
+            out["held"].append(s)
     names = [s for s, _ in out["opening"]] + [s for s, _ in out["rest"]]
     if len(names) != len(set(names)):
         raise ValueError("an artist appears more than once in the gallery arrangement")
@@ -190,7 +203,7 @@ def resolve(arr, packages):
         w = next((x for x in pkg["works"] if x.get("id") == wid), None) if pkg else None
         if w is not None and _eligible(pkg, w):
             opening.append((pkg, w, _main(w)))
-    named = {s for s, _ in a["opening"]} | {s for s, _ in a["rest"]} | set(a["held"])
+    named = {s for s, _ in a["opening"]} | {s for s, _ in a["rest"]} | set(a["held"]) | set(a["not_members"])
     rest = []
     for slug, choice in a["rest"] + [(p["artist"]["slug"], None) for p in P.gallery_order(list(by.values())) if p["artist"]["slug"] not in named]:
         pkg = by.get(slug)
@@ -219,7 +232,8 @@ def collection(arr, packages, base=BASE):
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
     pkgs = [p for p in packages if p.get("publication", {}).get("state") == "approved"]
     # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
-    return "%s\n  <!-- pa-held:%s -->%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), ol, P.VG_END)
+    nm = ("\n  <!-- pa-not-members:%s -->" % ",".join(a["not_members"])) if a["not_members"] else ""
+    return "%s\n  <!-- pa-held:%s -->%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, ol, P.VG_END)
 
 
 def region(doc):
@@ -235,10 +249,11 @@ def arrangement_in(doc):
     if span is None:
         raise ValueError("the gallery collection region is missing or repeated")
     reg = doc[span[0]:span[1]]
-    h = HELD.search(reg)
+    h, n = HELD.search(reg), NOT_MEMBERS.search(reg)
     return {"opening": [{"artist": s, "work": w} for s, w in OPEN_ITEM.findall(region(doc))],
             "rest": [{"artist": s, "work": None if w == "auto" else w} for s, w in CUR_ITEM.findall(reg)],
-            "held": [x for x in (h.group(1).split(",") if h else []) if x]}
+            "held": [x for x in (h.group(1).split(",") if h else []) if x],
+            "not_members": [x for x in (n.group(1).split(",") if n else []) if x]}
 
 
 def choices_in(doc):

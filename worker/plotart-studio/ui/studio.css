@@ -619,3 +619,13 @@ body.st{ background:var(--anth); min-height:100vh; }
 .cm-tl li{ padding:12px 0; border-top:1px solid var(--line); line-height:1.5; }
 .cm-tl details summary{ cursor:pointer; color:var(--stone); font-size:14px; }
 .st-table td form.st-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+
+/* Manage galleries (founder brief 29 Nov 2026) */
+.st-gm-sum{ color:var(--mute); font-size:13px; display:block; margin-top:2px; }
+.st-gm-table td{ vertical-align:top; }
+.st-gm-state{ display:inline-block; font-weight:500; }
+.st-gm-live{ color:var(--ivory); }
+.st-gm-founder_approved, .st-gm-artist_accepted, .st-gm-proposed{ color:#E7D7A6; }
+.st-gm-none, .st-gm-withdrawn, .st-gm-declined, .st-gm-refused{ color:var(--mute); }
+.st-gm-move{ margin-top:12px; align-items:center; gap:10px; flex-wrap:wrap; }
+.st-gm-move select{ margin-left:6px; }

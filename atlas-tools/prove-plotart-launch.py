@@ -586,16 +586,21 @@ if vg:
     need("pa-vgc-count" not in vg and not re.search(r"\d+ of 25 galleries", vgv), "L11 the Artists' Gallery still shows the 25-gallery counter")
     need(OPEN or not _cards, "L15 an artist gallery is published but the gallery opening switch is off")
     # every published artist exactly once: the opening row, then the cards; an artist whose opening place is empty (held)
-    # is the only one left out, and only while held
+    # is left out only while held, and a published artist who is not a Contemporary member in PlotArt Studio (recorded on
+    # the page as not-members, gallery membership 29 Nov 2026) is never shown there
     try:
         _arr = FEAT.arrangement_in(vg)
-        _opening = [x["artist"] for x in _arr["opening"]]; _held = _arr["held"]
+        _opening = [x["artist"] for x in _arr["opening"]]; _held = _arr["held"]; _notm = _arr["not_members"]
     except ValueError:
-        _opening, _held = [], []
+        _opening, _held, _notm = [], [], []
         need(False, "L11 the Contemporary gallery's opening row or collection region is missing or duplicated")
     _all = _opening + _cards
-    need(len(set(_all)) == len(_all) and sorted(set(_all) | set(_held)) == sorted(GALLERY_SLUGS) and not set(_held) & set(_all),
-         "L11 the gallery must introduce every published artist exactly once (opening %s, cards %s, held %s, galleries %s)" % (_opening, _cards, _held, GALLERY_SLUGS))
+    need(len(set(_all)) == len(_all) and sorted(set(_all) | set(_held) | set(_notm)) == sorted(GALLERY_SLUGS) and not set(_held) & set(_all)
+         and not set(_notm) & (set(_all) | set(_held)) and set(_notm) <= set(GALLERY_SLUGS),
+         "L11 the gallery must introduce every published Contemporary member exactly once and no one else (opening %s, cards %s, held %s, not members %s, galleries %s)"
+         % (_opening, _cards, _held, _notm, GALLERY_SLUGS))
+    need(not re.search(r'href="\.\./artists/(%s)/' % "|".join(map(re.escape, _notm)), vg.split("<main", 1)[-1].split("</main>")[0]) if _notm else True,
+         "L11 the Contemporary gallery links to an artist who is not a Contemporary member")
     try:
         _vg_nf = FEAT.outside(vg)
     except ValueError:

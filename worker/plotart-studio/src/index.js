@@ -1520,6 +1520,11 @@ async function route(req, env) {
     }
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/targets$/)) && m === 'PUT') return json({ ok: true, gallery: await G.setTargets(env, me.email, mm[1], await req.json().catch(() => null)) });
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/status$/)) && m === 'POST') return json({ ok: true, ...(await G.setStatus(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    // Manage galleries from an artist's record (founder brief 29 Nov 2026): read, one action per gallery, and move.
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries$/)) && m === 'GET') return json({ ok: true, ...(await G.artistGalleries(env, mm[1], await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries\/move$/)) && m === 'POST') return json({ ok: true, ...(await G.founderMove(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries\/([a-z_]+)\/(add|approve|refuse|cancel|remove)$/)) && m === 'POST')
+      return json({ ok: true, ...(await G.founderArtistAction(env, me.email, mm[1], mm[2], mm[3], await HP.published(env, pubSql(env)))) });
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/members$/)) && m === 'POST') return json({ ok: true, ...(await G.founderPropose(env, me.email, mm[1], await req.json().catch(() => null))) });
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/members\/(a[0-9a-z]+)\/(approve|refuse|withdraw)$/)) && m === 'POST')
       return json({ ok: true, ...(mm[3] === 'approve' ? await G.founderApprove(env, me.email, mm[1], mm[2]) : await G.founderClose(env, me.email, mm[1], mm[2], mm[3] === 'refuse' ? 'refused' : 'withdrawn')) });
