@@ -16,6 +16,7 @@ HIRE_ENQUIRIES_ENABLED = "false"     # Art for Hire enquiries (/v1/hire-enquiry)
 HIRE_TERMS_ENABLED = "false"         # must match the Studio: nothing is listed for hire while this is off
 HIRE_SCREEN_USE = "false"            # filming enquiries refused until legal review of screen-use arrangements
 LEAD_CAPTURE_ENABLED = "false"       # Gmail capture to Studio Commercial (/v1/lead-capture; secret LEAD_CAPTURE_TOKEN): prepared, NOT switched on (migration 0032)
+LEAD_CAPTURE_GOOGLE_EMAIL = "colin@plotnua.ie"   # Gmail capture signs in as this Google account (Google identity token; audience LEAD_CAPTURE_GOOGLE_AUD set by commercial-capture-config.yml)
 BUSINESS_ENQUIRIES_ENABLED = "false" # Art for Hire request form (/v1/business-enquiry): prepared, NOT switched on (Phase 2)
 HOST_REGISTER_ENABLED = "false"      # Art Space Register home hosts to Studio Commercial (/v1/host-register; secret HOST_REGISTER_TOKEN): prepared, NOT switched on (Host Art, 28 Nov 2026)
 MAILER = "none"                  # "resend" once approved: secret RESEND_API_KEY, sending domain verified for plotnua.ie

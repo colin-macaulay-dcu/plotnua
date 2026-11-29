@@ -10,8 +10,9 @@
 #                        = the privacy notice that tells homeowners about Studio (V21). Refused unless that notice is live
 #                        on plotnua.ie and the relay's /v1/host-register route answers (switched on in enquiry-production.json).
 #   host_forward_off     the same deploy with forwarding off (rollback).
-#   lead_capture_token   installs the environment secret LEAD_CAPTURE_TOKEN (the value the founder's Apps Script setup()
-#                        generated and he saved once in this environment) as the relay's LEAD_CAPTURE_TOKEN.
+#   lead_capture_google  sets the relay's LEAD_CAPTURE_GOOGLE_AUD: the founder's Apps Script project client id (an identifier,
+#                        not a secret, from its showAudience()). Gmail capture then authenticates with the founder's own
+#                        Google identity token; no shared capture secret exists anywhere.
 # Logs are public: they print step names and PASS/FAIL only.
 name: Commercial capture configuration
 run-name: "Commercial capture ${{ inputs.step }} at ${{ inputs.commit }}${{ inputs.dry_run && ' (dry run)' || '' }}"
@@ -26,7 +27,12 @@ on:
         description: "What to configure"
         required: true
         type: choice
-        options: [host_forward_tokens, host_forward_on, host_forward_off, lead_capture_token]
+        options: [host_forward_tokens, host_forward_on, host_forward_off, lead_capture_google]
+      google_aud:
+        description: "lead_capture_google only: the Apps Script client id from showAudience() (not a secret)"
+        required: false
+        type: string
+        default: ""
       dry_run:
         description: "Dry run: checks only, nothing sent to Cloudflare"
         required: true
@@ -81,19 +87,19 @@ jobs:
           printf '%s' "$T" | npx --yes wrangler@4.150.0 secret put STUDIO_HOST_TOKEN --name plotnua-art-space-register > "$RUNNER_TEMP/s2.log" 2>&1 || { echo "FAIL  register token not installed"; exit 1; }
           unset T; rm -f "$RUNNER_TEMP"/s?.log
           echo "PASS  host forwarding token installed on both Workers (value never shown)"
-      - name: Gmail capture token (from the environment secret, never printed)
-        if: ${{ inputs.step == 'lead_capture_token' }}
+      - name: Gmail capture audience (Google identity tokens; no shared secret)
+        if: ${{ inputs.step == 'lead_capture_google' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          LCT: ${{ secrets.LEAD_CAPTURE_TOKEN }}
+          AUD: ${{ inputs.google_aud }}
           DRY: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          [ "${#LCT}" -ge 32 ] || { echo "REFUSED: the environment secret LEAD_CAPTURE_TOKEN is missing or shorter than 32 characters"; exit 1; }
-          if [ "$DRY" = true ]; then echo "DRY RUN: the token is present and would be installed on plotart-enquiry"; exit 0; fi
-          printf '%s' "$LCT" | npx --yes wrangler@4.150.0 secret put LEAD_CAPTURE_TOKEN --name plotart-enquiry > "$RUNNER_TEMP/s3.log" 2>&1 || { echo "FAIL  Gmail capture token not installed"; exit 1; }
-          rm -f "$RUNNER_TEMP/s3.log"; echo "PASS  Gmail capture token installed (value never shown)"
+          [[ "$AUD" =~ ^[0-9]{6,20}-[a-z0-9]{10,64}\.apps\.googleusercontent\.com$ ]] || { echo "REFUSED: google_aud must be an Apps Script OAuth client id (NNNN-xxxx.apps.googleusercontent.com)"; exit 1; }
+          if [ "$DRY" = true ]; then echo "DRY RUN: the audience is well formed and would be set on plotart-enquiry"; exit 0; fi
+          printf '%s' "$AUD" | npx --yes wrangler@4.150.0 secret put LEAD_CAPTURE_GOOGLE_AUD --name plotart-enquiry > "$RUNNER_TEMP/s3.log" 2>&1 || { echo "FAIL  audience not set"; exit 1; }
+          rm -f "$RUNNER_TEMP/s3.log"; echo "PASS  Gmail capture accepts only the founder's Google identity for this Apps Script"
       - name: Register deploy with forwarding on or off (every live variable and secret kept)
         if: ${{ inputs.step == 'host_forward_on' || inputs.step == 'host_forward_off' }}
         env:

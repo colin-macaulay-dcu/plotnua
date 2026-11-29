@@ -56,6 +56,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read      # preflight: read this workflow's own run history
     outputs:
       environment: ${{ steps.classify.outputs.environment }}
     steps:
@@ -63,6 +66,19 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Preflight · this migration has not already been applied (29 Nov 2026)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIGRATION: ${{ inputs.migration }}
+          SHA: ${{ inputs.migration_sha256 }}
+          RUN: ${{ github.run_id }}
+        run: |
+          # A migration file applied once is never dispatched again: earlier successful real (not dry) runs of this workflow
+          # are its record. Checked before any approval request, credential or backup.
+          DONE=$(gh api "repos/${{ github.repository }}/actions/workflows/studio-d1-migration.yml/runs?status=success&per_page=100" \
+            --jq ".workflow_runs[] | select(.id != $RUN) | select(.display_title | startswith(\"Studio migration $MIGRATION \")) | select(.display_title | test(\"\\(dry run\\)$\") | not) | .html_url" | head -1)
+          if [ -n "$DONE" ]; then echo "REFUSED: $MIGRATION was already applied in production ($DONE). Nothing was requested or changed."; exit 1; fi
+          echo "PASS  $MIGRATION has no earlier successful production run"
       - name: The commit is on main; the file, its declaration and its description are the approved ones
         env:
           COMMIT: ${{ inputs.commit }}
