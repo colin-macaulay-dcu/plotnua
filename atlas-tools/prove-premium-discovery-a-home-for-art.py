@@ -49,7 +49,7 @@ ROOT = pathlib.Path(sys.argv[sys.argv.index("--dir") + 1]).resolve() if "--dir" 
 PAGE = "discovery-a-home-for-art.html"
 BASE = "0cb456d9b0263e54cdcbbf9363fa4b9dc39ce576"
 SNAP = TOOLS / "premium-discovery" / "a-home-for-art-base.json"
-BASE_SNAPSHOT_SHA256 = "6855b4d804b830fea5c4fad5db15f469e9c642768ae2147de16497cb35888e39"
+BASE_SNAPSHOT_SHA256 = "5fc477d75ac1397c04e5db6d6715474604edf399f1d9e49a49aaa10192213037"
 
 # BASE wording -> (new wording or None when removed, reason). Founder-reviewable.
 EDITORIAL = {
