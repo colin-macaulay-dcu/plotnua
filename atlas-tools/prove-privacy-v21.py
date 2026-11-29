@@ -34,6 +34,7 @@ for need, why in [("your first name, email address and county, and the register'
                   ("withdrawing it removes the Studio record too", "withdrawal"), ("accessible only to the person at PlotNua", "access"),
                   ("Cloudflare, which hosts PlotArt Studio", "service provider"), ("no longer than 12 months after our last contact", "retention"),
                   ("deleted when your register record is deleted", "deletion with the register"), ("Registrations made before this version of the notice are not copied", "no retrospective copying"),
+                  ("a deleted or withdrawn registration is never copied again", "no recreation after deletion"), ("up to 90 days in PlotArt Studio's encrypted backups", "backups"),
                   ("not your answers about what you would consider, your note or your Property Check", "minimisation")]:
     ok(need in sec, "V2 the notice must say: " + why)
 w = (ROOT / "worker" / "art-space-register" / "src" / "index.js").read_text(encoding="utf-8")
@@ -42,6 +43,7 @@ ok("{ reference: recId, first_name, email, county }" in w and "reference: rec.id
 ok("x.privacy_version !== env.STUDIO_HOST_PRIVACY_VERSION" in w and "env.PRIVACY_VERSION === env.STUDIO_HOST_PRIVACY_VERSION" in w,
    "V3 only registrations made under the notice that mentions Studio may be sent")
 cm = (ROOT / "worker" / "plotart-studio" / "src" / "commercial.js").read_text(encoding="utf-8")
+ok("commercial_lead_deleted' AND detail LIKE ?" in cm and "register_ref" in cm, "V4 Studio must refuse to recreate a deleted registration (tombstone)")
 ok("HOST_RETAIN_MONTHS = 12" in cm and "source === 'host_register' ? HOST_RETAIN_MONTHS" in cm, "V4 Studio must keep a home registration 12 months, as the notice says")
 ok("The copy of an Art Space Register registration in PlotArt Studio (Host Art) is kept for no longer than 12 months" in priv, "V5 Section 12 must list the retention")
 if bad:

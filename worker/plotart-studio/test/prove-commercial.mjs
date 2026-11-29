@@ -139,9 +139,16 @@ const H2 = await S3.db.prepare("SELECT * FROM commercial_leads WHERE source = 'h
 check('H3 an Art Space Register home becomes one Art Hosting lead (space home, no address), never twice',
   r1.s === 200 && r2.j.duplicate === true && H2 && H2.interest === 'hosting' && H2.space === 'home' && H2.location === 'Galway' && H2.contact_name === 'Hannah'
   && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 1, JSON.stringify([r1, r2, H2]));
-const r3 = await reg({ ...homeReg, reference: 'recRESENT0000001' });
-check('H3b a re-send of the same registration under another reference (same email) is still one lead', r3.s === 200 && r3.j.duplicate === true
-  && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 1, JSON.stringify(r3));
+const r3 = await reg({ ...homeReg, reference: 'recOTHER00000001' });
+check('H3b the register reference is the only identity: a different registration that shares an email is its own lead, never merged', r3.s === 200 && !r3.j.duplicate
+  && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 2, JSON.stringify(r3));
+const firstHost = await S3.db.prepare("SELECT l.id, l.reference FROM commercial_leads l JOIN commercial_events e ON e.lead_id = l.id WHERE e.gmail_message_id = ?").bind('asr:' + homeReg.reference).first();
+const del3 = await S3.mf.dispatchFetch(S3.url + `/api/admin/commercial/leads/${firstHost.id}`, { method: 'DELETE', headers: { 'X-Studio': '1', 'Content-Type': 'application/json', 'Cf-Access-Jwt-Assertion': token(FOUNDER) }, body: JSON.stringify({ confirm: firstHost.reference }) });
+const late = await reg(homeReg);
+const aud = await S3.db.prepare("SELECT detail FROM audit WHERE action = 'commercial_lead_deleted' ORDER BY id DESC LIMIT 1").first();
+check('H3d a deleted or withdrawn registration is never recreated by a late re-send, and the audit keeps only references (no name or email)',
+  del3.status === 200 && late.s === 200 && late.j.suppressed === true && !(await S3.db.prepare("SELECT 1 FROM commercial_events WHERE gmail_message_id = ?").bind('asr:' + homeReg.reference).first())
+  && aud && !/hannah|@/i.test(aud.detail) && /register_ref/.test(aud.detail), JSON.stringify([del3.status, late, aud]));
 const H3r = await S3.db.prepare("SELECT created_at, retain_until FROM commercial_leads WHERE source = 'host_register'").first();
 check('H3c a home registration’s Studio record is kept 12 months after the last contact (as the register), not 24', H3r && H3r.retain_until === addMonths(H3r.created_at.slice(0, 10), 12), JSON.stringify(H3r));
 await S3.mf.dispose();
@@ -156,6 +163,13 @@ const pHome = await propose(homeLead.id), pVenue = await propose(venueLead.id), 
 const selHome = await S.db.prepare('SELECT * FROM commercial_selections WHERE lead_id = ?').bind(homeLead.id).first();
 check('H4 a home host can be offered a work whose artist chose Art Hosting at home (hosting, no amount; the artist is still asked)',
   pHome.s === 200 && selHome && selHome.arrangement === 'hosting' && selHome.monthly_cents === null && selHome.status !== 'client_chosen', JSON.stringify([pHome.s, pHome.j, selHome]));
+const hChooseEarly = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'client_chosen' });
+const hPlaceEarly = await api('POST', `/api/admin/commercial/leads/${homeLead.id}/placements`, { selection_id: selHome.id, start_on: '2026-12-07' });
+const hApprove = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'artist_approved', evidence: 'email 29 Nov' });
+const hChoose = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'client_chosen' });
+const hPlace = await api('POST', `/api/admin/commercial/leads/${homeLead.id}/placements`, { selection_id: selHome.id, start_on: '2026-12-07' });
+check('H4b a hosting placement is confirmed only after the artist approves that work (recorded with evidence) and the host chooses it',
+  hChooseEarly.s >= 400 && hPlaceEarly.s >= 400 && hApprove.s === 200 && hChoose.s === 200 && hPlace.s === 200, JSON.stringify([hChooseEarly.s, hPlaceEarly.s, hApprove.s, hChoose.s, hPlace.s, hPlace.j.error]));
 check('H5 consent is never widened: the same artist’s work is refused for a venue, and for a host whose space isn’t set',
   pVenue.s === 400 && /businesses and venues/.test(pVenue.j.error || '') && pUnset.s === 400 && /home, a business or a venue/.test(pUnset.j.error || '')
   && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_selections WHERE lead_id IN (?, ?)').bind(venueLead.id, unsetLead.id).first()).n === 0, JSON.stringify([pVenue, pUnset]));
