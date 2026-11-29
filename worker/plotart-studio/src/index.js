@@ -1036,6 +1036,20 @@ async function requestIdeasPublish(env, workflow = 'plotnua-ideas-publish.yml') 
 // failure marked on the item in the Review desk. The scheduled run stays as the fallback. An artist's own instant
 // updates (sold, availability, withdrawal, order) start it only when INSTANT_PUBLISH_DISPATCH is "true" (off by default).
 const requestGalleryPublish = env => requestIdeasPublish(env, 'plotart-content-publish.yml');
+/* Automatic publication retry (29 Nov 2026), from the Studio's 15-minute schedule and whenever Curate is opened: a published
+   arrangement still not live 12 minutes after Publish starts the publisher again. Bounded: at most CU.MAX_RETRIES per
+   published arrangement, and at most one request every 10 minutes; the workflow runs one publication at a time and each run
+   publishes the LATEST published arrangement, never an older one. After the last retry, the publisher raises one notification. */
+async function retryGalleryPublications(env, actor, v) {
+  v = v || await CU.view(env, await HP.published(env, pubSql(env)));
+  if (!v.installed || !v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && !x.publication.retries_exhausted
+    && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) return null;
+  const lastReq = await one(env, "SELECT at FROM audit WHERE action = 'gallery_publish_requested' ORDER BY at DESC LIMIT 1");
+  if (lastReq && Date.now() - Date.parse(lastReq.at) <= 10 * 60e3) return null;
+  const r = await requestGalleryPublish(env);
+  await audit(env, actor, actor === 'scheduler' ? 'system' : 'founder', 'gallery_publish_requested', null, { reason: 'automatic retry', result: r });
+  return r;
+}
 async function pipelineIdeas(env) {
   // Public fields only (founder decision 1 Nov 2026): wording, area, county where the visitor allowed it, month and
   // year, and a "Now a PlotNua Discovery" link. No reference, id, exact time, status or moderation detail.
@@ -1128,7 +1142,14 @@ async function pipelineGarden(env) {
 export default {
   /* Daily clean-up (cron trigger): enquiries past their 24-month limit are deleted, and photographs removed more than
      30 days ago are erased from storage (Gallery Publication and Image Licence 6.3). */
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    // Gallery publication (founder requirement 29 Nov 2026): every run, a published arrangement that is not live is retried
+    // here, bounded and throttled exactly as in the Studio, so retries never depend on the Galleries screen being open.
+    try { await retryGalleryPublications(env, 'scheduler'); } catch { /* curation not installed */ }
+    // The existing daily clean-up keeps its time (03:23 UTC); the trigger itself now runs every 15 minutes.
+    const at = new Date(event && event.scheduledTime ? event.scheduledTime : Date.now());
+    const daily = (event && event.cron === '23 3 * * *') || (at.getUTCHours() === 3 && at.getUTCMinutes() >= 23 && at.getUTCMinutes() < 38);
+    if (!daily) return;
     let enquiries_logged = 0;
     try { await CM.expire(env); } catch { /* commercial leads not installed */ }   // retention: migration 0032
     try { enquiries_logged = await logMissingRelayEnquiries(env); } catch { /* enquiry log not installed */ }
@@ -1512,17 +1533,7 @@ async function route(req, env) {
     // so the opening row and the rest are only ever saved and published together.
     if (p === '/api/admin/curation' && m === 'GET') {
       const v = await CU.view(env, await HP.published(env, pubSql(env)));
-      // Automatic retry (29 Nov 2026): a publication still not live (or failed) after 12 minutes starts the publisher again,
-      // at most every 10 minutes, so a transient failure never needs a manual step.
-      // bounded: at most CU.MAX_RETRIES automatic retries per published arrangement; one publisher run at a time (the
-      // workflow's own concurrency queue), and every run publishes the LATEST published arrangement, never an older one
-      if (v.installed && v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && !x.publication.retries_exhausted && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) {
-        const lastReq = await one(env, "SELECT at FROM audit WHERE action = 'gallery_publish_requested' ORDER BY at DESC LIMIT 1");
-        if (!lastReq || Date.now() - Date.parse(lastReq.at) > 10 * 60e3) {
-          const r = await requestGalleryPublish(env);
-          await audit(env, me.email, 'founder', 'gallery_publish_requested', null, { reason: 'automatic retry', result: r });
-        }
-      }
+      await retryGalleryPublications(env, me.email, v);
       return json({ ok: true, ...v });
     }
     if ((mm = p.match(/^\/api\/admin\/curation\/([a-z]+)$/)) && m === 'PUT') return json({ ok: true, ...(await CU.saveDraft(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });

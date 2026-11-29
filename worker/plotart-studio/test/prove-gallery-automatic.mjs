@@ -144,6 +144,24 @@ ps = await pubOf('spaces');
 check('R4 publishing again starts afresh (retries 0, no notification yet)', ps.state === 'publishing' && ps.retries === 0 && !ps.alerted, JSON.stringify(ps));
 await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'live', detail: 'main', live: { spaces: liveOf((await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'spaces')) } }, PIPE);
 
+// 6e · retries come from the Studio's own 15-minute schedule, not from the founder's screen (29 Nov 2026)
+const cur6 = (await call('GET', '/api/admin/curation', FOUNDER)).j.galleries.find(x => x.gallery_id === 'spaces').published.filter(x => !x.new);
+await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: [...cur6.slice(1, 3), cur6[0], ...cur6.slice(3)].map(x => ({ artist_id: x.artist_id, artwork_id: x.artwork_id })) });
+await call('POST', '/api/admin/curation/spaces/publish', FOUNDER);   // a different arrangement, not yet on the website
+await db.prepare("UPDATE audit SET at = ? WHERE action IN ('gallery_curation_published', 'gallery_publish_requested')").bind(new Date(Date.now() - 13 * 60e3).toISOString()).run();
+const reqs = async () => (await db.prepare("SELECT actor, detail FROM audit WHERE action = 'gallery_publish_requested' AND actor = 'scheduler'").all()).results;
+const cleanups = async () => (await db.prepare("SELECT COUNT(*) n FROM audit WHERE action = 'cleanup'").first()).n;
+const c0 = await cleanups(), W = await mf.getWorker();
+await W.scheduled({ cron: '8,23,38,53 * * * *', scheduledTime: Date.parse('2026-11-29T21:38:00Z') });
+const r1 = await reqs();
+await W.scheduled({ cron: '8,23,38,53 * * * *', scheduledTime: Date.parse('2026-11-29T21:53:00Z') });
+check('S1 the 15-minute schedule retries a publication not live after 12 minutes, without the Galleries screen open; a second run within 10 minutes does not repeat it',
+  r1.length === 1 && /automatic retry/.test(r1[0].detail) && (await reqs()).length === 1, JSON.stringify(await reqs()));
+check('S2 the daily clean-up still runs only at its own time (not on every 15-minute run)', await cleanups() === c0);
+await W.scheduled({ cron: '8,23,38,53 * * * *', scheduledTime: Date.parse('2026-11-30T03:23:00Z') });
+check('S3 … and does run at 03:23 UTC', await cleanups() === c0 + 1);
+await call('POST', '/api/pipeline/gallery-order/result', null, { status: 'live', detail: 'main', live: { spaces: liveOf((await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'spaces')) } }, PIPE);
+
 // 7 · a test account is never available; nobody else's work is ever attributed
 await call('POST', '/api/admin/galleries/spaces/members', FOUNDER, { artist_id: TEST });
 c = await cur();
