@@ -35,6 +35,21 @@ if [ -n "${ACTOR:-}" ] && ATLAS_WHY=$(bash "$(cd "$(dirname "$0")" && pwd)/verif
   echo "routine Atlas refresh: ${SHA:0:7} goes to promote-atlas (no approval)"; exit 0
 fi
 [ -z "${ACTOR:-}" ] || echo "not a routine Atlas refresh: ${ATLAS_WHY:-}"
+# Automated release governance (founder approval, 29 Nov 2026): a ROUTINE candidate, as judged by the trusted policy and
+# classifier copied from main (never the candidate's own), is promoted by job "promote-routine" without approval; that job
+# classifies it again, fail closed, before anything reaches main. MATERIAL or uncertain candidates wait for the founder.
+# NO_ROUTINE=1 (used only by the proofs of the approval path) can only make this STRICTER: everything waits for approval.
+if [ "${NO_ROUTINE:-}" = 1 ]; then CLS="routine route switched off (NO_ROUTINE=1)"; ROUTINE=0
+else CLS=$(python3 "$(cd "$(dirname "$0")" && pwd)/risk-classify.py" "$MAIN" "$SHA" 2>&1) && ROUTINE=1 || ROUTINE=0; fi
+if [ "$ROUTINE" = 1 ]; then
+  { echo "## Routine release: promoted automatically (governance policy, 29 Nov 2026)"
+    echo "- Commit [\`${SHA:0:7}\`]($REPO_URL/commit/$SHA) on \`$BRANCH\`, on top of production \`${MAIN:0:7}\`"
+    echo "- Classifier (trusted copy from main): $(echo "$CLS" | grep -v '^CLASS' | tr '\n' ' ' | cut -c1-400)"
+    echo "- promote-routine classifies it again before release; the live check and automatic rollback apply as always."; } >> "$SUM"
+  echo "release=false" >> "$OUT"; echo "routine=true" >> "$OUT"
+  echo "routine: ${SHA:0:7} goes to promote-routine (no approval)"; exit 0
+fi
+echo "material (founder approval): $(echo "$CLS" | tail -n 5 | tr '\n' ' ')"
 N=$(git diff --name-only "$MAIN" "$SHA" | wc -l | tr -d ' ')
 {
   echo "## Website release waiting for founder approval"
@@ -49,6 +64,9 @@ N=$(git diff --name-only "$MAIN" "$SHA" | wc -l | tr -d ' ')
   echo "| Files changed | $N |"
   echo ""
   echo "Full comparison: $REPO_URL/compare/${MAIN:0:12}...${SHA:0:12}"
+  echo ""
+  echo "### Why this needs your approval (trusted classifier)"
+  echo "$CLS" | grep -E '^ - |switched off|could not classify' | head -15 || true
   echo ""
   echo "### Files changed"
   # shellcheck disable=SC2016  # literal backticks (Markdown code), nothing to expand

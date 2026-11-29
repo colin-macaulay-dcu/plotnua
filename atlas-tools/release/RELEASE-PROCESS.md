@@ -140,3 +140,14 @@ The scripts push nothing when any of these is true:
 3. Delete the old key.
 
 **Emergency:** suspend or uninstall the App; releases are then refused, and nothing unchecked can reach production. To let checked releases through while that is fixed, untick the required check in `protect-main`.
+
+## Automated release governance (founder approval, 29 Nov 2026)
+
+Routine changes release without any founder approval; everything else waits exactly as before.
+
+- **Policy:** `atlas-tools/release/auto-policy.json`. **Classifier:** `atlas-tools/release/risk-classify.py` (exit 0 routine, 2 material, 1 unreadable = material). Both live under `atlas-tools/release/**`, which the policy itself protects, and every caller runs the copy **from main**, so a candidate can never classify or authorise itself.
+- **Routine** means: only routine paths; no protected file (workflows, release tooling, legal pages, agreements, payments, checkout, access, test-artist lists, Worker configuration, integrations); no added or removed line about commission, rental rates, agreement or privacy versions, payments, credentials, access, switches or destructive SQL; only additive migrations (new tables and indexes, judged by the governed migration checker); no symlink, mode change or unknown path.
+- **Website:** `release-promote.yml` job `preview` classifies; a routine candidate goes to job `promote-routine` (re-classified, then the same `promote.sh`: freshness, atomic main + `prod/` tag, live check, automatic rollback).
+- **Studio:** `studio-auto-release.yml` runs after every successful "Release to production". It applies new additive migrations through `studio-d1-migration.yml` (two verified backups first; studio-database-auto), never a non-additive one, then starts `studio-deploy.yml`, which routes itself: routine → `studio-production-auto` (token scope verified by `studio/cf-token-scope.py`, gallery order saved and compared in release-automation, automatic Worker rollback on failure); material → `studio-production.` (founder approval).
+- **Proofs:** `prove-risk-classify.py` (every candidate kind), `prove-governance-workflows.py` (no bypass route), `studio/prove-cf-token-scope.py`, plus the existing approval, Atlas and promote proofs, all run by `prove-release-promote.sh`.
+- **Founder-only settings:** the `studio-production-auto` environment (main only, no reviewer, a Workers-Scripts-only token and the four identifiers), and the main ruleset's "Restrict updates" (bypass: the PlotNua Release App; repository admins for pull requests only).
