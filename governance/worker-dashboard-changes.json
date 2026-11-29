@@ -1,0 +1,12 @@
+{
+  "what_this_is": "Worker deployments made in the Cloudflare dashboard that are acknowledged as authorised (founder direction 28 Nov 2026). The daily Worker deployment audit reports any dashboard deployment as a discrepancy unless its exact version id is listed here with the reason and the approval it carried out. Add entries only by a reviewed commit.",
+  "acknowledged": [
+    {
+      "worker": "plotnua-art-space-register",
+      "version_id": "9df31da9-b0f1-4463-b8ff-2204fc6412bd",
+      "time": "2026-11-27T07:48:45Z",
+      "change": "Add variable: EXTRA_ORIGINS = https://plotart.ie",
+      "reason": "Domain migration R1 test go-live: this Worker's production deploys keep dashboard variables (--keep-vars), so the value declared in worker/art-space-register/wrangler.toml (commit 0301e285) was also set in the dashboard. Live value verified equal to the repository on 28 Nov 2026."
+    }
+  ]
+}
