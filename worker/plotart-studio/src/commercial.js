@@ -297,15 +297,19 @@ export async function hostRegistration(env, b) {
   await need(env);
   const ref = str(b && b.reference, 60, 'Register reference', { min: 3, optional: false });
   const county = str(b.county, 60, 'County', { min: 3, optional: false });
-  const mail = email(b.email);
-  // exactly one lead per registration: by its register record id, or by the same email from the register (a re-send after
-  // an outage, or the six-hourly reconciliation, never makes a second lead)
-  const dup = await one(env, "SELECT id, reference FROM commercial_leads WHERE source = 'host_register' AND (summary LIKE ? OR lower(contact_email) = lower(?))", `%[${ref}]%`, mail || '');
+  // The register record id is the ONLY identity (founder decision 29 Nov 2026): it is kept on the registration's own
+  // timeline event (unique, not editable), so a re-send after an outage or the six-hourly reconciliation never makes a
+  // second lead, and two different registrations are never merged because they share an email address.
+  const key = `asr:${ref}`;
+  const dup = await one(env, 'SELECT l.id, l.reference FROM commercial_events e JOIN commercial_leads l ON l.id = e.lead_id WHERE e.gmail_message_id = ?', key);
   if (dup) return { id: dup.id, reference: dup.reference, duplicate: true };
+  // A registration whose Studio record was deleted (withdrawal or a deletion request) is never recreated by a late re-send.
+  const gone = await one(env, "SELECT 1 AS x FROM audit WHERE action = 'commercial_lead_deleted' AND detail LIKE ?", `%"register_ref":"${ref.replace(/[%_"\\]/g, '')}"%`);
+  if (gone) return { suppressed: true };
   const place = county.charAt(0).toUpperCase() + county.slice(1);
   const c = await createLead(env, 'art space register', { business: `Private home, ${place}`.slice(0, 160), contact_name: b.first_name, contact_email: b.email,
     location: place, interest: 'hosting', space: 'home', summary: `Home hosting registration from the Art Space Register [${ref}]` }, { source: 'host_register' });
-  await event(env, c.id, 'form', 'Registered a home to host art (Art Space Register)', 'art space register');
+  await event(env, c.id, 'form', 'Registered a home to host art (Art Space Register)', 'art space register', { gmail: key });
   return c;
 }
 
@@ -317,8 +321,11 @@ export async function deleteLead(env, actor, id, b) {
   if (!b || String(b.confirm || '').trim() !== l.reference) throw new Bad('Type the lead’s reference to confirm');
   const inv = await one(env, "SELECT COUNT(*) AS n FROM commercial_documents WHERE lead_id = ? AND kind IN ('invoice','credit_note') AND status IN ('issued','paid')", l.id);
   if (inv && inv.n) throw new Bad('This lead has an issued invoice, which must be kept for Revenue records until its retention date');
+  const reg = l.source === 'host_register' ? await one(env, "SELECT gmail_message_id AS k FROM commercial_events WHERE lead_id = ? AND gmail_message_id LIKE 'asr:%'", l.id) : null;
   await env.DB.prepare('DELETE FROM commercial_leads WHERE id = ?').bind(l.id).run();
-  await audit(env, actor, 'commercial_lead_deleted', { reference: l.reference, source: l.source });   // no personal data in the audit
+  // no personal data in the audit: the lead reference and, for a home registration, the register's record id (a tombstone,
+  // so that a late re-send can never recreate it)
+  await audit(env, actor, 'commercial_lead_deleted', { reference: l.reference, source: l.source, ...(reg ? { register_ref: reg.k.slice(4) } : {}) });
   return { deleted: l.reference };
 }
 
