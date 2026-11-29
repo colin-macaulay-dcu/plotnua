@@ -1,0 +1,11 @@
+{
+ "_about": "Founder-approved changes the read-only cutover monitor (atlas-tools/release/cutover-check.py) accepts. Each entry names ONE observation and the EXACT value it may now have; any other value still fails. Every accepted entry is listed in the run summary. Add an entry only with a recorded founder approval.",
+ "approved": [
+  {
+   "key": "R redirect http://plotart.ie/",
+   "value": [301, "https://plotart.ie/"],
+   "approved": "2026-11-28",
+   "reference": "plotart.ie Always Use HTTPS (founder instruction 28 Nov 2026 18:54; enabled and verified the same evening)"
+  }
+ ]
+}
