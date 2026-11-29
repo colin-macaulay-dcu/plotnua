@@ -28,6 +28,13 @@ TLS observations are only meaningful from an unproxied network: run it from GitH
       registers, geocode, permission, ideas) answers without a server error and with the same status as before.
   M   Maps: the Google Maps key and the Cesium token on Your Plot are unchanged; the Maps JavaScript API serves the key
       for plotnua.ie; Cesium ion accepts the token.
+Judging differences (29 Nov 2026): `compare` fails only on UNEXPECTED differences. A difference is explained, listed
+in the run summary and does not fail the run, only when it is (a) a plotnua.ie file, sitemap, robots.txt or file count
+that now equals the current build of main exactly; (b) a plotart.ie page that now equals, byte for byte, the rebuild of
+an authorised plotart.ie release (a successful "deploy" job of plotart-site-deploy.yml on main, found and rebuilt by
+authorised-releases.py and passed as --plotart-releases); or (c) an observation that now has EXACTLY the value recorded
+for it in governance/cutover-approved-changes.json. Anything else, including any other value, fails as before.
+`reclassify --baseline b.json --after a.json --dist <dir> [--plotart-releases r.json]` re-judges a finished run offline.
 Email DELIVERY is not sent from here: the founder's two test messages (hello@ in and out) and one Resend relay test
 are listed in the A3 runbook (worker/CUTOVER-SEQUENCE.md) and checked by hand.
 """
@@ -184,10 +191,24 @@ def section_seo():
     rec("S plotart.ie robots.txt and X-Robots-Tag", [s, hashlib.sha256(body).hexdigest(), h.get("x-robots-tag", "")])
 
 
+BEACON = re.compile(rb'<script[^>]*static\.cloudflareinsights\.com[^>]*></script>\n?')   # injected at the edge, never in a build
+
+
+def strip_edge(body):
+    """Cloudflare Web Analytics (auto-install, on plotart.ie since 26 Nov 2026) injects its beacon into HTML at the edge.
+    The page is compared without it, so a release still matches its build; whether it is injected is recorded apart."""
+    return BEACON.sub(b"", body), bool(BEACON.search(body))
+
+
 def section_plotart():
+    injected = []
     for p in PLOTART:
-        s, body, h = fetch("https://plotart.ie/" + p)
+        s, body, h = fetch("https://plotart.ie/" + p, headers={"Accept": "text/html"})
+        body, beacon = strip_edge(body)
+        if beacon:
+            injected.append(p or "/")
         rec(f"P plotart.ie/{p}", [s, hashlib.sha256(body).hexdigest()], s == 200 if s != 200 else None)
+    rec("X plotart.ie pages with an edge-injected analytics beacon (Cloudflare Web Analytics auto-install)", injected)
     r = subprocess.run([sys.executable, str(ROOT / "atlas-tools/release/site-health.py")], cwd=ROOT, capture_output=True, text=True)
     last = (r.stdout.strip().splitlines() or [""])[-1]
     rec("P site health (H1-H6: pages, Studio behind Access, public Workers)", last, r.returncode == 0 if r.returncode else None)
@@ -263,6 +284,9 @@ def section_a4(dist):
     sec = {k: h.get(k, "") for k in ("permissions-policy", "x-content-type-options", "referrer-policy", "content-security-policy")}
     rec("A4 security headers on the homepage", {k: bool(v) for k, v in sec.items()},
         all(sec[k] for k in ("permissions-policy", "x-content-type-options")) or False)
+    s, body, _ = fetch("https://plotnua.ie/", headers={"Accept": "text/html"})
+    rec("A4 no edge-injected analytics beacon on plotnua.ie (consent: Cookiebot governs all measurement)",
+        bool(BEACON.search(body)), (not BEACON.search(body)) or False)
     s, body, _ = fetch("https://plotnua.ie/robots.txt")
     txt = body.decode("utf-8", "replace")
     allow = "Sitemap:" in txt and not re.search(r"(?ms)^User-agent:\s*\*\s*$\s*^Disallow:\s*/\s*$", txt)
@@ -275,10 +299,105 @@ def section_a4(dist):
     rec("A4 response time ms (median, max)", [times[len(times) // 2], times[-1]], (times[-1] < 3000) or False)
 
 
+# ---- judging differences (29 Nov 2026): verified, authorised releases are not failures; anything else still is ----
+APPROVED_FILE = ROOT / "governance/cutover-approved-changes.json"
+
+
+def load_releases(path):
+    """The authorised plotart.ie releases found and rebuilt by authorised-releases.py (newest first)."""
+    return json.loads(Path(path).read_text(encoding="utf-8")) if path and Path(path).is_file() else []
+
+
+def load_approved():
+    """Founder-approved changes: each entry names one observation and the EXACT value it may now have."""
+    if not APPROVED_FILE.is_file():
+        return {}
+    return {e["key"]: e for e in json.loads(APPROVED_FILE.read_text(encoding="utf-8"))["approved"]}
+
+
+def sha_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path and Path(path).is_file() else None
+
+
+def plotart_file(dist, page):
+    rel = page + "index.html" if page == "" or page.endswith("/") else page
+    return Path(dist) / rel
+
+
+def classify(base, out, dist, releases, approved, mode):
+    """Every difference between the baseline and this run lands in exactly one class:
+       release-plotnua   a plotnua.ie file (or sitemap/robots, or the file count) now equals the current build of main
+       release-plotart   a plotart.ie page now equals, byte for byte, the rebuild of an authorised plotart.ie release
+       approved          the observation equals exactly the value recorded in governance/cutover-approved-changes.json
+       unexpected        anything else: these, and only these, fail the run."""
+    res = {"release-plotnua": [], "release-plotart": [], "approved": [], "new": [], "unexpected": []}
+    nfiles = len(build_paths(dist)) if dist and Path(dist).is_dir() else None
+    for k in sorted(set(base) | set(out)):
+        if k.startswith(("_", "D-info", "R-info")) or k.startswith("A4 "):
+            continue
+        if mode == "a4" and k.startswith("R "):
+            continue          # TLS and redirects change by design at A4: asserted absolutely in the A4 section
+        now = out.get(k)
+        if base.get(k) == now:
+            continue
+        ok200 = isinstance(now, list) and len(now) == 2 and now[0] == 200
+        if ok200 and dist and (k.startswith("W ") or k in ("S plotnua.ie/sitemap.xml", "S plotnua.ie/robots.txt")):
+            rel = k[2:] if k.startswith("W ") else k.split("/", 1)[1]
+            if sha_file(Path(dist) / rel) == now[1]:
+                res["release-plotnua"].append((k, "current build of main"))
+                continue
+        if k == "W every published file answers 200" and nfiles and now == f"{nfiles}/{nfiles}":
+            res["release-plotnua"].append((k, f"all {nfiles} files of the current build answer 200"))
+            continue
+        if ok200 and k.startswith("P plotart.ie/") and k[len("P plotart.ie/"):] not in ("robots.txt",):
+            page = k[len("P plotart.ie/"):]
+            hit = next((r for r in releases if sha_file(plotart_file(r["dist"], page)) == now[1]), None)
+            if hit:
+                res["release-plotart"].append((k, f"authorised release {hit['commit'][:8]} (run {hit['run_id']})"))
+                continue
+        e = approved.get(k)
+        if e is not None and e.get("value") == now:
+            res["approved"].append((k, f"approved {e.get('approved')} · {e.get('reference')}"))
+            continue
+        if k not in base and not k.startswith(("W ", "P ", "S ", "D ", "F ")):
+            # a check added to the monitor after the baseline: recorded now, compared from the next baseline
+            # (published files, pages, DNS, SEO and endpoints never qualify: a new one must match a release or fail)
+            res["new"].append((k, "observation added to the monitor after the baseline"))
+            continue
+        res["unexpected"].append((k, ""))
+    return res
+
+
+def report(res, base, out):
+    for k, _ in res["unexpected"][:40]:
+        print("  CHANGED", k, "·", str(base.get(k))[:90], "->", str(out.get(k))[:90])
+    if len(res["unexpected"]) > 40:
+        print(f"  CHANGED … and {len(res['unexpected']) - 40} more")
+    for cls, label in (("release-plotnua", "verified plotnua.ie release"), ("release-plotart", "verified plotart.ie release"),
+                       ("approved", "founder-approved change"), ("new", "new observation (no baseline value)")):
+        if res[cls]:
+            why = sorted({w for _, w in res[cls]})
+            print(f"  note: {len(res[cls])} change(s) explained as {label}: " + "; ".join(why)[:300])
+            for k, w in res[cls]:
+                if not k.startswith("W ") or k == "W every published file answers 200":
+                    print(f"    explained {k} · {w}")
+    print("— delegation (expected to change at A3):",
+          base.get("D-info nameservers via google"), "->", out.get("D-info nameservers via google"))
+    return [k for k, _ in res["unexpected"]]
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("baseline", "compare", "a4"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("baseline", "compare", "a4", "reclassify"):
         sys.exit(__doc__)
     arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
+    if sys.argv[1] == "reclassify":       # re-judge a finished run offline: no network, same rules
+        base = json.loads(Path(arg("--baseline")).read_text(encoding="utf-8"))
+        after = json.loads(Path(arg("--after")).read_text(encoding="utf-8"))
+        mode = (after.get("_meta") or {}).get("mode", "compare")
+        diffs = report(classify(base, after, arg("--dist"), load_releases(arg("--plotart-releases")), load_approved(), mode),
+                       base, after)
+        print(f"RECLASSIFIED · {mode} · {len(diffs)} unexpected change(s)")
+        sys.exit(1 if diffs else 0)
     dist = arg("--dist")
     if not dist or not Path(dist).is_dir():
         sys.exit("--dist <plotnua build dir> is required (python3 atlas-tools/plotnua_site_build.py . <dir> --mode live)")
@@ -297,32 +416,14 @@ def main():
     target = arg("--out")
     if target:
         Path(target).write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
-    diffs, released = [], []
+    diffs = []
     if sys.argv[1] in ("compare", "a4"):
         base = json.loads(Path(arg("--baseline")).read_text(encoding="utf-8"))
-        for k in sorted(set(base) | set(out)):
-            if k.startswith(("_", "D-info", "R-info")) or k.startswith("A4 "):
-                continue
-            if sys.argv[1] == "a4" and k.startswith("R "):
-                continue          # TLS and redirects change by design at A4: asserted absolutely in the A4 section
-            if base.get(k) != out.get(k):
-                if k.startswith("W ") and out.get(k) and out[k][0] == 200:
-                    # a website file that changed is accepted only if it is now exactly the file of the current build
-                    # (a legitimate release published during the window), never anything else
-                    f = Path(dist) / k[2:]
-                    if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() == out[k][1]:
-                        released.append(k)
-                        continue
-                diffs.append(k)
-                if len(diffs) <= 40:
-                    print("  CHANGED", k, "·", str(base.get(k))[:90], "->", str(out.get(k))[:90])
-        if released:
-            print(f"  note: {len(released)} website file(s) changed to exactly the current build (a release in the window)")
-        print("— delegation (expected to change at A3):",
-              base.get("D-info nameservers via google"), "->", out.get("D-info nameservers via google"))
+        diffs = report(classify(base, out, dist, load_releases(arg("--plotart-releases")), load_approved(), sys.argv[1]),
+                       base, out)
     n = len([k for k in out if not k.startswith("_")])
     print(f"CUTOVER CHECK · {sys.argv[1]} · {n} observations · {len(fails)} failed" +
-          (f" · {len(diffs)} changed since the baseline" if sys.argv[1] in ("compare", "a4") else ""))
+          (f" · {len(diffs)} unexpected change(s) since the baseline" if sys.argv[1] in ("compare", "a4") else ""))
     sys.exit(1 if fails or diffs else 0)
 
 
