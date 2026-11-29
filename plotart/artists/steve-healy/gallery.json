@@ -66,10 +66,15 @@
    "dhash": "6919b44e21b0586c",
    "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
    "stem": "stone-wall-to-the-sea-1"
+  },
+  {
+   "dhash": "4329e82c5c594d33",
+   "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+   "stem": "poll-na-bpeist-the-worm-s-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-29T14:37:33.457Z",
+  "approved_at": "2026-11-29T14:52:49.082Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-29T14:37:33.457Z",
   "licence_accepted_at": "2026-11-29T13:03:58.965Z",
@@ -77,7 +82,7 @@
   "permission_ref": "PA-PERM-ahbb8gnocjt",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -415,6 +420,62 @@
    "slug": "stone-wall-to-the-sea",
    "title": "Stone Wall to the Sea",
    "w_cm": 36,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.75,
+   "description": "What drew me to Poll na bPéist was how neatly that rectangle sits in the rough limestone of Inis Mór. I wanted to catch the deep blue-green of the pool beside the white Atlantic surf, with all that movement just a few feet from the still water.",
+   "h_cm": 61,
+   "id": "whp9f9my6ge",
+   "images": [
+    {
+     "alt": "A deep turquoise rectangular pool sits in pale limestone on Inis Mór, with white Atlantic surf breaking along the rock ledge.",
+     "aspect": 1.24713,
+     "derivatives": [
+      {
+       "file": "poll-na-bpeist-the-worm-s-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        481
+       ]
+      },
+      {
+       "file": "poll-na-bpeist-the-worm-s-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        962
+       ]
+      },
+      {
+       "file": "poll-na-bpeist-the-worm-s-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1604
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3482,
+      2792
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 2350,
+   "price_on_request": false,
+   "slug": "poll-na-bpeist-the-worm-s",
+   "title": "Poll na bPéist (The Worm's Lair)",
+   "w_cm": 76,
    "year": 2025
   }
  ]
