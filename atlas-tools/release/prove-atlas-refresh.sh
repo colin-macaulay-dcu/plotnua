@@ -27,7 +27,7 @@ reset_main; page 598 97 881 > index.html; stats 598 97 881 1128 2026-11-14T06:00
 LABEL="a genuine refresh by the App (both files, figures and record agree)"; yes_ "$S" "$B" "$BOT" push
 LABEL="pushed by the founder's account / a Claude session"; no_ "$S" "$B" "colin-macaulay-dcu" push
 PV="$HERE/release-preview.sh"
-pv() { : > "$T/out"; : > "$T/sum"; ACTOR="$1" EVENT="$2" GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$S" "$B" > "$T/plog" 2>&1; }
+pv() { : > "$T/out"; : > "$T/sum"; NO_ROUTINE=1 ACTOR="$1" EVENT="$2" GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$S" "$B" > "$T/plog" 2>&1; }
 pv "$BOT" push; rc=$?
 ok "preview: the App's genuine refresh goes to promote-atlas (atlas=true, release=false: no approval asked)" '[ $rc = 0 ] && grep -qx atlas=true "$T/out" && grep -qx release=false "$T/out" && ! grep -qx release=true "$T/out"'
 pv "colin-macaulay-dcu" push; rc=$?

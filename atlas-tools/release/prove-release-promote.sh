@@ -171,4 +171,7 @@ ok "stage 2: promote.sh pushes main only through the atomic App push (no other p
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately
 echo; bash "$(dirname "$P")/prove-atlas-refresh.sh" 2>/dev/null; rc=$?; ok "routine Atlas refresh exception proof passes (prove-atlas-refresh.sh)" '[ $rc = 0 ]'
 echo; bash "$(dirname "$P")/prove-founder-approval.sh" 2>/dev/null; rc=$?; ok "founder approval checkpoint proof passes (prove-founder-approval.sh)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/prove-risk-classify.py" 2>/dev/null; rc=$?; ok "automated release governance classifier proof passes (prove-risk-classify.py)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/prove-governance-workflows.py" 2>/dev/null; rc=$?; ok "governance workflow wiring proof passes (prove-governance-workflows.py)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/studio/prove-cf-token-scope.py" 2>/dev/null; rc=$?; ok "Cloudflare deploy credential scope check proof passes (studio/prove-cf-token-scope.py)" '[ $rc = 0 ]'
 echo; echo "RELEASE PROMOTE PROOF · $([ $fails = 0 ] && echo OK || echo FAIL) · $fails failed"; rm -rf "$T"; exit $fails

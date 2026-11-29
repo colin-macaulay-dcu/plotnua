@@ -141,8 +141,8 @@ def should_run(job, ctx, results):
 BRANCHES = ["release/auto/artist-submissions-abc1234", "release/auto/atlas-stats-abc1234", "release/auto/rollback-artist-submissions-abc1234",
             "release/auto/plotart-gallery-abc1234", "release/auto/garden-abc1234", "release/auto/ideas-abc1234",
             "release/auto/rollback-plotart-x", "release/auto/rollback-garden-x", "release/auto/rollback-ideas-x", "main", "feature/x", "release/manual-x"]
-PREVIEW = {"offered": ("success", "true", ""), "nothing": ("success", "false", ""), "atlas": ("success", "false", "true"),
-           "failed": ("failure", "", ""), "cancelled": ("cancelled", "", "")}
+PREVIEW = {"offered": ("success", "true", "", ""), "nothing": ("success", "false", "", ""), "atlas": ("success", "false", "true", ""),
+           "routine": ("success", "false", "", "true"), "failed": ("failure", "", "", ""), "cancelled": ("cancelled", "", "", "")}
 ACTORS = ["plotnua-release[bot]", "colin-macaulay-dcu", "github-actions[bot]"]
 APPROVAL = {"approved": "success", "rejected": "failure", "expired": "failure", "cancelled": "cancelled"}
 
@@ -156,13 +156,13 @@ def simulate(wf):
         ctx = {"github": {"event": {"workflow_run": {"conclusion": concl, "event": event, "head_branch": br, "head_sha": "a" * 40,
                                                      "actor": {"login": actor}}}}}
         results, outputs = {}, {}
-        for name in ("preview", "approval", "promote", "promote-atlas"):
+        for name in ("preview", "approval", "promote", "promote-atlas", "promote-routine"):
             j = jobs[name]
             c = copy.deepcopy(ctx); c["needs"] = {k: {"result": results[k], "outputs": outputs.get(k, {})} for k in results}
             if not should_run(j, c, results):
                 results[name] = "skipped"; continue
             if name == "preview":
-                results[name], rel, atl = PREVIEW[pv]; outputs[name] = {"release": rel, "atlas": atl}
+                results[name], rel, atl, rou = PREVIEW[pv]; outputs[name] = {"release": rel, "atlas": atl, "routine": rou}
             elif name == "approval":
                 if (j.get("environment") or {}).get("name") != "website-production":
                     results[name] = "success"   # an unprotected job would simply run
@@ -176,6 +176,10 @@ def simulate(wf):
         expect_approval_asked = eligible and pv == "offered"
         expect_atlas = (eligible and pv == "atlas" and br.startswith("release/auto/atlas-stats-") and actor == "plotnua-release[bot]"
                         and event == "push")
+        # governance (29 Nov 2026): promote-routine runs only for a push-started candidate the trusted classifier found routine
+        expect_routine = eligible and pv == "routine" and event == "push"
+        if (results["promote-routine"] == "ran") != expect_routine:
+            problems.append("promote-routine %s for %s/%s/%s preview=%s" % ("RAN" if results["promote-routine"] == "ran" else "did not run", concl, event, br, pv))
         if (results["promote-atlas"] == "ran") != expect_atlas:
             problems.append("promote-atlas %s for %s/%s/%s/%s preview=%s" % ("RAN" if results["promote-atlas"] == "ran" else "did not run", concl, event, br, actor, pv))
         if (results["promote"] == "ran") != expect_promote:
@@ -190,14 +194,14 @@ def main():
     n, problems = simulate(wf)
     for p in problems[:20]:
         print("  FAIL  " + p)
-    print("  %s  %d combinations: promote runs only after the founder approved an offered release; promote-atlas only for an App-pushed atlas-stats refresh the preview classified as routine" % ("PASS" if not problems else "FAIL", n))
+    print("  %s  %d combinations: promote runs only after the founder approved an offered release; promote-routine only for a push-started candidate the trusted classifier found routine; promote-atlas only for an App-pushed atlas-stats refresh the preview classified as routine" % ("PASS" if not problems else "FAIL", n))
     fails = 1 if problems else 0
     # planted faults: each must let promote run without approval somewhere, and be caught
     def fault(label, mutate):
         nonlocal fails
         w = copy.deepcopy(wf); mutate(w["jobs"])
         _, pr = simulate(w)
-        caught = any(p.startswith("promote RAN") or p.startswith("promote-atlas RAN") for p in pr)
+        caught = any(p.startswith("promote RAN") or p.startswith("promote-atlas RAN") or p.startswith("promote-routine RAN") for p in pr)
         print("  %s  planted fault caught: %s" % ("PASS" if caught else "FAIL", label))
         fails += 0 if caught else 1
     base_if = wf["jobs"]["promote"]["if"]
@@ -210,6 +214,10 @@ def main():
     fault("Atlas release job accepts any release branch", lambda j: j["promote-atlas"].__setitem__("if", atl_if.replace("startsWith(github.event.workflow_run.head_branch, 'release/auto/atlas-stats-') &&", "")))
     fault("Atlas release job accepts any pusher", lambda j: j["promote-atlas"].__setitem__("if", atl_if.replace("github.event.workflow_run.actor.login == 'plotnua-release[bot]' &&", "")))
     fault("Atlas release job runs for an ordinary offered release", lambda j: j["promote-atlas"].__setitem__("if", atl_if.replace("needs.preview.outputs.atlas == 'true' && needs.preview.outputs.release != 'true'", "needs.preview.outputs.release == 'true'")))
+    rou_if = wf["jobs"]["promote-routine"]["if"]
+    fault("Routine release job runs for an offered (material) release", lambda j: j["promote-routine"].__setitem__("if", rou_if.replace("needs.preview.outputs.routine == 'true' && needs.preview.outputs.release != 'true'", "needs.preview.outputs.release == 'true'")))
+    fault("Routine release job ignores the classifier", lambda j: j["promote-routine"].__setitem__("if", rou_if.replace("needs.preview.outputs.routine == 'true' && ", "")))
+    fault("Routine release job runs with always()", lambda j: j["promote-routine"].__setitem__("if", "always() && " + rou_if.replace("needs.preview.outputs.routine == 'true'", "true")))
     print("APPROVAL JOBS PROOF · %s · %d failed" % ("OK" if fails == 0 else "FAIL", fails))
     return 1 if fails else 0
 
