@@ -8,7 +8,7 @@
 //   D  the workflow: founder approval, settings read before and after, outside check, automatic rollback, never activate.sh
 //   node atlas-tools/release/studio/prove-relay-release.mjs
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, copyFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -67,8 +67,8 @@ const sc = async (name, bindings, expect, when = 'before', must) => {
   const s = await settings(bindings, when);
   check(`${name} → ${expect ? 'deploy proceeds' : 'deploy REFUSED'}`, (s.code === 0) === expect && noLeak(s.out) && (!must || must.test(s.out)), s.out.trim().split('\n').pop());
 };
-await sc("today's live relay (29 Oct: open, email on, no garden switch yet)", TODAY, true, 'before', /will be added, with no change in behaviour: GARDEN_ENQUIRIES_ENABLED="false", HIRE_ENQUIRIES_ENABLED="false", HIRE_TERMS_ENABLED="false", HIRE_SCREEN_USE="false"/);
-const HIRE_OFF = ['HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE'].map(k => plain(k, 'false'));
+await sc("today's live relay (29 Oct: open, email on, no garden switch yet)", TODAY, true, 'before', /will be added, with no change in behaviour: GARDEN_ENQUIRIES_ENABLED="false", HIRE_ENQUIRIES_ENABLED="false", HIRE_TERMS_ENABLED="false", HIRE_SCREEN_USE="false", LEAD_CAPTURE_ENABLED="false", BUSINESS_ENQUIRIES_ENABLED="false", HOST_REGISTER_ENABLED="false"/);
+const HIRE_OFF = ['HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE', 'LEAD_CAPTURE_ENABLED', 'BUSINESS_ENQUIRIES_ENABLED', 'HOST_REGISTER_ENABLED'].map(k => plain(k, 'false'));
 // domain migration R1: the two settings as wrangler.enquiry.toml declares them ("" = unchanged; "https://plotart.ie" once approved)
 const TOML_VAR = k => (readFileSync(join(HERE, '../../../worker/plotart-studio/wrangler.enquiry.toml'), 'utf8').match(new RegExp('^' + k + '\\s*=\\s*"([^"]*)"', 'm')) || [])[1];
 const DOMAIN_NOW = [plain('EXTRA_ORIGINS', TOML_VAR('EXTRA_ORIGINS')), plain('PUBLIC_GALLERY_URL', TOML_VAR('PUBLIC_GALLERY_URL'))];
@@ -81,6 +81,8 @@ await sc('live Art for Hire enquiries ON: the deploy would close them', [...TODA
 await sc('after the deploy: the garden switch missing', TODAY, false, 'after');
 await sc('live relay with email OFF (MAILER none): the deploy would switch it on', TODAY.map(b => b.name === 'MAILER' ? plain('MAILER', 'none') : b), false);
 await sc('live relay CLOSED: the deploy would open it', TODAY.map(b => b.name === 'ENQUIRIES_ENABLED' ? plain('ENQUIRIES_ENABLED', 'false') : b), false);
+await sc('live lead capture ON: the deploy would switch it off', [...TODAY, plain('LEAD_CAPTURE_ENABLED', 'true')], false);
+await sc('after the deploy: a commercial inbound switch missing', [...TODAY, plain('GARDEN_ENQUIRIES_ENABLED', 'false'), ...HIRE_OFF.slice(0, -1), ...DOMAIN_NOW], false, 'after');
 await sc('live garden route ON: the deploy would close it', [...TODAY, plain('GARDEN_ENQUIRIES_ENABLED', 'true')], false);
 await sc('a live variable the deploy would drop', [...TODAY, plain('EXTRA_SWITCH', 'x')], false);
 await sc('the email key secret missing', TODAY.filter(b => b.name !== 'RESEND_API_KEY'), false);
@@ -95,7 +97,7 @@ server.close();
 console.log('C · the relay code (no database touched: every request is refused before it)');
 async function relay(srcDir, env) {
   const d = join(T, 'r' + Math.random().toString(36).slice(2)); mkdirSync(d);
-  for (const f of ['enquiry.js', 'mailer.js', 'founding.js', 'hire-enquiry.js', 'hire-rules.js']) { try { copyFileSync(join(srcDir, f), join(d, f)); } catch {} }   // + Art for Hire (3B-3)
+  for (const f of readdirSync(srcDir).filter(f => f.endsWith('.js'))) copyFileSync(join(srcDir, f), join(d, f));   // every module the relay may import (commercial inbound, 29 Nov 2026)
   writeFileSync(join(d, 'package.json'), '{"type":"module"}');
   const mod = (await import(pathToFileURL(join(d, 'enquiry.js')).href)).default;
   let ip = 0;

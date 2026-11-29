@@ -33,7 +33,10 @@ console.log(`  secrets: ${secrets.join(', ') || 'none'} (names only) · database
 // absent switch already means closed, so adding it as "false" changes nothing. After the deploy it must be present.
 // Art for Hire (Stage 3B-5): its three switches likewise predate nothing live; each is closed unless exactly "true", so adding
 // them as "false" changes nothing. Any other value, or changing one already set, is refused as before.
-const ADDABLE = { GARDEN_ENQUIRIES_ENABLED: 'false', HIRE_ENQUIRIES_ENABLED: 'false', HIRE_TERMS_ENABLED: 'false', HIRE_SCREEN_USE: 'false' }, added = [];
+const ADDABLE = { GARDEN_ENQUIRIES_ENABLED: 'false', HIRE_ENQUIRIES_ENABLED: 'false', HIRE_TERMS_ENABLED: 'false', HIRE_SCREEN_USE: 'false',
+  // Commercial inbound (29 Nov 2026): lead capture, business enquiries and host-register forwarding are each refused (503) unless
+  // exactly "true" (commercial-inbound.js), so adding them as "false" changes nothing; switching one on is a separate founder step.
+  LEAD_CAPTURE_ENABLED: 'false', BUSINESS_ENQUIRIES_ENABLED: 'false', HOST_REGISTER_ENABLED: 'false' }, added = [];
 // Domain migration R1 (26 Nov 2026): these two may be added or changed, but only to exactly these values. Empty means
 // today's behaviour; "https://plotart.ie" is set only by a founder-approved release and this deploy's own approval.
 const DOMAIN = { EXTRA_ORIGINS: ['', 'https://plotart.ie'], PUBLIC_GALLERY_URL: ['', 'https://plotart.ie'] }, domain = [];
