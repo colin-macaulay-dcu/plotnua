@@ -96,6 +96,19 @@ v = await adm();
 check('F1 removing Ste takes him out; adding him again makes all three of his works available again (earlier exclusions do not carry over)',
   gone && sp(v).members.find(m => m.artist_id === 'aste').works === 3, JSON.stringify(sp(v).members));
 
+// 6b · one coordinated process: opening Being is what opens it publicly (29 Nov 2026)
+let ob = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING' });
+check('H1 Being cannot open with nothing to show (no member with an available work): refused, still in preparation', ob.s === 409
+  && (await call('GET', '/api/admin/curation', FOUNDER)).j.galleries.find(x => x.gallery_id === 'being').status === 'in_preparation', ob.t.slice(0, 200));
+await call('POST', '/api/admin/galleries/being/members', FOUNDER, { artist_id: 'azed' });
+ob = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING' });
+const pb = (await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'being');
+check('H2 with a member, opening Being publishes its automatic arrangement at once (no Curate step), so the website can open it with something to show',
+  ob.s === 200 && pb.status === 'open' && JSON.stringify(pb.opening) === JSON.stringify([{ position: 1, artist: 'zed-test', work: 'wazed1' }]), JSON.stringify(pb));
+const cl = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'in_preparation' });
+const pc = (await call('GET', '/api/pipeline/gallery-curation', null, undefined, PIPE)).j.galleries.find(x => x.gallery === 'being');
+check('H3 returning Being to preparation is reported to the website at once (it then takes the public page down)', cl.s === 200 && pc.status === 'in_preparation' && pc.opening.length === 0);
+
 // 7 · a test account is never available; nobody else's work is ever attributed
 await call('POST', '/api/admin/galleries/spaces/members', FOUNDER, { artist_id: TEST });
 c = await cur();

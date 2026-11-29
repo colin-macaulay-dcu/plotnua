@@ -1179,7 +1179,7 @@
             <label>Artists <input class="st-in" type="number" min="0" max="500" name="target_artists" value="${x.target_artists}" inputmode="numeric"></label>
             <label>Works <input class="st-in" type="number" min="0" max="5000" name="target_works" value="${x.target_works}" inputmode="numeric"></label>
             <button class="st-btn st-btn--small" type="submit">Save targets</button></form></div>
-          <p class="st-muted st-gm-note">Counts include published members and their works not excluded from ${TITLE[g]}. Targets are a guide only. ${x.status === 'open' ? `Opened ${when(x.opened_at)}.` : ''} When it is open, publishing its arrangement in Curate opens the public ${TITLE[g]} page.</p>
+          <p class="st-muted st-gm-note">Counts include published members and their works not excluded from ${TITLE[g]}. Targets are a guide only. ${x.status === 'open' ? `Opened ${when(x.opened_at)}.` : ''} The public ${TITLE[g]} page follows this status automatically within minutes: open shows it, with its published arrangement; paused or in preparation takes it down.</p>
           <div class="st-row">${x.status !== 'open' ? `<button class="st-btn st-btn--solid st-btn--small" data-status="open">Open ${TITLE[g]}…</button>` : ''}
             ${x.status === 'open' ? '<button class="st-btn st-btn--small" data-status="paused">Pause</button>' : ''}
             ${x.status !== 'in_preparation' ? '<button class="st-btn st-btn--small" data-status="in_preparation">Back to preparation</button>' : ''}</div>`
@@ -1293,7 +1293,7 @@
         const want = b.dataset.status, x = G();
         if (want === 'open') {
           const word = `OPEN ${TITLE[g].toUpperCase()}`;
-          if (!confirmTyped(word, `Open ${TITLE[g]} in the Studio? ${x.live_artists} of ${x.target_artists} artists and ${x.live_works} of ${x.target_works} works. Targets are a guide only. The public page follows once you publish its arrangement in Curate.`)) return;
+          if (!confirmTyped(word, `Open ${TITLE[g]} in the Studio? ${x.live_artists} of ${x.target_artists} artists and ${x.live_works} of ${x.target_works} works. Targets are a guide only. The public page opens within minutes, with its arrangement in Curate (the automatic one if you haven’t published one yet).`)) return;
           return act(() => api('POST', `/api/admin/galleries/${g}/status`, { status: 'open', confirm: word, below_target: !x.ready }), `${TITLE[g]} recorded as open`);
         }
         if (!confirm(want === 'paused' ? `Pause ${TITLE[g]}?` : `Move ${TITLE[g]} back to preparation?`)) return;

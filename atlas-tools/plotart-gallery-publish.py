@@ -145,6 +145,56 @@ def home_from_opening():
 
 
 NEW_PAGES = {"spaces": "spaces/index.html", "being": "being/index.html"}
+SWITCHES_FILE, MANIFEST_FILE = "atlas-tools/release/plotart-launch-switches.json", "atlas-tools/release/plotart-launch-manifest.json"
+
+
+def gallery_state_sync():
+    """One coordinated process (founder decision 29 Nov 2026): the public state of Spaces and Being follows PlotArt Studio.
+    A gallery is public ('open') exactly when the Studio records it open AND its published arrangement names at least one
+    artist; otherwise it is 'in_preparation' (a paused or unpublished gallery is never shown half-empty). When a state
+    differs, the launch switch is set and every page that depends on it is rebuilt by its own builder (gallery pages and
+    homepage panels, the standard header and footer, the buyer-guide notes); an opened page is then filled from its
+    arrangement by regrid_open_galleries(), and an open page is pinned outside its generated regions like Contemporary.
+    No answer from the Studio: nothing changes (never a guess). Returns a short description of the change, or ''."""
+    try:
+        cur = _get("/api/pipeline/gallery-curation")
+    except Exception:                                # noqa: BLE001
+        return ""
+    if not (cur or {}).get("installed"):
+        return ""
+    path = os.path.join(ROOT, SWITCHES_FILE)
+    text = open(path, encoding="utf-8").read()
+    sw, done = json.loads(text), []
+    for g in NEW_PAGES:
+        a = next((x for x in cur.get("galleries", []) if x.get("gallery") == g), None)
+        if a is None:
+            continue
+        want = "open" if a.get("status") == "open" and (a.get("opening") or a.get("rest")) else "in_preparation"
+        key = "%s_gallery_state" % g
+        if sw.get(key) != want:
+            text, n = re.subn(r'("%s"\s*:\s*)"[a-z_]+"' % key, lambda m, w=want: m.group(1) + '"%s"' % w, text, count=1)
+            if n != 1:
+                raise ValueError("the launch switch %s could not be set" % key)
+            done.append("%s %s" % (g, "opened" if want == "open" else "back to preparation"))
+    if not done:
+        return ""
+    open(path, "w", encoding="utf-8").write(text)
+    for cmd in ("python3 atlas-tools/build-plotart-galleries.py .", "python3 atlas-tools/plotart-standard-chrome.py .",
+                "python3 atlas-tools/build-plotart-artworks.py"):
+        ok_, out_ = run(cmd)
+        if not ok_:
+            raise ValueError("%s failed: %s" % (cmd.split()[1], out_[-200:]))
+    mp = os.path.join(ROOT, MANIFEST_FILE)
+    man = json.load(open(mp, encoding="utf-8"))
+    sw = json.loads(text)
+    for g, rel in NEW_PAGES.items():
+        if sw.get("%s_gallery_state" % g) == "open":
+            man.setdefault("outside_grid", {}).setdefault(rel, "")
+        else:
+            man.get("outside_grid", {}).pop(rel, None)
+    open(mp, "w", encoding="utf-8").write(json.dumps(man, indent=2, ensure_ascii=False) + "\n")
+    print("PLOTART CONTENT · gallery status · %s" % ", ".join(done), flush=True)
+    return ", ".join(done)
 
 
 def regrid_open_galleries():
@@ -448,30 +498,40 @@ def curation_sync(final=True):
             return 0, False
         before = open(os.path.join(ROOT, page), encoding="utf-8").read()
         opp = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))}
+        status = gallery_state_sync()      # one process with the Studio (29 Nov 2026): Spaces/Being public state follows it
         regrid()
         news = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in NEW_PAGES.values()}
         regrid_open_galleries()            # Spaces and Being, once open (Phase E, 29 Nov 2026)
-        for q, b in news.items():
-            a2 = open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()
-            if a2 != b and FEAT.outside(b[:P.vg_region(b)[0]] + P.VG_BEGIN + P.VG_END + b[P.vg_region(b)[1]:]) != FEAT.outside(a2[:P.vg_region(a2)[0]] + P.VG_BEGIN + P.VG_END + a2[P.vg_region(a2)[1]:]):
-                raise ValueError("the arrangement update would change plotart/%s outside its two generated regions" % q)
+        home_from_opening()                # the homepage gallery panels follow each published opening (29 Nov 2026)
         OPP.refresh(ROOT, published())     # the representative artworks mirror to Living Gallery, Art for Hire and the lists
-        after = open(os.path.join(ROOT, page), encoding="utf-8").read()
-        blank = lambda d: FEAT.outside(d[:P.vg_region(d)[0]] + P.VG_BEGIN + P.VG_END + d[P.vg_region(d)[1]:])
-        if P.vg_region(before) is None or blank(before) != blank(after):
-            raise ValueError("the arrangement update would change the page outside its two generated regions")
-        for q, b in opp.items():
-            if OPP.outside(b) != OPP.outside(open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()):
-                raise ValueError("the arrangement update would change plotart/%s outside its opportunity region" % q)
+        if status:
+            # a gallery opened or closed: the switch, the pages that depend on it and their manifest pins change together;
+            # the content boundary re-runs every builder on the release and the launch guard checks the whole site
+            ok_, out_ = run("python3 atlas-tools/release/plotart-repin-manifest.py . 'gallery status follows PlotArt Studio (%s)'" % status)
+            if not ok_:
+                raise ValueError("the manifest could not be re-pinned: " + out_[-200:])
+        else:
+            for q, b in news.items():
+                a2 = open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()
+                if a2 != b and FEAT.outside(b[:P.vg_region(b)[0]] + P.VG_BEGIN + P.VG_END + b[P.vg_region(b)[1]:]) != FEAT.outside(a2[:P.vg_region(a2)[0]] + P.VG_BEGIN + P.VG_END + a2[P.vg_region(a2)[1]:]):
+                    raise ValueError("the arrangement update would change plotart/%s outside its two generated regions" % q)
+            after = open(os.path.join(ROOT, page), encoding="utf-8").read()
+            blank = lambda d: FEAT.outside(d[:P.vg_region(d)[0]] + P.VG_BEGIN + P.VG_END + d[P.vg_region(d)[1]:])
+            if P.vg_region(before) is None or blank(before) != blank(after):
+                raise ValueError("the arrangement update would change the page outside its two generated regions")
+            for q, b in opp.items():
+                if OPP.outside(b) != OPP.outside(open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()):
+                    raise ValueError("the arrangement update would change plotart/%s outside its opportunity region" % q)
     except Exception as e:                           # noqa: BLE001
-        subprocess.run(["git", "checkout", "-q", "--", page, *["plotart/" + q for q in NEW_PAGES.values()], *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))]], cwd=ROOT)
+        subprocess.run(["git", "checkout", "-q", "--", "plotart", SWITCHES_FILE, MANIFEST_FILE], cwd=ROOT)
+        subprocess.run(["git", "clean", "-qfd", "plotart"], cwd=ROOT)
         print("PLOTART CONTENT · gallery arrangement · FAILED · %s" % e)
         return 1, False
     if not git("status", "--porcelain"):
         return 0, False
-    git("add", page, *["plotart/" + q for q in NEW_PAGES.values()], *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))])
+    git("add", "-A", "plotart", SWITCHES_FILE, MANIFEST_FILE)
     git("-c", "user.name=PlotArt content pipeline", "-c", "user.email=hello@plotnua.ie", "commit", "-q", "-m",
-        "PlotArt content: gallery arrangement (founder's Curate in PlotArt Studio)")
+        "PlotArt content: gallery arrangement (founder's Curate in PlotArt Studio)" + ("; gallery status: %s" % status if status else ""))
     why = guards(base, False)
     if why is None and PUSH:
         ok1, o1 = run("git push origin HEAD:refs/heads/content/plotart-arrangement-%s" % git("rev-parse", "--short", "HEAD"))
