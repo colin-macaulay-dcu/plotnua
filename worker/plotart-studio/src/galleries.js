@@ -160,7 +160,7 @@ async function artistById(env, id) {
   return a;
 }
 
-/* The founder proposes (invitation, application, curation): this is the founder's approval; the artist then accepts. */
+/* The founder adds an artist to a gallery (Galleries screen; application, curation): live at once (founder-controlled curation). */
 export async function founderPropose(env, founder, g, body) {
   await need(env); gallery(g);
   if (!body || typeof body.artist_id !== 'string') throw new Bad('Choose an artist');
@@ -169,15 +169,16 @@ export async function founderPropose(env, founder, g, body) {
   if (source === 'application' && !APP_REF.test(String(body.application_ref || ''))) throw new Bad('An application needs its reference (PA-AP-… or F25-…)');
   if (body.move_from !== undefined && (!GALLERIES.includes(body.move_from) || body.move_from === g)) throw new Bad('Unknown gallery to move from');
   const a = await artistById(env, body.artist_id), rows = await rowsFor(env, a.id), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g);
-  if (eff && ['live', 'founder_approved'].includes(eff.state)) throw new Bad(`${a.display_name} is already ${eff.state === 'live' ? 'a member of' : 'invited to'} ${TITLES[g]}`, 409);
+  if (eff && eff.state === 'live') throw new Bad(`${a.display_name} is already a member of ${TITLES[g]}`, 409);
   // Only a CURRENT request from the artist counts as their acceptance; a declined, refused or withdrawn row starts afresh.
-  const at = now(), accepted = cur && cur.state === 'artist_accepted' ? cur.artist_accepted_at : null;
-  const state = accepted ? 'live' : 'founder_approved';
-  await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state, source: accepted ? cur.source : source,
+  // Founder-controlled curation (29 Nov 2026): the founder's choice is the placement, live at once (see founderPlace).
+  const at = now(), asked = !!(cur && cur.state === 'artist_accepted' && cur.artist_accepted_at), accepted = asked ? cur.artist_accepted_at : at;
+  const state = 'live';
+  await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state, source: asked ? cur.source : source,
     application_ref: source === 'application' ? body.application_ref : body.move_from ? MOVE_PREFIX + body.move_from
       : (cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null), proposed_by: founder, proposed_at: at,
     founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted, updated_at: at }, cur)], 1);
-  await audit(env, founder, 'founder', 'gallery_membership_' + (accepted ? 'approved' : 'proposed'), a.id, { gallery: g, source, state });
+  await audit(env, founder, 'founder', 'gallery_membership_placed', a.id, { gallery: g, source, was: eff ? eff.state : 'none' });
   return membershipView(env, a.id);
 }
 /* The founder approves an artist's own request. */
@@ -293,31 +294,86 @@ export async function artistGalleries(env, artistId, published) {
 /* One founder action on one artist's gallery, from the artist's record. */
 export async function founderArtistAction(env, founder, artistId, g, action, published) {
   await need(env); gallery(g);
-  if (action === 'add') await founderPropose(env, founder, g, { artist_id: artistId, source: 'founder_curation' });
+  if (action === 'add') await founderPlace(env, founder, artistId, g);
   else if (action === 'approve') await founderApprove(env, founder, g, artistId);
   else if (action === 'refuse') await founderClose(env, founder, g, artistId, 'refused');
   else if (action === 'cancel' || action === 'remove') await founderClose(env, founder, g, artistId, 'withdrawn');
   else throw new Bad('Unknown action', 404);
   return artistGalleries(env, artistId, published);
 }
-/* Move (founder approval 29 Nov 2026): an invitation to the new gallery that keeps the existing membership until the artist
-   accepts. On acceptance the old membership ends automatically (completeMove). If the artist declines, or the founder cancels
-   the invitation, nothing about the old membership changes. An immediate removal is a separate, explicit founder action. */
+/* Founder-controlled curation (founder decision 29 Nov 2026, superseding acceptance of founder-initiated moves). Gallery
+   placement is curatorial (PA-GAA: "PlotArt curates Irish art across three galleries ... on curatorial grounds"), so the
+   founder's choice takes effect at once: no invitation, acceptance, login, email or form for the artist. It changes ONLY the
+   gallery_memberships row (plus, on removal, that gallery's order, features, work placements and Curate places, as before);
+   never agreements, Founding status, commission, artworks, images, opportunities, Stripe or rental/commercial consent.
+   Kept: founder-only routes, compare-and-set writes, the audit trail, Contemporary positions 01-25 (never removed), and the
+   publisher, which reads live members only. An artist's own request is still answered by the founder; an artist may still
+   leave a gallery or ask for another in their Studio. */
+const holdsPosition = (env, artistId) => one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId);
+async function founderPlace(env, founder, artistId, g) {
+  const a = await artistById(env, artistId), rows = await rowsFor(env, artistId), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g);
+  if (eff && eff.state === 'live') return false;
+  const at = now();
+  await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state: 'live', source: 'founder_curation',
+    application_ref: cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null,
+    proposed_by: founder, proposed_at: at, founder_approved_by: founder, founder_approved_at: at,
+    // The table requires a date in artist_accepted_at for a live row (migration 0023). For a founder placement it holds the
+    // placement date, as the default Contemporary rows already do; source 'founder_curation' and the audit entry
+    // 'gallery_membership_placed' record that it was the founder's curatorial decision, not a new artist consent.
+    artist_accepted_at: cur && cur.state === 'artist_accepted' && cur.artist_accepted_at ? cur.artist_accepted_at : at, updated_at: at }, cur)], 1);
+  await audit(env, founder, 'founder', 'gallery_membership_placed', a.id, { gallery: g, was: eff ? eff.state : 'none' });
+  return true;
+}
+async function founderUnplace(env, founder, artistId, g) {
+  const e = effective(await rowsFor(env, artistId), g);
+  if (!e || !['live', 'founder_approved'].includes(e.state)) return false;   // an artist's own request is answered with Decline request
+  await founderClose(env, founder, g, artistId, 'withdrawn');
+  return true;
+}
+/* Save gallery placement: { galleries: { contemporary: true|false, spaces: ..., being: ... } } — only the galleries sent change.
+   Checked first (refusing the whole save if a removal would break a safeguard), then placements, then removals, so a move
+   never leaves the artist in neither gallery. */
+export async function savePlacement(env, founder, artistId, body, published) {
+  await need(env);
+  const want = body && body.galleries;
+  if (!want || typeof want !== 'object' || !Object.keys(want).length || !Object.entries(want).every(([g, v]) => GALLERIES.includes(g) && typeof v === 'boolean'))
+    throw new Bad('Choose the galleries to save');
+  await artistById(env, artistId);
+  if (want.contemporary === false && await isLive(env, artistId, 'contemporary') && await holdsPosition(env, artistId))
+    throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then remove them from Contemporary.', 409);
+  const changed = [];
+  for (const g of GALLERIES) if (want[g] === true && await founderPlace(env, founder, artistId, g)) changed.push('+' + g);
+  for (const g of GALLERIES) if (want[g] === false && await founderUnplace(env, founder, artistId, g)) changed.push('-' + g);
+  return { ...(await artistGalleries(env, artistId, published)), changed };
+}
+/* Bulk, from the Artists screen: place or remove many artists in one gallery. Each artist is saved on their own; one refusal
+   (for example a Contemporary position holder) never stops the others, and every outcome is reported. */
+export async function bulkPlacement(env, founder, g, body) {
+  await need(env); gallery(g);
+  const ids = body && Array.isArray(body.artist_ids) ? [...new Set(body.artist_ids)] : [];
+  if (!ids.length || ids.length > 200 || !ids.every(i => typeof i === 'string' && /^a[0-9a-z]+$/.test(i)) || typeof body.place !== 'boolean') throw new Bad('Choose artists and an action');
+  const results = [];
+  for (const id of ids) {
+    try {
+      if (!body.place && g === 'contemporary' && await isLive(env, id, g) && await holdsPosition(env, id))
+        throw new Bad('holds a Contemporary position in Gallery order');
+      const changed = body.place ? await founderPlace(env, founder, id, g) : await founderUnplace(env, founder, id, g);
+      results.push({ artist_id: id, ok: true, changed });
+    } catch (e) { results.push({ artist_id: id, ok: false, error: e.message }); }
+  }
+  return { gallery: g, place: body.place, results };
+}
+/* Move: now immediate (founder decision 29 Nov 2026): placed in the new gallery, then removed from the old one. */
 export async function founderMove(env, founder, artistId, body, published) {
   await need(env);
   const from = gallery(String(body && body.from || '')), to = gallery(String(body && body.to || ''));
   if (from === to) throw new Bad('Choose two different galleries');
-  const rows = await rowsFor(env, artistId), src = effective(rows, from), tgt = effective(rows, to);
-  if (!src || src.state !== 'live') throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
-  if (tgt && tgt.state === 'live') throw new Bad(`The artist is already in ${TITLES[to]}: use Remove from ${TITLES[from]} instead`, 409);
-  if (from === 'contemporary' && await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId))
+  if (!(await isLive(env, artistId, from))) throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
+  if (from === 'contemporary' && await holdsPosition(env, artistId))
     throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then move them.', 409);
-  if (tgt && tgt.state === 'founder_approved') {           // already invited: the same invitation now also carries the move
-    await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET application_ref = ?, updated_at = ? WHERE ${MEMBER_CAS}`)
-      .bind(MOVE_PREFIX + from, now(), ...memberCas(artistId, to, tgt))], 0);
-  } else await founderPropose(env, founder, to, { artist_id: artistId, source: 'founder_curation', move_from: from });
-  await audit(env, founder, 'founder', 'gallery_move_requested', artistId, { from, to });
-  await completeMove(env, artistId, to, founder, 'founder');   // an artist's own earlier request to join counts as acceptance
+  await founderPlace(env, founder, artistId, to);
+  await founderUnplace(env, founder, artistId, from);
+  await audit(env, founder, 'founder', 'gallery_move_completed', artistId, { from, to });
   return artistGalleries(env, artistId, published);
 }
 /* When a move's invitation becomes live: end the old membership (and its curated places), then clear the marker. Never while
@@ -358,15 +414,17 @@ export function inviteStatements(env, founder, artistId, galleries, applicationR
   /* Phase C (26 Nov 2026, founder decision on Report 33): Contemporary keeps today's meaning, the default membership that comes
      with joining PlotArt and needs no separate acceptance. So Contemporary alone writes nothing (exactly as an invitation
      without a choice); Contemporary with Spaces or Being writes that default down (live, as for every existing artist) beside
-     the other invitations; leaving Contemporary out means the artist is NOT in Contemporary. Spaces and Being are always
-     invitations the artist accepts or declines in their Studio. */
+     the other invitations; leaving Contemporary out means the artist is NOT in Contemporary.
+     Founder-controlled curation (29 Nov 2026): gallery placement is the founder's curatorial decision (PA-GAA clause on curating
+     across three galleries), so Spaces and Being chosen here are LIVE memberships at once, with no acceptance step. The artist
+     can still leave a gallery or ask for another in their Studio. */
   if (galleries.length === 1 && galleries[0] === 'contemporary') return [];
   const source = applicationRef ? 'application' : 'founder_invitation';
   const others = galleries.filter(g => g !== 'contemporary');
   return [...(galleries.includes('contemporary') ? [settleStmt(env, { id: artistId, created_at: at, licence_accepted_at: null }, founder, at)] : []),
     ...others.map(g => env.DB.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, application_ref, proposed_by, proposed_at,
-    founder_approved_by, founder_approved_at, artist_accepted_at, updated_at) VALUES (?,?,'founder_approved',?,?,?,?,?,?,NULL,?)`)
-    .bind(artistId, g, source, applicationRef || null, founder, at, founder, at, at))];
+    founder_approved_by, founder_approved_at, artist_accepted_at, updated_at) VALUES (?,?,'live',?,?,?,?,?,?,?,?)`)
+    .bind(artistId, g, source, applicationRef || null, founder, at, founder, at, at, at))];   // placement date (see founderPlace)
 }
 
 /* ---- artwork placement ------------------------------------------------------------------------------------------------ */
@@ -410,11 +468,13 @@ export async function founderPlacement(env, founder, g, artworkId, action) {
     } else throw new Bad('In Contemporary a work can only be taken out or put back', 409);
   } else if (action === 'place') {
     if (!(await isLive(env, w.artist_id, g))) throw new Bad(`The artist isn’t a member of ${TITLES[g]} yet`, 409);
-    if (cur && ['founder_approved', 'live'].includes(cur.state)) throw new Bad('Already placed', 409);
-    // Only the artist's CURRENT proposal counts as their acceptance; a declined, refused or withdrawn row starts afresh.
-    const accepted = cur && cur.state === 'artist_accepted' ? cur.artist_accepted_at : null;
-    await commit(env, [placementUpsert(env, w, g, { state: accepted ? 'live' : 'founder_approved', proposed_by: accepted ? cur.proposed_by : founder,
-      founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted }, cur, true)], 0);
+    if (cur && cur.state === 'live') throw new Bad('Already placed', 409);
+    // Founder-controlled curation (29 Nov 2026): placing a member's published work in a gallery is curatorial and is live at
+    // once, including an earlier placement still waiting for the artist. artist_accepted_at holds the placement date (the table
+    // requires one for a live row); the audit entry records it as the founder's placement. The artist can still take it out.
+    const asked = cur && cur.state === 'artist_accepted' ? cur.artist_accepted_at : null;
+    await commit(env, [placementUpsert(env, w, g, { state: 'live', proposed_by: asked ? cur.proposed_by : founder,
+      founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: asked || at }, cur, true)], 0);
   } else if (action === 'refuse' || action === 'withdraw') {
     if (!cur || !(action === 'refuse' ? ['proposed', 'artist_accepted'] : [...OPEN_STATES, 'live']).includes(cur.state)) throw new Bad('Nothing to ' + action, 409);
     await commit(env, [env.DB.prepare(`UPDATE artwork_placements SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${PLACE_CAS}`)

@@ -632,3 +632,11 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-gm-more{ display:inline; } .st-gm-more summary{ display:inline; cursor:pointer; text-decoration:underline; margin-left:4px; }
 .st-gm-more[open]{ display:block; margin-top:6px; }
 .st-gm-move-note{ color:#E7D7A6; font-size:13px; }
+/* Founder-controlled gallery placement (29 Nov 2026): three choices and one Save; bulk placement above the Artists table */
+.st-gm-choose{ border:0; padding:0; margin:8px 0 12px; display:grid; gap:10px; }
+.st-gm-choose legend{ margin-bottom:6px; padding:0; }
+.st-gm-opt{ display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+.st-gm-opt input{ margin-top:4px; width:18px; height:18px; accent-color:var(--ivory); }
+.st-gm-opt > span{ flex:1 1 220px; }
+.st-gm-bulk{ align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+.st-gm-bulk select{ margin-left:6px; }

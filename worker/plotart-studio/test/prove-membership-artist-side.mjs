@@ -64,7 +64,12 @@ check('configuration: the five artists curated in Contemporary, draft and publis
   && (await Promise.all(ARTISTS.map(([id]) => curated('contemporary', id)))).every(c => c.draft && c.published), r.t.slice(0, 200) + ' | ' + pub.t.slice(0, 200));
 
 // the test account brought to the exact state the production founder-side check left it in (29 Nov 2026, 13:26)
-await act(TEST, 'spaces', 'add'); await act(TEST, 'spaces', 'cancel'); await act(TEST, 'spaces', 'add'); await move(TEST, 'contemporary', 'being');
+// (written as the code before founder-controlled curation wrote them: pending invitations, Being carrying a move marker)
+{ const at = '2026-11-29T13:26:08.608Z', ins = (g, ref) => db.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, application_ref, proposed_by, proposed_at,
+    founder_approved_by, founder_approved_at, updated_at) VALUES (?,?,'founder_approved','founder_curation',?,?,?,?,?,?)`).bind(TEST, g, ref, FOUNDER, at, FOUNDER, at, at).run();
+  await db.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, proposed_by, proposed_at, founder_approved_by, founder_approved_at, artist_accepted_at, updated_at)
+    VALUES (?, 'contemporary', 'live', 'existing_contemporary', ?, ?, 'existing', ?, ?, ?)`).bind(TEST, FOUNDER, at, T0, T0, at).run();
+  await ins('spaces', null); await ins('being', 'MOVE-FROM-contemporary'); }
 check('the test account mirrors production: Contemporary live, Spaces invited, Being invited as a move from Contemporary',
   await states(TEST) === 'contemporary:live spaces:founder_approved being:founder_approved<contemporary', await states(TEST));
 
@@ -106,69 +111,51 @@ const fctx = await browser.newContext({ viewport: { width: 1440, height: 1000 },
 const fp = await fctx.newPage(); fp.on('dialog', x => x.accept());
 await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(600);
 await fp.locator(`[data-gm="${TEST}"]`).click(); await fp.waitForTimeout(600);
-await fp.locator(`#gm-${TEST} [data-gmact="approve"][data-gmg="being"]`).click(); await fp.waitForTimeout(800);
+await fp.locator(`#gm-${TEST} input[data-gmg="being"]`).check(); await fp.locator(`#gm-${TEST} [data-gmsave]`).click(); await fp.waitForTimeout(800);
 const panel = (await fp.locator(`#gm-${TEST}`).innerText()).replace(/\s+/g, ' ');
-check('B7 founder approves the artist’s request in Manage galleries: three galleries at once', await states(TEST) === 'contemporary:live spaces:live being:live'
-  && (panel.match(/In this gallery/g) || []).length === 3, await states(TEST) + ' | ' + panel.slice(0, 300));
-check('B7 audit: the request (artist) and the approval (founder)', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_request' && x.role === 'artist')
-  && (await audits(TEST, a0)).some(x => x.role === 'founder' && /approve|live/.test(x.action)), JSON.stringify(await audits(TEST, a0)));
+check('B7 founder answers the artist’s request by ticking Being and saving: three galleries at once', await states(TEST) === 'contemporary:live spaces:live being:live'
+  && (await fp.locator(`#gm-${TEST} input[data-gmg]:checked`).count()) === 3, await states(TEST) + ' | ' + panel.slice(0, 300));
+check('B7 audit: the request (artist) and the founder’s placement answering it', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_request' && x.role === 'artist')
+  && (await audits(TEST, a0)).some(x => x.role === 'founder' && /approve|live|placed/.test(x.action)), JSON.stringify(await audits(TEST, a0)));
 check('B8 the internal test account is never shown publicly, in any gallery', !(await Promise.all(['contemporary', 'spaces', 'being'].map(members))).flat().includes('test-artist'));
 await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'in_preparation' });   // back to the production configuration
 
-/* ---- M · a move completes ONLY after the artist accepts; Curate cleanup and visibility follow ---- */
+/* ---- M · founder-controlled curation: a move takes effect at once; Curate cleanup and visibility follow ---- */
 a0 = await lastAudit();
 r = await move('athree', 'contemporary', 'spaces');
-check('M1 founder moves a published, curated artist Contemporary → Spaces: still live in Contemporary until they accept',
-  r.s === 200 && await states('athree') === 'contemporary:live spaces:founder_approved<contemporary being:none', r.t.slice(0, 200));
 let c = await curated('contemporary', 'athree');
-check('M1 still in the Contemporary arrangement (draft and published) and still shown publicly in Contemporary', c.draft && c.published && (await members('contemporary')).includes('three-synthetic'), JSON.stringify(c));
-const actx = await browser.newContext({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': token('three-synthetic@example.test') } });
-const ap = await actx.newPage(); ap.on('dialog', x => x.accept());
-await ap.goto(url + '/#/', { waitUntil: 'networkidle' }); await ap.waitForTimeout(500);
-await ap.locator('#yg-card [data-ga="accept"][data-g="spaces"]').click(); await ap.waitForTimeout(800);
-check('M2 the artist accepts in their Studio (phone width): Spaces live, Contemporary ended — the move completes now',
-  await states('athree') === 'contemporary:withdrawn spaces:live being:none', await states('athree'));
-c = await curated('contemporary', 'athree');
+check('M1 founder moves a published, curated artist Contemporary → Spaces: immediate, no artist step',
+  r.s === 200 && await states('athree') === 'contemporary:withdrawn spaces:live being:none', r.t.slice(0, 200));
 check('M2 Curate cleanup: gone from the Contemporary arrangement, draft AND published', !c.draft && !c.published, JSON.stringify(c));
 check('M2 visibility: no longer a public Contemporary member; a Spaces member', !(await members('contemporary')).includes('three-synthetic') && (await members('spaces')).includes('three-synthetic'));
 check('M2 the other four keep their Contemporary places', (await Promise.all(['aone', 'atwo', 'afour', 'afive'].map(id => curated('contemporary', id)))).every(x => x.draft && x.published));
 { const seq = (await audits('athree', a0)).map(x => `${x.role}:${x.action}`);
-  check('M2 audit: move requested (founder) before; acceptance (artist) and move completed after', seq.indexOf('founder:gallery_move_requested') === 1
-    && seq.includes('artist:gallery_membership_accept') && seq.includes('artist:gallery_move_completed') && seq.indexOf('artist:gallery_move_completed') > seq.indexOf('founder:gallery_move_requested'), seq.join(', ')); }
-
-// a declined move leaves everything as it was, Curate included
-r = await move('afive', 'contemporary', 'being');
-await artist('five-synthetic@example.test', 'being', 'decline');
+  check('M2 audit: placement, removal and move, all by the founder', ['founder:gallery_membership_placed', 'founder:gallery_membership_withdrawn', 'founder:gallery_move_completed'].every(x => seq.includes(x)) && !seq.some(x => x.startsWith('artist:')), seq.join(', ')); }
+// Save gallery placement in the founder’s panel (browser): tick Being, untick Contemporary, one save
+await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(500);
+await fp.locator('[data-gm="afive"]').click(); await fp.waitForTimeout(500);
+await fp.locator('#gm-afive input[data-gmg="being"]').check(); await fp.locator('#gm-afive input[data-gmg="contemporary"]').uncheck();
+await fp.locator('#gm-afive [data-gmsave]').click(); await fp.waitForTimeout(800);
 c = await curated('contemporary', 'afive');
-check('M3 a declined move: Contemporary kept, Curate place kept, still shown', await states('afive') === 'contemporary:live spaces:none being:declined'
-  && c.draft && c.published && (await members('contemporary')).includes('five-synthetic'), await states('afive') + JSON.stringify(c));
-
-// an artist's own earlier request is their acceptance: the founder's move then completes at once
-await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'open', confirm: 'OPEN SPACES', below_target: true });
-r = await artist('four-synthetic@example.test', 'spaces', 'request');
-const before4 = await states('afour');
-r = await move('afour', 'contemporary', 'spaces');
-c = await curated('contemporary', 'afour');
-check('M4 founder approval of an artist’s request (by move): the request counts as acceptance, so the move completes and Curate is cleaned',
-  before4 === 'contemporary:live spaces:artist_accepted being:none' && await states('afour') === 'contemporary:withdrawn spaces:live being:none' && !c.draft && !c.published,
-  before4 + ' → ' + await states('afour') + JSON.stringify(c));
-await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'in_preparation' });
-
-// the Contemporary position holder cannot be moved out; nothing changes
-r = await move('aone', 'contemporary', 'spaces');
-check('M5 safeguard: the artist holding Contemporary position 01 cannot be moved out', r.s === 409 && await states('aone') === 'contemporary:live spaces:none being:none', r.t.slice(0, 200));
+check('M3 one Save in Manage galleries moves Five Contemporary → Being at once, with Curate cleanup', await states('afive') === 'contemporary:withdrawn spaces:none being:live' && !c.draft && !c.published, await states('afive'));
+// bulk placement from the Artists screen (browser)
+await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(500);
+await fp.locator('input[data-gmpick="atwo"]').check(); await fp.locator('input[data-gmpick="afour"]').check();
+await fp.selectOption('#gm-bulk-g', 'spaces'); await fp.locator('[data-gmbulk="place"]').click(); await fp.waitForTimeout(800);
+check('M4 bulk: two artists placed in Spaces from the Artists screen, each keeping Contemporary', await states('atwo') === 'contemporary:live spaces:live being:none'
+  && await states('afour') === 'contemporary:live spaces:live being:none' && /2 placed in Spaces/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
+await fp.locator('input[data-gmpick="aone"]').check(); await fp.selectOption('#gm-bulk-g', 'contemporary'); await fp.locator('[data-gmbulk="remove"]').click(); await fp.waitForTimeout(800);
+check('M5 safeguard: bulk removal refuses the Contemporary position 01 holder and says so', await states('aone') === 'contemporary:live spaces:none being:none' && /position/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
 
 /* ---- P · permissions and preservation ---- */
-await act('atwo', 'spaces', 'add');   // an open invitation for Two, used by P2
 check('P1 an artist cannot use any founder control', [await call('POST', '/api/admin/artists/atwo/galleries/spaces/remove', 'two-synthetic@example.test'),
   await call('POST', '/api/admin/artists/afive/galleries/move', 'two-synthetic@example.test', { from: 'contemporary', to: 'spaces' }),
   await call('GET', '/api/admin/artists/atwo/galleries', 'two-synthetic@example.test')].every(x => x.s === 403));
-check('P2 an artist cannot accept an invitation meant for someone else (each acts only on their own record)',
-  (await artist('five-synthetic@example.test', 'spaces', 'accept')).s === 409 && await states('atwo') === 'contemporary:live spaces:founder_approved being:none');
+check('P2 an artist cannot act on someone else’s record (accept refused: nothing to accept on their own)', (await artist('five-synthetic@example.test', 'spaces', 'accept')).s === 409);
 check('P3 no email was sent by any membership action (artist or founder)', await mail() === mail0, `${mail0} → ${await mail()}`);
 for (const [id] of [...ARTISTS, [TEST]]) check(`P4 ${id}: every record outside the gallery tables unchanged (account, agreement, Founding, works, images, enquiries, position…)`, await outsideGalleries(id) === keep[id]);
 
-await ctx.close(); await fctx.close(); await actx.close(); await browser.close(); await mf.dispose();
+await ctx.close(); await fctx.close(); await browser.close(); await mf.dispose();
 const ok = results.filter(Boolean).length;
 console.log(`\nMEMBERSHIP ARTIST SIDE · ${results.length} checks, ${ok} passed, ${results.length - ok} failed`);
 process.exit(ok === results.length ? 0 : 1);
