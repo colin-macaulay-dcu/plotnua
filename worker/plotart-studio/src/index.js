@@ -1520,7 +1520,16 @@ async function route(req, env) {
           works: a.works.map(w => ({ id: w.id, title: w.title, year: w.year, image: w.image })) })) });
     }
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/targets$/)) && m === 'PUT') return json({ ok: true, gallery: await G.setTargets(env, me.email, mm[1], await req.json().catch(() => null)) });
-    if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/status$/)) && m === 'POST') return json({ ok: true, ...(await G.setStatus(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/status$/)) && m === 'POST') {
+      // One coordinated process (29 Nov 2026): the Studio status is the gallery's public status. Opening needs something to
+      // show, publishes the default arrangement if none was ever published, and starts publishing at once (the publisher
+      // then opens or closes the public page, verified and released like any gallery update; the schedule is the fallback).
+      const body = await req.json().catch(() => null), pub = await HP.published(env, pubSql(env));
+      if (body && body.status === 'open' && body.confirm) await CU.readyToOpen(env, mm[1], pub);
+      const r = await G.setStatus(env, me.email, mm[1], body, pub);
+      if (r.changed && body.status === 'open') await CU.publishIfNever(env, me.email, mm[1], pub);
+      return json({ ok: true, ...r, publish: r.changed ? await requestGalleryPublish(env) : 'none' });
+    }
     // Manage galleries from an artist's record (founder brief 29 Nov 2026): read, one action per gallery, and move.
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries$/)) && m === 'GET') return json({ ok: true, ...(await G.artistGalleries(env, mm[1], await HP.published(env, pubSql(env)))) });
     // Founder-controlled curation (29 Nov 2026): Save gallery placement on one artist, and bulk placement from the Artists screen.

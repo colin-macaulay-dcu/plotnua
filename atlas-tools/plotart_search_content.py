@@ -14,6 +14,8 @@ import plotart_seo as SEO
 BEGIN = "<!-- pa-guide-collection:begin -->"
 END = "<!-- pa-guide-collection:end -->"
 REGION = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
+HOME_GX_BEGIN, HOME_GX_END = "<!-- pa-galleries:begin -->", "<!-- pa-galleries:end -->"
+HOME_GX = re.compile(re.escape(HOME_GX_BEGIN) + r".*?" + re.escape(HOME_GX_END), re.S)
 # Editorial classification, based on each artist's own published statement or practice line. New artists are never
 # auto-classified. Leah Hewson ("abstract language", 5 Nov 2026). Widened 26 Nov 2026 (SEO and analytics package,
 # section 2.3, founder approval) to the artists who describe themselves as abstract painters or artists in their own
@@ -639,6 +641,9 @@ def outside(document):
     descriptions are blanked (update() == page, checked by guard L3 and the content boundary, pins those)."""
     if document.count(BEGIN) != 1 or document.count(END) != 1 or not REGION.search(document):
         raise ValueError("Missing or duplicate buyer-guide collection region")
+    # the homepage's gallery panels (29 Nov 2026) follow each open gallery's published Curate opening automatically: they are
+    # a generated part too, checked by the launch guard (L6, L21: exactly what build-plotart-galleries.py renders)
+    document = HOME_GX.sub(HOME_GX_BEGIN + "<!-- galleries -->" + HOME_GX_END, document, count=1)
     return SEO.blank_meta(REGION.sub(BEGIN + "<!-- collection -->" + END, document, count=1))
 
 

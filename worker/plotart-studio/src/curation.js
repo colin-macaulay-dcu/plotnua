@@ -193,6 +193,24 @@ export async function publish(env, founder, g, published) {
   return view(env, published);
 }
 
+/* One coordinated process (founder decision 29 Nov 2026): opening Spaces or Being in the Studio is what opens it on the
+   website. The public page appears once the gallery is open AND has a published arrangement naming at least one artist
+   (the publisher reconciles the website with this record on every run). So opening needs at least one member with an
+   available published work, and a gallery that was never published gets its default arrangement published as it opens. */
+export async function readyToOpen(env, g, published) {
+  if (!(await installed(env)) || g === 'contemporary') return;
+  const mem = await members(env, g, published);
+  if (![...mem.values()].some(m => m.works.some(w => w.eligible)))
+    throw new Bad(`${G.TITLES[g]} has no member with an available, published artwork yet: add an artist first`, 409);
+}
+export async function publishIfNever(env, founder, g, published) {
+  if (!(await installed(env)) || g === 'contemporary') return null;
+  const any = (await all(env, "SELECT 1 FROM gallery_showcase WHERE gallery_id = ? AND stage = 'published' LIMIT 1", g)).length
+    || (await all(env, "SELECT 1 FROM gallery_curation WHERE gallery_id = ? AND stage = 'published' LIMIT 1", g)).length;
+  if (any) return null;
+  return publish(env, founder, g, published);
+}
+
 /* What the publishing pipeline receives, for each OPEN gallery: the opening row (eligible published positions only: an
    ineligible place is absent, never filled) and the rest in order, each with the founder's chosen artwork when it is
    eligible, else null (the page then shows the artist's first eligible work). Gallery addresses and artwork ids only.

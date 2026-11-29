@@ -50,6 +50,39 @@ import plotart_seo as SEO
 import plotart_search_content as C
 import plotart_opportunities as OPP
 import plotart_featured as FEAT
+import importlib.util as _ilu
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _mod(name, file):
+    spec = _ilu.spec_from_file_location(name, str(ROOT / "atlas-tools" / file))
+    m = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+SWITCHES = "atlas-tools/release/plotart-launch-switches.json"
+MANIFEST = "atlas-tools/release/plotart-launch-manifest.json"
+STATE_KEYS = {"spaces_gallery_state", "being_gallery_state"}
+
+
+def on_disk(rel):
+    """The builders read the working tree: these checks need it to be exactly REL (the publisher runs this from HEAD)."""
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    full = subprocess.run(["git", "rev-parse", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    clean = not subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return head == full and clean
+
+
+def builders_agree():
+    """Every builder that depends on the gallery states reproduces the release exactly (nothing left to write)."""
+    bad = []
+    for cmd in (["build-plotart-galleries.py", str(ROOT), "--check"], ["plotart-standard-chrome.py", str(ROOT), "--check"],
+                ["build-plotart-artworks.py", "--check"]):
+        r = subprocess.run([sys.executable, str(ROOT / "atlas-tools" / cmd[0]), *cmd[1:]], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            bad.append("%s: %s" % (cmd[0], (r.stdout + r.stderr).strip()[-200:]))
+    return bad
 
 ART = re.compile(r"^plotart/artists/([a-z0-9]+(?:-[a-z0-9]+){0,6})/(?:[a-z0-9]+(?:-[a-z0-9]+){0,6}\.html|gallery\.json|img/[a-z0-9-]+-\d{2,5}\.webp)$")
 # the generated collection region (Direction C2, 5 Nov 2026): the open galleries and the twenty-five positions
@@ -120,8 +153,62 @@ def main(base, rel, instant):
     rows = [l.split("\t") for l in git("diff", "--no-renames", "--name-status", base, rel).splitlines() if l]
     if not rows:
         refused.append("nothing changed")
+    changed = {row[-1] for row in rows}
+    # Gallery status (founder decision 29 Nov 2026): Spaces / Being opened or returned to preparation in PlotArt Studio. The
+    # ONLY switch values that may change are spaces_gallery_state and being_gallery_state (open / in_preparation); every page
+    # that changes must then be exactly what its builder produces from the new states (gallery pages and homepage panels,
+    # the standard header and footer, the buyer-guide notes), and the manifest may re-pin only the pages that changed.
+    status, built, CHROME = SWITCHES in changed, set(), None
+    if status:
+        try:
+            a, b = json.loads(show(base, SWITCHES)), json.loads(show(rel, SWITCHES))
+            diff = {k for k in set(a) | set(b) if a.get(k) != b.get(k)}
+            if not diff or diff - STATE_KEYS or any(b.get(k) not in ("open", "in_preparation") for k in diff):
+                refused.append("%s: only spaces_gallery_state / being_gallery_state may change here (open or in_preparation)" % SWITCHES)
+                status = False
+            elif not on_disk(rel):
+                refused.append("a gallery status change is checked on its own release checkout (HEAD must be %s, clean)" % rel[:12])
+                status = False
+            else:
+                refused.extend("gallery status: " + x for x in builders_agree())
+                CHROME = _mod("plotart_standard_chrome", "plotart-standard-chrome.py")
+                GX = _mod("build_plotart_galleries", "build-plotart-galleries.py")
+                built = {"plotart/" + k for k in GX.plan(str(ROOT))}
+        except (ValueError, TypeError, KeyError) as e:
+            refused.append("gallery status: " + str(e))
+            status = False
+        if status and MANIFEST in changed:
+            ma, mb = json.loads(show(base, MANIFEST)), json.loads(show(rel, MANIFEST))
+            pinned = ("files", "outside_grid", "outside_search_content", "outside_opportunity_lists", "outside_hire_catalogue", "note")
+            if {k: v for k, v in ma.items() if k not in pinned} != {k: v for k, v in mb.items() if k not in pinned}:
+                refused.append(MANIFEST + ": a section other than the page pins changed")
+            for sec in pinned[:-1]:
+                for k in set(ma.get(sec, {})) | set(mb.get(sec, {})):
+                    if ma.get(sec, {}).get(k) != mb.get(sec, {}).get(k) and "plotart/" + k not in changed:
+                        refused.append("%s: re-pins %s/%s, which this release does not change" % (MANIFEST, sec, k))
+            if (set(mb.get("outside_grid", {})) ^ set(ma.get("outside_grid", {}))) - {"spaces/index.html", "being/index.html"}:
+                refused.append(MANIFEST + ": outside_grid may only gain or lose an open Spaces or Being page")
+    elif MANIFEST in changed:
+        refused.append("%s: the manifest changes only with a gallery status change" % MANIFEST)
     for row in rows:
         st, path = row[0], row[-1]
+        if status and path in (SWITCHES, MANIFEST):
+            continue
+        if status and st == "M" and path.startswith("plotart/") and path.endswith(".html") and not ART.match(path):
+            # a page rebuilt by its own builder (checked above), or a page whose ONLY change is the standard header/footer
+            try:
+                a_doc, b_doc = show(base, path).decode(), show(rel, path).decode()
+                if path in built or path in {"plotart/" + p for p in SEO.GENERATED_PATHS} or b_doc == CHROME.standard(path.removeprefix("plotart/"), a_doc):
+                    if path in ("plotart/spaces/index.html", "plotart/being/index.html") and FEAT.REGION.search(b_doc):
+                        names = git("ls-tree", "-r", "--name-only", rel, "plotart/artists").splitlines()
+                        packages = [json.loads(show(rel, n)) for n in names if re.fullmatch(r"plotart/artists/[a-z0-9-]+/gallery.json", n)]
+                        if not FEAT.consistent(b_doc, packages):
+                            refused.append(path + ": the opened gallery differs from what its arrangement renders from the published galleries")
+                    continue
+                refused.append("%s: changes more than the gallery status requires" % path)
+            except (ValueError, TypeError) as e:
+                refused.append(path + ": " + str(e))
+            continue
         if path in {"plotart/" + p for p in OPP.PAGES} and st == "M":
             # the artist opportunity lists (16 Nov 2026): the page may change ONLY inside its opportunity region, and only to
             # exactly what the published packages produce. This is the one part of the Art for Hire page a gallery
@@ -190,6 +277,14 @@ def main(base, rel, instant):
                 a, b = show(base, path).decode(), show(rel, path).decode()
                 names = git("ls-tree", "-r", "--name-only", rel, "plotart/artists").splitlines()
                 packages = [json.loads(show(rel, n)) for n in names if re.fullmatch(r"plotart/artists/[a-z0-9-]+/gallery.json", n)]
+                ra, rb = C.HOME_GX.search(a), C.HOME_GX.search(b)
+                if path == "plotart/index.html" and ra and rb and ra.group(0) != rb.group(0):
+                    # the homepage gallery panels (29 Nov 2026) follow each gallery's published opening: the new panels must
+                    # be exactly what build-plotart-galleries.py renders from the release's own gallery pages
+                    gx = _mod("build_plotart_galleries", "build-plotart-galleries.py")
+                    if not on_disk(rel) or C.HOME_GX.search(gx.plan(str(ROOT))["index.html"]).group(0) != rb.group(0):
+                        refused.append(path + ": the gallery panels differ from what the published gallery openings render")
+                    a = C.HOME_GX.sub(lambda m: rb.group(0), a, count=1)
                 if b != C.update(a, path.removeprefix("plotart/"), packages):
                     refused.append(path + ": differs from the exact public collection update")
             except (ValueError, TypeError) as e:
