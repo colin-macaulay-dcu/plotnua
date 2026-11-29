@@ -1,0 +1,421 @@
+{
+ "artist": {
+  "bio": "I am a Dublin-born artist and art teacher and I have lived on Inis Mór, the largest of the Aran Islands, for the past five years.\n\nMy paintings are inspired by the island's landscape, people and history, with a particular interest in everyday life a century ago. Through my work, I aim to capture something of the character and the atmosphere of the place I now call home.",
+  "county": "Galway",
+  "display_name": "Steve Healy",
+  "founding": false,
+  "instagram": "healy.steve",
+  "medium": "painting",
+  "portrait": {
+   "alt": "A black and white portrait of the artist, Steve Healy, smiling and sitting at a restaurant table with his hands clasped.",
+   "aspect": 2.30508,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      260
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1904,
+    826
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "steve-healy",
+  "statement": "Much of my work explores life on the Aran Islands in the early part of the twentieth century. I'm drawn to the ordinary moments, working the land, gathering seaweed, launching a currach - and the stories they tell about the people who lived, and live, here.",
+  "website": "https://stevehealyart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "709155193a3c3d3d",
+   "source_sha256": "5a3c47381ab66735db2330366b6c841e62747f55a8fb1f7bcf52e2c07c956643",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "b9fb019a9ae2f268",
+   "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
+   "stem": "meeting-the-tide-1"
+  },
+  {
+   "dhash": "199411b3622d29e8",
+   "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
+   "stem": "the-old-fisherman-of-killeany-1"
+  },
+  {
+   "dhash": "dfbbbc9dcb781a0e",
+   "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
+   "stem": "an-turas-deireanach-the-last-journey-1"
+  },
+  {
+   "dhash": "52b4956dcc8ab422",
+   "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
+   "stem": "to-pastures-new-1"
+  },
+  {
+   "dhash": "a717df5b10727bfb",
+   "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
+   "stem": "gathering-the-seaweed-1"
+  },
+  {
+   "dhash": "6919b44e21b0586c",
+   "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
+   "stem": "stone-wall-to-the-sea-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-11-29T14:37:33.457Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-11-29T14:37:33.457Z",
+  "licence_accepted_at": "2026-11-29T13:03:58.965Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-ahbb8gnocjt",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.7,
+   "description": "The currach is part of island life and has been for centuries. I wanted to paint a moment that is familiar to generations of islanders. What drew me to the scene was the way the three men move together. There's a rhythm to it, as if they've done this so often that nobody needs to say a word.",
+   "h_cm": 28,
+   "id": "wnvqa208wif",
+   "images": [
+    {
+     "alt": "Oil painting of three fishermen in flat caps guiding a black currach into turquoise surf, with white foam splashing around their boots.",
+     "aspect": 1.27865,
+     "derivatives": [
+      {
+       "file": "meeting-the-tide-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        469
+       ]
+      },
+      {
+       "file": "meeting-the-tide-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        938
+       ]
+      },
+      {
+       "file": "meeting-the-tide-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1564
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5378,
+      4206
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1120,
+   "price_on_request": false,
+   "slug": "meeting-the-tide",
+   "title": "Meeting The Tide",
+   "w_cm": 41,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.7,
+   "description": "Living on Inis Mór, I often wondered what an ordinary day here  looked like a hundred years ago. \nIn The Old Fisherman of Killeany, I wanted to linger on a small part of that life. I imagined a man who'd mended so many nets that his hands knew the work well enough for him to look out to sea. The easy familiarity with the job was what I wanted to capture.",
+   "h_cm": 40.64,
+   "id": "wfnx884we1p",
+   "images": [
+    {
+     "alt": "A grey-bearded fisherman with a pipe mends a net while sitting on a stone pier, with wooden pots and bright blue sea behind him.",
+     "aspect": 1.25696,
+     "derivatives": [
+      {
+       "file": "the-old-fisherman-of-killeany-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        477
+       ]
+      },
+      {
+       "file": "the-old-fisherman-of-killeany-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        955
+       ]
+      },
+      {
+       "file": "the-old-fisherman-of-killeany-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1591
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5782,
+      4600
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1120,
+   "price_on_request": false,
+   "slug": "the-old-fisherman-of-killeany",
+   "title": "The Old Fisherman of Killeany",
+   "w_cm": 50.8,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 1.7,
+   "description": "An Turas Deireanach means \"The Last Journey.\" I wanted to paint the quiet of a funeral procession on Inis Mór. I was drawn to the simple act of walking together in silence along a familiar road. It felt like a small but deeply human way for a community to say goodbye to one of its own.",
+   "h_cm": 46,
+   "id": "w0nhglis0cw",
+   "images": [
+    {
+     "alt": "A procession of figures in dark coats and caps walks along a stone walled boreen, with the sea beyond under a grey sky.",
+     "aspect": 1.36151,
+     "derivatives": [
+      {
+       "file": "an-turas-deireanach-the-last-journey-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        441
+       ]
+      },
+      {
+       "file": "an-turas-deireanach-the-last-journey-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        881
+       ]
+      },
+      {
+       "file": "an-turas-deireanach-the-last-journey-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1469
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2271,
+      1668
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1250,
+   "price_on_request": false,
+   "slug": "an-turas-deireanach-the-last-journey",
+   "title": "An Turas Deireanach (The Last Journey)",
+   "w_cm": 61,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.7,
+   "description": "In To Pastures New, I wanted to catch the light on a wet boreen as a farmer moves his cattle between fields on Inis Mór. I liked how the puddles picked up the colour of the sky, while the stone walls led the eye all the way back to the sea. It's the kind of small moment that makes me want to paint island life.",
+   "h_cm": 46,
+   "id": "w3va1n0m2dx",
+   "images": [
+    {
+     "alt": "A farmer with a walking stick walks beside black-and-white cattle along a wet lane between stone walls, with the sea in the distance.",
+     "aspect": 1.3601,
+     "derivatives": [
+      {
+       "file": "to-pastures-new-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        441
+       ]
+      },
+      {
+       "file": "to-pastures-new-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        882
+       ]
+      },
+      {
+       "file": "to-pastures-new-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1470
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      6504,
+      4782
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1470,
+   "price_on_request": false,
+   "slug": "to-pastures-new",
+   "title": "To Pastures New",
+   "w_cm": 61,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.75,
+   "description": "In Gathering the Seaweed, I wanted to paint an ordinary morning on Inis Mór, when the tide helped set the pace of the working day. I was drawn by the warm gold of the baskets against the blue shallows, and to the way the clouds and figures catch in the water. Those reflections helped me capture the feeling of a bright day by the shore.",
+   "h_cm": 61,
+   "id": "way9xbqx2ku",
+   "images": [
+    {
+     "alt": "Three figures gather seaweed in wicker baskets along a rocky shore, with white gulls skimming the bright blue shallows.",
+     "aspect": 1.25703,
+     "derivatives": [
+      {
+       "file": "gathering-the-seaweed-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        477
+       ]
+      },
+      {
+       "file": "gathering-the-seaweed-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        955
+       ]
+      },
+      {
+       "file": "gathering-the-seaweed-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1591
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      6172,
+      4910
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 2470,
+   "price_on_request": false,
+   "slug": "gathering-the-seaweed",
+   "title": "Gathering the Seaweed",
+   "w_cm": 76,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.75,
+   "description": "The stone walls are such a familiar part of life on Inis Mór that it's easy to walk past them without a second glance. In Stone Walls to the Sea, I wanted to catch the blue in the shaded stones and the warmth of the grass beside them. I liked the way the wall carries your eye out to sea, stone by stone.",
+   "h_cm": 28,
+   "id": "wqv7894aqit",
+   "images": [
+    {
+     "alt": "A dry-stone wall runs through sunlit fields towards a bright blue sea beneath billowing white clouds.",
+     "aspect": 1.29458,
+     "derivatives": [
+      {
+       "file": "stone-wall-to-the-sea-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        463
+       ]
+      },
+      {
+       "file": "stone-wall-to-the-sea-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        927
+       ]
+      },
+      {
+       "file": "stone-wall-to-the-sea-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1545
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4966,
+      3836
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 675,
+   "price_on_request": false,
+   "slug": "stone-wall-to-the-sea",
+   "title": "Stone Wall to the Sea",
+   "w_cm": 36,
+   "year": 2025
+  }
+ ]
+}
