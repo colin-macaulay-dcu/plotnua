@@ -112,6 +112,16 @@ const NOT_LIVE = 'NOT EXISTS (SELECT 1 FROM gallery_memberships m WHERE m.artist
 const LIVE = 'EXISTS (SELECT 1 FROM gallery_memberships m WHERE m.artist_id = ? AND m.gallery_id = ? AND m.state = \'live\')';
 
 /* ---- memberships ------------------------------------------------------------------------------------------------------ */
+// Founder placement provenance (migration 0033): founder_placed_at marks a live row the founder placed (curatorial; not the
+// artist's consent). Feature-detected, so this Studio runs before and after the migration; without it nothing is marked.
+let PROV = null;
+export async function hasProv(env) {
+  if (PROV !== null) return PROV;
+  try { await env.DB.prepare('SELECT founder_placed_at FROM gallery_memberships LIMIT 0').all(); await env.DB.prepare('SELECT founder_placed_at FROM artwork_placements LIMIT 0').all(); PROV = true; } catch { PROV = false; }
+  return PROV;
+}
+const provMember = (env, artistId, g, at) => env.DB.prepare('UPDATE gallery_memberships SET founder_placed_at = ? WHERE artist_id = ? AND gallery_id = ?').bind(at, artistId, g);
+const provWork = (env, artworkId, g, at) => env.DB.prepare('UPDATE artwork_placements SET founder_placed_at = ? WHERE artwork_id = ? AND gallery_id = ?').bind(at, artworkId, g);
 async function rowsFor(env, artistId) { return all(env, 'SELECT * FROM gallery_memberships WHERE artist_id = ?', artistId); }
 // The effective membership of one artist in one gallery: the explicit row, or Contemporary by default (no rows at all).
 export function effective(rows, g) {
@@ -177,7 +187,8 @@ export async function founderPropose(env, founder, g, body) {
   await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state, source: asked ? cur.source : source,
     application_ref: source === 'application' ? body.application_ref : body.move_from ? MOVE_PREFIX + body.move_from
       : (cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null), proposed_by: founder, proposed_at: at,
-    founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted, updated_at: at }, cur)], 1);
+    founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted, updated_at: at }, cur),
+    ...(await hasProv(env) ? [provMember(env, a.id, g, asked ? null : at)] : [])], 1);
   await audit(env, founder, 'founder', 'gallery_membership_placed', a.id, { gallery: g, source, was: eff ? eff.state : 'none' });
   return membershipView(env, a.id);
 }
@@ -223,10 +234,12 @@ export async function artistAct(env, artist, g, action) {
     if (cur && cur.state === 'refused') throw new Bad('PlotArt has decided on this gallery; please get in touch if your work has changed', 409);
     // A request is always a fresh acceptance: any earlier founder approval on a closed row is cleared, never reused.
     await commit(env, [settleStmt(env, a, artist.email, at), memberUpsert(env, { artist_id: artist.id, gallery_id: g, state: 'artist_accepted', source: 'artist_request',
-      application_ref: null, proposed_by: artist.email, proposed_at: at, founder_approved_by: null, founder_approved_at: null, artist_accepted_at: at, updated_at: at }, cur)], 1);
+      application_ref: null, proposed_by: artist.email, proposed_at: at, founder_approved_by: null, founder_approved_at: null, artist_accepted_at: at, updated_at: at }, cur),
+      ...(await hasProv(env) ? [provMember(env, artist.id, g, null)] : [])], 1);
   } else if (action === 'accept') {
     if (!cur || cur.state !== 'founder_approved') throw new Bad('There is no invitation to accept', 409);
-    await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state='live', artist_accepted_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(at, at, ...memberCas(artist.id, g, cur))], 0);
+    await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state='live', artist_accepted_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(at, at, ...memberCas(artist.id, g, cur)),
+      ...(await hasProv(env) ? [provMember(env, artist.id, g, null)] : [])], 0);
     await completeMove(env, artist.id, g, artist.email, 'artist');
   } else if (action === 'decline' || action === 'withdraw') {
     if (action === 'decline' ? !cur || cur.state !== 'founder_approved' : !eff || ![...OPEN_STATES, 'live'].includes(eff.state)) throw new Bad('Nothing to ' + action, 409);
@@ -279,7 +292,9 @@ export async function artistGalleries(env, artistId, published) {
     const e = effective(rows, g), st = e ? e.state : 'none', live = st === 'live';
     const where = stage => { const r = cur.find(x => x.gallery_id === g && x.stage === stage); return r ? r.position : null; };
     return { gallery_id: g, title: TITLES[g], gallery_status: s[g].status, state: st, label: STATE_LABEL[st] || st, implicit: !!(e && e.implicit),
-      source: e ? e.source : null, invited_at: e && e.founder_approved_at || null, accepted_at: e && e.artist_accepted_at || null, closed_at: e && e.closed_at || null,
+      source: e ? e.source : null, invited_at: e && e.founder_approved_at || null,
+      accepted_at: e && !e.founder_placed_at && !(e.source !== 'artist_request' && e.artist_accepted_at && e.artist_accepted_at === e.founder_approved_at && e.founder_approved_at >= '2026-11-29T14:00:00.000Z') ? e.artist_accepted_at || null : null,
+      placed_by_founder_at: e && (e.founder_placed_at || (e.state === 'live' && e.source !== 'artist_request' && e.artist_accepted_at && e.artist_accepted_at === e.founder_approved_at && e.founder_approved_at >= '2026-11-29T14:00:00.000Z' ? e.founder_approved_at : null)) || null, closed_at: e && e.closed_at || null,
       awaiting_artist: st === 'founder_approved', awaiting_founder: ['proposed', 'artist_accepted'].includes(st),
       move_from: e && String(e.application_ref || '').startsWith(MOVE_PREFIX) && OPEN_STATES.includes(st) ? e.application_ref.slice(MOVE_PREFIX.length) : null,
       shown_publicly: live && !!pub && s[g].status === 'open',
@@ -320,7 +335,8 @@ async function founderPlace(env, founder, artistId, g) {
     // The table requires a date in artist_accepted_at for a live row (migration 0023). For a founder placement it holds the
     // placement date, as the default Contemporary rows already do; source 'founder_curation' and the audit entry
     // 'gallery_membership_placed' record that it was the founder's curatorial decision, not a new artist consent.
-    artist_accepted_at: cur && cur.state === 'artist_accepted' && cur.artist_accepted_at ? cur.artist_accepted_at : at, updated_at: at }, cur)], 1);
+    artist_accepted_at: cur && cur.state === 'artist_accepted' && cur.artist_accepted_at ? cur.artist_accepted_at : at, updated_at: at }, cur),
+    ...(await hasProv(env) ? [provMember(env, a.id, g, cur && cur.state === 'artist_accepted' && cur.artist_accepted_at ? null : at)] : [])], 1);
   await audit(env, founder, 'founder', 'gallery_membership_placed', a.id, { gallery: g, was: eff ? eff.state : 'none' });
   return true;
 }
@@ -424,7 +440,8 @@ export function inviteStatements(env, founder, artistId, galleries, applicationR
   return [...(galleries.includes('contemporary') ? [settleStmt(env, { id: artistId, created_at: at, licence_accepted_at: null }, founder, at)] : []),
     ...others.map(g => env.DB.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, application_ref, proposed_by, proposed_at,
     founder_approved_by, founder_approved_at, artist_accepted_at, updated_at) VALUES (?,?,'live',?,?,?,?,?,?,?,?)`)
-    .bind(artistId, g, source, applicationRef || null, founder, at, founder, at, at, at))];   // placement date (see founderPlace)
+    .bind(artistId, g, source, applicationRef || null, founder, at, founder, at, at, at)),   // placement date (see founderPlace)
+    ...(PROV ? others.map(g => provMember(env, artistId, g, at)) : [])];   // marked as founder placements once 0033 is installed
 }
 
 /* ---- artwork placement ------------------------------------------------------------------------------------------------ */
@@ -474,7 +491,8 @@ export async function founderPlacement(env, founder, g, artworkId, action) {
     // requires one for a live row); the audit entry records it as the founder's placement. The artist can still take it out.
     const asked = cur && cur.state === 'artist_accepted' ? cur.artist_accepted_at : null;
     await commit(env, [placementUpsert(env, w, g, { state: 'live', proposed_by: asked ? cur.proposed_by : founder,
-      founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: asked || at }, cur, true)], 0);
+      founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: asked || at }, cur, true),
+      ...(await hasProv(env) ? [provWork(env, w.id, g, asked ? null : at)] : [])], 0);
   } else if (action === 'refuse' || action === 'withdraw') {
     if (!cur || !(action === 'refuse' ? ['proposed', 'artist_accepted'] : [...OPEN_STATES, 'live']).includes(cur.state)) throw new Bad('Nothing to ' + action, 409);
     await commit(env, [env.DB.prepare(`UPDATE artwork_placements SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${PLACE_CAS}`)
@@ -491,11 +509,13 @@ export async function artistPlacement(env, artist, g, artworkId, action) {
   if (action === 'propose') {
     if (!(await isLive(env, artist.id, g))) throw new Bad(`You aren’t a member of ${TITLES[g]} yet`, 409);
     if (cur && [...OPEN_STATES, 'live'].includes(cur.state)) throw new Bad('This is already in progress', 409);
-    await commit(env, [placementUpsert(env, w, g, { state: 'artist_accepted', proposed_by: artist.email, artist_accepted_at: at }, cur, true)], 0);
+    await commit(env, [placementUpsert(env, w, g, { state: 'artist_accepted', proposed_by: artist.email, artist_accepted_at: at }, cur, true),
+      ...(await hasProv(env) ? [provWork(env, w.id, g, null)] : [])], 0);
   } else if (action === 'accept') {
     if (!cur || cur.state !== 'founder_approved') throw new Bad('There is nothing to accept', 409);
     await commit(env, [env.DB.prepare(`UPDATE artwork_placements SET state='live', artist_accepted_at=?, updated_at=? WHERE ${PLACE_CAS} AND ${LIVE}`)
-      .bind(at, at, w.id, g, cur.state, cur.updated_at, artist.id, g)], 0);
+      .bind(at, at, w.id, g, cur.state, cur.updated_at, artist.id, g),
+      ...(await hasProv(env) ? [provWork(env, w.id, g, null)] : [])], 0);
   } else if (action === 'decline' || action === 'withdraw') {
     if (!cur || !(action === 'decline' ? ['founder_approved'] : [...OPEN_STATES, 'live']).includes(cur.state)) throw new Bad('Nothing to ' + action, 409);
     await commit(env, [env.DB.prepare(`UPDATE artwork_placements SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${PLACE_CAS}`)
