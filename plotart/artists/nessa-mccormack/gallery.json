@@ -6,6 +6,7 @@
   "founding": true,
   "instagram": "nessamccormackart",
   "medium": "painting",
+  "open_for_commissions": true,
   "portrait": {
    "alt": "In Studio",
    "aspect": 0.6178,
@@ -139,7 +140,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-23T22:10:05.441Z",
+  "approved_at": "2026-11-29T17:06:49.540Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-12T20:08:05.945Z",
   "licence_accepted_at": "2026-11-11T22:05:14.883Z",
@@ -147,7 +148,7 @@
   "permission_ref": "PA-PERM-an04i96p1en",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
