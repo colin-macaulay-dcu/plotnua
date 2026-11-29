@@ -326,7 +326,6 @@
     app.querySelectorAll('[data-gt]').forEach(el => el.addEventListener('click', async ev => {
       const b = ev.target.closest('[data-gtg]'); if (!b) return;
       const id = el.dataset.gt, g = b.dataset.gtg, on = MEM[id][g] === 'live', msg = $(`[data-gtmsg="${id}"]`), name = (o.artists.find(a => a.id === id) || {}).display_name;
-      if (on && !confirm(`Remove ${name} from ${GT[g]}? They leave its Curate arrangement too. Nothing else about the artist changes.`)) return;
       b.disabled = true; msg.className = 'st-gt-msg'; msg.textContent = 'Saving…';
       try { const r = await api('PUT', `/api/admin/artists/${id}/galleries`, { galleries: { [g]: !on } });
         MEM[id] = Object.fromEntries(r.galleries.map(x => [x.gallery_id, x.state === 'live' ? 'live' : x.awaiting_artist ? 'pending' : x.awaiting_founder ? 'request' : null]));
@@ -351,7 +350,6 @@
         if (ev.target.closest('[data-gmclear]')) { app.querySelectorAll('input[data-gmpick]').forEach(i => i.checked = false); $('#ar-all').checked = false; $('#gm-bulk-out').textContent = ''; return count(); }
         const b = ev.target.closest('[data-gmbulk]'); if (!b) return;
         const place = b.dataset.gmbulk === 'place', g = $('#gm-bulk-g').value, ids = picks(), out = $('#gm-bulk-out');
-        if (!place && !confirm(`Remove ${ids.length} artist${ids.length === 1 ? '' : 's'} from ${GT[g]}? They leave its Curate arrangement too.`)) return;
         b.disabled = true; out.textContent = 'Saving…';
         try {
           const r = await api('POST', `/api/admin/galleries/${g}/placement`, { artist_ids: ids, place });
@@ -1303,15 +1301,11 @@
       }
       if (b.dataset.m) {
         const a = b.dataset.a, how = b.dataset.m;
-        if (how === 'withdraw' && !confirm(g === 'contemporary'
-          ? `Remove ${name(a)} from Contemporary? Only their Contemporary membership and any Contemporary order position from 26 end. Their own gallery page, works, agreements, prices, commercial terms, Founding position and their other galleries are not affected. You can invite them back later.`
-          : `Withdraw ${name(a)} from ${TITLE[g]}? Their works placed there, their order position and any Artists in Focus entry in ${TITLE[g]} go too. Their own gallery is not affected.`)) return;
         if (how === 'place') return act(() => api('POST', `/api/admin/galleries/${g}/members`, { artist_id: a }), `Placed in ${TITLE[g]}`);
         return act(() => api('POST', `/api/admin/galleries/${g}/members/${a}/${how}`), { approve: `Placed in ${TITLE[g]}`, refuse: 'Not accepted', withdraw: g === 'contemporary' ? 'Removed from Contemporary' : 'Withdrawn' }[how]);
       }
       if (b.dataset.w) {
         const how = b.dataset.w;
-        if (how === 'withdraw' && !confirm(g === 'contemporary' ? 'Take this work out of Contemporary? It stays in the artist’s own gallery.' : `Withdraw this work from ${TITLE[g]}?`)) return;
         return act(() => api('POST', `/api/admin/galleries/${g}/artworks/${b.dataset.id}/${how}`), { place: `Placed in ${TITLE[g]}`, refuse: 'Not placed', withdraw: 'Withdrawn', restore: 'Put back in Contemporary' }[how]);
       }
       if (b.dataset.o) { const i = +b.dataset.i, j = b.dataset.o === 'up' ? i - 1 : i + 1; [order[i], order[j]] = [order[j], order[i]]; dirtyO = true; return draw(); }

@@ -132,9 +132,11 @@ check('M2 the other four keep their Contemporary places', (await Promise.all(['a
   check('M2 audit: placement, removal and move, all by the founder', ['founder:gallery_membership_placed', 'founder:gallery_membership_withdrawn', 'founder:gallery_move_completed'].every(x => seq.includes(x)) && !seq.some(x => x.startsWith('artist:')), seq.join(', ')); }
 // Save gallery placement in the founder’s panel (browser): tick Being, untick Contemporary, one save
 await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(500);
+await fp.locator('[data-gt="afive"]').scrollIntoViewIfNeeded(); const y0 = await fp.evaluate(() => window.scrollY);
 await fp.locator('[data-gt="afive"] [data-gtg="being"]').click(); await fp.waitForTimeout(800);
 await fp.locator('[data-gt="afive"] [data-gtg="contemporary"]').click(); await fp.waitForTimeout(800);
 c = await curated('contemporary', 'afive');
+check('M3b no pop-up and no reload: the page stays where it was', await fp.evaluate(() => window.scrollY) === y0, `${y0} → ${await fp.evaluate(() => window.scrollY)}`);
 check('M3 two toggles in Five’s row move them Contemporary → Being at once, with Curate cleanup', await states('afive') === 'contemporary:withdrawn spaces:none being:live' && !c.draft && !c.published, await states('afive'));
 // bulk placement from the Artists screen (browser)
 await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(500);
@@ -155,7 +157,8 @@ await fp.selectOption('#gm-bulk-g', 'spaces'); await fp.locator('[data-gmbulk="p
 check('M4 bulk: two artists placed in Spaces from the Artists screen, each keeping Contemporary', await states('atwo') === 'contemporary:live spaces:live being:none'
   && await states('afour') === 'contemporary:live spaces:live being:none' && /2 placed in Spaces/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
 await fp.locator('[data-gmclear]').click(); await fp.waitForTimeout(200); await fp.locator('input[data-gmpick="aone"]').check(); await fp.selectOption('#gm-bulk-g', 'contemporary'); await fp.locator('[data-gmbulk="remove"]').click(); await fp.waitForTimeout(800);
-check('M5 safeguard: bulk removal refuses the Contemporary position 01 holder and says so', await states('aone') === 'contemporary:live spaces:none being:none' && /position/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
+check('M5 bulk removal works for the Founding position 01 holder too, with no pop-up; position 01 stays theirs', await states('aone') === 'contemporary:withdrawn spaces:none being:none'
+  && /1 removed from Contemporary/.test(await fp.locator('#gm-bulk-out').innerText()) && (await db.prepare("SELECT artist_id FROM gallery_positions WHERE position = 1").first()).artist_id === 'aone', await fp.locator('#gm-bulk-out').innerText());
 
 /* ---- G · the Galleries screen: direct placement, no invitation wording ---- */
 await db.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, proposed_by, proposed_at, founder_approved_by, founder_approved_at, updated_at)

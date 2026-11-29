@@ -871,13 +871,13 @@ async function overview(env) {
   const foundingReservations = await all(env, 'SELECT position, note FROM gallery_positions WHERE reserved = 1 AND artist_id IS NULL ORDER BY position');
   // a gallery is live while its newest released job is not a removal (VISIBLE_SQL), whatever is queued behind it (17 Nov 2026)
   const visible = new Set((await all(env, VISIBLE_SQL)).map(r => r.artist_id));
+  // (29 Nov 2026) each artist's reads run side by side, eight at a time, instead of one artist after another: the same
+  // reads and the same answer, in a fraction of the time (39 artists took about 22 s in production).
+  const row = async a => { const [st, pt, terms] = await Promise.all([status(env, a), participation(env, a), termsFor(env, a.id)]);
+    return { ...a, programme: AG.programmeOf(a, terms), state: st.state, works: st.counts.works, problems: st.problems.length, live_version: st.live_version, gallery_live: visible.has(a.id), latest_version: st.latest_version, agreement: st.agreement,
+      leave_requested_at: pt.request ? pt.request.at : null, ended_at: pt.ended ? pt.ended.at : null }; };
   const out = [];
-  for (const a of artists) {
-    const st = await status(env, a);
-    const pt = await participation(env, a);
-    out.push({ ...a, programme: AG.programmeOf(a, await termsFor(env, a.id)), state: st.state, works: st.counts.works, problems: st.problems.length, live_version: st.live_version, gallery_live: visible.has(a.id), latest_version: st.latest_version, agreement: st.agreement,
-      leave_requested_at: pt.request ? pt.request.at : null, ended_at: pt.ended ? pt.ended.at : null });
-  }
+  for (let k = 0; k < artists.length; k += 8) out.push(...await Promise.all(artists.slice(k, k + 8).map(row)));
   const subs = await all(env, `SELECT s.id, s.artist_id, s.created_at, s.tier, s.note, a.display_name FROM submissions s JOIN artists a ON a.id = s.artist_id
     WHERE s.status = 'pending' ORDER BY (s.tier = 'light'), s.created_at`);
   // a failed job is shown only while it is the artist's newest version: once a newer version exists (waiting, publishing

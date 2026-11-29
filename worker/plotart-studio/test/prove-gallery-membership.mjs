@@ -87,17 +87,22 @@ r = await put('abrian', { contemporary: true });
 check('S5 back into Contemporary at once (no invitation)', r.s === 200 && st(r.j, 'contemporary').state === 'live' && (await members('contemporary')).includes('brian-test'));
 check('S6 nothing else about the artist changed: identifier, access, agreements, Founding status, artworks, images, versions, publication, address', JSON.stringify(before) === JSON.stringify(await artistRows(db, 'abrian')));
 r = await put('aaoife', { contemporary: false, spaces: true });
-check('S7 a Contemporary position holder can’t be removed: the WHOLE save is refused and nothing is written', r.s === 409 && /position/i.test(r.j.error || '') && await L('aaoife') === 'contemporary:live,spaces:none,being:none');
+const posA = async () => JSON.stringify(await db.prepare('SELECT position, artist_id, reserved FROM gallery_positions WHERE artist_id = ?').bind('aaoife').first()) + JSON.stringify(await db.prepare('SELECT founding, founding_number FROM artists WHERE id = ?').bind('aaoife').first());
+check('S7 a Founding position holder moves Contemporary → Spaces in one save; their position 01 and Founding record are untouched (independent of curation)',
+  r.s === 200 && await L('aaoife') === 'contemporary:withdrawn,spaces:live,being:none' && (await posA()).includes('"position":1'), r.t.slice(0, 300) + await posA());
+const pos0 = await posA();
+await put('aaoife', { contemporary: true });
 r = await put('abrian', { contemporary: 'yes' });
 check('S8 a malformed save is refused', r.s === 400);
 
 /* ---- B · bulk placement from the Artists screen ---- */
 r = await call('POST', '/api/admin/galleries/spaces/placement', FOUNDER, { artist_ids: [o1, o4, 'aaoife'], place: true });
-check('B1 bulk place three artists in Spaces: each live at once', r.s === 200 && r.j.results.every(x => x.ok && x.changed) && [o1, o4].every(Boolean)
+check('B1 bulk place three artists in Spaces: each live at once (one already there is reported as such)', r.s === 200 && r.j.results.every(x => x.ok) && r.j.results.filter(x => x.changed).length === 2
   && (await L(o1)).includes('spaces:live') && (await L(o4)).includes('spaces:live') && (await L('aaoife')).includes('spaces:live'), r.t.slice(0, 300));
 r = await call('POST', '/api/admin/galleries/contemporary/placement', FOUNDER, { artist_ids: [o1, 'aaoife'], place: false });
-check('B2 bulk remove: the position holder is refused and reported, the other is removed', r.s === 200 && r.j.results.find(x => x.artist_id === o1).ok
-  && !r.j.results.find(x => x.artist_id === 'aaoife').ok && (await L(o1)).startsWith('contemporary:withdrawn') && (await L('aaoife')).startsWith('contemporary:live'));
+check('B2 bulk remove from Contemporary works for everyone, the Founding position holder included; their position is kept', r.s === 200 && r.j.results.every(x => x.ok)
+  && (await L(o1)).startsWith('contemporary:withdrawn') && (await L('aaoife')).startsWith('contemporary:withdrawn') && await posA() === pos0);
+await put('aaoife', { contemporary: true });
 r = await call('POST', '/api/admin/galleries/spaces/placement', 'one@example.test', { artist_ids: [o1], place: false });
 check('B3 only the founder can use bulk placement', r.s === 403 || r.s === 401);
 
@@ -106,7 +111,7 @@ const aud = async (id, action) => (await db.prepare('SELECT COUNT(*) n FROM audi
 r = await call('POST', `/api/admin/artists/${o4}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
 check('V1 Move Contemporary → Being: immediate, in Being and out of Contemporary, recorded', r.s === 200 && await L(o4) === 'contemporary:withdrawn,spaces:live,being:live' && await aud(o4, 'gallery_move_completed') === 1);
 r = await call('POST', `/api/admin/artists/aaoife/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
-check('V2 a move out of Contemporary is refused while the artist holds position 01-25, and nothing is written', r.s === 409 && st(await gm('aaoife'), 'being').state === 'none');
+check('V2 a Founding position holder can be moved out of Contemporary; position and Founding record unchanged', r.s === 200 && st(await gm('aaoife'), 'being').state === 'live' && st(await gm('aaoife'), 'contemporary').state === 'withdrawn' && await posA() === pos0);
 r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, 'one@example.test', { from: 'spaces', to: 'being' });
 check('V3 only the founder can move an artist', r.s === 403 || r.s === 401);
 

@@ -212,10 +212,9 @@ export async function founderClose(env, founder, g, artistId, how) {
   if (!a) throw new Bad('No such artist', 404);
   const cur = effective(await rowsFor(env, artistId), g);
   if (!cur || !(how === 'refused' ? ['proposed', 'artist_accepted'] : [...OPEN_STATES, 'live']).includes(cur.state)) throw new Bad('Nothing to ' + (how === 'refused' ? 'refuse' : 'withdraw'), 409)
-  // Remove from Contemporary (26 Nov 2026): never while the artist holds one of the Contemporary positions 01-25, which the
-  // public Artists' Gallery shows; release the position in Gallery order first, so the two can never disagree.
-  if (g === 'contemporary' && how === 'withdrawn' && cur.state === 'live' && await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId))
-    throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then remove them from Contemporary.', 409);;
+  // (29 Nov 2026, founder) Curation is independent of the historical Founding positions 01-25: removing an artist from
+  // Contemporary never touches gallery_positions, their Founding status or number. The public gallery has shown no position
+  // numbers since 21-23 Nov 2026 and follows Curate and membership only, so a position needs no release first.
   const at = now();
   await commit(env, [settleStmt(env, a, founder, at),
     env.DB.prepare(`UPDATE gallery_memberships SET state=?, closed_by=?, closed_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(how, founder, at, at, ...memberCas(artistId, g, cur)),
@@ -321,10 +320,9 @@ export async function founderArtistAction(env, founder, artistId, g, action, pub
    founder's choice takes effect at once: no invitation, acceptance, login, email or form for the artist. It changes ONLY the
    gallery_memberships row (plus, on removal, that gallery's order, features, work placements and Curate places, as before);
    never agreements, Founding status, commission, artworks, images, opportunities, Stripe or rental/commercial consent.
-   Kept: founder-only routes, compare-and-set writes, the audit trail, Contemporary positions 01-25 (never removed), and the
-   publisher, which reads live members only. An artist's own request is still answered by the founder; an artist may still
+   Kept: founder-only routes, compare-and-set writes, the audit trail, and the publisher, which reads live members only.
+   Historical Founding positions 01-25 (gallery_positions) and Founding numbers are never touched by any placement change. An artist's own request is still answered by the founder; an artist may still
    leave a gallery or ask for another in their Studio. */
-const holdsPosition = (env, artistId) => one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId);
 async function founderPlace(env, founder, artistId, g) {
   const a = await artistById(env, artistId), rows = await rowsFor(env, artistId), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g);
   if (eff && eff.state === 'live') return false;
@@ -355,8 +353,6 @@ export async function savePlacement(env, founder, artistId, body, published) {
   if (!want || typeof want !== 'object' || !Object.keys(want).length || !Object.entries(want).every(([g, v]) => GALLERIES.includes(g) && typeof v === 'boolean'))
     throw new Bad('Choose the galleries to save');
   await artistById(env, artistId);
-  if (want.contemporary === false && await isLive(env, artistId, 'contemporary') && await holdsPosition(env, artistId))
-    throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then remove them from Contemporary.', 409);
   const changed = [];
   for (const g of GALLERIES) if (want[g] === true && await founderPlace(env, founder, artistId, g)) changed.push('+' + g);
   for (const g of GALLERIES) if (want[g] === false && await founderUnplace(env, founder, artistId, g)) changed.push('-' + g);
@@ -371,8 +367,6 @@ export async function bulkPlacement(env, founder, g, body) {
   const results = [];
   for (const id of ids) {
     try {
-      if (!body.place && g === 'contemporary' && await isLive(env, id, g) && await holdsPosition(env, id))
-        throw new Bad('holds a Contemporary position in Gallery order');
       const changed = body.place ? await founderPlace(env, founder, id, g) : await founderUnplace(env, founder, id, g);
       results.push({ artist_id: id, ok: true, changed });
     } catch (e) { results.push({ artist_id: id, ok: false, error: e.message }); }
@@ -385,8 +379,6 @@ export async function founderMove(env, founder, artistId, body, published) {
   const from = gallery(String(body && body.from || '')), to = gallery(String(body && body.to || ''));
   if (from === to) throw new Bad('Choose two different galleries');
   if (!(await isLive(env, artistId, from))) throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
-  if (from === 'contemporary' && await holdsPosition(env, artistId))
-    throw new Bad('This artist holds a Contemporary position in Gallery order. Release that position first, then move them.', 409);
   await founderPlace(env, founder, artistId, to);
   await founderUnplace(env, founder, artistId, from);
   await audit(env, founder, 'founder', 'gallery_move_completed', artistId, { from, to });
@@ -400,11 +392,6 @@ async function completeMove(env, artistId, to, by, role) {
   const from = t.application_ref.slice(MOVE_PREFIX.length), src = effective(rows, from), at = now();
   const clear = env.DB.prepare('UPDATE gallery_memberships SET application_ref = NULL WHERE artist_id = ? AND gallery_id = ? AND application_ref = ?').bind(artistId, to, t.application_ref);
   if (!GALLERIES.includes(from) || !src || src.state !== 'live') { await env.DB.batch([clear]); return; }
-  if (from === 'contemporary' && await one(env, 'SELECT position FROM gallery_positions WHERE artist_id = ?', artistId)) {
-    await env.DB.batch([clear]);
-    await audit(env, by, role, 'gallery_move_incomplete', artistId, { from, to, reason: 'holds a Contemporary position' });
-    return;
-  }
   const a = await one(env, 'SELECT id, created_at, licence_accepted_at FROM artists WHERE id = ?', artistId);
   await commit(env, [settleStmt(env, a, by, at),
     env.DB.prepare(`UPDATE gallery_memberships SET state='withdrawn', closed_by=?, closed_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(by, at, at, ...memberCas(artistId, from, src)),
