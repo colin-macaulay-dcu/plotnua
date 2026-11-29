@@ -31201,6 +31201,285 @@
       "source_sha256": "a55ad428150b85abf7e2556b23d6de2105e9a8a8cef5e0a2008d9745f7472ec5",
       "subject": "artwork",
       "work_slug": "my-perception"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/uisci-costa-1-600.webp",
+      "bytes": 63628,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        414,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1b20ef80c051854fd96b476e785cec44394f9941580290fec533295dbef05d1e",
+      "source_sha256": "4ee2a52229875cb484b47d01696aaf8c15f29c607d7c73dd7e6ef8f35a3ca1aa",
+      "subject": "artwork",
+      "work_slug": "uisci-costa"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/uisci-costa-1-1200.webp",
+      "bytes": 263204,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        828,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da1721958a5b7808afd7646d948091f4130e9055ca916619a2ac1bbebbe1aab0",
+      "source_sha256": "4ee2a52229875cb484b47d01696aaf8c15f29c607d7c73dd7e6ef8f35a3ca1aa",
+      "subject": "artwork",
+      "work_slug": "uisci-costa"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/uisci-costa-1-2000.webp",
+      "bytes": 728396,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1380,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "92f2b40af8bd36fa5e1e10f18638a584c10dd7bc3e71f6410fc534bfb296cbc9",
+      "source_sha256": "4ee2a52229875cb484b47d01696aaf8c15f29c607d7c73dd7e6ef8f35a3ca1aa",
+      "subject": "artwork",
+      "work_slug": "uisci-costa"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/to-remain-open-1-600.webp",
+      "bytes": 66698,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        595,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3df266b7b83bc17f523ca75c0ba5a198cbdac959b59adc46ff26e36c70852c53",
+      "source_sha256": "6ca5cadaf74199cccec8388e06e3b2217d979e191b3e8bb6dcedbc3ee345ca13",
+      "subject": "artwork",
+      "work_slug": "to-remain-open"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/to-remain-open-1-1200.webp",
+      "bytes": 224870,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1190,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "971b42c6b1a757f6a3313c8ea8550295b975848a36b9903f44360dd986b3a363",
+      "source_sha256": "6ca5cadaf74199cccec8388e06e3b2217d979e191b3e8bb6dcedbc3ee345ca13",
+      "subject": "artwork",
+      "work_slug": "to-remain-open"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/to-remain-open-1-2000.webp",
+      "bytes": 497218,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1983,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e3e7f7ff19be4c8b501e913720dcfc501d997168395cba4810b07b20426546f0",
+      "source_sha256": "6ca5cadaf74199cccec8388e06e3b2217d979e191b3e8bb6dcedbc3ee345ca13",
+      "subject": "artwork",
+      "work_slug": "to-remain-open"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/a-dream-within-a-dream-1-600.webp",
+      "bytes": 107966,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Artifex Software sRGB ICC Profile)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "896057ed431e30c1b198d9904bc7adf32072084c16222c55fe713254945a1e67",
+      "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
+      "subject": "artwork",
+      "work_slug": "a-dream-within-a-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/a-dream-within-a-dream-1-1200.webp",
+      "bytes": 432710,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Artifex Software sRGB ICC Profile)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d89a0994e6252a0f39a37fa5f01a5aaef98dd6bc81679a64c4f396fa49cccaea",
+      "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
+      "subject": "artwork",
+      "work_slug": "a-dream-within-a-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "martina-furlong",
+      "asset": "plotart/artists/martina-furlong/img/a-dream-within-a-dream-1-2000.webp",
+      "bytes": 1054986,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Artifex Software sRGB ICC Profile)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a01dpqtlq1x",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "251f44353e89b508aa92f6c6a383f44ed6e4fcd51cfcbdfd9b54fe1528e19084",
+      "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
+      "subject": "artwork",
+      "work_slug": "a-dream-within-a-dream"
     }
   ],
   "legacy_undeclared": [

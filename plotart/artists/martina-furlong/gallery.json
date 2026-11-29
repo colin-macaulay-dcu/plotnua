@@ -30,7 +30,7 @@
   "practice": "Painter",
   "slug": "martina-furlong",
   "statement": null,
-  "website": "https://www.google.com/url?q=http://martinafurlong.com&source=gmail&ust=1796042422867000&sa=E"
+  "website": "https://www.martinafurlong.com/"
  },
  "provenance_sources": [
   {
@@ -52,10 +52,25 @@
    "dhash": "f5af0e39a8bc4fb7",
    "source_sha256": "a55ad428150b85abf7e2556b23d6de2105e9a8a8cef5e0a2008d9745f7472ec5",
    "stem": "my-perception-3"
+  },
+  {
+   "dhash": "fb716eae283b4959",
+   "source_sha256": "4ee2a52229875cb484b47d01696aaf8c15f29c607d7c73dd7e6ef8f35a3ca1aa",
+   "stem": "uisci-costa-1"
+  },
+  {
+   "dhash": "909202629a2939b9",
+   "source_sha256": "6ca5cadaf74199cccec8388e06e3b2217d979e191b3e8bb6dcedbc3ee345ca13",
+   "stem": "to-remain-open-1"
+  },
+  {
+   "dhash": "33222662494b172c",
+   "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
+   "stem": "a-dream-within-a-dream-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-29T18:06:55.467Z",
+  "approved_at": "2026-11-29T19:01:14.591Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-29T09:59:02.247Z",
   "licence_accepted_at": "2026-11-29T09:18:39.975Z",
@@ -63,7 +78,7 @@
   "permission_ref": "PA-PERM-a01dpqtlq1x",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -178,6 +193,174 @@
    "title": "My Perception",
    "w_cm": 70,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 100,
+   "id": "wssb54fonos",
+   "images": [
+    {
+     "alt": "Blue abstract painting with sky mountains trees and water",
+     "aspect": 0.69002,
+     "derivatives": [
+      {
+       "file": "uisci-costa-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        414,
+        600
+       ]
+      },
+      {
+       "file": "uisci-costa-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        828,
+        1200
+       ]
+      },
+      {
+       "file": "uisci-costa-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1380,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2620,
+      3797
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "uisci-costa",
+   "title": "Uiscí Cósta",
+   "w_cm": 70,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 80,
+   "id": "wzlv8emsgxy",
+   "images": [
+    {
+     "alt": "Multicoloured abstract painting with impressions of trees fields and sky",
+     "aspect": 0.99164,
+     "derivatives": [
+      {
+       "file": "to-remain-open-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        595,
+        600
+       ]
+      },
+      {
+       "file": "to-remain-open-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1190,
+        1200
+       ]
+      },
+      {
+       "file": "to-remain-open-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1983,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3084,
+      3110
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 1600,
+   "price_on_request": false,
+   "slug": "to-remain-open",
+   "title": "To Remain Open",
+   "w_cm": 80,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 70,
+   "id": "wlnrmiwf6f8",
+   "images": [
+    {
+     "alt": "Abstract landscape painting in yellow, brown, green, white and blue with impressions of mountains trees and sky",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "a-dream-within-a-dream-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "a-dream-within-a-dream-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "a-dream-within-a-dream-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3375,
+      3375
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1400,
+   "price_on_request": false,
+   "slug": "a-dream-within-a-dream",
+   "title": "A Dream Within a Dream",
+   "w_cm": 70,
+   "year": 2024
   }
  ]
 }
