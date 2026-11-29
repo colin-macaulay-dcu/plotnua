@@ -5,7 +5,7 @@
 # Writes, to the run summary: the commit, its branch, the main it builds on and every changed file. Writes the job
 # output release=true only when the commit can actually be released (it contains the current main and adds something
 # to it). It never pushes, tags or changes anything.
-# Exit 0 = shown (release=true) or nothing to release (release=false); 1 = refused: the commit can never be released
+# Exit 0 = shown (release=true), nothing to release or superseded (release=false); 1 = refused: the commit can never be released
 # (bad id, not a release branch, the branch has moved, or main has moved past it), so no approval is requested.
 set -euo pipefail
 SHA="$1"; BRANCH="$2"
@@ -22,7 +22,20 @@ if git merge-base --is-ancestor "$SHA" "$MAIN"; then
   { echo "### Nothing to release"; echo "- main \`${MAIN:0:7}\` already contains \`${SHA:0:7}\`: no approval is needed and nothing will change"; } >> "$SUM"
   echo "release=false" >> "$OUT"; exit 0
 fi
-git merge-base --is-ancestor "$MAIN" "$SHA" || refuse "${SHA:0:7} does not contain the current main ${MAIN:0:7} (main has moved on): request the release again from the current main"
+if ! git merge-base --is-ancestor "$MAIN" "$SHA"; then
+  # Freshness v2 (29 Nov 2026, after run #813): a stale candidate that has already been replaced (a later automatic refresh
+  # of its topic, or a candidate of its topic that contains main) is SUPERSEDED: nothing is offered, nothing is refreshed,
+  # and re-running this run can never release it. Exit 0, so the freshness workflow does not treat it as a new refusal.
+  # shellcheck source=candidate-lib.sh
+  . "$(cd "$(dirname "$0")" && pwd)/candidate-lib.sh"
+  if SUP=$(cand_superseded_by "$BRANCH" "$SHA" "$MAIN"); then
+    echo "superseded: ${SHA:0:7} on $BRANCH was replaced by $SUP (main is now ${MAIN:0:7}); nothing to release, do not re-run"
+    { echo "### Superseded: nothing to release"; echo "- \`${SHA:0:7}\` on \`$BRANCH\` no longer contains production (\`${MAIN:0:7}\`) and was replaced by \`$SUP\`"
+      echo "- that candidate goes through its own checks and approval; re-running this run cannot release the old commit"; } >> "$SUM"
+    echo "release=false" >> "$OUT"; exit 0
+  fi
+  refuse "${SHA:0:7} does not contain the current main ${MAIN:0:7} (main has moved on): the freshness workflow refreshes it automatically (no need to re-run this run)"
+fi
 # Routine Atlas statistics refresh (founder policy, 20 Nov 2026): released automatically by the separate promote-atlas
 # job, ONLY if verify-atlas-refresh.sh (from main) says it is exactly that. Anything else, including any doubt, is
 # offered to the founder for approval like every other release.
