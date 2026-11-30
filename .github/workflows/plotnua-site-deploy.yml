@@ -196,7 +196,8 @@ jobs:
           case "$D" in routine|approved|material) ;; *) D=material ;; esac
           echo "decision=$D" >> "$GITHUB_OUTPUT"
           { echo "### Deploy authority: **$D**"; echo '```'; cat "$RUNNER_TEMP/authority.txt"; echo '```'
-            [ "$D" = material ] && echo "A material change: the production deploy waits for the founder's approval in plotnua-site-production." ; } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$D" = material ]; then echo "A material change: the production deploy waits for the founder's approval in plotnua-site-production."; fi
+          } >> "$GITHUB_STEP_SUMMARY"   # an if, not "[ ] &&": a routine or approved decision must not end the step with status 1 (30 Nov 2026)
 
   approval:
     # The founder's checkpoint for MATERIAL changes only (design, commercial logic, agreements, migrations, hosting,
