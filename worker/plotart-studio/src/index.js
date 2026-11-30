@@ -589,25 +589,68 @@ async function ownImage(env, artist, id) {
   return i;
 }
 
-/* Instant changes (availability, removal, order) reach the live gallery without review: a new version is made from the
-   latest version with ONLY those fields applied, and queued (auto-published when INSTANT_AUTOPUBLISH is on). */
+/* Instant changes (availability, removal, order) reach the live gallery without review: a new version is made with ONLY
+   those fields applied, and queued (auto-published when INSTANT_AUTOPUBLISH is on).
+
+   What the update is built on (publication lifecycle audit, 30 Nov 2026):
+   - normally the LIVE (published) version, so an automatic update can never carry anything that is not already on the
+     website: no unpublished profile text, artwork detail, price or photograph travels without the founder;
+   - when founder-approved content is waiting for the founder's Publish (or its publication failed), the update joins it:
+     one combined version, queued for the founder (kind 'reviewed', awaiting_founder) in place of the older one, so the
+     founder publishes both together and an older version can never overwrite the newer availability;
+   - when approved content is already being published (ready/exporting), the update is built on it and queued behind it,
+     exactly as before.
+   An older update still waiting for the founder is superseded, never published after a newer one. */
+const STALL_MINUTES = 30;   // a publishing run finishes in minutes; this long with no result means it was interrupted
+const STALL_REQUEUES = 2;   // automatic re-sends of a stalled publication before it is shown to the founder as failed
+async function liveSnapshot(env, artistId) {
+  const n = await liveVersion(env, artistId);
+  const v = n && await one(env, 'SELECT * FROM versions WHERE artist_id=? AND version=?', artistId, n);
+  return v ? { ...v, snap: JSON.parse(v.snapshot) } : null;
+}
+// The newest version that is live or an automatic update on its way (waiting, ready or exporting): by construction the live
+// gallery plus instant changes only. Building on it keeps updates in order (a withdrawal on its way is never undone by a
+// later update built on the older live version).
+async function instantBaseSnapshot(env, artistId, live) {
+  const r = await one(env, `SELECT version FROM publish_queue WHERE artist_id=? AND version>=? AND kind='instant' AND status IN ('awaiting_founder','ready','exporting')
+    ORDER BY version DESC LIMIT 1`, artistId, live ? live.version : 0);
+  const v = r && await one(env, 'SELECT * FROM versions WHERE artist_id=? AND version=?', artistId, r.version);
+  return v ? { ...v, snap: JSON.parse(v.snapshot) } : live;
+}
 async function instant(env, artist, actor, what) {
   const lv = await latestVersion(env, artist.id);
   if (!lv) return null;
   const d = await load(env, artist.id);
-  const next = L.applyInstant(lv.snap, L.snapshot(d.artist, d.works, d.images));
+  const work = L.snapshot(d.artist, d.works, d.images);
+  const live = await liveSnapshot(env, artist.id);
+  const above = live ? live.version : 0;
+  const held = await one(env, "SELECT id, version, status FROM publish_queue WHERE artist_id=? AND kind='reviewed' AND status IN ('awaiting_founder','failed') AND version>? ORDER BY version DESC LIMIT 1", artist.id, above);
+  const moving = await one(env, "SELECT id FROM publish_queue WHERE artist_id=? AND kind='reviewed' AND status IN ('ready','exporting') AND version>? LIMIT 1", artist.id, above);
+  let base, route;
+  if (held && !moving) { base = lv; route = 'with_approved'; }
+  else if (moving || !live) { base = lv; route = 'after_approved'; }
+  else { base = await instantBaseSnapshot(env, artist.id, live); route = 'from_live'; }
+  if (route === 'after_approved' && !moving && !live) return null;   // nothing live and nothing approved: it travels with the first submission
+  const next = L.applyInstant(base.snap, work);
   if (JSON.stringify(next) === JSON.stringify(lv.snap)) return null;
+  // no artwork detail, price or photograph beyond what the update is built on (defence in depth: applyInstant guarantees it;
+  // a location withdrawal is the one profile change it may carry, and the website's instant boundary checks that too)
+  if (L.changes(base.snap, next).some(c => c.work && c.tier !== 'instant')) throw new Bad('This update would change more than availability, removal or order', 500);
   const v = lv.version + 1;
+  const combined = route === 'with_approved';
+  const auto = !combined && env.INSTANT_AUTOPUBLISH === 'true' && !T.isTest(env, artist.id);   // a test account is never sent to the website
+  const detail = combined ? `Approved changes (version ${held.version}) waiting for you to publish, together with the artist’s newer update: ${what}` : null;
   await env.DB.batch([
     env.DB.prepare('INSERT INTO versions (artist_id, version, snapshot, source, created_at, ai_decisions) VALUES (?,?,?,?,?,?)')
       .bind(artist.id, v, JSON.stringify(next), 'instant', now(), lv.ai_decisions || null),
     env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE artist_id=? AND kind='instant' AND status='awaiting_founder'").bind(now(), artist.id),
-    env.DB.prepare('INSERT INTO publish_queue (id, artist_id, version, kind, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?)')
-      .bind(rid('q'), artist.id, v, 'instant', env.INSTANT_AUTOPUBLISH === 'true' && !T.isTest(env, artist.id) ? 'ready' : 'awaiting_founder', now(), now()),   // a test account is never sent to the website
+    ...(combined ? [env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE id=? AND status IN ('awaiting_founder','failed')").bind(now(), held.id)] : []),
+    env.DB.prepare('INSERT INTO publish_queue (id, artist_id, version, kind, status, detail, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)')
+      .bind(rid('q'), artist.id, v, combined ? 'reviewed' : 'instant', auto ? 'ready' : 'awaiting_founder', detail, now(), now()),
   ]);
   // publish at once only when the founder has switched this on (instant updates are pre-authorised; default: the schedule)
-  const publish = env.INSTANT_AUTOPUBLISH === 'true' && env.INSTANT_PUBLISH_DISPATCH === 'true' ? await requestGalleryPublish(env) : 'scheduled';
-  await audit(env, actor, 'artist', 'instant_change', artist.id, { what, version: v, publish });
+  const publish = auto && env.INSTANT_PUBLISH_DISPATCH === 'true' ? await requestGalleryPublish(env) : combined ? 'held_for_founder' : 'scheduled';
+  await audit(env, actor, 'artist', 'instant_change', artist.id, { what, version: v, publish, route, ...(combined ? { joins_approved_version: held.version } : {}) });
   return v;
 }
 
@@ -1412,6 +1455,62 @@ async function route(req, env) {
       }
       await audit(env, 'pipeline', 'pipeline', ok ? 'published' : 'publish_failed', q.artist_id, { queue: q.id, version: q.version, detail: b.detail });
       return json({ ok: true });
+    }
+    // Publication recovery (30 Nov 2026). The pipeline asks, at the start of every run, for (a) publications left
+    // 'exporting' with no result for STALL_MINUTES (a cancelled or interrupted run) and (b) automatic updates refused by
+    // the instant boundary as it was before its 30 Nov fix. It reports what is really on the website; nothing here
+    // publishes by itself, approves anything, or touches founder-held items.
+    if (p === '/api/pipeline/recovery' && m === 'GET') {
+      const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
+      const stalled = (await all(env, `SELECT q.id, q.artist_id, q.version, q.kind, q.updated_at, a.slug FROM publish_queue q JOIN artists a ON a.id=q.artist_id
+        WHERE q.status='exporting' AND q.updated_at < ? ORDER BY q.version`, cut)).filter(q => !T.isTest(env, q.artist_id));
+      const refused = (await all(env, `SELECT q.id, q.artist_id, q.version FROM publish_queue q WHERE q.status='failed' AND q.kind='instant'
+        AND q.detail LIKE '%content-only boundary refused%' AND q.detail LIKE '%artwork details changed%'
+        AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))
+        ORDER BY q.version`)).filter(q => !T.isTest(env, q.artist_id));
+      const done = new Set((await all(env, "SELECT detail FROM audit WHERE action='publish_auto_retry'")).map(r => { try { return JSON.parse(r.detail).queue; } catch { return null; } }));
+      return json({ ok: true, stall_minutes: STALL_MINUTES, stalled, refused_instant: refused.filter(q => !done.has(q.id)) });
+    }
+    if ((mm = p.match(/^\/api\/pipeline\/reconcile\/(q[0-9a-z]+)$/)) && m === 'POST') {
+      const b = await req.json();
+      const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
+      const q = await one(env, "SELECT * FROM publish_queue WHERE id=? AND status='exporting' AND updated_at < ?", mm[1], cut);
+      if (!q) throw new Bad('Not a stalled publication', 409);
+      T.refuse(env, q.artist_id, 'its gallery is never published.');
+      if (b.live === true) {
+        // the website already carries exactly this version (checked by the pipeline on main): record what happened
+        await env.DB.prepare("UPDATE publish_queue SET status='published', detail=?, updated_at=? WHERE id=? AND status='exporting'").bind(String(b.detail || 'live on the website; result recorded by recovery').slice(0, 2000), now(), q.id).run();
+        await env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE artist_id=? AND status IN ('published','failed') AND version<?").bind(now(), q.artist_id, q.version).run();
+        await env.DB.prepare('UPDATE artists SET first_published_at=COALESCE(first_published_at, ?), updated_at=? WHERE id=?').bind(now(), now(), q.artist_id).run();
+        await audit(env, 'pipeline', 'pipeline', 'publish_reconciled', q.artist_id, { queue: q.id, version: q.version, live: true, detail: b.detail });
+        return json({ ok: true, status: 'published' });
+      }
+      // not on the website: send it again (the same approved version; the founder already published it, or it is an automatic
+      // update) at most STALL_REQUEUES times, and never over a newer version; after that it is a failure for the founder
+      const n = (await one(env, "SELECT COUNT(*) AS n FROM audit WHERE action='publish_stall_requeued' AND artist_id=? AND detail LIKE ?", q.artist_id, `%"queue":"${q.id}"%`)).n;
+      const newer = await one(env, "SELECT id FROM publish_queue WHERE artist_id=? AND id<>? AND version>? AND status<>'superseded' LIMIT 1", q.artist_id, q.id, q.version);
+      if (n < STALL_REQUEUES && !newer) {
+        await env.DB.prepare("UPDATE publish_queue SET status='ready', updated_at=? WHERE id=? AND status='exporting'").bind(now(), q.id).run();
+        await audit(env, 'pipeline', 'pipeline', 'publish_stall_requeued', q.artist_id, { queue: q.id, version: q.version, attempt: n + 1 });
+        return json({ ok: true, status: 'ready' });
+      }
+      const why = newer ? 'Stopped: a newer version exists' : `Stalled: no result from ${n + 1} publishing runs and not on the website`;
+      await env.DB.prepare("UPDATE publish_queue SET status=?, detail=?, updated_at=? WHERE id=? AND status='exporting'").bind(newer ? 'superseded' : 'failed', why, now(), q.id).run();
+      await audit(env, 'pipeline', 'pipeline', newer ? 'publish_stall_superseded' : 'publish_failed', q.artist_id, { queue: q.id, version: q.version, detail: why });
+      return json({ ok: true, status: newer ? 'superseded' : 'failed' });
+    }
+    if ((mm = p.match(/^\/api\/pipeline\/requeue\/(q[0-9a-z]+)$/)) && m === 'POST') {
+      // an automatic update refused by the instant boundary before its fix: sent once more, unchanged, through the fixed
+      // boundary (which still refuses anything beyond availability, removal or order). Once per item, never twice.
+      const q = await one(env, `SELECT * FROM publish_queue q WHERE id=? AND status='failed' AND kind='instant' AND detail LIKE '%content-only boundary refused%'
+        AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))`, mm[1]);
+      if (!q) throw new Bad('Not an automatic update that can be sent again', 409);
+      T.refuse(env, q.artist_id, 'its gallery is never published.');
+      if (await one(env, "SELECT id FROM audit WHERE action='publish_auto_retry' AND detail LIKE ? LIMIT 1", `%"queue":"${q.id}"%`)) throw new Bad('Already sent again once', 409);
+      const r = await env.DB.prepare("UPDATE publish_queue SET status='ready', updated_at=? WHERE id=? AND status='failed'").bind(now(), q.id).run();
+      if (!r.meta || r.meta.changes !== 1) throw new Bad('Already sent again once', 409);
+      await audit(env, 'pipeline', 'pipeline', 'publish_auto_retry', q.artist_id, { queue: q.id, version: q.version, reason: 'instant boundary corrected 30 Nov 2026', previous_failure: String(q.detail || '').slice(0, 2000) });
+      return json({ ok: true, status: 'ready' });
     }
     return json({ ok: false }, 404);
   }
