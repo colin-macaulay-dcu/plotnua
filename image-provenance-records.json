@@ -30523,6 +30523,316 @@
     {
       "ai_involvement": "none",
       "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-600.webp",
+      "bytes": 109046,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        496,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da93568d0bef61d599996cd90f35d4366fc43d27c6206a4af9bc3d4702b1a2e5",
+      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-1200.webp",
+      "bytes": 343166,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        993,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "059ba01ea09c2e3b6f35a65e8a8d7660cdc52e24f202387515cc318236b964ba",
+      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-2000.webp",
+      "bytes": 732528,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1655,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "25e66557b53f9447ce69f4c92050b97f8edad7547f2058307e0d0d79fb2d5557",
+      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-2-600.webp",
+      "bytes": 92672,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        518,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fb909c5b8803e28d1d8dc69ffa1b0148ac960a2a99e1d8e87a8bcbc757c83a95",
+      "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-2-2000.webp",
+      "bytes": 653556,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1726,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5e45e35f3d1991c8362c3789faea7d904cefd1f5f94921bb0f8ce3c20a3de90a",
+      "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-3-1-600.webp",
+      "bytes": 55496,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        491,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aa6d294d031c4c94201b8368e2ce5464c2a07671b978c9a277625d67a8d9615f",
+      "source_sha256": "b4dba5ccd7be6852a1c93e7cbcc28cb28a7e2d58f45f5efd66f5b2f161abe21f",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-3-1-1200.webp",
+      "bytes": 175164,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        982,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1882313af137ed64d56891097fecf11080edc322f95959fe5caff160faba435f",
+      "source_sha256": "b4dba5ccd7be6852a1c93e7cbcc28cb28a7e2d58f45f5efd66f5b2f161abe21f",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-3-1-2000.webp",
+      "bytes": 390480,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1637,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "48ca10553e1ecfbe6e74cb5e147cdb19860ecf50a3efd99ad467a5d11097cb14",
+      "source_sha256": "b4dba5ccd7be6852a1c93e7cbcc28cb28a7e2d58f45f5efd66f5b2f161abe21f",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-3-2-600.webp",
+      "bytes": 54836,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        517,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "12059c426178dcacd9fe6dbbadd267fc9506468d88dcd223ddd60d4f7be70a01",
+      "source_sha256": "7110a2bb6f33b473e2cf81fa1d66ed4ce6984f3950938e763cd1a14a5356bf34",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
+      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-3-2-2000.webp",
+      "bytes": 385752,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ane34unrj3c",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1724,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "edb9ba22ef10865cd4aa3b163bfa84b9dc96a8ed4f2f77ea0577b20abd01cc41",
+      "source_sha256": "7110a2bb6f33b473e2cf81fa1d66ed4ce6984f3950938e763cd1a14a5356bf34",
+      "subject": "artwork",
+      "work_slug": "navigating-the-labyrinth-no-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "clare-o-connor",
       "asset": "plotart/artists/clare-o-connor/img/energetic-labyrinths-no-17-1-600.webp",
       "bytes": 62120,
       "class": "ARTIST_SUPPLIED_ARTWORK",
@@ -31573,161 +31883,6 @@
       "source_sha256": "f0c1c4247ff80d9c2b6e939a6caabe9818d4f0eae93401e82baa161ed05e055d",
       "subject": "artwork",
       "work_slug": "multi-layered-intaglio-print-series-2"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "clare-o-connor",
-      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-600.webp",
-      "bytes": 109046,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ane34unrj3c",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        496,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "da93568d0bef61d599996cd90f35d4366fc43d27c6206a4af9bc3d4702b1a2e5",
-      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
-      "subject": "artwork",
-      "work_slug": "navigating-the-labyrinth-no-2"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "clare-o-connor",
-      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-1200.webp",
-      "bytes": 343166,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ane34unrj3c",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        993,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "059ba01ea09c2e3b6f35a65e8a8d7660cdc52e24f202387515cc318236b964ba",
-      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
-      "subject": "artwork",
-      "work_slug": "navigating-the-labyrinth-no-2"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "clare-o-connor",
-      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-1-2000.webp",
-      "bytes": 732528,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ane34unrj3c",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1655,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "25e66557b53f9447ce69f4c92050b97f8edad7547f2058307e0d0d79fb2d5557",
-      "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
-      "subject": "artwork",
-      "work_slug": "navigating-the-labyrinth-no-2"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "clare-o-connor",
-      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-2-600.webp",
-      "bytes": 92672,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ane34unrj3c",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        518,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "fb909c5b8803e28d1d8dc69ffa1b0148ac960a2a99e1d8e87a8bcbc757c83a95",
-      "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
-      "subject": "artwork",
-      "work_slug": "navigating-the-labyrinth-no-2"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "clare-o-connor",
-      "asset": "plotart/artists/clare-o-connor/img/navigating-the-labyrinth-no-2-2-2000.webp",
-      "bytes": 653556,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ane34unrj3c",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1726,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5e45e35f3d1991c8362c3789faea7d904cefd1f5f94921bb0f8ce3c20a3de90a",
-      "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
-      "subject": "artwork",
-      "work_slug": "navigating-the-labyrinth-no-2"
     }
   ],
   "legacy_undeclared": [
