@@ -1,6 +1,6 @@
 {
  "artist": {
-  "bio": "I am a Dublin-born artist and art teacher and I have lived on Inis Mór, the largest of the Aran Islands, for the past five years.\n\nMy paintings are inspired by the island's landscape, people and history, with a particular interest in everyday life a century ago. Through my work, I aim to capture something of the character and the atmosphere of the place I now call home.",
+  "bio": "Steve Healy is a Dublin-born artist and art teacher and has lived on Inis Mór, the largest of the Aran Islands, for the past five years.\n\nHis paintings are inspired by the island's landscape, people and history, with a particular interest in everyday life a century ago. Through his work, he aims to capture something of the character and the atmosphere of the place he now calls home.",
   "county": "Galway",
   "display_name": "Steve Healy",
   "founding": false,
@@ -71,10 +71,15 @@
    "dhash": "4329e82c5c594d33",
    "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
    "stem": "poll-na-bpeist-the-worm-s-1"
+  },
+  {
+   "dhash": "8c6ab2474c5c5947",
+   "source_sha256": "2921fb36823a158c0727ad4add36df30e6edbb7bf97cecdd0958d721bac7ae82",
+   "stem": "sorting-the-yarns-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-29T14:52:49.082Z",
+  "approved_at": "2026-11-30T10:23:31.398Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-29T14:37:33.457Z",
   "licence_accepted_at": "2026-11-29T13:03:58.965Z",
@@ -82,7 +87,7 @@
   "permission_ref": "PA-PERM-ahbb8gnocjt",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -476,6 +481,62 @@
    "slug": "poll-na-bpeist-the-worm-s",
    "title": "Poll na bPéist (The Worm's Lair)",
    "w_cm": 76,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 2,
+   "description": "Set against the rugged, unmistakable backdrop of Inis Mór, this narrative piece transports viewers back a century to an era where daily life was defined by the rhythm of the changing seasons and the meticulous hands of island women.\nIn this evocative scene, three women gather outside a traditional stone-roofed white cottage, sheltered from the Atlantic wind by a classic drystone wall. Seated on simple wooden chairs, they focus deeply on their craft, surrounded by woven wicker baskets overflowing with freshly spun wool.",
+   "h_cm": 28,
+   "id": "w16m0fv2xlb",
+   "images": [
+    {
+     "alt": "Three women sit beside wicker baskets outside a whitewashed stone cottage, with a low stone wall and a strip of blue sea in the distance.",
+     "aspect": 1.3057,
+     "derivatives": [
+      {
+       "file": "sorting-the-yarns-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        460
+       ]
+      },
+      {
+       "file": "sorting-the-yarns-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        919
+       ]
+      },
+      {
+       "file": "sorting-the-yarns-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1532
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4946,
+      3788
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 675,
+   "price_on_request": false,
+   "slug": "sorting-the-yarns",
+   "title": "Sorting the Yarns",
+   "w_cm": 35.5,
    "year": 2025
   }
  ]

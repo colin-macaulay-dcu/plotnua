@@ -24539,688 +24539,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/portrait-600.webp",
-      "bytes": 25590,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        260
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f0427865bc34bf0768df4a073ee4a28855632b5cfbdc0f27dd9c48b5efa5a8f3",
-      "source_sha256": "5a3c47381ab66735db2330366b6c841e62747f55a8fb1f7bcf52e2c07c956643",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-600.webp",
-      "bytes": 77452,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        469
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "baee29bdae8b84ab5915793ee82b2bab7b00569613fbac9c2885f58c8b61d287",
-      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
-      "subject": "artwork",
-      "work_slug": "meeting-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-1200.webp",
-      "bytes": 338692,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        938
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2b4051ba67bdc793ede539bead3b6e9a46dea9cd52c67b10fa4d1908b980ae25",
-      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
-      "subject": "artwork",
-      "work_slug": "meeting-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-2000.webp",
-      "bytes": 819302,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1564
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c88d943d9e45c2e476b017cc7df48d0f45703320665ab4b285e48587d0047124",
-      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
-      "subject": "artwork",
-      "work_slug": "meeting-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-600.webp",
-      "bytes": 78370,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        477
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0adb5ec6f8fef3792e0795db59f601a8122e71c65cacbe06607884b37780280a",
-      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
-      "subject": "artwork",
-      "work_slug": "the-old-fisherman-of-killeany"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-1200.webp",
-      "bytes": 339896,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        955
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2cf76585b1b23b78c90ffb4c5e313fb73a82a07ce686a68c9870841d7738cfd4",
-      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
-      "subject": "artwork",
-      "work_slug": "the-old-fisherman-of-killeany"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-2000.webp",
-      "bytes": 893776,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1591
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0e72ec0babb99063dd82bb9ad7507da08b6dce9af79d6bdc7aae77a466f08835",
-      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
-      "subject": "artwork",
-      "work_slug": "the-old-fisherman-of-killeany"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-600.webp",
-      "bytes": 65936,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        441
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a1b09892166ecdb048508b4f2ed677b8d9f1c031c418d37558c2316e27032870",
-      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
-      "subject": "artwork",
-      "work_slug": "an-turas-deireanach-the-last-journey"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-1200.webp",
-      "bytes": 338486,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        881
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "bc88485373914a9c1bfd25a860c6b9c9a11d5c45aa0892b5a41be7a4b6768aaa",
-      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
-      "subject": "artwork",
-      "work_slug": "an-turas-deireanach-the-last-journey"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-2000.webp",
-      "bytes": 807848,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1469
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6c19b8b5f5ed8c05e5ab4cd53f69c8e94012a95b85d41acf7b26ff78f3864f94",
-      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
-      "subject": "artwork",
-      "work_slug": "an-turas-deireanach-the-last-journey"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-600.webp",
-      "bytes": 61854,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        441
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1594155d42cb5be5b096f976cd9b094990c5e0b4fa055d1f74550ac156630938",
-      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
-      "subject": "artwork",
-      "work_slug": "to-pastures-new"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-1200.webp",
-      "bytes": 320164,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        882
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4cbfec70fea042f60088659eff0a3578868642c943d920889e2f931acfe65c39",
-      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
-      "subject": "artwork",
-      "work_slug": "to-pastures-new"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-2000.webp",
-      "bytes": 900142,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1470
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "846f21bab442e7f716fee1a2d46b2c2dd17e7a2a6fb434b2c7622a7750282fdb",
-      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
-      "subject": "artwork",
-      "work_slug": "to-pastures-new"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-600.webp",
-      "bytes": 53030,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        477
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "48bfb1c9b59c6f5973f0c5b0559a30676331cb45d8e9cec06d06f73e8339131d",
-      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
-      "subject": "artwork",
-      "work_slug": "gathering-the-seaweed"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-1200.webp",
-      "bytes": 284404,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        955
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "fe1ad23f2f2fa4fec6b3a3df8c709fe302cafff1e905dc9a86c28014cb2de6a5",
-      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
-      "subject": "artwork",
-      "work_slug": "gathering-the-seaweed"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-2000.webp",
-      "bytes": 859992,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1591
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "8f802ba034801794bf4e904cd0e5a28c7e7596dc5a8e6008fbb89f183b1010a3",
-      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
-      "subject": "artwork",
-      "work_slug": "gathering-the-seaweed"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-600.webp",
-      "bytes": 86922,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        463
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c414b120dd06c0e66c098d82c09aef41129fe8bb9d6ad8437a07fc15b24d542f",
-      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
-      "subject": "artwork",
-      "work_slug": "stone-wall-to-the-sea"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-1200.webp",
-      "bytes": 366940,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        927
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6a6f9e3b6af402c451f5a56ff0c1e2e71c0631a8838852dcfde992884a7797bc",
-      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
-      "subject": "artwork",
-      "work_slug": "stone-wall-to-the-sea"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-2000.webp",
-      "bytes": 888556,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1545
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5061ddbd9eedcab8bfa2faa4e9d8e0758389cf4f119a6941f63e51b45bd9841f",
-      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
-      "subject": "artwork",
-      "work_slug": "stone-wall-to-the-sea"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-600.webp",
-      "bytes": 63498,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        481
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e4b8a679a3faf7bfe1455b0d0a3bd10bbef926bab90f94221909c66a1e1d146d",
-      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
-      "subject": "artwork",
-      "work_slug": "poll-na-bpeist-the-worm-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-1200.webp",
-      "bytes": 250298,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        962
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0d8f7a3df8a1b892ce64ac790d7a9004821c9c6da956bd3f025b37e4aa219acc",
-      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
-      "subject": "artwork",
-      "work_slug": "poll-na-bpeist-the-worm-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "steve-healy",
-      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-2000.webp",
-      "bytes": 639600,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ahbb8gnocjt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1604
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "69b869fcc45c10e666d52fb667c70e5d59cf4c747a7222b4a662ba9fd2c21b97",
-      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
-      "subject": "artwork",
-      "work_slug": "poll-na-bpeist-the-worm-s"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "david-king",
       "asset": "plotart/artists/david-king/img/portrait-600.webp",
       "bytes": 11332,
@@ -31480,6 +30798,781 @@
       "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
       "subject": "artwork",
       "work_slug": "a-dream-within-a-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/portrait-600.webp",
+      "bytes": 25590,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        260
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f0427865bc34bf0768df4a073ee4a28855632b5cfbdc0f27dd9c48b5efa5a8f3",
+      "source_sha256": "5a3c47381ab66735db2330366b6c841e62747f55a8fb1f7bcf52e2c07c956643",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-600.webp",
+      "bytes": 77452,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        469
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "baee29bdae8b84ab5915793ee82b2bab7b00569613fbac9c2885f58c8b61d287",
+      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
+      "subject": "artwork",
+      "work_slug": "meeting-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-1200.webp",
+      "bytes": 338692,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        938
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2b4051ba67bdc793ede539bead3b6e9a46dea9cd52c67b10fa4d1908b980ae25",
+      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
+      "subject": "artwork",
+      "work_slug": "meeting-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/meeting-the-tide-1-2000.webp",
+      "bytes": 819302,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1564
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c88d943d9e45c2e476b017cc7df48d0f45703320665ab4b285e48587d0047124",
+      "source_sha256": "a908f0616928a1e670decd15fbbeef6bf84f129ef24a896e44cdbe2f2823c8fc",
+      "subject": "artwork",
+      "work_slug": "meeting-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-600.webp",
+      "bytes": 78370,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        477
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0adb5ec6f8fef3792e0795db59f601a8122e71c65cacbe06607884b37780280a",
+      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
+      "subject": "artwork",
+      "work_slug": "the-old-fisherman-of-killeany"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-1200.webp",
+      "bytes": 339896,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        955
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2cf76585b1b23b78c90ffb4c5e313fb73a82a07ce686a68c9870841d7738cfd4",
+      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
+      "subject": "artwork",
+      "work_slug": "the-old-fisherman-of-killeany"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/the-old-fisherman-of-killeany-1-2000.webp",
+      "bytes": 893776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1591
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0e72ec0babb99063dd82bb9ad7507da08b6dce9af79d6bdc7aae77a466f08835",
+      "source_sha256": "f60a43c5e8203cffe7a81491d19890c0f1f338d5c78d27f2cb3c74c9ffac6f65",
+      "subject": "artwork",
+      "work_slug": "the-old-fisherman-of-killeany"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-600.webp",
+      "bytes": 65936,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        441
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a1b09892166ecdb048508b4f2ed677b8d9f1c031c418d37558c2316e27032870",
+      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
+      "subject": "artwork",
+      "work_slug": "an-turas-deireanach-the-last-journey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-1200.webp",
+      "bytes": 338486,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        881
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bc88485373914a9c1bfd25a860c6b9c9a11d5c45aa0892b5a41be7a4b6768aaa",
+      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
+      "subject": "artwork",
+      "work_slug": "an-turas-deireanach-the-last-journey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/an-turas-deireanach-the-last-journey-1-2000.webp",
+      "bytes": 807848,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (GIMP built-in sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1469
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6c19b8b5f5ed8c05e5ab4cd53f69c8e94012a95b85d41acf7b26ff78f3864f94",
+      "source_sha256": "36ac55fac4f1b24386beee016e0b75c08cdfce9bf992de1712873fc55b2255eb",
+      "subject": "artwork",
+      "work_slug": "an-turas-deireanach-the-last-journey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-600.webp",
+      "bytes": 61854,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        441
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1594155d42cb5be5b096f976cd9b094990c5e0b4fa055d1f74550ac156630938",
+      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
+      "subject": "artwork",
+      "work_slug": "to-pastures-new"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-1200.webp",
+      "bytes": 320164,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        882
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4cbfec70fea042f60088659eff0a3578868642c943d920889e2f931acfe65c39",
+      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
+      "subject": "artwork",
+      "work_slug": "to-pastures-new"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/to-pastures-new-1-2000.webp",
+      "bytes": 900142,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1470
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "846f21bab442e7f716fee1a2d46b2c2dd17e7a2a6fb434b2c7622a7750282fdb",
+      "source_sha256": "7fe00f1d55ddd1af6b59063dae4f715e3363b83454a9020b6cb6c07ca1b6510c",
+      "subject": "artwork",
+      "work_slug": "to-pastures-new"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-600.webp",
+      "bytes": 53030,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        477
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "48bfb1c9b59c6f5973f0c5b0559a30676331cb45d8e9cec06d06f73e8339131d",
+      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
+      "subject": "artwork",
+      "work_slug": "gathering-the-seaweed"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-1200.webp",
+      "bytes": 284404,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        955
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fe1ad23f2f2fa4fec6b3a3df8c709fe302cafff1e905dc9a86c28014cb2de6a5",
+      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
+      "subject": "artwork",
+      "work_slug": "gathering-the-seaweed"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/gathering-the-seaweed-1-2000.webp",
+      "bytes": 859992,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1591
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8f802ba034801794bf4e904cd0e5a28c7e7596dc5a8e6008fbb89f183b1010a3",
+      "source_sha256": "e52c633df7ef00b3782df1cdd628f333fae82174334d7d61898ff1aa8026c416",
+      "subject": "artwork",
+      "work_slug": "gathering-the-seaweed"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-600.webp",
+      "bytes": 86922,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        463
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c414b120dd06c0e66c098d82c09aef41129fe8bb9d6ad8437a07fc15b24d542f",
+      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
+      "subject": "artwork",
+      "work_slug": "stone-wall-to-the-sea"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-1200.webp",
+      "bytes": 366940,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        927
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6a6f9e3b6af402c451f5a56ff0c1e2e71c0631a8838852dcfde992884a7797bc",
+      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
+      "subject": "artwork",
+      "work_slug": "stone-wall-to-the-sea"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/stone-wall-to-the-sea-1-2000.webp",
+      "bytes": 888556,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1545
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5061ddbd9eedcab8bfa2faa4e9d8e0758389cf4f119a6941f63e51b45bd9841f",
+      "source_sha256": "e13ade2defa2ce9ed9c31df37fb08fe0cbb64099a25ae995a4687e49e5798a78",
+      "subject": "artwork",
+      "work_slug": "stone-wall-to-the-sea"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-600.webp",
+      "bytes": 63498,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        481
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e4b8a679a3faf7bfe1455b0d0a3bd10bbef926bab90f94221909c66a1e1d146d",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-1200.webp",
+      "bytes": 250298,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        962
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0d8f7a3df8a1b892ce64ac790d7a9004821c9c6da956bd3f025b37e4aa219acc",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/poll-na-bpeist-the-worm-s-1-2000.webp",
+      "bytes": 639600,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1604
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "69b869fcc45c10e666d52fb667c70e5d59cf4c747a7222b4a662ba9fd2c21b97",
+      "source_sha256": "0ac42b66fae1453b4b9f21190e00dda255ba7b87b20fa11951417b571da87b7d",
+      "subject": "artwork",
+      "work_slug": "poll-na-bpeist-the-worm-s"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/sorting-the-yarns-1-600.webp",
+      "bytes": 85842,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        460
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f7aa5764e519d23f586cae4d303cd2cc24f92314bbd4f0adb76194937fabea27",
+      "source_sha256": "2921fb36823a158c0727ad4add36df30e6edbb7bf97cecdd0958d721bac7ae82",
+      "subject": "artwork",
+      "work_slug": "sorting-the-yarns"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/sorting-the-yarns-1-1200.webp",
+      "bytes": 345752,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        919
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8e0fad1de4ecbbbae7a353079e55d7a659236279e321b3843409438a834c9df4",
+      "source_sha256": "2921fb36823a158c0727ad4add36df30e6edbb7bf97cecdd0958d721bac7ae82",
+      "subject": "artwork",
+      "work_slug": "sorting-the-yarns"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "steve-healy",
+      "asset": "plotart/artists/steve-healy/img/sorting-the-yarns-1-2000.webp",
+      "bytes": 818870,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahbb8gnocjt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1532
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "192c09fe130996e4ace61f221a10ff634d97102ef868f57f902ab318e82380d0",
+      "source_sha256": "2921fb36823a158c0727ad4add36df30e6edbb7bf97cecdd0958d721bac7ae82",
+      "subject": "artwork",
+      "work_slug": "sorting-the-yarns"
     }
   ],
   "legacy_undeclared": [
