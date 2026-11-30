@@ -39,7 +39,7 @@
   "practice": "Painter",
   "slug": "mark-kavanagh-rasher",
   "statement": null,
-  "website": "https://wwwrmkavanagh.ie"
+  "website": "https://www.rmkavanagh.ie"
  },
  "provenance_sources": [
   {
@@ -64,7 +64,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-30T20:25:27.146Z",
+  "approved_at": "2026-11-30T20:38:06.983Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-10T22:17:30.131Z",
   "licence_accepted_at": "2026-11-10T20:53:57.148Z",
@@ -72,7 +72,7 @@
   "permission_ref": "PA-PERM-avhiqiv1u1c",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -240,7 +240,7 @@
    "price_eur": 12000,
    "price_on_request": false,
    "slug": "the-universe-is-in-me",
-   "title": "The Universe is in me",
+   "title": "The Universe is in Me",
    "w_cm": 76,
    "year": 2025
   }
