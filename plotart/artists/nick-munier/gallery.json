@@ -1,7 +1,7 @@
 {
  "artist": {
   "bio": "NICK MUNIER\nNick Munier | Contemporary Artist\nNick Munier is a contemporary artist whose creative journey has taken him from the high-pressure world of professional kitchens and television to the freedom and experimentation of abstract art.\nBest known for his appearances on MasterChef Ireland and Hell’s Kitchen, Nick enjoyed a successful career in hospitality, working alongside some of the most influential figures in the culinary world, including legendary chef Marco Pierre White.\nIn November 2026, Nick featured in the BBC Two documentary The Rise of the Rockstar Chef, exploring the extraordinary career and influence of Marco Pierre White.\nToday, Nick channels his creativity into painting, producing bold, expressive works that are full of colour, energy and individuality. Working primarily with acrylics, oil sticks, collage and décollage, he combines different materials and techniques to create richly layered compositions that often blur the boundaries between abstraction and contemporary pop art.\nDrawing inspiration from music, fashion, people and everyday life, Nick approaches each painting with a sense of spontaneity and experimentation. His work is instinctive and unapologetically expressive, often incorporating unexpected shapes, textures and contrasts.\nThere is a distinctive confidence and playfulness to Nick’s paintings, reflecting a creative personality that has never been particularly interested in following convention.\nHis transition from the culinary world to contemporary art is a natural evolution of a career driven by imagination, individuality and a willingness to push creative boundaries.",
-  "county": null,
+  "county": "Dublin",
   "display_name": "Nick Munier",
   "founding": true,
   "instagram": "Nmunier",
@@ -64,7 +64,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-21T13:52:12.145Z",
+  "approved_at": "2026-11-30T23:35:04.177Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T22:35:37.377Z",
   "licence_accepted_at": "2026-11-12T09:21:45.672Z",
@@ -72,7 +72,7 @@
   "permission_ref": "PA-PERM-a05ira7lpep",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
