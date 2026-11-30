@@ -49,13 +49,30 @@ def fetch(url, method="GET"):
         return 0, {"error": str(e)}, b""
 
 
+def retired_paths(root):
+    """{old public path: new public path} for the retired artist addresses (worker/plotart-site/redirects.json, 30 Nov
+    2026): the old address answers with a 301 on plotart.ie (and, after the cutover, in one hop from plotnua.ie)."""
+    sys.path.insert(0, os.path.join(root, "atlas-tools"))
+    import plotart_redirects as RD
+    out = {}
+    for e in RD.entries():
+        out["artists/%s/" % e["from"]] = "artists/%s/" % e["to"]
+        for pg in e.get("pages", []):
+            if pg != "index.html":
+                out["artists/%s/%s" % (e["from"], pg)] = "artists/%s/%s" % (e["to"], pg)
+    return out
+
+
 def paths(root):
     out = []
     src = os.path.join(root, "plotart")
+    gone = retired_paths(root)
     for d, _, names in os.walk(src):
         for n in names:
             rel = os.path.relpath(os.path.join(d, n), src).replace(os.sep, "/")
-            out.append(rel[: -len("index.html")] if rel.endswith("index.html") else rel)
+            p = rel[: -len("index.html")] if rel.endswith("index.html") else rel
+            if p not in gone:
+                out.append(p)
     return sorted(out)
 
 
@@ -85,8 +102,15 @@ def site(root, base, indexing):
                 if b"plotnua.ie/plotart" in body:
                     return f"old address in page: /{p}"
         return check
+    def moved(old, new):
+        def check():
+            s, h, _ = fetch(f"{base}/{old}?utm_source=check", "HEAD")
+            loc = {k.lower(): v for k, v in h.items()}.get("location", "")
+            if s != 301 or loc != f"{base}/{new}?utm_source=check":
+                return f"retired address: {s} {base}/{old} -> {loc or '-'} (expected 301 to /{new})"
+        return check
     ps = paths(root)
-    return ps, run([job(p) for p in ps])
+    return ps, run([job(p) for p in ps] + [moved(o, n) for o, n in sorted(retired_paths(root).items())])
 
 
 def redirects(root):
@@ -94,10 +118,12 @@ def redirects(root):
         def check():
             s, h, _ = fetch(f"https://plotnua.ie/plotart/{p}", "HEAD")
             loc = {k.lower(): v for k, v in h.items()}.get("location", "")
-            if s != 301 or loc != f"https://plotart.ie/{p}":
+            want = f"https://plotart.ie/{gone.get(p, p)}"          # a retired artist address goes straight to the new one
+            if s != 301 or loc != want:
                 return f"{s} https://plotnua.ie/plotart/{p} -> {loc or '-'}"
         return check
-    ps = paths(root)
+    gone = retired_paths(root)
+    ps = paths(root) + sorted(gone)
     fails = run([job(p) for p in ps])
     s, h, _ = fetch("https://plotnua.ie/plotart/gallery/?utm_source=check", "HEAD")
     if {k.lower(): v for k, v in h.items()}.get("location") != "https://plotart.ie/gallery/?utm_source=check":

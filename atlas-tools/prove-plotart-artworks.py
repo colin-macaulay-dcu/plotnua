@@ -265,7 +265,7 @@ else:
 # reordered both collections). Covers All Artworks AND Large Artworks. Expected values are an independent fixture,
 # not read from C.COLLECTION_ARTIST_ORDER: the order the artists were first published, and the order both pages
 # had before the five updates (commit 6ec021f^).
-FIRST_PUBLISHED = ["leah-hewson", "ciaran-mccoy", "mark-kavanagh-rasher", "daniel-chester", "anna-marie-savage",
+FIRST_PUBLISHED = ["leah-hewson", "pigsy", "mark-kavanagh-rasher", "daniel-chester", "anna-marie-savage",
                    "fintan-whelan", "nessa-mccormack", "karen-ebbs",
                    "lena-fawaz", "sarah-fitzgibbon"]   # 17 Nov 2026, in the order both collections already showed them
 COLLS = ["artworks/index.html", "large-artworks/index.html"]

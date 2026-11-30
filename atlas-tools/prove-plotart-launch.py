@@ -153,14 +153,21 @@ GA_OPEN = GA_STATE == "open"
 # Published artist galleries (Phase 1, 29 Oct 2026; checked in full by L14). Only these shapes are allowed:
 #   artists/<slug>/index.html · artists/<slug>/<artwork-slug>.html · artists/<slug>/img/<name>.webp
 ART_FILE = re.compile(r"^artists/([a-z0-9]+(?:-[a-z0-9]+){0,6})/(?:[a-z0-9]+(?:-[a-z0-9]+){0,6}\.html|gallery\.json|img/[a-z0-9-]+-\d{2,5}\.webp)$")
-ARTIST_FILES = set()
+# Retired artist addresses (artist-requested identity corrections, 30 Nov 2026; worker/plotart-site/redirects.json): the
+# old address keeps ONLY its listed redirect pages (checked byte-for-byte by L25), which are not galleries.
+import plotart_redirects as _RD
+REDIRECT_PAGES = _RD.pages()
+RETIRED = _RD.retired()
+ARTIST_FILES, REDIRECT_FILES, _RETIRED_OTHER = set(), set(), []
 for _d, _, _fs in os.walk(os.path.join(PA, "artists")):
     for _f in _fs:
         _r = os.path.relpath(os.path.join(_d, _f), PA).replace(os.sep, "/")
-        if ART_FILE.match(_r):
+        if _r.split("/")[1] in RETIRED:
+            (REDIRECT_FILES.add(_r) if _r in REDIRECT_PAGES else _RETIRED_OTHER.append(_r))
+        elif ART_FILE.match(_r):
             ARTIST_FILES.add(_r)
 GALLERY_SLUGS = sorted({ART_FILE.match(f).group(1) for f in ARTIST_FILES if f.endswith("/index.html")})
-ALLOWED |= ARTIST_FILES
+ALLOWED |= ARTIST_FILES | REDIRECT_FILES
 # Artist opportunity lists (16 Nov 2026): the opportunities page and the lists' stylesheet (plotart_opportunities)
 OPP_FILES = {"opportunities/index.html", "commissions/index.html", "assets/plotart-opportunities.css"}
 ALLOWED |= OPP_FILES
@@ -410,7 +417,7 @@ if "--manifest" in sys.argv:
     man = json.load(open(sys.argv[sys.argv.index("--manifest") + 1], encoding="utf-8"))
     # Artist gallery files are published by the content-only pipeline and verified by L14 (provenance fingerprints),
     # so the manifest pins every OTHER PlotArt file: code, styles and the launch pages.
-    need(set(man["files"]) == found - ARTIST_FILES, "L3 manifest lists %s, plotart/ holds %s" % (sorted(man["files"]), sorted(found - ARTIST_FILES)))
+    need(set(man["files"]) == found - ARTIST_FILES - REDIRECT_FILES, "L3 manifest lists %s, plotart/ holds %s" % (sorted(man["files"]), sorted(found - ARTIST_FILES - REDIRECT_FILES)))
     # The Virtual Gallery's collection grid changes as galleries are published (content-only releases); everything
     # OUTSIDE the grid stays pinned by "outside_grid" (the grid itself is checked by L11 and L14).
     for rel, sha in man["files"].items():
@@ -1264,7 +1271,7 @@ if os.path.exists(os.path.join(PA, "index.html")):
                  "L22 the availability line must link to the available-artworks page only, found %s" % _links)
 
 # L23 · the approved consent and analytics block (SEO and analytics package, founder approval 26 Nov 2026, section 1.2).
-_L23_REDIRECTS = set(GX.LEGACY)
+_L23_REDIRECTS = set(GX.LEGACY) | REDIRECT_FILES   # retired artist addresses (L25), 30 Nov 2026
 for _d, _, _fs in os.walk(PA):
     for _f in _fs:
         if not _f.endswith(".html"):
@@ -1323,9 +1330,21 @@ for _rel in CHROME.pages(SITE):
     need('class="pa-pills' not in _t and "data-pa-dd" not in _t and 'class="pa-gtabs"' not in _t and "pa-vg2-close" not in _t,
          "L24 %s carries pills, a Galleries menu, gallery tabs or a closing navigation band" % _rel)
 need(not _l24, "L24 %d page(s) do not carry the standard header and footer: %s (run atlas-tools/plotart-standard-chrome.py)" % (len(_l24), ", ".join(_l24[:8])))
+# L25 · retired artist addresses (30 Nov 2026). Each old address holds exactly its listed redirect pages and nothing
+# else (no gallery, image or package); each page is byte-for-byte the generated redirect to the new address; every new
+# address is a published gallery; no published package uses a retired address.
+need(not _RETIRED_OTHER, "L25 a retired artist address holds files other than its redirect pages: %s" % _RETIRED_OTHER[:5])
+for _rel, _doc in sorted(REDIRECT_PAGES.items()):
+    _fp = os.path.join(PA, _rel)
+    need(os.path.exists(_fp) and open(_fp, encoding="utf-8").read() == _doc, "L25 %s is not the exact redirect page" % _rel)
+for _old, _new in sorted(RETIRED.items()):
+    need(_new in GALLERY_SLUGS and _old not in GALLERY_SLUGS, "L25 retired address %s must redirect to a published gallery (%s)" % (_old, _new))
+for _f in sorted(f for f in ARTIST_FILES if f.endswith("/gallery.json")):
+    need(json.load(open(os.path.join(PA, _f), encoding="utf-8"))["artist"]["slug"] not in RETIRED, "L25 %s uses a retired address" % _f)
+
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L24 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L25 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))

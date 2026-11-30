@@ -1,3 +1,4 @@
+import REDIRECTS from '../redirects.json' with { type: 'json' };   // retired artist addresses (see below)
 // PlotArt public site on plotart.ie (domain migration R1, prepared 26 Nov 2026).
 // Serves the static build of plotart/ (atlas-tools/plotart_site_build.py) from Workers Static Assets.
 // It reproduces the GitHub Pages URL behaviour exactly, so every existing PlotArt address maps one-to-one:
@@ -9,6 +10,16 @@
 // Nothing here reads cookies, stores data or calls another service.
 
 const APEX = 'plotart.ie';
+
+// Retired artist addresses (artist-requested identity corrections, first 30 Nov 2026): /artists/<from> and everything
+// under it answer with a genuine 301 to the same path under /artists/<to>, query kept, before any file is looked up.
+// The single source is ../redirects.json (also read by the PlotNua Worker, the content pipeline and the launch guard).
+const RETIRED = new Map((REDIRECTS.artists || []).map(e => [e.from, e.to]));
+export function retiredArtist(pathname) {
+  const m = /^\/artists\/([a-z0-9]+(?:-[a-z0-9]+)*)(\/.*)?$/.exec(pathname);
+  if (!m || !RETIRED.has(m[1])) return null;
+  return `/artists/${RETIRED.get(m[1])}${m[2] || '/'}`;
+}
 
 // Consent (founder instruction 26 Nov 2026): no non-essential tracking until an approved consent solution exists.
 // With ANALYTICS = "off", scripts may come only from plotart.ie itself and pages may talk only to PlotArt's own Workers,
@@ -68,6 +79,8 @@ export async function handle(request, env0) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return finish(env, new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } }));
   }
+  const moved = retiredArtist(url.pathname);
+  if (moved) return redirect(env, `${url.origin}${moved}${url.search}`);
   let path;
   try { path = decodeURIComponent(url.pathname); } catch { path = null; }
   if (path === null || path.includes('\0') || path.split('/').includes('..')) {

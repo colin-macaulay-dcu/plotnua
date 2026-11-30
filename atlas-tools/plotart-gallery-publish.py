@@ -31,6 +31,7 @@ import plotart_seo as SEO  # noqa: E402
 import plotart_search_content as C  # noqa: E402
 import plotart_opportunities as OPP  # noqa: E402  (artist opportunity lists, 16 Nov 2026)
 import plotart_featured as FEAT  # noqa: E402  (Featured Artists in the Artists' Gallery, 17 Nov 2026; was the homepage)
+import plotart_redirects as RD  # noqa: E402  (retired artist addresses, 30 Nov 2026)
 
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 STUDIO, TOKEN = arg("--studio"), arg("--token")
@@ -71,7 +72,12 @@ def call(method, path, body=None, raw=False):
     req = urllib.request.Request(STUDIO.rstrip("/") + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                  headers=HEADERS)
     with urllib.request.urlopen(req, timeout=120) as r:
-        return (r.read(), dict(r.headers)) if raw else json.loads(r.read())
+        if raw:
+            return r.read(), dict(r.headers)
+        data = json.loads(r.read())
+        # Studio answers name artists by address; a retired address always means its new one (30 Nov 2026), except in a
+        # gallery export, which one() checks against the artist the retired address belonged to first
+        return data if path.startswith("/api/pipeline/export/") else RD.canon_deep(data)
 
 
 def git(*a, check=True):
@@ -336,6 +342,14 @@ def fetch_image(qid, iid, tries=3):
 
 def one(q):
     ex = call("POST", "/api/pipeline/export/" + q["id"])
+    raw_slug = ex["gallery"]["artist"]["slug"]
+    owner = {e["from"]: e.get("artist_id") for e in RD.entries()}
+    if raw_slug in owner:
+        # a retired address (worker/plotart-site/redirects.json) is honoured only for the artist it belonged to, and then
+        # always means the new address; anyone else given it is refused, never published over the moved gallery
+        if not owner[raw_slug] or owner[raw_slug] != q["artist_id"]:
+            return "refused: gallery address %s is retired (it now redirects to another gallery)" % raw_slug
+    ex = RD.canon_deep(ex)
     g, slug = ex["gallery"], ex["gallery"]["artist"]["slug"]
     if not G.SLUG.match(slug):
         return "refused: invalid gallery address"

@@ -191,10 +191,17 @@ def build(root, out, mode):
     if os.path.exists(out):
         shutil.rmtree(out)
     files = 0
+    sys.path.insert(0, os.path.join(site.root, "atlas-tools"))
+    import plotart_redirects as RD
+    # retired artist addresses (30 Nov 2026): plotart.ie answers them with a genuine 301 in the Worker, before any file is
+    # looked up, so the GitHub Pages redirect pages for plotnua.ie/plotart/ are never part of this site
+    retired_pages = {"plotart/" + r for r in RD.pages()}
     for d, _, names in os.walk(src):
         for n in sorted(names):
             p = os.path.join(d, n)
             rel = os.path.relpath(p, site.root).replace(os.sep, "/")
+            if rel in retired_pages:
+                continue
             dest = os.path.join(out, os.path.relpath(p, src))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             ext = os.path.splitext(n)[1].lower()

@@ -202,7 +202,7 @@ COLLECTIONS = {
 # founder's Studio gallery positions) and is not affected.
 COLLECTION_ARTIST_ORDER = (
     "leah-hewson",           # first published 5 Nov 2026
-    "ciaran-mccoy",          # 10 Nov 2026
+    "pigsy",                 # 10 Nov 2026 (PIGSY; public address was ciaran-mccoy until 30 Nov 2026)
     "mark-kavanagh-rasher",  # 10 Nov 2026
     "daniel-chester",        # 11 Nov 2026
     "anna-marie-savage",     # 12 Nov 2026

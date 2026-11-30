@@ -1,0 +1,28 @@
+{
+  "_note": "Retired PlotArt artist addresses (artist-requested identity corrections). Each entry permanently moves /artists/<from>/... to /artists/<to>/... : a genuine 301 on plotart.ie (worker/plotart-site), the same single hop on plotnua.ie/plotart/ once that is served by its Worker (worker/plotnua-site), and, while plotnua.ie is on GitHub Pages (which cannot send a 301), a generated redirect page (canonical + immediate refresh) at each listed page of the old address (atlas-tools/plotart_redirects.py; verified byte-for-byte by prove-plotart-launch.py L23). A retired address is never reissued to another artist. The artist record, identifier, agreements, Founding status, artworks, enquiries and gallery positions are untouched: only the public address changes (Studio migration 0035).",
+  "artists": [
+    {
+      "from": "ciaran-mccoy",
+      "to": "pigsy",
+      "artist_id": "aks1ttuiytg",
+      "name": "PIGSY",
+      "since": "2026-11-30",
+      "reason": "Artist-requested identity correction: public artist identity PIGSY (founder instruction 30 Nov 2026)",
+      "pages": [
+        "an-offering.html",
+        "as-i-say-it.html",
+        "disconnected-head.html",
+        "hope.html",
+        "index.html",
+        "insatiable-greed.html",
+        "non-serviam.html",
+        "one-two-three-iii.html",
+        "sacred-words.html",
+        "suspended.html",
+        "there-is-always-another-matthias.html",
+        "void.html",
+        "walk-your-way.html"
+      ]
+    }
+  ]
+}
