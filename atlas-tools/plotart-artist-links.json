@@ -1,0 +1,13 @@
+{
+ "_about": "Founder-curated additional public links for PlotArt artist profiles, shown after the artist's own Website and Instagram links (plotart_gallery_pages.artist_body). Kept here, outside the Studio export, so every future Studio publication and republication keeps them. Each entry needs the artist's confirmation; record it in the artist correspondence register. Links are https only, rel=noopener nofollow, and never added to Person.sameAs (they are not the artist's own identity).",
+ "artists": {
+  "leah-hewson": [
+   {
+    "label": "Stoney Road Press",
+    "url": "https://www.stoneyroadpress.com/artists/leah-hewson-2",
+    "added": "2026-11-30",
+    "basis": "Artist confirmed her works are sold through Stoney Road Press rather than her personal website (founder instruction, 30 Nov 2026)."
+   }
+  ]
+ }
+}
