@@ -6,7 +6,12 @@
 # can never change unless "artists" is declared and approved). Triggers, ATTACH and PRAGMA writes are refused.
 # "migrate" waits in the environment studio-database until the founder presses Approve in GitHub; only then can it
 # read its secrets. Automation v1 (founder policy, 1 Nov 2026): an ADDITIVE migration (it only creates new tables and
-# indexes) runs instead in studio-database-auto (main only, no reviewer); every other migration still waits. It then takes TWO backups and stops if either fails:
+# indexes) runs instead in studio-database-auto (main only, no reviewer); so does a VERIFIED DATA CORRECTION (founder approval
+# 30 Nov 2026: one allowlisted field of one record, by id and expected previous value, with its audit row, exactly as
+# atlas-tools/release/studio/correction.py renders; initially artists.slug only, paired with its retired-address
+# redirect). A correction is also checked read-only before the backups (preflight), applied as ONE D1 batch (a
+# transaction) whose SQL rechecks the previous value and uniqueness at the moment of the write, and verified record by
+# record afterwards (d1-correction.mjs). Every other migration still waits. It then takes TWO backups and stops if either fails:
 #   1. a Cloudflare Time Travel restore point (its bookmark is recorded in the run summary);
 #   2. a full export of the database, encrypted on the runner (AES-256, key = STUDIO_BACKUP_PASSPHRASE, which only the
 #      founder holds) and kept as a 90-day run artifact. The unencrypted export never leaves the runner.
@@ -102,7 +107,7 @@ jobs:
       - name: Which approval this migration needs
         id: classify
         run: |
-          if grep -q "^MIGRATION CLASS: additive" "$RUNNER_TEMP/check.txt"; then E=studio-database-auto; else E=studio-database; fi
+          if grep -qE "^MIGRATION CLASS: (additive|correction)$" "$RUNNER_TEMP/check.txt"; then E=studio-database-auto; else E=studio-database; fi
           echo "environment=$E" >> "$GITHUB_OUTPUT"
           echo "- Runs in environment \`$E\`" >> "$GITHUB_STEP_SUMMARY"
 
@@ -131,8 +136,10 @@ jobs:
           python3 atlas-tools/release/studio/migration-check.py "worker/plotart-studio/migrations/$MIGRATION" "$SHA" "$TABLES" "$EFFECTS" > "$RUNNER_TEMP/c2.txt" || true
           grep -E "^(REFUSED|MIGRATION CHECK OK|MIGRATION CLASS)" "$RUNNER_TEMP/c2.txt"
           grep -q "^MIGRATION CHECK OK" "$RUNNER_TEMP/c2.txt" || exit 1
-          # defence in depth: only an additive migration may ever run without the founder's approval
-          if [ "$ENV_NAME" = "studio-database-auto" ]; then grep -q "^MIGRATION CLASS: additive" "$RUNNER_TEMP/c2.txt" || { echo "REFUSED: not additive"; exit 1; }; fi
+          # defence in depth: only an additive migration or a verified correction may ever run without the founder's approval
+          if [ "$ENV_NAME" = "studio-database-auto" ]; then grep -qE "^MIGRATION CLASS: (additive|correction)$" "$RUNNER_TEMP/c2.txt" || { echo "REFUSED: neither additive nor a verified correction"; exit 1; }; fi
+          sed -n 's/^CORRECTION: //p' "$RUNNER_TEMP/c2.txt" > "$RUNNER_TEMP/correction.json"
+          if [ -s "$RUNNER_TEMP/correction.json" ]; then echo "correction=yes" >> "$GITHUB_ENV"; else echo "correction=no" >> "$GITHUB_ENV"; fi
       - name: Production configuration (identifiers from the environment, never printed)
         env:
           STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
@@ -155,6 +162,13 @@ jobs:
         if: ${{ inputs.dry_run }}
         run: |
           echo "DRY RUN OK: approved; backups and the migration $MIGRATION would run next. Nothing was sent to Cloudflare."
+      - name: Correction preflight (read-only, before any backup or write)
+        if: ${{ !inputs.dry_run && env.correction == 'yes' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
+        run: node atlas-tools/release/studio/d1-correction.mjs preflight "$RUNNER_TEMP/correction.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Backup 1 of 2 · Time Travel restore point
         id: tt
         if: ${{ !inputs.dry_run }}
@@ -199,7 +213,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_D1_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: node ../../atlas-tools/release/studio/d1-snapshot.mjs "$CONFIG" save "$RUNNER_TEMP/db-before"
+        run: |
+          node ../../atlas-tools/release/studio/d1-snapshot.mjs "$CONFIG" save "$RUNNER_TEMP/db-before"
+          if [ "$correction" = yes ]; then
+            STUDIO_D1_DATABASE_ID="${{ vars.STUDIO_D1_DATABASE_ID }}" node ../../atlas-tools/release/studio/d1-correction.mjs save "$RUNNER_TEMP/correction.json" "$RUNNER_TEMP/correction-before.json"
+          fi
       - name: Apply the migration
         if: ${{ !inputs.dry_run }}
         working-directory: worker/plotart-studio
@@ -207,6 +225,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_D1_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          if [ "$correction" = yes ]; then
+            # a correction: both statements in ONE D1 batch (a transaction); it rechecks the state first and its SQL rechecks
+            # the previous value and uniqueness at the moment of the write
+            STUDIO_D1_DATABASE_ID="${{ vars.STUDIO_D1_DATABASE_ID }}" node ../../atlas-tools/release/studio/d1-correction.mjs apply "$RUNNER_TEMP/correction.json" "migrations/$MIGRATION" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit "${PIPESTATUS[0]}"
+          fi
           npx --yes wrangler@4.150.0 d1 execute plotart-studio --remote --config "$CONFIG" --file "migrations/$MIGRATION" > "$RUNNER_TEMP/m.log" 2>&1 \
             && echo "migration applied" || { echo "FAIL  the migration was refused by the database (see the backups above before any further step)"; exit 1; }
       - name: Only the declared tables changed
@@ -216,6 +240,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_D1_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: node ../../atlas-tools/release/studio/d1-snapshot.mjs "$CONFIG" compare "$RUNNER_TEMP/db-before" "$TABLES"
+      - name: Correction verified record by record (exactly one record, only the corrected field, its audit row)
+        if: ${{ !inputs.dry_run && env.correction == 'yes' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
+        run: node atlas-tools/release/studio/d1-correction.mjs verify "$RUNNER_TEMP/correction.json" "$RUNNER_TEMP/correction-before.json" | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
       # 20 Nov 2026: after migration 0018 only, one read-only query confirms payment_terms holds exactly the issued texts
       # (identifiers, kinds and SHA-256 only), against the fingerprints bundled into the Workers at the same commit.
       - name: Installed payment texts are exactly the issued ones (read-only)

@@ -82,9 +82,14 @@ check("E  the classifier proof (every earlier case plus the new trigger cases) s
 
 print("— the workflow still requires the founder's approval and both backups")
 wf = open(WF, encoding="utf-8").read()
-cls = re.search(r'if grep -q "\^MIGRATION CLASS: additive" "\$RUNNER_TEMP/check.txt"; then E=studio-database-auto; else E=studio-database; fi', wf)
-check("W1 anything not additive runs in environment studio-database (waits for the founder to press Approve)", bool(cls))
-check("W2 after approval the check runs again, and studio-database-auto refuses anything not additive", "Check again after approval" in wf and 'grep -q "^MIGRATION CLASS: additive" "$RUNNER_TEMP/c2.txt" || { echo "REFUSED: not additive"' in wf)
+# 30 Nov 2026 (founder approval): a verified data correction (release/studio/correction.py) joins "additive" as the only
+# classes that run without approval; every other migration still waits for the founder.
+cls = re.search(r'if grep -qE "\^MIGRATION CLASS: \(additive\|correction\)\$" "\$RUNNER_TEMP/check.txt"; then E=studio-database-auto; else E=studio-database; fi', wf)
+check("W1 anything neither additive nor a verified correction runs in environment studio-database (waits for the founder to press Approve)", bool(cls))
+check("W2 after approval the check runs again, and studio-database-auto refuses anything neither additive nor a verified correction", "Check again after approval" in wf and
+      'grep -qE "^MIGRATION CLASS: (additive|correction)$" "$RUNNER_TEMP/c2.txt" || { echo "REFUSED: neither additive nor a verified correction"' in wf)
+check("W2b a correction is checked read-only before the backups, applied as one batch and verified record by record",
+      wf.index("Correction preflight") < wf.index("Backup 1 of 2") < wf.index("d1-correction.mjs apply") < wf.index("Correction verified record by record"))
 steps = [m.group(1) for m in re.finditer(r"- name: (.+)", wf)]
 idx = lambda s: next((i for i, x in enumerate(steps) if x.startswith(s)), -1)
 order = [idx("Check again after approval"), idx("Backup 1 of 2"), idx("Backup 2 of 2"), idx("Keep the encrypted backup"), idx("Database fingerprint before"), idx("Apply the migration"), idx("Only the declared tables changed"), idx("If anything failed after the backups")]
