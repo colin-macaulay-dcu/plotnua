@@ -2,6 +2,8 @@
 packages (see plotart_gallery.py). Public fields only; the whole artwork image is always shown
 (object-fit: contain), never cropped."""
 import html
+import json
+import os
 import re
 import plotart_opportunities as OPP  # noqa: E402  (opportunities shown publicly, 16 Nov 2026)
 import plotart_seo as SEO
@@ -381,6 +383,25 @@ def more_by(pkg, w):
         E(name), "".join(work_tile(pkg, x, sizes, "artwork_more_by_artist") for x in others))
 
 
+# Additional artist links (founder instruction, 30 Nov 2026): founder-curated links kept in atlas-tools/plotart-artist-links.json,
+# outside the Studio export, so every Studio publication and republication keeps them. Shown after Website and Instagram in
+# the same style. https only; a malformed file refuses the build rather than publishing a bad link.
+ADDITIONAL_LINKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plotart-artist-links.json")
+_LINK_URL = re.compile(r"^https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/[A-Za-z0-9._~/%-]*$")
+
+
+def additional_links(slug):
+    if not slug or not os.path.exists(ADDITIONAL_LINKS_FILE):
+        return []
+    data = json.load(open(ADDITIONAL_LINKS_FILE, encoding="utf-8"))
+    out = data.get("artists", {}).get(slug, [])
+    for x in out:
+        label, url = str(x.get("label", "")), str(x.get("url", ""))
+        if not (1 <= len(label.strip()) <= 40) or label != label.strip() or "<" in label or not _LINK_URL.match(url):
+            raise G.Refused("additional link for %s is not a valid label and https address: %r" % (slug, x))
+    return out
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -400,6 +421,8 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span></a>' % E(a["website"]))
     if a.get("instagram"):
         links.append('<a href="https://www.instagram.com/%s/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>' % E(a["instagram"]))
+    for x in additional_links(a.get("slug")):
+        links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(a["bio"]))
     cv = exhibitions_section(a)
     return """%s
