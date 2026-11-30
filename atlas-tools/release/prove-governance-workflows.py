@@ -62,7 +62,11 @@ oa_txt, oa = WF["studio-auto-release.yml"]
 ok("the orchestrator holds no secret and no environment", "secrets." not in oa_txt and all(not j.get("environment") for j in oa["jobs"].values()))
 ok("the orchestrator runs only on main and starts only the governed workflows on main",
    oa["jobs"]["release"]["if"].startswith("github.ref == 'refs/heads/main'") and set(re.findall(r"gh workflow run (\S+)", oa_txt)) == {"studio-d1-migration.yml", "studio-deploy.yml"} and oa_txt.count("--ref main") == 2)
-ok("the orchestrator starts only additive migrations", '[ "$A" != true ]' in oa_txt and "STOP=yes" in oa_txt)
+ok("the orchestrator starts only additive migrations and verified corrections (30 Nov 2026); anything else stops",
+   '[ "$C" != additive ] && [ "$C" != correction ]' in oa_txt and "STOP=yes" in oa_txt)
+ok("a scheduled run only retries a failed migration, at most 3 attempts, then escalates once",
+   '[ "$EVENT" = schedule ] && [ "$FAILED" = 0 ]' in oa_txt and '[ "$FAILED" -ge 3 ]' in oa_txt and "ops-alert.sh" in oa_txt
+   and '[ "$EVENT" = schedule ] && [ "$TRIED" = no ]' in oa_txt)
 ok("no workflow uses pull_request_target", not any("pull_request_target" in str(y.get(True, y.get("on"))) for _, y in WF.values()))
 
 prot = POLICY["protected"]
