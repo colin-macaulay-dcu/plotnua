@@ -745,8 +745,11 @@ def _gstate(_k):
         return SHELL.gallery_state(_k)
     except ValueError:
         return None                        # refused above (L21 Spaces and Being must stay in_preparation)
-_equal = all(_gstate(_k) == "open" and GX.opening_work(SITE, _k) for _k in GX.HREF)
+_open_panels = sum(bool(_gstate(_k) == "open" and GX.opening_work(SITE, _k)) for _k in GX.HREF)
+_equal = _open_panels == len(GX.HREF)
 need((' class="pa-gx-panels is-equal"' in home) == _equal, "L21 the three gallery panels must be equal exactly when every gallery is open with its opening")
+need((' class="pa-gx-panels has-two-open"' in home) == (_open_panels == 2),
+     "L21 the homepage must use the balanced two-open layout exactly when two galleries are open with their openings")
 for _k, _t in _tiles:
     _imgs = re.findall(r"<img\b[^>]*>", _t)
     _tv = visible_text(_t)
@@ -771,8 +774,11 @@ for _k, _t in _tiles:
 # artwork in an entrance is shown whole: the galleries stylesheet never crops (object-fit:cover) and contains the image
 _gx_css = open(os.path.join(PA, "assets", "plotart-galleries.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart-galleries.css")) else ""
 _pa_css = open(os.path.join(PA, "assets", "plotart.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart.css")) else ""
-need("object-fit:cover" not in _gx_css.replace(" ", "") and re.search(r"\.pa-gxp-art img\{[^}]*object-fit:contain", _pa_css) is not None,
-     "L21 gallery panel artwork must be shown whole (object-fit:contain), never cropped")
+_panel_img_rule = re.search(r"\.pa-gxp-art img\{([^}]*)", _pa_css)
+need("object-fit:cover" not in _gx_css.replace(" ", "") and _panel_img_rule is not None
+     and "object-fit:contain" in _panel_img_rule.group(1).replace(" ", "")
+     and "width:auto" in _panel_img_rule.group(1).replace(" ", "") and "height:auto" in _panel_img_rule.group(1).replace(" ", ""),
+     "L21 gallery panel artwork must keep its original proportions and be shown whole (width/height auto; object-fit contain), never cropped")
 # the holding pages: in preparation, nothing published in them, nothing implying they are open. An OPEN Spaces or Being page
 # (Phase E, founder decision 29 Nov 2026) is checked like the Contemporary page instead: both generated regions exactly what
 # its own arrangement renders from the published galleries, a verified membership record, only published images and links,

@@ -118,7 +118,8 @@ def title_block(key, hid):
 # published gallery page, so there is no separate homepage curation: when the founder changes the opening in Studio, the
 # publication rebuilds this region (plotart-gallery-publish.py) and the homepage follows. A gallery with no opening yet
 # (Spaces and Being, in preparation) is a quiet text panel: no placeholder artwork, no date, nothing saying it is open.
-# Once every gallery has an opening, the three panels are equal (is-equal).
+# Once every gallery has an opening, the three panels are equal (is-equal). While exactly two are open, a separate
+# has-two-open layout keeps both Studio-selected works balanced and the remaining preparation panel compact.
 _OPENING = re.compile(r'<li class="pa-op-item" data-pa-opening="[^"]*"><figure class="pa-op-fig"><a class="pa-op-art" href="([^"]+)"[^>]*>'
                       r'<img src="([^"]+)"[^>]*?width="(\d+)" height="(\d+)" alt="([^"]*)"[^>]*></a><figcaption[^>]*>.*?<i>(.*?)</i>.*?'
                       r'<h[23] class="pa-fa-name">(.*?)</h[23]>', re.S)
@@ -181,10 +182,11 @@ def home_region(arts=None, avail=None, root=None):
     avail = (C.BEGIN + "\n" + C.END) if avail is None else avail
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     works = {k: (opening_work(root, k) if S.gallery_state(k) == "open" else None) for k, *_ in S.GALLERIES}
-    equal = all(works.values())
+    open_count = sum(bool(work) for work in works.values())
+    panel_class = " is-equal" if open_count == len(works) else (" has-two-open" if open_count == 2 else "")
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
-            '  <ul class="pa-gx-panels%s" aria-label="PlotArt galleries">\n' % (" is-equal" if equal else "") +
+            '  <ul class="pa-gx-panels%s" aria-label="PlotArt galleries">\n' % panel_class +
             "".join(tile(k, arts, works[k]) for k, *_ in S.GALLERIES) + '  </ul>\n' + avail + '\n</div></section>\n' + HOME_END)
 
 
