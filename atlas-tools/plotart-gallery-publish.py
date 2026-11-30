@@ -409,6 +409,47 @@ def test_accounts_consistent():
                         "atlas-tools/release/plotart-test-artists.json (id and gallery address) first" % ", ".join(a.get("id", "?") for a in missing))
 
 
+def instant_boundary_corrected():
+    """True once the content boundary carries the 30 Nov 2026 instant check (data-level, prices shown again)."""
+    try:
+        return "INSTANT_CHECK = 2" in open(os.path.join(HERE, "release", "plotart-content-boundary.py"), encoding="utf-8").read()
+    except OSError:
+        return False
+
+
+def recover():
+    """Publication recovery (30 Nov 2026), before the queue is read. (a) A publication left 'exporting' by an interrupted
+    run is reported as it really is on main: live (this exact version is in the artist's gallery.json, or a removed gallery
+    is gone) or not live (the Studio sends it again, at most twice, then shows it to the founder as failed). (b) Automatic
+    updates refused by the instant boundary before its fix are sent once more through the corrected boundary, which still
+    refuses anything beyond availability, removal or order. Nothing here approves or publishes by itself."""
+    try:
+        r = call("GET", "/api/pipeline/recovery")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return          # a Studio without recovery: nothing to do
+        raise
+    for q in r.get("stalled", []):
+        slug = RD.canon(q.get("slug") or "")
+        live = False
+        if G.SLUG.match(slug or ""):
+            f = os.path.join(ART, slug, "gallery.json")
+            if q.get("kind") == "remove":
+                live = not os.path.exists(f)
+            elif os.path.exists(f):
+                live = (json.load(open(f, encoding="utf-8")).get("publication") or {}).get("version") == "v%d" % q["version"]
+        head = git("rev-parse", "--short=12", "HEAD")
+        res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": live, "detail": ("live on main %s; result recorded by recovery" % head) if live else "not on main %s" % head})
+        print("PLOTART CONTENT · %s v%d · stalled publication · %s" % (q["artist_id"], q["version"], res.get("status")), flush=True)
+    if instant_boundary_corrected():
+        for q in r.get("refused_instant", []):
+            try:
+                call("POST", "/api/pipeline/requeue/" + q["id"], {})
+                print("PLOTART CONTENT · %s v%d · automatic update refused before the boundary fix · sent once more" % (q["artist_id"], q["version"]), flush=True)
+            except urllib.error.HTTPError as e:
+                print("PLOTART CONTENT · %s v%d · not sent again (%s)" % (q["artist_id"], q["version"], e.code), flush=True)
+
+
 def main():
     if git("status", "--porcelain"):
         sys.exit("REFUSED: the checkout is not clean")
@@ -418,6 +459,10 @@ def main():
         sys.exit("REFUSED: %s" % e)
     global ARRANGEMENT
     ARRANGEMENT = arrangement()
+    try:
+        recover()           # never blocks publishing: a recovery problem is reported and the queue runs as before
+    except Exception as e:  # noqa: BLE001
+        print("PLOTART CONTENT · recovery skipped (%s: %s)" % (type(e).__name__, str(e)[:300]), flush=True)
     items = call("GET", "/api/pipeline/queue")["items"]
     failed = 0
     for q in items:

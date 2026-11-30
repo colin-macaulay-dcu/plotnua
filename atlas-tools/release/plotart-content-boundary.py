@@ -25,7 +25,10 @@ admin "Publish" button (or, with --instant, the automatic availability/removal p
                                         every other top-level field byte-for-byte unchanged
 
 --instant additionally refuses any new or changed image and any change to an artwork's title, medium,
-size, description or price: an instant release may only change availability, remove or reorder.
+size, description or price: an instant release may only change availability, remove or reorder. It is checked twice:
+on the artist's gallery.json (every field of every work except availability, no new work, the artist block only in its
+instant switches or a location withdrawal) and on every changed page (no detail or price that is not already live for
+that artist; a work made available again shows its unchanged live price).
 
 Anything else (code, styles, templates, other pages, the Worker, privacy wording, launch switches,
 the manifest) is a CODE release: it needs the founder's full seven-step approval and is refused here.
@@ -50,6 +53,7 @@ import plotart_seo as SEO
 import plotart_search_content as C
 import plotart_opportunities as OPP
 import plotart_featured as FEAT
+import plotart_gallery_pages as PAGES
 import importlib.util as _ilu
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -94,14 +98,80 @@ DETAILS = re.compile(r'class="pa-ag-title">([^<]*)<|class="pa-ag-sub">([^<]*)<|<
 PRICES = re.compile(r'class="pa-(?:ag-status|aw-price[^"]*)">(€[^<]*)<')
 
 
-def instant_ok(a, b):
+def instant_ok(a, b, published=frozenset(), prices=frozenset()):
     """Only availability, removal or order may differ: every detail in the new page already existed, and
-    no price changed from one amount to another (a price change is a light-review change)."""
+    no price changed from one amount to another (a price change is a light-review change).
+
+    published: every detail already published on ANY of this artist's live pages. Reordering, or a work becoming
+    reserved or sold, changes which works appear in an artwork page's "More by" row; a tile that moves in from another
+    live page is not new content (Naomi Taitz Duffy v7 and Clare O'Connor v5-v15, 30 Nov 2026).
+    prices: the live price of every work whose price is unchanged in the release package. A work that becomes
+    available again shows its existing, already-approved price, which the reserved or sold page did not display."""
     a, b = (a or b"").decode(), (b or b"").decode()
     old, new = [m.group(0) for m in DETAILS.finditer(a)], [m.group(0) for m in DETAILS.finditer(b)]
-    if any(new.count(x) > old.count(x) for x in set(new)):
+    if any(new.count(x) > old.count(x) and x not in published for x in set(new)):
         return False
-    return set(PRICES.findall(b)) <= set(PRICES.findall(a))
+    return set(PRICES.findall(b)) <= set(PRICES.findall(a)) | set(prices)
+
+
+INSTANT_CHECK = 2   # the pipeline sends refused automatic updates once more only from this version (30 Nov 2026)
+
+
+# The artist fields an instant update may carry (Studio lib.applyInstant): the artist's own switches, and a WITHDRAWAL of
+# location consent. Anything else in the artist block, any field of any artwork other than its availability, or any new
+# artwork needs the founder's review.
+INSTANT_ARTIST = ("open_for_commissions", "open_to")
+WITHDRAW_ONLY = ("county", "county_public", "location")
+
+
+def instant_package_problems(path, a, b):
+    """The data-level instant check on an artist's gallery.json (the authoritative content of the pages)."""
+    out = []
+    if {k: v for k, v in a.items() if k not in ("artist", "works", "publication", "provenance_sources")} != \
+            {k: v for k, v in b.items() if k not in ("artist", "works", "publication", "provenance_sources")}:
+        out.append(path + ": package fields other than the artist, works and publication changed")
+    pa, pb = a.get("publication", {}), b.get("publication", {})
+    if {k: v for k, v in pa.items() if k not in ("approved_at", "version")} != {k: v for k, v in pb.items() if k not in ("approved_at", "version")}:
+        out.append(path + ": publication record changed beyond its version and time")
+    if any(x not in a.get("provenance_sources", []) for x in b.get("provenance_sources", [])):
+        out.append(path + ": new image provenance (a new or replaced photograph needs review)")
+    aa, ab = a.get("artist", {}), b.get("artist", {})
+    for k in set(aa) | set(ab):
+        if aa.get(k) == ab.get(k) or k in INSTANT_ARTIST:
+            continue
+        if k in WITHDRAW_ONLY and not ab.get(k):
+            continue
+        out.append("%s: profile field %s changed (needs review)" % (path, k))
+    old = {w.get("id"): w for w in a.get("works", [])}
+    for w in b.get("works", []):
+        o = old.get(w.get("id"))
+        if o is None:
+            out.append("%s: new artwork %s (needs review)" % (path, w.get("slug") or w.get("id")))
+            continue
+        diff = sorted(k for k in set(o) | set(w) if k != "availability" and o.get(k) != w.get(k))
+        if diff:
+            out.append("%s: %s: %s changed (needs review)" % (path, w.get("slug") or w.get("id"), ", ".join(diff)))
+    return out
+
+
+def live_prices(base, rel, folder):
+    """The euro text of each live work's price that the release leaves unchanged (shown again when it becomes available)."""
+    try:
+        a, b = json.loads(show(base, folder + "/gallery.json")), json.loads(show(rel, folder + "/gallery.json"))
+    except (ValueError, TypeError, SystemExit):
+        return frozenset()
+    new = {w.get("id"): w.get("price_eur") for w in b.get("works", [])}
+    return frozenset(PAGES.euro(w["price_eur"]) for w in a.get("works", [])
+                     if w.get("price_eur") and new.get(w.get("id")) == w["price_eur"])
+
+
+def artist_published(base, folder):
+    """Every detail and price already live on one artist's pages, and the euro text of each work's live price."""
+    names = [n for n in git("ls-tree", "-r", "--name-only", base, folder).splitlines() if n.endswith(".html")]
+    details = set()
+    for n in names:
+        details |= {m.group(0) for m in DETAILS.finditer(show(base, n).decode())}
+    return details
 
 
 def git(*a, binary=False):
@@ -119,7 +189,7 @@ def show(rev, path):
 def hire_main(base, rel, removals_only):
     """The Art for Hire catalogue region, and nothing else."""
     git("merge-base", "--is-ancestor", base, rel)
-    refused = []
+    refused, instant_ctx = [], {}
     rows = [l.split("\t") for l in git("diff", "--no-renames", "--name-status", base, rel).splitlines() if l]
     if not rows:
         refused.append("nothing changed")
@@ -149,7 +219,7 @@ def hire_main(base, rel, removals_only):
 
 def main(base, rel, instant):
     git("merge-base", "--is-ancestor", base, rel)
-    refused = []
+    refused, instant_ctx = [], {}
     rows = [l.split("\t") for l in git("diff", "--no-renames", "--name-status", base, rel).splitlines() if l]
     if not rows:
         refused.append("nothing changed")
@@ -231,8 +301,13 @@ def main(base, rel, instant):
         if m:
             if instant and path.endswith(".webp") and st != "D":
                 refused.append("%s: a new or changed image is not an instant change (needs review)" % path)
+            if instant and path.endswith("/gallery.json") and st == "M":
+                refused.extend(instant_package_problems(path, json.loads(show(base, path)), json.loads(show(rel, path))))
             if instant and path.endswith(".html") and st == "M":
-                if not instant_ok(show(base, path), show(rel, path)):
+                folder = path.rsplit("/", 1)[0]
+                if folder not in instant_ctx:
+                    instant_ctx[folder] = (artist_published(base, folder), live_prices(base, rel, folder))
+                if not instant_ok(show(base, path), show(rel, path), *instant_ctx[folder]):
                     refused.append("%s: artwork details changed; only availability, removal or order are instant" % path)
             if instant and path.endswith(".html") and st == "A":
                 refused.append("%s: a new page is not an instant change (needs review)" % path)

@@ -130,7 +130,16 @@
 
   async function home() {
     const o = await api('GET', '/api/admin/overview');
-    const ready = o.queue.filter(q => q.status === 'awaiting_founder');
+    // Review Desk (30 Nov 2026): what needs the founder is kept apart from what publishes by itself
+    const decide = o.queue.filter(q => q.status === 'awaiting_founder' || q.status === 'failed');
+    const moving = o.queue.filter(q => q.status === 'ready' || q.status === 'exporting');
+    const qrow = q => `<li class="st-work" style="grid-template-columns:minmax(0,1fr) auto"><div><p class="st-work-t">${E(q.display_name)}</p>
+          <p class="st-work-s" style="margin:0">Version ${q.version} · ${q.kind === 'instant' ? 'availability, removal or order' : q.kind === 'remove' ? 'remove the gallery' : 'approved changes'} · ${q.status === 'awaiting_founder' ? 'waiting for you' : q.status === 'failed' ? '<span class="st-flag">publishing failed</span>' : E(q.status)}</p>
+          ${q.status === 'failed' && q.detail ? `<p class="st-muted st-pubfail" style="margin:.25rem 0 0">${E(failLine(q.detail))}</p>` : ''}
+          ${q.status === 'awaiting_founder' && q.detail ? `<p class="st-muted" style="margin:.25rem 0 0">${E(q.detail)}</p>` : ''}</div>
+          ${q.status === 'awaiting_founder' ? `<div class="st-row"><a class="st-btn st-btn--small" href="/admin/preview/v-${q.artist_id}-${q.version}/index.html" target="_blank" rel="noopener">Preview</a><button class="st-btn st-btn--solid st-btn--small" data-pub="${q.id}">Publish</button></div>`
+            : q.status === 'failed' ? `<div class="st-row"><a class="st-btn st-btn--small" href="/admin/preview/v-${q.artist_id}-${q.version}/index.html" target="_blank" rel="noopener">Preview</a><button class="st-btn st-btn--solid st-btn--small" data-retry="${q.id}">Retry publishing</button></div>` : '<span></span>'}
+          <p class="st-pubwarn" data-pubwarn role="alert" hidden></p></li>`;
     const live = o.artists.filter(a => a.gallery_live).length;  // galleries on plotnua.ie, even with an update queued
     // Gallery Showcase (Report 37): any published position that is no longer shown is named here, prominently
     let scv = null; try { scv = await api('GET', '/api/admin/showcase'); } catch { scv = null; }
@@ -148,7 +157,8 @@
         <p class="st-muted" style="margin:0"><a href="/admin/galleries">Review in Galleries → Curate</a></p></section>` : ''}
       <div class="st-kpis">
         <div class="st-kpi"><b>${o.submissions.length}</b><span>to review</span></div>
-        <div class="st-kpi"><b>${ready.length}</b><span>ready to publish</span></div>
+        <div class="st-kpi"><b>${decide.length}</b><span>need your decision</span></div>
+        <div class="st-kpi"><b>${moving.length}</b><span>publishing automatically</span></div>
         <div class="st-kpi"><b>${live}</b><span>galleries live</span></div>
         <div class="st-kpi"><b>${o.artists.filter(a => a.founding).length}</b><span>Founding Artists in Studio</span></div>
       </div>
@@ -158,14 +168,13 @@
           ${s.note ? `<p class="st-muted" style="margin:0">“${E(s.note)}”</p>` : ''}</div>
           <div class="st-row"><a class="st-btn st-btn--solid st-btn--small" href="#/review/${s.id}">Open</a></div></li>`).join('')}</ul>` : '<p class="st-muted">Nothing waiting.</p>'}
       </section>
-      <section class="st-card"><h2>Ready to publish</h2>
-        <p class="st-muted">Publishing sends approved gallery content to plotnua.ie through the content-only pipeline. Nothing else on the website can change this way.${o.instant_autopublish ? ' Availability and removals publish automatically.' : ' Availability and removal updates wait here until automatic publishing is switched on.'}</p>
-        ${o.queue.length ? `<ul class="st-works">${o.queue.map(q => `<li class="st-work" style="grid-template-columns:minmax(0,1fr) auto"><div><p class="st-work-t">${E(q.display_name)}</p>
-          <p class="st-work-s" style="margin:0">Version ${q.version} · ${q.kind === 'instant' ? 'availability, removal or order' : q.kind === 'remove' ? 'remove the gallery' : 'approved changes'} · ${q.status === 'awaiting_founder' ? 'waiting for you' : q.status === 'failed' ? '<span class="st-flag">publishing failed</span>' : E(q.status)}</p>
-          ${q.status === 'failed' && q.detail ? `<p class="st-muted st-pubfail" style="margin:.25rem 0 0">${E(failLine(q.detail))}</p>` : ''}</div>
-          ${q.status === 'awaiting_founder' ? `<div class="st-row"><a class="st-btn st-btn--small" href="/admin/preview/v-${q.artist_id}-${q.version}/index.html" target="_blank" rel="noopener">Preview</a><button class="st-btn st-btn--solid st-btn--small" data-pub="${q.id}">Publish</button></div>`
-            : q.status === 'failed' ? `<div class="st-row"><a class="st-btn st-btn--small" href="/admin/preview/v-${q.artist_id}-${q.version}/index.html" target="_blank" rel="noopener">Preview</a><button class="st-btn st-btn--solid st-btn--small" data-retry="${q.id}">Retry publishing</button></div>` : '<span></span>'}
-          <p class="st-pubwarn" data-pubwarn role="alert" hidden></p></li>`).join('')}</ul>` : '<p class="st-muted">Nothing waiting.</p>'}
+      <section class="st-card" id="desk-decide"><h2>Needs your decision</h2>
+        <p class="st-muted">Approved changes waiting for you to publish, and publications that need you after automatic recovery.</p>
+        ${decide.length ? `<ul class="st-works">${decide.map(qrow).join('')}</ul>` : '<p class="st-muted">Nothing needs you.</p>'}
+      </section>
+      <section class="st-card" id="desk-auto"><h2>Publishing automatically</h2>
+        <p class="st-muted">Publishing sends approved gallery content to plotnua.ie through the content-only pipeline. Nothing else on the website can change this way.${o.instant_autopublish ? ' Availability and removals publish automatically.' : ' Availability and removal updates wait here until automatic publishing is switched on.'} No action needed: a publication interrupted on its way is checked against the website and recovered automatically.</p>
+        ${moving.length ? `<ul class="st-works">${moving.map(qrow).join('')}</ul>` : '<p class="st-muted">Nothing on its way.</p>'}
       </section>
       ${o.flags.length ? `<section class="st-card"><h2 class="st-flag">Rights check</h2><p class="st-muted">The same photograph appears in more than one artist’s Studio. Check before approving.</p>
         <ul class="st-list">${o.flags.map(f => `<li>${E(f.display_name)} · image ${E(f.id)} · fingerprint ${E(f.sha256.slice(0, 12))}…</li>`).join('')}</ul></section>` : ''}
