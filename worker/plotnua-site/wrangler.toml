@@ -4,7 +4,7 @@
 name = "plotnua-site"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
-workers_dev = false
+workers_dev = true
 preview_urls = false
 
 [assets]

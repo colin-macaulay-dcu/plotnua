@@ -6,6 +6,6 @@
   "garden_submissions_open": true,
   "garden_publish_enabled": true,
   "plotart_address": "plotnua.ie",
-  "plotnua_host": "worker",
-  "plotnua_worker_baseline": "f54f7b5c212e55b31987738b21fec4acbfec482d"
+  "plotnua_host": "pages",
+  "plotnua_worker_baseline": ""
 }
