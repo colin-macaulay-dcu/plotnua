@@ -112,10 +112,20 @@
    "dhash": "0763696971714589",
    "source_sha256": "f0c1c4247ff80d9c2b6e939a6caabe9818d4f0eae93401e82baa161ed05e055d",
    "stem": "multi-layered-intaglio-print-series-2-1"
+  },
+  {
+   "dhash": "5b8c44542e6d6e6b",
+   "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
+   "stem": "navigating-the-labyrinth-no-2-1"
+  },
+  {
+   "dhash": "daccc4b49cace6a2",
+   "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
+   "stem": "navigating-the-labyrinth-no-2-2"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-20T13:41:06.764Z",
+  "approved_at": "2026-11-30T21:40:56.108Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T07:42:21.882Z",
   "licence_accepted_at": "2026-11-18T20:15:34.624Z",
@@ -123,7 +133,7 @@
   "permission_ref": "PA-PERM-ane34unrj3c",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -854,6 +864,90 @@
    "title": "Multi Layered Intaglio Print Series Venezia, Print No. 6",
    "w_cm": 42,
    "year": 2014
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "reserved",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 174,
+   "id": "wzw9r1f7jsc",
+   "images": [
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripe",
+     "aspect": 0.82728,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        496,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        993,
+        1200
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1655,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2232,
+      2698
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripe",
+     "aspect": 0.86276,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-2-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        518,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1726,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2609,
+      3024
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic & Varnish on Canvas Framed",
+   "medium": "Acrylic, collage & varnish on Canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "navigating-the-labyrinth-no-2",
+   "title": "Navigating the Labyrinth No. 2",
+   "w_cm": 145,
+   "year": 2016
   }
  ]
 }
