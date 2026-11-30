@@ -7,7 +7,8 @@ Run from the trusted checkout of main by .github/workflows/studio-auto-release.y
   studio_changed   whether anything the Studio Worker is built from changes between the live release and the target
   class            routine | material, by the trusted classifier (risk-classify.py from main), Studio scope only
   reasons          the classifier's reasons
-  migrations       every migration file added since the live release, in order: file, sha256, tables it writes, additive
+  migrations       every migration file added since the live release, in order: file, sha256, tables it writes, additive,
+                   class (additive | correction | destructive; correction = a verified data correction, 30 Nov 2026)
 Read-only: it never deploys, migrates, pushes or contacts anything.
 """
 import hashlib, importlib.util, json, os, re, subprocess, sys
@@ -42,10 +43,10 @@ def main():
         sql = git("show", f"{target}:{f}")
         body = re.sub(r"/\*.*?\*/", " ", re.sub(r"--[^\n]*", " ", sql), flags=re.S)
         tables = sorted({m.group(1).lower() for m in WRITES.finditer(body)})
-        try: additive = RC.migration_additive(live, target, f)
-        except Exception: additive = False
+        try: cls = RC.migration_class(live, target, f)
+        except Exception: cls = "destructive"          # fail closed
         out["migrations"].append({"file": os.path.basename(f), "sha256": hashlib.sha256(sql.encode()).hexdigest(),
-                                  "tables": ",".join(tables) or "none", "additive": bool(additive)})
+                                  "tables": ",".join(tables) or "none", "additive": cls == "additive", "class": cls})
     print(json.dumps(out)); return 0
 
 

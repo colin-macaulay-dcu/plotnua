@@ -55,6 +55,10 @@ def git(*a):
 
 
 def migration_additive(base, sha, path):
+    return migration_class(base, sha, path) == "additive"
+
+
+def migration_class(base, sha, path):
     """The governed migration checker (trusted copy, next to this script) judges the candidate's migration against what
     already exists on the BASE: base schema.sql and base migrations, so a candidate cannot hide an existing table."""
     import hashlib, shutil
@@ -64,19 +68,71 @@ def migration_additive(base, sha, path):
     root = tempfile.mkdtemp()
     try:
         tools = os.path.join(root, "atlas-tools", "release", "studio"); os.makedirs(tools)
-        shutil.copy(os.path.join(HERE, "studio", "migration-check.py"), tools)
+        for f in ("migration-check.py", "correction.py"):                       # trusted copies (main's), 30 Nov 2026
+            shutil.copy(os.path.join(HERE, "studio", f), tools)
+        for f in ("auto-policy.json", "retired_addresses.py"):
+            shutil.copy(os.path.join(HERE, f), os.path.dirname(tools))
+        try:                                                                   # the candidate's retired addresses (data)
+            red = git("show", f"{sha}:{POLICY['retired_addresses']['file']}")
+            os.makedirs(os.path.join(root, "worker", "plotart-site"))
+            open(os.path.join(root, POLICY["retired_addresses"]["file"]), "w").write(red)
+        except Exception:
+            pass
         w = os.path.join(root, "worker", "plotart-studio"); os.makedirs(os.path.join(w, "migrations"))
         open(os.path.join(w, "schema.sql"), "w").write(git("show", f"{base}:worker/plotart-studio/schema.sql"))
         for f in git("ls-tree", "--name-only", base, "worker/plotart-studio/migrations/").split():
             if f.endswith(".sql"): open(os.path.join(w, "migrations", os.path.basename(f)), "w").write(git("show", f"{base}:{f}"))
         mine = os.path.join(w, "migrations", os.path.basename(path))
-        if os.path.exists(mine): return False          # an existing migration was changed: never routine
+        if os.path.exists(mine): return "destructive"   # an existing migration was changed: never routine
         open(mine, "w").write(sql)
         r = subprocess.run([sys.executable, os.path.join(tools, "migration-check.py"), mine, hashlib.sha256(sql.encode()).hexdigest(),
                             ",".join(tables) or "none", "Classification only (risk-classify.py): which class is this migration?"], capture_output=True, text=True)
-        return r.returncode == 0 and "MIGRATION CLASS: additive" in r.stdout
+        if r.returncode != 0: return "destructive"
+        m = re.search(r"^MIGRATION CLASS: (additive|correction)$", r.stdout, re.M)
+        return m.group(1) if m else "destructive"
     finally:
         shutil.rmtree(root, ignore_errors=True)
+
+
+def retired_addresses_problems(base, sha, status):
+    """worker/plotart-site/redirects.json is routine only as an append-only (or chain-collapse) change that the published
+    tree and the paired Studio corrections agree with (release/retired_addresses.py, main's copy). [] = routine."""
+    import importlib.util as iu
+    f = POLICY["retired_addresses"]["file"]
+    load = lambda n, p: (lambda sp: (lambda m: (sp.loader.exec_module(m), m)[1])(iu.module_from_spec(sp)))(iu.spec_from_file_location(n, p))
+    RA, CORR = load("retired_addresses", os.path.join(HERE, "retired_addresses.py")), load("correction", os.path.join(HERE, "studio", "correction.py"))
+    if status not in ("A", "M"):
+        return [f"retired addresses deleted or renamed: {f}"]
+    try:
+        base_text = git("show", f"{base}:{f}") if status == "M" else None
+        cand = git("show", f"{sha}:{f}")
+        new = RA.changes(base_text, cand)
+        entries = RA.parse(cand)
+    except RA.Refused as e:
+        return [f"retired addresses: {e}"]
+    def read(p):
+        try: return git("show", f"{sha}:{p}")
+        except subprocess.CalledProcessError: return None
+    def listdir(d):
+        return [x for x in git("ls-tree", "-r", "--name-only", sha, "--", d).split("\n") if x]
+    probs = [f"retired addresses: {p}" for p in RA.check_tree(entries, read, listdir)]
+    # the moved gallery was that artist's own on main: an old address can never be pointed at someone else's gallery
+    for n in new:
+        try:
+            was = json.loads(git("show", f"{base}:plotart/artists/{n['from']}/gallery.json"))
+        except Exception:
+            was = None
+        if not was or was.get("publication", {}).get("permission_ref") != "PA-PERM-" + n["artist_id"]:
+            probs.append(f"retired address {n['from']} was not the published gallery of artist {n['artist_id']} on main")
+    added = [x for x in git("diff", "--name-only", "--diff-filter=A", "--no-renames", base, sha, "--", "worker/plotart-studio/migrations/").split() if x]
+    corrections = []
+    for m in added:
+        c = CORR.parse(git("show", f"{sha}:{m}"), m)
+        if c: corrections.append((c["id"], c["old"], c["new"]))
+    for n in new:
+        if (n["artist_id"], n["from"], n["to"]) not in corrections:
+            probs.append(f"retired address {n['from']} -> {n['to']} has no paired artists.slug correction migration in this release")
+    return probs
 
 
 def classify(base, sha, scope=None):
@@ -99,11 +155,31 @@ def classify(base, sha, scope=None):
     for om, nm, st, path in entries:
         if match(PROT, path): why.append(f"protected: {path}")
         elif MIG.match(path):
-            if st != "A" or not migration_additive(base, sha, path): why.append(f"migration not additive (or deleted/changed): {path}")
+            if st != "A" or migration_class(base, sha, path) not in ("additive", "correction"):
+                why.append(f"migration neither additive nor a verified correction (or deleted/changed): {path}")
+        elif path == POLICY.get("retired_addresses", {}).get("file"):
+            why.extend(retired_addresses_problems(base, sha, st))
         elif not match(ROUT, path): why.append(f"not a routine path: {path}")
         modes = {m for m in (om, nm) if m != "000000"}
         if modes - {"100644", "100755"}: why.append(f"symlink, submodule or unusual file mode: {path}")
         if om not in ("000000", nm) and nm != "000000": why.append(f"file mode change: {path}")
+    # a retired address keeps exactly its redirect pages: anything written there (a new gallery, a reissued address, an
+    # edited page) is checked against main's retired addresses, whether or not redirects.json itself changes
+    rf = POLICY.get("retired_addresses", {}).get("file")
+    if rf and not any(p == rf for _, _, _, p in entries):
+        try:
+            import importlib.util as iu
+            sp = iu.spec_from_file_location("retired_addresses", os.path.join(HERE, "retired_addresses.py")); RA = iu.module_from_spec(sp); sp.loader.exec_module(RA)
+            ents = RA.parse(git("show", f"{base}:{rf}"))
+        except Exception:
+            ents = []
+        olds = {e["from"] for e in ents}
+        if any(p.startswith("plotart/artists/") and p.split("/")[2] in olds for _, _, _, p in entries):
+            def read(p):
+                try: return git("show", f"{sha}:{p}")
+                except subprocess.CalledProcessError: return None
+            listdir = lambda d: [x for x in git("ls-tree", "-r", "--name-only", sha, "--", d).split("\n") if x]
+            why.extend(f"retired address changed: {p}" for p in RA.check_tree(ents, read, listdir))
     if why: return False, why
     # sensitive lines, in every non-exempt text file (added and removed lines both count)
     for om, nm, st, path in entries:
