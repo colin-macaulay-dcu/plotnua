@@ -352,6 +352,17 @@
    "links": [
     "garden-saunas-ireland.html"
    ]
+  },
+  {
+   "guide": "Garden rooms by use",
+   "declared": "2026-12-01, PR #109: practical use-case guidance and links to the existing office guide and maker section.",
+   "blocks": [
+    "Start with what you need the extra space for. If you work from home, compare garden offices for year-round comfort and broadband. For a studio, think about daylight and storage. For a gym or leisure room, check the usable floor space and ventilation. Then compare the makers for the type of room you want."
+   ],
+   "links": [
+    "garden-offices-ireland.html",
+    "#explore-makers"
+   ]
   }
  ],
  "atAGlance": [
