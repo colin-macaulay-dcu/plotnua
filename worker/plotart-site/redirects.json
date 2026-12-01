@@ -23,6 +23,29 @@
         "void.html",
         "walk-your-way.html"
       ]
+    },
+    {
+      "from": "r-o-n-a-n-b",
+      "to": "ronan-bowes",
+      "artist_id": "a3jjn4e00tq",
+      "name": "Ronan Bowes",
+      "since": "2026-12-01",
+      "reason": "Founder instruction 1 Dec 2026 (SEO audit approved): searchable public address /artists/ronan-bowes/; only the address changes; artist id, Studio account, agreements, artworks, rental permissions and enquiries untouched.",
+      "pages": [
+        "a-bird-in-the-hand-is.html",
+        "dream-hut.html",
+        "far-from-coming-home.html",
+        "index.html",
+        "joni-s-bird.html",
+        "key-to-another-place.html",
+        "nation-less.html",
+        "pedestal.html",
+        "scattered-hearts.html",
+        "script.html",
+        "shelf-life.html",
+        "tropical-debris.html",
+        "you-ve-been-many-things-the.html"
+      ]
     }
   ]
 }
