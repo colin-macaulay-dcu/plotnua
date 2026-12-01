@@ -1,0 +1,80 @@
+name: Supplier price expiry
+
+# AUTOMATIC FALLBACK FOR EXPIRING SUPPLIER PRICES (founder instruction, 1 Dec 2026).
+#
+# Every morning: warns about dated supplier prices (introductory offers in atlas-tools/maker-product-notes.json,
+# garden-room R-MATCH figures) ending within 14 days, and rebuilds the Maker Explorers and the Search index as of
+# today. If a price has passed, the rebuild replaces its figure with "Price not currently verified" (the earlier
+# evidence stays in the register and in Atlas) and the change is released through the normal routine route:
+# request-release.sh, the gate on the exact commit, main moved only by "Release to production". Nothing here can
+# publish a new or later figure: a new price is published only after it is verified and recorded.
+#
+# The founder is not contacted: the fallback is automatic. A refresh that fails raises one operational alert.
+# This workflow is not a required check and never blocks any other release.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'      # 05:41 UTC daily, before the Atlas statistics refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: price-expiry-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: release-automation   # holds the release App key; deployment branches: main only
+      deployment: false
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Warn ahead of expiry, then rebuild the price regions as of today
+        run: python3 atlas-tools/price-expiry.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Release push token (PlotNua Release App)
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510   # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
+
+      - name: Commit and request the routine release, only if a price fell back
+        env:
+          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          set -euo pipefail
+          git add discovery-garden-retreat.html discovery-living-in-the-garden.html search-index-v1.json
+          if git diff --cached --quiet; then
+            echo "No price has passed since the pages were built: nothing to release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # only the generated price pages may change; anything else refuses
+          for f in $(git diff --cached --name-only); do
+            case "$f" in discovery-garden-retreat.html|discovery-living-in-the-garden.html|search-index-v1.json) ;;
+              *) echo "::error::unexpected path $f"; exit 1 ;; esac
+          done
+          [ -z "$(git status --porcelain --untracked-files=no | grep -v '^M  ')" ] || { echo "::error::unexpected working-tree change"; exit 1; }
+          git -c user.name='plotnua-price-bot' -c user.email='price-bot@users.noreply.github.com' \
+            commit -m "Supplier prices: passed prices fall back to 'Price not currently verified' ($(date -u +%F))"
+          bash atlas-tools/release/request-release.sh price-expiry --no-wait
+
+      - name: Alert if the automatic fallback failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash atlas-tools/release/ops-alert.sh "Supplier price expiry refresh failed" "The daily supplier price fallback did not complete: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Visitors still never see a passed price (the pages refuse it at the time of use); the published pages will be corrected by the next successful run."

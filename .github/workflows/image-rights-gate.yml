@@ -57,6 +57,19 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v4
 
+      # SUPPLIER PRICE DATE (founder instruction, 1 Dec 2026). An introductory price ending at midnight refused every
+      # release on 1 Dec 2026, artist publications included, although none of them touched a price. Supplier prices
+      # are now judged as of the day the published price data last changed (atlas-tools/price_as_of.py): a release
+      # that changes price data is judged as of its own day, so an expired price can never be newly published; any
+      # other release is judged exactly as the live pages were built. Commit history only (no file contents) is
+      # fetched to find that day; without it the rule falls back to today (the strict judgement, as before).
+      - name: Supplier price date for the price checks
+        run: |
+          git fetch --quiet --filter=blob:none --deepen=5000 origin "$GITHUB_SHA" || true
+          DAY=$(python3 atlas-tools/price_as_of.py)
+          echo "PLOTNUA_PRICE_AS_OF=$DAY" >> "$GITHUB_ENV"
+          python3 atlas-tools/price-expiry.py
+
       - name: Prove PlotArt public search settings and bounded sitemap updates
         run: |
           python3 atlas-tools/prove-plotart-search.py
