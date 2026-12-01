@@ -41,6 +41,27 @@ STATUS = {"available": "Available", "reserved": "Reserved", "sold": "Sold", "not
 SHOWN = ("available", "reserved", "sold", "not_for_sale")
 
 
+
+def _name_parts(name):
+    name = str(name)
+    sep = re.compile(r"(\s{2,})") if re.search(r"\S\s{2,}\S", name.strip()) else re.compile(r"(\s+)")
+    return sep.split(name)
+
+
+def name_words(name):
+    """The artist's name, exactly as the artist styles it, with each word kept on one line (1 Dec 2026, mobile name
+    wrapping). In a letter-spaced name ("R o n a n  B o w e s") a run of two or more spaces separates the words, otherwise
+    a single space does; without this every letter of a letter-spaced name is a word of its own and may break onto a new
+    line. The text is unchanged; only <span class="pa-ag-nw"> is added around each word."""
+    return "".join(E(x) if i % 2 else ('<span class="pa-ag-nw">%s</span>' % E(x) if x else "") for i, x in enumerate(_name_parts(name)))
+
+
+def name_heading(name):
+    """The profile <h1>: name_words, with --pa-name-ch (the longest word, in characters) so the mobile style can size the
+    name to fit the screen."""
+    longest = max([len(x) for x in _name_parts(name)[::2] if x] or [1])
+    return '<h1 style="--pa-name-ch:%d">%s</h1>' % (longest, name_words(name))
+
 def shown(pkg):
     return [w for w in pkg["works"] if w["availability"] in SHOWN]
 
@@ -176,7 +197,7 @@ def commission_block(pkg, enquiry_endpoint):
             '\n  <div class="pa-ag-enq-c"><a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_commission_enquiry"%s>'
             'Enquire about a commission</a>%s</div>'
             '\n</div></section>\n') % (
-        E(name), E(commission_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint, commission=True))
+        name_words(name), E(commission_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint, commission=True))
 
 
 def enquiry_href(pkg, w=None):
@@ -429,7 +450,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
   <div class="pa-ag-id">%s<div>
-    %s<h1>%s</h1>
+    %s%s
     %s%s%s%s
   </div></div>
 </div></section>
@@ -452,7 +473,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 """ % (checks_panel(pkg, blocks) if preview else "",
        " has-portrait" if portrait else "", E(name), portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
-       E(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
+       name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
        OPP.artist_line(pkg),
@@ -463,7 +484,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        E(name.split(" ")[0] if " " in name else name), bio,
        ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
        cv,
-       E(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
+       name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 
 
 def basket_block(w, origin):
