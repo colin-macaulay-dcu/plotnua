@@ -2,6 +2,9 @@
 # PROVE · refresh-stale-candidates.sh against a local bare repository and a stand-in `gh` (nothing touches GitHub).
 #   bash atlas-tools/release/prove-release-freshness.sh
 set -uo pipefail
+# These scenarios prove the cancel/refresh path; an approval that can carry onto a moved main (routine work in other
+# files only, 1 Dec 2026) is proved by prove-approval-carry.sh. Here main's moves are classified as material.
+export CARRY_CLASSIFY_CMD="${CARRY_CLASSIFY_CMD:-echo CLASS: material}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 pass=0; fail=0; ok() { if eval "$2"; then echo "  PASS  $1"; pass=$((pass+1)); else echo "  FAIL  $1"; fail=$((fail+1)); fi; }
 echo "PROVE · release candidate freshness"
