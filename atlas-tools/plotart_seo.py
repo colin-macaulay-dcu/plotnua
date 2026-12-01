@@ -37,6 +37,9 @@ LANDING_SWITCHES = {"original-art-under-1000/index.html": ("under_1000_indexable
                     "coastal-art-ireland/index.html": ("coastal_art_indexable", "coastal_art_in_sitemap")}
 COLLECTION_PATHS += tuple(LANDING_SWITCHES)
 COLLECTION_SWITCHES.update(LANDING_SWITCHES)
+# The two newer principal galleries (SEO Phase 2, 1 Dec 2026): (indexable switch, sitemap switch). See indexable().
+GALLERY_SWITCHES = {"spaces/index.html": ("spaces_indexable", "spaces_in_sitemap"),
+                    "being/index.html": ("being_indexable", "being_in_sitemap")}
 EDITORIAL_PATHS = ("choose-art-for-living-room.html",)
 # Commercial Conversion Sprint 1 (founder approval 26 Nov 2026): the homepage's availability line and the living-room
 # guide's price-band recommendations are generated regions too, refreshed from published galleries at every publication
@@ -69,6 +72,12 @@ def indexable(path, launch):
         return launch.get(COLLECTION_SWITCHES[path][0]) is True
     if path == "original-art-for-everyone/index.html":   # campaign teaser (3 Dec 2026): indexed only while the page is on; not in the sitemap
         return launch.get("oafe_page") is True and launch.get("oafe_indexable") is True
+    if path in GALLERY_SWITCHES:
+        # Spaces and Being (SEO Phase 2, founder approval 1 Dec 2026): indexable only when the gallery is OPEN (the
+        # Studio-synchronised <key>_gallery_state) AND its own switch is on. The switches stay off until the coordinated
+        # plotart.ie cutover (B1); a gallery in preparation is never indexable, whatever its switch says.
+        key_ = path.split("/")[0]
+        return launch.get(key_ + "_gallery_state") == "open" and launch.get(GALLERY_SWITCHES[path][0]) is True
     key = {"index.html": "home_indexable", "gallery/index.html": "gallery_indexable",
            "about.html": "about_indexable", "founding-25.html": "f25_page_indexable",
            "mobile-gallery/index.html": "mobile_gallery_indexable",
@@ -123,6 +132,7 @@ def sitemap_paths(packages, launch):
     paths = [p for p in ("index.html", "gallery/index.html", "about.html", "founding-25.html") + GUIDE_PATHS + EDITORIAL_PATHS + TOOL_PATHS if indexable(p, launch)]
     # The collection is listed only by its own sitemap switch (prepared 13 Nov 2026; off until the founder approves).
     paths += [p for p in COLLECTION_PATHS if indexable(p, launch) and launch.get(COLLECTION_SWITCHES[p][1]) is True]
+    paths += [p for p in GALLERY_SWITCHES if indexable(p, launch) and launch.get(GALLERY_SWITCHES[p][1]) is True]
     if indexable("art-for-hire/index.html", launch):
         paths.append("art-for-hire/index.html")
     if indexable("commissions/index.html", launch):      # founder decision 17 Nov 2026: indexed and in the sitemap
