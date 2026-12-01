@@ -47,5 +47,33 @@
         "you-ve-been-many-things-the.html"
       ]
     }
-  ]
+  ],
+  "galleries": [
+    {
+      "from": "environment",
+      "to": "spaces",
+      "since": "2026-11-25",
+      "reason": "Former name of the Spaces gallery (live 24-25 Nov 2026)"
+    },
+    {
+      "from": "landscape",
+      "to": "spaces",
+      "since": "2026-11-25",
+      "reason": "Former name (Landscape Art) of the Spaces gallery"
+    },
+    {
+      "from": "places-and-spaces",
+      "to": "spaces",
+      "since": "2026-11-25",
+      "reason": "Development name of the Spaces gallery"
+    },
+    {
+      "from": "portraiture",
+      "to": "being",
+      "while_in_preparation": "figurative-art-ireland",
+      "since": "2026-11-25",
+      "reason": "Former name of the Being gallery. While Being is in preparation it has no artwork, so visitors are sent TEMPORARILY (302) to the live figurative art collection; the permanent 301 to /being/ starts automatically when being_gallery_state is open (founder instruction 1 Dec 2026: never send visitors to an unsuitable destination)."
+    }
+  ],
+  "_note_galleries": "Retired gallery addresses (SEO Phase 2, founder approval 1 Dec 2026). /<from>, /<from>/ and /<from>/index.html answer with ONE genuine 301 to /<to>/ on plotart.ie, query kept, and the PlotNua Worker sends plotnua.ie/plotart/<from>/ straight there after the cutover. An entry with while_in_preparation answers 302 to that page instead while its gallery's launch switch is not 'open'. The generated noindex redirect pages (build-plotart-galleries.py LEGACY) stay for plotnua.ie until the cutover; this table must name exactly the same addresses."
 }
