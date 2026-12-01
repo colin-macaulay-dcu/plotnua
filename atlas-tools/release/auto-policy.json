@@ -1,6 +1,6 @@
 {
   "_note": "PlotArt and PlotNua automated release governance (founder approval, 29 Nov 2026). Read ONLY from main by risk-classify.py (a trusted copy taken before the candidate is looked at), so a candidate can never change how it is itself classified. This file lives under atlas-tools/release/, which is itself protected: any change to it, to the classifier or to any workflow is material and waits for the founder. Every path not matched by 'routine' is material (fail closed).",
-  "version": "2026-11-29.1",
+  "version": "2026-11-30.1",
   "protected": [
     ".github/**",
     "atlas-tools/release/**",
@@ -122,5 +122,21 @@
   "code_paths": [
     "worker/**",
     "atlas-tools/**"
-  ]
+  ],
+  "data_corrections": {
+    "_note": "Verified data corrections that may run without approval (founder approval 30 Nov 2026): ONE allowlisted field of ONE record, identified by its id and expected previous value, with an audit row, in the exact form release/studio/correction.py renders. Adding a field here is itself a protected (material) change. Financial, contractual, permission, identity, payment and security fields are never listed.",
+    "fields": [
+      {
+        "table": "artists",
+        "column": "slug",
+        "key": "id",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+){0,6}$",
+        "paired_with": "worker/plotart-site/redirects.json"
+      }
+    ]
+  },
+  "retired_addresses": {
+    "_note": "worker/plotart-site/redirects.json is routine ONLY when release/retired_addresses.py (main's copy) accepts the change as append-only (or a chain collapse for the same artist), the candidate's old-address pages are exactly the generated redirect pages, every destination is that artist's own published gallery, and every new entry comes with its paired artists.slug correction migration. Any other change to it, and every other file under worker/plotart-site/, stays material.",
+    "file": "worker/plotart-site/redirects.json"
+  }
 }

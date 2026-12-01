@@ -51,11 +51,25 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15   # 10 before the rendered layout check (browser install about 1-2 minutes)
 
     steps:
       - name: Check out the site
         uses: actions/checkout@v4
+
+      # SUPPLIER PRICE DATE (founder instruction, 1 Dec 2026). An introductory price ending at midnight refused every
+      # release on 1 Dec 2026, artist publications included, although none of them touched a price. Supplier prices
+      # are now judged as of the day the published price data last changed (atlas-tools/price_as_of.py): a release
+      # that changes price data is judged as of its own day, so an expired price can never be newly published; any
+      # other release is judged exactly as the live pages were built. Commit history only (no file contents) is
+      # fetched to find that day; without it the rule falls back to today (the strict judgement, as before).
+      - name: Supplier price date for the price checks
+        run: |
+          git fetch --quiet --filter=blob:none --deepen=5000 origin "$GITHUB_SHA" || true
+          DAY=$(python3 atlas-tools/price_as_of.py)
+          echo "PLOTNUA_PRICE_AS_OF=$DAY" >> "$GITHUB_ENV"
+          python3 atlas-tools/price-expiry.py
+          python3 atlas-tools/prove-price-expiry.py
 
       - name: Prove PlotArt public search settings and bounded sitemap updates
         run: |
@@ -518,6 +532,8 @@ jobs:
           python3 atlas-tools/release/prove-release-app-push.py --self-test
           bash atlas-tools/release/prove-release-promote.sh
           bash atlas-tools/release/prove-release-freshness.sh
+          bash atlas-tools/release/prove-release-freshness-v2.sh
+          bash atlas-tools/release/prove-approval-carry.sh
 
       # Premium pages (Batch 1, founder approval 23 Oct 2026). One registry
       # (atlas-tools/premium_pages.py); every legacy layout builder that could rewrite
@@ -563,6 +579,19 @@ jobs:
             echo "::error title=Search contract fingerprint mismatch::garden-room-recommendation-universe-v1.json no longer matches BASE_UNIVERSE_SHA in atlas-tools/build-search-index.py (or a search guard failed; see the log). Re-freeze deliberately: update the pin, log the reason in governance/SEARCH-V1-CONTRACT.md and regenerate search-index-v1.json."
             exit 1
           fi
+
+      # RENDERED LAYOUT (founder handover, 30 Nov 2026). The PlotArt homepage regression of 30 Nov (a painting drawn as a
+      # sliver of a squeezed panel) passed every source-level check. The key public pages are rendered in a real browser
+      # at desktop, tablet and mobile widths and the release is refused when a page is visibly broken: wider than the
+      # screen, a photograph stretched, squeezed, broken or collapsed, content pushed off the side, or a script error.
+      # No stored screenshots: ordinary content changes never trip it. Playwright is installed for this run only (as in
+      # the PlotArt site workflow); nothing outside the checkout is contacted by the pages under test.
+      - name: Rendered layout — key public pages at desktop, tablet and mobile widths
+        run: |
+          set -o pipefail
+          npm install --prefix atlas-tools --no-save --no-package-lock --silent playwright@1.63.0 > /dev/null
+          (cd atlas-tools && npx playwright install --with-deps chromium > /dev/null)
+          node atlas-tools/prove-rendered-layout.mjs . --shots "${RUNNER_TEMP}/layout" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Summary
         if: always()

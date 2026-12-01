@@ -7,7 +7,14 @@
 #   2. Migrations first, in order. An ADDITIVE migration (new tables and indexes only, as judged by the governed
 #      migration checker) is started in studio-d1-migration.yml, which runs it in studio-database-auto after its two
 #      verified backups (Time Travel restore point + encrypted full export) and fails if any other table changed.
-#      Any other migration is NOT started: it needs the founder's written approval of its SHA-256, and nothing is deployed.
+#      A VERIFIED DATA CORRECTION (founder approval 30 Nov 2026; release/studio/correction.py, initially artists.slug only)
+#      is started the same way and runs in studio-database-auto with the same backups plus its preflight, single-batch
+#      apply and record-by-record verification. Any other migration is NOT started: it needs the founder's written
+#      approval of its SHA-256, and nothing is deployed.
+#   Partial release (30 Nov 2026): the website is released first, so a correction that fails leaves the Studio behind the
+#      website (the content pipeline maps the old address to the new one meanwhile, so publishing stays correct). The
+#      scheduled run below retries ONLY such a failed migration, at most 3 attempts in all; after the third failure it
+#      stops retrying and opens one ops-alert issue (website and Studio disagree until it is resolved).
 #   3. Studio deploy (studio-deploy.yml) for main. That workflow decides the approval itself, with main's classifier:
 #      routine -> studio-production-auto (no approval; token scope verified; gallery order checked; automatic rollback),
 #      material or uncertain -> "studio-production." (waits for the founder, as before).
@@ -19,6 +26,8 @@ on:
   workflow_run:
     workflows: ["Release to production"]
     types: [completed]
+  schedule:
+    - cron: '23 */6 * * *'     # retries a failed additive migration or correction only (see above); otherwise does nothing
   workflow_dispatch:
 
 permissions:
@@ -32,7 +41,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -60,34 +69,53 @@ jobs:
           print("### Studio automatic release plan")
           print(f"- Live Studio `{p['live'][:7]}` -> main `{p['target'][:7]}`; Studio changes: **{'yes' if p['studio_changed'] else 'no'}**; class: **{p['class']}**")
           for r in p["reasons"][:15]: print(f"  - {r}")
-          for m in p["migrations"]: print(f"- Migration `{m['file']}` ({'additive' if m['additive'] else 'NOT additive'}), tables `{m['tables']}`, SHA-256 `{m['sha256']}`")
+          for m in p["migrations"]: print(f"- Migration `{m['file']}` ({m.get('class', 'additive' if m['additive'] else 'destructive')}), tables `{m['tables']}`, SHA-256 `{m['sha256']}`")
           PY
-      - name: Migrations first (additive only; anything else waits for the founder)
+      - name: Migrations first (additive and verified corrections; anything else waits for the founder)
         id: mig
         env:
           MAIN: ${{ steps.plan.outputs.main }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          STOP=no
-          while IFS=$'\t' read -r F S T A; do
+          STOP=no; TRIED=no
+          while IFS=$'\t' read -r F S T A C; do
             [ -n "$F" ] || continue
             DONE=$(gh api "repos/$R/actions/workflows/studio-d1-migration.yml/runs?status=success&per_page=100" \
               --jq "[.workflow_runs[] | select(.display_title | startswith(\"Studio migration $F \")) | select(.display_title | test(\"\\\\(dry run\\\\)$\") | not)] | length")
             if [ "$DONE" != 0 ]; then echo "already applied: $F"; continue; fi
-            if [ "$A" != true ]; then
+            if [ "$C" != additive ] && [ "$C" != correction ]; then
               echo "- **$F is not additive: it waits for the founder's written approval of its SHA-256. Nothing was migrated or deployed.**" >> "$GITHUB_STEP_SUMMARY"
               STOP=yes; break
             fi
+            FAILED=$(gh api "repos/$R/actions/workflows/studio-d1-migration.yml/runs?status=failure&per_page=100" \
+              --jq "[.workflow_runs[] | select(.display_title | startswith(\"Studio migration $F \")) | select(.display_title | test(\"\\\\(dry run\\\\)$\") | not)] | length")
+            if [ "$FAILED" -ge 3 ]; then
+              bash atlas-tools/release/ops-alert.sh "Studio migration $F failed 3 times" "Automatic retries have stopped. The website is already released, so the website and PlotArt Studio disagree until this is resolved (publishing stays correct: the content pipeline maps any retired address). Backups were taken before every attempt. See ${{ github.server_url }}/$R/actions/workflows/studio-d1-migration.yml"
+              echo "- **$F failed 3 times: automatic retries stopped; ops-alert opened. Nothing deployed.**" >> "$GITHUB_STEP_SUMMARY"
+              STOP=yes; break
+            fi
+            if [ "$EVENT" = schedule ] && [ "$FAILED" = 0 ]; then
+              echo "scheduled run: $F has not failed (the release's own run handles it); nothing started"; STOP=yes; break
+            fi
+            TRIED=yes
+            if [ "$C" = correction ]; then
+              EFFECTS="Verified data correction under the automated release governance policy (30 Nov 2026): exactly one record's allowlisted field changes to its new value, rechecked against its expected previous value, with one audit row ($T); nothing else changes."
+            else
+              EFFECTS="Additive migration released under the automated release governance policy (29 Nov 2026): it only creates new tables and indexes ($T); no existing table or record changes."
+            fi
             SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
             gh workflow run studio-d1-migration.yml -R "$R" --ref main -f commit="$MAIN" -f migration="$F" -f migration_sha256="$S" -f tables="$T" \
-              -f expected_effects="Additive migration released under the automated release governance policy (29 Nov 2026): it only creates new tables and indexes ($T); no existing table or record changes." -f dry_run=false
+              -f expected_effects="$EFFECTS" -f dry_run=false
             ID=""; for _ in $(seq 1 30); do sleep 10
               ID=$(gh run list -R "$R" --workflow studio-d1-migration.yml --event workflow_dispatch --limit 10 --json databaseId,displayTitle,createdAt \
                    --jq "[.[] | select(.createdAt >= \"$SINCE\") | select(.displayTitle | startswith(\"Studio migration $F \"))][0].databaseId // empty"); [ -n "$ID" ] && break; done
             [ -n "$ID" ] || { echo "FAIL  the migration run for $F did not start"; exit 1; }
             gh run watch "$ID" -R "$R" --exit-status --interval 20 > /dev/null || { echo "FAIL  migration $F did not complete: nothing deployed (see run $ID)"; exit 1; }
             echo "- Migration \`$F\` applied (run $ID, with its two verified backups)" >> "$GITHUB_STEP_SUMMARY"
-          done < <(python3 -c 'import json,sys; [print("\t".join([m["file"], m["sha256"], m["tables"], str(m["additive"]).lower()])) for m in json.load(open(sys.argv[1]))["migrations"]]' "$RUNNER_TEMP/plan.json")
+          done < <(python3 -c 'import json,sys; [print("\t".join([m["file"], m["sha256"], m["tables"], str(m["additive"]).lower(), m.get("class", "additive" if m["additive"] else "destructive")])) for m in json.load(open(sys.argv[1]))["migrations"]]' "$RUNNER_TEMP/plan.json")
+          # a scheduled run only ever retries: with nothing retried it never starts a deployment
+          if [ "$EVENT" = schedule ] && [ "$TRIED" = no ]; then STOP=yes; fi
           echo "stop=$STOP" >> "$GITHUB_OUTPUT"
       - name: Studio deploy (studio-deploy.yml decides the approval with main's classifier)
         if: steps.mig.outputs.stop == 'no'

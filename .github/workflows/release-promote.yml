@@ -63,7 +63,8 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/ideas-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
-      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-')
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -117,6 +118,7 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
       needs.preview.outputs.release == 'true' && needs.approval.result == 'success'
     concurrency:
       group: production-site
@@ -127,7 +129,7 @@ jobs:
     environment:
       name: release-automation
       deployment: false
-    timeout-minutes: 60   # includes waiting for an automatic rollback's own gate
+    timeout-minutes: 90   # includes waiting for a carried release's gate (up to 3) and an automatic rollback's own gate
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -160,7 +162,9 @@ jobs:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
-          bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
+          # approval follows the change (1 Dec 2026): promote.sh when main is unchanged; otherwise carried onto the newer
+          # main only if it moved by routine work in other files, byte-for-byte the same change, gate passed on it
+          bash "$RUNNER_TEMP/release-tools/carry-promote.sh" "$SHA" "$BRANCH"
       # Releases the automatic rollback within this run: waits for the push-started gate on the revert's exact commit
       # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
       # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
@@ -193,6 +197,7 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
       startsWith(github.event.workflow_run.head_branch, 'release/auto/atlas-stats-') &&
       github.event.workflow_run.actor.login == 'plotnua-release[bot]' && github.event.workflow_run.event == 'push' &&
       needs.preview.outputs.atlas == 'true' && needs.preview.outputs.release != 'true'
@@ -278,6 +283,7 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
       github.event.workflow_run.event == 'push' &&
       needs.preview.outputs.routine == 'true' && needs.preview.outputs.release != 'true' && needs.preview.outputs.atlas != 'true'
     concurrency:
