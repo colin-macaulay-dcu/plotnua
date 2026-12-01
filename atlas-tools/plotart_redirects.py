@@ -10,30 +10,22 @@ The single source is worker/plotart-site/redirects.json, read by:
   * prove-plotart-launch.py (L23) and plotart_site_build.py (the redirect pages are not part of plotart.ie, where the
     Worker answers with the 301 before any file is looked up).
 """
-import html
 import json
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "worker" / "plotart-site" / "redirects.json"
-ORIGIN = "https://plotnua.ie/plotart/"     # the canonical origin of plotnua.ie/plotart/ pages (plotart_seo.ORIGIN)
+sys.path.insert(0, str(ROOT / "atlas-tools" / "release"))
+import retired_addresses as CORE  # noqa: E402  (the governed rules: protected, 30 Nov 2026)
+
+ORIGIN = CORE.ORIGIN
 
 
 def entries():
-    if not MAP.exists():
-        return []
-    d = json.loads(MAP.read_text(encoding="utf-8"))
-    out = []
-    for e in d.get("artists", []):
-        f, t = e.get("from"), e.get("to")
-        if not (isinstance(f, str) and isinstance(t, str) and f and t and f != t):
-            raise ValueError("redirects.json: every artist entry needs a different 'from' and 'to'")
-        out.append(e)
-    froms = [e["from"] for e in out]
-    if len(set(froms)) != len(froms) or set(froms) & {e["to"] for e in out}:
-        raise ValueError("redirects.json: a retired address may appear once, and never as a current address")
-    return out
+    """The validated entries (no loops, chains, collisions or foreign destinations; see release/retired_addresses.py)."""
+    return CORE.parse(MAP.read_text(encoding="utf-8")) if MAP.exists() else []
 
 
 def retired():
@@ -47,27 +39,12 @@ def canon(slug):
 
 
 def page(old_slug, new_slug, name, rel):
-    """The exact redirect page for artists/<old_slug>/<rel> (rel: 'index.html' or '<artwork>.html')."""
-    target_rel = "../%s/%s" % (new_slug, "" if rel == "index.html" else rel)
-    canonical = ORIGIN + "artists/%s/%s" % (new_slug, "" if rel == "index.html" else rel)
-    t, c, n = html.escape(target_rel, quote=True), html.escape(canonical, quote=True), html.escape(name)
-    return ("<!DOCTYPE html>\n<html lang=\"en-IE\">\n<head>\n<meta charset=\"utf-8\">\n"
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<title>%s · PlotArt</title>\n"
-            "<link rel=\"canonical\" href=\"%s\">\n"
-            "<meta http-equiv=\"refresh\" content=\"0; url=%s\">\n"
-            "<script>location.replace(%s + location.search + location.hash);</script>\n"
-            "</head>\n<body>\n<p>%s’s PlotArt gallery has moved. <a href=\"%s\">Continue to the new address</a>.</p>\n"
-            "</body>\n</html>\n") % (n, c, t, json.dumps(target_rel), n, t)
+    return CORE.page(old_slug, new_slug, name, rel)
 
 
 def pages():
     """{'artists/<old>/<rel>': exact html} for every listed old page."""
-    out = {}
-    for e in entries():
-        for rel in e.get("pages", []):
-            out["artists/%s/%s" % (e["from"], rel)] = page(e["from"], e["to"], e.get("name") or e["to"], rel)
-    return out
+    return CORE.pages(entries())
 
 
 def write(plotart_dir):

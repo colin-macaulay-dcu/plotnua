@@ -18,7 +18,7 @@ pv() { NO_ROUTINE=1 GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$P
 : > "$T/sum"; : > "$T/out"; pv "$S" release/auto/topic-x; rc=$?
 ok "preview: a releasable commit is offered for approval (release=true)" '[ $rc = 0 ] && grep -qx release=true "$T/out"'
 ok "preview: the summary shows the full commit, its title, main and every changed file" 'grep -q "$S" "$T/sum" && grep -q "Release title" "$T/sum" && grep -q "a.html" "$T/sum" && grep -q "b.html" "$T/sum" && grep -q "| Files changed | 2 |" "$T/sum"'
-ok "preview: it says rejecting changes nothing and a moved main is refused" 'grep -q "Reject" "$T/sum" && grep -q "never merged over the newer work" "$T/sum"'
+ok "preview: it says rejecting changes nothing, and that only routine work in other files lets an approval carry onto a moved main" 'grep -q "Reject" "$T/sum" && grep -q "byte-for-byte the same change" "$T/sum" && grep -q "Any other change to main stops it and asks you again" "$T/sum"'
 # governance (29 Nov 2026): with the routine route ON, the same plain-content release goes to promote-routine, and a
 # release that touches a protected file is still offered for approval with the classifier's reasons
 pvr() { GITHUB_STEP_SUMMARY="$T/sum" GITHUB_OUTPUT="$T/out" bash "$PV" "$@" > "$T/log" 2>&1; }
