@@ -34,7 +34,14 @@ if ! git merge-base --is-ancestor "$MAIN" "$SHA"; then
       echo "- that candidate goes through its own checks and approval; re-running this run cannot release the old commit"; } >> "$SUM"
     echo "release=false" >> "$OUT"; exit 0
   fi
-  refuse "${SHA:0:7} does not contain the current main ${MAIN:0:7} (main has moved on): the freshness workflow refreshes it automatically (no need to re-run this run)"
+  # approval follows the change (1 Dec 2026): main moved only by routine work in other files, so the approval is asked
+  # for this exact change and carries onto the newer main when given (carry-promote.sh); routine candidates refresh as before
+  if WHY=$(cand_carryable "$SHA" "$MAIN" 2>&1) && ! python3 "$(cd "$(dirname "$0")" && pwd)/risk-classify.py" "$(git merge-base "$SHA" "$MAIN")" "$SHA" > /dev/null 2>&1; then
+    CARRY_TIP="$MAIN"; MAIN=$(git merge-base "$SHA" "$MAIN")
+    echo "main ${CARRY_TIP:0:7} moved on with routine work in other files only: offering ${SHA:0:7} against its own base ${MAIN:0:7} (the approval carries onto the newer main)"
+  else
+    refuse "${SHA:0:7} does not contain the current main ${MAIN:0:7} (main has moved on): the freshness workflow refreshes it automatically (no need to re-run this run)"
+  fi
 fi
 # Routine Atlas statistics refresh (founder policy, 20 Nov 2026): released automatically by the separate promote-atlas
 # job, ONLY if verify-atlas-refresh.sh (from main) says it is exactly that. Anything else, including any doubt, is
@@ -87,7 +94,10 @@ N=$(git diff --name-only "$MAIN" "$SHA" | wc -l | tr -d ' ')
   echo ""
   echo "**Approve** on this run's *Review deployments* (environment \`website-production\`) to release exactly this commit."
   echo "**Reject** to stop it: main and the live site stay exactly as they are."
-  echo "If production (main) changes before you approve, this release is refused, never merged over the newer work."
+  echo "If production (main) changes before you approve, your approval still releases exactly this change when main only gained routine work"
+  echo "(artist publications and the like) in other files: it is merged onto the newer main, checked to be byte-for-byte the same change,"
+  echo "and released only after the gate passes on that exact commit. Any other change to main stops it and asks you again."
+  [ -z "${CARRY_TIP:-}" ] || echo "Production has already moved to \`${CARRY_TIP:0:7}\` (routine work in other files only); the comparison above is against this release's own base."
 } >> "$SUM"
 echo "release=true" >> "$OUT"
 echo "offered for approval: ${SHA:0:7} on $BRANCH ($N file(s) changed against main ${MAIN:0:7})"

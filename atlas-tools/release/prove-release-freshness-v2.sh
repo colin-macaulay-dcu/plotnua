@@ -2,6 +2,9 @@
 # PROVE · freshness v2 (founder approval 29 Nov 2026, after run #813) against a local bare repository and a stand-in `gh`.
 # Nothing touches GitHub.   bash atlas-tools/release/prove-release-freshness-v2.sh
 set -uo pipefail
+# These scenarios prove the cancel/refresh path; an approval that can carry onto a moved main (routine work in other
+# files only, 1 Dec 2026) is proved by prove-approval-carry.sh. Here main's moves are classified as material.
+export CARRY_CLASSIFY_CMD="${CARRY_CLASSIFY_CMD:-echo CLASS: material}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; T=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$T"' EXIT
 pass=0; fail=0; ok() { if eval "$2"; then echo "  PASS  $1"; pass=$((pass+1)); else echo "  FAIL  $1"; fail=$((fail+1)); fi; }
 echo "PROVE · release candidate freshness v2"

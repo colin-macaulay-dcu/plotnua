@@ -78,7 +78,11 @@ case "$MODE" in
     [ -n "$HEAD" ] || { echo "run $RUN: $BR no longer exists; left alone"; continue; }
     git fetch -q origin "$HEAD"
     if git merge-base --is-ancestor "$MAIN" "$HEAD"; then echo "run $RUN: ${HEAD:0:7} on $BR still contains main ${MAIN:0:7}"; continue; fi
-    echo "run $RUN: ${HEAD:0:7} on $BR is stale (main is now ${MAIN:0:7}); cancelling its waiting approval"
+    if WHY=$(cand_carryable "$HEAD" "$MAIN" 2>&1); then
+      echo "run $RUN: main moved to ${MAIN:0:7} with routine work in other files only; the approval waiting for ${HEAD:0:7} on $BR stays valid (it carries onto the newer main when given)"
+      continue
+    fi
+    echo "run $RUN: ${HEAD:0:7} on $BR is stale (main is now ${MAIN:0:7}: ${WHY:-changed}); cancelling its waiting approval"
     gh run cancel "$RUN" -R "$REPO" || echo "run $RUN could not be cancelled (it may have just finished)"
     STALE+=("$BR")
   done <<< "$RUNS"
@@ -96,6 +100,7 @@ case "$MODE" in
       git fetch -q origin "$HEAD"
       git merge-base --is-ancestor "$MAIN" "$HEAD" && continue
       if SUP=$(cand_superseded_by "$BR" "$HEAD" "$MAIN"); then echo "gate $GRUN: $BR already replaced by $SUP; left alone"; continue; fi
+      if cand_carryable "$HEAD" "$MAIN" 2>/dev/null; then echo "gate $GRUN: $BR can carry onto main ${MAIN:0:7} (routine work in other files only); left running"; continue; fi
       case " ${STALE[*]:-} " in *" $BR "*) continue ;; esac
       echo "gate $GRUN: ${HEAD:0:7} on $BR went stale during its checks (main is now ${MAIN:0:7}); cancelling that gate"
       gh run cancel "$GRUN" -R "$REPO" || echo "gate $GRUN could not be cancelled (it may have just finished)"
