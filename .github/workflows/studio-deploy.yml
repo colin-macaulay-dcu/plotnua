@@ -174,7 +174,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/trusted"
           git fetch -q origin main 2>/dev/null || true   # the full-history checkout already holds origin/main
-          git archive origin/main atlas-tools/release/risk-classify.py atlas-tools/release/auto-policy.json atlas-tools/release/studio/migration-check.py atlas-tools/release/studio/cf-token-scope.py | tar -x -C "$RUNNER_TEMP/trusted"
+          git archive origin/main atlas-tools/release/risk-classify.py atlas-tools/release/auto-policy.json atlas-tools/release/retired_addresses.py atlas-tools/release/studio/migration-check.py atlas-tools/release/studio/correction.py atlas-tools/release/studio/cf-token-scope.py | tar -x -C "$RUNNER_TEMP/trusted"
           LIVE="${STUDIO_LIVE_COMMIT:-$(git show origin/main:atlas-tools/release/studio/guard.sh | sed -n 's/^BASELINE=\([0-9a-f]\{40\}\).*/\1/p')}"
           if [ "$DRY" = true ] && git diff --quiet "$LIVE" "$COMMIT" -- $(echo "$STUDIO_SCOPE" | tr ',' ' '); then
             echo "dry run, no Studio change since the live release: nothing can be deployed"; exit 0; fi
