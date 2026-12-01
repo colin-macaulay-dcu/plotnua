@@ -129,6 +129,19 @@ jobs:
           OPEN=$(gh run list -R "$R" --workflow studio-deploy.yml --limit 20 --json displayTitle,status,conclusion \
                  --jq "[.[] | select(.displayTitle == \"Studio deploy $MAIN\") | select(.status != \"completed\" or .conclusion == \"success\")] | length")
           [ "$OPEN" = 0 ] || { echo "- A deployment of \`${MAIN:0:7}\` is already running, waiting or done" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # OBSOLETE DEPLOYMENTS WAITING FOR APPROVAL (founder instruction, 1 Dec 2026). One Studio deploy run holds the deploy
+          # queue at a time, and a run WAITING for an approval holds it too: on 30 Nov an obsolete run waited overnight and
+          # every newer deployment behind it was dropped. A run is withdrawn here only when (a) it is waiting for approval
+          # (nothing executing, nothing sent to Cloudflare) and (b) main contains its commit, so the deployment started
+          # below carries every one of its changes. A run in progress is never touched. No approval is bypassed: main's
+          # classifier routes the new deployment, and anything material in it waits for the founder again.
+          gh run list -R "$R" --workflow studio-deploy.yml --limit 30 --json databaseId,displayTitle,status \
+            --jq '.[] | select(.status == "waiting") | "\(.databaseId) \(.displayTitle)"' | while read -r ID _ _ C _; do
+            [[ "$C" =~ ^[0-9a-f]{40}$ ]] || continue
+            git merge-base --is-ancestor "$C" "$MAIN" 2>/dev/null || { echo "waiting run $ID (${C:0:7}) is not contained in main: left waiting"; continue; }
+            gh api -X POST "repos/$R/actions/runs/$ID/force-cancel" > /dev/null \
+              && echo "- Withdrew obsolete Studio deploy run $ID (\`${C:0:7}\`, waiting for approval): main \`${MAIN:0:7}\` contains it and is deployed instead" >> "$GITHUB_STEP_SUMMARY"
+          done
           SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           gh workflow run studio-deploy.yml -R "$R" --ref main -f commit="$MAIN" -f dry_run=false
           if [ "$CLASS" != routine ]; then
