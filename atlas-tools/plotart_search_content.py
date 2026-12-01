@@ -290,7 +290,7 @@ def collection_card(pkg, w, n, refine=False):
             '<p class="pa-coll-price">%s</p>%s</div></li>') % (
         E(url), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(im["alt"]),
         ' fetchpriority="high"' if n == 1 else ("" if eager else ' loading="lazy"'),
-        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)), credit)
+        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_text(w)), E(P.price_line(w)), credit)
 
 
 def collection_data(rows, path="artworks/index.html"):
@@ -497,7 +497,7 @@ def content(path, packages):
                      '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s</p></li>' % (
                          E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(im["alt"]),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
-                         E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w))))
+                         E(w["medium"]), E(P.size_text(w)), E(P.price_line(w))))
     n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
     return ('<p><strong>%s by %s</strong>, available on PlotArt.</p>'
             '<p>Every available abstract work published on PlotArt, by artists based or working in Ireland, one artist at a time. '

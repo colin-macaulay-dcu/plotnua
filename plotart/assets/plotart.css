@@ -764,7 +764,8 @@ body.pa .pa-vgc-pos > a:focus-visible{ outline-offset:-3px; border-radius:0; }
   .pa-ag-work{ grid-row:span 2; display:grid; grid-template-rows:subgrid; padding-bottom:clamp(18px, 2.2vw, 34px); }
   .pa-ag-tile{ grid-row:span 2; display:grid; grid-template-rows:subgrid; row-gap:0; }
   .pa-ag-art{ aspect-ratio:1; }
-  .pa-ag-cap{ align-content:start; }
+  .pa-ag-cap{ align-content:start; grid-template-rows:auto auto 1fr; }
+  .pa-ag-status{ align-self:end; }   /* cm/in (1 Dec 2026): prices share a line across a row when a size wraps; card size unchanged */
 }}
 .pa-ag-title{ font-family:var(--serif); font-size:24px; line-height:1.15; color:var(--ivory); }
 .pa-ag-sub{ font-size:13.5px; color:var(--mute); line-height:1.45; }

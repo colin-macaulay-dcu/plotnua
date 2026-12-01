@@ -2,6 +2,7 @@
 packages (see plotart_gallery.py). Public fields only; the whole artwork image is always shown
 (object-fit: contain), never cropped."""
 import html
+from decimal import Decimal, ROUND_DOWN
 import json
 import os
 import re
@@ -77,12 +78,58 @@ def price_line(w):
     return STATUS[a]
 
 
+# Centimetres and inches (founder approval 1 Dec 2026). Centimetres stay first and are the default everywhere; inches are
+# an added convenience. ONE rounding rule for every page, the Studio preview (render.js) and the size calculator
+# (plotart-wall-size.js), done in whole numbers so Python and JavaScript cannot differ:
+#   the centimetre figure, read as the decimal it is written as (its shortest form: "120.55", never 120.5499999...), is
+#   taken in millionths of a centimetre; inches = cm / 2.54, rounded ONCE, half up, to tenths of an inch.
+# Native rounding is never used: Python's round() rounds half to even, and "%.1f" / toFixed(1) round the binary value.
+# Exact midpoints exist (0.127 cm is exactly 0.05 in) and round up. atlas-tools/prove-plotart-cm-in.cjs proves the three
+# copies give identical text.
+MICRO = 10 ** 6
+
+
+def cm_millionths(v):
+    """A size as whole millionths of a centimetre, from its shortest decimal form (digits past the sixth are dropped:
+    no exact inch midpoint has more than three decimals, so this can never move a result across one)."""
+    d = Decimal(repr(float(v)))
+    if d < 0 or d >= 4 * MICRO:
+        raise ValueError("size out of range")
+    return int((d * MICRO).to_integral_value(rounding=ROUND_DOWN))
+
+
+def _div_half_up(a, b):
+    """a / b rounded half up, for whole numbers a >= 0, b > 0."""
+    return (2 * a + b) // (2 * b)
+
+
+def inch_tenths(v):
+    """Centimetres to whole tenths of an inch, half up: tenths = cm / 0.254 = millionths x 1000 / 254,000,000."""
+    return _div_half_up(cm_millionths(v) * 1000, 254 * MICRO)
+
+
+def inch_text(v):
+    t = inch_tenths(v)
+    return "%d.%d" % (t // 10, t % 10)
+
+
 def size_line(w):
     dims = [w["h_cm"], w["w_cm"]] + ([w["d_cm"]] if w.get("d_cm") else [])
     f = lambda v: ("%g" % v)
     cm = " × ".join(f(v) for v in dims) + " cm"
-    inch = " × ".join("%.1f" % (v / 2.54) for v in dims) + " in"
+    inch = " × ".join(inch_text(v) for v in dims) + " in"
     return cm, inch
+
+
+NBSP = "\u00a0"
+
+
+def size_text(w):
+    """The size shown to people: "100 × 70 cm (39.4 × 27.6 in)". Search metadata keeps centimetres only (size_line()[0]).
+    Each group is held together with no-break spaces, so a narrow card breaks only between the centimetres and the
+    inches, never inside a measurement ("… 9.8" / "in)")."""
+    cm, inch = size_line(w)
+    return "%s (%s)" % (cm.replace(" ", NBSP), inch.replace(" ", NBSP))
 
 
 def srcset(img, prefix):
@@ -291,7 +338,7 @@ def work_tile(pkg, w, sizes, track="artist_artwork"):
             '<span class="pa-ag-cap"><span class="pa-ag-title">%s</span><span class="pa-ag-sub">%s</span>'
             '<span class="pa-ag-status">%s</span></span></a></li>' % (
                 cls, E(w["slug"]), track, E(d["file"]), E(srcset(im, "img/")), sizes, d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)),
-                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_line(w)[0]) if x)),
+                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_text(w)) if x)),
                 E(price_line(w))))
 
 
@@ -589,11 +636,10 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
     imgs = w["images"]
     im = imgs[0]
     d = pick(im, 2000)
-    cm, inch = size_line(w)
     rows = [("Medium", w["medium"])]
     if w.get("materials"):
         rows.append(("Materials", w["materials"]))
-    rows.append(("Size", "%s (%s)" % (cm, inch)))
+    rows.append(("Size", size_text(w)))
     if w.get("year"):
         rows.append(("Year", str(w["year"])))
     dl = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (E(k), E(v)) for k, v in rows)
