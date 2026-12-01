@@ -151,3 +151,30 @@ Routine changes release without any founder approval; everything else waits exac
 - **Studio:** `studio-auto-release.yml` runs after every successful "Release to production". It applies new additive migrations through `studio-d1-migration.yml` (two verified backups first; studio-database-auto), never a non-additive one, then starts `studio-deploy.yml`, which routes itself: routine → `studio-production-auto` (token scope verified by `studio/cf-token-scope.py`, gallery order saved and compared in release-automation, automatic Worker rollback on failure); material → `studio-production.` (founder approval).
 - **Proofs:** `prove-risk-classify.py` (every candidate kind), `prove-governance-workflows.py` (no bypass route), `studio/prove-cf-token-scope.py`, plus the existing approval, Atlas and promote proofs, all run by `prove-release-promote.sh`.
 - **Founder-only settings:** the `studio-production-auto` environment (main only, no reviewer, a Workers-Scripts-only token and the four identifiers), and the main ruleset's "Restrict updates" (bypass: the PlotNua Release App; repository admins for pull requests only).
+
+## Verified data corrections and retired artist addresses (founder approval 30 Nov 2026)
+
+An artist-requested public address change needs no approval when it is prepared with
+`python3 atlas-tools/plotart-artist-address.py <old> <new> <artist id> "<name>" "<reason>"` and released normally:
+
+1. **Website release (routine).** The trusted classifier accepts `worker/plotart-site/redirects.json` only as an
+   append-only change (or a chain collapse for the same artist) judged by `release/retired_addresses.py` (main's copy):
+   no loops, chains, collisions, URLs or reissued addresses; the old address holds exactly its generated redirect pages;
+   the destination is that artist's own published gallery (permission reference), and was theirs on main; and every new
+   entry comes with its paired correction migration. Any other change under `worker/plotart-site/` stays material.
+2. **plotart.ie** redeploys automatically and answers the old address with a 301 (one hop). plotnua.ie (GitHub Pages)
+   serves the redirect pages; after the cutover its Worker sends old addresses to plotart.ie in one hop.
+3. **Studio correction (routine).** `studio-auto-release.yml` starts the correction migration, which
+   `release/studio/migration-check.py` classes `correction` only if it is exactly what `release/studio/correction.py`
+   renders for an allowlisted field (`auto-policy.json` `data_corrections`: `artists.slug` only) and matches its redirect
+   entry. It runs in `studio-database-auto`: read-only preflight → two verified backups → row-level snapshot → ONE D1
+   batch (a transaction) whose SQL rechecks the expected previous value and uniqueness at the moment of the write →
+   only declared tables changed, gallery order identical → record-by-record verification.
+4. **Partial failure.** If the correction fails after the website release, publishing stays correct (the content
+   pipeline maps the retired address) and the scheduled Studio automatic release retries it, at most 3 attempts in
+   all, then opens one ops-alert issue. A re-run of the same correction is a no-op, or completes a missing audit row.
+
+Never automatic: a reverse correction (it would reissue a retired address and remove its redirect), any other field,
+any other migration that is not additive, a restore from backup, and any change to the rules above (all protected).
+Proofs: `release/studio/prove-data-correction.py`, `prove-plotart-redirects.py`, launch check L25, plotart-site
+`prove-site.mjs` section R.

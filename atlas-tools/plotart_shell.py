@@ -153,7 +153,8 @@ def gallery_tabs(R, current):
 # applies exactly the same markup to hand-built and already-published pages, and the launch guard (L24) refuses any PlotArt
 # page whose header or footer differs from std_header()/std_footer(). No other navigation is added: no Galleries menu,
 # no gallery tabs, no pills; Mobile Gallery (View art at home), Services, guides and the Studio are footer links.
-NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being"}
+NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being",
+                    "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being"}
 NAV_COMMERCIAL = (("lg", "living-gallery.html", "Host Art", "nav_living_gallery"),
                   ("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"))
 PLOTNUA_PILL = ('<a class="pa-pill pa-pill--out" href="%sindex.html" data-pa-track="cross_plotnua_home"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap">'

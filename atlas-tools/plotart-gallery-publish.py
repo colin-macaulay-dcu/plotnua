@@ -110,10 +110,23 @@ def write_gallery(pkg, img_src):
     # a published gallery with no works on show and no portrait has no images at all (founder decision 1 Nov 2026)
     for f in (sorted(os.listdir(img_src)) if os.path.isdir(img_src) else []):
         shutil.copyfile(os.path.join(img_src, f), os.path.join(d, "img", f))
-    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET):
+    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
         open(os.path.join(ROOT, "plotart", path), "w", encoding="utf-8").write(doc)
     public = {k: pkg[k] for k in ("schema", "artist", "works", "publication", "provenance_sources")}
     json.dump(public, open(os.path.join(d, "gallery.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+
+
+def refresh_artist_navigation():
+    """Re-render artist and artwork pages after gallery membership/curation changes, so their one active gallery link
+    follows the published gallery records. Images and public package data are untouched."""
+    changed = []
+    for pkg in published():
+        for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
+            target = os.path.join(ROOT, "plotart", path)
+            if open(target, encoding="utf-8").read() != doc:
+                open(target, "w", encoding="utf-8").write(doc)
+                changed.append(path)
+    return changed
 
 
 def layout():
@@ -409,6 +422,47 @@ def test_accounts_consistent():
                         "atlas-tools/release/plotart-test-artists.json (id and gallery address) first" % ", ".join(a.get("id", "?") for a in missing))
 
 
+def instant_boundary_corrected():
+    """True once the content boundary carries the 30 Nov 2026 instant check (data-level, prices shown again)."""
+    try:
+        return "INSTANT_CHECK = 2" in open(os.path.join(HERE, "release", "plotart-content-boundary.py"), encoding="utf-8").read()
+    except OSError:
+        return False
+
+
+def recover():
+    """Publication recovery (30 Nov 2026), before the queue is read. (a) A publication left 'exporting' by an interrupted
+    run is reported as it really is on main: live (this exact version is in the artist's gallery.json, or a removed gallery
+    is gone) or not live (the Studio sends it again, at most twice, then shows it to the founder as failed). (b) Automatic
+    updates refused by the instant boundary before its fix are sent once more through the corrected boundary, which still
+    refuses anything beyond availability, removal or order. Nothing here approves or publishes by itself."""
+    try:
+        r = call("GET", "/api/pipeline/recovery")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return          # a Studio without recovery: nothing to do
+        raise
+    for q in r.get("stalled", []):
+        slug = RD.canon(q.get("slug") or "")
+        live = False
+        if G.SLUG.match(slug or ""):
+            f = os.path.join(ART, slug, "gallery.json")
+            if q.get("kind") == "remove":
+                live = not os.path.exists(f)
+            elif os.path.exists(f):
+                live = (json.load(open(f, encoding="utf-8")).get("publication") or {}).get("version") == "v%d" % q["version"]
+        head = git("rev-parse", "--short=12", "HEAD")
+        res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": live, "detail": ("live on main %s; result recorded by recovery" % head) if live else "not on main %s" % head})
+        print("PLOTART CONTENT · %s v%d · stalled publication · %s" % (q["artist_id"], q["version"], res.get("status")), flush=True)
+    if instant_boundary_corrected():
+        for q in r.get("refused_instant", []):
+            try:
+                call("POST", "/api/pipeline/requeue/" + q["id"], {})
+                print("PLOTART CONTENT · %s v%d · automatic update refused before the boundary fix · sent once more" % (q["artist_id"], q["version"]), flush=True)
+            except urllib.error.HTTPError as e:
+                print("PLOTART CONTENT · %s v%d · not sent again (%s)" % (q["artist_id"], q["version"], e.code), flush=True)
+
+
 def main():
     if git("status", "--porcelain"):
         sys.exit("REFUSED: the checkout is not clean")
@@ -418,6 +472,10 @@ def main():
         sys.exit("REFUSED: %s" % e)
     global ARRANGEMENT
     ARRANGEMENT = arrangement()
+    try:
+        recover()           # never blocks publishing: a recovery problem is reported and the queue runs as before
+    except Exception as e:  # noqa: BLE001
+        print("PLOTART CONTENT · recovery skipped (%s: %s)" % (type(e).__name__, str(e)[:300]), flush=True)
     items = call("GET", "/api/pipeline/queue")["items"]
     failed = 0
     for q in items:
@@ -489,6 +547,7 @@ def publish_item(q, final=True):
             C.refresh(ROOT, published())
             regrid()                            # the founder's arrangement: opening row and Explore the Gallery, published work only
             regrid_open_galleries()             # Spaces and Being, once open: the same, from their own arrangement and members
+            refresh_artist_navigation()         # active gallery link follows those published membership/curation records
             home_from_opening()                 # design standard (29 Nov 2026): the homepage Contemporary panel is the opening's first work
             OPP.refresh(ROOT, published())     # the opportunity lists (only published artists, only what they chose to show), with the same representative artworks
     except Exception as e:                       # noqa: BLE001 - any failure refuses this item, never a half-publish
@@ -545,6 +604,7 @@ def curation_sync(final=True):
         regrid()
         news = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in NEW_PAGES.values()}
         regrid_open_galleries()            # Spaces and Being, once open (Phase E, 29 Nov 2026)
+        refresh_artist_navigation()        # the same curation change updates artist/artwork navigation
         home_from_opening()                # the homepage gallery panels follow each published opening (29 Nov 2026)
         OPP.refresh(ROOT, published())     # the representative artworks mirror to Living Gallery, Art for Hire and the lists
         if status:

@@ -5,7 +5,7 @@ SQL writes to is in the declared list. Writing to `artists` therefore always nee
 Triggers, ATTACH and PRAGMA writes are refused outright. Prints the file and the declaration for the reviewer.
   python3 migration-check.py <sql file> <sha256> "<tables, comma-separated, or none>" "<description>"
 """
-import hashlib, re, sys
+import hashlib, json, re, sys
 path, want_sha, tables_in, desc = sys.argv[1:5]
 def refuse(msg): print("REFUSED: " + msg); sys.exit(1)
 data = open(path, "rb").read()
@@ -98,6 +98,33 @@ if (targets - {"(index)"}) - created or created & existing:
     additive = False                                 # touches, re-creates or indexes an EXISTING table: not additive
 if guards:
     additive = False                                 # any trigger at all: never automatic, always the founder's approval (6 Nov 2026)
-print("- Class: %s" % ("ADDITIVE (new tables and indexes only)" if additive else "DESTRUCTIVE or changes existing tables"))
+# Verified data correction (founder approval 30 Nov 2026): exactly the form release/studio/correction.py renders, for an
+# allowlisted field (auto-policy.json "data_corrections": initially artists.slug only), writing exactly that table and
+# audit, both declared; a slug correction must match its retired-address entry (old -> new, same artist) in
+# worker/plotart-site/redirects.json, and may never set an address that is itself retired (so no 'reverse' passes).
+# Everything else that is not additive stays DESTRUCTIVE and waits for the founder.
+correction = None
+if not additive and not guards:
+    import importlib.util as _iu
+    def _load(name, f):
+        sp = _iu.spec_from_file_location(name, f); mod = _iu.module_from_spec(sp); sp.loader.exec_module(mod); return mod
+    _here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        CORR = _load("correction", os.path.join(_here, "correction.py"))
+        RA = _load("retired_addresses", os.path.join(_here, "..", "retired_addresses.py"))
+        _c = CORR.parse(data.decode("utf-8"), path)
+        if _c and targets == {_c["table"], "audit"} and declared == {_c["table"], "audit"}:
+            _rp = os.path.join(_wdir, "..", "plotart-site", "redirects.json")
+            _ents = RA.parse(open(_rp, encoding="utf-8").read()) if os.path.exists(_rp) else []
+            if CORR.paired(_c, _ents):
+                correction = _c
+    except Exception:                                # any doubt: not a correction (fail closed)
+        correction = None
+cls = "additive" if additive else "correction" if correction else "destructive"
+print("- Class: %s" % {"additive": "ADDITIVE (new tables and indexes only)",
+                        "correction": "CORRECTION (one allowlisted field of one record, with its audit row)",
+                        "destructive": "DESTRUCTIVE or changes existing tables"}[cls])
 print("MIGRATION CHECK OK")
-print("MIGRATION CLASS: %s" % ("additive" if additive else "destructive"))
+print("MIGRATION CLASS: %s" % cls)
+if correction:
+    print("CORRECTION: " + json.dumps(correction))

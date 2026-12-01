@@ -2,6 +2,9 @@
 # PROVE · refresh-stale-candidates.sh against a local bare repository and a stand-in `gh` (nothing touches GitHub).
 #   bash atlas-tools/release/prove-release-freshness.sh
 set -uo pipefail
+# These scenarios prove the cancel/refresh path; an approval that can carry onto a moved main (routine work in other
+# files only, 1 Dec 2026) is proved by prove-approval-carry.sh. Here main's moves are classified as material.
+export CARRY_CLASSIFY_CMD="${CARRY_CLASSIFY_CMD:-echo CLASS: material}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 pass=0; fail=0; ok() { if eval "$2"; then echo "  PASS  $1"; pass=$((pass+1)); else echo "  FAIL  $1"; fail=$((fail+1)); fi; }
 echo "PROVE · release candidate freshness"
@@ -27,7 +30,7 @@ esac
 EOF
 chmod +x "$T/bin/gh"; touch "$T/alerts.log"
 # as in GitHub Actions: the refresher pushes through push-release-branch.sh with an App token (here a dummy, to the local remote)
-run() { PATH="$T/bin:$PATH" GITHUB_ACTIONS=true GITHUB_REPOSITORY=o/r GITHUB_OUTPUT="$T/ghout" RELEASE_PUSH_TOKEN=test-token RELEASE_PUSH_REMOTE="$T/origin.git" bash "$HERE/refresh-stale-candidates.sh" "$@"; }
+run() { QUIET_SECONDS=0 PATH="$T/bin:$PATH" GITHUB_ACTIONS=true GITHUB_REPOSITORY=o/r GITHUB_OUTPUT="$T/ghout" RELEASE_PUSH_TOKEN=test-token RELEASE_PUSH_REMOTE="$T/origin.git" bash "$HERE/refresh-stale-candidates.sh" "$@"; }
 run --cancel > "$T/out1" 2>&1; rc1=$?
 STALE=$(sed -n 's/^stale=//p' "$T/ghout")
 ok "cancel: completes" '[ $rc1 = 0 ]'

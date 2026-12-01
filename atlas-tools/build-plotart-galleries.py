@@ -48,27 +48,23 @@ FOUNDER_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt."
 
 # The final curatorial identity (agreed by the founder, 25 Nov 2026). "title" is the functional name (no full stop); headings
 # add the full stop. "text" is the tagline (homepage entrance and gallery page); "intro" is the curatorial introduction on the
-# gallery page. All three are the founder's exact wording. Photography belongs in whichever gallery suits the work's artistic
+# gallery page. Photography belongs in whichever gallery suits the work's artistic
 # intention and subject: there is no separate photography gallery.
 GALLERY = {
     # Contemporary has no curatorial introduction (founder refinement 26 Nov 2026, Report 35): the heading and tagline only,
-    # so the artwork begins closer to the tagline. Spaces and Being keep theirs.
+    # so the artwork begins closer to the tagline. Spaces and Being now do the same (founder refinement 1 Dec 2026).
     "contemporary": {"title": "Contemporary", "text": "Abstraction, expression and experimentation.", "intro": None},
     "spaces": {"title": "Spaces", "text": "The spaces we inhabit, encounter and imagine.",
-               "intro": "Exploring our relationship with the world around us, from natural landscapes and coastlines to urban environments, "
-                        "architecture, interiors and imagined places.",
-               "desc": "Spaces at PlotArt, in preparation: original Irish art exploring our relationship with the world around us, from natural "
-                       "landscapes and coastlines to urban environments, architecture, interiors and imagined places.",
+               "intro": None,
+               "desc": "Spaces at PlotArt: original Irish art exploring the spaces we inhabit, encounter and imagine.",
                "artists": "PlotArt welcomes expressions of interest from artists whose work explores the world around us: natural landscapes and "
                           "coastlines, urban environments, architecture, interiors and imagined places, in any medium, photography included.",
                "icon": '<svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="158" height="98" rx="2"/><circle cx="128" cy="24" r="8"/><path d="M1 72 C26 60 42 62 58 68"/><path d="M58 99 V52 H84 V99"/><path d="M84 99 V36 L98 26 L112 36 V99"/><path d="M66 62 H76 M66 74 H76 M92 46 H104 M92 60 H104 M92 74 H104"/><path d="M112 74 C126 68 140 70 159 66"/></svg>'},
     # portraiture, figurative art and imaginative interpretations of being: deliberately not limited to conventional portraits,
     # and (founder direction) not promoting animal or wildlife art at this stage
     "being": {"title": "Being", "text": "Life, identity, emotion and existence.",
-              "intro": "Exploring what it means to exist through portraiture, figurative art, identity, relationships, emotion and "
-                       "interpretations of life.",
-              "desc": "Being at PlotArt, in preparation: original Irish art exploring what it means to exist through portraiture, figurative "
-                      "art, identity, relationships, emotion and interpretations of life.",
+              "intro": None,
+              "desc": "Being at PlotArt, in preparation: original Irish art exploring life, identity, emotion and existence.",
               "artists": "PlotArt welcomes expressions of interest from artists whose work explores what it means to exist: portraiture, "
                          "figurative art, identity, relationships, emotion and interpretations of life, in any medium, photography included.",
               "icon": '<svg viewBox="0 0 100 124" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="98" height="122" rx="2"/><ellipse cx="50" cy="50" rx="17" ry="21"/><path d="M18 123 C20 96 34 84 50 84 S80 96 82 123"/></svg>'},
@@ -217,7 +213,7 @@ def open_page(key, root):
             '</div></section>\n\n%s\n\n<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">\n  %s\n</div></section>\n'
             ) % (title_block(key, "ghH"), key, feat, vg)
     title = "%s | Original Irish Art | PlotArt" % g["title"]
-    desc = "%s at PlotArt: original Irish art. %s %s" % (g["title"], g["text"], g["intro"])
+    desc = g.get("desc") or "%s at PlotArt: original Irish art. %s" % (g["title"], g["text"])
     _p, doc = S.artist_page(path, title, desc, body, current=key, fine=OPEN_FINE,
                             styles=("../assets/plotart-galleries.css", "../assets/plotart-featured.css"))
     return path, doc
