@@ -72,6 +72,18 @@ def main():
               "after that day unless a re-verified price is recorded." % (d, what, where))
     for d, what, where in passed[-20:]:
         print("  passed %s  %s" % (d, what))
+    # A comparable date rule that is a mandatory rights safeguard and stays exactly as it is: the release gate refuses an
+    # image-rights manifest older than 30 days (validate-image-rights.js --max-age-days 30), and only a person may
+    # re-attest the rights records. It is reported a week ahead so it never stops releases by surprise.
+    man = ROOT / "image-rights-manifest.json"
+    if man.exists():
+        gen = dt.date.fromisoformat(str(json.loads(man.read_text(encoding="utf-8")).get("generated"))[:10])
+        due = gen + dt.timedelta(days=30)
+        print("IMAGE RIGHTS MANIFEST · generated %s · the gate refuses it after %s" % (gen, due))
+        if t >= due - dt.timedelta(days=7):
+            print("MANIFEST-DUE %s" % due)
+            print("::warning title=Image-rights manifest due %s::Re-attest the rights records and regenerate image-rights-manifest.json "
+                  "(.github/scripts/generate_image_rights_manifest.py) before %s, or every release is refused from then." % (due, due))
     if "--apply" in sys.argv:
         env = dict(os.environ, PLOTNUA_PRICE_AS_OF=t.isoformat())
         for cmd in (["python3", "atlas-tools/build-maker-explorer.py", "--apply"], ["python3", "atlas-tools/build-search-index.py"]):

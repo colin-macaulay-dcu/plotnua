@@ -69,6 +69,7 @@ jobs:
           DAY=$(python3 atlas-tools/price_as_of.py)
           echo "PLOTNUA_PRICE_AS_OF=$DAY" >> "$GITHUB_ENV"
           python3 atlas-tools/price-expiry.py
+          python3 atlas-tools/prove-price-expiry.py
 
       - name: Prove PlotArt public search settings and bounded sitemap updates
         run: |

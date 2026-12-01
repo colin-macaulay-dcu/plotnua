@@ -42,7 +42,19 @@ jobs:
           python-version: '3.12'
 
       - name: Warn ahead of expiry, then rebuild the price regions as of today
-        run: python3 atlas-tools/price-expiry.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python3 atlas-tools/price-expiry.py --apply | tee "$RUNNER_TEMP/expiry.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The image-rights manifest's 30-day freshness rule is a mandatory rights safeguard and is unchanged. Re-attesting
+      # rights is a person's task, so this is the one case that contacts the founder: one alert, a week ahead.
+      - name: Alert a week before the image-rights manifest would stop releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DUE=$(sed -n 's/^MANIFEST-DUE //p' "$RUNNER_TEMP/expiry.txt")
+          [ -z "$DUE" ] || bash atlas-tools/release/ops-alert.sh "Image-rights manifest due $DUE" \
+            "image-rights-manifest.json reaches the gate's 30-day limit on $DUE. Re-attest the rights records and regenerate it before then (.github/scripts/generate_image_rights_manifest.py), or every release is refused from that day. Nothing else is needed."
 
       - name: Release push token (PlotNua Release App)
         id: app
