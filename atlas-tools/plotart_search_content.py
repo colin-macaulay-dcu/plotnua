@@ -565,8 +565,16 @@ def _artworks(f):
         (", at %s" % P.euro(f["low"]) if f["low"] is not None else "")
     # SEO Phase 2 (1 Dec 2026): purchasing routes stated accurately - most works are bought by enquiry through PlotArt,
     # some through the artist's own arrangements or online checkout where offered - so no single route is implied.
-    return "%d original %s by %s, for sale in Ireland%s. Every work shows its size, price and how to buy." % (
-        f["works"], series(f["kinds"] or ["works"]), plural(f["artists"], "artist", "artists"), span)
+    # A6 (1 Dec 2026): at most 160 characters. The approved sentence is kept whenever it fits; with a long medium list
+    # the closing sentence is shortened, then the price span dropped, never the counts.
+    head = "%d original %s by %s, for sale in Ireland" % (f["works"], series(f["kinds"] or ["works"]), plural(f["artists"], "artist", "artists"))
+    options = (head + span + ". Every work shows its size, price and how to buy.",
+               head + span + ". Each shows its size, price and how to buy.",
+               head + ". Every work shows its size, price and how to buy.")
+    for o in options:
+        if len(o) <= 160:
+            return o
+    return options[-1]
 
 
 def _large(f):
