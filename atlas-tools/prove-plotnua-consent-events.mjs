@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 
 const base = process.argv[2];
 let pass = 0, fail = 0;
-const ok = (c, m) => { if (c) { pass++; console.log('ok   ' + m); } else { fail++; console.log('FAIL ' + m); } };
+const ok = (c, m) => { if (c) { pass++; console.log('ok   ' + m); } else { fail++; console.error('FAIL ' + m); } };
 const browser = await chromium.launch();
 
 async function session(choice) {
@@ -45,7 +45,13 @@ const CASES = [
     await t.locator('#cf-email').fill('test@example.com');
     await t.locator('#cf-message').fill('Mock contact enquiry');
     await t.locator('#cf-consent').check();
-    await t.locator('#contactForm').evaluate(form => form.requestSubmit(form.querySelector('#cf-submit')));
+    await t.locator('#cf-reason').selectOption({ label: 'General enquiry' });
+    const form = t.locator('#contactForm');
+    const invalid = await form.evaluate(element => Array.from(
+      element.querySelectorAll(':invalid'), field => field.id || field.name
+    ));
+    if (invalid.length) throw new Error('Invalid contact form fields: ' + invalid.join(', '));
+    await form.evaluate(element => element.requestSubmit(element.querySelector('#cf-submit')));
     await t.locator('html[data-contact-proof="submitted"]').waitFor({ state: 'attached', timeout: 5000 });
   }],
   ['hidden_cars_brief_open', '/disc022-hidden-cars-check.html', t => t.evaluate(() => document.getElementById('hcBriefOpen').click())],
