@@ -21,6 +21,7 @@ with the production renderer) in a throwaway worktree and checks, on real git co
   R7  a new artwork (page, images, package entry)                                                       -> REFUSED
   R8  a county newly shown (not a withdrawal)                                                           -> REFUSED
   R9  the I2 change made by the boundary as it was before this fix                                       -> REFUSED (the bug)
+  R10 the artist's name changed in the word-kept profile heading (1 Dec 2026)                           -> REFUSED
 """
 import copy, importlib.util, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -154,6 +155,20 @@ try:
 finally:
     run("git", "worktree", "remove", "--force", str(wt), cwd=ROOT, check_rc=False)
     shutil.rmtree(tmp, ignore_errors=True)
+
+# R10: the profile heading keeps each word of the name together (<h1 style=...><span ...>, 1 Dec 2026); the boundary must
+# still see the name, so a changed name is not an instant change.
+_bs = importlib.util.spec_from_file_location("boundary", str(ROOT / "atlas-tools" / "release" / "plotart-content-boundary.py"))
+_b = importlib.util.module_from_spec(_bs)
+_argv, sys.argv = sys.argv, [sys.argv[0]]
+try:
+    _bs.loader.exec_module(_b)
+except SystemExit:
+    pass
+sys.argv = _argv
+_h = lambda n: '<h1 style="--pa-name-ch:5"><span class="pa-ag-nw">%s</span></h1>' % n
+check("R10 a changed artist name in the profile heading -> REFUSED", hasattr(_b, "instant_ok") and _b.instant_ok(_h("Ronan").encode(), _h("Rowan").encode()) is False
+      and _b.instant_ok(_h("Ronan").encode(), _h("Ronan").encode()) is True)
 
 print("INSTANT BOUNDARY · %s — %d/%d" % ("OK" if all(results) else "FAIL", sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
