@@ -80,6 +80,7 @@ jobs:
           python3 atlas-tools/prove-plotart-large-artworks.py
           python3 atlas-tools/prove-plotart-wall-size.py
           node atlas-tools/prove-plotart-wall-size.cjs
+          node atlas-tools/prove-plotart-cm-in.cjs
 
       - name: Set up Node
         uses: actions/setup-node@v4
