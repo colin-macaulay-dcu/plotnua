@@ -119,6 +119,8 @@
           (p[2] ? '<span class="mx-pt">' + esc(p[2]) + '</span>' : '') +
           (pp ? '<span class="mx-pp">' + esc(pp) + '</span>' : '') +
           (X.notes ? X.notes.map(function (n) { return '<span class="mx-pt mx-pnote">' + esc(n) + '</span>'; }).join('') : '') +
+          /* G15 (1 Dec 2026): a time-limited price note (an introductory offer) is shown only while its price is current */
+          (X.tnotes && !(X.fu && mxToday() > X.fu) ? X.tnotes.map(function (n) { return '<span class="mx-pt mx-pnote">' + esc(n) + '</span>'; }).join('') : '') +
           (X.img ? images(X.img) : '') +
           (X.href ? '<a class="mx-ext" href="' + esc(X.href) + '" target="_blank" rel="noopener noreferrer">See it on ' +
             esc(X.site) + '<span class="mx-sr"> (the maker&rsquo;s own page, opens in a new tab)</span>&nbsp;&rarr;</a>' : '') +
