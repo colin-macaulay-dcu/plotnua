@@ -24,7 +24,21 @@ const CASES = [
   ['supplier_outbound_click', '/suppliers/nook-prefab.html', t => t.evaluate(() => { const a = document.createElement('a'); a.href = 'https://nookprefab.com/'; a.textContent = 'x'; document.body.append(a); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
   ['email_click', '/contact.html', t => t.evaluate(() => { const a = document.querySelector('a[href^="mailto:"]'); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
   ['whatsapp_click', '/', t => t.evaluate(() => { const a = document.querySelector('a[href^="https://wa.me"]'); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
-  ['generate_lead', '/thanks.html', async () => {}],
+  ['generate_lead', '/contact.html', async t => {
+    await t.route('https://formspree.io/f/**', route => route.fulfill({
+      json: { ok: true },
+      headers: { 'access-control-allow-origin': '*' },
+    }));
+    // A 204 keeps the contact page active so the test can inspect its analytics queue.
+    await t.route('**/thanks.html', route => route.fulfill({ status: 204 }));
+    await t.locator('#cf-name').fill('PlotNua test');
+    await t.locator('#cf-email').fill('test@example.com');
+    await t.locator('#cf-message').fill('Mock contact enquiry');
+    await t.locator('#cf-consent').check();
+    const response = t.waitForResponse(r => r.url().startsWith('https://formspree.io/f/') && r.request().method() === 'POST');
+    await t.locator('#cf-submit').click();
+    await response;
+  }],
   ['hidden_cars_brief_open', '/disc022-hidden-cars-check.html', t => t.evaluate(() => document.getElementById('hcBriefOpen').click())],
   ['garden_discovery_assessment_click', '/discovery-living-in-the-garden.html', t => t.evaluate(() => { const a = document.querySelector('a[href*="your-plot.html?discovery=garden-room"]'); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
 ];
