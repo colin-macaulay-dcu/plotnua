@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Proof: supplier price expiry (founder instruction, 1 Dec 2026). Runs in a throwaway worktree of HEAD.
 
-  E1  before the offer ends (29 Nov) the explorer shows the Clare figure, its introductory note as a time-limited
+  E1  before a (synthetic) offer ends the explorer shows the figure, its introductory note as a time-limited
       note, and its last day ("fu" 2026-11-30)
-  E2  after it ends (1 Dec) the build is NOT refused: the Clare shows "Price not currently verified", no note, no "fu"
+  E2  after it ends the build is NOT refused: the product shows "Price not currently verified", no note, no "fu"
   E3  far later (2027) the explorer still builds: no expired note can stop a build
   E4  the browser refuses the figure and the time-limited note after "fu" (maker-explorer.js)
-  E5  Search: before the end the Clare carries its figure and "fu"; after it, no figure and "ps": "nv", still indexed
+  E5  Search: before the end the product carries its figure and "fu"; after it, no figure and "ps": "nv", still indexed
   E6  price_as_of: a release that touches only PlotArt is judged as of the day price data last changed; a release that
       changes price data is judged as of its own day; a shallow history means today (strict)
   E7  the committed pages are current as of the price date the gate computes for HEAD
@@ -15,7 +15,7 @@ import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLARE = "recTBQcdOO0yoULqN"
+UNTIL, BEFORE, AFTER = "2030-06-30", "2030-06-29", "2030-07-01"   # a synthetic offer, so the proof never depends on live data
 res = []
 
 
@@ -31,9 +31,9 @@ def run(cmd, cwd, env=None, ok=True):
     return r
 
 
-def clare_row(wt):
+def row_of(wt, pid):
     s = (wt / "discovery-garden-retreat.html").read_text(encoding="utf-8")
-    k = s.find('["%s",' % CLARE)
+    k = s.find('["%s",' % pid)
     if k < 0:
         return None, {}
     row, _ = json.JSONDecoder().raw_decode(s[k:])
@@ -45,27 +45,35 @@ wt = tmp / "wt"
 run(["git", "worktree", "add", "--detach", str(wt), "HEAD"], ROOT)
 try:
     print("PROVE · supplier price expiry")
-    run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": "2026-11-29"})
-    price, nav = clare_row(wt)
-    check("E1 before the offer ends: figure, time-limited note and its last day", price == "€6,500 incl. VAT" and nav.get("fu") == "2026-11-30"
-          and nav.get("tnotes") and "Introductory price" in nav["tnotes"][0] and not any("Introductory" in n for n in nav.get("notes") or []), (price, nav.get("fu"), nav.get("tnotes")))
-    r = run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": "2026-12-01"}, ok=False)
-    price, nav = clare_row(wt)
+    # a wellness product that shows a verified euro figure today gets a synthetic time-limited offer (worktree only)
+    W = json.loads((wt / "wellness-universe-v1.json").read_text(encoding="utf-8"))
+    reg_p = wt / "atlas-tools" / "maker-product-notes.json"
+    reg = json.loads(reg_p.read_text(encoding="utf-8"))
+    pid = next(q["id"] for q in W["products"] if (q.get("qualification") or {}).get("state") == "ELIGIBLE"
+               and q.get("publicVisibility") == "PUBLISHABLE" and (q.get("price") or {}).get("state") == "VERIFIED_NUMERIC_PRICE"
+               and q["price"].get("currency") == "EUR" and q["id"] not in (reg.get("productNotes") or {}))
+    reg.setdefault("productNotes", {})[pid] = [{"text": "Introductory price until 29 June 2030", "validUntil": UNTIL, "evidence": "proof only"}]
+    reg_p.write_text(json.dumps(reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": BEFORE})
+    price, nav = row_of(wt, pid)
+    check("E1 before the offer ends: figure, time-limited note and its last day", price and "€" in price and nav.get("fu") == UNTIL
+          and nav.get("tnotes") == ["Introductory price until 29 June 2030"] and "Introductory price until 29 June 2030" not in (nav.get("notes") or []),
+          (pid, price, nav.get("fu"), nav.get("tnotes")))
+    r = run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": AFTER}, ok=False)
+    price, nav = row_of(wt, pid)
     check("E2 after it ends the build is not refused, and shows no figure, no note, no expiry", r.returncode == 0 and price == "Price not currently verified"
           and "fu" not in nav and "tnotes" not in nav, (r.returncode, r.stdout[-300:], price, nav))
-    r = run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": "2027-06-30"}, ok=False)
+    r = run(["python3", "atlas-tools/build-maker-explorer.py", "--apply"], wt, {"PLOTNUA_PRICE_AS_OF": "2031-06-30"}, ok=False)
     check("E3 a year later the explorer still builds (no expired price can stop a build)", r.returncode == 0, r.stdout[-300:] + r.stderr[-300:])
     js = (ROOT / "maker-explorer.js").read_text(encoding="utf-8")
     check("E4 the browser refuses the figure and the time-limited note after 'fu'",
           "X.fu && mxToday() > X.fu) ? 'Price not currently verified'" in js and "X.tnotes && !(X.fu && mxToday() > X.fu)" in js)
-    run(["git", "checkout", "-q", "--", "."], wt)
     recs = {}
-    for day in ("2026-11-29", "2026-12-01"):
+    for day in (BEFORE, AFTER):
         run(["python3", "atlas-tools/build-search-index.py"], wt, {"PLOTNUA_PRICE_AS_OF": day})
-        recs[day] = next(r for r in json.loads((wt / "search-index-v1.json").read_text(encoding="utf-8"))["records"] if r["id"] == "prod-" + CLARE)
+        recs[day] = next(r for r in json.loads((wt / "search-index-v1.json").read_text(encoding="utf-8"))["records"] if r["id"] == "prod-" + pid)
     check("E5 Search: figure and 'fu' before the end; no figure and 'Price not currently verified' after it, still indexed",
-          recs["2026-11-29"].get("price") == 6500 and recs["2026-11-29"].get("fu") == "2026-11-30"
-          and "price" not in recs["2026-12-01"] and recs["2026-12-01"].get("ps") == "nv", recs)
+          recs[BEFORE].get("price") and recs[BEFORE].get("fu") == UNTIL and "price" not in recs[AFTER] and recs[AFTER].get("ps") == "nv", recs)
     run(["git", "checkout", "-q", "--", "."], wt)
     # E6: price_as_of on a scratch history
     h = tmp / "hist"
