@@ -133,6 +133,11 @@ for f in pkgs:
             # renderer predates it (name_heading, name_words); the name's text is unchanged
             if not hasattr(M, "name_heading") and b.get(k) is not None:
                 b[k] = re.sub(r'<span class="pa-ag-nw">(.*?)</span>', r"\1", re.sub(r'<h1 style="--pa-name-ch:\d+">', "<h1>", b[k]))
+            # centimetres and inches (founder approval 1 Dec 2026): the size text only (inches added after the centimetres,
+            # each measurement held together with no-break spaces), only while main's renderer predates it (size_text)
+            if not hasattr(M, "size_text"):
+                a[k], b[k] = (re.sub(r" \(\d+\.\d(?: × \d+\.\d){1,2} in\)", "", x.replace("\u00a0", " ")) if x is not None else x
+                              for x in (a[k], b.get(k)))
             if a[k] == b.get(k) or (k == "index" and shows):
                 same += 1
             else:
