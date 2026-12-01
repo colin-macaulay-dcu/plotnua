@@ -2,6 +2,7 @@
 packages (see plotart_gallery.py). Public fields only; the whole artwork image is always shown
 (object-fit: contain), never cropped."""
 import html
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 import re
@@ -77,12 +78,43 @@ def price_line(w):
     return STATUS[a]
 
 
+# Centimetres and inches (founder approval 1 Dec 2026). Centimetres stay first and are the default everywhere; inches are
+# an added convenience. ONE rounding rule for every page, the Studio preview (render.js) and the size calculator
+# (plotart-wall-size.js), done in whole numbers so Python and JavaScript cannot differ:
+#   1. the centimetre figure, read as the decimal it is written as (its shortest form, "120.55"), is rounded half up to
+#      whole hundredths of a centimetre;
+#   2. inches = hundredths x 10 / 254, rounded half up to whole tenths of an inch.
+# Native rounding is never used: Python's round() rounds half to even, and "%.1f" / toFixed(1) / x*100 round the binary
+# value (1.005 * 100 = 100.49999...). atlas-tools/prove-plotart-cm-in.cjs proves the three copies give identical text.
+def cm_hundredths(v):
+    """A centimetre figure as whole hundredths of a centimetre, decimal half up ("1.005" -> 101, "0.125" -> 13)."""
+    d = Decimal(repr(float(v)))
+    if d < 0:
+        raise ValueError("negative size")
+    return int((d * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
+def inch_tenths(v):
+    """Centimetres to whole tenths of an inch, half up. With hundredths h: tenths = (10h + 127) // 254."""
+    return (10 * cm_hundredths(v) + 127) // 254
+
+
+def inch_text(v):
+    t = inch_tenths(v)
+    return "%d.%d" % (t // 10, t % 10)
+
+
 def size_line(w):
     dims = [w["h_cm"], w["w_cm"]] + ([w["d_cm"]] if w.get("d_cm") else [])
     f = lambda v: ("%g" % v)
     cm = " × ".join(f(v) for v in dims) + " cm"
-    inch = " × ".join("%.1f" % (v / 2.54) for v in dims) + " in"
+    inch = " × ".join(inch_text(v) for v in dims) + " in"
     return cm, inch
+
+
+def size_text(w):
+    """The size shown to people: "100 × 70 cm (39.4 × 27.6 in)". Search metadata keeps centimetres only (size_line()[0])."""
+    return "%s (%s)" % size_line(w)
 
 
 def srcset(img, prefix):
@@ -291,7 +323,7 @@ def work_tile(pkg, w, sizes, track="artist_artwork"):
             '<span class="pa-ag-cap"><span class="pa-ag-title">%s</span><span class="pa-ag-sub">%s</span>'
             '<span class="pa-ag-status">%s</span></span></a></li>' % (
                 cls, E(w["slug"]), track, E(d["file"]), E(srcset(im, "img/")), sizes, d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)),
-                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_line(w)[0]) if x)),
+                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_text(w)) if x)),
                 E(price_line(w))))
 
 
@@ -589,11 +621,10 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
     imgs = w["images"]
     im = imgs[0]
     d = pick(im, 2000)
-    cm, inch = size_line(w)
     rows = [("Medium", w["medium"])]
     if w.get("materials"):
         rows.append(("Materials", w["materials"]))
-    rows.append(("Size", "%s (%s)" % (cm, inch)))
+    rows.append(("Size", size_text(w)))
     if w.get("year"):
         rows.append(("Year", str(w["year"])))
     dl = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (E(k), E(v)) for k, v in rows)

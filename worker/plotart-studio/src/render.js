@@ -29,11 +29,27 @@ export function priceLine(w) {
   if (w.availability === 'available') return w.price_eur ? euro(w.price_eur) : 'Price on request';
   return STATUS[w.availability];
 }
+// Centimetres and inches (1 Dec 2026): the same whole-number rule as plotart_gallery_pages.py (cm_hundredths, inch_tenths)
+// and plotart-wall-size.js. The shortest decimal form of the figure (String(n), which is the same text as Python's repr)
+// is rounded half up to hundredths of a cm, then tenths of an inch = floor((10h + 127) / 254). No toFixed, no Math.round.
+export function cmHundredths(v) {
+  const n = Number(v);
+  if (!(n >= 0) || !Number.isFinite(n)) throw new Error('bad size');
+  const s = String(n);
+  if (/e/.test(s)) { if (n < 1) return 0; throw new Error('bad size'); }   // below 1e-6 cm, or absurdly large
+  const [i, f = ''] = s.split('.');
+  const frac = (f + '000').slice(0, 3);
+  return Number(i) * 100 + Number(frac.slice(0, 2)) + (frac[2] >= '5' ? 1 : 0);
+}
+export function inchTenths(v) { return Math.floor((10 * cmHundredths(v) + 127) / 254); }
+export function inchText(v) { const t = inchTenths(v); return `${Math.floor(t / 10)}.${t % 10}`; }
 export function sizeLine(w) {
   if (!w.h_cm || !w.w_cm) return ['', ''];        // an unfinished artwork in a preview
   const dims = [w.h_cm, w.w_cm].concat(w.d_cm ? [w.d_cm] : []);
-  return [dims.map(g6).join(' × ') + ' cm', dims.map(v => (v / 2.54).toFixed(1)).join(' × ') + ' in'];
+  return [dims.map(g6).join(' × ') + ' cm', dims.map(inchText).join(' × ') + ' in'];
 }
+// What people see: "100 × 70 cm (39.4 × 27.6 in)"; '' for an unfinished artwork in a preview.
+export function sizeText(w) { const [cm, inch] = sizeLine(w); return cm ? `${cm} (${inch})` : ''; }
 // Preview images: one size, served from the Studio ("img/<image id>"), so the markup matches the published page.
 const pick = i => ({ file: i.id, pixels: [i.pw || i.width, i.ph || i.height] });
 const srcset = i => `img/${i.id} ${i.pw || i.width}w`;
@@ -68,7 +84,7 @@ export function artistBody(p) {
     return `\n    <li class="pa-ag-work is-${w.availability.replace(/_/g, '-')}"><a class="pa-ag-tile" href="${E(w.slug)}.html" data-pa-track="artist_artwork">` +
       `<span class="pa-ag-art"><img src="img/${E(d.file)}" srcset="${E(srcset(im))}" sizes="${sizes}" ` +
       `width="${d.pixels[0]}" height="${d.pixels[1]}" alt="${E(im.alt)}" loading="lazy" decoding="async"></span>` +
-      `<span class="pa-ag-cap"><span class="pa-ag-title">${E(w.title)}</span><span class="pa-ag-sub">${E([w.year ? String(w.year) : null, w.medium, sizeLine(w)[0]].filter(Boolean).join(' · '))}</span>` +
+      `<span class="pa-ag-cap"><span class="pa-ag-title">${E(w.title)}</span><span class="pa-ag-sub">${E([w.year ? String(w.year) : null, w.medium, sizeText(w)].filter(Boolean).join(' · '))}</span>` +
       `<span class="pa-ag-status">${E(priceLine(w))}</span></span></a></li>`;
   });
   let portrait = '';
@@ -112,10 +128,10 @@ ${cv}
 
 export function artworkBody(p, w, prev, next) {
   const a = p.artist, imgs = w.images, im = imgs[0], d = pick(im);
-  const [cm, inch] = sizeLine(w);
+  const size = sizeText(w);
   const rows = [['Medium', w.medium]];
   if (w.materials) rows.push(['Materials', w.materials]);
-  if (cm) rows.push(['Size', `${cm} (${inch})`]);
+  if (size) rows.push(['Size', size]);
   if (w.year) rows.push(['Year', String(w.year)]);
   const dl = rows.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('');
   const views = imgs.length > 1 ? `<ul class="pa-aw-views" aria-label="More views">${imgs.slice(1).map(i =>

@@ -30,6 +30,7 @@ import plotart_opportunities as OPP  # noqa: E402  (artist opportunity lists, 16
 import plotart_featured as FEAT  # noqa: E402  (representative artworks, 26 Nov 2026)
 import plotart_seo as SEO  # noqa: E402
 import plotart_gallery as G  # noqa: E402  (the 32 counties)
+import plotart_gallery_pages as P  # noqa: E402  (size text, cm/in 1 Dec 2026)
 
 E = lambda s: html.escape(str(s), quote=True)
 PUBLIC_HIRE = os.path.join(HERE, "..", "worker", "plotart-studio", "public-hire")
@@ -51,8 +52,10 @@ class Refused(Exception):
 
 
 def size_line(w):
-    dims = [w.get("h_cm"), w.get("w_cm")] + ([w["d_cm"]] if w.get("d_cm") else [])
-    return " × ".join("%g" % v for v in dims) + " cm" if all(dims[:2]) else None
+    """The gallery's own size text (plotart_gallery_pages.size_text: cm first, then inches), so Art for Hire cannot drift."""
+    if not (w.get("h_cm") and w.get("w_cm")):
+        return None
+    return P.size_text(w)
 
 
 def card(item, artist, w):
