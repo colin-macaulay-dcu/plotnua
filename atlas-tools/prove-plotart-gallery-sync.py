@@ -38,10 +38,14 @@ try:
     sh("git", "config", "user.name", "t"); sh("git", "config", "user.email", "t@t")
     pkgs = PUB.published()
     elig = lambda p: [w for w in p["works"] if w.get("availability") == "available" and any(i.get("role") == "main" and i.get("derivatives") for i in w.get("images") or [])]
-    spaces = ["daniel-chester", "louise-shearer", "martina-furlong", "steve-healy"]
+    # Spaces members as published on the live Spaces page (not a fixed list): an artist who joins Spaces in Studio
+    # (Jonathan Dickson, 1 Dec 2026) must stay a member in this simulation, or the guard rightly sees their header as stale.
+    named = ["daniel-chester", "louise-shearer", "martina-furlong", "steve-healy"]
+    members = re.search(r"<!-- pa-members:([a-z0-9,-]*) -->", open(os.path.join(W, "plotart", "spaces", "index.html"), encoding="utf-8").read())
+    spaces = sorted(set(filter(None, members.group(1).split(","))) | set(named)) if members else named
     being_artist = next(p for p in pkgs if p["artist"]["slug"] not in spaces and p.get("publication", {}).get("state") == "approved" and elig(p))
     bslug, bwork = being_artist["artist"]["slug"], elig(being_artist)[0]["id"]
-    work = {p["artist"]["slug"]: elig(p)[0]["id"] for p in pkgs if p["artist"]["slug"] in spaces}
+    work = {p["artist"]["slug"]: elig(p)[0]["id"] for p in pkgs if p["artist"]["slug"] in named}
     STATE = {"spaces": "open", "being": "in_preparation"}
     OPEN = {"spaces": [{"position": 1, "artist": "martina-furlong", "work": work["martina-furlong"]}, {"position": 2, "artist": "daniel-chester", "work": work["daniel-chester"]}],
             "being": [{"position": 1, "artist": bslug, "work": bwork}]}
