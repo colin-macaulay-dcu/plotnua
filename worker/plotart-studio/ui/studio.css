@@ -661,7 +661,7 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-ar-more > summary{ cursor:pointer; color:var(--stone, #b9b2a5); font-size:14px; padding:6px 0; white-space:nowrap; }
 .st-ar-more[open] > .st-row{ margin-top:8px; }
 /* Review desk artist counters (1 Dec 2026): each one filters the artist list below */
-.st-kpis--pop{ grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.st-kpis--pop{ display:grid; gap:10px; margin:0 0 16px; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
 .st-kpi--btn{ text-align:left; font:inherit; color:inherit; cursor:pointer; }
 .st-kpi--btn:hover{ border-color:rgba(242,235,224,.28); }
 .st-kpi--btn:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }

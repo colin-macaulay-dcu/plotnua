@@ -59,7 +59,9 @@ check('G1 the Review Desk has a Galleries tab and it opens the Galleries screen 
   && (await F.pg.textContent('h1')).trim() === 'Galleries', await F.pg.textContent('#app'));
 check('G2 the three galleries are shown with their status: Spaces and Being in preparation, Contemporary open',
   (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()))).join('|') === 'Contemporary Open|Spaces In preparation|Being In preparation', (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText))).join('|'));
-check('G3 Spaces starts empty: no members, no works placed, readiness 0 of 6 artists and 0 of 30 works', /0\s*of 6/.test(await F.pg.textContent('.st-gm-status')) && /No members yet/.test(await F.pg.textContent('#app')));
+// founder, 1 Dec 2026: the advisory targets were removed; the panel shows actual counts only
+check('G3 Spaces starts empty: no members, no works placed (actual counts: 0 members, 0 published works; no targets shown)', /0\s*members/.test(await F.pg.textContent('.st-gm-status')) && /0\s*published works/.test(await F.pg.textContent('.st-gm-status'))
+  && !/target/i.test(await F.pg.textContent('.st-gm-status')) && /No members yet/.test(await F.pg.textContent('#app')));
 await shot(F.pg, 'G01-founder-spaces-empty-desktop.png');
 
 // G4 invite through the screen (curation); G5 an application needs its reference

@@ -171,7 +171,7 @@
         <div class="st-kpi"><b>${moving.length}</b><span>publishing automatically</span></div>
       </div>
       <p class="st-lab" style="margin:0 0 8px">Artists</p>
-      <div class="st-kpis st-kpis--pop" aria-label="Artists in PlotArt Studio">
+      <div class="st-kpis--pop" aria-label="Artists in PlotArt Studio">
         <button type="button" class="st-kpi st-kpi--btn" data-arset="all" title="Show every artist in the list below"><b>${pop.total}</b><span>Total artists</span></button>
         <button type="button" class="st-kpi st-kpi--btn" data-arset="pub" title="Show published artists"><b>${pop.published}</b><span>Published artists</span></button>
         <button type="button" class="st-kpi st-kpi--btn" data-arset="unpub" title="Show artists not yet published"><b>${pop.unpublished}</b><span>Not yet published</span><small class="st-muted">${pop.setting_up} setting up · ${pop.not_signed_in} not signed in yet</small></button>

@@ -1875,7 +1875,7 @@ async function route(req, env) {
         }).join(' · ')}`;
       } catch { progress = ''; }
       const r = previewRoute(rest, previewPkg(L.snapshot(d.artist, d.works, d.images), d.images),
-        `View Studio · ${esc(d.artist.display_name)}’s saved Studio as it is now, including changes not yet submitted · <b>unpublished draft, not live</b> · read-only, founder only${progress} · <a href="/admin">Back to the review desk</a>`);
+        `View Studio · ${esc(d.artist.display_name)}’s saved Studio as it is now, including changes not yet submitted · <b>Unpublished draft, not live</b> · read-only, founder only${progress} · <a href="/admin">Back to the review desk</a>`);
       r.headers.set('Cache-Control', 'no-store');
       return r;
     }

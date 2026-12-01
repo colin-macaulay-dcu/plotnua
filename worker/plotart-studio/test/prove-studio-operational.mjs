@@ -130,7 +130,7 @@ const mail0 = (await db.prepare('SELECT COUNT(*) n FROM mail_capture').first()).
 const sue0 = JSON.stringify(await artistRows(db, 'asue'));
 const pv = await call('GET', '/admin/preview/d-asue/index.html', FOUNDER);
 check('V1 View Studio opens an unpublished artist’s saved Studio before anything is submitted: marked unpublished and read-only, with progress and every saved work (title, price, availability, photos), even one without a photograph yet',
-  pv.s === 200 && /unpublished draft, not live/.test(pv.t) && /read-only, founder only/.test(pv.t) && /Setting up/.test(pv.t) && /1 work saved/.test(pv.t)
+  pv.s === 200 && /Unpublished draft, not live/.test(pv.t) && /read-only, founder only/.test(pv.t) && /Setting up/.test(pv.t) && /1 work saved/.test(pv.t)
   && /Sue Test/.test(pv.t) && /Works saved: Draft Work \(€450, available, 0 photos\)/.test(pv.t), pv.t.slice(0, 600));
 check('V2 viewing changes nothing: no publication, no email, no change to the artist’s content; only an audit line',
   JSON.stringify(await artistRows(db, 'asue')) === sue0 && (await db.prepare('SELECT COUNT(*) n FROM mail_capture').first()).n === mail0
