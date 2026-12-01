@@ -15,6 +15,8 @@ Artworks. Nothing is written or invented here; anything missing is simply left o
 What can be shown comes ONLY from the published galleries (plotart/artists/*/gallery.json):
   - opening row: the founder's chosen work must be shown AND available in the approved, published gallery, with a main
     photograph; otherwise the place is LEFT EMPTY (no substitution; the Studio names the vacancy to the founder);
+    (1 Dec 2026) places 4+ only: for an artist with NO available work, a display-only work (sold or not for sale) may be
+    chosen, and the first one is used automatically. Cards never show price or availability.
   - places 4+: the founder's chosen work when it is eligible in the same way, otherwise the artist's first eligible work
     (their own order); with no eligible work the card shows the artist without an artwork image (never a broken one);
   - a published artist the arrangement does not name is added at the end, in the order galleries were first approved
@@ -98,6 +100,16 @@ def _eligible(pkg, w):
             and w.get("availability") == "available" and _main(w) is not None)
 
 
+DISPLAY = ("sold", "not_for_sale")   # display-only (founder, 1 Dec 2026): approved for public display, not for sale
+
+
+def _display(pkg, w):
+    """A display-only work may represent its artist: shown in the approved, published gallery with a main photograph,
+    and sold or not for sale. Gallery cards never show price or availability, so nothing here offers it for sale."""
+    return (pkg.get("publication", {}).get("state") == "approved" and w in P.shown(pkg)
+            and w.get("availability") in DISPLAY and _main(w) is not None)
+
+
 def check_arrangement(arr):
     """The arrangement from PlotArt Studio (or read back from the page), checked: public identifiers only, each artist
     once, at most three opening places. An arrangement already checked is returned as it is."""
@@ -146,10 +158,12 @@ def check_arrangement(arr):
 
 
 def representative(pkg, choice):
-    """(work, main image) the card shows: the chosen work when eligible, else the artist's first eligible work, else
-    (None, None)."""
+    """(work, main image) the card shows: the chosen work when eligible, else the artist's first eligible (available)
+    work. An artist with NO available work (founder, 1 Dec 2026): the chosen display-only work, else their first one.
+    Else (None, None): the artist is introduced by name only, never with an empty tile."""
     ws = [w for w in pkg["works"] if _eligible(pkg, w)]
-    w = next((x for x in ws if x.get("id") == choice), None) or (ws[0] if ws else None)
+    ds = [] if ws else [w for w in pkg["works"] if _display(pkg, w)]   # display-only only when nothing is available
+    w = next((x for x in ws + ds if x.get("id") == choice), None) or (ws[0] if ws else None) or (ds[0] if ds else None)
     return (w, _main(w)) if w else (None, None)
 
 

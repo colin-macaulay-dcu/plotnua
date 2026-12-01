@@ -12,6 +12,8 @@
        substitution), exactly as the Gallery Showcase;
      - positions 4+: the artist keeps their place; a sold or withdrawn choice shows the artist's first eligible
        alternative instead, with a notice; with no eligible work, the card is shown without an artwork image;
+       (1 Dec 2026: for an artist with no available work, a display-only work, sold or not for sale, may be chosen and is
+       the automatic choice; an artist with no published photograph is listed by name only, never an empty tile)
      - a newly published member who is not in the arrangement is added at the end (never in the opening row, never
        displacing anyone), with a notice;
      - an internal test account never appears; Spaces and Being are published only while open.
@@ -28,6 +30,17 @@ import * as T from './test-artists.js';
 const all = async (env, sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results;
 const one = (env, sql, ...b) => env.DB.prepare(sql).bind(...b).first();
 const OPEN = 3;
+/* Display-only works (founder, 1 Dec 2026): an artwork approved and published for public display but not for sale (sold,
+   or not for sale) may represent an artist who has NO available work in this gallery, in places 4 onwards: chosen by the
+   founder, or automatically (their first one). Available work always comes first, and the earlier rules stand unchanged
+   for everyone else: the opening row needs an available work (a sold opening choice leaves the place empty and is
+   named), and a sold choice in places 4+ falls back to the artist's first available work. Availability never changes
+   here; gallery cards show no price or availability. Reserved works (a sale in progress) are never used. */
+const DISPLAY = new Set(['sold', 'not_for_sale']);
+const hasAvail = m => m.works.some(w => w.eligible);
+const usable = (m, w) => !!w && (w.eligible || (w.display && !hasAvail(m)));
+const firstOf = m => m.works.find(w => w.eligible) || m.works.find(w => w.display) || null;
+const dispNote = w => w && !w.eligible && w.display ? ` (${w.availability === 'sold' ? 'sold' : 'not for sale'}: shown for display, never offered for sale)` : '';
 async function audit(env, actor, action, detail) {
   await env.DB.prepare('INSERT INTO audit (at, actor, role, action, artist_id, detail) VALUES (?,?,?,?,?,?)')
     .bind(now(), actor, 'founder', action, null, JSON.stringify(detail).slice(0, 4000)).run();
@@ -49,7 +62,8 @@ async function members(env, g, published) {
     const p = published.find(x => x.artist_id === m.artist_id);
     if (!p) continue;
     const works = p.works.filter(w => inGallery.has(`${p.artist_id}:${w.id}`))
-      .map(w => ({ artwork_id: w.id, title: w.title, year: w.year, image: w.image, availability: w.availability, eligible: w.availability === 'available' && !!w.image }));
+      .map(w => ({ artwork_id: w.id, title: w.title, year: w.year, image: w.image, availability: w.availability, eligible: w.availability === 'available' && !!w.image,
+        display: DISPLAY.has(w.availability) && !!w.image }));
     out.set(p.artist_id, { artist_id: p.artist_id, slug: p.slug, display_name: p.display_name, practice: p.practice, works });
   }
   return out;
@@ -73,12 +87,13 @@ async function explain(env, g, r, mem, published) {
     return { ...base, title: chosenTitle, shown: ok ? chosen : null, notice: ok ? null : await SC.reason(env, g, r, published) };
   }
   if (!m) return { ...base, title: chosenTitle, shown: null, hidden: true, notice: T.isTest(env, r.artist_id) ? 'an internal test account is never shown' : 'not shown: the artist’s gallery is not published in this gallery' };
-  if (chosen && chosen.eligible) return { ...base, title: chosen.title, shown: chosen, notice: null };
-  const first = m.works.find(w => w.eligible) || null;
+  if (usable(m, chosen)) return { ...base, title: chosen.title, shown: chosen, notice: null };
+  const first = firstOf(m);
   const why = r.artwork_id ? `“${chosenTitle}” is ${chosen ? String(chosen.availability).replace(/_/g, ' ') : 'withdrawn or not published'}` : null;
   return { ...base, title: chosenTitle, shown: first, automatic: !r.artwork_id,
-    notice: why ? (first ? `${why}: showing “${first.title}” instead until you choose again` : `${why} and no other work is available: shown without an artwork image`)
-      : first ? null : 'no available work: shown without an artwork image' };
+    notice: why ? (first ? `${why}: showing “${first.title}”${dispNote(first)} instead until you choose again` : `${why} and no other published artwork has a photograph: listed by name only (no empty tile)`)
+      : !first ? 'no published artwork with a photograph: listed by name only (no empty tile)'
+      : null };
 }
 
 /* The arrangement for one stage as the page would show it: stored rows explained, then members not yet placed (added at
@@ -176,7 +191,9 @@ export async function saveDraft(env, founder, g, body, published) {
       if (!e || e.artist_id !== artist) throw new Bad(`Position ${i + 1} is in the opening row: choose an available artwork by ${m.display_name}`, 409);
     } else if (work) {
       const w = m.works.find(x => x.artwork_id === work);
-      if ((!w || !w.eligible) && !kept.has(`${artist}:${work}`)) throw new Bad(`The artwork chosen for ${m.display_name} isn’t available in ${G.TITLES[g]}: choose another, or leave it to their first available work`, 409);
+      if (!usable(m, w) && !kept.has(`${artist}:${work}`)) throw new Bad(hasAvail(m) || !w || !w.display
+        ? `The artwork chosen for ${m.display_name} isn’t available in ${G.TITLES[g]}: choose another, or leave it to their first available work`
+        : `The artwork chosen for ${m.display_name} isn’t published with a photograph in ${G.TITLES[g]}: choose another, or leave it to Automatic`, 409);
     }
     return { position: i + 1, artist_id: artist, artwork_id: work };
   });
@@ -255,10 +272,10 @@ export async function pipeline(env, published) {
     const opening = rows.filter(r => r.opening).filter(r => { const e = elig.get(r.artwork_id); return e && e.artist_id === r.artist_id && mem.has(r.artist_id); })
       .map(r => ({ position: r.position, artist: mem.get(r.artist_id).slug, work: r.artwork_id }));
     const rest = rows.filter(r => !r.opening && mem.has(r.artist_id)).map(r => {
-      const m = mem.get(r.artist_id), w = r.artwork_id && m.works.find(x => x.artwork_id === r.artwork_id && x.eligible);
+      const m = mem.get(r.artist_id), w = r.artwork_id && m.works.find(x => x.artwork_id === r.artwork_id && usable(m, x));
       // Spaces and Being: the page is told the work itself (chosen, else the first available IN THIS GALLERY), so an
       // excluded work is never chosen by the page's own fallback. Contemporary keeps null = automatic, as before.
-      const auto = g === 'contemporary' ? null : (m.works.find(x => x.eligible) || {}).artwork_id || null;
+      const auto = g === 'contemporary' ? null : (firstOf(m) || {}).artwork_id || null;
       return { artist: m.slug, work: w ? w.artwork_id : auto };
     });
     // artists who hold an opening place whose work is not eligible now: their place stays empty and they are not

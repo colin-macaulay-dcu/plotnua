@@ -73,8 +73,18 @@ for w in b3[lone]["works"]:
     w["availability"] = "sold"
 d3 = F.update(doc0, arr(o3, rest0), pk3)
 m3 = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3, re.S)
-check("B8 no eligible work left: the artist is introduced without an artwork image (never a broken or unavailable one) and keeps their place",
-      m3 and m3.group(1) and "<img" not in m3.group(2) and "View Gallery" in m3.group(2) and F.consistent(d3, pk3))
+# founder, 1 Dec 2026: an artist with no available work is represented by their first display-only work (sold / not for sale)
+shown_sold = next(w for w in b3[lone]["works"] if F._display(b3[lone], w))
+check("B8 no available work left (all sold): the artist keeps their place, represented by their first display-only work, with no price or availability on the card",
+      m3 and not m3.group(1) and ("/%s.html" % shown_sold["slug"]) in m3.group(2) and "€" not in m3.group(2) and "Sold" not in m3.group(2)
+      and "View Gallery" in m3.group(2) and F.consistent(d3, pk3))
+pk3r = copy.deepcopy(PK); b3r = {p["artist"]["slug"]: p for p in pk3r}
+for w in b3r[lone]["works"]:
+    w["availability"] = "reserved"
+d3r = F.update(doc0, arr(o3, rest0), pk3r)
+m3r = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3r, re.S)
+check("B8b nothing available or display-only (all reserved): introduced by name only, without an artwork image (never an empty or broken one), and keeps their place",
+      m3r and m3r.group(1) and "<img" not in m3r.group(2) and "View Gallery" in m3r.group(2) and F.consistent(d3r, pk3r))
 newcomer = copy.deepcopy(by[rest0[0][0]]); newcomer["artist"].update(slug="aaa-newcomer", display_name="Aaa Newcomer")
 newcomer["publication"].update(approved_at="2099-01-01T00:00:00Z", first_approved_at="2099-01-01T00:00:00Z")
 d4 = F.update(doc0, arr(o3, rest0), PK + [newcomer])

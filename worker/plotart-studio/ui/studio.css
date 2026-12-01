@@ -660,3 +660,18 @@ body.st{ background:var(--anth); min-height:100vh; }
 @media (max-width:640px){ .st-ar-bulk{ left:8px; right:8px; transform:none; bottom:8px; } }
 .st-ar-more > summary{ cursor:pointer; color:var(--stone, #b9b2a5); font-size:14px; padding:6px 0; white-space:nowrap; }
 .st-ar-more[open] > .st-row{ margin-top:8px; }
+/* Review desk artist counters (1 Dec 2026): each one filters the artist list below */
+.st-kpis--pop{ grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.st-kpi--btn{ text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.st-kpi--btn:hover{ border-color:rgba(242,235,224,.28); }
+.st-kpi--btn:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }
+.st-kpi--btn span{ display:block; }
+.st-kpi--btn small{ display:block; margin-top:4px; font-size:11.5px; }
+/* Galleries: compact status panel, actual counts only */
+.st-gm-counts{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:4px 0 10px; }
+.st-gm-counts b{ font-family:var(--serif); font-size:22px; font-weight:400; color:var(--ivory); margin-right:4px; }
+.st-ar-view{ margin:0 0 6px; white-space:nowrap; }
+/* Curate: display-only works and name-only artists (1 Dec 2026) */
+.st-cu-disp{ display:block; font-size:11px; color:var(--mute); letter-spacing:.03em; }
+.st-cu-noimg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; color:var(--mute); text-align:center; }
+.st-cu-grid li.is-textonly{ align-self:end; }

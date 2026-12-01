@@ -1857,8 +1857,25 @@ async function route(req, env) {
       if (rest.startsWith('img/')) { const img = await one(env, 'SELECT * FROM images WHERE id=? AND artist_id=? AND deleted_at IS NULL', rest.slice(4), a.id); return img ? previewImage(env, img) : html('Not found', 404); }
       const d = await load(env, a.id);
       await audit(env, me.email, 'founder', 'draft_preview_viewed', a.id, { page: rest || 'index.html' });
+      // onboarding progress for the founder (1 Dec 2026): the same checklist the artist sees, read only; nothing here
+      // submits, approves, changes or notifies anything
+      const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      let progress = '';
+      try {
+        const st = await status(env, await one(env, 'SELECT * FROM artists WHERE id=?', a.id));
+        const label = { draft: 'Setting up', in_review: 'Submitted, waiting for your review', changes_requested: 'Changes requested', approved: 'Approved, not yet live', publishing: 'Publishing', live: 'Published' }[st.state] || st.state;
+        const left = st.checklist.map(i => i.text);
+        progress = ` · <b>${esc(label)}</b> · ${st.counts.works} ${st.counts.works === 1 ? 'work' : 'works'} saved · ${left.length ? `${left.length} to finish: ${esc(left.slice(0, 4).join('; '))}${left.length > 4 ? '…' : ''}` : 'checklist complete'}`;
+        // every saved work, including those the page below can't show yet (no main photograph)
+        const works = (d.works || []).filter(w => !w.archived);
+        if (works.length) progress += `<br>Works saved: ${works.map(w => {
+          const n = (d.images || []).filter(i => i.artwork_id === w.id && !i.deleted_at).length;
+          const price = w.price_on_request ? 'price on request' : w.price_eur ? `€${Number(w.price_eur).toLocaleString('en-IE')}` : 'no price';
+          return `${esc(w.title || 'Untitled')} (${esc(price)}, ${esc(String(w.availability || '').replace(/_/g, ' '))}, ${n} ${n === 1 ? 'photo' : 'photos'})`;
+        }).join(' · ')}`;
+      } catch { progress = ''; }
       const r = previewRoute(rest, previewPkg(L.snapshot(d.artist, d.works, d.images), d.images),
-        `Unpublished draft · ${String(d.artist.display_name).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)}’s saved Studio as it is now, including changes not yet submitted · not live · read-only, founder only · <a href="/admin">Back to the review desk</a>`);
+        `View Studio · ${esc(d.artist.display_name)}’s saved Studio as it is now, including changes not yet submitted · <b>unpublished draft, not live</b> · read-only, founder only${progress} · <a href="/admin">Back to the review desk</a>`);
       r.headers.set('Cache-Control', 'no-store');
       return r;
     }
