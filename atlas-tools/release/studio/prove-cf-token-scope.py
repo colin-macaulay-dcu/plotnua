@@ -17,7 +17,9 @@ class H(BaseHTTPRequestHandler):
         no = (403, {"success": False, "errors": [{"code": 10000, "message": "Authentication error"}]})
         if p.endswith("/tokens/verify") and p.startswith("/user"): code, body = ok({"status": "active" if prof != "expired" else "expired"})
         elif p.endswith("/workers/scripts"): code, body = ok([{"id": "plotart-studio"}])
-        elif p.startswith("/zones"): code, body = ok([{"id": "z"}] if prof == "broad-dns" else [])
+        elif p.startswith("/zones?"): code, body = ok([{"id": "z1"}, {"id": "z2"}] if prof != "no-zones" else [])   # any account token lists zone names
+        elif p.startswith("/zones/"): code, body = ok([{"id": "r"}]) if (prof == "broad-dns" and p.startswith("/zones/z2/dns")) else no
+        elif p.endswith("/access/apps"): code, body = ok([{"id": "app"}] if prof == "broad-access" else [])   # filtered, not refused
         elif prof == "broad" and p.endswith("/d1/database"): code, body = ok([{"name": "plotart-studio"}])
         elif prof == "admin" and (p.endswith("/members") or p == "/user/tokens"): code, body = ok([{"id": "m"}])
         else: code, body = no
@@ -44,7 +46,9 @@ def run(label, profile, expect, env_extra=None):
 run("a Workers-Scripts-only token passes", "narrow", 0)
 run("a token that can also read D1 is refused", "broad", 1)
 run("a token that can manage members and tokens is refused", "admin", 1)
-run("a token that can see DNS zones is refused", "broad-dns", 1)
+run("a token that can read a zone's DNS records is refused", "broad-dns", 1)
+run("a token that can see Access applications is refused", "broad-access", 1)
+run("an account with no zones passes", "no-zones", 0)
 run("an expired or inactive token is refused", "expired", 1)
 run("no token in the environment is refused", "narrow", 1, {"CLOUDFLARE_API_TOKEN": ""})
 run("an unreachable API is refused (fail closed)", "narrow", 1, {"CF_API_BASE": "http://127.0.0.1:9"})

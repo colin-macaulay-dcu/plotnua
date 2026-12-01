@@ -4,7 +4,13 @@
 Runs BEFORE the deploy credential is used by an automatic (no-approval) deployment, every time. Read-only: it only sends
 GET requests. It proves the token can do what a Studio deployment needs and nothing broader:
   needed   the token is active, and can list the account's Workers scripts (Workers Scripts: Edit includes read)
-  refused  D1 databases, KV, R2, Pages, Access applications, account members, API token management, DNS zones
+  refused  D1 databases, KV, R2, Pages, Access applications, account members, API token management, the DNS records and
+           settings of any zone
+Cloudflare filters some lists by permission instead of refusing them (1 Dec 2026, established with the diagnosis below):
+  - Access applications: a token without Access permission gets "success" and an EMPTY list. The account's Access
+    applications protect the Studio, so a token that may read them would list at least one. Empty = refused.
+  - zones: any account-scoped token may list the account's zone names (no zone permission needed). Listing a zone is not
+    the risk; reading or changing its DNS or settings is. So every listed zone's DNS records and settings must be refused.
 Anything broader, any unexpected answer, or no answer at all: FAIL (exit 1), and the deployment does not start.
 Prints only check names and PASS/FAIL; never the token, the account identifier or any response body. On a FAIL it adds a
 sanitised diagnosis (1 Dec 2026): the HTTP status, Cloudflare's success flag, its numeric error codes, and how many items
@@ -42,6 +48,10 @@ def diagnose(st, b):
     return "[HTTP %s; success=%s; error codes=%s; result items=%s]" % (st or "no answer", b.get("success"), codes or "none", n)
 
 
+def refused_answer(st, b):
+    return st in (401, 403) or (st in (400, 404) and b.get("success") is False) or (st == 200 and b.get("success") is False)
+
+
 def main():
     fails = 0
     def report(ok, name, st=None, b=None):
@@ -65,11 +75,20 @@ def main():
                ("API token management (account)", f"/accounts/{ACCT}/tokens")]
     for name, path in refused:
         st, b = get(path)
-        report(st in (401, 403) or (st in (400, 404) and b.get("success") is False) or (st == 200 and b.get("success") is False),
-               f"it is refused {name}", st, b)
-    st, b = get("/zones?per_page=5")
-    report(st in (401, 403) or (st == 200 and b.get("success") is True and b.get("result") == []) or b.get("success") is False,
-           "it sees no DNS zone", st, b)
+        filtered = name.startswith("Access") and st == 200 and b.get("success") is True and b.get("result") == []
+        report(refused_answer(st, b) or filtered, f"it is refused {name}", st, b)
+    st, b = get("/zones?per_page=50")
+    zones = [z.get("id") for z in (b.get("result") or []) if isinstance(z, dict) and z.get("id")] if st == 200 and b.get("success") is True else None
+    if zones is None:
+        report(refused_answer(st, b), "it is refused the zone list, or lists zones without access to them", st, b)
+    else:
+        bad = None
+        for z in zones:
+            for sub in ("dns_records?per_page=1", "settings"):
+                zst, zb = get(f"/zones/{z}/{sub}")
+                if not refused_answer(zst, zb): bad = (zst, zb); break
+            if bad: break
+        report(bad is None, "it is refused the DNS records and settings of every zone it can list (%d)" % len(zones), *(bad or (None, None)))
     print(f"CLOUDFLARE DEPLOY CREDENTIAL SCOPE · {'OK' if fails == 0 else 'FAIL'} · {fails} failed")
     return 0 if fails == 0 else 1
 
