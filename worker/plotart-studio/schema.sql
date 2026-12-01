@@ -1652,3 +1652,16 @@ CREATE TRIGGER IF NOT EXISTS rental_permissions_own_work BEFORE INSERT ON rental
 CREATE TRIGGER IF NOT EXISTS rental_permissions_own_work_upd BEFORE UPDATE ON rental_permissions
   WHEN NEW.artist_id <> OLD.artist_id OR NEW.artwork_id <> OLD.artwork_id
   BEGIN SELECT RAISE(ABORT, 'rental_permissions: a permission cannot move to another work or artist'); END;
+
+-- PlotArt Studio · migration 0037 · Deliberate display-only curation choices (1 Dec 2026).
+-- See migrations/0037_gallery_display_choices.sql.
+CREATE TABLE IF NOT EXISTS gallery_display_choices (
+  gallery_id TEXT NOT NULL CHECK (gallery_id IN ('contemporary', 'spaces', 'being')),
+  stage TEXT NOT NULL CHECK (stage IN ('draft', 'published')),
+  artist_id TEXT NOT NULL,
+  artwork_id TEXT NOT NULL,
+  chosen_at TEXT NOT NULL CHECK (length(chosen_at) BETWEEN 20 AND 30),
+  chosen_by TEXT NOT NULL,
+  PRIMARY KEY (gallery_id, stage, artist_id)
+);
+CREATE INDEX IF NOT EXISTS gallery_display_choices_work ON gallery_display_choices(artwork_id);

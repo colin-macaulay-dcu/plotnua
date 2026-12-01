@@ -85,6 +85,37 @@ d3r = F.update(doc0, arr(o3, rest0), pk3r)
 m3r = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3r, re.S)
 check("B8b nothing available or display-only (all reserved): introduced by name only, without an artwork image (never an empty or broken one), and keeps their place",
       m3r and m3r.group(1) and "<img" not in m3r.group(2) and "View Gallery" in m3r.group(2) and F.consistent(d3r, pk3r))
+# ---- deliberate founder curation (1 Dec 2026, 22:37): a display-only work chosen ON PURPOSE stands in any place
+def arrd(op, rest, chosen):
+    a_ = arr(op, rest)
+    for it in a_["opening"] + a_["rest"]:
+        if (it["artist"], it["work"]) in chosen:
+            it["display"] = True
+    return a_
+dd = F.update(doc0, arrd(o3, rest0, {(s1, w1)}), pk)      # pk: s1's opening work w1 is sold
+mo = re.search(r'<li class="pa-op-item" data-pa-opening="%s:%s">(.*?)</li>' % (s1, w1), dd, re.S)
+rb = F.arrangement_in(dd)
+check("B8c a sold work the founder deliberately chose for the opening row is shown there (no price or availability on the card), recorded as her display choice, and the page is consistent",
+      mo and "€" not in mo.group(1) and "Sold" not in mo.group(1) and [x["artist"] for x in rb["opening"]] == [s for s, _ in o3]
+      and {"artist": s1, "work": w1, "display": True} in rb["opening"] and "<!-- pa-display:%s:%s -->" % (s1, w1) in dd and F.consistent(dd, pk))
+dd2 = F.update(doc0, arrd(o3, rest0c, {ch}), pk2)          # pk2: ch's chosen work is sold, and ch has other available work
+m_ = re.search(r'data-pa-curated="%s:%s">(.*?)</li>' % ch, dd2, re.S)
+sold_w = next(w for w in b2[ch[0]]["works"] if w["id"] == ch[1])
+check("B8d places 4+: a sold work deliberately chosen is shown even though the artist has available work; without that choice the same sold work falls back to their first available work",
+      m_ and ("/%s.html" % sold_w["slug"]) in m_.group(1) and "€" not in m_.group(1) and F.consistent(dd2, pk2)
+      and m and ("/%s.html" % first["slug"]) in m.group(1), ch)
+check("B8e pages that need an available work (Art for Hire, the opportunity lists) never use a display-only choice: the artist's first available work instead",
+      __import__("plotart_opportunities")._rep(b2[ch[0]], ch[1])[0]["id"] == first["id"])
+badd = []
+for a_ in ({"opening": [], "rest": [{"artist": ch[0], "work": None, "display": True}], "held": []},
+           {"opening": [], "rest": [{"artist": ch[0], "work": ch[1], "display": "yes"}], "held": []}):
+    try:
+        F.check_arrangement(a_); badd.append("accepted")
+    except ValueError:
+        badd.append("refused")
+check("B8f a display-only choice must be exactly true and name its artwork", badd == ["refused"] * 2, badd)
+dd3 = F.update(doc0, arrd(o3, rest0, set()), PK)
+check("B8g with no display-only choice the page is byte-identical to before (no pa-display list is written)", dd3 == F.update(doc0, arr(o3, rest0), PK) and "pa-display" not in dd3)
 newcomer = copy.deepcopy(by[rest0[0][0]]); newcomer["artist"].update(slug="aaa-newcomer", display_name="Aaa Newcomer")
 newcomer["publication"].update(approved_at="2099-01-01T00:00:00Z", first_approved_at="2099-01-01T00:00:00Z")
 d4 = F.update(doc0, arr(o3, rest0), PK + [newcomer])

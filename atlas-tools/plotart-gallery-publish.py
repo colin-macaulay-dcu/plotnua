@@ -265,7 +265,8 @@ def regrid(arr=None):
         base = FEAT.arrangement_in(open(VG, encoding="utf-8").read())
     members, outside, _verified = membership()
     base = {k: v for k, v in (base.items() if not base.get("_checked") else
-            {"opening": [{"artist": s_, "work": w} for s_, w in base["opening"]], "rest": [{"artist": s_, "work": w} for s_, w in base["rest"]],
+            {"opening": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["opening"]],
+             "rest": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["rest"]],
              "held": base["held"]}.items()) if k in ("opening", "rest", "held")}
     base.update(members=members, outside=outside)
     FEAT.refresh(ROOT, published(), base)

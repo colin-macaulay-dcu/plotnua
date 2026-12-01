@@ -68,20 +68,61 @@ let r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: items(
 v = r.j && r.j.galleries ? r.j : await view();
 check('D4 the founder can choose a display-only work (places 4+) for an artist with no available work; saved as a private draft only',
   r.s === 200 && row(v, 'adex').artwork_id === 'wadex2' && row(v, 'adex').shown && row(v, 'adex').shown.artwork_id === 'wadex2', r.t);
-const openIdx = order.findIndex(id => id === 'adex');
-const opItems = order.map((id, i) => ({ artist_id: id, artwork_id: i === 0 ? 'wadex1' : null })); const k = opItems.findIndex(x => x.artist_id === 'adex');
-if (k > 0) { const t0 = opItems[0]; opItems[0] = { artist_id: 'adex', artwork_id: 'wadex1' }; opItems[k] = { artist_id: t0.artist_id, artwork_id: null }; }
-r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: opItems });
-check('D5 the opening row still needs an available work: a display-only choice there is refused', r.s === 409 && /opening row/.test(r.t), r.t);
-r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: items({ aann: null, adex: 'wadex2' }).map(x => x.artist_id === 'aann' && !row(v, 'aann').opening ? { ...x, artwork_id: 'waann1' } : x) });
+// ann: one available work (waann1) and one sold (waann2): an artist WITH available work
 await db.prepare("UPDATE artworks SET availability='sold' WHERE id='waann2'").run();
 const s2 = await db.prepare("SELECT snapshot FROM versions WHERE artist_id='aann'").first(), j2 = JSON.parse(s2.snapshot); j2.works.find(w => w.id === 'waann2').availability = 'sold';
 await db.prepare("UPDATE versions SET snapshot=? WHERE artist_id='aann'").bind(JSON.stringify(j2)).run();
-v = await view();
-const annIsOpen = row(v, 'aann').opening;
-r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: order.map(id => ({ artist_id: id, artwork_id: id === 'aann' ? (annIsOpen ? 'waann1' : 'waann2') : row(v, id).opening ? row(v, id).artwork_id : id === 'adex' ? 'wadex2' : null })) });
-check('D6 an artist WITH an available work cannot be represented by a sold one (the earlier rule stands: available first)',
-  annIsOpen ? r.s === 200 : (r.s === 409 && /isn’t available/.test(r.t)), `${annIsOpen} ${r.s} ${r.t.slice(0, 200)}`);
+// the founder's own arrangement: opening dex (sold), ann (sold choice), cai; then ben, rex
+const ARR = (o = {}) => [['adex', 'wadex1'], ['aann', 'waann2'], ['acai', 'wacai1'], ['aben', 'waben1'], ['arex', null]]
+  .map(([a, w]) => ({ artist_id: a, artwork_id: a in o ? o[a].w : w, ...(o[a] && o[a].d ? { display: true } : {}) }));
+await db.prepare('DROP TABLE IF EXISTS gallery_display_choices').run();   // as in production before migration 0037 runs
+r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: ARR({ adex: { w: 'wadex1', d: true }, aann: { w: 'waann2', d: true } }) });
+check('D5 before the Studio update that records display choices (migration 0037) a deliberate display choice is refused plainly, never saved as something else',
+  r.s === 503 && /0037/.test(r.t), `${r.s} ${r.t.slice(0, 200)}`);
+for (const st of statements(readFileSync(HERE + 'migrations/0037_gallery_display_choices.sql', 'utf8'))) await db.prepare(st).run();
+r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: ARR() });
+check('D6 AUTOMATIC / non-deliberate: a sold work sent without the founder’s display choice is still refused in the opening row (available first, unchanged)',
+  r.s === 409 && /opening row/.test(r.t), `${r.s} ${r.t.slice(0, 200)}`);
+const r6b = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: [['aann', 'waann1'], ['acai', 'wacai1'], ['aben', 'waben1'], ['adex', null], ['arex', null]]
+  .map(([a, w]) => ({ artist_id: a, artwork_id: w })) });
+const r6d = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: [['acai', 'wacai1'], ['aben', 'waben1'], ['adex', 'wadex1', 1], ['aann', 'waann2'], ['arex', null]]
+  .map(([a, w, d]) => ({ artist_id: a, artwork_id: w, ...(d ? { display: true } : {}) })) });
+check('D6b places 4+: a sold work for an artist WITH available work, sent without the founder’s display choice, is still refused (automatic rule unchanged)',
+  r6b.s === 200 && r6d.s === 409 && /isn’t available/.test(r6d.t), `${r6b.s} ${r6d.s} ${r6d.t.slice(0, 200)}`);
+// DELIBERATE founder curation: any display-only work, any place, whatever else the artist has
+const sold0 = JSON.stringify((await db.prepare("SELECT id, availability, price_eur FROM artworks ORDER BY id").all()).results);
+r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: ARR({ adex: { w: 'wadex1', d: true }, aann: { w: 'waann2', d: true } }) });
+v = r.j && r.j.galleries ? r.j : await view();
+check('D8 DELIBERATE: the founder chooses sold works for the opening row (one for an artist who HAS available work); saved as her display choices, shown, no notice',
+  r.s === 200 && row(v, 'adex').opening && row(v, 'adex').display_choice && row(v, 'adex').shown && row(v, 'adex').shown.artwork_id === 'wadex1'
+  && row(v, 'aann').opening && row(v, 'aann').display_choice && row(v, 'aann').shown && row(v, 'aann').shown.artwork_id === 'waann2' && !row(v, 'aann').notice, r.t.slice(0, 300));
+const r9 = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: [['acai', 'wacai1'], ['aben', 'waben1'], ['adex', 'wadex1', 1], ['aann', 'waann2', 1], ['arex', null]]
+  .map(([a, w, d]) => ({ artist_id: a, artwork_id: w, ...(d ? { display: true } : {}) })) });
+const v9 = r9.j && r9.j.galleries ? r9.j : await view();
+check('D9 DELIBERATE in places 4+: a sold work chosen for an artist who has available work is shown (not replaced by their available work)',
+  r9.s === 200 && row(v9, 'aann').display_choice && row(v9, 'aann').shown && row(v9, 'aann').shown.artwork_id === 'waann2' && !row(v9, 'aann').notice, r9.t.slice(0, 300));
+r = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: ARR({ adex: { w: 'wadex1', d: true }, aann: { w: 'waann2', d: true } }) });
+const pub = await call('POST', '/api/admin/curation/spaces/publish', FOUNDER, {});
+p = await pipe(); const pS2 = p.galleries.find(x => x.gallery === 'spaces');
+check('D10 published: the website is told the deliberate display choices (opening row included) and marks them as such; the available choice is unmarked',
+  pub.s === 200 && JSON.stringify(pS2.opening.map(o => [o.artist, o.work, !!o.display])) === JSON.stringify([['dex-test', 'wadex1', true], ['ann-test', 'waann2', true], ['cai-test', 'wacai1', false]])
+  && pS2.rest.some(x => x.artist === 'ben-test' && x.work === 'waben1' && !x.display), `${pub.s} ${JSON.stringify(pS2)}`);
+// an AVAILABLE choice that later sells is not deliberate: the existing automatic fallback applies
+await db.prepare("UPDATE artworks SET availability='sold' WHERE id='waben1'").run();
+const s3 = await db.prepare("SELECT snapshot FROM versions WHERE artist_id='aben'").first(), j3 = JSON.parse(s3.snapshot); j3.works.find(w => w.id === 'waben1').availability = 'sold';
+await db.prepare("UPDATE versions SET snapshot=? WHERE artist_id='aben'").bind(JSON.stringify(j3)).run();
+p = await pipe(); const pS3 = p.galleries.find(x => x.gallery === 'spaces');
+const pubRow = (await view()).galleries.find(x => x.gallery_id === 'spaces').published.find(x => x.artist_id === 'aben');
+check('D11 a work chosen while available that then sells falls back automatically to the artist’s first available work, and the founder is told; deliberate choices stay',
+  pS3.rest.some(x => x.artist === 'ben-test' && x.work === 'waben2' && !x.display) && /showing/.test(pubRow.notice || '')
+  && pS3.opening.some(o => o.artist === 'ann-test' && o.work === 'waann2' && o.display), `${JSON.stringify(pS3)} ${JSON.stringify(pubRow)}`);
+await db.prepare("UPDATE artworks SET availability='available' WHERE id='waben1'").run();
+j3.works.find(w => w.id === 'waben1').availability = 'available';
+await db.prepare("UPDATE versions SET snapshot=? WHERE artist_id='aben'").bind(JSON.stringify(j3)).run();
+const sold1 = JSON.stringify((await db.prepare("SELECT id, availability, price_eur FROM artworks ORDER BY id").all()).results);
+check('D12 curation never changes availability or price: the sold works stay sold, without price; the available work stays available',
+  sold0 === sold1 && (await db.prepare("SELECT availability a, price_eur p FROM artworks WHERE id='waann2'").first()).a === 'sold'
+  && (await db.prepare("SELECT availability a FROM artworks WHERE id='waann1'").first()).a === 'available', `${sold0.length} ${sold1.length}`);
 check('D7 nothing about the display-only artist changed (artworks, images, versions, queue)', JSON.stringify(await artistRows(db, 'adex')) === before);
 
 // ---- 2. View Studio (founder read-only preview of the saved draft) ----
@@ -135,6 +176,25 @@ check('G2 the existing status controls are kept (Pause, Back to preparation)', /
 const cu = await pg.locator('.st-cu').innerText();
 check('G3 Curate names the display-only work plainly and never draws an empty tile (name only for the artist with no usable photograph)',
   /Sold · display only/.test(cu) && /Name only/.test(cu) && await pg.locator('.st-cu .st-gm-noimg').count() === 0, cu.slice(0, 800));
+// the founder's own workflow in Curate: Ann (opening place 2) has an available and a sold work; choose, switch, save
+const reset = await call('PUT', '/api/admin/curation/spaces', FOUNDER, { items: ARR({ aann: { w: 'waann1' }, adex: { w: 'wadex1', d: true } }) });
+await pg.reload({ waitUntil: 'networkidle' }); await pg.locator('.st-gm-tabs button[data-g="spaces"]').click(); await pg.waitForTimeout(600);
+const annRow = pg.locator('.st-cu-list > li').nth(1);
+const annNote0 = await annRow.innerText();
+await annRow.locator('button.st-btn[data-cu="pick"]').click(); await pg.waitForTimeout(300);
+const pickTxt = await pg.locator('.st-cu-pick').innerText();
+await pg.locator('.st-cu-pick button[data-w="waann1"]').click(); await pg.waitForTimeout(200);
+const annNote1 = await pg.locator('.st-cu-list > li').nth(1).innerText();
+await pg.locator('.st-cu-list > li').nth(1).locator('button.st-btn[data-cu="pick"]').click(); await pg.waitForTimeout(300);
+await pg.locator('.st-cu-pick button[data-w="waann2"]').click(); await pg.waitForTimeout(200);
+const annNote2 = await pg.locator('.st-cu-list > li').nth(1).innerText();
+await pg.locator('[data-cu-save]').click(); await pg.waitForTimeout(1200);
+const saveTxt = await pg.locator('.st-cu-save').innerText();
+const vG = await view(), annD = SP(vG).draft.find(r => r.artist_id === 'aann');
+check('G3b Curate: in the opening row the founder is offered the artist’s sold work beside the available one, labelled display only; choosing it saves her display choice, choosing the available work clears it',
+  reset.s === 200 && !/Your curatorial choice/.test(annNote0) && /Sold · display only/.test(pickTxt) && !/Your curatorial choice/.test(annNote1) && /Your curatorial choice/.test(annNote2)
+  && /matches the published|differs from the published/.test(saveTxt)
+  && annD.position === 2 && annD.artwork_id === 'waann2' && annD.display_choice === true, JSON.stringify({ reset: reset.s, saveTxt, annNote0: annNote0.slice(0, 200), pickTxt: pickTxt.slice(0, 200), annNote1: annNote1.slice(0, 200), annD }));
 if (OUT) { await card.screenshot({ path: `${OUT}/spaces-status.png` }); await pg.locator('.st-cu').screenshot({ path: `${OUT}/spaces-curate.png` }); }
 await pg.locator('.st-gm-tabs button[data-g="contemporary"]').click(); await pg.waitForTimeout(500);
 const cc = await pg.locator('.st-gm-status').innerText();

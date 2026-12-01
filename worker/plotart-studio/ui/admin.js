@@ -1125,12 +1125,13 @@
     let cu = null, arr = [], dirtyC = false, pick = null;
     // display-only works (sold or not for sale, published with a photograph) may represent an artist (1 Dec 2026);
     // available works stay the automatic first choice
-    // ... only for an artist with no available work, and only from place 4 on (the opening row needs an available work)
+    // ... automatically only for an artist with no available work, from place 4 on. A DELIBERATE choice (founder, 1 Dec
+    // 22:37): the founder may choose any display-only work in any place, opening row included; it is saved as such.
     const avail = a => !!a && a.works.some(v => v.eligible);
     const okW = (a, w) => !!w && (w.eligible || (w.display && !avail(a))), firstW = a => a && (a.works.find(v => v.eligible) || a.works.find(v => v.display));
     const dispTag = w => w && !w.eligible && w.display ? (w.availability === 'sold' ? 'Sold · display only' : 'Not for sale · display only') : '';
     const CUG = () => cu && cu.installed ? cu.galleries.find(x => x.gallery_id === g) : null;
-    function loadArr() { const x = CUG(); arr = x ? x.draft.filter(r => !r.hidden).map(r => ({ artist_id: r.artist_id, artwork_id: r.artwork_id, new: !!r.new, auto: !!r.automatic_arrangement })) : []; dirtyC = false; pick = null;
+    function loadArr() { const x = CUG(); arr = x ? x.draft.filter(r => !r.hidden).map(r => ({ artist_id: r.artist_id, artwork_id: r.artwork_id, new: !!r.new, auto: !!r.automatic_arrangement, display: !!r.display_choice })) : []; dirtyC = false; pick = null;
       // an opening place always shows an artwork: the artist's first available one until you choose (29 Nov 2026)
       arr.forEach((r, k) => { if (k < 3 && !r.artwork_id && x) { const a = x.artists.find(z => z.artist_id === r.artist_id), w = a && a.works.find(v => v.eligible); if (w) r.artwork_id = w.artwork_id; } }); }
     function moveTo(i, j) {
@@ -1154,12 +1155,14 @@
       const x = CUG(); if (!x) return '';
       const prep = x.status !== 'open', A = id => x.artists.find(a => a.artist_id === id);
       const shownOf = (it, i) => { const a = A(it.artist_id); if (!a) return null;
+        const mine = it.display && it.artwork_id && a.works.find(w => w.artwork_id === it.artwork_id && w.display);   // deliberate display choice
+        if (mine) return mine;
         if (i < 3) return (it.artwork_id && a.works.find(w => w.artwork_id === it.artwork_id && w.eligible)) || null;
         return (it.artwork_id && a.works.find(w => w.artwork_id === it.artwork_id && okW(a, w))) || firstW(a) || null; };
       const gone = x.draft.filter(r => r.hidden);
       const pubNotice = new Map(x.published.filter(r => r.notice).map(r => [r.artist_id, r.notice]));
       const row = (it, i) => { const a = A(it.artist_id), w = shownOf(it, i), open = i < 3;
-        const note = open && !w ? 'Opening row: choose an available artwork' : it.auto ? 'Selected automatically: keep it, or choose another' : it.new ? 'Newly published: added at the end' : (!open && !it.artwork_id && w ? `Automatic: “${E(w.title)}” (${w.eligible ? 'their first available work' : 'no available work; ' + E(dispTag(w).toLowerCase())})` : !open && !w ? 'No published photograph: listed by name only on the website (no empty tile)' : (pubNotice.get(it.artist_id) && !dirtyC ? E(pubNotice.get(it.artist_id)) : ''));
+        const note = it.display && w && !w.eligible ? 'Your curatorial choice: shown for display, never offered for sale' : open && !w ? 'Opening row: choose an available artwork, or a sold or not-for-sale work for display' : it.auto ? 'Selected automatically: keep it, or choose another' : it.new ? 'Newly published: added at the end' : (!open && !it.artwork_id && w ? `Automatic: “${E(w.title)}” (${w.eligible ? 'their first available work' : 'no available work; ' + E(dispTag(w).toLowerCase())})` : !open && !w ? 'No published photograph: listed by name only on the website (no empty tile)' : (pubNotice.get(it.artist_id) && !dirtyC ? E(pubNotice.get(it.artist_id)) : ''));
         return `<li class="st-cu-row${open ? ' is-open' : ''}" data-i="${i}">
           <span class="st-cu-n">${String(i + 1).padStart(2, '0')}</span>
           <button type="button" class="st-cu-thumb" data-cu="pick" data-i="${i}" aria-label="Choose the artwork for ${E(a ? a.display_name : '')}">${w && w.image ? `<img src="/api/admin/featured/image/${E(w.image.id)}" alt="">` : '<span class="st-cu-noimg">Name only</span>'}</button>
@@ -1168,12 +1171,12 @@
             <label class="st-sr" for="cu-to-${i}">Move ${E(a ? a.display_name : '')} to position</label><select id="cu-to-${i}" data-cu-to="${i}">${arr.map((_, j) => `<option value="${j}"${j === i ? ' selected' : ''}>${j < 3 ? `${j + 1} · opening` : j + 1}</option>`).join('')}</select>
             <button class="st-btn st-btn--small" data-cu="pick" data-i="${i}">Artwork…</button></span>
           ${pick === i && a ? `<div class="st-cu-pick" role="group" aria-label="Artworks by ${E(a.display_name)}">${open ? '' : `<button type="button" class="st-cu-opt${!it.artwork_id ? ' is-on' : ''}" data-cu="art" data-i="${i}" data-w=""><span class="st-cu-auto">Automatic</span><span>First available work${avail(a) ? '' : ' (none: first display-only work)'}</span></button>`}
-            ${[...a.works.filter(w2 => w2.eligible), ...(open || avail(a) ? [] : a.works.filter(w2 => w2.display))].map(w2 => `<button type="button" class="st-cu-opt${it.artwork_id === w2.artwork_id ? ' is-on' : ''}" data-cu="art" data-i="${i}" data-w="${E(w2.artwork_id)}"><img src="/api/admin/featured/image/${E(w2.image.id)}" alt=""><span>${E(w2.title)}</span>${dispTag(w2) ? `<span class="st-cu-disp">${dispTag(w2)}</span>` : ''}</button>`).join('') || `<p class="st-muted">${open ? 'No available artwork: the opening row needs one.' : 'No published artwork with a photograph.'}</p>`}</div>` : ''}
+            ${[...a.works.filter(w2 => w2.eligible), ...a.works.filter(w2 => w2.display && !w2.eligible)].map(w2 => `<button type="button" class="st-cu-opt${it.artwork_id === w2.artwork_id ? ' is-on' : ''}" data-cu="art" data-i="${i}" data-w="${E(w2.artwork_id)}"${w2.eligible ? '' : ' data-display="1"'}><img src="/api/admin/featured/image/${E(w2.image.id)}" alt=""><span>${E(w2.title)}</span>${dispTag(w2) ? `<span class="st-cu-disp">${dispTag(w2)}</span>` : ''}</button>`).join('') || `<p class="st-muted">No published artwork with a photograph.</p>`}</div>` : ''}
           ${i === 2 && arr.length > 3 ? '' : ''}</li>${i === 2 && arr.length > 3 ? '<li class="st-cu-sep" aria-hidden="true">The rest of the gallery</li>' : ''}`; };
       const prev = arr.map((it, i) => ({ it, i, w: shownOf(it, i), a: A(it.artist_id) })).filter(v => v.a);
       const op = prev.filter(v => v.i < 3 && v.w), rest = prev.filter(v => v.i >= 3);
       return `<section class="st-card st-cu"><h2>Curate ${E(x.title)}</h2>
-        <p class="st-muted">One list for the whole ${E(x.title)} page. Places 1–3 are the large opening row; everyone else follows in this order, each once, with the artwork you choose (or their first available work). The chosen artwork also represents the artist on Living Gallery, Art for Hire and the opportunity lists. Saving keeps a private draft; the website changes only when you publish.${prep ? ` <b style="color:var(--ivory);font-weight:500">${E(x.title)} is in preparation: you can arrange it privately; it can be published once the gallery is open.</b>` : ''}</p>
+        <p class="st-muted">One list for the whole ${E(x.title)} page. Places 1–3 are the large opening row; everyone else follows in this order, each once, with the artwork you choose (or their first available work). You may choose a sold or not-for-sale work for display in any place; it is never offered for sale, and its price and availability do not change. The chosen artwork also represents the artist on Living Gallery, Art for Hire and the opportunity lists; where a work must be available (Art for Hire and the opportunity lists), a display-only choice gives way to their first available work. Saving keeps a private draft; the website changes only when you publish.${prep ? ` <b style="color:var(--ivory);font-weight:500">${E(x.title)} is in preparation: you can arrange it privately; it can be published once the gallery is open.</b>` : ''}</p>
         ${x.notices.filter(n => n.opening).length ? `<div class="st-sc-alert" role="alert">${x.notices.filter(n => n.opening).map(n => `<p style="margin:0 0 4px"><b>Opening place ${n.position} is empty on the public page:</b> “${E(n.title || '')}” by ${E(n.display_name)}: ${E(n.notice)}. Nothing has been put in its place.</p>`).join('')}</div>` : ''}
         ${gone.length ? `<p class="st-muted">No longer shown, and left out when you save: ${gone.map(r => E(r.display_name)).join(', ')}.</p>` : ''}
         ${arr.length ? `<ol class="st-cu-list">${arr.map(row).join('')}</ol>` : '<p class="st-muted">No published members yet.</p>'}
@@ -1337,13 +1340,13 @@
       if (b.dataset.cu) {
         const i = +b.dataset.i, x = CUG();
         if (b.dataset.cu === 'pick') { pick = pick === i ? null : i; return draw(); }
-        if (b.dataset.cu === 'art') { arr[i] = { ...arr[i], artwork_id: b.dataset.w || null }; pick = null; dirtyC = true; return draw(); }
+        if (b.dataset.cu === 'art') { arr[i] = { ...arr[i], artwork_id: b.dataset.w || null, display: b.dataset.display === '1' }; pick = null; dirtyC = true; return draw(); }
         const j = b.dataset.cu === 'up' ? i - 1 : i + 1; moveTo(i, j); return draw();
       }
       if (b.hasAttribute('data-cu-save')) {
-        const bad = arr.slice(0, 3).find(it => { const a = CUG().artists.find(z => z.artist_id === it.artist_id); return !it.artwork_id || !a || !a.works.some(w => w.eligible && w.artwork_id === it.artwork_id); });
-        if (bad) { msg = 'Each of the three opening places needs an available artwork: choose one with “Artwork…”.'; return draw(); }
-        return act(() => api('PUT', `/api/admin/curation/${g}`, { items: arr.map(it => ({ artist_id: it.artist_id, artwork_id: it.artwork_id || null })) }), 'Draft saved (not published)');
+        const bad = arr.slice(0, 3).find(it => { const a = CUG().artists.find(z => z.artist_id === it.artist_id); return !it.artwork_id || !a || !a.works.some(w => (w.eligible || (it.display && w.display)) && w.artwork_id === it.artwork_id); });
+        if (bad) { msg = 'Each of the three opening places needs an artwork: choose an available one, or a sold or not-for-sale work for display, with “Artwork…”.'; return draw(); }
+        return act(() => api('PUT', `/api/admin/curation/${g}`, { items: arr.map(it => ({ artist_id: it.artist_id, artwork_id: it.artwork_id || null, ...(it.display && it.artwork_id ? { display: true } : {}) })) }), 'Draft saved (not published)');
       }
       if (b.hasAttribute('data-cu-publish')) {
         if (!confirm(`Publish this arrangement on the ${TITLE[g]} page? The opening row and the whole gallery order change together, through the usual protected publishing.`)) return;
