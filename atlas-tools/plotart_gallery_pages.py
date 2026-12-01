@@ -114,7 +114,7 @@ def main_image(w):
 # only a weak one is composed here, in the builder, from the artist's own title and medium (gallery.json is never
 # changed). Weak: missing, fewer than four words, or nothing but the title. An artist's alt that is otherwise good but
 # repeated word for word on another of their works keeps every word and is prefixed with the work's own title, so each
-# image says which work it is. Artist and artwork pages only; collection and opportunity pages keep the export's alt.
+# image says which work it is. Artist, artwork, collection, guide and price-band pages (C6, 1 Dec 2026); opportunity pages keep the export's alt.
 def _words(t):
     return re.findall(r"[^\W_]+", str(t or "").casefold())
 

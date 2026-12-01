@@ -291,7 +291,7 @@ def collection_card(pkg, w, n, refine=False):
             '<p class="pa-coll-artist"><a href="../artists/%s/">%s</a></p>'
             '<p class="pa-coll-meta">%s<span aria-hidden="true"> · </span><span class="pa-coll-size">%s</span></p>'
             '<p class="pa-coll-price">%s</p>%s</div></li>') % (
-        E(url), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(im["alt"]),
+        E(url), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
         ' fetchpriority="high"' if n == 1 else ("" if eager else ' loading="lazy"'),
         E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)), credit)
 
@@ -447,7 +447,7 @@ def band_row(packages, prefix=""):
         cards.append('<li><a class="pa-band-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 44vw, 240px" width="%d" height="%d" '
                      'alt="%s" loading="lazy" decoding="async"></a><p class="pa-band-label">%s</p><p class="pa-band-t"><a href="%s">%s</a></p>'
                      '<p class="pa-band-m">%s · %s</p></li>' % (
-                         E(url), E(img + d["file"]), E(P.srcset(im, img)), d["pixels"][0], d["pixels"][1], E(im["alt"]), E(label),
+                         E(url), E(img + d["file"]), E(P.srcset(im, img)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)), E(label),
                          E(url), E(w["title"]), E(pkg["artist"]["display_name"]), E(P.price_line(w))))
     return ('<div class="pa-band" aria-labelledby="bandH"><h2 class="pa-band-h" id="bandH">Available now, by price</h2>'
             '<ul class="pa-band-list">%s</ul><p class="pa-band-more"><a href="%sartworks/">See all available artworks<span aria-hidden="true"> →</span></a></p></div>') % (
@@ -498,7 +498,7 @@ def content(path, packages):
         cards.append('<li><a class="pa-guide-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 90vw, 380px" '
                      'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
                      '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s</p></li>' % (
-                         E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(im["alt"]),
+                         E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
                          E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w))))
     n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
