@@ -121,9 +121,15 @@ def size_line(w):
     return cm, inch
 
 
+NBSP = "\u00a0"
+
+
 def size_text(w):
-    """The size shown to people: "100 × 70 cm (39.4 × 27.6 in)". Search metadata keeps centimetres only (size_line()[0])."""
-    return "%s (%s)" % size_line(w)
+    """The size shown to people: "100 × 70 cm (39.4 × 27.6 in)". Search metadata keeps centimetres only (size_line()[0]).
+    Each group is held together with no-break spaces, so a narrow card breaks only between the centimetres and the
+    inches, never inside a measurement ("… 9.8" / "in)")."""
+    cm, inch = size_line(w)
+    return "%s (%s)" % (cm.replace(" ", NBSP), inch.replace(" ", NBSP))
 
 
 def srcset(img, prefix):

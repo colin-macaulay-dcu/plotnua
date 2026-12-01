@@ -85,7 +85,7 @@ const check = (name, fn) => { fn(); count++; console.log('PASS ' + name); };
     const pyOut = py('print(json.dumps([P.size_text(w) for w in json.load(sys.stdin)]))', works);
     works.forEach((w, i) => {
       assert.equal(R.sizeText(w), pyOut[i]);
-      assert.match(pyOut[i], /^[\d.]+( × [\d.]+){1,2} cm \([\d.]+( × [\d.]+){1,2} in\)$/);
+      assert.match(pyOut[i], /^[\d.]+(\u00a0×\u00a0[\d.]+){1,2}\u00a0cm \([\d.]+(\u00a0×\u00a0[\d.]+){1,2}\u00a0in\)$/);   // breaks only before the inches
     });
     console.log(`     (${works.length} works, ${works.filter(w => w.d_cm).length} with a depth)`);
   });

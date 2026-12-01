@@ -57,7 +57,8 @@ export function sizeLine(w) {
   return [dims.map(g6).join(' × ') + ' cm', dims.map(inchText).join(' × ') + ' in'];
 }
 // What people see: "100 × 70 cm (39.4 × 27.6 in)"; '' for an unfinished artwork in a preview.
-export function sizeText(w) { const [cm, inch] = sizeLine(w); return cm ? `${cm} (${inch})` : ''; }
+// Each group is held together with no-break spaces (as size_text), so a card breaks only between cm and inches.
+export function sizeText(w) { const [cm, inch] = sizeLine(w); return cm ? `${cm.replace(/ /g, '\u00a0')} (${inch.replace(/ /g, '\u00a0')})` : ''; }
 // Preview images: one size, served from the Studio ("img/<image id>"), so the markup matches the published page.
 const pick = i => ({ file: i.id, pixels: [i.pw || i.width, i.ph || i.height] });
 const srcset = i => `img/${i.id} ${i.pw || i.width}w`;
