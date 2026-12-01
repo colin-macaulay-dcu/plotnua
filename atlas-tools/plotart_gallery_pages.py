@@ -114,7 +114,7 @@ def main_image(w):
 # only a weak one is composed here, in the builder, from the artist's own title and medium (gallery.json is never
 # changed). Weak: missing, fewer than four words, or nothing but the title. An artist's alt that is otherwise good but
 # repeated word for word on another of their works keeps every word and is prefixed with the work's own title, so each
-# image says which work it is. Artist and artwork pages only; collection and opportunity pages keep the export's alt.
+# image says which work it is. Artist, artwork, collection, guide and price-band pages (C6, 1 Dec 2026); opportunity pages keep the export's alt.
 def _words(t):
     return re.findall(r"[^\W_]+", str(t or "").casefold())
 
@@ -781,8 +781,10 @@ ARTIST_META = {
                     "Nick Munier, of MasterChef Ireland and Hell’s Kitchen, worked alongside Marco Pierre White. Now he paints: see {works}{from_price} and enquire."),
     # bio: "Dublin-based contemporary artist originally from Cahirciveen, Co. Kerry"; "painting, printmaking, photography and
     # collage"; "Inspired by the Irish landscape, coastal settings"; "vibrant, layered artworks"
-    "carolyn-walsh": ("Carolyn Walsh Art | Coastal Mixed-Media Works | PlotArt",
-                      "Carolyn Walsh is a Dublin-based artist from Cahirciveen, Co. Kerry, making layered coastal works in paint, print and collage. See {works}{from_price}."),
+    # SEO Phase 2 (founder approval 1 Dec 2026; Search Console: "carolyn walsh art" ~position 5, no clicks): the searched phrase
+    # first, then what the work is. Facts verified against her published biography 1 Dec 2026; figures live.
+    "carolyn-walsh": ("Carolyn Walsh Art – Original Coastal Mixed-Media | PlotArt",
+                      "Original coastal art by Carolyn Walsh, from Cahirciveen, Co. Kerry, and based in Dublin: layered paint, print and collage. {works}{from_price}."),
     # bio: "Hewson won the Whyte's Award for painting at the 190th RHA Annual Exhibition"; "currently Artist in Residence at
     # The Royal Hibernian Academy"; statement: "abstract language that ... extends into print"
     "leah-hewson": ("Leah Hewson | Abstract Paintings & Prints | PlotArt",
@@ -795,8 +797,19 @@ ARTIST_META = {
     # bio: "his studio occupies a former church organ factory near the historic centre of Göttingen"; "Working with pigments,
     # oils, emulsions and varnishes, he incorporates raw silk powder and fibres"; "layering of translucent and opaque
     # substances". (No nationality wording: the page states what he makes and where his studio is.)
-    "fintan-whelan": ("Fintan Whelan – Abstract Paintings | PlotArt",
-                      "Fintan Whelan, an abstract painter with a studio in Göttingen, layers pigment, oil and raw silk into translucent surfaces. See {works}{from_price}."),
+    # SEO Phase 2 (founder approval 1 Dec 2026; "fintan whelan abstract" ~position 29): his own biography calls him "a contemporary
+    # Irish abstract painter" (b. 1967, Dublin), so the artist's own wording is used.
+    "fintan-whelan": ("Fintan Whelan – Irish Abstract Painter | PlotArt",
+                      "Dublin-born abstract painter Fintan Whelan layers pigment, oil and raw silk into translucent surfaces in his Göttingen studio. {works}{from_price}."),
+    # SEO Phase 2 (founder approval 1 Dec 2026): the conventional spelling in search metadata only, so "Ronan Bowes" searches find
+    # him; his chosen artistic identity "R o n a n  B o w e s" stays the visible name, and the address is unchanged.
+    # bio: "Irish contemporary painter living and working in Northern Ireland"; county Tyrone (published).
+    "ronan-bowes": ("Ronan Bowes – Original Paintings | PlotArt",
+                    "Original paintings by Ronan Bowes (R o n a n  B o w e s), a painter living and working in Northern Ireland. {works}{from_price}."),
+    # SEO Phase 2 (founder approval 1 Dec 2026): title case in search metadata only (the visible name stays as she wrote it).
+    # bio: "born in Co.Wexford ... where she now resides"; "paints colourful, textured abstracts and landscapes".
+    "martina-furlong": ("Martina Furlong | Original Paintings for Sale | PlotArt",
+                        "Martina Furlong paints colourful, textured abstracts and landscapes in Co. Wexford. {works}{from_price}, with sizes and prices."),
 }
 TITLE_LIMIT, DESCRIPTION_LIMIT = 60, 160
 
@@ -844,6 +857,7 @@ def artist_meta(pkg):
     prices = [w["price_eur"] for w in available if w.get("price_eur") and not w.get("price_on_request")]
     works = ("%d original %s" % (len(available), "work" if len(available) == 1 else "works")) if available else "the artist’s original work"
     description = template.format(works=works, from_price=(" from " + euro(min(prices))) if prices else "")
+    description = re.sub(r"(\. )([a-z])", lambda m: m.group(1) + m.group(2).upper(), description)   # "... collage. 5 original works" / "The artist’s"
     if len(title) > TITLE_LIMIT or len(description) > DESCRIPTION_LIMIT:
         return standard
     return title, description

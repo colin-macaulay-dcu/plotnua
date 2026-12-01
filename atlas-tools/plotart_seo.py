@@ -28,6 +28,7 @@ COLLECTION_SWITCHES = {"artworks/index.html": ("artworks_indexable", "artworks_i
 LANDING_SWITCHES = {"original-art-under-1000/index.html": ("under_1000_indexable", "under_1000_in_sitemap"),
                     "original-prints-ireland/index.html": ("original_prints_indexable", "original_prints_in_sitemap"),
                     "oil-paintings-ireland/index.html": ("oil_paintings_indexable", "oil_paintings_in_sitemap"),
+                    "acrylic-paintings-ireland/index.html": ("acrylic_paintings_indexable", "acrylic_paintings_in_sitemap"),
                     "mixed-media-art-ireland/index.html": ("mixed_media_indexable", "mixed_media_in_sitemap"),
                     "art-for-offices/index.html": ("art_for_offices_indexable", "art_for_offices_in_sitemap"),
                     "small-artworks/index.html": ("small_artworks_indexable", "small_artworks_in_sitemap"),
@@ -37,6 +38,9 @@ LANDING_SWITCHES = {"original-art-under-1000/index.html": ("under_1000_indexable
                     "coastal-art-ireland/index.html": ("coastal_art_indexable", "coastal_art_in_sitemap")}
 COLLECTION_PATHS += tuple(LANDING_SWITCHES)
 COLLECTION_SWITCHES.update(LANDING_SWITCHES)
+# The two newer principal galleries (SEO Phase 2, 1 Dec 2026): (indexable switch, sitemap switch). See indexable().
+GALLERY_SWITCHES = {"spaces/index.html": ("spaces_indexable", "spaces_in_sitemap"),
+                    "being/index.html": ("being_indexable", "being_in_sitemap")}
 EDITORIAL_PATHS = ("choose-art-for-living-room.html",)
 # Commercial Conversion Sprint 1 (founder approval 26 Nov 2026): the homepage's availability line and the living-room
 # guide's price-band recommendations are generated regions too, refreshed from published galleries at every publication
@@ -56,6 +60,11 @@ def canonical(path):
     return ORIGIN + (path[:-10] if path.endswith("index.html") else path)
 
 
+# Conventional search names for artists whose public identity is styled differently (SEO Phase 2, founder approval 1 Dec
+# 2026). Structured data only (Person.alternateName); the visible name and the address never change here. PIGSY is NOT
+# listed: the founder requires the artist's own public usage and preference to be confirmed first.
+ALTERNATE_NAMES = {"ronan-bowes": "Ronan Bowes"}
+
 def indexable(path, launch):
     if path == "services.html" and launch.get("services_page") is not True:   # paused 19 Nov 2026: never indexed while withdrawn
         return False
@@ -67,6 +76,12 @@ def indexable(path, launch):
         return launch.get("buyer_guides_indexable") is True
     if path in COLLECTION_PATHS:
         return launch.get(COLLECTION_SWITCHES[path][0]) is True
+    if path in GALLERY_SWITCHES:
+        # Spaces and Being (SEO Phase 2, founder approval 1 Dec 2026): indexable only when the gallery is OPEN (the
+        # Studio-synchronised <key>_gallery_state) AND its own switch is on. The switches stay off until the coordinated
+        # plotart.ie cutover (B1); a gallery in preparation is never indexable, whatever its switch says.
+        key_ = path.split("/")[0]
+        return launch.get(key_ + "_gallery_state") == "open" and launch.get(GALLERY_SWITCHES[path][0]) is True
     key = {"index.html": "home_indexable", "gallery/index.html": "gallery_indexable",
            "about.html": "about_indexable", "founding-25.html": "f25_page_indexable",
            "mobile-gallery/index.html": "mobile_gallery_indexable",
@@ -121,6 +136,7 @@ def sitemap_paths(packages, launch):
     paths = [p for p in ("index.html", "gallery/index.html", "about.html", "founding-25.html") + GUIDE_PATHS + EDITORIAL_PATHS + TOOL_PATHS if indexable(p, launch)]
     # The collection is listed only by its own sitemap switch (prepared 13 Nov 2026; off until the founder approves).
     paths += [p for p in COLLECTION_PATHS if indexable(p, launch) and launch.get(COLLECTION_SWITCHES[p][1]) is True]
+    paths += [p for p in GALLERY_SWITCHES if indexable(p, launch) and launch.get(GALLERY_SWITCHES[p][1]) is True]
     if indexable("art-for-hire/index.html", launch):
         paths.append("art-for-hire/index.html")
     if indexable("commissions/index.html", launch):      # founder decision 17 Nov 2026: indexed and in the sitemap
@@ -270,6 +286,8 @@ def artist_metadata(path, pkg, launch=None):
     artist_url = canonical(base + "index.html")
     url = canonical(path)
     person = {"@type": "Person", "@id": artist_url + "#artist", "name": a["display_name"], "url": artist_url}
+    if ALTERNATE_NAMES.get(a["slug"]):
+        person["alternateName"] = ALTERNATE_NAMES[a["slug"]]
     if same_as(a):
         person["sameAs"] = same_as(a)
     if a.get("portrait") and a["portrait"].get("derivatives"):
