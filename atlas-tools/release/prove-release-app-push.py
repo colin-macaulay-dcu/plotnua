@@ -44,6 +44,7 @@ RELEASING = {
     "atlas-stats.yml": {"refresh": ["Commit, only if a governed figure changed"]},
     "atlas-match-universe-refresh.yml": {"refresh": ["Publish the candidates, only if they are genuinely different"]},
     "release-freshness.yml": {"refresh": ["Refresh stale candidates as new release branches"]},   # 27 Nov 2026
+    "price-expiry-refresh.yml": {"refresh": ["Commit and request the routine release, only if a price fell back"]},   # 1 Dec 2026
 }
 SELF_PROMOTING = ["plotart", "garden", "ideas"]
 
