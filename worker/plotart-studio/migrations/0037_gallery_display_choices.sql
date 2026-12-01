@@ -12,7 +12,7 @@
 -- Nothing here offers a work for sale: gallery cards never show price or availability, and the artwork's own record
 -- (availability, price, purchase restrictions) is only read.
 --
--- Safe to run again: CREATE ... IF NOT EXISTS. Rollback: DROP TABLE gallery_display_choices (choices then revert to the
+-- Safe to run again: CREATE ... IF NOT EXISTS. Rollback: remove the new table gallery_display_choices (choices then revert to the
 -- earlier automatic behaviour; no other data is affected).
 -- Compatibility: the live Studio never reads this table; the new Studio uses it only once it exists.
 CREATE TABLE IF NOT EXISTS gallery_display_choices (
