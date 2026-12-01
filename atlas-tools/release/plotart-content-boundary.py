@@ -94,7 +94,7 @@ GRID = re.compile(rb'<!-- pa-vg-collection:begin -->.*?<!-- pa-vg-collection:end
 HIRE_PAGE = "plotart/art-for-hire/index.html"
 HIRE = re.compile(rb'<!-- pa-hire-catalogue:begin -->.*?<!-- pa-hire-catalogue:end -->', re.S)
 HIRE_CARD = re.compile(rb'<li class="pa-hire-card" data-hire-work="[^"]+".*?</li>', re.S)
-DETAILS = re.compile(r'class="pa-ag-title">([^<]*)<|class="pa-ag-sub">([^<]*)<|<h1(?: [^>]*)?>(.*?)</h1>|class="pa-aw-dl">(.*?)</dl>|class="pa-aw-desc">([^<]*)<|<img [^>]*src="(img/[^"]+)"', re.S)
+DETAILS = re.compile(r'class="pa-ag-title">([^<]*)<|class="pa-ag-sub">([^<]*)<|<h1>([^<]*)</h1>|class="pa-aw-dl">(.*?)</dl>|class="pa-aw-desc">([^<]*)<|<img [^>]*src="(img/[^"]+)"', re.S)
 PRICES = re.compile(r'class="pa-(?:ag-status|aw-price[^"]*)">(€[^<]*)<')
 
 

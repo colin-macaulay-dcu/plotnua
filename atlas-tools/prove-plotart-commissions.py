@@ -129,10 +129,6 @@ for f in pkgs:
         if not hasattr(M, "display_alt"):
             b = {k: without_page_fixes(pkg, k, v) for k, v in b.items()}
         for k in a:
-            # artist names keep each word together (1 Dec 2026): the profile heading's declared markup only, only while main's
-            # renderer predates it (name_heading, name_words); the name's text is unchanged
-            if not hasattr(M, "name_heading") and b.get(k) is not None:
-                b[k] = re.sub(r'<span class="pa-ag-nw">(.*?)</span>', r"\1", re.sub(r'<h1 style="--pa-name-ch:\d+">', "<h1>", b[k]))
             if a[k] == b.get(k) or (k == "index" and shows):
                 same += 1
             else:
@@ -161,7 +157,7 @@ g = B["index"]
 sec = re.search(r'\n<section class="pa-ag-com" id="commission" aria-labelledby="agComH">.*?</section>\n', g, re.S)
 pills = re.search(r'<div class="pa-ag-opps">.*?</ul></div>', g, re.S)
 check("C3a the gallery page gains one \"Open for commissions\" section (heading, the artist named, a link to the Commissions page) and a Commissions pill",
-      sec is not None and g.count('id="commission"') == 1 and g.count(">Open for commissions</h2>") == 1 and "Leah Hewson welcomes enquiries" in re.sub(r"</?span[^>]*>", "", sec.group(0))
+      sec is not None and g.count('id="commission"') == 1 and g.count(">Open for commissions</h2>") == 1 and "Leah Hewson welcomes enquiries" in sec.group(0)
       and 'href="../../commissions/"' in sec.group(0) and pills is not None and pills.group(0).count('href="../../commissions/"') == 1)
 check("C3b …one \"Enquire about a commission\" button (solid, sharing its wrapper with the form) and one commission form about the artist",
       g.count(">Enquire about a commission</a>") == 1 and g.count('data-kind="commission"') == 1
