@@ -6,7 +6,9 @@ GET requests. It proves the token can do what a Studio deployment needs and noth
   needed   the token is active, and can list the account's Workers scripts (Workers Scripts: Edit includes read)
   refused  D1 databases, KV, R2, Pages, Access applications, account members, API token management, DNS zones
 Anything broader, any unexpected answer, or no answer at all: FAIL (exit 1), and the deployment does not start.
-Prints only check names and PASS/FAIL; never the token, the account identifier or any response body.
+Prints only check names and PASS/FAIL; never the token, the account identifier or any response body. On a FAIL it adds a
+sanitised diagnosis (1 Dec 2026): the HTTP status, Cloudflare's success flag, its numeric error codes, and how many items
+a list returned. Never a name, identifier, message text or other content from the response.
   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 cf-token-scope.py
 """
 import json, os, sys, urllib.error, urllib.request
@@ -31,19 +33,28 @@ def get(path):
         return 0, {}
 
 
+def diagnose(st, b):
+    """Sanitised: status, success flag, numeric error codes, list length. Nothing that identifies anything."""
+    b = b if isinstance(b, dict) else {}
+    codes = sorted({e.get("code") for e in (b.get("errors") or []) if isinstance(e, dict) and isinstance(e.get("code"), int)})
+    res = b.get("result")
+    n = len(res) if isinstance(res, list) else ("object" if isinstance(res, dict) else "none")
+    return "[HTTP %s; success=%s; error codes=%s; result items=%s]" % (st or "no answer", b.get("success"), codes or "none", n)
+
+
 def main():
     fails = 0
-    def report(ok, name):
+    def report(ok, name, st=None, b=None):
         nonlocal fails
-        print(("PASS  " if ok else "FAIL  ") + name); fails += 0 if ok else 1
+        print(("PASS  " if ok else "FAIL  ") + name + ("" if ok or st is None else "  " + diagnose(st, b))); fails += 0 if ok else 1
     if not TOKEN or not ACCT:
         print("FAIL  the deploy credential or the account identifier is not available in this environment"); return 1
     st, b = get("/user/tokens/verify")
     if not (st == 200 and b.get("success") and (b.get("result") or {}).get("status") == "active"):
         st, b = get(f"/accounts/{ACCT}/tokens/verify")      # an account-owned token
-    report(st == 200 and b.get("success") is True and (b.get("result") or {}).get("status") == "active", "the token is active")
+    report(st == 200 and b.get("success") is True and (b.get("result") or {}).get("status") == "active", "the token is active", st, b)
     st, b = get(f"/accounts/{ACCT}/workers/scripts")
-    report(st == 200 and b.get("success") is True, "it can read the account's Workers scripts (needed to deploy)")
+    report(st == 200 and b.get("success") is True, "it can read the account's Workers scripts (needed to deploy)", st, b)
     refused = [("D1 databases", f"/accounts/{ACCT}/d1/database"),
                ("Workers KV", f"/accounts/{ACCT}/storage/kv/namespaces"),
                ("R2 storage", f"/accounts/{ACCT}/r2/buckets"),
@@ -55,10 +66,10 @@ def main():
     for name, path in refused:
         st, b = get(path)
         report(st in (401, 403) or (st in (400, 404) and b.get("success") is False) or (st == 200 and b.get("success") is False),
-               f"it is refused {name}")
+               f"it is refused {name}", st, b)
     st, b = get("/zones?per_page=5")
     report(st in (401, 403) or (st == 200 and b.get("success") is True and b.get("result") == []) or b.get("success") is False,
-           "it sees no DNS zone")
+           "it sees no DNS zone", st, b)
     print(f"CLOUDFLARE DEPLOY CREDENTIAL SCOPE · {'OK' if fails == 0 else 'FAIL'} · {fails} failed")
     return 0 if fails == 0 else 1
 
