@@ -28,6 +28,7 @@ COLLECTION_SWITCHES = {"artworks/index.html": ("artworks_indexable", "artworks_i
 LANDING_SWITCHES = {"original-art-under-1000/index.html": ("under_1000_indexable", "under_1000_in_sitemap"),
                     "original-prints-ireland/index.html": ("original_prints_indexable", "original_prints_in_sitemap"),
                     "oil-paintings-ireland/index.html": ("oil_paintings_indexable", "oil_paintings_in_sitemap"),
+                    "acrylic-paintings-ireland/index.html": ("acrylic_paintings_indexable", "acrylic_paintings_in_sitemap"),
                     "mixed-media-art-ireland/index.html": ("mixed_media_indexable", "mixed_media_in_sitemap"),
                     "art-for-offices/index.html": ("art_for_offices_indexable", "art_for_offices_in_sitemap"),
                     "small-artworks/index.html": ("small_artworks_indexable", "small_artworks_in_sitemap"),
@@ -58,6 +59,11 @@ def switches():
 def canonical(path):
     return ORIGIN + (path[:-10] if path.endswith("index.html") else path)
 
+
+# Conventional search names for artists whose public identity is styled differently (SEO Phase 2, founder approval 1 Dec
+# 2026). Structured data only (Person.alternateName); the visible name and the address never change here. PIGSY is NOT
+# listed: the founder requires the artist's own public usage and preference to be confirmed first.
+ALTERNATE_NAMES = {"ronan-bowes": "Ronan Bowes"}
 
 def indexable(path, launch):
     if path == "services.html" and launch.get("services_page") is not True:   # paused 19 Nov 2026: never indexed while withdrawn
@@ -282,6 +288,8 @@ def artist_metadata(path, pkg, launch=None):
     artist_url = canonical(base + "index.html")
     url = canonical(path)
     person = {"@type": "Person", "@id": artist_url + "#artist", "name": a["display_name"], "url": artist_url}
+    if ALTERNATE_NAMES.get(a["slug"]):
+        person["alternateName"] = ALTERNATE_NAMES[a["slug"]]
     if same_as(a):
         person["sameAs"] = same_as(a)
     if a.get("portrait") and a["portrait"].get("derivatives"):

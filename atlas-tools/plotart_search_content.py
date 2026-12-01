@@ -555,11 +555,10 @@ def _subset(rows, keep, keep_pkg=None):
 
 
 def _home(f):
-    if not f["works"]:
-        return "Original Irish art online: a gallery of original work, each shown with its size and price. Enquire with the artist directly."
-    return ("Original Irish art online: %s by %s%s, each shown with its size and price. Enquire with the artist directly." % (
-        plural(f["works"], "available work", "available works"), plural(f["artists"], "artist", "artists"),
-        (" from " + P.euro(f["low"])) if f["low"] is not None else ""))
+    # SEO Phase 2 (founder approval 1 Dec 2026): the homepage targets the gallery itself; live counts and prices belong to
+    # All Artworks. The founder's approved wording, unchanged by inventory.
+    return ("An independently curated Irish art gallery showcasing original paintings, prints and mixed-media works by "
+            "established and emerging artists.")
 
 
 def _artworks(f):
@@ -567,7 +566,9 @@ def _artworks(f):
         return "Original paintings, prints and mixed-media works for sale in Ireland. See each size and price and enquire with the artist."
     span = (", from %s to %s" % (P.euro(f["low"]), P.euro(f["high"]))) if f["low"] is not None and f["high"] != f["low"] else \
         (", at %s" % P.euro(f["low"]) if f["low"] is not None else "")
-    return "%d original %s by %s, for sale in Ireland%s. Enquire with the artist." % (
+    # SEO Phase 2 (1 Dec 2026): purchasing routes stated accurately - most works are bought by enquiry through PlotArt,
+    # some through the artist's own arrangements or online checkout where offered - so no single route is implied.
+    return "%d original %s by %s, for sale in Ireland%s. Every work shows its size, price and how to buy." % (
         f["works"], series(f["kinds"] or ["works"]), plural(f["artists"], "artist", "artists"), span)
 
 
@@ -611,7 +612,7 @@ def _buy(f):
 
 
 HUB_META = {
-    "index.html": ("PlotArt | Original & Contemporary Irish Art Online", _home),
+    "index.html": ("PlotArt | Contemporary Irish Art Gallery", _home),
     "artworks/index.html": ("Original Irish Art for Sale | Paintings & Prints | PlotArt", _artworks),
     "large-artworks/index.html": ("Large Original Paintings for Sale in Ireland | PlotArt", _large),
     "original-art-under-500/index.html": ("Original Art Under €500 in Ireland | PlotArt", _under),
@@ -695,6 +696,13 @@ def is_oil(w):
     """An oil painting: the artist's own medium line names oil (oil bar included) and the work is a painting
     (P.artwork_kind). Mixed-media works that include oil stay on the mixed-media page."""
     return P.artwork_kind(w.get("medium")) == "Painting" and re.search(r"\boil\b", str(w.get("medium") or ""), re.I) is not None
+
+
+def is_acrylic(w):
+    """An acrylic painting (SEO Phase 2, founder approval 1 Dec 2026): acrylic is the PRIMARY medium, i.e. the artist's own
+    medium line begins with acrylic (50 available works on 1 Dec 2026). A work whose medium only mentions acrylic later
+    (mixed media, monoprint with acrylic) is not listed, so the page means what "acrylic paintings" says."""
+    return re.match(r"\s*acrylics?\b", str(w.get("medium") or ""), re.I) is not None
 
 
 def is_mixed(w):
@@ -853,6 +861,12 @@ def note_oil(rows):
     return _note(E(_facts(rows)), E(("Supports and materials the artists name, with the number of works: %s." % ", ".join(supports)) if supports else ""))
 
 
+def note_acrylic(rows):
+    supports = _count_kinds(rows, ((r"\bcanvas\b", "on canvas"), (r"\blinen\b", "on linen"), (r"\bpanel\b|\bboard\b|\bwood\b", "on panel or board"),
+                                   (r"\bpaper\b", "on paper"), (r"\bspray\b", "with spray paint"), (r"\bink\b", "with ink")))
+    return _note(E(_facts(rows)), E(("Supports and materials the artists name, with the number of works: %s." % ", ".join(supports)) if supports else ""))
+
+
 def note_mixed(rows):
     mats = _count_kinds(rows, ((r"collage", "collage"), (r"resin", "resin"), (r"spray paint", "spray paint"),
                                (r"oil stick|oil pastel", "oil stick or oil pastel"), (r"\bprint\b", "print"), (r"\bsilk\b", "raw silk"),
@@ -901,6 +915,9 @@ LANDING = {
     "oil-paintings-ireland/index.html": {"keep": is_oil, "name": "Original oil paintings for sale in Ireland", "crumb": "Oil paintings",
                                          "label": "Available original oil paintings", "count": "original %s in oil",
                                          "empty": "No oil paintings are available just now.", "note": note_oil},
+    "acrylic-paintings-ireland/index.html": {"keep": is_acrylic, "name": "Original acrylic paintings for sale in Ireland", "crumb": "Acrylic paintings",
+                                             "label": "Available original acrylic paintings", "count": "original %s in acrylic",
+                                             "empty": "No acrylic paintings are available just now.", "note": note_acrylic},
     "mixed-media-art-ireland/index.html": {"keep": is_mixed, "name": "Mixed media and collage art", "crumb": "Mixed media and collage",
                                            "label": "Available mixed-media and collage works", "count": "original mixed-media and collage %s",
                                            "empty": "No mixed-media works are available just now.", "note": note_mixed},
@@ -983,6 +1000,15 @@ def _d_prints(packages):
         "%s%s, with edition sizes. Enquire with the artist." % (_works(s, "original print", "original prints"), _from(s)))
 
 
+def _d_acrylic(packages):
+    s = _stats(packages, "acrylic-paintings-ireland/index.html")
+    if not s["n"]:
+        return "Original acrylic paintings by artists based or working in Ireland. Every work shows its size, price and how to buy."
+    return _fit("%s by %s based or working in Ireland%s. Every work shows its size, price and how to buy." % (
+        _plural(s["n"], "original acrylic painting", "original acrylic paintings"), _plural(s["a"], "artist", "artists"), _from(s)),
+        "%s%s. Every work shows its size, price and how to buy." % (_works(s, "acrylic painting", "acrylic paintings"), _from(s)))
+
+
 def _d_oil(packages):
     s = _stats(packages, "oil-paintings-ireland/index.html")
     if not s["n"]:
@@ -1053,6 +1079,7 @@ LANDING_META = {
     "original-art-under-1000/index.html": ("Original Art Under €1,000 in Ireland | PlotArt", _d_u1000),
     "original-prints-ireland/index.html": ("Original Prints & Limited Editions in Ireland | PlotArt", _d_prints),
     "oil-paintings-ireland/index.html": ("Original Oil Paintings for Sale in Ireland | PlotArt", _d_oil),
+    "acrylic-paintings-ireland/index.html": ("Acrylic Paintings for Sale in Ireland | PlotArt", _d_acrylic),
     "mixed-media-art-ireland/index.html": ("Mixed Media & Collage Art for Sale in Ireland | PlotArt", _d_mixed),
     "art-for-offices/index.html": ("Art for Offices & Workspaces in Ireland | PlotArt", _d_office),
     "small-artworks/index.html": ("Small Original Artworks for Small Spaces | PlotArt", _d_small),
