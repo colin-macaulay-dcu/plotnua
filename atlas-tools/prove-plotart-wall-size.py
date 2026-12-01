@@ -38,6 +38,11 @@ js=(ROOT/'plotart/assets/plotart-wall-size.js').read_text()
 check('page loads no third-party script except exactly the approved consent and analytics head block',SH.analytics_ok(doc))
 check('calculator has no network, cookie, storage, upload or external scripts',not re.search(r'\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie|sendBeacon|https?://',js))
 check('DOM updates use text, not HTML insertion','innerHTML' not in js and 'outerHTML' not in js and 'insertAdjacentHTML' not in js)
-check('shared dimensions stay in URL fragment',"return '#'+params.toString()" in js and 'location.origin+location.pathname+encode(lastValid)' in js)
+check('shared dimensions stay in URL fragment',"return '#'+params.toString()" in js and 'location.origin+location.pathname+encode(lastValid,unit)' in js)
+check('cm/in switch: centimetres pressed by default, inches offered, inside the JavaScript-only app',
+      '<div class="pa-size-units" role="group" aria-label="Measurement units"><button type="button" data-size-unit="cm" aria-pressed="true">cm</button><button type="button" data-size-unit="in" aria-pressed="false">in</button></div>' in doc
+      and doc.index('data-size-app hidden') < doc.index('pa-size-units'))
+check('cm/in: links without a unit open in centimetres; only unit=in switches',"get('unit') === 'in' ? 'in' : 'cm'" in js)
+check('cm/in: search metadata unchanged (centimetres)','content="Compare artwork sizes in centimetres above a sofa or on a clear wall.' in doc)
 check('tool is linked from homepage and buyer guide',all('href="art-size-calculator.html"' in (ROOT/'plotart'/p).read_text() for p in ['index.html','buy-original-art-ireland.html']))
 print('WALL SIZE PAGE · %d/%d passed'%(sum(checks),len(checks)));sys.exit(0 if all(checks) else 1)

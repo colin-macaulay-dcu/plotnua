@@ -2,7 +2,7 @@
 packages (see plotart_gallery.py). Public fields only; the whole artwork image is always shown
 (object-fit: contain), never cropped."""
 import html
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_DOWN
 import json
 import os
 import re
@@ -81,22 +81,31 @@ def price_line(w):
 # Centimetres and inches (founder approval 1 Dec 2026). Centimetres stay first and are the default everywhere; inches are
 # an added convenience. ONE rounding rule for every page, the Studio preview (render.js) and the size calculator
 # (plotart-wall-size.js), done in whole numbers so Python and JavaScript cannot differ:
-#   1. the centimetre figure, read as the decimal it is written as (its shortest form, "120.55"), is rounded half up to
-#      whole hundredths of a centimetre;
-#   2. inches = hundredths x 10 / 254, rounded half up to whole tenths of an inch.
-# Native rounding is never used: Python's round() rounds half to even, and "%.1f" / toFixed(1) / x*100 round the binary
-# value (1.005 * 100 = 100.49999...). atlas-tools/prove-plotart-cm-in.cjs proves the three copies give identical text.
-def cm_hundredths(v):
-    """A centimetre figure as whole hundredths of a centimetre, decimal half up ("1.005" -> 101, "0.125" -> 13)."""
+#   the centimetre figure, read as the decimal it is written as (its shortest form: "120.55", never 120.5499999...), is
+#   taken in millionths of a centimetre; inches = cm / 2.54, rounded ONCE, half up, to tenths of an inch.
+# Native rounding is never used: Python's round() rounds half to even, and "%.1f" / toFixed(1) round the binary value.
+# Exact midpoints exist (0.127 cm is exactly 0.05 in) and round up. atlas-tools/prove-plotart-cm-in.cjs proves the three
+# copies give identical text.
+MICRO = 10 ** 6
+
+
+def cm_millionths(v):
+    """A size as whole millionths of a centimetre, from its shortest decimal form (digits past the sixth are dropped:
+    no exact inch midpoint has more than three decimals, so this can never move a result across one)."""
     d = Decimal(repr(float(v)))
-    if d < 0:
-        raise ValueError("negative size")
-    return int((d * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    if d < 0 or d >= 4 * MICRO:
+        raise ValueError("size out of range")
+    return int((d * MICRO).to_integral_value(rounding=ROUND_DOWN))
+
+
+def _div_half_up(a, b):
+    """a / b rounded half up, for whole numbers a >= 0, b > 0."""
+    return (2 * a + b) // (2 * b)
 
 
 def inch_tenths(v):
-    """Centimetres to whole tenths of an inch, half up. With hundredths h: tenths = (10h + 127) // 254."""
-    return (10 * cm_hundredths(v) + 127) // 254
+    """Centimetres to whole tenths of an inch, half up: tenths = cm / 0.254 = millionths x 1000 / 254,000,000."""
+    return _div_half_up(cm_millionths(v) * 1000, 254 * MICRO)
 
 
 def inch_text(v):

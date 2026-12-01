@@ -29,19 +29,27 @@ export function priceLine(w) {
   if (w.availability === 'available') return w.price_eur ? euro(w.price_eur) : 'Price on request';
   return STATUS[w.availability];
 }
-// Centimetres and inches (1 Dec 2026): the same whole-number rule as plotart_gallery_pages.py (cm_hundredths, inch_tenths)
-// and plotart-wall-size.js. The shortest decimal form of the figure (String(n), which is the same text as Python's repr)
-// is rounded half up to hundredths of a cm, then tenths of an inch = floor((10h + 127) / 254). No toFixed, no Math.round.
-export function cmHundredths(v) {
+// Centimetres and inches (1 Dec 2026): the same whole-number rule as plotart_gallery_pages.py (cm_millionths, inch_tenths)
+// and plotart-wall-size.js. The figure's shortest decimal form (String(n), the same digits as Python's repr) is taken in
+// millionths of a cm; inches are rounded once, half up, to tenths. No toFixed, no Math.round.
+const MICRO = 1e6;
+export function cmMillionths(v) {
   const n = Number(v);
-  if (!(n >= 0) || !Number.isFinite(n)) throw new Error('bad size');
+  if (!(n >= 0) || !(n < 4 * MICRO)) throw new Error('size out of range');
   const s = String(n);
-  if (/e/.test(s)) { if (n < 1) return 0; throw new Error('bad size'); }   // below 1e-6 cm, or absurdly large
+  if (/e/.test(s)) return 0;                       // below 1e-6 cm (larger numbers are refused above)
   const [i, f = ''] = s.split('.');
-  const frac = (f + '000').slice(0, 3);
-  return Number(i) * 100 + Number(frac.slice(0, 2)) + (frac[2] >= '5' ? 1 : 0);
+  return Number(i) * MICRO + Number((f + '000000').slice(0, 6));
 }
-export function inchTenths(v) { return Math.floor((10 * cmHundredths(v) + 127) / 254); }
+// a / b rounded half up, for whole numbers below 2^53 (checked exactly, never trusting a floating-point quotient).
+export function divHalfUp(a, b) {
+  const num = 2 * a + b, den = 2 * b;
+  let q = Math.floor(num / den);
+  while (q * den > num) q--;
+  while ((q + 1) * den <= num) q++;
+  return q;
+}
+export function inchTenths(v) { return divHalfUp(cmMillionths(v) * 1000, 254 * MICRO); }
 export function inchText(v) { const t = inchTenths(v); return `${Math.floor(t / 10)}.${t % 10}`; }
 export function sizeLine(w) {
   if (!w.h_cm || !w.w_cm) return ['', ''];        // an unfinished artwork in a preview
