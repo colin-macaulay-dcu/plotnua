@@ -828,7 +828,42 @@ def artist_meta(pkg):
     return title, description
 
 
-def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None):
+_NAV_GALLERIES = (("contemporary", "gallery/index.html"), ("spaces", "spaces/index.html"), ("being", "being/index.html"))
+_NAV_MEMBER = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
+_NAV_WORK = re.compile(r'data-pa-(?:opening|curated)="([a-z0-9-]+):([a-z0-9]+)"')
+
+
+def gallery_navigation(root, pkg):
+    """Return (artist current, {work id: current}) from the gallery pages' published membership and curation records.
+
+    Artist and artwork addresses are shared across galleries, so an unambiguous published placement selects that gallery;
+    anything absent or shared keeps the long-standing Contemporary default. The section aliases deliberately produce
+    aria-current="true", not "page": the current page is the artist or artwork, within that gallery section.
+    """
+    slug = pkg["artist"]["slug"]
+    memberships, placements = [], {}
+    for key, rel in _NAV_GALLERIES:
+        path = os.path.join(str(root), "plotart", rel)
+        try:
+            doc = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        member = _NAV_MEMBER.search(doc)
+        if member and slug in set(filter(None, member.group(1).split(","))):
+            memberships.append(key)
+        for artist, work in _NAV_WORK.findall(doc):
+            if artist == slug:
+                placements.setdefault(work, []).append(key)
+
+    def section(keys):
+        unique = list(dict.fromkeys(keys))
+        return "gallery:%s" % unique[0] if len(unique) == 1 else "vg"
+
+    artist_current = section(memberships)
+    return artist_current, {w["id"]: section(placements.get(w["id"], memberships)) for w in shown(pkg)}
+
+
+def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None, gallery_root=None):
     """Every page of one artist's gallery: [(path under plotart/, html)]. `page` is the page shell
     (plotart_shell.artist_page in production, build-plotart's page() in the builder)."""
     a = pkg["artist"]
@@ -836,9 +871,17 @@ def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None):
     scripts = ("plotart.js", "pa-enquiry.js") if enquiry_endpoint else ("plotart.js",)
     art_scripts = scripts + ("pa-basket.js",) if basket_origin else scripts
     title, description = artist_meta(pkg)
-    out = [page(base + "index.html", title, description, artist_body(pkg, enquiry_endpoint=enquiry_endpoint), scripts)]
+    artist_current, work_current = gallery_navigation(gallery_root, pkg) if gallery_root is not None else (None, {})
+
+    def render(path, page_title, page_description, body, page_scripts, current=None):
+        args = (path, page_title, page_description, body, page_scripts)
+        return page(*args, current=current) if current is not None else page(*args)
+
+    out = [render(base + "index.html", title, description, artist_body(pkg, enquiry_endpoint=enquiry_endpoint), scripts,
+                  artist_current)]
     ws = shown(pkg)
     for i, w in enumerate(ws):
-        out.append(page(base + w["slug"] + ".html", artwork_title(pkg, w), artwork_description(pkg, w),
-                        artwork_body(pkg, w, ws[i - 1] if i else None, ws[i + 1] if i + 1 < len(ws) else None, enquiry_endpoint=enquiry_endpoint, basket_origin=basket_origin), art_scripts))
+        out.append(render(base + w["slug"] + ".html", artwork_title(pkg, w), artwork_description(pkg, w),
+                          artwork_body(pkg, w, ws[i - 1] if i else None, ws[i + 1] if i + 1 < len(ws) else None, enquiry_endpoint=enquiry_endpoint, basket_origin=basket_origin),
+                          art_scripts, work_current.get(w["id"], artist_current)))
     return [(path, SEO.enrich_artist(path, doc, pkg)) for path, doc in out]

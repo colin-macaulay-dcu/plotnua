@@ -110,10 +110,23 @@ def write_gallery(pkg, img_src):
     # a published gallery with no works on show and no portrait has no images at all (founder decision 1 Nov 2026)
     for f in (sorted(os.listdir(img_src)) if os.path.isdir(img_src) else []):
         shutil.copyfile(os.path.join(img_src, f), os.path.join(d, "img", f))
-    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET):
+    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
         open(os.path.join(ROOT, "plotart", path), "w", encoding="utf-8").write(doc)
     public = {k: pkg[k] for k in ("schema", "artist", "works", "publication", "provenance_sources")}
     json.dump(public, open(os.path.join(d, "gallery.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+
+
+def refresh_artist_navigation():
+    """Re-render artist and artwork pages after gallery membership/curation changes, so their one active gallery link
+    follows the published gallery records. Images and public package data are untouched."""
+    changed = []
+    for pkg in published():
+        for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
+            target = os.path.join(ROOT, "plotart", path)
+            if open(target, encoding="utf-8").read() != doc:
+                open(target, "w", encoding="utf-8").write(doc)
+                changed.append(path)
+    return changed
 
 
 def layout():
@@ -489,6 +502,7 @@ def publish_item(q, final=True):
             C.refresh(ROOT, published())
             regrid()                            # the founder's arrangement: opening row and Explore the Gallery, published work only
             regrid_open_galleries()             # Spaces and Being, once open: the same, from their own arrangement and members
+            refresh_artist_navigation()         # active gallery link follows those published membership/curation records
             home_from_opening()                 # design standard (29 Nov 2026): the homepage Contemporary panel is the opening's first work
             OPP.refresh(ROOT, published())     # the opportunity lists (only published artists, only what they chose to show), with the same representative artworks
     except Exception as e:                       # noqa: BLE001 - any failure refuses this item, never a half-publish
@@ -545,6 +559,7 @@ def curation_sync(final=True):
         regrid()
         news = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in NEW_PAGES.values()}
         regrid_open_galleries()            # Spaces and Being, once open (Phase E, 29 Nov 2026)
+        refresh_artist_navigation()        # the same curation change updates artist/artwork navigation
         home_from_opening()                # the homepage gallery panels follow each published opening (29 Nov 2026)
         OPP.refresh(ROOT, published())     # the representative artworks mirror to Living Gallery, Art for Hire and the lists
         if status:

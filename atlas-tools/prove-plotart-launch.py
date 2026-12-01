@@ -72,7 +72,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
       they are open. The three gallery pages carry the same gallery tabs; every PlotArt page carries the one Galleries menu.
       Final curatorial identity (agreed by the founder 25 Nov 2026): Contemporary. · Spaces. · Being. (the full stop only on
       the homepage entrances and the gallery headings; never in navigation), each with the founder's exact tagline on its
-      entrance and page and the exact curatorial introduction on its page, in the same heading block (pa-gt) on all three, at
+      entrance and page and no further introduction, in the same compact heading block (pa-gt) on all three, at
       gallery/, spaces/ and being/. No page names Environment, Landscape Art, Places & Spaces or Portraiture as a gallery or
       links to environment/, landscape/, places-and-spaces/ or portraiture/, which are only generated redirect pages (noindex,
       canonical straight to the final address, outside the sitemap; no chains).
@@ -813,16 +813,13 @@ for _d, _, _fs in os.walk(PA):
         if _f.endswith(".html"):
             need('class="pa-gtabs"' not in open(os.path.join(_d, _f), encoding="utf-8").read(),
                  "L21 %s carries gallery tabs (the header is the navigation)" % os.path.relpath(os.path.join(_d, _f), PA))
-# final curatorial identity (agreed by the founder 25 Nov 2026): the founder's exact headings, taglines and introductions
+# final curatorial identity: the approved headings and taglines, with no introduction beneath any of them (1 Dec 2026)
 _GX_WORDS = {"contemporary": ("Contemporary", "Abstraction, expression and experimentation.", None),   # no introduction (founder, 26 Nov 2026)
-             "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.",
-                        "Exploring our relationship with the world around us, from natural landscapes and coastlines to urban environments, "
-                        "architecture, interiors and imagined places."),
-             "being": ("Being", "Life, identity, emotion and existence.",
-                       "Exploring what it means to exist through portraiture, figurative art, identity, relationships, emotion and interpretations of life.")}
+             "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.", None),
+             "being": ("Being", "Life, identity, emotion and existence.", None)}
 need({k: (g["title"], g["text"], g["intro"]) for k, g in GX.GALLERY.items()} == _GX_WORDS,
-     "L21 the gallery names, taglines and introductions must be exactly the founder's approved wording (25 Nov 2026)")
-# each gallery page opens with the same heading block: heading with its full stop, the tagline, then the introduction
+     "L21 the gallery names and taglines must be exactly the founder's approved wording, with no introductions (1 Dec 2026)")
+# each gallery page opens with the same compact heading block: heading with its full stop, then the tagline
 for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces/index.html", "spaces", "ghH"), ("being/index.html", "being", "ghH")):
     _fp = os.path.join(PA, _rel)
     _s = open(_fp, encoding="utf-8").read() if os.path.exists(_fp) else ""
@@ -830,9 +827,9 @@ for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces
     _blk = ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s</div>'
             % (_hid, _w[0], html.escape(_w[1], quote=True), ('\n  <p class="pa-gt-intro">%s</p>' % html.escape(_w[2], quote=True)) if _w[2] else ""))
     if not _w[2]:
-        need("pa-gt-intro" not in _s and "Exploring artistic expression" not in _s, "L21 %s must carry no introduction (founder, 26 Nov 2026)" % _rel)
+        need("pa-gt-intro" not in _s and "Exploring artistic expression" not in _s, "L21 %s must carry no introduction" % _rel)
     need(_s.count('class="pa-gt"') == 1 and _blk in _s and _s.count("<h1") == 1,
-         "L21 %s must open with the shared heading block: '%s.', its tagline and its introduction" % (_rel, _w[0]))
+         "L21 %s must open with the shared compact heading block: '%s.' and its tagline" % (_rel, _w[0]))
     if _key != "contemporary":
         _tt = ("<title>%s | Original Irish Art | PlotArt</title>" if _gstate(_key) == "open" else "<title>%s | In Preparation | PlotArt</title>") % _w[0]
         need(_tt in _s, "L21 %s must carry the approved name in its title" % _rel)
@@ -1328,7 +1325,7 @@ _l24 = []
 for _rel in CHROME.pages(SITE):
     _t = open(os.path.join(PA, _rel), encoding="utf-8").read()
     try:
-        _std = CHROME.standard(_rel, _t)
+        _std = CHROME.standard(_rel, _t, SITE)
     except ValueError as _e:              # a gallery state the shell refuses (L21 reports it); the page cannot be the standard
         _std = ""
     if _std is not None and _std != _t:
