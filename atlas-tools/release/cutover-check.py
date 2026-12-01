@@ -200,7 +200,20 @@ def strip_edge(body):
     return BEACON.sub(b"", body), bool(BEACON.search(body))
 
 
+EU_EEA_UK = set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split())
+
+
+def vantage():
+    """Where Cloudflare sees this runner (PR-2026-11-30-01, 1 Dec 2026). Cloudflare's default Web Analytics on free zones
+    excludes EU visitors, so an edge-injection check only proves anything from outside the EU/EEA/UK."""
+    s, body, _ = fetch("https://plotart.ie/cdn-cgi/trace")
+    kv = dict(l.split("=", 1) for l in body.decode("utf-8", "replace").splitlines() if "=" in l)
+    return {"loc": kv.get("loc", ""), "colo": kv.get("colo", "")}
+
+
 def section_plotart():
+    v = vantage()
+    out["R-info privacy-check vantage (loc, colo)"] = [v["loc"], v["colo"]]
     injected = []
     for p in PLOTART:
         s, body, h = fetch("https://plotart.ie/" + p, headers={"Accept": "text/html"})
@@ -284,9 +297,18 @@ def section_a4(dist):
     sec = {k: h.get(k, "") for k in ("permissions-policy", "x-content-type-options", "referrer-policy", "content-security-policy")}
     rec("A4 security headers on the homepage", {k: bool(v) for k, v in sec.items()},
         all(sec[k] for k in ("permissions-policy", "x-content-type-options")) or False)
-    s, body, _ = fetch("https://plotnua.ie/", headers={"Accept": "text/html"})
+    # Edge-injected tracking (PR-2026-11-30-01): several pages, each twice (cache-busted), from a non-EU vantage point.
+    v = vantage()
+    rec("A4 privacy check runs from outside the EU/EEA/UK (Cloudflare's default analytics skips EU visitors)",
+        [v["loc"], v["colo"]], (bool(v["loc"]) and v["loc"] not in EU_EEA_UK) or False)
+    hits = []
+    for rel in ("", "about.html", "discoveries.html", "your-plot.html", "a4-check-no-such-page"):
+        for q in ("", f"?cb={int(time.time() * 1000)}"):
+            s, body, _ = fetch("https://plotnua.ie/" + rel + q, headers={"Accept": "text/html"})
+            if BEACON.search(body) or re.search(rb"cf-beacon|/cdn-cgi/rum|/cdn-cgi/zaraz", body):
+                hits.append("/" + rel + q)
     rec("A4 no edge-injected analytics beacon on plotnua.ie (consent: Cookiebot governs all measurement)",
-        bool(BEACON.search(body)), (not BEACON.search(body)) or False)
+        hits, (not hits) or False)
     s, body, _ = fetch("https://plotnua.ie/robots.txt")
     txt = body.decode("utf-8", "replace")
     allow = "Sitemap:" in txt and not re.search(r"(?ms)^User-agent:\s*\*\s*$\s*^Disallow:\s*/\s*$", txt)
