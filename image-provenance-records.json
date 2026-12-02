@@ -32379,6 +32379,130 @@
       "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
       "subject": "artwork",
       "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/portrait-600.webp",
+      "bytes": 23806,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d6f9f7539ad9ae6b4d0d049f8e7bdae2802b83a9a3a2eee240f783a99ff5e7a4",
+      "source_sha256": "9f53e922bfbb71927f8072461280d737d6e0ea5c11ec9c07ae46c3d89bb67093",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-600.webp",
+      "bytes": 20138,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f4c7c46d113155e9c72532a2acad0bbb035a35a945dc69b350bcfc853086efe4",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-1200.webp",
+      "bytes": 78518,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "26d180c694b5ad5830c4db2f9ee9e0c7b3b87b07e876b0c374e9fa928ca93b32",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-2000.webp",
+      "bytes": 199968,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f2a61e8136f741393c36651ebdcf9a24eceddc3a042e4418a3a64824bda5a8b2",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
     }
   ],
   "legacy_undeclared": [
