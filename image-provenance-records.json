@@ -68,6 +68,182 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-01.jpg",
+      "sha256": "2e32e32799a02122abf6fc3731556e79710ae10bcbf5f7dfb9264c1c5c5e0739",
+      "bytes": 801059,
+      "pixels": [
+        1600,
+        2000
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-01.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-02.jpg",
+      "sha256": "4f944f20f2182819bf79730c633f8448daca896d5a11504e2755cf68b5503760",
+      "bytes": 971498,
+      "pixels": [
+        2000,
+        1200
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-02.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-03.jpg",
+      "sha256": "1ba2cff0b0af6cc6ba35eef19bd800ebff30415823f7e22e9e7673ac21082680",
+      "bytes": 1134236,
+      "pixels": [
+        1500,
+        2000
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-03.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-04.jpg",
+      "sha256": "ffdfe0f23f6c9400b80c7f5ff34f226f3e12ab9331c11413538e3ac457cb1132",
+      "bytes": 592135,
+      "pixels": [
+        2000,
+        1191
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-04.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-05.jpg",
+      "sha256": "50e34c52d2edcc94c100f086f782922f1985fb6439c031007c1a6b41f0fb36e0",
+      "bytes": 806354,
+      "pixels": [
+        2000,
+        1500
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-05.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-06.jpg",
+      "sha256": "bce223ee2594cc0906faf8e08daf200e0801a6dbbfbc019322f8181116d6e76b",
+      "bytes": 722291,
+      "pixels": [
+        1280,
+        1588
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-exterior-06.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-07.jpg",
+      "sha256": "9336ce325c1884c063c929adb015f1081d9db424e68585637ec97505a232f519",
+      "bytes": 872079,
+      "pixels": [
+        1600,
+        2000
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-interior-07.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-08.jpg",
+      "sha256": "17d7209ddcc227d541bdaa6529ff59f6a73c1909aed185907361aa5a859db677",
+      "bytes": 377033,
+      "pixels": [
+        1920,
+        1080
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-interior-08.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-09.jpg",
+      "sha256": "6022810299b0f96e7a97992e92ade101763146e1fb3648ea7fea5b2cb22f8fdf",
+      "bytes": 722807,
+      "pixels": [
+        1682,
+        2000
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-interior-09.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-10.jpg",
+      "sha256": "c0a3f4a613be57a446489a5e327d74bcf88200f663697a1af0564dc0b629312d",
+      "bytes": 615550,
+      "pixels": [
+        2000,
+        1333
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Photograph",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-interior-10.jpg. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
+      "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png",
+      "sha256": "f4745d1fe364ec5a13a29fb6ff9fdbe47635a77d8b9db7a3c09a22c3595162b6",
+      "bytes": 48779,
+      "pixels": [
+        1700,
+        1550
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000153",
+        "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002"
+      },
+      "supplier_label": "Floor plan",
+      "source": "BIOBUILDS supplied BIOBUILDS-Wanderlust-48-plan-1-bedroom.png. Original file, with website permission recorded on 2 December 2026."
+    },
+    {
       "asset": "assets/garden-room-prices/garden-room-prices-hero-2026-10-23-960.avif",
       "sha256": "f5ca159b61a95bb129291a693dd1aab37328eadfa076a2b777bb683f5631be7d",
       "bytes": 123490,
