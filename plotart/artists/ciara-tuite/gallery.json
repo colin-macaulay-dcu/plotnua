@@ -1,0 +1,215 @@
+{
+ "artist": {
+  "bio": "Ciara Tuite is a visual artist and writer, originally from the Midlands, Ireland with a background in Journalism, Performing Arts and Fine Art resulting in a multidisciplinary approach - painting, text and installation.\n\nSolo exhibitions include 'Daisy Chains||Data Trails', Ballina Arts Centre, Mayo (April '26), 'Heavy Stuff, Light Us', The Cowshed Theatre, Farmleigh, Dublin (July '24), 'The Body Remembers', Siamsa Tíre, Tralee, Kerry (Sept '23), 'Rock, Paper, Portal', Cill Rialaig Arts Centre, Kerry (July '22), 'Nostalgia' at New Library, Edgeworthstown, Longford (Dec 2021). Upcoming exhibitions include Killarney House & Gardens, Kerry (July '27).\n\nThe work is defined by bright tones, gestural brushstrokes and poetic text as she explores themes of 'body memory', 'rituals', and more recently 'motherhood' and how this affects the way we navigate the world through the ages.",
+  "county": null,
+  "display_name": "Ciara Tuite",
+  "founding": false,
+  "instagram": "cicituite",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": null,
+  "practice": "Painter",
+  "slug": "ciara-tuite",
+  "statement": null,
+  "website": "https://www.ciaratuite.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "3157266cc0115173",
+   "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
+   "stem": "mixed-tapes-dolly-mix-days-1"
+  },
+  {
+   "dhash": "44a5a90c1c1bdaa6",
+   "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
+   "stem": "barefoot-poseidon-1"
+  },
+  {
+   "dhash": "6cae349dcb668988",
+   "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
+   "stem": "monkey-donkey-do-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-02T15:29:01.442Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-02T15:29:01.442Z",
+  "licence_accepted_at": "2026-12-02T15:02:54.180Z",
+  "licence_version": "PA-GPIL-2026-11",
+  "permission_ref": "PA-PERM-a02b1ja2jx5",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 150,
+   "id": "w731z3eopr6",
+   "images": [
+    {
+     "alt": "Abstract painting with bold colours",
+     "aspect": 1.01373,
+     "derivatives": [
+      {
+       "file": "mixed-tapes-dolly-mix-days-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        592
+       ]
+      },
+      {
+       "file": "mixed-tapes-dolly-mix-days-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1184
+       ]
+      },
+      {
+       "file": "mixed-tapes-dolly-mix-days-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1973
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2805,
+      2767
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Oil Bar & Graphite on Canvas,",
+   "price_eur": 3250,
+   "price_on_request": true,
+   "slug": "mixed-tapes-dolly-mix-days",
+   "title": "Mixed Tapes & Dolly Mix Days",
+   "w_cm": 150,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 150,
+   "id": "wcka8x2ixy7",
+   "images": [
+    {
+     "alt": "Abstract Painting",
+     "aspect": 1.01723,
+     "derivatives": [
+      {
+       "file": "barefoot-poseidon-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        590
+       ]
+      },
+      {
+       "file": "barefoot-poseidon-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1180
+       ]
+      },
+      {
+       "file": "barefoot-poseidon-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1966
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2656,
+      2611
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Oil Bar, Charcoal on Canvas",
+   "price_eur": 3250,
+   "price_on_request": false,
+   "slug": "barefoot-poseidon",
+   "title": "Barefoot Poseidon",
+   "w_cm": 150,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 150,
+   "id": "w3s5nq15858",
+   "images": [
+    {
+     "alt": "Abstract Painting",
+     "aspect": 0.98922,
+     "derivatives": [
+      {
+       "file": "monkey-donkey-do-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        594,
+        600
+       ]
+      },
+      {
+       "file": "monkey-donkey-do-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1187,
+        1200
+       ]
+      },
+      {
+       "file": "monkey-donkey-do-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1978,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2295,
+      2320
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Oil Bar & Graphite on Canvas",
+   "price_eur": 3250,
+   "price_on_request": false,
+   "slug": "monkey-donkey-do",
+   "title": "Monkey, Donkey, Do",
+   "w_cm": 150,
+   "year": 2024
+  }
+ ]
+}
