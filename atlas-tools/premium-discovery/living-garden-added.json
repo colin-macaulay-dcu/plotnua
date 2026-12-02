@@ -141,11 +141,7 @@
     "Photo: BIOBUILDS",
     "Photo: BIOBUILDS",
     "One-bedroom floor plan",
-    "One-bedroom layout · Plan: BIOBUILDS",
-    "Outside",
-    "Inside",
-    "Swipe sideways to see the whole plan.",
-    "Open the plan full size"
+    "One-bedroom layout · Plan: BIOBUILDS"
    ],
    "imgs": [
     "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-01.jpg",
@@ -161,14 +157,12 @@
     "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png"
    ],
    "links": [
-    "https://www.biobuilds.com/ie",
-    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png"
+    "https://www.biobuilds.com/ie"
    ],
    "ids": [
     "wanderlust-gallery",
     "wanderlust-gallery-title"
-   ],
-   "layout": "2 December 2026, gallery polish: lead exterior, Outside and Inside groups in justified rows, plan cropped in the browser and scrollable on phones; the same eleven files, credits and links. The four added blocks are the two group labels, the phone-only plan hint and a link to the approved plan file."
+   ]
   }
  ],
  "blockCorrections": [
