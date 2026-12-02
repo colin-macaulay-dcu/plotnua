@@ -87,8 +87,8 @@ ok "promote.sh never forces a push" '! grep -qE "push[^#]*(-f|--force)" "$P"'
 # 4 promote-after-gate.sh (fix 5 Nov 2026): releases started inside a workflow, and automatic rollbacks, reach main
 # The exact-commit assertion below protects slash-containing automatic release branches from silent gate lookup misses.
 PA="$(dirname "$P")/promote-after-gate.sh"
-ok "after-gate: GitHub looks up the gate by the exact commit, not the slash-containing release branch" \
-  'grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA"'
+ok "after-gate: GitHub fetches recent gate runs without unreliable branch/commit filters, then exact-matches the SHA locally" \
+  '! grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA" && grep -Fq '\''select(.headSha'\'' "$PA"'
 printf '#!/bin/bash\nif grep -qx "$2" "%s/checks-passed"; then printf "completed\\tsuccess\\n"; elif grep -qx "$2" "%s/gate-failed" 2>/dev/null; then printf "completed\\tfailure\\n"; else printf "in_progress\\t\\n"; fi\n' "$T" "$T" > "$T/gstatus"; chmod +x "$T/gstatus"
 export GATE_STATUS_CMD="$T/gstatus" GATE_POLL=0 GATE_TRIES=3
 git fetch -q origin; git checkout -q -B tmp origin/main
