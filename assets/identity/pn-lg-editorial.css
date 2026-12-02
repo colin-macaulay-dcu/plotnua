@@ -178,7 +178,70 @@ body.pn-id.pn-pd .pn-bridge-go a:hover{ filter:brightness(1.06); }
 body.pn-id.pn-pd .pn-bridge-go a:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
 body.pn-id.pn-pd .pn-bridge-go a::after{ content:"\00a0\2192"; }
 
-.wanderlust-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+/* ---- BIOBUILDS Wanderlust gallery (#wanderlust-gallery) ----------------------
+   An architectural feature: one lead exterior, the remaining exteriors and the
+   rooms in justified rows (every photograph shown whole, rows of equal height:
+   each figure grows by its own aspect ratio), then the one-bedroom plan cropped
+   to its drawing in the browser and scrollable at a readable size on phones.
+   The eleven approved files are served unchanged. The two base rules are kept
+   so the images stay contained if an older cached copy of this sheet is used. */
 .wanderlust-media-item { margin: 0 0 1.5rem; }
 .wanderlust-media-item img { display: block; width: 100%; height: auto; }
-.wanderlust-media-item figcaption { margin-top: .5rem; }
+
+body.pn-id.pn-pd #wanderlust-gallery{ --wl-gap:clamp(10px,1.1vw,16px); max-width:var(--pd-max,1240px); margin:clamp(72px,9vw,136px) auto 0;
+  padding:0 clamp(16px,3vw,40px) clamp(56px,7vw,112px); box-sizing:border-box; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head{ border-top:1px solid var(--p4-line2,#4A4B4F); padding-top:clamp(36px,4.5vw,64px); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head .lg-title{ font-size:clamp(38px,4.4vw,64px); margin:0; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head .lg-stand{ margin-top:16px; }
+
+body.pn-id.pn-pd #wanderlust-gallery .wl-gallery{ display:block; margin:clamp(32px,4vw,56px) 0 0; }
+body.pn-id.pn-pd #wanderlust-gallery figure{ margin:0; min-width:0; }
+body.pn-id.pn-pd #wanderlust-gallery figure img{ display:block; width:100%; height:auto; max-width:none; border-radius:0; background:var(--p4-well,#2D2E31); }
+body.pn-id.pn-pd #wanderlust-gallery figcaption{ margin:8px 0 0; padding:0; background:none; font:500 12.5px/1.4 var(--p4-sans); letter-spacing:.02em; font-style:normal; color:var(--p4-stone,#C2BDB5); }
+body.pn-id.pn-pd #wanderlust-gallery figcaption a{ color:var(--p4-stone,#C2BDB5); text-decoration:underline; text-decoration-color:rgba(194,189,181,.45); text-underline-offset:3px; }
+body.pn-id.pn-pd #wanderlust-gallery figcaption a:hover{ color:var(--p4-terra-text,#CF8566); text-decoration-color:currentColor; }
+body.pn-id.pn-pd #wanderlust-gallery a:focus-visible,
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-scroll:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
+
+/* the lead exterior: full width; a landscape window onto the portrait original on wider screens */
+body.pn-id.pn-pd #wanderlust-gallery .wl-lead img{ aspect-ratio:3 / 2; object-fit:cover; object-position:50% 54%; }
+
+/* group labels, in the page's chapter-kicker voice */
+body.pn-id.pn-pd #wanderlust-gallery .wl-label{ display:flex; align-items:center; gap:16px; max-width:none; margin:clamp(48px,6vw,88px) 0 0;
+  font:700 12.5px/1.2 var(--p4-sans); letter-spacing:.22em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-label::after{ content:""; flex:1; border-top:1px dashed rgba(143,175,138,.45); }
+
+/* justified rows: equal heights, nothing cropped */
+body.pn-id.pn-pd #wanderlust-gallery .wl-row{ display:flex; align-items:flex-start; gap:var(--wl-gap); margin-top:var(--wl-gap); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-label + .wl-row{ margin-top:18px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-row > figure{ flex:var(--ar,1) 1 0; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-01{ --ar:.8; }      body.pn-id.pn-pd #wanderlust-gallery .wl-02{ --ar:1.6667; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-03{ --ar:.75; }     body.pn-id.pn-pd #wanderlust-gallery .wl-04{ --ar:1.6793; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-05{ --ar:1.3333; }  body.pn-id.pn-pd #wanderlust-gallery .wl-06{ --ar:.806; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-07{ --ar:.8; }      body.pn-id.pn-pd #wanderlust-gallery .wl-08{ --ar:1.7778; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-09{ --ar:.841; }    body.pn-id.pn-pd #wanderlust-gallery .wl-10{ --ar:1.5004; }
+
+/* the plan: cropped in the browser to the drawing (x 198-1494, y 504-1014 of 1700 x 1550) on a drawing sheet */
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan{ margin-top:clamp(56px,7vw,104px); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan h3{ display:flex; align-items:center; gap:16px; max-width:none; margin:0; font:700 12.5px/1.2 var(--p4-sans);
+  letter-spacing:.22em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan h3::after{ content:""; flex:1; border-top:1px dashed rgba(143,175,138,.45); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-fig{ margin-top:18px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-scroll{ background:#fff; padding:clamp(20px,4vw,56px); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-crop{ position:relative; overflow:hidden; aspect-ratio:1296 / 510; max-width:1040px; margin:0 auto; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-crop img{ position:absolute; width:131.1728%; height:auto; left:-15.2778%; top:-98.8235%; background:none; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-hint{ display:none; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-open{ margin:14px 0 0; font:500 14px/1.4 var(--p4-sans); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-plan-open a{ color:var(--p4-terra-text,#CF8566); text-underline-offset:3px; }
+
+@media (max-width:719px){
+  /* phones: the lead shown whole, one photograph per row */
+  body.pn-id.pn-pd #wanderlust-gallery .wl-lead img{ aspect-ratio:auto; object-fit:fill; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-row{ display:block; margin-top:0; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-row > figure{ margin-top:22px; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-label + .wl-row > figure:first-child{ margin-top:18px; }
+  /* the plan at a readable scale (about three-quarters of the drawing's own size), scrolled sideways */
+  body.pn-id.pn-pd #wanderlust-gallery .wl-plan-scroll{ overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; padding:20px; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-plan-crop{ width:940px; max-width:none; margin:0; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-plan-hint{ display:block; margin:10px 0 0; font:500 13px/1.4 var(--p4-sans); color:var(--p4-stone,#C2BDB5); }
+}
