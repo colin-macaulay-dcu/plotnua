@@ -273,7 +273,11 @@ HAND_ASSETS = [
                "ADOBE_98.jpg",
         # MEDIUM CORRECTED 30 Oct 2026: the supplier's own filename names it CGI.
         "alt": "Visualisation: A Powersheds Apex Log Cabin in a garden",
-        "products": ["recrmlUXvX9TbgTj7"],
+        # NOT SHOWN FROM 2 Dec 2026 (founder decision): the 16x12 Apex Log Cabin
+        # shows genuine customer photographs only, so this CGI is no longer
+        # linked to it for display. The asset, its grant and its Atlas record are
+        # unchanged; restoring the product id below restores it.
+        "products": [],
     },
     {
         "asset": "recO0UwmtZcKhGJrP",

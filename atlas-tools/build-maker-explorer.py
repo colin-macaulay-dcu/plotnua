@@ -117,7 +117,9 @@ PINS = {
     # Re-pinned 2 Dec 2026 (Powersheds Apex Log Cabin customer photographs): one
     # lead-and-set block appended, scoped to that product's own id
     # (#mx-p-recrmlUXvX9TbgTj7); every existing rule unchanged. Previous pin: 6ba0729b…
-    SHARED_CSS: "f720677d4e369ed8943246ef1fe8a6ea0e60b7d154bfc871fbd38bd3166835ca",
+    # Revised 2 Dec 2026 (founder review): the CGI left this product, so the set is the lead
+    # across the row with three photographs beneath it, at a capped width.
+    SHARED_CSS: "a85bef1db01e406a7d95245385fa5a67921a247afcd16402a6db241f51d6bbd1",
 }
 CSS_LINK = '<link rel="stylesheet" href="maker-explorer.css">'
 JS_TAG = '<script src="maker-explorer.js"></script>'
