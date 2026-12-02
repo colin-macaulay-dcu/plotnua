@@ -498,74 +498,17 @@
     "basisLeadPhrase": "DIY OR INSTALLED"
    },
    "imagery": {
-    "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
-    "alt": "A customer's Powersheds Apex Log Cabin with glazed double doors, behind a gravel garden with a picnic table",
-    "credit": "Photo: Powersheds",
+    "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/POW01001_CGI_LIFESTYLE_IMAGES_MAY24_SC03_LOGCABIN_S02_ADOBE_98.jpg",
+    "alt": "Visualisation: A Powersheds Apex Log Cabin in a garden",
+    "credit": "Image: Powersheds",
     "supplier": "Powersheds",
     "rightsRecord": "IPO-POWERSHEDS-0001",
-    "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-01",
-    "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
+    "assetRecord": "recp5bQqCAp5GszpJ",
+    "permittedPrefix": "https://cdn.shopify.com/s/files/1/0601/8967/1489/",
     "linkBack": null,
     "presentationTier": "A"
    },
-   "priceState": "eligible",
-   "imagerySet": [
-    {
-     "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
-     "alt": "A customer's Powersheds Apex Log Cabin with glazed double doors, behind a gravel garden with a picnic table",
-     "credit": "Photo: Powersheds",
-     "supplier": "Powersheds",
-     "rightsRecord": "IPO-POWERSHEDS-0001",
-     "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-01",
-     "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
-     "linkBack": null,
-     "presentationTier": "A"
-    },
-    {
-     "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/d3e4db61f05e95738e09a72a2c7fdab437d12ac9-2048x1536.jpg",
-     "alt": "Inside a customer's Powersheds Apex Log Cabin: a green corner sofa, herringbone floor and glazed doors to the garden",
-     "credit": "Photo: Powersheds",
-     "supplier": "Powersheds",
-     "rightsRecord": "IPO-POWERSHEDS-0001",
-     "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-02",
-     "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
-     "linkBack": null,
-     "presentationTier": "A"
-    },
-    {
-     "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/e5fcda0491ff86382565373aa60966c0a708d63b-1440x1920.jpg",
-     "alt": "A customer's Powersheds Apex Log Cabin painted sage green, on a lawn",
-     "credit": "Photo: Powersheds",
-     "supplier": "Powersheds",
-     "rightsRecord": "IPO-POWERSHEDS-0001",
-     "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-03",
-     "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
-     "linkBack": null,
-     "presentationTier": "A"
-    },
-    {
-     "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/fdc415365b1f2937af1009496bb793abd08a4c2a-1920x1440.jpg",
-     "alt": "A customer's Powersheds Apex Log Cabin in unpainted timber, with anthracite doors and windows",
-     "credit": "Photo: Powersheds",
-     "supplier": "Powersheds",
-     "rightsRecord": "IPO-POWERSHEDS-0001",
-     "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-04",
-     "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
-     "linkBack": null,
-     "presentationTier": "A"
-    },
-    {
-     "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/POW01001_CGI_LIFESTYLE_IMAGES_MAY24_SC03_LOGCABIN_S02_ADOBE_98.jpg",
-     "alt": "Visualisation: A Powersheds Apex Log Cabin in a garden",
-     "credit": "Image: Powersheds",
-     "supplier": "Powersheds",
-     "rightsRecord": "IPO-POWERSHEDS-0001",
-     "assetRecord": "recp5bQqCAp5GszpJ",
-     "permittedPrefix": "https://cdn.shopify.com/s/files/1/0601/8967/1489/",
-     "linkBack": null,
-     "presentationTier": "A"
-    }
-   ]
+   "priceState": "eligible"
   },
   {
    "id": "recD12mXzhW3zEo1K",

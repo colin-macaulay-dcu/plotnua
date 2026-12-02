@@ -1,6 +1,6 @@
 {
   "schema": "plotnua.image-rights.manifest.v1",
-  "generated": "2026-12-02",
+  "generated": "2026-11-27",
   "source_of_record": "Atlas Core · Image Permission Outreach (tblDnEVrH26beMy1B)",
   "governance": "GENERATED, NOT HAND-EDITED. Produced by .github/scripts/generate_image_rights_manifest.py from image-rights-records.json, which carries the canonical rights records and the Atlas id behind each one. It is the input to atlas-tools/validate-image-rights.js, which runs in the publish path and refuses to publish any supplier image without a live grant here. Regenerate and commit it in the same act as recording a grant or a withdrawal: the gate refuses a manifest older than 30 days precisely so a stale one cannot quietly authorise anything.",
   "reality_note": "PlotNua publishes supplier imagery for 23 supplier(s) under a live grant: TRIQBRIQ AG, Powersheds, Yard Box, Superior Pergola Ireland, Hutsmith, Garden Room Ireland, Elm Landscaping, Don Modular Homes, BIOBUILDS, Tanktribe, OGNYX, Irish Sauna Company, ÖÖD House, Nua Modular, The Mobile Pods, Gardenhouse24 Ireland, Arctic Wellness, NOOK Prefab (espacio NOOK), The Pod Factory, Hang-It, FastLane Couriers, DropBy, N.I. Couriers. Every other supplier row in Image Permission Outreach reads Unknown — Awaiting Reply, and no other supplier image is published anywhere on the site.",
@@ -39,11 +39,6 @@
           "host": "cdn.shopify.com",
           "path_prefix": "/s/files/1/0601/8967/1489/",
           "why": "Powersheds' own Shopify store namespace; the store id is part of the prefix, so the scope is their files and nobody else's."
-        },
-        {
-          "host": "cdn.sanity.io",
-          "path_prefix": "/images/h2jacbbf/production_intl/",
-          "why": "Powersheds' own Sanity project (h2jacbbf), which serves the image library of powersheds.com, including the customer gallery on its Apex Log Cabin page (read 2 December 2026). The project id is part of the prefix, so the scope is their files and nobody else's. Only the four files listed in apex_log_cabin_customer_photos are cleared on this host."
         }
       ],
       "required_credit": "Image: Powersheds",
@@ -56,54 +51,7 @@
       "note": "ORGANISATION ID CORRECTED BEFORE PUSH. This record was first written with ORG-000194, which is Nua Modular (recuvqPv7XW0b0PFJ), not Power Sheds. The Airtable record id recZyvRt8pDg5spUU was always correct and is what the gate keys on, so nothing was ever mis-authorised -- but a publication-rights record carrying another organisation's code is not something to leave standing. Verified against the live Organisations table: recZyvRt8pDg5spUU is Powersheds, ORG-000065.\n\nNOT A ONE-CLICK GRANT, and must never be represented as one. No PERM-W-2.0 wording was shown to Powersheds and no decision token was ever issued to them; this row belongs to the reply-by-email arm. Scope is exactly as evidenced and no wider: selected imagery from the Powersheds website, used when featuring Powersheds on PlotNua, carrying the credit 'Image: Powersheds'. Exercised on one page only, powersheds-preview.html, which is noindex and unlisted. The gate refuses the image if that credit ever disappears from the page. REMOVAL: delete image_url in supplier-outreach/powersheds/powersheds-manifest.json and rebuild -- the builder renders no image without one -- then regenerate this manifest.\n\nSUPPLIER NAME CORRECTED 2026-10-08. Powersheds replied by email approving the feature as shown and asking that 'Power Sheds' be written 'Powersheds' (wording held privately, PN-EVID-RIGHTS-ORG-000065-20261008). That email is two things: the supplier's approval of the feature as shown, and an explicit correction of its own company name. It is NOT a new or wider grant — the grant is still exactly IPO-POWERSHEDS-0001 of 28 September 2026 and its scope is unchanged. Under founder decision of 2026-10-08 the required credit moved from 'Image: Power Sheds' to 'Image: Powersheds', and the credit, this record, the generated manifest, powersheds-preview.html and the recommendation universe were changed in ONE atomic pass, because the gate refuses any image whose required credit is absent from the page and they cannot be allowed to drift apart. The ORGANISATION ID note above is preserved verbatim. The evidence sentence was neutralised on 10 Nov 2026 (M8C) so that no correspondence is published; the wording in force at the time is held privately. Corroboration already held: the registered entity is 'Powersheds Limited, UK company number 11790351'.",
       "atlas_permission_record": "reczCyWXPWvoA27GX",
       "atlas_permission_ref": "IPO-POWERSHEDS-0001",
-      "permission_date": "2026-09-28",
-      "apex_log_cabin_customer_photos": {
-        "confirmed_on": "2026-12-02",
-        "evidence": "Cleared in writing by Powersheds by email on 2 December 2026, in reply to a request naming these four exact files: all four may be used on the PlotNua website and Instagram, credited to Powersheds. The correspondence is held privately (evidence reference PN-EVID-RIGHTS-ORG-000065-20261202).",
-        "product_code": "PROD-000382",
-        "product_record": "recrmlUXvX9TbgTj7",
-        "source_page": "https://www.powersheds.com/products/apex-log-cabin",
-        "scope": [
-          "plotnua.ie publication",
-          "Instagram"
-        ],
-        "photo_credit": "Photo: Powersheds",
-        "conditions": [
-          "Credit Powersheds on every use.",
-          "Powersheds may request removal or change of any image at any time, and PlotNua complies (the conditions of the main grant apply)."
-        ],
-        "files": [
-          {
-            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
-            "sha256": "29246611710438ad87bb6cfeb0504fa03eccbbbad6c475e10c629ac50844282d",
-            "width": 2048,
-            "height": 1536,
-            "kind": "Photograph"
-          },
-          {
-            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/d3e4db61f05e95738e09a72a2c7fdab437d12ac9-2048x1536.jpg",
-            "sha256": "7fa3d67b7811d18d62a5b9045f9e6c96b042eefb0c6a858630f918baa26f7a12",
-            "width": 2048,
-            "height": 1536,
-            "kind": "Photograph"
-          },
-          {
-            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/fdc415365b1f2937af1009496bb793abd08a4c2a-1920x1440.jpg",
-            "sha256": "d34f83c43c1ed8115200e846041982a6783619d01e2ea6180aae014e41e74103",
-            "width": 1920,
-            "height": 1440,
-            "kind": "Photograph"
-          },
-          {
-            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/e5fcda0491ff86382565373aa60966c0a708d63b-1440x1920.jpg",
-            "sha256": "1ce46a256ee26781bc6d769594c7ecfea80891148501d4168e6fa981efee8171",
-            "width": 1440,
-            "height": 1920,
-            "kind": "Photograph"
-          }
-        ],
-        "note": "Customer photographs from the 'Made by us, shared by you' gallery on the Powersheds Apex Log Cabin page. They show customers' Apex Log Cabins, not necessarily the 16x12 size, so no surface may describe them as a particular size. sha256 values are of the files as served on 2 December 2026. Served unmodified from Powersheds' own Sanity project; never rehosted. No Atlas Asset record exists for them yet: they reach the garden-room universe through the hand list in .github/scripts/apply_authorised_imagery.py."
-      }
+      "permission_date": "2026-09-28"
     },
     {
       "organisation_record": "recyfWvDVODL06P8l",

@@ -101,12 +101,7 @@ def governed():
     for p in (u["products"] if isinstance(u, dict) else u):
         for b in (p.get("imagerySet") or ([p["imagery"]] if p.get("imagery") else [])):
             g = grants.get((b.get("supplier") or "").casefold())
-            # Required credit, or a scoped clearance's own credit for the exact files it
-            # lists (Powersheds, 2 Dec 2026), re-read from the manifest here.
-            sc = [v.get("photo_credit") for v in (g or {}).values() if isinstance(v, dict) and v.get("photo_credit")
-                  and isinstance(v.get("files"), list)
-                  and any(isinstance(f, dict) and f.get("url") == b["url"] for f in v["files"])]
-            if not g or not b["url"].startswith(b.get("permittedPrefix") or "\0") or b.get("credit") != (sc[0] if sc else g.get("required_credit")):
+            if not g or not b["url"].startswith(b.get("permittedPrefix") or "\0") or b.get("credit") != g.get("required_credit"):
                 continue
             if not _b.grant_covers(g, b["url"]):
                 continue
@@ -384,7 +379,7 @@ MUTATIONS = {
     "discovery-living-in-the-garden.html": lambda p, c: {
         "G1 unlicensed image on a licensed maker": (p.replace('<img src="https://lh3.googleusercontent.com/d/1LNGku', '<img src="https://lh3.googleusercontent.com/d/9ZZZku', 1), c),
         "G1 image outside the governed prefix": (p.replace('<img src="https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/', '<img src="https://images.squarespace-cdn.com/content/v1/000000000000000000000000/', 1), c),
-        "G2 credit removed": (p.replace(">Photo: Powersheds<", ">Powersheds<", 1), c),   # card credit follows the cleared photograph (2 Dec 2026)
+        "G2 credit removed": (p.replace(">Image: Powersheds<", ">Powersheds<", 1), c),
         "G2 credit link to another domain": (p.replace('href="https://yardbox.co.uk/" rel="noopener noreferrer" target="_blank">Image: Yard Box', 'href="https://example.com/" rel="noopener noreferrer" target="_blank">Image: Yard Box', 1), c),
         "G3 medium relabelled": (p.replace('pn-sg-kind">Photograph', 'pn-sg-kind">Visualisation', 1), c),
         "G5 a licensed maker dropped": (re.sub(r'<li data-sg-placement="editorial"><article class="pn-sg-card" aria-label="Powersheds">.*?</article></li>', "", p, count=1, flags=re.S), c),

@@ -156,13 +156,7 @@ def universe_index():
             g = grants.get((b.get("supplier") or "").casefold())
             if not g or not b.get("url", "").startswith(b.get("permittedPrefix") or "\0"):
                 continue
-            # The credit is the grant's required credit, or -- for the exact files a
-            # scoped clearance lists -- that clearance's own credit (Powersheds,
-            # 2 Dec 2026: "Photo: Powersheds"). Re-read here, not trusted from the block.
-            sc = [v.get("photo_credit") for v in g.values() if isinstance(v, dict) and v.get("photo_credit")
-                  and isinstance(v.get("files"), list)
-                  and any(isinstance(f, dict) and f.get("url") == b["url"] for f in v["files"])]
-            if not grant_covers(g, b["url"]) or b.get("credit") != (sc[0] if sc else g.get("required_credit")):
+            if not grant_covers(g, b["url"]) or b.get("credit") != g.get("required_credit"):
                 continue
             idx[b["url"]] = (b["supplier"], b, g)
     return idx

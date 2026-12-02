@@ -331,26 +331,6 @@
    "why": "2026-11-18, founder authorisation 'PLOTNUA — BIOBUILDS POST-PUBLICATION CORRECTIONS' (Task 2): BIOBUILDS Nest 24 qualifies once its model-specific Irish-availability evidence is linked in Atlas (recHQyHGEntYaMpCV), so the Maker Explorer gains one garden home. Built by atlas-tools/build-maker-explorer.py from the universe.",
    "from": "BIOBUILDS 4 garden homes · Irish availability confirmed",
    "to": "BIOBUILDS 5 garden homes · Irish availability confirmed"
-  },
-  {
-   "why": "2 Dec 2026: Powersheds cleared four customer photographs of its Apex Log Cabin for PlotNua (PN-EVID-RIGHTS-ORG-000065-20261202), credited 'Photo: Powersheds'; they lead the 16x12 Apex Log Cabin listing, and the explorer's own credit line follows (atlas-tools/build-maker-explorer.py).",
-   "from": "Product images: Image: Powersheds, Image: Yard Box, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs.",
-   "to": "Product images: Image: Powersheds, Image: Yard Box, Photo: Powersheds, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs."
-  },
-  {
-   "why": "2 Dec 2026: Powersheds cleared four customer photographs of its Apex Log Cabin for PlotNua (PN-EVID-RIGHTS-ORG-000065-20261202), credited 'Photo: Powersheds'. They lead the 16x12 Apex Log Cabin listing, so the Maker Explorer's lead for Powersheds becomes a photograph (its existing rule: a photograph before a visualisation) and the supplier gallery card follows it (atlas-tools/build-supplier-gallery.py).",
-   "from": "Visualisation Image: Powersheds (opens in a new tab)",
-   "to": "Photograph Photo: Powersheds (opens in a new tab)"
-  },
-  {
-   "why": "2 Dec 2026: Powersheds cleared four customer photographs of its Apex Log Cabin for PlotNua (PN-EVID-RIGHTS-ORG-000065-20261202), credited 'Photo: Powersheds'. They lead the 16x12 Apex Log Cabin listing, so the Maker Explorer's lead for Powersheds becomes a photograph (its existing rule: a photograph before a visualisation) and the supplier gallery card follows it (atlas-tools/build-supplier-gallery.py).",
-   "from": "Visualisation Image: Powersheds (opens in a new tab)",
-   "to": "Photograph Photo: Powersheds (opens in a new tab)"
-  },
-  {
-   "why": "2 Dec 2026: Powersheds cleared four customer photographs of its Apex Log Cabin for PlotNua (PN-EVID-RIGHTS-ORG-000065-20261202), credited 'Photo: Powersheds'. They lead the 16x12 Apex Log Cabin listing, so the Maker Explorer's lead for Powersheds becomes a photograph (its existing rule: a photograph before a visualisation) and the supplier gallery card follows it (atlas-tools/build-supplier-gallery.py).",
-   "from": "Visualisation Image: Powersheds (opens in a new tab) Powersheds Apex Classic log cabins, from 12x12 to 16x12. Explore supplier",
-   "to": "Photograph Photo: Powersheds (opens in a new tab) Powersheds Apex Classic log cabins, from 12x12 to 16x12. Explore supplier"
   }
  ],
  "homeownerImprovement": {
@@ -507,13 +487,6 @@
     "garden-rooms-at-a-glance",
     "lg-glance-h"
    ]
-  }
- ],
- "imgCorrections": [
-  {
-   "why": "2 Dec 2026: Powersheds cleared four customer photographs of its Apex Log Cabin for PlotNua (PN-EVID-RIGHTS-ORG-000065-20261202), credited 'Photo: Powersheds'. They lead the 16x12 Apex Log Cabin listing, so the Maker Explorer's lead for Powersheds becomes a photograph (its existing rule: a photograph before a visualisation) and the supplier gallery card follows it (atlas-tools/build-supplier-gallery.py).",
-   "from": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/1610PALCTIMWDDW_d5c78ede-b4ff-441b-926e-8198c72f4ce4.png",
-   "to": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg"
   }
  ]
 }

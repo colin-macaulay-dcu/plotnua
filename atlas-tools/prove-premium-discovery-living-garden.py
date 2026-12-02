@@ -221,17 +221,9 @@ def check(src, base):
         if l not in links and l not in REMOVED_LINKS: bad.append("L link lost: " + l)
     for l in links - set(base["links"]) - set(ADDED_LINKS) - set(added_links()):
         bad.append("L undeclared link: " + l)
-    # Declared image replacements (2 Dec 2026, Powersheds customer photographs): an exact
-    # old -> new pair for an image a governed builder swapped. The old image may then be
-    # absent and the new one present; nothing else is relaxed.
-    img_corr = (json.load(open(ADDED_FILE, encoding="utf-8")).get("imgCorrections", [])
-                if os.path.exists(ADDED_FILE) else [])
-    replaced = {c["from"] for c in img_corr}
     for i in base["imgs"]:
-        if i not in imgs and i not in replaced: bad.append("L image lost: " + i)
-    for c in img_corr:
-        if c["to"] not in imgs: bad.append("L declared replacement image missing: " + c["to"])
-    for i in imgs - set(base["imgs"]) - set(added_imgs) - {c["to"] for c in img_corr}:
+        if i not in imgs: bad.append("L image lost: " + i)
+    for i in imgs - set(base["imgs"]) - set(added_imgs):
         bad.append("L undeclared image: " + i)
     rem_ids = json.load(open(ADDED_FILE, encoding="utf-8")).get("removedIds", []) if os.path.exists(ADDED_FILE) else []
     for i in base["ids"]:
