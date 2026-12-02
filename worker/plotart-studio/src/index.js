@@ -1190,6 +1190,9 @@ export default {
     // Gallery publication (founder requirement 29 Nov 2026): every run, a published arrangement that is not live is retried
     // here, bounded and throttled exactly as in the Studio, so retries never depend on the Galleries screen being open.
     try { await retryGalleryPublications(env, 'scheduler'); } catch { /* curation not installed */ }
+    // AML compliance notifications (2 Dec 2026): new cases every run; an overdue next action once, in the daily run
+    const amlDaily = (event && event.cron === '23 3 * * *') || (new Date(event && event.scheduledTime ? event.scheduledTime : Date.now()).getUTCHours() === 3);
+    try { await AML.notifyPending(env, { daily: amlDaily }); } catch { /* compliance tables not installed: nothing to send */ }
     // The existing daily clean-up keeps its time (03:23 UTC); the trigger itself now runs every 15 minutes.
     const at = new Date(event && event.scheduledTime ? event.scheduledTime : Date.now());
     const daily = (event && event.cron === '23 3 * * *') || (at.getUTCHours() === 3 && at.getUTCMinutes() >= 23 && at.getUTCMinutes() < 38);
@@ -1218,11 +1221,13 @@ export default {
     try { await gardenReady(env); garden_expired = await sweepGarden(env); } catch { /* noticeboard not installed */ }
     let hire = null;
     try { hire = await H.sweep(env); } catch (e) { hire = { error: String(e.message || e).slice(0, 120) }; }   // Art for Hire retention (0007)
+    let aml = null;
+    try { aml = await AML.sweep(env); } catch (e) { aml = { error: String(e.message || e).slice(0, 120) }; }   // AML records past retention (0038)
     let checkout = null;
     try { checkout = await CO.sweep(env); } catch (e) { checkout = { error: String(e.message || e).slice(0, 120) }; }   // payment pilot: lapsed reservations and quotes (0016)
     let participation_deletion = null;
     try { participation_deletion = await runDeletionSchedule(env); } catch (e) { participation_deletion = { error: String(e.message || e).slice(0, 120) }; }
-    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout });
+    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout, aml });
   },
   async fetch(req, env) {
     try { return await route(req, env); }
@@ -1561,6 +1566,8 @@ async function route(req, env) {
       if (p === '/api/admin/compliance' && m === 'GET') return json({ ok: true, ...(await AML.desk(env)) });
       if (p === '/api/admin/compliance/cases' && m === 'POST') return json({ ok: true, ...(await AML.manualCase(env, me.email, await body())) });
       if (p === '/api/admin/compliance/offline-sales' && m === 'POST') return json({ ok: true, ...(await AML.recordOfflineSale(env, me.email, await body())) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/offline-sales\/(os[0-9a-z]+)\/(complete|stop)$/)) && m === 'POST')
+        return json({ ok: true, ...(mm[2] === 'complete' ? await AML.completeOfflineSale(env, me.email, mm[1]) : await AML.stopOfflineSale(env, me.email, mm[1])) });
       if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)$/))) {
         if (m === 'GET') return json({ ok: true, ...(await AML.caseView(env, mm[1])) });
         if (m === 'POST') return json({ ok: true, ...(await AML.updateCase(env, me.email, mm[1], await body())) });

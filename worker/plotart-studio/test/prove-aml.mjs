@@ -12,11 +12,11 @@ const check = (n, ok, d = '') => { results.push(!!ok); console.log(`  ${ok ? 'PA
 const HERE = new URL('..', import.meta.url).pathname;
 console.log('PROVE · AML transaction gate and Compliance Desk');
 
-const S = await start({ port: 8895, env: { MAILER: 'capture', COMPLIANCE_NOTIFY_EMAIL: 'compliance@plotnua.invalid' } });
+const S = await start({ port: 8895, env: { MAILER: 'capture', COMPLIANCE_NOTIFY_EMAIL: 'compliance@plotnua.invalid', STUDIO_PUBLIC_URL: 'https://studio.example.invalid' } });
 const { db } = S;
 try {
 await db.prepare('CREATE TABLE IF NOT EXISTS mail_capture (at TEXT, to_addr TEXT, reply_to TEXT, subject TEXT, body TEXT)').run();
-const env = { DB: db, ENVIRONMENT: 'local', MAILER: 'capture', COMPLIANCE_NOTIFY_EMAIL: 'compliance@plotnua.invalid' };
+const env = { DB: db, ENVIRONMENT: 'local', MAILER: 'capture', COMPLIANCE_NOTIFY_EMAIL: 'compliance@plotnua.invalid', STUDIO_PUBLIC_URL: 'https://studio.example.invalid' };
 const one = (sql, ...a) => db.prepare(sql).bind(...a).first();
 const q = async (sql, ...a) => (await db.prepare(sql).bind(...a).all()).results;
 let n = 0;
@@ -71,7 +71,7 @@ e = await held(tx(300_000, buyer(13, { email: 'other13@example.test' }), { sourc
 check('S1 a split across a quote and two baskets (one under another email, same Eircode) is aggregated: EUR 11,000 held', e && e.code === 'aml_review');
 const sale = await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { artist_name: 'Off Artist', artwork_title: 'Offline Work', artwork_eur: '7000', delivery_eur: '200', buyer_name: 'Buyer 14', buyer_email: 'buyer14@example.test' });
 e = await held(tx(300_000, buyer(14)));
-check('S2 an offline (enquiry-led) sale recorded on the desk links with a later online purchase: EUR 7,200 + 3,000 held', sale.held === false && e && e.code === 'aml_review', sale);
+check('S2 an offline (enquiry-led) sale checked on the desk before completion links with a later online purchase: EUR 7,200 + 3,000 held', sale.held === false && sale.sale.status === 'proposed' && e && e.code === 'aml_review', sale);
 const big = await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { artist_name: 'Off Artist', artwork_title: 'Big Work', artwork_eur: '9900', delivery_eur: '150', buyer_name: 'Buyer 15', buyer_email: 'buyer15@example.test' });
 check('S3 an offline sale of EUR 10,050 is recorded as awaiting compliance with a case', big.held === true && big.sale.status === 'awaiting_compliance' && /^PA-AML-/.test(big.case.reference), big);
 const basketSrc = readFileSync(HERE + 'src/basket.js', 'utf8'), checkoutSrc = readFileSync(HERE + 'src/checkout.js', 'utf8'), commSrc = readFileSync(HERE + 'src/commercial.js', 'utf8');
@@ -86,14 +86,26 @@ await AML.gate(env, tx(550_000, buyer(16, { email: 'race16@example.test' }), { s
 let rc = null; try { await AML.recheck(env, 'online_basket', 'b-race-1'); } catch (x) { rc = x; }
 check('S6 purchases opened at the same moment are re-aggregated before capture: the first basket is held at capture time', rc && rc.code === 'aml_review', rc && rc.message);
 
-/* N · notification and audit */
+const idx = readFileSync(HERE + 'src/index.js', 'utf8'), amlSrc = readFileSync(HERE + 'src/aml.js', 'utf8');
+check('S7 notifications are sent by the Studio scheduler only (every run; overdue reminders in the daily run); the gate has no send call',
+  /async scheduled\(event, env\)[\s\S]{0,900}AML\.notifyPending\(env, \{ daily: amlDaily \}\)/.test(idx) && !/await send\(/.test(amlSrc.split('async function sendOnce')[0]));
+/* N · notification and audit. Nothing is sent from inside the gate (the public checkout); the Studio's scheduled job sends. */
+const before = (await q('SELECT * FROM mail_capture')).length;
+const openNow = (await q("SELECT id FROM aml_cases WHERE status = 'review_required' AND trigger <> 'concern'")).length;
+const n1 = await AML.notifyPending(env);
 const mails = await q('SELECT * FROM mail_capture');
-check('N1 the compliance administrator is notified of each new case, with no buyer details in the email', mails.length >= 5 && mails.every(m => /needs review/.test(m.subject) && !/@example\.test|Buyer \d/.test(m.body)), mails.length);
+check('N0 the gate itself sends nothing (the public checkout never emails); the scheduled job does', before === 0 && n1.opened === openNow && openNow >= 5, { before, n1, openNow });
+check('N1 one email per new case: case reference, general status and a link to the case in the Studio; no customer name, email, address or amount',
+  mails.length === openNow && mails.every(m => m.to_addr === 'compliance@plotnua.invalid' && /needs review/.test(m.subject) && /Case: PA-AML-/.test(m.body) && /Status: Review required/.test(m.body)
+    && /https:\/\/studio\.example\.invalid\/admin\/compliance#\/case\/ac/.test(m.body) && !/@example\.test|Buyer \d|Town|D0\d|€|EUR|\d{3},\d{3}/.test(m.body)), mails.map(m => m.body).slice(0, 1));
+await held(tx(200_000, buyer(6)));
+const n1b = await AML.notifyPending(env);
+check('N1b no repeat emails about the same unresolved case, even when another linked transaction is added to it', n1b.opened === 0 && (await q('SELECT * FROM mail_capture')).length === mails.length, n1b);
 const ev = await q("SELECT action FROM aml_events WHERE case_id = ?", c4.id);
 check('N2 each case has its audit history (opened, notified, transaction held)', ['case_opened', 'administrator_notified', 'transaction_held'].every(a => ev.some(x => x.action === a)), ev);
 let upd = null; try { await db.prepare('UPDATE aml_events SET action = ? WHERE id = 1').bind('tampered').run(); } catch (x) { upd = x.message; }
 let del = null; try { await db.prepare('DELETE FROM aml_events WHERE id = 1').run(); } catch (x) { del = x.message; }
-check('N3 the audit history is append-only: UPDATE and DELETE are refused by the database', /append-only/.test(upd || '') && /append-only/.test(del || ''), { upd, del });
+check('N3 the audit history cannot be edited, and cannot be deleted before its retention period has ended (database triggers)', /append-only/.test(upd || '') && /retention period/.test(del || ''), { upd, del });
 
 /* D · desk decisions */
 let r = null; try { await AML.updateCase(env, 'founder@plotnua.invalid', c4.id, { status: 'cleared', reason: 'x' }); } catch (x) { r = x.message; }
@@ -120,6 +132,123 @@ check('D9 declining an offline sale marks it declined and it stops counting', (a
 const desk = await AML.desk(env);
 check('D10 the desk lists open cases first, offline sales and outstanding actions', desk.counts.open >= 5 && desk.offline.length === 2 && desk.outstanding.length === desk.counts.open);
 
+/* R · deadlines and failed notifications: told again only when something meaningful happens */
+const mc = async () => (await q('SELECT * FROM mail_capture')).length;
+await AML.notifyPending(env);   // cases opened since N1 (e.g. D6) are sent here
+let m0 = await mc();
+check('R0 the manually opened case (D8) sends no email about itself', !(await one("SELECT 1 AS x FROM aml_events WHERE case_id = ? AND action = 'administrator_notified'", man.case.id)));
+await AML.updateCase(env, 'founder@plotnua.invalid', c6.id, { next_action_due: '2020-01-01' });
+await AML.notifyPending(env);
+const r1 = await mc() - m0;
+await AML.notifyPending(env, { daily: true });
+const od = (await q('SELECT * FROM mail_capture')).slice(m0);
+await AML.notifyPending(env, { daily: true });
+check('R1 an overdue next action sends one reminder (daily run only), never twice for the same date', r1 === 0 && od.length >= 1 && od.every(m => /overdue/.test(m.subject) && /due on 2020-01-01|due on/.test(m.body)) && (await mc()) === m0 + od.length, od.map(m => m.subject));
+const quiet = { ...env, COMPLIANCE_NOTIFY_EMAIL: '' };
+e = await held(tx(1_100_000, buyer(40)));
+const c40 = await one("SELECT * FROM aml_cases WHERE buyer_email = 'buyer40@example.test'");
+await AML.notifyPending(quiet); await AML.notifyPending(quiet);
+const ns = await q("SELECT * FROM aml_events WHERE case_id = ? AND action = 'notification_not_sent'", c40.id);
+const st40 = await one("SELECT state FROM aml_ledger WHERE case_id = ?", c40.id);
+m0 = await mc(); await AML.notifyPending(env);
+check('R2 a failed notification never releases the transaction, is recorded once a day (not every run), and is retried until sent', e && e.code === 'aml_review' && ns.length === 1 && st40.state === 'blocked'
+  && (await mc()) === m0 + 1 && (await one("SELECT 1 AS x FROM aml_events WHERE case_id = ? AND action = 'administrator_notified'", c40.id)), { ns: ns.length, st40 });
+
+/* W · no look-back exemption (founder decision 2 Dec 2026) */
+await AML.gate(env, tx(600_000, buyer(41)));
+await db.prepare("UPDATE aml_ledger SET created_at = '2023-06-01T10:00:00.000Z' WHERE buyer_email = 'buyer41@example.test'").run();
+e = await held(tx(500_000, buyer(41)));
+check('W1 a linked transaction from more than 365 days ago still counts: EUR 6,000 (2023) + EUR 5,000 now is held', AML.WINDOW_DAYS === null && e && e.code === 'aml_review', e && e.message);
+
+/* U · counted once, never twice, never left out */
+await db.prepare(`INSERT INTO checkout_orders (id, reference, artist_id, artwork_id, enquiry_ref, status, payment_status, artwork_cents, delivery_cents, buyer_email, created_by, created_at, updated_at)
+  VALUES ('o-legacy-42', 'PA-O-LEGACY42', 'a9', 'w9', 'PA-E-X', 'paid', 'paid', 350000, 0, 'buyer42@example.test', 'test', '2026-11-20T10:00:00.000Z', '2026-11-20T10:00:00.000Z')`).run();
+await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { artist_name: 'A', artwork_title: 'Eircode link', artwork_eur: '6000', buyer_name: 'Other Person', buyer_email: 'other42@example.test', buyer_eircode: 'D02 X42YZ' });
+e = await held(tx(60_000, buyer(42)));
+check('U1 history from both sources is added, not the larger of the two: EUR 3,500 (earlier order, email) + EUR 6,000 (offline, same Eircode) + EUR 600 is held', e && e.code === 'aml_review', e && e.message);
+await db.prepare(`INSERT INTO checkout_orders (id, reference, artist_id, artwork_id, enquiry_ref, status, payment_status, artwork_cents, delivery_cents, buyer_email, created_by, created_at, updated_at)
+  VALUES ('o-q-43', 'PA-O-Q43', 'a9', 'w9', 'PA-E-Y', 'quoted', 'none', 500000, 0, 'buyer43@example.test', 'test', '2026-12-01T10:00:00.000Z', '2026-12-01T10:00:00.000Z')`).run();
+await AML.gate(env, tx(500_000, buyer(43), { source: 'online_quote', source_ref: 'o-q-43' }));
+e = await held(tx(450_000, buyer(43)));
+check('U2 a quote is counted once (its ledger row), not again as an earlier order: EUR 5,000 + EUR 4,500 = EUR 9,500 proceeds', e === null, e && e.message);
+await AML.gate(env, tx(450_000, buyer(43), { source: 'online_quote', source_ref: 'o-q-43' }));
+const r43 = await q("SELECT * FROM aml_ledger WHERE source_ref = 'o-q-43'");
+check('U3 a retry of the same transaction updates its record, it does not add a second one', r43.length === 1 && r43[0].total_cents === 450_000);
+
+/* X · cancelled, failed, refunded and incomplete transactions */
+await db.prepare("UPDATE checkout_orders SET status = 'expired', payment_status = 'none' WHERE id = 'o-q-43'").run();
+const before44 = (await one("SELECT state FROM aml_ledger WHERE source_ref = 'o-q-43'")).state;
+e = await held(tx(500_000, buyer(43)));
+const after44 = (await one("SELECT state FROM aml_ledger WHERE source_ref = 'o-q-43'")).state;
+check('X1 an expired or cancelled unpaid quote stops counting (void): EUR 4,500 earlier + EUR 5,000 now proceeds', before44 === 'pending' && after44 === 'void' && e === null, { before44, after44, e: e && e.message });
+await db.prepare(`INSERT INTO checkout_orders (id, reference, artist_id, artwork_id, enquiry_ref, status, payment_status, artwork_cents, delivery_cents, buyer_email, created_by, created_at, updated_at)
+  VALUES ('o-r-45', 'PA-O-R45', 'a9', 'w9', 'PA-E-Z', 'paid', 'refunded', 700000, 0, 'buyer45@example.test', 'test', '2026-11-10T10:00:00.000Z', '2026-11-10T10:00:00.000Z')`).run();
+await AML.gate(env, tx(700_000, buyer(45), { source: 'online_quote', source_ref: 'o-r-45' }));
+e = await held(tx(400_000, buyer(45)));
+check('X2 a paid purchase that was later refunded still counts (PlotArt safeguard: refunds are not a way to reset the total)', e && e.code === 'aml_review'
+  && (await one("SELECT state FROM aml_ledger WHERE source_ref = 'o-r-45'")).state === 'completed', e && e.message);
+await AML.gate(env, tx(700_000, buyer(46), { source_ref: 'b-pending-46' }));
+e = await held(tx(400_000, buyer(46)));
+check('X3 an incomplete purchase still in progress counts until it ends (it could still complete)', e && e.code === 'aml_review');
+
+/* O · offline sales are assessed before completion, and re-checked when they complete */
+const p1 = await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { artist_name: 'A', artwork_title: 'Proposed', artwork_eur: '5000', buyer_name: 'Buyer 47', buyer_email: 'buyer47@example.test' });
+const st47 = await one("SELECT state FROM aml_ledger WHERE source_ref = ?", p1.sale.id);
+check('O1 a sale checked before completion below the threshold may go ahead; it counts at once (pending)', p1.sale.status === 'proposed' && st47.state === 'pending');
+const on47 = await held(tx(600_000, buyer(47)));
+const c47 = await AML.completeOfflineSale(env, 'founder@plotnua.invalid', p1.sale.id);
+const cases47 = await q("SELECT DISTINCT case_id FROM aml_ledger WHERE buyer_email = 'buyer47@example.test' AND case_id IS NOT NULL");
+check('O2 confirming completion re-checks it: an online attempt meanwhile takes the buyer to EUR 11,000; both are held, in ONE case',
+  on47 && on47.code === 'aml_review' && c47.held === true && (await one('SELECT status FROM aml_offline_sales WHERE id = ?', p1.sale.id)).status === 'awaiting_compliance' && cases47.length === 1, cases47);
+let o3 = null; try { await AML.completeOfflineSale(env, 'founder@plotnua.invalid', p1.sale.id); } catch (x) { o3 = x; }
+check('O3 a held sale cannot be confirmed as completed', o3 && o3.status === 409 && /must not complete/.test(o3.message), o3 && o3.message);
+const case47 = (await one("SELECT case_id FROM aml_ledger WHERE source_ref = ?", p1.sale.id)).case_id;
+await AML.updateCase(env, 'founder@plotnua.invalid', case47, { status: 'cleared', risk_rating: 'low', cdd_status: 'verified', reason: 'Verified (test)' });
+const s47 = await one('SELECT status FROM aml_offline_sales WHERE id = ?', p1.sale.id), l47 = await one("SELECT state FROM aml_ledger WHERE source_ref = ?", p1.sale.id);
+const c47b = await AML.completeOfflineSale(env, 'founder@plotnua.invalid', p1.sale.id);
+check('O4 once the case is cleared the sale may go ahead (still counting), and can then be confirmed completed',
+  s47.status === 'cleared' && l47.state === 'pending' && c47b.held === false && (await one('SELECT status FROM aml_offline_sales WHERE id = ?', p1.sale.id)).status === 'completed'
+  && (await one("SELECT state FROM aml_ledger WHERE source_ref = ?", p1.sale.id)).state === 'completed', { s47, l47, c47b });
+const p2 = await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { artist_name: 'A', artwork_title: 'Fell through', artwork_eur: '8000', buyer_name: 'Buyer 48', buyer_email: 'buyer48@example.test' });
+await AML.stopOfflineSale(env, 'founder@plotnua.invalid', p2.sale.id);
+e = await held(tx(500_000, buyer(48)));
+check('O5 a checked sale that does not go ahead stops counting', e === null && (await one('SELECT status FROM aml_offline_sales WHERE id = ?', p2.sale.id)).status === 'not_proceeding');
+const p3 = await AML.recordOfflineSale(env, 'founder@plotnua.invalid', { stage: 'completed', artist_name: 'A', artwork_title: 'Past', artwork_eur: '3000', buyer_name: 'Buyer 49' });
+check('O6 a sale already completed can still be recorded (and counts as completed), only by choosing so', p3.sale.status === 'recorded' && (await one("SELECT state FROM aml_ledger WHERE source_ref = ?", p3.sale.id)).state === 'completed');
+
+/* E · high-value enquiries are visible before any sale (read from the existing enquiry log; no new register) */
+await db.prepare("INSERT OR IGNORE INTO artists (id, slug, email, display_name, created_at, updated_at) VALUES ('aml-a1', 'aml-test-painter', 'aml-a1@example.test', 'Test Painter', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')").run().catch(x => console.log('artist fixture:', x.message));
+await db.prepare("INSERT INTO artworks (id, artist_id, slug, title, price_eur, ord, created_at, updated_at) VALUES ('aml-w1','aml-a1','big-one','Big One',12000,1,'2026-01-01T00:00:00Z','2026-01-01T00:00:00Z'), ('aml-w2','aml-a1','small-one','Small One',900,2,'2026-01-01T00:00:00Z','2026-01-01T00:00:00Z')").run();
+const ts = new Date().toISOString();
+await db.prepare(`INSERT INTO enquiry_log (id, reference, artist_id, artwork_id, route, introduced_at, founding, logged_by, logged_at) VALUES ('el1','PA-E-AML1','aml-a1','aml-w1','relay',?,0,'relay',?), ('el2','PA-E-AML2','aml-a1','aml-w2','relay',?,0,'relay',?)`).bind(ts, ts, ts, ts).run();
+const hv = (await AML.desk(env)).high_value_enquiries;
+check('E1 an enquiry for an artwork listed at EUR 10,000 or more appears on the desk (no buyer details); a EUR 900 one does not', hv.length === 1 && hv[0].reference === 'PA-E-AML1' && hv[0].artist_name === 'Test Painter' && !('buyer_email' in hv[0]), hv);
+
+/* K · retention: kept for 5 years (s.55), then deleted (GDPR); legal hold keeps a case; nothing deleted early */
+const k4 = await one('SELECT * FROM aml_cases WHERE id = ?', c4.id);
+const yrs = x => (new Date(x) - Date.now()) / (365.25 * 86400_000);
+const voidRow = await one("SELECT retain_until FROM aml_ledger WHERE source_ref = 'o-q-43'");
+check('K1 decided cases and finished transactions get a retention date 5 years ahead; open cases and live transactions none',
+  k4.retain_until && Math.abs(yrs(k4.retain_until) - 5) < 0.01 && voidRow.retain_until && Math.abs(yrs(voidRow.retain_until) - 5) < 0.01
+  && !(await one('SELECT retain_until FROM aml_cases WHERE id = ?', c40.id)).retain_until, { k4: k4.retain_until, voidRow });
+const tryDel = async sql => { try { await db.prepare(sql).run(); return null; } catch (x) { return x.message; } };
+const d1 = await tryDel(`DELETE FROM aml_cases WHERE id = '${c4.id}'`), d2 = await tryDel(`DELETE FROM aml_ledger WHERE source_ref = 'o-q-43'`), d3 = await tryDel(`DELETE FROM aml_case_items WHERE case_id = '${c4.id}'`);
+check('K2 nothing can be deleted before its retention date (case, transaction, case items)', [d1, d2, d3].every(m => /kept/.test(m || '')), { d1, d2, d3 });
+await AML.updateCase(env, 'founder@plotnua.invalid', c40.id, { status: 'str_under_consideration', reason: 'Unusual pattern (test)' });
+const h40 = await one('SELECT * FROM aml_cases WHERE id = ?', c40.id);
+let lh = null; try { await AML.updateCase(env, 'founder@plotnua.invalid', c40.id, { legal_hold: 0 }); } catch (x) { lh = x.message; }
+check('K3 a case under consideration for a suspicious transaction report is placed under legal hold automatically; lifting a hold needs a reason', h40.legal_hold === 1 && /reason/.test(lh || ''), { hold: h40.legal_hold, lh });
+await db.prepare("UPDATE aml_cases SET retain_until = '2020-01-01T00:00:00.000Z' WHERE id IN (?, ?)").bind(c4.id, c40.id).run();
+await db.prepare("UPDATE aml_ledger SET retain_until = '2020-01-01T00:00:00.000Z' WHERE source_ref = 'o-q-43'").run();
+const n4 = { items: (await q('SELECT * FROM aml_case_items WHERE case_id = ?', c4.id)).length, ev: (await q('SELECT * FROM aml_events WHERE case_id = ?', c4.id)).length };
+const casesBefore = (await q('SELECT id FROM aml_cases')).length, ledgerBefore = (await q('SELECT id FROM aml_ledger')).length;
+const sw = await AML.sweep(env);
+const gone4 = !(await one('SELECT 1 AS x FROM aml_cases WHERE id = ?', c4.id)) && !(await q('SELECT * FROM aml_case_items WHERE case_id = ?', c4.id)).length && !(await q('SELECT * FROM aml_events WHERE case_id = ?', c4.id)).length;
+check('K4 once the retention date has passed, the daily job deletes the case with its items and history, and the finished transaction no retained case covers',
+  n4.items > 0 && n4.ev > 0 && gone4 && !(await one("SELECT 1 AS x FROM aml_ledger WHERE source_ref = 'o-q-43'")) && sw.cases === 1, { n4, sw });
+check('K5 a case under legal hold is kept even after its date; nothing else is deleted',
+  !!(await one('SELECT 1 AS x FROM aml_cases WHERE id = ?', c40.id)) && (await q('SELECT id FROM aml_cases')).length === casesBefore - 1 && (await q('SELECT id FROM aml_ledger')).length === ledgerBefore - 1,
+  { cases: (await q('SELECT id FROM aml_cases')).length, casesBefore });
 /* F · fail closed */
 const broken = { DB: { prepare: () => ({ bind() { return this; }, all: async () => { throw new Error('D1 unavailable'); }, first: async () => { throw new Error('D1 unavailable'); }, run: async () => { throw new Error('D1 unavailable'); } }) } };
 let f1 = null; try { await AML.gate(broken, tx(10_000, buyer(20))); } catch (x) { f1 = x; }

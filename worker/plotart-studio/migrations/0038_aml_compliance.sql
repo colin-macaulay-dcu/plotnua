@@ -9,9 +9,13 @@
 --                 channels and buyer identifiers. A row stops counting only when voided (expired or cancelled unpaid).
 -- aml_cases       one review per transaction (or linked group) that reaches the threshold or raises a concern.
 -- aml_case_items  the ledger rows a case covers.
--- aml_events      append-only audit history (UPDATE and DELETE refused by triggers).
--- No identity documents are stored here. Retention: NOT YET DECIDED (outstanding AMLCU question); these tables are
--- deliberately outside the existing deletion schedule until the founder decides.
+-- aml_events      audit history: never edited; deleted only with its case or transaction once retention has ended.
+-- No identity documents are stored here.
+-- Retention (s.55 CJA 2010: records kept for not less than 5 years; GDPR: no longer than necessary): each case,
+-- transaction and offline sale gets retain_until when it reaches a final state (5 years later). A case under legal hold
+-- (a suspicious transaction report, an investigation or a Garda direction under s.55) is kept until the hold is lifted.
+-- The refusal-only triggers below stop any deletion before then; afterwards the Studio's daily job deletes the records.
+-- "Append-only" protects integrity during retention; it does not mean personal data is kept indefinitely.
 
 CREATE TABLE IF NOT EXISTS aml_ledger (
   id TEXT PRIMARY KEY,
@@ -30,6 +34,7 @@ CREATE TABLE IF NOT EXISTS aml_ledger (
   key_phone TEXT,                                 -- last 9 digits
   key_name_town TEXT,                             -- normalised name + town
   case_id TEXT,
+  retain_until TEXT,                              -- set when the row reaches completed or void: + 5 years
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   UNIQUE (source, source_ref)
@@ -57,6 +62,8 @@ CREATE TABLE IF NOT EXISTS aml_cases (
   next_action_due TEXT,
   decided_by TEXT,
   decided_at TEXT,
+  retain_until TEXT,                              -- set when decided (cleared, declined, closed): + 5 years
+  legal_hold INTEGER NOT NULL DEFAULT 0 CHECK (legal_hold IN (0, 1)),   -- kept regardless of retain_until while 1
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -84,8 +91,9 @@ CREATE TABLE IF NOT EXISTS aml_offline_sales (
   buyer_phone TEXT,
   buyer_eircode TEXT,
   buyer_town TEXT,
-  status TEXT NOT NULL CHECK (status IN ('recorded', 'awaiting_compliance', 'cleared', 'declined')),
+  status TEXT NOT NULL CHECK (status IN ('proposed', 'awaiting_compliance', 'cleared', 'completed', 'not_proceeding', 'declined', 'recorded')),
   recorded_by TEXT NOT NULL,
+  retain_until TEXT,                              -- set when completed, recorded, not proceeding or declined: + 5 years
   created_at TEXT NOT NULL
 );
 
@@ -100,4 +108,22 @@ CREATE TABLE IF NOT EXISTS aml_events (
 );
 CREATE INDEX IF NOT EXISTS aml_events_case ON aml_events(case_id, at);
 CREATE TRIGGER IF NOT EXISTS aml_events_no_update BEFORE UPDATE ON aml_events BEGIN SELECT RAISE(ABORT, 'aml_events is append-only'); END;
-CREATE TRIGGER IF NOT EXISTS aml_events_no_delete BEFORE DELETE ON aml_events BEGIN SELECT RAISE(ABORT, 'aml_events is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS aml_events_no_delete BEFORE DELETE ON aml_events
+WHEN NOT ((OLD.case_id IS NOT NULL AND EXISTS (SELECT 1 FROM aml_cases c WHERE c.id = OLD.case_id AND c.legal_hold = 0 AND c.retain_until IS NOT NULL AND julianday(c.retain_until) <= julianday('now')))
+  OR (OLD.case_id IS NULL AND EXISTS (SELECT 1 FROM aml_ledger l WHERE l.id = OLD.ledger_id AND l.retain_until IS NOT NULL AND julianday(l.retain_until) <= julianday('now'))))
+BEGIN SELECT RAISE(ABORT, 'aml_events is kept until its retention period has ended'); END;
+CREATE TRIGGER IF NOT EXISTS aml_cases_no_delete BEFORE DELETE ON aml_cases
+WHEN NOT (OLD.legal_hold = 0 AND OLD.retain_until IS NOT NULL AND julianday(OLD.retain_until) <= julianday('now'))
+BEGIN SELECT RAISE(ABORT, 'aml_cases is kept until its retention period has ended'); END;
+CREATE TRIGGER IF NOT EXISTS aml_case_items_no_delete BEFORE DELETE ON aml_case_items
+WHEN NOT EXISTS (SELECT 1 FROM aml_cases c WHERE c.id = OLD.case_id AND c.legal_hold = 0 AND c.retain_until IS NOT NULL AND julianday(c.retain_until) <= julianday('now'))
+BEGIN SELECT RAISE(ABORT, 'aml_case_items is kept with its case'); END;
+CREATE TRIGGER IF NOT EXISTS aml_ledger_no_delete BEFORE DELETE ON aml_ledger
+WHEN NOT (OLD.retain_until IS NOT NULL AND julianday(OLD.retain_until) <= julianday('now')
+  AND NOT EXISTS (SELECT 1 FROM aml_case_items i JOIN aml_cases c ON c.id = i.case_id WHERE i.ledger_id = OLD.id
+    AND NOT (c.legal_hold = 0 AND c.retain_until IS NOT NULL AND julianday(c.retain_until) <= julianday('now'))))
+BEGIN SELECT RAISE(ABORT, 'aml_ledger is kept until its retention period has ended'); END;
+CREATE TRIGGER IF NOT EXISTS aml_offline_sales_no_delete BEFORE DELETE ON aml_offline_sales
+WHEN NOT (OLD.retain_until IS NOT NULL AND julianday(OLD.retain_until) <= julianday('now')
+  AND NOT EXISTS (SELECT 1 FROM aml_ledger l WHERE l.source = 'offline_sale' AND l.source_ref = OLD.id))
+BEGIN SELECT RAISE(ABORT, 'aml_offline_sales is kept until its retention period has ended'); END;
