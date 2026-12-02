@@ -1142,8 +1142,18 @@
       dirtyC = true; pick = null;
     }
     // Publication status (29 Nov 2026): from the website's own report, never from the Studio's database alone
-    function pubLine(x) {
+    function pubLine(x, dirty = false, pendingNew = false) {
       const p = x.publication || {}, t = v => v ? new Date(v).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' }) : '';
+      // The website report describes the last arrangement sent to publishing, not unsaved edits or a newer saved draft.
+      // Say that plainly before reporting the older publication state; otherwise an old Live result appears to certify the
+      // arrangement currently visible in the editor (the exact opposite of what the founder needs to know).
+      if (dirty) return `<p class="st-cu-pub" role="status"><b>Not live yet.</b> The changes shown above have not been saved or published. Choose <b>Save &amp; publish…</b> to update the public ${E(x.title)} page.</p>`;
+      if (pendingNew) return `<p class="st-cu-pub" role="status"><b>Not live yet.</b> Newly published artists shown above have been added for you, but their positions are not saved or published. Choose <b>Save &amp; publish…</b> to update the public ${E(x.title)} page.</p>`;
+      if (x.unpublished_changes) {
+        if (p.state === 'publishing') return `<p class="st-cu-pub" role="status"><b>This draft is not in the publication now running.</b> An earlier arrangement is publishing; choose <b>Publish…</b> to send this saved draft afterwards.</p>`;
+        if (p.state === 'failed') return `<p class="st-cu-pub st-err" role="status"><b>The previous publication failed, and this saved draft is not live.</b> ${E(p.detail || '')} Choose <b>Publish…</b> to publish this arrangement.</p>`;
+        return `<p class="st-cu-pub" role="status"><b>Draft saved, not live yet.</b> The website still shows the previous arrangement${p.state === 'live' && p.checked_at ? ` (last confirmed ${t(p.checked_at)})` : ''}. Choose <b>Publish…</b> to update it.</p>`;
+      }
       if (p.state === 'live') return `<p class="st-cu-pub is-live" role="status"><b>Live on the website.</b> The public ${E(x.title)} page shows this arrangement (confirmed ${t(p.checked_at)}).</p>`;
       if (p.state === 'failed') return p.retries_exhausted
         ? `<p class="st-cu-pub st-err" role="status"><b>Publication failed after ${p.retries} automatic retries.</b> ${E(p.detail || '')} The website still shows the earlier arrangement. ${p.alerted ? 'A notification has been sent.' : ''} Publish again to retry.</p>`
@@ -1154,6 +1164,7 @@
     function curateCard() {
       const x = CUG(); if (!x) return '';
       const prep = x.status !== 'open', A = id => x.artists.find(a => a.artist_id === id);
+      const pendingC = arr.some(it => it.new), needsSave = dirtyC || pendingC;
       const shownOf = (it, i) => { const a = A(it.artist_id); if (!a) return null;
         const mine = it.display && it.artwork_id && a.works.find(w => w.artwork_id === it.artwork_id && w.display);   // deliberate display choice
         if (mine) return mine;
@@ -1183,10 +1194,10 @@
         <details class="st-cu-prev" open><summary>Preview the whole page</summary>
           ${op.length ? `<ol class="st-sc-preview n-${op.length}">${op.map(v => `<li><img src="/api/admin/featured/image/${E(v.w.image.id)}" alt=""><p class="st-work-t" style="margin:6px 0 0">${E(v.a.display_name)}</p><p class="st-work-s" style="margin:0"><i>${E(v.w.title)}</i></p></li>`).join('')}</ol>` : '<p class="st-muted">The opening row is empty.</p>'}
           ${rest.length ? `<p class="st-lab" style="margin:16px 0 6px">Explore the Gallery</p><ol class="st-cu-grid">${rest.map(v => `<li${v.w && v.w.image ? '' : ' class="is-textonly"'}>${v.w && v.w.image ? `<img src="/api/admin/featured/image/${E(v.w.image.id)}" alt="">` : ''}<p class="st-work-t">${E(v.a.display_name)}</p>${v.w && v.w.image ? '' : '<p class="st-muted" style="margin:0;font-size:11px">Name only, no artwork image</p>'}</li>`).join('')}</ol>` : ''}</details>
-        <div class="st-row st-cu-save"><button type="button" class="st-btn st-btn--small${dirtyC ? ' st-btn--solid' : ''}" data-cu-save${dirtyC ? '' : ' disabled'}>Save draft</button>
-          <button type="button" class="st-btn st-btn--small${!dirtyC && x.unpublished_changes && !prep ? ' st-btn--solid' : ''}" data-cu-publish${dirtyC || prep ? ' disabled' : ''}>Publish…</button>
-          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : x.unpublished_changes ? 'The saved draft differs from the published arrangement.' : 'The draft matches the published arrangement.'}</span></div>
-        ${pubLine(x)}</section>`;
+        <div class="st-row st-cu-save"><button type="button" class="st-btn st-btn--small" data-cu-save${needsSave ? '' : ' disabled'}>Save draft</button>
+          <button type="button" class="st-btn st-btn--small${(needsSave || x.unpublished_changes) && !prep ? ' st-btn--solid' : ''}" data-cu-publish${prep || (!needsSave && !x.unpublished_changes) ? ' disabled' : ''}>${needsSave ? 'Save &amp; publish…' : 'Publish…'}</button>
+          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : pendingC ? 'Newly published artists are not in the live arrangement yet.' : x.unpublished_changes ? 'The saved draft differs from the published arrangement.' : 'The draft matches the published arrangement.'}</span></div>
+        ${pubLine(x, dirtyC, pendingC)}</section>`;
     }
     function loadShow() { const x = SCG(); show = [1, 2, 3].map(p => { const r = x && x.draft.find(d => d.position === p); return r ? { position: p, artist_id: r.artist_id, artwork_id: r.artwork_id, eligible: r.eligible, reason: r.reason, title: r.title } : { position: p, artist_id: '', artwork_id: '' }; }); dirtyS = false; }
     function showcaseCard() {
@@ -1349,8 +1360,13 @@
         return act(() => api('PUT', `/api/admin/curation/${g}`, { items: arr.map(it => ({ artist_id: it.artist_id, artwork_id: it.artwork_id || null, ...(it.display && it.artwork_id ? { display: true } : {}) })) }), 'Draft saved (not published)');
       }
       if (b.hasAttribute('data-cu-publish')) {
-        if (!confirm(`Publish this arrangement on the ${TITLE[g]} page? The opening row and the whole gallery order change together, through the usual protected publishing.`)) return;
-        return act(async () => { const r = await api('POST', `/api/admin/curation/${g}/publish`); if (r && r.galleries) cu = r; }, 'Publishing started: the website updates within minutes');
+        const bad = arr.slice(0, 3).find(it => { const a = CUG().artists.find(z => z.artist_id === it.artist_id); return !it.artwork_id || !a || !a.works.some(w => (w.eligible || (it.display && w.display)) && w.artwork_id === it.artwork_id); });
+        if (bad) { msg = 'Each of the three opening places needs an artwork: choose an available one, or a sold or not-for-sale work for display, with “Artwork…”.'; return draw(); }
+        if (!confirm(`${dirtyC ? 'Save and publish' : 'Publish'} this arrangement on the ${TITLE[g]} page? The opening row and the whole gallery order change together, through the usual protected publishing.`)) return;
+        return act(async () => {
+          if (dirtyC || arr.some(it => it.new)) await api('PUT', `/api/admin/curation/${g}`, { items: arr.map(it => ({ artist_id: it.artist_id, artwork_id: it.artwork_id || null, ...(it.display && it.artwork_id ? { display: true } : {}) })) });
+          const r = await api('POST', `/api/admin/curation/${g}/publish`); if (r && r.galleries) cu = r;
+        }, 'Publishing started: the website updates within minutes');
       }
       if (b.dataset.status) {
         const want = b.dataset.status, x = G();
