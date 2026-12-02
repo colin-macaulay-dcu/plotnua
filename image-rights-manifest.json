@@ -249,6 +249,83 @@
       "atlas_permission_record": "rec6JPwNYPIj7EIfZ",
       "atlas_permission_ref": "C2-GRANT-BIOBUILDS-20261002",
       "permission_date": "2026-10-02",
+      "wanderlust_supplied_media": {
+        "confirmed_on": "2026-12-02",
+        "evidence": "Supplier delivery and image conditions supplied by BIOBUILDS. PlotNua founder confirmed website clearance for all eleven named files on 2 December 2026.",
+        "product_code": "PROD-000523",
+        "scope": [
+          "plotnua.ie publication",
+          "Instagram carousel"
+        ],
+        "photo_credit": "Photo: BIOBUILDS",
+        "credit_url": "https://www.biobuilds.com/ie",
+        "photo_edits_allowed": [
+          "resize",
+          "crop"
+        ],
+        "conditions": [
+          "Keep the subject unchanged",
+          "Do not add a logo",
+          "Use the one-bedroom plan shown in the Irish configurator"
+        ],
+        "files": [
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-01.jpg",
+            "sha256": "2e32e32799a02122abf6fc3731556e79710ae10bcbf5f7dfb9264c1c5c5e0739",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-02.jpg",
+            "sha256": "4f944f20f2182819bf79730c633f8448daca896d5a11504e2755cf68b5503760",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-03.jpg",
+            "sha256": "1ba2cff0b0af6cc6ba35eef19bd800ebff30415823f7e22e9e7673ac21082680",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-04.jpg",
+            "sha256": "ffdfe0f23f6c9400b80c7f5ff34f226f3e12ab9331c11413538e3ac457cb1132",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-05.jpg",
+            "sha256": "50e34c52d2edcc94c100f086f782922f1985fb6439c031007c1a6b41f0fb36e0",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-06.jpg",
+            "sha256": "bce223ee2594cc0906faf8e08daf200e0801a6dbbfbc019322f8181116d6e76b",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-07.jpg",
+            "sha256": "9336ce325c1884c063c929adb015f1081d9db424e68585637ec97505a232f519",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-08.jpg",
+            "sha256": "17d7209ddcc227d541bdaa6529ff59f6a73c1909aed185907361aa5a859db677",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-09.jpg",
+            "sha256": "6022810299b0f96e7a97992e92ade101763146e1fb3648ea7fea5b2cb22f8fdf",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-10.jpg",
+            "sha256": "c0a3f4a613be57a446489a5e327d74bcf88200f663697a1af0564dc0b629312d",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-plan-1-bedroom.png",
+            "sha256": "f4745d1fe364ec5a13a29fb6ff9fdbe47635a77d8b9db7a3c09a22c3595162b6",
+            "kind": "One-bedroom floor plan"
+          }
+        ]
+      },
       "permission": {
         "state": "GRANTED",
         "ref": "C2-GRANT-BIOBUILDS-20261002",
@@ -423,83 +500,6 @@
           "withdrawal": "BIOBUILDS may request change or removal at any time and PlotNua complies, exactly as the original grant provides. If the supplier objects to the published listing, remove this exception and the gate returns the product to HOLD with no other change.",
           "assets_enumerated": 10
         }
-      },
-      "wanderlust_supplied_media": {
-        "confirmed_on": "2026-12-02",
-        "evidence": "Supplier delivery and image conditions supplied by BIOBUILDS. PlotNua founder confirmed website clearance for all eleven named files on 2 December 2026.",
-        "product_code": "PROD-000523",
-        "scope": [
-          "plotnua.ie publication",
-          "Instagram carousel"
-        ],
-        "photo_credit": "Photo: BIOBUILDS",
-        "credit_url": "https://www.biobuilds.com/ie",
-        "photo_edits_allowed": [
-          "resize",
-          "crop"
-        ],
-        "conditions": [
-          "Keep the subject unchanged",
-          "Do not add a logo",
-          "Use the one-bedroom plan shown in the Irish configurator"
-        ],
-        "files": [
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-01.jpg",
-            "sha256": "2e32e32799a02122abf6fc3731556e79710ae10bcbf5f7dfb9264c1c5c5e0739",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-02.jpg",
-            "sha256": "4f944f20f2182819bf79730c633f8448daca896d5a11504e2755cf68b5503760",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-03.jpg",
-            "sha256": "1ba2cff0b0af6cc6ba35eef19bd800ebff30415823f7e22e9e7673ac21082680",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-04.jpg",
-            "sha256": "ffdfe0f23f6c9400b80c7f5ff34f226f3e12ab9331c11413538e3ac457cb1132",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-05.jpg",
-            "sha256": "50e34c52d2edcc94c100f086f782922f1985fb6439c031007c1a6b41f0fb36e0",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-exterior-06.jpg",
-            "sha256": "bce223ee2594cc0906faf8e08daf200e0801a6dbbfbc019322f8181116d6e76b",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-interior-07.jpg",
-            "sha256": "9336ce325c1884c063c929adb015f1081d9db424e68585637ec97505a232f519",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-interior-08.jpg",
-            "sha256": "17d7209ddcc227d541bdaa6529ff59f6a73c1909aed185907361aa5a859db677",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-interior-09.jpg",
-            "sha256": "6022810299b0f96e7a97992e92ade101763146e1fb3648ea7fea5b2cb22f8fdf",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-interior-10.jpg",
-            "sha256": "c0a3f4a613be57a446489a5e327d74bcf88200f663697a1af0564dc0b629312d",
-            "kind": "Photograph"
-          },
-          {
-            "filename": "BIOBUILDS-Wanderlust-48-plan-1-bedroom.png",
-            "sha256": "f4745d1fe364ec5a13a29fb6ff9fdbe47635a77d8b9db7a3c09a22c3595162b6",
-            "kind": "One-bedroom floor plan"
-          }
-        ]
       }
     },
     {
