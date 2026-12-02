@@ -85,6 +85,7 @@ HEALTH_CMD=true bash "$P" "$S" feature/x >/dev/null 2>&1; rc=$?
 ok "only release/auto/* branches can be promoted" '[ $rc = 1 ]'
 ok "promote.sh never forces a push" '! grep -qE "push[^#]*(-f|--force)" "$P"'
 # 4 promote-after-gate.sh (fix 5 Nov 2026): releases started inside a workflow, and automatic rollbacks, reach main
+# The exact-commit assertion below protects slash-containing automatic release branches from silent gate lookup misses.
 PA="$(dirname "$P")/promote-after-gate.sh"
 ok "after-gate: GitHub looks up the gate by the exact commit, not the slash-containing release branch" \
   'grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA"'
