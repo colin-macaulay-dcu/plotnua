@@ -226,6 +226,45 @@ HAND_ASSETS = [
         "alt": "Visualisation: A Powersheds Apex Classic Log Cabin in a garden",
         "products": ["recLcmGihJ0mrfdwV", "recYM6hUVXceIrmmv"],
     },
+    # ---- POWERSHEDS APEX LOG CABIN · CUSTOMER PHOTOGRAPHS (2 Dec 2026) ----
+    # Four photographs from the customer gallery ("Made by us, shared by
+    # you") on powersheds.com/products/apex-log-cabin, cleared by Powersheds
+    # in writing on 2 December 2026 for these exact files
+    # (image-rights-records.json: Powersheds.apex_log_cabin_customer_photos,
+    # which also carries their sha256 and the scoped credit "Photo:
+    # Powersheds"). NO ATLAS ASSET RECORD EXISTS YET, so the ids below are
+    # PlotNua references, not Atlas ids. Listed BEFORE the existing CGI so the
+    # product leads with a photograph; the CGI stays, last. They show
+    # customers' Apex Log Cabins, not necessarily the 16x12 size, so the alt
+    # text names no size.
+    {
+        "asset": "PN-ASSET-POWERSHEDS-APEX-CP-01",
+        "organisation": "Powersheds",
+        "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
+        "alt": "A customer's Powersheds Apex Log Cabin with glazed double doors, behind a gravel garden with a picnic table",
+        "products": ["recrmlUXvX9TbgTj7"],
+    },
+    {
+        "asset": "PN-ASSET-POWERSHEDS-APEX-CP-02",
+        "organisation": "Powersheds",
+        "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/d3e4db61f05e95738e09a72a2c7fdab437d12ac9-2048x1536.jpg",
+        "alt": "Inside a customer's Powersheds Apex Log Cabin: a green corner sofa, herringbone floor and glazed doors to the garden",
+        "products": ["recrmlUXvX9TbgTj7"],
+    },
+    {
+        "asset": "PN-ASSET-POWERSHEDS-APEX-CP-03",
+        "organisation": "Powersheds",
+        "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/e5fcda0491ff86382565373aa60966c0a708d63b-1440x1920.jpg",
+        "alt": "A customer's Powersheds Apex Log Cabin painted sage green, on a lawn",
+        "products": ["recrmlUXvX9TbgTj7"],
+    },
+    {
+        "asset": "PN-ASSET-POWERSHEDS-APEX-CP-04",
+        "organisation": "Powersheds",
+        "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/fdc415365b1f2937af1009496bb793abd08a4c2a-1920x1440.jpg",
+        "alt": "A customer's Powersheds Apex Log Cabin in unpainted timber, with anthracite doors and windows",
+        "products": ["recrmlUXvX9TbgTj7"],
+    },
     {
         "asset": "recp5bQqCAp5GszpJ",
         "organisation": "Powersheds",
@@ -374,6 +413,20 @@ def load_atlas_assets(path=None):
 ATLAS_ASSETS = load_atlas_assets()
 
 
+
+def scoped_credit(grant, url):
+    """The credit a scoped file clearance names for this exact url, else None.
+
+    A clearance is any block on the grant that lists `files` by `url` and
+    names a `photo_credit` (e.g. Powersheds' apex_log_cabin_customer_photos).
+    It never widens what may be shown: the url must still pass the grant's
+    domain / scoped-host rule like every other image."""
+    for v in (grant or {}).values():
+        if isinstance(v, dict) and v.get("photo_credit") and isinstance(v.get("files"), list):
+            if any(isinstance(f, dict) and f.get("url") == url for f in v["files"]):
+                return v["photo_credit"]
+    return None
+
 def resolve(products, grants):
     """Returns {product_id: imagery_block} and a per-asset trace."""
     by_product = {}
@@ -391,6 +444,12 @@ def resolve(products, grants):
             trace.append((a["asset"], org, "REFUSED", why))
             continue
         credit = grant.get("required_credit")
+        # A SCOPED CLEARANCE MAY NAME ITS OWN CREDIT, for the exact files it
+        # lists and nothing else (Powersheds, 2 Dec 2026: "Photo:
+        # Powersheds"). G-CREDIT accepts it only for a url that clearance lists.
+        scoped = scoped_credit(grant, a["url"])
+        if scoped:
+            credit = scoped
         # A NAMED PHOTOGRAPHER IS CREDITED AFTER THE REQUIRED CREDIT, never
         # instead of it. The required credit stays the first words of the
         # string, which G-CREDIT below asserts for every image.
@@ -615,11 +674,16 @@ def prove(doc_before, grants):
           not missing, "%d without credit" % len(missing))
     # ...and the credit BEGINS with the grant's required credit, so a
     # photographer's name can be added but can never displace it.
+    def credit_ok(b):
+        g = grants.get(b["supplier"].strip().lower()) or {}
+        sc = scoped_credit(g, b["url"])
+        if sc:
+            return b.get("credit") == sc
+        return str(b.get("credit", "")).startswith(g.get("required_credit") or "\x00")
     wrong = [pid for pid, ims in by_product.items()
-             if any(not str(b.get("credit", "")).startswith(
-                 (grants.get(b["supplier"].strip().lower()) or {})
-                 .get("required_credit") or "\x00") for b in ims)]
-    check("every credit begins with the grant's required credit",
+             if any(not credit_ok(b) for b in ims)]
+    check("every credit begins with the grant's required credit "
+          "(or is the scoped credit of a clearance listing that exact file)",
           not wrong, "%d displaced" % len(wrong))
 
     # THE SET IS A SET. Every block in it passed the same gate as the

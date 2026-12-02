@@ -114,7 +114,10 @@ PINS = {
     # every existing rule unchanged). Previous pin: 8db1e7bb…
     # Re-pinned 8 Nov 2026 (SEO-GR4): one rule appended for the A-Z index's profile links
     # (#explore-makers .mx-az-list a.mx-az-pf); every existing rule unchanged. Previous pin: ce7df9af…
-    SHARED_CSS: "6ba0729b4e19a67bbc94b8380e098e23142d5d8005ea9ad1baf86e3f22b02d72",
+    # Re-pinned 2 Dec 2026 (Powersheds Apex Log Cabin customer photographs): one
+    # lead-and-set block appended, scoped to that product's own id
+    # (#mx-p-recrmlUXvX9TbgTj7); every existing rule unchanged. Previous pin: 6ba0729b…
+    SHARED_CSS: "f720677d4e369ed8943246ef1fe8a6ea0e60b7d154bfc871fbd38bd3166835ca",
 }
 CSS_LINK = '<link rel="stylesheet" href="maker-explorer.css">'
 JS_TAG = '<script src="maker-explorer.js"></script>'
@@ -306,6 +309,14 @@ IMG_DIMS.update({
     "recnoZpQDkfooFP2v": (1024, 1024), "recTCNM71LSYMSW4u": (1024, 1024),
     "recd2xqlMd6qyKxhI": (1024, 1024), "reckdF69PkRdLNUHs": (1024, 936),
     "recFRo2HR5jSQ9qnG": (1024, 683),  "recKjOUkGP623IS8K": (1024, 683),
+})
+
+# POWERSHEDS APEX LOG CABIN CUSTOMER PHOTOGRAPHS (2 Dec 2026): natural sizes of
+# the four cleared files, as served by Powersheds' Sanity project and recorded
+# with their sha256 in image-rights-records.json (apex_log_cabin_customer_photos).
+IMG_DIMS.update({
+    "PN-ASSET-POWERSHEDS-APEX-CP-01": (2048, 1536), "PN-ASSET-POWERSHEDS-APEX-CP-02": (2048, 1536),
+    "PN-ASSET-POWERSHEDS-APEX-CP-03": (1440, 1920), "PN-ASSET-POWERSHEDS-APEX-CP-04": (1920, 1440),
 })
 
 
@@ -1336,7 +1347,14 @@ def build(fname, P, src):
                             die("G3 an image outside its grant's scope: " + im["src"][:80])
                         # The grant's required credit leads; apply_authorised_imagery.py may
                         # append a named photographer after it, never instead of it.
-                        if im["credit"] != b.get("credit") or not im["credit"].startswith(G.get("required_credit") or "\0"):
+                        # A scoped file clearance on the grant may name its own credit
+                        # for the exact files it lists (Powersheds, 2 Dec 2026), and
+                        # then that credit is the one required, re-read from the manifest.
+                        SC = [v.get("photo_credit") for v in G.values() if isinstance(v, dict)
+                              and v.get("photo_credit") and isinstance(v.get("files"), list)
+                              and any(isinstance(f, dict) and f.get("url") == im["src"] for f in v["files"])]
+                        need_ok = (im["credit"] == SC[0]) if SC else im["credit"].startswith(G.get("required_credit") or "\0")
+                        if im["credit"] != b.get("credit") or not need_ok:
                             die("G3 an image without the required credit: " + im["src"][:80])
                         if im.get("creditHref") != (b.get("linkBack") or None) and not (
                                 im.get("creditHref") is None and not b.get("linkBack")):
