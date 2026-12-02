@@ -28,6 +28,7 @@ import * as CU from './curation.js';   // unified gallery curation (migration 00
 import * as HP from './featured.js';   // Featured Artists in the Artists' Gallery (17 Nov 2026; was Homepage curation; migration 0016 unchanged): founder-only
 import { artistBody, artworkBody, previewPage, shown } from './render.js';
 import * as A from './assets.js';
+import * as AML from './aml.js';
 import { outcomes as OUTCOMES } from './outcomes.js';   // founder-only aggregate commercial outcomes (Sprint 1, 26 Nov 2026)
 import { send } from './mailer.js';
 import * as CM from './commercial.js';   // commercial leads and placements (migration 0032, 27 Nov 2026)
@@ -1361,7 +1362,7 @@ async function route(req, env) {
   // static assets (public, no data)
   const asset = { '/assets/studio.css': [A.STUDIO_CSS, 'text/css'], '/assets/plotart.css': [A.PLOTART_CSS, 'text/css'],
     '/assets/studio.js': [A.STUDIO_JS, 'text/javascript'], '/assets/admin.js': [A.ADMIN_JS, 'text/javascript'],
-    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'] }[p];
+    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'], '/assets/compliance.js': [A.COMPLIANCE_JS, 'text/javascript'] }[p];
   if (asset && m === 'GET') return res(asset[0], asset[1] + '; charset=utf-8', 200, { 'Cache-Control': 'public, max-age=300' });
   if (LOGO[p] && m === 'GET') return res(LOGO[p][0], LOGO[p][1], 200, { 'Cache-Control': 'public, max-age=86400' });
 
@@ -1552,6 +1553,21 @@ async function route(req, env) {
     if (me.role !== 'founder') return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
     if (p === '/admin' || p === '/admin/') return html(A.ADMIN_HTML);
     let mm;
+    // AML Compliance Desk (migration 0038, src/aml.js): compliance administrators only (COMPLIANCE_EMAILS; unset = founders)
+    if (p === '/admin/compliance' || p.startsWith('/api/admin/compliance')) {
+      if (!AML.isComplianceAdmin(env, me)) return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
+      if (p === '/admin/compliance') return html(A.COMPLIANCE_HTML);
+      const body = async () => (await req.json().catch(() => null)) || {};
+      if (p === '/api/admin/compliance' && m === 'GET') return json({ ok: true, ...(await AML.desk(env)) });
+      if (p === '/api/admin/compliance/cases' && m === 'POST') return json({ ok: true, ...(await AML.manualCase(env, me.email, await body())) });
+      if (p === '/api/admin/compliance/offline-sales' && m === 'POST') return json({ ok: true, ...(await AML.recordOfflineSale(env, me.email, await body())) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)$/))) {
+        if (m === 'GET') return json({ ok: true, ...(await AML.caseView(env, mm[1])) });
+        if (m === 'POST') return json({ ok: true, ...(await AML.updateCase(env, me.email, mm[1], await body())) });
+      }
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)\/notes$/)) && m === 'POST') return json({ ok: true, ...(await AML.addNote(env, me.email, mm[1], await body())) });
+      return json({ ok: false, error: 'Not found' }, 404);
+    }
     if (p === '/admin/gallery') return html(A.ADMIN_HTML);
     if (p === '/admin/ideas') return html(A.ADMIN_HTML);
     if (p === '/api/admin/ideas' && m === 'GET') return json({ ok: true, ...(await ideasAdmin(env)) });

@@ -24,6 +24,7 @@ import * as S from './stripe.js';
 import { foundingAt } from './founding.js';
 import { basketDoc, ARTIST_STATEMENT, BASKET_DECISIONS, PROCESSING_CONSENT_STATEMENT, SELLER_DISCLOSURE_STATEMENT } from './basket-terms.js';
 import { Bad } from './lib.js';
+import * as AML from './aml.js';
 
 export const MAX_LINES = 10;
 export const SETUP_MINUTES = 31;          // Stripe's minimum hosted-page lifetime is 30 minutes
@@ -392,13 +393,14 @@ export async function openBasket(env, b) {
   if (Number.isInteger(b.expected_total_cents) && b.expected_total_cents !== lines.reduce((a, l) => a + l.money.total_cents, 0))
     throw new Bad('A price in your basket has changed. Please review your basket before paying.', 409);
   const total = lines.reduce((a, l) => a + l.money.total_cents, 0);
-  // linked-purchase safeguard, as for single quotes (operational only; not an AML assessment)
-  const since = new Date(Date.now() - R.LINKED_WINDOW_DAYS * 86400_000).toISOString();
-  const prior = await one(env, `SELECT COALESCE(SUM(artwork_cents + COALESCE(delivery_cents, 0)), 0) AS c FROM checkout_orders
-    WHERE lower(buyer_email) = lower(?) AND created_at >= ? AND artwork_cents IS NOT NULL AND (payment_status <> 'none' AND payment_status <> 'failed' OR status IN ('quoted','checkout_open'))`, buyer.email, since);
-  if (prior.c + total >= R.LINKED_THRESHOLD_CENTS) throw new Bad('This purchase can’t be completed online. Please contact hello@plotnua.ie.', 409);
+  // AML transaction gate (src/aml.js): this basket's whole value, delivery included, plus apparently linked transactions
+  // by any shared buyer identifier, any artist, any channel. EUR 10,000 or more never completes online; fails closed.
+  const id = rid('b');
+  await AML.gate(env, { source: 'online_basket', source_ref: id, artist_ids: [...new Set(lines.map(l => l.artist.id))],
+    artwork_cents: lines.reduce((a, l) => a + l.money.artwork_cents, 0), delivery_cents: lines.reduce((a, l) => a + l.money.delivery_cents, 0),
+    buyer: { name: buyer.name, email: buyer.email, phone: buyer.address.phone, eircode: buyer.address.eircode, town: buyer.address.town } });
 
-  const id = rid('b'), token = rid('', 32) + rid('', 16), reference = `PA-B-${t.slice(2, 10).replace(/-/g, '')}-${rid('', 6).toUpperCase()}`;
+  const token = rid('', 32) + rid('', 16), reference = `PA-B-${t.slice(2, 10).replace(/-/g, '')}-${rid('', 6).toUpperCase()}`;
   const expires = addMin(t, SETUP_MINUTES), hold = addMin(expires, HOLD_GRACE_MINUTES), lm = live(env) ? 1 : 0;
   const basket = { id, reference, line_count: lines.length, total_cents: total };
   const add = await C.currentTerms(env, 'artist_payment_addendum');
@@ -586,6 +588,11 @@ async function checkActions(env, b, actor) {
 async function captureAll(env, b, actor) {
   const lines = await linesOf(env, b.id);
   if (!lines.every(l => ['authorised', 'captured'].includes(l.state))) return fail(env, b, actor, 'Not every payment was authorised');
+  // AML: aggregate again before any money moves (concurrent or split purchases). Held or unable to check: nothing is captured.
+  if (!lines.some(l => l.state === 'captured')) {
+    try { await AML.recheck(env, 'online_basket', b.id); }
+    catch (e) { return fail(env, b, actor, e && e.code === 'aml_review' ? AML.CUSTOMER_MESSAGE : 'Online purchase is temporarily unavailable'); }
+  }
   // every original must still be this basket's (a reservation that lapsed and was taken by another buyer stops the basket)
   for (const l of lines.filter(x => x.state === 'authorised')) {
     const o = await C.getOrder(env, l.order_id);
