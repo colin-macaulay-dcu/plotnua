@@ -1148,7 +1148,7 @@
       if (p.state === 'failed') return p.retries_exhausted
         ? `<p class="st-cu-pub st-err" role="status"><b>Publication failed after ${p.retries} automatic retries.</b> ${E(p.detail || '')} The website still shows the earlier arrangement. ${p.alerted ? 'A notification has been sent.' : ''} Publish again to retry.</p>`
         : `<p class="st-cu-pub st-err" role="status"><b>Publication failed.</b> ${E(p.detail || '')} It is retried automatically (${p.retries || 0} of 3 so far); the website still shows the earlier arrangement.</p>`;
-      if (p.state === 'publishing') return `<p class="st-cu-pub" role="status"><b>Publishing…</b> Started ${t(p.since)}. The website usually updates within ten minutes; this line changes to Live once the public page shows it.</p>`;
+      if (p.state === 'publishing') return `<p class="st-cu-pub" role="status"><b>Publishing…</b> Started ${t(p.since)}. The website still shows the earlier arrangement. This line changes to Live only after the public page itself has been checked.</p>`;
       return x.status === 'open' ? '' : `<p class="st-cu-pub st-muted" role="status">Not on the website while ${E(x.title)} is ${x.status === 'paused' ? 'paused' : 'in preparation'}.</p>`;
     }
     function curateCard() {
