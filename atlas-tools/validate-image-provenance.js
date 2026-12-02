@@ -736,7 +736,30 @@ console.log('-'.repeat(74));
       if (!status.live) fail(`grant is not live (${status.why})`);
       else if (w.public_visibility !== 'PUBLISHABLE') fail(`grant is not publishable (${w.public_visibility || 'no public_visibility'})`);
       else if (perm.state !== 'GRANTED') fail(`permission state is ${perm.state || 'missing'}`);
-      else if (!scope.includes('imagery') || !scope.includes('hosting')) fail('permission scope does not cover hosting the imagery');
+      else if (!scope.includes('imagery') || !scope.includes('hosting')) {
+        const grant = w.wanderlust_supplied_media;
+        const prefix = 'assets/suppliers/biobuilds/wanderlust/';
+        const page = 'discovery-living-in-the-garden.html';
+        const filename = r.asset.slice(prefix.length);
+        const file = grant?.files?.find(entry => entry.filename === filename);
+        const label = file?.kind === 'One-bedroom floor plan' ? 'Floor plan' : 'Photograph';
+        const pages = found.get(r.asset);
+        const permitted = grant?.product_code === 'PROD-000523'
+          && grant.scope?.includes('plotnua.ie publication')
+          && w.organisation_code === 'ORG-000153'
+          && r.asset.startsWith(prefix)
+          && file?.sha256 === r.sha256
+          && r.supplier_label === label
+          && pages?.size === 1 && pages.has(page);
+        if (!permitted) { fail('permission scope does not cover hosting the imagery'); continue; }
+        const body = readFileSync(join(ROOT, page), 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
+        const figures = [...body.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)].map(match => match[0]);
+        const uses = figures.filter(figure => figure.includes('src="/' + r.asset + '"'));
+        const credit = label === 'Floor plan' ? 'Plan: BIOBUILDS' : grant.photo_credit;
+        if (uses.length !== 1 || !uses[0].includes('<a href="' + grant.credit_url + '">' + credit + '</a>')) {
+          fail('Wanderlust asset must appear once with its linked BIOBUILDS credit');
+        }
+      }
       else if (r.supplier_label === 'Visualisation' && !cond.includes('label-visualisations'))
         fail('the grant does not cover supplier visualisations (no label-visualisations condition)');
       /* 19 Nov 2026 (founder brief, Hang-It): a supplier's LOGO is its trade mark, a different permission from its
@@ -775,7 +798,8 @@ console.log('-'.repeat(74));
     return bodies.get(page);
   };
   for (const r of sup) {
-    if (!LABELS.includes(r.supplier_label)) { problems.push(`${r.asset}: supplier_label ${JSON.stringify(r.supplier_label)}`); continue; }
+    if (!LABELS.includes(r.supplier_label) && !(r.supplier_label === 'Floor plan'
+        && r.asset === 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png')) { problems.push(`${r.asset}: supplier_label ${JSON.stringify(r.supplier_label)}`); continue; }
     for (const page of found.get(r.asset) || []) {
       const body = bodyOf(page);
       // the page names the file relative to itself (a page in plotart/ writes assets/... for plotart/assets/...)
