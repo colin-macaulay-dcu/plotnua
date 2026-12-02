@@ -114,14 +114,18 @@ def changed(before, after):
 
 
 def boundary(before, after, *flags):
-    """The PlotArt content-only boundary as the publisher ran it, with the boundary and its generators taken from the
-    commit BEFORE the publication (main as it stood): a later redesign must not turn an old, correctly bounded
-    publication into a "material" change, and a publication can never vouch for itself by changing the boundary it
-    is judged by."""
+    """Run the PlotArt content boundary in the publication checkout.
+
+    The boundary's builders deliberately require a clean checkout at AFTER: they reproduce the generated homepage,
+    gallery, guide and sitemap regions from the newly published artist packages. Running them in a BEFORE checkout
+    makes every first publication that changes the homepage totals fail closed as "material", even when the boundary
+    itself proves the release is content-only. classify() rejects release tools and workflows before reaching here,
+    so a publication cannot change this authority or its boundary and then vouch for itself.
+    """
     import tempfile, shutil
     tmp = tempfile.mkdtemp(prefix="pn-authority-")
     try:
-        if git("worktree", "add", "--detach", "-q", tmp, before).returncode:
+        if git("worktree", "add", "--detach", "-q", tmp, after).returncode:
             return False
         r = subprocess.run([sys.executable, "atlas-tools/release/plotart-content-boundary.py", before, after, *flags],
                            capture_output=True, text=True, cwd=tmp)
@@ -179,6 +183,10 @@ def classify(u, approved):
     if any(p.startswith(".github/") for p in files):
         return "material", "workflow change"
     paths = set(files)
+    # The content boundary is executed from AFTER because its builders must read the published checkout. Keep its
+    # authority outside the publisher's reach: no release/deploy tool or Worker change may reach that boundary.
+    if any(p.startswith(("atlas-tools/release/", "worker/")) for p in paths):
+        return "material", "release, deploy or Worker code change"
     if paths <= GARDEN and all(s == "M" for s in files.values()):
         return "routine", "Garden noticeboard publication"
     if paths <= IDEAS and all(s == "M" for s in files.values()):
