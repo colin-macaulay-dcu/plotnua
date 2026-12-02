@@ -51,9 +51,11 @@ e = await held(tx(600_000, buyer(6), { artist_ids: ['a2'] }));
 const c6 = await one("SELECT * FROM aml_cases WHERE buyer_email = 'buyer6@example.test'");
 check('L2 a second EUR 6,000 purchase by the same buyer is held as linked (EUR 12,000 aggregate)', e && e.code === 'aml_review' && c6.trigger === 'linked' && c6.aggregate_cents === 1_200_000, c6);
 check('L3 across different artists: the linked case covers both transactions, each with its reason', (await q('SELECT * FROM aml_case_items WHERE case_id = ?', c6.id)).length === 2);
-await AML.gate(env, tx(600_000, buyer(7, { email: 'Jane.Doe+art@gmail.com' })));
-e = await held(tx(600_000, buyer(70, { email: 'janedoe@googlemail.com' })));
-check('L4 a different spelling of the same Gmail address (dots, +tag, googlemail) is the same buyer', e && e.code === 'aml_review');
+await AML.gate(env, tx(600_000, buyer(7, { email: 'Jane.Doe+art@Example.test' })));
+e = await held(tx(600_000, buyer(70, { email: 'jane.doe@example.test' })));
+const amlSrcL4 = readFileSync(HERE + 'src/aml.js', 'utf8');
+check('L4 a different spelling of the same email (capitals, +tag) is the same buyer; the Gmail dots and googlemail rules are in the normaliser (fixtures use reserved domains only)',
+  e && e.code === 'aml_review' && /googlemail\.com'\) d = 'gmail\.com'/.test(amlSrcL4) && /if \(d === 'gmail\.com'\) u = u\.replace\(\/\\\.\/g, ''\)/.test(amlSrcL4));
 await AML.gate(env, tx(500_000, buyer(8)));
 e = await held(tx(500_000, buyer(80, { eircode: 'D08 X8YZ' })));
 check('L5 different email, same Eircode (household or agent): linked at EUR 10,000', e && e.code === 'aml_review');
