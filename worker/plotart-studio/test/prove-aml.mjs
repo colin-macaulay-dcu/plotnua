@@ -86,6 +86,13 @@ await AML.gate(env, tx(550_000, buyer(16, { email: 'race16@example.test' }), { s
 let rc = null; try { await AML.recheck(env, 'online_basket', 'b-race-1'); } catch (x) { rc = x; }
 check('S6 purchases opened at the same moment are re-aggregated before capture: the first basket is held at capture time', rc && rc.code === 'aml_review', rc && rc.message);
 
+// simultaneous purchases: 8 baskets of EUR 3,000 by one buyer, all assessed at once, then all rechecked at once (capture)
+const race = await Promise.all(Array.from({ length: 8 }, (_, i) => held(tx(300_000, buyer(90), { source_ref: `b-race8-${i}` }))));
+const passedOpen = race.filter(x => x === null).length;
+const cap = await Promise.all(Array.from({ length: 8 }, (_, i) => race[i] === null ? AML.recheck(env, 'online_basket', `b-race8-${i}`).then(() => null, x => x) : Promise.resolve('held')));
+const passedCap = cap.filter(x => x === null).length;
+check('S8 simultaneous purchases cannot slip through between aggregation and capture: of 8 x EUR 3,000 opened at once, at most EUR 9,999 worth passes, and capture re-checks again',
+  passedOpen * 300_000 < 1_000_000 && passedCap * 300_000 < 1_000_000 && passedCap <= passedOpen, { passedOpen, passedCap });
 const idx = readFileSync(HERE + 'src/index.js', 'utf8'), amlSrc = readFileSync(HERE + 'src/aml.js', 'utf8');
 check('S7 notifications are sent by the Studio scheduler only (every run; overdue reminders in the daily run); the gate has no send call',
   /async scheduled\(event, env\)[\s\S]{0,900}AML\.notifyPending\(env, \{ daily: amlDaily \}\)/.test(idx) && !/await send\(/.test(amlSrc.split('async function sendOnce')[0]));
@@ -228,9 +235,11 @@ check('E1 an enquiry for an artwork listed at EUR 10,000 or more appears on the 
 const k4 = await one('SELECT * FROM aml_cases WHERE id = ?', c4.id);
 const yrs = x => (new Date(x) - Date.now()) / (365.25 * 86400_000);
 const voidRow = await one("SELECT retain_until FROM aml_ledger WHERE source_ref = 'o-q-43'");
-check('K1 decided cases and finished transactions get a retention date 5 years ahead; open cases and live transactions none',
-  k4.retain_until && Math.abs(yrs(k4.retain_until) - 5) < 0.01 && voidRow.retain_until && Math.abs(yrs(voidRow.retain_until) - 5) < 0.01
-  && !(await one('SELECT retain_until FROM aml_cases WHERE id = ?', c40.id)).retain_until, { k4: k4.retain_until, voidRow });
+const doneRow = await one("SELECT retain_until FROM aml_ledger WHERE source_ref = 'o-r-45'");
+check('K1 decided cases and completed transactions are kept 5 years; an unpaid attempt outside any case 12 months; open cases and live transactions get no date yet',
+  k4.retain_until && Math.abs(yrs(k4.retain_until) - 5) < 0.01 && doneRow.retain_until && Math.abs(yrs(doneRow.retain_until) - 5) < 0.01
+  && voidRow.retain_until && Math.abs(yrs(voidRow.retain_until) - 1) < 0.01
+  && !(await one('SELECT retain_until FROM aml_cases WHERE id = ?', c40.id)).retain_until, { k4: k4.retain_until, voidRow, doneRow });
 const tryDel = async sql => { try { await db.prepare(sql).run(); return null; } catch (x) { return x.message; } };
 const d1 = await tryDel(`DELETE FROM aml_cases WHERE id = '${c4.id}'`), d2 = await tryDel(`DELETE FROM aml_ledger WHERE source_ref = 'o-q-43'`), d3 = await tryDel(`DELETE FROM aml_case_items WHERE case_id = '${c4.id}'`);
 check('K2 nothing can be deleted before its retention date (case, transaction, case items)', [d1, d2, d3].every(m => /kept/.test(m || '')), { d1, d2, d3 });

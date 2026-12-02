@@ -32,6 +32,13 @@ export const WINDOW_DAYS = null;
    its final state; a case under legal hold is kept until the hold is lifted. Deletion: sweep(), daily. */
 export const RETENTION_YEARS = 5;
 const keepUntil = (from = Date.now()) => { const d = new Date(from); d.setUTCFullYear(d.getUTCFullYear() + RETENTION_YEARS); return d.toISOString(); };
+/* Ordinary monitoring data (founder decision 2 Dec 2026): a transaction that ended unpaid (expired, cancelled, failed, not
+   proceeding) and was never part of a case no longer counts towards anything, so it is kept only 12 months, for audit of
+   attempts, then deleted. Completed transactions and anything a case covers keep the 5-year period. The absence of a
+   linking time limit means retained records are compared whatever their age; it never extends how long they are kept. */
+export const UNPAID_MONTHS = 12;
+const voidUntil = (from = Date.now()) => { const d = new Date(from); d.setUTCMonth(d.getUTCMonth() + UNPAID_MONTHS); return d.toISOString(); };
+const VOID_KEEP = "COALESCE(retain_until, CASE WHEN case_id IS NULL THEN ? ELSE ? END)";
 export const LINK_KEYS = ['key_email', 'key_eircode', 'key_phone', 'key_name_town'];
 export const CUSTOMER_MESSAGE = 'For purchases of this value, PlotArt is required to complete additional verification checks under Irish anti-money laundering legislation. We will contact you to assist with the next steps.';
 export const UNAVAILABLE_MESSAGE = 'Online purchase is temporarily unavailable. Please try again later or contact hello@plotnua.ie.';
@@ -80,12 +87,12 @@ async function event(env, { case_id = null, ledger_id = null, actor, action, det
 /* Rows created by checkout flows stop counting when the purchase they stood for ended unpaid (expired, cancelled,
    failed). Completed purchases count for the whole window. Run before every assessment. */
 async function reconcile(env) {
-  await env.DB.prepare(`UPDATE aml_ledger SET state = 'void', retain_until = COALESCE(retain_until, ?), updated_at = ? WHERE source = 'online_basket' AND state IN ('pending','blocked')
-      AND source_ref IN (SELECT id FROM checkout_baskets WHERE status IN ('failed','expired','cancelled'))`).bind(keepUntil(), now()).run().catch(() => {});
+  await env.DB.prepare(`UPDATE aml_ledger SET state = 'void', retain_until = ${VOID_KEEP}, updated_at = ? WHERE source = 'online_basket' AND state IN ('pending','blocked')
+      AND source_ref IN (SELECT id FROM checkout_baskets WHERE status IN ('failed','expired','cancelled'))`).bind(voidUntil(), keepUntil(), now()).run().catch(() => {});
   await env.DB.prepare(`UPDATE aml_ledger SET state = 'completed', retain_until = COALESCE(retain_until, ?), updated_at = ? WHERE source = 'online_basket' AND state = 'pending'
       AND source_ref IN (SELECT id FROM checkout_baskets WHERE status = 'paid')`).bind(keepUntil(), now()).run().catch(() => {});
-  await env.DB.prepare(`UPDATE aml_ledger SET state = 'void', retain_until = COALESCE(retain_until, ?), updated_at = ? WHERE source = 'online_quote' AND state IN ('pending','blocked')
-      AND source_ref IN (SELECT id FROM checkout_orders WHERE status IN ('expired','cancelled') AND payment_status IN ('none','failed'))`).bind(keepUntil(), now()).run().catch(() => {});
+  await env.DB.prepare(`UPDATE aml_ledger SET state = 'void', retain_until = ${VOID_KEEP}, updated_at = ? WHERE source = 'online_quote' AND state IN ('pending','blocked')
+      AND source_ref IN (SELECT id FROM checkout_orders WHERE status IN ('expired','cancelled') AND payment_status IN ('none','failed'))`).bind(voidUntil(), keepUntil(), now()).run().catch(() => {});
   await env.DB.prepare(`UPDATE aml_ledger SET state = 'completed', retain_until = COALESCE(retain_until, ?), updated_at = ? WHERE source = 'online_quote' AND state = 'pending'
       AND source_ref IN (SELECT id FROM checkout_orders WHERE payment_status IN ('paid','partially_refunded','refunded'))`).bind(keepUntil(), now()).run().catch(() => {});
 }
@@ -194,7 +201,7 @@ export async function recheck(env, source, source_ref) {
 /* Mark a ledger row's outcome when the purchase it stands for ends (called from payment success or expiry paths). */
 export async function settle(env, source, source_ref, state) {
   if (!['completed', 'void'].includes(state) || !(await installed(env))) return;
-  await env.DB.prepare(`UPDATE aml_ledger SET state = ?, retain_until = COALESCE(retain_until, ?), updated_at = ? WHERE source = ? AND source_ref = ? AND state IN ('pending','blocked')`).bind(state, keepUntil(), now(), source, source_ref).run();
+  await env.DB.prepare(`UPDATE aml_ledger SET state = ?, retain_until = COALESCE(retain_until, CASE WHEN ? = 'void' AND case_id IS NULL THEN ? ELSE ? END), updated_at = ? WHERE source = ? AND source_ref = ? AND state IN ('pending','blocked')`).bind(state, state, voidUntil(), keepUntil(), now(), source, source_ref).run();
 }
 
 /* ---------------------------------------------------------------- cases */
@@ -420,8 +427,9 @@ export async function stopOfflineSale(env, actor, id) {
   if (!o) throw new Bad('Not found', 404);
   if (!OFFLINE_OPEN.includes(o.status)) throw new Bad(`This sale is ${o.status.replace(/_/g, ' ')}`, 409);
   const row = await env.DB.prepare("SELECT id, case_id FROM aml_ledger WHERE source = 'offline_sale' AND source_ref = ?").bind(o.id).first();
-  if (row) await env.DB.prepare("UPDATE aml_ledger SET state = 'void', retain_until = ?, updated_at = ? WHERE id = ?").bind(keepUntil(), now(), row.id).run();
-  await env.DB.prepare("UPDATE aml_offline_sales SET status = 'not_proceeding', retain_until = ? WHERE id = ?").bind(keepUntil(), o.id).run();
+  const keep = row && row.case_id ? keepUntil() : voidUntil();   // never part of a case: 12 months, like other unpaid attempts
+  if (row) await env.DB.prepare("UPDATE aml_ledger SET state = 'void', retain_until = ?, updated_at = ? WHERE id = ?").bind(keep, now(), row.id).run();
+  await env.DB.prepare("UPDATE aml_offline_sales SET status = 'not_proceeding', retain_until = ? WHERE id = ?").bind(keep, o.id).run();
   await event(env, { case_id: row ? row.case_id : null, ledger_id: row ? row.id : null, actor, action: 'offline_sale_not_proceeding', detail: { id: o.id } });
   return { ok: true };
 }
