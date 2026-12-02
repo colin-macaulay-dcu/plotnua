@@ -123,6 +123,46 @@
     "pn-sc-don-modular-homes",
     "pn-sc-the-pod-factory"
    ]
+  },
+  {
+   "supplier": "BIOBUILDS Wanderlust",
+   "declared": "2 December 2026, website publication authorised by PlotNua founder for the eleven supplied files recorded in the BIOBUILDS rights record.",
+   "blocks": [
+    "BIOBUILDS Wanderlust",
+    "See the exterior, interior and one-bedroom layout shown in the BIOBUILDS Irish configurator.",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "Photo: BIOBUILDS",
+    "One-bedroom floor plan",
+    "One-bedroom layout · Plan: BIOBUILDS"
+   ],
+   "imgs": [
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-01.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-02.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-03.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-04.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-05.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-06.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-07.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-08.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-09.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-interior-10.jpg",
+    "/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png"
+   ],
+   "links": [
+    "https://www.biobuilds.com/ie"
+   ],
+   "ids": [
+    "wanderlust-gallery",
+    "wanderlust-gallery-title"
+   ]
   }
  ],
  "blockCorrections": [

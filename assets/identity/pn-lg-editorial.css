@@ -177,3 +177,8 @@ body.pn-id.pn-pd .pn-bridge-go a + a{ background:transparent; color:var(--p4-ivo
 body.pn-id.pn-pd .pn-bridge-go a:hover{ filter:brightness(1.06); }
 body.pn-id.pn-pd .pn-bridge-go a:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
 body.pn-id.pn-pd .pn-bridge-go a::after{ content:"\00a0\2192"; }
+
+.wanderlust-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.wanderlust-media-item { margin: 0 0 1.5rem; }
+.wanderlust-media-item img { display: block; width: 100%; height: auto; }
+.wanderlust-media-item figcaption { margin-top: .5rem; }
