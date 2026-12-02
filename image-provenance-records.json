@@ -21460,502 +21460,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/portrait-600.webp",
-      "bytes": 44112,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        426,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "eba91cb1da5e5ac70118e842ac313b2ffa3958e117010a39a4e9fba4dee905a0",
-      "source_sha256": "012b46c0a310a21aedb13e03fa1ef43ae2a03ffaa32fc8815cbfbc6194d33638",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-600.webp",
-      "bytes": 32366,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        414,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e7b6aeb1d795b03a5e5697d2241e25316a922ea4f27ac3066bc7dfb6c6e94117",
-      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
-      "subject": "artwork",
-      "work_slug": "things-that-go-unseen"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-1200.webp",
-      "bytes": 80000,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        828,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "50325424b4b60bc0b39952caa0542c800932dfad94699483dee68a3d3b689ccc",
-      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
-      "subject": "artwork",
-      "work_slug": "things-that-go-unseen"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-2000.webp",
-      "bytes": 175442,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1379,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "492343aabe6b3973901c4c94ae661b69c9bb789a68f2523d843de62c96296fbc",
-      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
-      "subject": "artwork",
-      "work_slug": "things-that-go-unseen"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-600.webp",
-      "bytes": 43890,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        409,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e02a81323b55a60413207067e8be6d261e0a35164fd73bf4092445988fe56eae",
-      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
-      "subject": "artwork",
-      "work_slug": "life-goes-on"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-1200.webp",
-      "bytes": 149362,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        818,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "067a50963acfe751186bf0c954e8615145c4a17ddae58b2529ab081c78d889d3",
-      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
-      "subject": "artwork",
-      "work_slug": "life-goes-on"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-2000.webp",
-      "bytes": 351472,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1364,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9602851729ad2b5e62c23cc05c3028f1d7e67ea4285ad4cc66c1ba9194a79871",
-      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
-      "subject": "artwork",
-      "work_slug": "life-goes-on"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-600.webp",
-      "bytes": 112650,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        416,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "121c4b767aa44264872dff8d223f8f091eef0ef0c377d04c7d6ee18723378b08",
-      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
-      "subject": "artwork",
-      "work_slug": "resurrection-of-the-roadkill"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-1200.webp",
-      "bytes": 482878,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        833,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ccf66f661a0e64607ede85daddc140b5a2162bafcd11b89b73491fa31018f6ed",
-      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
-      "subject": "artwork",
-      "work_slug": "resurrection-of-the-roadkill"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-2000.webp",
-      "bytes": 1162098,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1388,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4ac621e66368e2580f595c610c6c1e5785836f16b70a905f9b0ba9a4873fe65d",
-      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
-      "subject": "artwork",
-      "work_slug": "resurrection-of-the-roadkill"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-600.webp",
-      "bytes": 54672,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        429,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "64dc2168d02ffca9519cd17f859602c7cdf7dface63324eb99546a201e7ea824",
-      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
-      "subject": "artwork",
-      "work_slug": "the-creation-of-adam"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-1200.webp",
-      "bytes": 172228,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        857,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "54a20cba63b521bc4fb4d5afbf1970d93da4050cbaf3b90acc5f546001aa90e3",
-      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
-      "subject": "artwork",
-      "work_slug": "the-creation-of-adam"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-2000.webp",
-      "bytes": 490098,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1429,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6752c092117cc5a8f416df0d102162361bc669eb728df65af6e0cd9dca642322",
-      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
-      "subject": "artwork",
-      "work_slug": "the-creation-of-adam"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-600.webp",
-      "bytes": 29222,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        429
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f77d7d69791ab601e804ab20546ce4b378fe87fc3faa8216191214781034a540",
-      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
-      "subject": "artwork",
-      "work_slug": "welcome-to-inch-island"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-1200.webp",
-      "bytes": 80812,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        858
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c799fee6fd0cbd73905ee39f6a3bb86d2dce4e9cccd2de0228b9f7fbb352f298",
-      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
-      "subject": "artwork",
-      "work_slug": "welcome-to-inch-island"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "paul-kerr",
-      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-2000.webp",
-      "bytes": 193452,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a4p7ruywdrw",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1430
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2b31cec882b6945991c95e3f1105323f0e8f590d6007b710af73f27bbe586347",
-      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
-      "subject": "artwork",
-      "work_slug": "welcome-to-inch-island"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "david-king",
       "asset": "plotart/artists/david-king/img/portrait-600.webp",
       "bytes": 11332,
@@ -33640,6 +33144,595 @@
       "source_sha256": "ed3f73838fa690eb44b414f769649e44a3f6dd6b5c078879baf5fb5c4f705956",
       "subject": "artwork",
       "work_slug": "reflection"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/portrait-600.webp",
+      "bytes": 44112,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        426,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eba91cb1da5e5ac70118e842ac313b2ffa3958e117010a39a4e9fba4dee905a0",
+      "source_sha256": "012b46c0a310a21aedb13e03fa1ef43ae2a03ffaa32fc8815cbfbc6194d33638",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-600.webp",
+      "bytes": 32366,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        414,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e7b6aeb1d795b03a5e5697d2241e25316a922ea4f27ac3066bc7dfb6c6e94117",
+      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
+      "subject": "artwork",
+      "work_slug": "things-that-go-unseen"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-1200.webp",
+      "bytes": 80000,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        828,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "50325424b4b60bc0b39952caa0542c800932dfad94699483dee68a3d3b689ccc",
+      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
+      "subject": "artwork",
+      "work_slug": "things-that-go-unseen"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/things-that-go-unseen-1-2000.webp",
+      "bytes": 175442,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1379,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "492343aabe6b3973901c4c94ae661b69c9bb789a68f2523d843de62c96296fbc",
+      "source_sha256": "67de6b14c1ca6ac829e7d5d735bfedcb5276d83ff0367da8cdf049400a786151",
+      "subject": "artwork",
+      "work_slug": "things-that-go-unseen"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-600.webp",
+      "bytes": 43890,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        409,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e02a81323b55a60413207067e8be6d261e0a35164fd73bf4092445988fe56eae",
+      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
+      "subject": "artwork",
+      "work_slug": "life-goes-on"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-1200.webp",
+      "bytes": 149362,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        818,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "067a50963acfe751186bf0c954e8615145c4a17ddae58b2529ab081c78d889d3",
+      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
+      "subject": "artwork",
+      "work_slug": "life-goes-on"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/life-goes-on-1-2000.webp",
+      "bytes": 351472,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1364,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9602851729ad2b5e62c23cc05c3028f1d7e67ea4285ad4cc66c1ba9194a79871",
+      "source_sha256": "a64bdcdcee121ed149d21be412215da2a9ba671e09a25fa9fc5b162e3a60b95c",
+      "subject": "artwork",
+      "work_slug": "life-goes-on"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-600.webp",
+      "bytes": 112650,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        416,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "121c4b767aa44264872dff8d223f8f091eef0ef0c377d04c7d6ee18723378b08",
+      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
+      "subject": "artwork",
+      "work_slug": "resurrection-of-the-roadkill"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-1200.webp",
+      "bytes": 482878,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        833,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ccf66f661a0e64607ede85daddc140b5a2162bafcd11b89b73491fa31018f6ed",
+      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
+      "subject": "artwork",
+      "work_slug": "resurrection-of-the-roadkill"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/resurrection-of-the-roadkill-1-2000.webp",
+      "bytes": 1162098,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1388,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4ac621e66368e2580f595c610c6c1e5785836f16b70a905f9b0ba9a4873fe65d",
+      "source_sha256": "dbb0a760ba1ec673e22ec40a41452f6dca63637e60b694005741258b6928966f",
+      "subject": "artwork",
+      "work_slug": "resurrection-of-the-roadkill"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-600.webp",
+      "bytes": 54672,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        429,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "64dc2168d02ffca9519cd17f859602c7cdf7dface63324eb99546a201e7ea824",
+      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
+      "subject": "artwork",
+      "work_slug": "the-creation-of-adam"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-1200.webp",
+      "bytes": 172228,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        857,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "54a20cba63b521bc4fb4d5afbf1970d93da4050cbaf3b90acc5f546001aa90e3",
+      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
+      "subject": "artwork",
+      "work_slug": "the-creation-of-adam"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/the-creation-of-adam-1-2000.webp",
+      "bytes": 490098,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1429,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6752c092117cc5a8f416df0d102162361bc669eb728df65af6e0cd9dca642322",
+      "source_sha256": "88f1ff26410c8bebb4fdcab7e82d5b061da9bb20ee418c19de7867b221c7ef97",
+      "subject": "artwork",
+      "work_slug": "the-creation-of-adam"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-600.webp",
+      "bytes": 29222,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        429
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f77d7d69791ab601e804ab20546ce4b378fe87fc3faa8216191214781034a540",
+      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
+      "subject": "artwork",
+      "work_slug": "welcome-to-inch-island"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-1200.webp",
+      "bytes": 80812,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        858
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c799fee6fd0cbd73905ee39f6a3bb86d2dce4e9cccd2de0228b9f7fbb352f298",
+      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
+      "subject": "artwork",
+      "work_slug": "welcome-to-inch-island"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/welcome-to-inch-island-1-2000.webp",
+      "bytes": 193452,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1430
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2b31cec882b6945991c95e3f1105323f0e8f590d6007b710af73f27bbe586347",
+      "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
+      "subject": "artwork",
+      "work_slug": "welcome-to-inch-island"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/worlds-within-worlds-1-600.webp",
+      "bytes": 57812,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        463,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3ecca50514b9d04723b37f053e1f3c9d9f297782a259a4bf0d49ec4ee72c7efc",
+      "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
+      "subject": "artwork",
+      "work_slug": "worlds-within-worlds"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/worlds-within-worlds-1-1200.webp",
+      "bytes": 180574,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        925,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8a89d1f1462c5c19c8d841fdf763af266c4b5e738cf53face42057a89b6f3e7b",
+      "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
+      "subject": "artwork",
+      "work_slug": "worlds-within-worlds"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "paul-kerr",
+      "asset": "plotart/artists/paul-kerr/img/worlds-within-worlds-1-2000.webp",
+      "bytes": 449740,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a4p7ruywdrw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1542,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8e74461e098cac81624fb27c2d1cce8e21eeb6c20ba6613b12d896870c45a3e8",
+      "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
+      "subject": "artwork",
+      "work_slug": "worlds-within-worlds"
     }
   ],
   "legacy_undeclared": [
