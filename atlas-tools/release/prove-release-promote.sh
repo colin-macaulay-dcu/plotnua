@@ -88,7 +88,7 @@ ok "promote.sh never forces a push" '! grep -qE "push[^#]*(-f|--force)" "$P"'
 # The exact-commit assertion below protects slash-containing automatic release branches from silent gate lookup misses.
 PA="$(dirname "$P")/promote-after-gate.sh"
 ok "after-gate: GitHub fetches recent gate runs without unreliable branch/commit filters, then exact-matches the SHA locally" \
-  '! grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA" && grep -Fq '\''-w image-rights-gate.yml -L 30'\'' "$PA" && grep -Fq '\''select(.headSha'\'' "$PA"'
+  '! grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA" && grep -Fq -- '\''-w image-rights-gate.yml -L 30'\'' "$PA" && grep -Fq '\''select(.headSha'\'' "$PA"'
 printf '#!/bin/bash\nif grep -qx "$2" "%s/checks-passed"; then printf "completed\\tsuccess\\n"; elif grep -qx "$2" "%s/gate-failed" 2>/dev/null; then printf "completed\\tfailure\\n"; else printf "in_progress\\t\\n"; fi\n' "$T" "$T" > "$T/gstatus"; chmod +x "$T/gstatus"
 export GATE_STATUS_CMD="$T/gstatus" GATE_POLL=0 GATE_TRIES=3
 git fetch -q origin; git checkout -q -B tmp origin/main
