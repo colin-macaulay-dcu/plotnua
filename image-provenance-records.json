@@ -33330,6 +33330,316 @@
       "source_sha256": "37afc8de299078a69de4fa07752937151db86a3b9cc31902922d28dc68ffb817",
       "subject": "artwork",
       "work_slug": "momentum"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/portrait-600.webp",
+      "bytes": 20218,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        554,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "66febde797be2fcbd7393493ead5a2b0a8e020368547938e68fbb0e628267d07",
+      "source_sha256": "8a166723ed5a71efdd84af42ce706c77dfc6e89411cd91be65aa75742206ccec",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/not-today-1-600.webp",
+      "bytes": 50514,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        490,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "89a4da5a46daa78e466f1760dff25ed8f175aacfb095b60e47a9031033a36245",
+      "source_sha256": "890e5fcd0b36c02e3ef5ab59f9e7986484ca7c5939b0dab681710c5d42440e16",
+      "subject": "artwork",
+      "work_slug": "not-today"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/not-today-1-1200.webp",
+      "bytes": 278136,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        979,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dd12b0758407e5da391ad7390a5e4fd3249fe679aade9ac0236850312c86ea0e",
+      "source_sha256": "890e5fcd0b36c02e3ef5ab59f9e7986484ca7c5939b0dab681710c5d42440e16",
+      "subject": "artwork",
+      "work_slug": "not-today"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/not-today-1-2000.webp",
+      "bytes": 729402,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1632,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9f3bda169ad91b8a8e644914c0271b78ce2db5026e7f01079cfaee35e8aba65a",
+      "source_sha256": "890e5fcd0b36c02e3ef5ab59f9e7986484ca7c5939b0dab681710c5d42440e16",
+      "subject": "artwork",
+      "work_slug": "not-today"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/notes-on-nostalgia-1-600.webp",
+      "bytes": 63002,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        485,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6a6962e4927732a17e694c6bf3859f28cb7031b7e969c71bd0fe76d63e83b35a",
+      "source_sha256": "7151054801ad4e0927f2752d67dc0bbc7cc8ce519c0a9d02cb199bf7dcb070aa",
+      "subject": "artwork",
+      "work_slug": "notes-on-nostalgia"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/notes-on-nostalgia-1-1200.webp",
+      "bytes": 318572,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        969,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7940c0831ef1a641873556fc1274502242109a5f8fb929b1bd68131992a8e031",
+      "source_sha256": "7151054801ad4e0927f2752d67dc0bbc7cc8ce519c0a9d02cb199bf7dcb070aa",
+      "subject": "artwork",
+      "work_slug": "notes-on-nostalgia"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/notes-on-nostalgia-1-2000.webp",
+      "bytes": 959824,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1615,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ef8c171b29cf544d91e8febe2f4f43fa520ea7707e12142220de6e6846028912",
+      "source_sha256": "7151054801ad4e0927f2752d67dc0bbc7cc8ce519c0a9d02cb199bf7dcb070aa",
+      "subject": "artwork",
+      "work_slug": "notes-on-nostalgia"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/reflection-1-600.webp",
+      "bytes": 45940,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        412,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "20da701548c8a7951ed35e714be16c9674bf407be76a2d0d8f98e812a333e430",
+      "source_sha256": "ed3f73838fa690eb44b414f769649e44a3f6dd6b5c078879baf5fb5c4f705956",
+      "subject": "artwork",
+      "work_slug": "reflection"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/reflection-1-1200.webp",
+      "bytes": 153646,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        824,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6a037e142ae03f2b8f57be03701142f5ee4d381265034dbe62a3c4080e64d46b",
+      "source_sha256": "ed3f73838fa690eb44b414f769649e44a3f6dd6b5c078879baf5fb5c4f705956",
+      "subject": "artwork",
+      "work_slug": "reflection"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "liv-webster",
+      "asset": "plotart/artists/liv-webster/img/reflection-1-2000.webp",
+      "bytes": 372804,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-axo71h5rs34",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1374,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da73ee9e1244874b45f2c590e4769ec630661aff4a8a807f08db51e76c154068",
+      "source_sha256": "ed3f73838fa690eb44b414f769649e44a3f6dd6b5c078879baf5fb5c4f705956",
+      "subject": "artwork",
+      "work_slug": "reflection"
     }
   ],
   "legacy_undeclared": [
