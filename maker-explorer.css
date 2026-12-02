@@ -146,6 +146,17 @@
   #explore-makers .mx-maker.mx-maker-img:not(:has(.mx-dot)){ grid-template-columns:76px minmax(0,1fr) auto; }
   #explore-makers .mx-maker-img .mx-lead{ width:76px; }
 }
+/* LEAD-AND-SET (2 Dec 2026, Powersheds Apex Log Cabin customer photographs). One
+   product only, by its own id: the first image takes the left half, two rows deep;
+   the rest sit beside it two by two. On phones the lead spans the row and the rest
+   follow two by two. Images stay uncropped (the shared 4:3 contain rule). Every
+   other product's images render exactly as before. */
+#explore-makers .mx-plist #mx-p-recrmlUXvX9TbgTj7 .mx-imgs{ grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; align-items:start; }
+#explore-makers .mx-plist #mx-p-recrmlUXvX9TbgTj7 .mx-img:first-child{ grid-column:1 / span 2; grid-row:1 / span 2; }
+@media (max-width:720px){
+  #explore-makers .mx-plist #mx-p-recrmlUXvX9TbgTj7 .mx-imgs{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  #explore-makers .mx-plist #mx-p-recrmlUXvX9TbgTj7 .mx-img:first-child{ grid-column:1 / -1; grid-row:auto; }
+}
 /* PLOTNUA MAKER EXPLORER · SHARED COMPONENT v1 · END */
 /* SEO-C2.1 (20 Oct 2026) · the A-Z maker index. Compact, collapsed by default,
    text only. Scoped to #explore-makers; the Provider Explorer has no index. */
