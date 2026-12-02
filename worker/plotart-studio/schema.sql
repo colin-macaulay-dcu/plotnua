@@ -1795,3 +1795,12 @@ CREATE TRIGGER IF NOT EXISTS aml_offline_sales_no_delete BEFORE DELETE ON aml_of
 WHEN NOT (OLD.retain_until IS NOT NULL AND julianday(OLD.retain_until) <= julianday('now')
   AND NOT EXISTS (SELECT 1 FROM aml_ledger l WHERE l.source = 'offline_sale' AND l.source_ref = OLD.id))
 BEGIN SELECT RAISE(ABORT, 'aml_offline_sales is kept until its retention period has ended'); END;
+
+-- PlotArt Studio · migration 0039 · Founder-managed onboarding (2 Dec 2026). See migrations/0039_managed_onboarding.sql.
+CREATE TABLE IF NOT EXISTS managed_onboarding (
+  artist_id     TEXT PRIMARY KEY REFERENCES artists(id),
+  authority     TEXT NOT NULL CHECK (length(authority) BETWEEN 10 AND 500),   -- the written request, e.g. "Email from …, 2 Dec 2026"
+  enabled_by    TEXT NOT NULL,
+  enabled_at    TEXT NOT NULL CHECK (length(enabled_at) BETWEEN 20 AND 30),
+  ended_at      TEXT CHECK (ended_at IS NULL OR length(ended_at) BETWEEN 20 AND 30)
+);

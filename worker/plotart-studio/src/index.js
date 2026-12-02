@@ -31,6 +31,7 @@ import * as A from './assets.js';
 import * as AML from './aml.js';
 import { outcomes as OUTCOMES } from './outcomes.js';   // founder-only aggregate commercial outcomes (Sprint 1, 26 Nov 2026)
 import { send } from './mailer.js';
+import * as MG from './managed.js';   // founder-managed onboarding (migration 0039, 2 Dec 2026)
 import * as CM from './commercial.js';   // commercial leads and placements (migration 0032, 27 Nov 2026)
 import { AREAS as IDEA_AREAS, clean as ideaClean, problem as ideaProblem } from './ideas-rules.js';
 import { KINDS as G_KINDS, SPACE_TYPES as G_SPACE, AVAILABILITY as G_AVAIL, LISTING_DAYS as G_DAYS, clean as gClean, textProblem as gTextProblem, areaProblem as gAreaProblem } from './garden-rules.js';
@@ -60,6 +61,9 @@ const founderEmails = env => String(env.FOUNDER_EMAILS || '').toLowerCase().spli
 const maskEmail = e => { const [u, d] = String(e).split('@'); return (u.length <= 2 ? u[0] + '…' : u.slice(0, 2) + '…') + '@' + (d || ''); };
 
 async function audit(env, actor, role, action, artistId, detail) {
+  // Founder-managed onboarding (src/managed.js): a change made through an artist route on the artist's behalf is recorded
+  // under the founder's own address, never as the artist's
+  if (env.MANAGED_BY && role === 'artist') { actor = env.MANAGED_BY; role = 'founder'; detail = { ...(detail || {}), managed_for: artistId, via: 'managed_onboarding' }; }
   await env.DB.prepare('INSERT INTO audit (at, actor, role, action, artist_id, detail) VALUES (?,?,?,?,?,?)')
     .bind(now(), actor, role, action, artistId || null, detail ? JSON.stringify(detail).slice(0, 4000) : null).run();
 }
@@ -1362,7 +1366,8 @@ async function selftest(env, me) {
 }
 
 async function route(req, env) {
-  const url = new URL(req.url), p = url.pathname, m = req.method;
+  const url = new URL(req.url), m = req.method;
+  let p = url.pathname;   // reassigned only by founder-managed onboarding (below)
   SANDBOX = env.SANDBOX === 'true';
   // static assets (public, no data)
   const asset = { '/assets/studio.css': [A.STUDIO_CSS, 'text/css'], '/assets/plotart.css': [A.PLOTART_CSS, 'text/css'],
@@ -1521,7 +1526,7 @@ async function route(req, env) {
     return json({ ok: false }, 404);
   }
 
-  const me = await who(req, env);
+  let me = await who(req, env);
   let mm0;
   if (me.role === 'none') {
     // PLOTART-STUDIO-ACCESS-002: a verified email with no invited or active artist account sees who they are signed in
@@ -1536,6 +1541,23 @@ async function route(req, env) {
     if (req.headers.get('X-Studio') !== '1') return json({ ok: false, error: 'Refused' }, 403);
     const o = req.headers.get('Origin');
     if (o && o !== url.origin) return json({ ok: false, error: 'Refused' }, 403);
+  }
+
+  /* ---- founder-managed onboarding (2 Dec 2026, migration 0039, src/managed.js): the founder prepares a first-time artist's
+     DRAFT at their written request, through the artist's own routes and checks, recorded under the founder's address */
+  if (p.startsWith('/api/admin/managed/')) {
+    if (me.role !== 'founder') return json({ ok: false, error: 'Not available' }, 403);
+    let body = null;
+    const sub = p.replace(/^\/api\/admin\/managed\/a[0-9a-z]+/, '');
+    if (sub === '/enable' || sub === '/end') body = await req.json().catch(() => null);
+    let r;
+    try { r = await MG.resolve(env, p, m, body, me, { one, latestVersion, audit }); }
+    catch (e) { if (e && e.managedRefusal) return json({ ok: false, error: e.error }, e.status); throw e; }
+    if (r.response) return json(r.response);
+    const founder = me.email;
+    env = { ...env, MANAGED_BY: founder };
+    me = { role: 'artist', email: r.artist.email, artist: r.artist };
+    p = r.path;
   }
 
   /* ---- agreement texts: the exact fingerprinted files, to any signed-in artist or the founder (read and download) */
@@ -1964,6 +1986,7 @@ async function route(req, env) {
     if (p === '/api/admin/selftest' && m === 'POST') return json({ ok: true, ...(await selftest(env, me)) });
     if (p === '/api/admin/artists' && m === 'POST') {
       const b = await req.json();
+      if (b.invite !== undefined && typeof b.invite !== 'boolean') throw new Bad('invite must be true or false');
       const email = L.artistEmail(b.email);
       if (founderEmails(env).includes(email)) throw new Bad('That is a founder address and can’t be used for an artist account', 409);
       const name = L.text(b.display_name, 2, 80, 'Name');
@@ -2064,10 +2087,12 @@ async function route(req, env) {
         ? useR2 ? `You're joining PlotArt as a Gallery Artist. Before first publication, Studio will ask you to accept the Artist Agreement and Image Licence. PlotArt charges 15% on qualifying sales it introduces. Independent sales carry no PlotArt commission. Read both documents at https://plotnua.ie/plotart/for-artists.html.\n\n`
           : `You're joining PlotArt as a Gallery Artist. Before your gallery is first published, the Studio will ask you to read and accept the PlotArt Gallery Artist Agreement, which sets out PlotArt's 15% commission on sales introduced through PlotArt. There are no fees to join or to stay.\n\n`
         : '';
-      const r = await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
+      // invite: false (founder-managed onboarding, 2 Dec 2026): the founder writes to the artist personally instead, with the
+      // Studio address; the standard invitation is not sent (recorded). Anything other than true/false/absent is refused.
+      const r = b.invite === false ? { sent: false, withheld: true } : await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
         text: `Hello ${first},\n\nWelcome to PlotArt. Your PlotArt Studio is ready: it's where you build your artist gallery, add your works and keep them up to date.\n\nSign in here: ${studio}\n\nYour PlotArt Studio is registered to:\n\n${email}\n\nPlease use this exact email address when signing in. If you sign in with a different address, even another one of your own, the Studio won't recognise you and you won't be able to reach your gallery. Each time you sign in, you'll be emailed a one-time code; there's no password.\n\n${prefillPara}${galleryPara}Your gallery will only be published once you've submitted it and PlotArt has approved it.\n\nIf you have any questions, just reply to this email.\n\nColin\nPlotArt · part of PlotNua` }).catch(() => ({ sent: false }));
-      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : 'invitation_not_sent', id, {});
-      return json({ ok: true, id, slug, invitation_sent: !!r.sent, prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
+      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : r.withheld ? 'invitation_withheld' : 'invitation_not_sent', id, {});
+      return json({ ok: true, id, slug, invitation_sent: !!r.sent, ...(r.withheld ? { invitation_withheld: true } : {}), prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
     }
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/prefill$/)) && m === 'POST') {
       // "Start profile from application" (founder decision 11 Nov 2026): the account-creation pre-fill, for an account
