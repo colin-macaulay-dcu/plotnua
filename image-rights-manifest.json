@@ -1745,7 +1745,8 @@
         ],
         "conditions": [
           "credit"
-        ]
+        ],
+        "pre_live_review_requested": false
       },
       "public_visibility": "PUBLISHABLE"
     }
