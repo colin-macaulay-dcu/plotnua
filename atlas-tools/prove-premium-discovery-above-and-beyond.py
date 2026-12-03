@@ -60,7 +60,8 @@ ADDED = []
 ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "above-and-beyond-added.json")
 ADDED_LINKS = ["#you-dont-need-a-tree", "#the-evidence", "#the-one-number", "#close-off", "#practical-questions",
                "#what-it-can-become", "#who-builds-these", "#your-garden-brief", "#the-market-stops",
-               "your-plot.html?myplot=1", "https://wa.me/353834036695"]
+               "your-plot.html?myplot=1", "https://wa.me/353834036695",
+               "https://www.blueforest.com/treehouses/wild-atlantic-treehouse/"]
 ADDED_IDS = ["lg-ch01", "lg-ch02", "lg-ch03", "lg-ch04", "lg-ch05", "lg-ch06", "ab-afield", "ab-routes-h",
              "ab-making", "your-next-step"]
 ADDED_IMGS = []
