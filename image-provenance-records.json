@@ -33780,6 +33780,285 @@
         "visible_caption": null,
         "alt_disclosure": "AI-generated campaign graphic"
       }
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/black-magic-1-600.webp",
+      "bytes": 44670,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        600,
+        434
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1022c4c0f2fed5a3964e0ae504f8cb74535d9f440a12776cd97d84cad5511068",
+      "source_sha256": "89cccb7122752cd6f717fe179676006d50e86f99e8793c94e43c94ba040244ff",
+      "subject": "artwork",
+      "work_slug": "black-magic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/black-magic-1-1200.webp",
+      "bytes": 127850,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1200,
+        869
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae39e48f2f984581f3ca3483a9512c65dc8e48b35f705bed72a04aefe74f772d",
+      "source_sha256": "89cccb7122752cd6f717fe179676006d50e86f99e8793c94e43c94ba040244ff",
+      "subject": "artwork",
+      "work_slug": "black-magic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/black-magic-1-2000.webp",
+      "bytes": 281832,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        2000,
+        1448
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ba8c7c195defd6166fab0fb9f2d5f42fc728a8269c9960af9a41025215b2798b",
+      "source_sha256": "89cccb7122752cd6f717fe179676006d50e86f99e8793c94e43c94ba040244ff",
+      "subject": "artwork",
+      "work_slug": "black-magic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/twilight-1-600.webp",
+      "bytes": 74974,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        591,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "840db00d0797135d74bd258965edf72e410794a2d67673f8dee7e193473727de",
+      "source_sha256": "a2f58a7989fc99181c4aafbacc0c63b5a2572e7b4008ee6381e2dd986a87a30e",
+      "subject": "artwork",
+      "work_slug": "twilight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/twilight-1-1200.webp",
+      "bytes": 200980,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1181,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4f51d8d8b51b491cc3f356d3fb587aac252fadeba5ddabe455bf7d85fe9e203d",
+      "source_sha256": "a2f58a7989fc99181c4aafbacc0c63b5a2572e7b4008ee6381e2dd986a87a30e",
+      "subject": "artwork",
+      "work_slug": "twilight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/twilight-1-2000.webp",
+      "bytes": 381976,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1969,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f02e831be261338b18d2e95a738442b3ae2ee677e6f3c63eb12b86f8528980ba",
+      "source_sha256": "a2f58a7989fc99181c4aafbacc0c63b5a2572e7b4008ee6381e2dd986a87a30e",
+      "subject": "artwork",
+      "work_slug": "twilight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/happy-couple-1-600.webp",
+      "bytes": 20438,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        486,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8c3ae733ba06a633962ab99081f3da778a6632cd9c42a38fbe336217c905dc09",
+      "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
+      "subject": "artwork",
+      "work_slug": "happy-couple"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/happy-couple-1-1200.webp",
+      "bytes": 52254,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        973,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "662e7bcd533a911e4d9c1d28a24b149af3d9d2dc831693914b780d68bf2144dd",
+      "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
+      "subject": "artwork",
+      "work_slug": "happy-couple"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/happy-couple-1-2000.webp",
+      "bytes": 106640,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1621,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "33a21583526445a4c15dff0397cb6b8fc6e11551dae4da65ea67fcd7aebeb668",
+      "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
+      "subject": "artwork",
+      "work_slug": "happy-couple"
     }
   ],
   "legacy_undeclared": [
