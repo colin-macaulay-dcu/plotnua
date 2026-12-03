@@ -93,6 +93,9 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
+  L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
+      form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
+      hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
 """
 import html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
@@ -195,6 +198,15 @@ if SERVICES_ON:
                                                   # N.I. Couriers logo, 25 Nov 2026 (ORG-NICOURIERS / IPO-NICOURIERS-20261125)
                                                   "nicouriers-logo.png")}
     PAGES.append(SERVICES_PAGE)
+# Original Art. For Everyone. (founder brief 3 Dec 2026): the campaign teaser page, its stylesheet and the approved master
+# poster's web derivatives (image-provenance-records.json) exist ONLY while the launch switch oafe_page is on, and the one
+# discreet navigation link with them. Off: no teaser file may exist and no page may link to it (L1, L2). Checked by L26.
+OAFE_ON = launch.get("oafe_page") is True
+OAFE_PAGE = "original-art-for-everyone/index.html"
+OAFE_IMAGES = {"assets/campaign/original-art-for-everyone" + f for f in (".png", "-720.webp", "-1086.webp")}
+if OAFE_ON:
+    ALLOWED |= {OAFE_PAGE, "assets/oafe.css"} | OAFE_IMAGES
+    PAGES.append(OAFE_PAGE)
 # No prices on the Services page (Hang-It asked for its pricing to be removed, 19 Nov 2026): the ordinary L3 rule applies.
 ALLOWED |= {"assets/fonts/" + f for f in os.listdir(os.path.join(SITE, "plotart", "assets", "fonts"))} if os.path.isdir(os.path.join(SITE, "plotart", "assets", "fonts")) else set()   # self-hosted fonts (founder approval 27 Nov 2026)
 ALLOWED |= {"assets/plotart-refine.css", "assets/plotart-refine.js"}   # Refine on All Artworks (founder approval 21 Nov 2026)
@@ -1345,9 +1357,33 @@ for _old, _new in sorted(RETIRED.items()):
 for _f in sorted(f for f in ARTIST_FILES if f.endswith("/gallery.json")):
     need(json.load(open(os.path.join(PA, _f), encoding="utf-8"))["artist"]["slug"] not in RETIRED, "L25 %s uses a retired address" % _f)
 
+# L26 · Original Art. For Everyone. (founder brief 3 Dec 2026): a teaser only. No form, entry mechanism, prize value, date,
+# sponsor, campaign artwork, PDF or funding claim; partnership conversations by email to the existing business address only;
+# the master poster shown whole (the byte-identical master as fallback, its WebP derivatives as sources) with its AI label.
+if OAFE_ON:
+    _op = open(os.path.join(PA, OAFE_PAGE), encoding="utf-8").read()
+    _ob = _op[_op.find('<main'):_op.find('</main>')] if '<main' in _op else _op
+    _ot = visible_text(_ob)
+    need("<form" not in _op.lower() and "<input" not in _op.lower(), "L26 the teaser page carries a form or input")
+    need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|sponsor|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
+         "L26 the teaser page mentions an entry mechanism, prize, date, sponsor or funding")
+    need(not re.search(r'href="[^"]*\.pdf', _op, re.I), "L26 the teaser page links a PDF")
+    _mails = re.findall(r'href="mailto:([^"?]+)', _ob)
+    need(_mails == ["hello@plotnua.ie"], "L26 the teaser page must offer exactly one partnership email, to hello@plotnua.ie (found %s)" % _mails)
+    need(all(x in _ot for x in ("We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists.",
+                                "A new initiative from PlotArt.", "More to come.", "Be part of something new.",
+                                "We welcome conversations with individuals, brands and organisations who share our ambition.", "Partner with us")),
+         "L26 the teaser page's approved wording has changed")
+    _imgs = re.findall(r'(?:src|srcset)="([^"]+)"', _ob)
+    need(sorted({u.split()[0] for x in _imgs for u in x.split(",")}) == ["../assets/campaign/original-art-for-everyone-1086.webp", "../assets/campaign/original-art-for-everyone-720.webp", "../assets/campaign/original-art-for-everyone.png"],
+         "L26 the teaser page shows an image other than the approved poster (%s)" % _imgs)
+    # PN-FDR-2026-12-03-OAFE-POSTER-CAPTION: no visible caption for this campaign graphic only; its alt text discloses it
+    need(all("AI-generated campaign graphic" in a for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', _ob)) and "<img" in _ob,
+         "L26 the poster's alt text must disclose the AI generation (PN-FDR-2026-12-03-OAFE-POSTER-CAPTION)")
+    need(re.search(r'<h1\b', _ob) is not None, "L26 the teaser page has no heading")
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L25 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L26 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
