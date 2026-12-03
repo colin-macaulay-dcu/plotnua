@@ -1753,7 +1753,9 @@
       "permitted_domain": "aromabuff.com",
       "required_credit": "AromaBuff",
       "evidence": "PN-EVID-RIGHTS-ORG-AROMABUFF-20261203.",
-      "conditions": "Website feature only, limited to the three supplied photographs declared in image-provenance-records.json.",
+      "conditions": [
+        "Website feature only, limited to the three supplied photographs declared in image-provenance-records.json."
+      ],
       "atlas_permission_record": "rec0iVPTF7PIZ0PUg",
       "atlas_permission_ref": "IPO-AROMABUFF-20261203",
       "permission_date": "2026-12-03",
@@ -1772,7 +1774,10 @@
         ],
         "pre_live_review_requested": false
       },
-      "public_visibility": "PUBLISHABLE"
+      "public_visibility": "PUBLISHABLE",
+      "listing_review": {
+        "state": "NOT_REQUIRED"
+      }
     }
   ]
 }
