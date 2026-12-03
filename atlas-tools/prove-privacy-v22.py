@@ -52,6 +52,8 @@ ok("Gmail, Google Sheets and Google Drive" in s10, "V4 Section 10 must name the 
 ok("Claude, provided by Anthropic" in s10 and "Standard Contractual Clauses" in s10, "V4 Section 10 must name Anthropic and its transfer safeguard")
 s12 = flat(priv[priv.find("<h2>12."):priv.find("<h2>13.")])
 ok("deleted within 6 months" in s12 and "12 months after our last contact" in s12, "V5 Section 12 must list the outreach retention, matching Section 8")
+ok(priv.count("Last updated: December 2026") == 1 and "Last updated: November 2026" not in priv, "V7 the Last updated label must read December 2026 exactly once")
+ok("Last updated: November 2026" in V.without_v22(priv), "V7 the page beneath V22 must still read November 2026")
 for ref in re.findall(r"Section (\d+)", sec):
     ok(f"<h2>{ref}." in priv, f"V6 Section {ref} referenced but does not exist")
 if bad:

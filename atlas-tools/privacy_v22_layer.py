@@ -10,7 +10,9 @@ V22 is an EXACT, REVERSIBLE edit on V21:
   S10  Section 10: two providers. Google Workspace (Gmail, Sheets, Drive) holds the outreach records. Anthropic (Claude)
        is the AI assistant, processing for PlotNua under its data processing addendum with the EU SCCs.
   S12  Section 12: one retention line (6 months unused; 12 months after the last contact; objections as long as needed).
-The "Last updated" label is governed by the V4/V5 verifiers. without_v22() returns the exact page beneath V22
+  LBL  "Last updated: November 2026" becomes "December 2026" (an exact pair, reversible with the rest of V22; the
+       V4/V5 label checks were already unable to read the current label before V22, so nothing they guarded is loosened).
+without_v22() returns the exact page beneath V22
 (privacy_v21_layer.without_v21 takes V22 off first).
 
     python3 atlas-tools/privacy_v22_layer.py --apply     write V22 into privacy.html (only with the founder's release approval)
@@ -51,7 +53,9 @@ S12_NEW = S12_OLD + (
     "    <p>PlotArt business contact and outreach records: details researched but not used are deleted within 6 months; "
     "details of people we contacted who did not reply or were not interested are deleted 12 months after our last contact; "
     "objection records are kept for as long as needed to respect the objection, as described in Section 8.</p>\n")
-PAIRS = [(S8_OLD, S8_NEW), (S10_OLD, S10_NEW), (S12_OLD, S12_NEW)]
+LABEL_OLD = '    <p class="policy-updated">Last updated: November 2026</p>\n'
+LABEL_NEW = '    <p class="policy-updated">Last updated: December 2026</p>\n'
+PAIRS = [(S8_OLD, S8_NEW), (S10_OLD, S10_NEW), (S12_OLD, S12_NEW), (LABEL_OLD, LABEL_NEW)]
 
 
 def apply_v22(text: str) -> str:
