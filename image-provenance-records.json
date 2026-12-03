@@ -5042,19 +5042,19 @@
               "painting_quad_px": [
                 [
                   558.5,
-                  123.0
+                  123
                 ],
                 [
                   1066.5,
-                  101.0
+                  101
                 ],
                 [
-                  1065.0,
-                  471.0
+                  1065,
+                  471
                 ],
                 [
                   558.5,
-                  470.0
+                  470
                 ]
               ],
               "measured_ai_painting_front_face_px": [
@@ -34059,6 +34059,54 @@
       "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
       "subject": "artwork",
       "work_slug": "happy-couple"
+    },
+    {
+      "asset": "assets/suppliers/aromabuff/room.webp",
+      "sha256": "6b9a43bacc041a02eb74b1dc7736a8d0752201f0ec877eef0476287f75f7c9fa",
+      "bytes": 49306,
+      "pixels": [
+        720,
+        1080
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-AROMABUFF",
+        "atlas_permission_ref": "IPO-AROMABUFF-20261203"
+      },
+      "supplier_label": "Photograph",
+      "source": "AromaBuff supplied photograph. Resized and encoded for website display."
+    },
+    {
+      "asset": "assets/suppliers/aromabuff/open.webp",
+      "sha256": "f2cbeeb0ca5fe8e59cccbd94649089acde7ce4d07a9f26020eefb3e141d1c4d1",
+      "bytes": 79276,
+      "pixels": [
+        720,
+        1080
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-AROMABUFF",
+        "atlas_permission_ref": "IPO-AROMABUFF-20261203"
+      },
+      "supplier_label": "Photograph",
+      "source": "AromaBuff supplied photograph. Resized and encoded for website display."
+    },
+    {
+      "asset": "assets/suppliers/aromabuff/in-use.webp",
+      "sha256": "4b51ba88d8817c42dd71036b5ad8b8e3ab48c598680c5ee96b6a4c4920f419cc",
+      "bytes": 41000,
+      "pixels": [
+        720,
+        1080
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-AROMABUFF",
+        "atlas_permission_ref": "IPO-AROMABUFF-20261203"
+      },
+      "supplier_label": "Photograph",
+      "source": "AromaBuff supplied photograph. Resized and encoded for website display."
     }
   ],
   "legacy_undeclared": [

@@ -1744,6 +1744,40 @@
       },
       "public_visibility": "PUBLISHABLE",
       "hold_reason": null
+    },
+    {
+      "organisation_record": "rec3KQosPunuWzPJE",
+      "organisation_code": "ORG-AROMABUFF",
+      "organisation_name": "AromaBuff",
+      "permission_outcome": "Granted — Founder Confirmed",
+      "permitted_domain": "aromabuff.com",
+      "required_credit": "AromaBuff",
+      "evidence": "PN-EVID-RIGHTS-ORG-AROMABUFF-20261203.",
+      "conditions": [
+        "Website feature only, limited to the three supplied photographs declared in image-provenance-records.json."
+      ],
+      "atlas_permission_record": "rec0iVPTF7PIZ0PUg",
+      "atlas_permission_ref": "IPO-AROMABUFF-20261203",
+      "permission_date": "2026-12-03",
+      "permission": {
+        "state": "GRANTED",
+        "ref": "IPO-AROMABUFF-20261203",
+        "record": "rec0iVPTF7PIZ0PUg",
+        "date": "2026-12-03",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit"
+        ],
+        "pre_live_review_requested": false
+      },
+      "public_visibility": "PUBLISHABLE",
+      "listing_review": {
+        "state": "NOT_REQUIRED"
+      }
     }
   ]
 }
