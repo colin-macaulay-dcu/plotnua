@@ -809,7 +809,10 @@ PAGES = {
         # It drops its own kicker, H2 and introduction (the gallery carries them),
         # opens with a sub-heading, and hands its headline figures to the gallery
         # through the configuration ("headline"); see CONTINUATION below.
-        "continuation": {"heading": "Browse every product"},
+        "continuation": {
+            "heading": "Browse every product",
+            "availability_note": "Waltons has no verified delivery route to the Republic of Ireland. Dunster House’s direct delivery is mainland UK only; selected models are listed by Shed Factory Ireland. Check the exact model and delivery address with the reseller. For other products, use the Confirmed filter to see listings with evidenced Irish availability.",
+        },
         "noscript": ("search PlotNua&rsquo;s garden rooms and garden homes"),
         "after": "Garden room prices are hard to compare.",
         "before": "What would you like PlotNua to check?",
@@ -1127,6 +1130,8 @@ def section(P, tabs, researched):
     if cont:
         opening = (f'  <section class="article-section reveal" id="explore-makers" data-pn-maker-explorer data-mx-continuation aria-labelledby="mx-cont-h">\n'
                    f'    <h3 class="mx-cont-h" id="mx-cont-h">{html.escape(cont["heading"])}</h3>\n')
+        if cont.get("availability_note"):
+            opening += f'    <p class="mx-foot">{html.escape(cont["availability_note"])}</p>\n'
     else:
         opening = (f'  <section class="article-section reveal" id="explore-makers" data-pn-maker-explorer>\n'
                    f'    <div class="kicker">{html.escape(P["kicker"])}</div>\n'
