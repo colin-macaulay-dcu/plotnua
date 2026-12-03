@@ -33733,6 +33733,45 @@
       "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
       "subject": "artwork",
       "work_slug": "worlds-within-worlds"
+    },
+    {
+      "asset": "plotart/assets/campaign/original-art-for-everyone.png",
+      "sha256": "4ac85b733014aacdc2d0a1e89d778ba2d76fe3619e532bb629057f9f8a7473c1",
+      "bytes": 1444810,
+      "pixels": [
+        1086,
+        1448
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original Art. For Everyone. campaign poster: the founder-approved master, published byte-for-byte unaltered (never cropped, redrawn or edited) as the principal visual of the campaign teaser page. Typography and the PlotArt P in fine flowing lines on ivory; it depicts no artwork, person, product or organisation other than PlotArt itself.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python on 3 Dec 2026: issuer OpenAI OpCo, LLC (common name OpenAI Media Service), signed 2026-12-02T23:14:45+00:00, claim generator OpenAI Media Service API; actions: c2pa.created by ChatGPT (gpt-image), c2pa.converted, c2pa.watermarked.unbound; digital source type trainedAlgorithmicMedia; validation state Valid (signing certificate not on the local trust list: signingCredential.untrusted).",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
+      },
+      "generated": {
+        "tool": "ChatGPT (OpenAI gpt-image), per the file's own signed C2PA credential",
+        "date": "2026-12-02"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "UNCERTAIN",
+        "statement": "The credential records no input images, but declares that not every action is listed (allActionsIncluded false), so whether any reference was supplied cannot be established from the file. The founder made the poster in ChatGPT."
+      },
+      "permitted_surfaces": [
+        "plotart"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-03",
+        "attests": "Founder brief, 3 Dec 2026, 09:29: the attached Original Art for Everyone(3).png is the authoritative campaign visual, to be used unchanged (no crop, distortion, redrawing or approximation of the P). Placement on the teaser page awaits his release approval."
+      },
+      "label_on_page": "AI-generated illustration"
     }
   ],
   "legacy_undeclared": [
@@ -43949,6 +43988,58 @@
         "source_file_embeds_c2pa": false,
         "derivative_embeds_c2pa": false,
         "note": "The served photograph carries no credential (its master does); these maps carry none."
+      }
+    },
+    {
+      "asset": "plotart/assets/campaign/original-art-for-everyone-1086.webp",
+      "sha256": "c66a558ab4f86c9cb683a89f450d1ecd15899ed59e14cbcf037807e20960f5d8",
+      "bytes": 70372,
+      "pixels": [
+        1086,
+        1448
+      ],
+      "derived_from": {
+        "asset": "plotart/assets/campaign/original-art-for-everyone.png",
+        "sha256": "4ac85b733014aacdc2d0a1e89d778ba2d76fe3619e532bb629057f9f8a7473c1"
+      },
+      "method": "webp-reencode",
+      "encoder": "Pillow 12.3.0, WebP quality 84, method 6, original pixel size",
+      "fidelity": {
+        "ssim": 0.9995,
+        "measured_against": "source at the same pixel size (single-window luminance SSIM)"
+      },
+      "made": "2026-12-03",
+      "lineage_basis": "Re-encoded directly from the master in this register (same sha256); whole image, no crop, no edit.",
+      "content_credentials": {
+        "source_file_embeds_c2pa": true,
+        "derivative_embeds_c2pa": false,
+        "note": "Re-encoding removes the signed credential; the master that carries it is the page's fallback image."
+      }
+    },
+    {
+      "asset": "plotart/assets/campaign/original-art-for-everyone-720.webp",
+      "sha256": "0487224029dcc986b2e241fb1fa8f48d8dfb2a96de2a50672fd72530f5020b88",
+      "bytes": 40340,
+      "pixels": [
+        720,
+        960
+      ],
+      "derived_from": {
+        "asset": "plotart/assets/campaign/original-art-for-everyone.png",
+        "sha256": "4ac85b733014aacdc2d0a1e89d778ba2d76fe3619e532bb629057f9f8a7473c1"
+      },
+      "method": "webp-resize",
+      "encoder": "Pillow 12.3.0, WebP quality 84, method 6, Lanczos resize to 720 px wide",
+      "fidelity": {
+        "ssim": 0.9993,
+        "measured_against": "source at the same pixel size (single-window luminance SSIM)"
+      },
+      "made": "2026-12-03",
+      "lineage_basis": "Re-encoded directly from the master in this register (same sha256); whole image, no crop, no edit.",
+      "content_credentials": {
+        "source_file_embeds_c2pa": true,
+        "derivative_embeds_c2pa": false,
+        "note": "Re-encoding removes the signed credential; the master that carries it is the page's fallback image."
       }
     }
   ],
