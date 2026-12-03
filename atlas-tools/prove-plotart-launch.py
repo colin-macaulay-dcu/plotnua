@@ -95,7 +95,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
   L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
       form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
-      hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), carrying its AI label.
+      hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
 """
 import html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
@@ -1377,7 +1377,9 @@ if OAFE_ON:
     _imgs = re.findall(r'(?:src|srcset)="([^"]+)"', _ob)
     need(sorted({u.split()[0] for x in _imgs for u in x.split(",")}) == ["../assets/campaign/original-art-for-everyone-1086.webp", "../assets/campaign/original-art-for-everyone-720.webp", "../assets/campaign/original-art-for-everyone.png"],
          "L26 the teaser page shows an image other than the approved poster (%s)" % _imgs)
-    need("AI-generated illustration" in _ot, "L26 the poster's AI label is missing")
+    # PN-FDR-2026-12-03-OAFE-POSTER-CAPTION: no visible caption for this campaign graphic only; its alt text discloses it
+    need(all("AI-generated campaign graphic" in a for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', _ob)) and "<img" in _ob,
+         "L26 the poster's alt text must disclose the AI generation (PN-FDR-2026-12-03-OAFE-POSTER-CAPTION)")
     need(re.search(r'<h1\b', _ob) is not None, "L26 the teaser page has no heading")
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))

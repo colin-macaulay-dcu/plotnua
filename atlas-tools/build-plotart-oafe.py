@@ -3,7 +3,8 @@
 (public at https://plotart.ie/original-art-for-everyone/) with the standard PlotArt header and footer, the page's own ivory
 identity (plotart/assets/oafe.css) and the founder-approved master poster, unaltered, as the principal visual: the master PNG itself (byte-identical, carrying
 its signed OpenAI C2PA credential) as the fallback and og:image, and two WebP re-encodings of it (hash-bound derivatives in
-image-provenance-records.json). Governance 2.0 Rule 2: the poster is a declared AI illustration, so it carries the label.
+image-provenance-records.json). Governance 2.0 Rule 2: the poster is a declared AI illustration; by founder decision PN-FDR-2026-12-03-OAFE-POSTER-CAPTION
+(this graphic only) it carries no visible caption and its alt text discloses the AI generation instead.
 Run atlas-tools/plotart-standard-chrome.py after this builder (the header and footer are applied there).
 
 A teaser, not the giveaway: no entry mechanism, prize values, dates, sponsors, artworks or partnerships. Partnership
@@ -25,7 +26,8 @@ DESC = ("Original Art. For Everyone. is a new initiative from PlotArt: we want t
         "while creating genuine opportunities for Irish artists.")
 STATEMENT = "We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists."
 MAIL = "mailto:hello@plotnua.ie?subject=" + "Original%20Art.%20For%20Everyone.%20%E2%80%93%20partnership"
-POSTER_ALT = "Original Art. For Everyone. Supporting Irish Artists. PlotArt, with the PlotArt P drawn in fine flowing lines."
+POSTER_ALT = ("AI-generated campaign graphic: Original Art. For Everyone. Supporting Irish Artists. PlotArt, "
+              "with the PlotArt P drawn in fine flowing lines.")
 OG = ('\n<meta property="og:image" content="https://plotnua.ie/plotart/assets/campaign/original-art-for-everyone.png">'
       '\n<meta property="og:image:width" content="1086">\n<meta property="og:image:height" content="1448">'
       '\n<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">'
@@ -42,7 +44,6 @@ BODY = """<div class="oafe">
         <source type="image/webp" srcset="../assets/campaign/original-art-for-everyone-720.webp 720w, ../assets/campaign/original-art-for-everyone-1086.webp 1086w" sizes="(max-width: 900px) min(560px, 92vw), 620px">
         <img src="../assets/campaign/original-art-for-everyone.png" width="1086" height="1448" alt="%s" fetchpriority="high">
       </picture>
-      <figcaption class="oafe-caption">AI-generated illustration</figcaption>
     </figure>
     <div class="oafe-intro">
       <p class="oafe-statement">%s</p>

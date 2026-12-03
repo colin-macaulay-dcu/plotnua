@@ -33769,9 +33769,17 @@
       "human_review": {
         "reviewer": "Colin MacAulay (founder)",
         "date": "2026-12-03",
-        "attests": "Founder brief, 3 Dec 2026, 09:29: the attached Original Art for Everyone(3).png is the authoritative campaign visual, to be used unchanged (no crop, distortion, redrawing or approximation of the P). Placement on the teaser page awaits his release approval."
+        "attests": "Founder brief, 3 Dec 2026, 09:29: the attached Original Art for Everyone(3).png is the authoritative campaign visual, to be used unchanged (no crop, distortion, redrawing or approximation of the P). Placement on the teaser page awaits his release approval. 3 Dec 2026, 09:49: founder approved the page design and recorded the caption exception PN-FDR-2026-12-03-OAFE-POSTER-CAPTION for this graphic only."
       },
-      "label_on_page": "AI-generated illustration"
+      "decision_ref": "PN-FDR-2026-12-03-OAFE-POSTER-CAPTION",
+      "caption_exception": {
+        "decision": "PN-FDR-2026-12-03-OAFE-POSTER-CAPTION",
+        "approved_by": "Colin MacAulay (founder and owner of PlotNua and PlotArt)",
+        "date": "2026-12-03",
+        "statement": "Founder decision (Colin MacAulay, 3 Dec 2026, 09:49): 'Record a specific founder-approved exception to the visible \"AI-generated illustration\" caption for this campaign graphic only. The image is a campaign branding asset, not an artist's artwork or a representation of an artwork. Retain its original signed provenance credentials, internal declaration, master file and associated image-rights records. Do not weaken the wider image provenance governance or remove transparency requirements from other images.' Applied by: pinning the exception to this master's SHA-256 and the PlotArt surface; keeping the AI_ILLUSTRATION record, its C2PA_EMBEDDED origin and its hash-bound derivatives; and disclosing the AI generation in the alt text on every page.",
+        "visible_caption": null,
+        "alt_disclosure": "AI-generated campaign graphic"
+      }
     }
   ],
   "legacy_undeclared": [

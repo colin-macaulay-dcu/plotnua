@@ -35,8 +35,6 @@ body.pa-oafe :where(a):focus-visible{ outline:2px solid var(--oafe-anth); outlin
 .oafe-poster::before{ top:-12px; left:-12px; border-top:1px solid var(--oafe-anth); border-left:1px solid var(--oafe-anth); }
 .oafe-poster::after{ bottom:-12px; right:-12px; border-bottom:1px solid var(--oafe-anth); border-right:1px solid var(--oafe-anth); }
 .oafe-poster img{ display:block; width:100%; height:auto; aspect-ratio:1086 / 1448; }
-.oafe-caption{ position:absolute; left:0; top:calc(100% + 18px); margin:0; font-size:12.5px; line-height:1.4;
-  letter-spacing:.01em; color:var(--oafe-anth-2); }
 .oafe-intro{ order:1; padding-bottom:clamp(8px, 2vw, 32px); max-width:34rem; }
 .oafe-statement{ font-family:var(--sans); font-weight:300; font-size:clamp(28px, 3.1vw, 44px); line-height:1.2; letter-spacing:-.012em;
   color:var(--oafe-anth); margin:0; text-wrap:balance; }
@@ -48,17 +46,19 @@ body.pa-oafe :where(a):focus-visible{ outline:2px solid var(--oafe-anth); outlin
 body.pa-oafe .oafe-partner h2{ font-family:var(--sans); font-weight:400; font-size:clamp(24px, 2.2vw, 32px); line-height:1.25; letter-spacing:-.008em; color:var(--oafe-anth); margin:0; }
 .oafe-partner-body{ max-width:34rem; }
 .oafe-partner p{ margin:0; font-size:18px; line-height:1.6; color:var(--oafe-anth-2); }
-body.pa-oafe a.oafe-link{ display:inline-block; margin-top:22px; color:var(--oafe-anth); font-size:17px; font-weight:500; text-decoration:underline;
-  text-decoration-thickness:1px; text-underline-offset:.35em; }
-body.pa-oafe a.oafe-link:hover{ text-decoration-thickness:2px; }
+/* the one action: a fine anthracite outline on ivory (founder refinement 3 Dec 2026); never a filled button */
+body.pa-oafe a.oafe-link{ display:inline-block; margin-top:26px; padding:13px 26px 14px; background:var(--oafe-ivory); color:var(--oafe-anth);
+  border:1px solid var(--oafe-anth); border-radius:0; font-size:16.5px; font-weight:500; line-height:1.2; letter-spacing:.005em; text-decoration:none; }
+body.pa-oafe a.oafe-link:hover{ box-shadow:inset 0 0 0 1px var(--oafe-anth); }
 
 @media (max-width:900px){
   .oafe-hero, .oafe-partner{ grid-template-columns:1fr; }
-  .oafe-poster{ order:0; justify-self:center; max-width:560px; margin-bottom:28px; }
+  .oafe-poster{ order:0; justify-self:center; max-width:560px; }
   .oafe-intro{ order:1; padding-bottom:0; }
 }
 @media (max-width:520px){
   .oafe{ padding-top:32px; }
+  .oafe-partner{ margin-top:52px; }   /* founder refinement 3 Dec 2026: the space after "More to come." about 23% shorter on phones (88px to 68px) */
   .oafe-poster{ padding:10px; }
   .oafe-poster::before{ top:-8px; left:-8px; width:16px; height:16px; }
   .oafe-poster::after{ bottom:-8px; right:-8px; width:16px; height:16px; }
