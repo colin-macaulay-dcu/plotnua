@@ -67,7 +67,8 @@ for p in glob.glob(os.path.join(ROOT, "*.html")):
         outside[os.path.basename(p)] = refs
 need(set(outside) <= {"discovery-a-home-for-art.html"}, "N2 pages outside the header linking into PlotArt: %s" % sorted(set(outside) - {"discovery-a-home-for-art.html"}))
 hfa = outside.get("discovery-a-home-for-art.html", [])
-PUBLIC_TARGETS = ["plotart/", "plotart/founding-25.html", "plotart/living-gallery.html", "plotart/gallery/", "plotart/buy-original-art-ireland.html", "plotart/abstract-contemporary-art-ireland.html", "plotart/art-size-calculator.html"]
+PUBLIC_TARGETS = ["plotart/", "plotart/founding-25.html", "plotart/gallery/",   # Living Gallery link removed: Host Art retired (founder, 3 Dec 2026)
+                  "plotart/buy-original-art-ireland.html", "plotart/abstract-contemporary-art-ireland.html", "plotart/art-size-calculator.html"]
 need(sorted(hfa) == sorted(PUBLIC_TARGETS), "N2 A Home for Art PlotArt links are %s" % hfa)
 
 # N3
@@ -79,7 +80,8 @@ if sec:
     need("Artists’ Gallery of original Irish art" in v and "is now online." in v, "N3 the live gallery status is missing")
     need("Applications have closed." in v and "accepting applications" not in v, "N3 the Founding 25 status must say applications have closed (Gallery Artist Programme Phase 1, 13 Nov 2026)")
     need("This matching service is not live yet." in v, "N3 home matching must remain described as unavailable")
-    need("It isn’t running yet." in v, "N3 Living Gallery must remain described as unavailable")
+    need("Living Gallery" not in v and "living-gallery" not in sec.group(0), "N3 the retired Living Gallery is still presented (Host Art retired, founder 3 Dec 2026)")
+    need("New homeowner registrations are paused." in v, "N3 the paused homeowner registrations must be stated (founder, 3 Dec 2026)")
     need("Any sale is arranged directly with the artist." in v, "N3 artist-direct sale explanation missing")
     need('>Explore PlotArt</a>' in sec.group(0), "N3 the Explore PlotArt button is missing")
     need(not re.search(r"Artist galleries are not open|applications are not yet open|a forthcoming programme", v, re.I), "N3 obsolete launch status returned")
@@ -94,4 +96,4 @@ if problems:
     for x in problems[:40]:
         print("  " + x)
     sys.exit(1)
-print("PLOTART INTEGRATION · OK — N1-N4 · %d header pages carry Discovery Library > PlotArt > GridNua > My Plot; A Home for Art links the seven declared PlotArt destinations; public galleries and proposed home hosting remain distinct" % len(pn_header.HEADER_PAGES))
+print("PLOTART INTEGRATION · OK — N1-N4 · %d header pages carry Discovery Library > PlotArt > GridNua > My Plot; A Home for Art links the declared PlotArt destinations; public galleries and proposed home hosting remain distinct" % len(pn_header.HEADER_PAGES))

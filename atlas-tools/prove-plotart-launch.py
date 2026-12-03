@@ -88,7 +88,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L24 The PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page provides
       content, the footer provides supporting links. Every PlotArt page with a header carries exactly the ONE standard
       header and footer (plotart_shell.std_header / std_footer, applied by plotart-standard-chrome.py): logo (home) ·
-      Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; the five-column footer.
+      Contemporary · Spaces · Being · Art for Hire (Host Art retired 3 Dec 2026), the PlotNua link and Artist login; the five-column footer.
       No page carries pills, a Galleries menu, gallery tabs or a second navigation band.
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
@@ -674,12 +674,12 @@ if os.path.exists(smp):
 # straight after Discover PlotArt and be exactly the shell's (checked below, with its current link).
 # Mobile Gallery is its own pill again, straight after the Galleries menu and before Living Gallery and Art for Hire, the order
 # of the homepage's Beyond the Gallery tiles (founder decisions, 25 Nov 2026).
-NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "Host Art", "PlotNua ↗"]   # Host Art: the Living Gallery page (founder brief 28 Nov 2026)
+NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "PlotNua ↗"]   # Host Art retired from navigation (founder, 3 Dec 2026)
 if HIRE_ON:
     NAV_WANT.insert(3, "Art for Hire")                                                    # the fourth gallery tab (3B-6)
 if SERVICES_ON:
     NAV_WANT.insert(len(NAV_WANT) - 1, "Services")                                        # Art Services & Providers (19 Nov 2026)
-NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": "Host Art", "founding-25.html": None, "invitation.html": None, "about.html": None,
+NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": None, "founding-25.html": None, "invitation.html": None, "about.html": None,
                "mobile-gallery/index.html": "Mobile Gallery", "mobile-gallery/gallery.html": "Mobile Gallery", "spaces/index.html": None, "being/index.html": None}
 # the page each Galleries menu link is current on (the menu itself is then marked as the current section)
 DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being"}
@@ -688,7 +688,8 @@ NAV_CURRENT.update({"join.html": None, "curatorial-policy.html": None})
 NAV_CURRENT[HIRE_PAGE] = "Art for Hire"
 NAV_CURRENT[SERVICES_PAGE] = "Services"
 # Design standard (founder approval 29 Nov 2026): every page carries the ONE standard header (plotart_shell.std_header):
-# logo (home) · Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
+# logo (home) · Contemporary · Spaces · Being · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
+# (Host Art retired from navigation and footer, founder 3 Dec 2026 17:43.)
 for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
     p = os.path.join(PA, name)
     if os.path.exists(p):
@@ -702,7 +703,7 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
             need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
-        need(_labels == ["Contemporary", "Spaces", "Being", "Host Art"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        need(_labels == ["Contemporary", "Spaces", "Being"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
         hv = visible_text(head.group(0)) if head else ""
         need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
              "L11 %s header offers a destination that belongs in the footer" % name)
@@ -883,7 +884,7 @@ for _d, _, _fs in os.walk(PA):
     for _f in _fs:
         if _f.endswith(".html"):
             _t = open(os.path.join(_d, _f), encoding="utf-8").read()
-            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label instead of the Host Art terms" % os.path.relpath(os.path.join(_d, _f), PA))
+            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label or a retired Host Art navigation or footer link" % os.path.relpath(os.path.join(_d, _f), PA))
 # Art for Hire and Host Art on the homepage (design standard, founder approval 29 Nov 2026): one compact band after the
 # galleries, one sentence each, linking only to their own pages, keeping the approved distinction (Host Art is exposure,
 # discovery and sales; Art for Hire is the customer's own premises for an agreed rental period) and promising nothing.
@@ -892,9 +893,9 @@ need("pa-beyond" not in home and "Beyond the Gallery" not in visible_text(home) 
 _hsv = re.search(r'<!-- pa-home-services:begin.*?-->(.*?)<!-- pa-home-services:end -->', home, re.S)
 _hsvv = re.sub(r"\s+", " ", visible_text(_hsv.group(1))) if _hsv else ""
 need(_hsv is not None and home.index("<!-- pa-galleries:end -->") < home.index("<!-- pa-home-services:begin")
-     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else []) + ["living-gallery.html"]
-     and "for an agreed rental period" in _hsvv and "seen, discovered and sold" in _hsvv,
-     "L21 the homepage must carry the Art for Hire and Host Art band after the galleries, each linking only to its own page")
+     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else [])
+     and (not HIRE_ON or "for an agreed rental period" in _hsvv) and "living-gallery" not in _hsv.group(1) and "Host Art" not in _hsvv,
+     "L21 the homepage must carry the Art for Hire band after the galleries, linking only to its own page, and no Host Art promotion (retired 3 Dec 2026)")
 need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirmed|no homes", _hsvv, re.I),
      "L21 the homepage Art for Hire and Host Art band promises availability, a booking or free art")
 _hv = re.sub(r"\s+", " ", visible_text(home))

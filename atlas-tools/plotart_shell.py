@@ -124,6 +124,9 @@ def mobile_gallery_pill(href, current=False):
 # with one, so a later Studio publication or generator change cannot bring the old terminology back.
 HOST_ART_OLD = (r'data-pa-track="nav_living_gallery(?:_menu)?">Living Gallery</a>',
                 r'<li><a href="[^"]*living-gallery\.html">Living Gallery</a></li>',
+                # Host Art retired from navigation and footer (founder, 3 Dec 2026 17:43): never back under either name
+                r'data-pa-track="nav_living_gallery(?:_menu)?"',
+                r'<li><a href="[^"]*living-gallery\.html">[^<]*</a></li>',
                 r'data-pa-track="artist_opportunity_link">(?:Living Gallery|Hotels and workplaces)</a>')
 
 
@@ -155,8 +158,8 @@ def gallery_tabs(R, current):
 # no gallery tabs, no pills; Mobile Gallery (View art at home), Services, guides and the Studio are footer links.
 NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being",
                     "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being"}
-NAV_COMMERCIAL = (("lg", "living-gallery.html", "Host Art", "nav_living_gallery"),
-                  ("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"))
+# Host Art / the Living Gallery retired as a PlotArt service (founder, 3 Dec 2026 17:26 and 17:43): no navigation item.
+NAV_COMMERCIAL = (("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"),)
 # Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,
 # shown only while the campaign teaser page is switched on (launch switch oafe_page).
 CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "Original Art. For Everyone.", "nav_original_art_for_everyone")
@@ -213,7 +216,7 @@ def std_footer_columns(R, T):
               L(R + "mobile-gallery/", "View art at home", "footer_view_at_home"), L(R + "large-artworks/", "Large artworks"),
               L(R + "abstract-contemporary-art-ireland.html", "Abstract and contemporary art"), L(R + "choose-art-for-living-room.html", "Art for a living room")]
     services = ([L(R + "art-for-hire/", "Art for Hire")] if sw.get("art_for_hire_page") is True else []) + [
-        L(R + "living-gallery.html", "Host Art"), L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
+        L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
         [L(R + "services.html", "Art services")] if sw.get("services_page") is True else [])
     artists = ([L(R + "join.html", "Artist submissions", "footer_join")] if sw.get("gallery_application_state") == "open" else []) + [
         L(R + "for-artists.html", "How PlotArt works with artists", "footer_for_artists"), L(STUDIO, "Artist Studio", "footer_artist_studio"),

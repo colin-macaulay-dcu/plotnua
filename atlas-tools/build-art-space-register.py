@@ -106,7 +106,8 @@ PAGE = ROOT / PAGE_NAME
 WORKER = ROOT / "worker" / "art-space-register" / "src" / "index.js"
 PRIVACY = ROOT / "privacy.html"
 
-INTEREST_PUBLIC = True           # founder approval to open, 14 Oct 2026 (OPEN_APPROVAL)
+INTEREST_PUBLIC = False          # PAUSED (founder, 3 Dec 2026 17:43): new homeowner registrations paused; every record
+                                 # kept. Was open from 14 Oct 2026 (OPEN_APPROVAL, kept below as the historical record).
 # The opening gate's founder record (R2c). None = opening not approved.
 # To open, a committed founder-authorised change fills all four, e.g.
 #   {"founder_approval": "Colin MacAulay, <date>",
