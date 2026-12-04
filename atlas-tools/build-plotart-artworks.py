@@ -118,7 +118,7 @@ COLLECTION
 <p><strong>Check the way in.</strong> Measure doors, stairs and lifts along the route, especially for a large canvas or panel that can’t be rolled.</p>
 <p><strong>Ask about weight and hanging.</strong> Ask the artist whether the work is framed, how much it weighs and what fixings it needs, and make sure the wall can take it.</p>
 <p><strong>Agree delivery with the artist.</strong> Collection, delivery, any installation and the total price are arranged directly between you and the artist. Ask for them in writing before you pay.</p>
-<p><strong>For a workplace or commercial interior,</strong> consider light, heat and where people will see the work, and ask the artist how it should be cared for.</p>
+<p><strong>For a workplace or commercial interior,</strong> consider light, heat and where people will see the work, and ask the artist how it should be cared for. Large works can also be considered for business rental through <a href="../art-for-hire/">Art for Hire</a>.</p>
 <p><strong>Need a particular size?</strong> Some PlotArt artists welcome commissions: you can <a href="../commissions/" data-pa-track="large_commissions">commission a work for a specific wall</a>.</p>
 <div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-500/">Original art for smaller budgets →</a><a class="pa-btn pa-btn--ghost" href="../art-for-offices/">Art for offices &amp; workspaces →</a><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a></div>
 </div></section>
@@ -280,7 +280,7 @@ MIXED_BODY = _hero("Mixed media &amp; collage", "Mixed media and collage art.", 
 OFFICE_BODY = _hero("Art for offices", "Art for offices and workspaces.", [
     '<p class="pa-lede">Original paintings and mixed-media works for receptions, meeting rooms, corridors and shared workspaces, bought directly from artists based or working in Ireland. This selection shows the available works of 80 cm or more on the longest side, largest first: sizes that hold a wall seen from across a room.</p>',
     '<p class="pa-coll-how">Buying for a workplace is mostly about scale, light and the people who pass the work every day. A reception wall is seen from a distance and in passing; a meeting-room wall is seen for an hour at a time, from a chair. Every work is shown with the artist’s own dimensions and asking price, and the artist is the seller: enquire directly about the work you have in mind.</p>',
-    '<p class="pa-coll-how">%s See <a href="../art-for-hire/">where Art for Hire stands</a>.</p>' % HIRE_LINE]) + _wall(
+    '<p class="pa-coll-how">%s See <a href="../art-for-hire/">corporate art rental in Ireland</a>.</p>' % HIRE_LINE]) + _wall(
     "Available original artworks of 80 cm or more") + _more([
         "<h2>Choosing art for a workplace.</h2>",
         _list([("Measure the wall and the viewing distance.", 'A common guide is a work about two-thirds the width of the furniture or clear wall it hangs above. The <a href="../art-size-calculator.html">art size calculator</a> checks a size in seconds.'),

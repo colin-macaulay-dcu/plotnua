@@ -52,6 +52,13 @@ check("FAQ: the seven approved questions, after the details and before the closi
 check("FAQ: no percentage, euro figure, tax or delivery promise",not _re.search(r"%|€|\bVAT\b|tax|business expense|deliver",_vis(" ".join(a for _,a in _faq)),_re.I))
 check("no financing and no Living Gallery hosting language",
       not _re.search(r"klarna|financ|instal?lments?\b|pay (?:monthly|later)|hire purchase|living gallery|host art|homeowner|your home",public,_re.I))
+# Art for Hire internal links (handover section 3, founder approval 1 Dec 2026): one discreet sentence each, varied anchors.
+_pg=lambda rel:(ROOT/"plotart"/rel).read_text()
+check("internal link: large artworks (one sentence)",_pg("large-artworks/index.html").count('Large works can also be considered for business rental through <a href="../art-for-hire/">Art for Hire</a>.')==1)
+check("internal link: art services (one sentence)",_pg("services.html").count('<p>Renting art for a workplace? See <a href="art-for-hire/">Art for Hire</a>.</p>')==1)
+_off=_pg("art-for-offices/index.html").split("<main",1)[-1].split("</main>")[0]
+check("internal links: art for offices keeps both links, one anchored 'corporate art rental in Ireland'",
+      _off.count('href="../art-for-hire/"')==2 and '<a href="../art-for-hire/">corporate art rental in Ireland</a>' in _off)
 check("closed enquiry form unchanged",'data-enquiries="off"' in page and '<form' not in page)
 check("no public artist rental inventory invented",'class="pa-hire-card"' not in page)
 check("download is the verified template",B.verify_document(ROOT,ROOT))

@@ -229,10 +229,14 @@ def group(g):
             % (key, key, head, said, "\n".join(rows)))
 
 
+# Art for Hire link (Art for Hire SEO handover section 3, founder approval 1 Dec 2026): one discreet sentence after the
+# intro, only while the Art for Hire page is switched on (guard L17 refuses links to it otherwise).
+HIRE_LINK = ('\n  <p>Renting art for a workplace? See <a href="art-for-hire/">Art for Hire</a>.</p>' if HIRE else "")
+
 BODY = """
 <section class="pa-sv2-hero" aria-labelledby="svH"><div class="pa-wrap">
   <h1 id="svH">Art Services &amp; Providers</h1>
-  <p class="pa-lede">Independent specialists who can help once you’ve chosen a work: moving it safely, and hanging it well.</p>
+  <p class="pa-lede">Independent specialists who can help once you’ve chosen a work: moving it safely, and hanging it well.</p>%s
 </div></section>
 
 %s
@@ -241,7 +245,7 @@ BODY = """
   <p>These independent providers have agreed to be listed on PlotArt. Please contact them directly to discuss services, quotations and insurance. PlotArt does not arrange or guarantee their work.</p>
   <p>Details are as supplied by each provider and may change, so please confirm them directly. Listing a provider isn’t a recommendation for any particular job, and other providers may be listed in future.</p>
 </div></section>
-""" % "\n\n".join(group(g) for g in GROUPS)
+""" % (HIRE_LINK, "\n\n".join(group(g) for g in GROUPS))
 assert all(any(p["key"] in g[3] for g in GROUPS) for p in LISTED), "every listed provider belongs to a group"
 
 
