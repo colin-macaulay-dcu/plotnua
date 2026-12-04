@@ -21,6 +21,9 @@ V22 is an EXACT, REVERSIBLE edit on V21:
   S8   "art hosting" removed from the outreach purposes (Living Gallery / Host Art retired, founder 3 Dec 2026 17:26).
   Founder approvals 4 Dec 2026: Anthropic Ireland correction; extension to all actual processing. NOT FOR RELEASE until
   the founder's production approval.
+  S8b  (4 Dec 2026, founder decision D5) the Living Gallery / Host Art retirement wording is consolidated into V22, so
+       there is one privacy-notice change, not two: the Host Art paragraph says the Living Gallery has closed and no
+       longer accepts registrations. Existing records, their retention and deletion are unchanged.
   LBL  "Last updated: November 2026" becomes "December 2026" (an exact pair, reversible with the rest of V22; the
        V4/V5 label checks were already unable to read the current label before V22, so nothing they guarded is loosened).
 without_v22() returns the exact page beneath V22
@@ -90,7 +93,11 @@ S11_NEW = ("      <li>legitimate interests in operating and improving the websit
            "business, including the correspondence and outreach described in Sections 5 and 8;</li>\n")
 LABEL_OLD = '    <p class="policy-updated">Last updated: November 2026</p>\n'
 LABEL_NEW = '    <p class="policy-updated">Last updated: December 2026</p>\n'
-PAIRS = [(S5_OLD, S5_NEW), (S8_OLD, S8_NEW), (S10_OLD, S10_NEW), (S11_OLD, S11_NEW), (S12_OLD, S12_NEW), (LABEL_OLD, LABEL_NEW)]
+HOSTART_OLD = ("PlotArt's Living Gallery invites homeowners to become Art Hosts through this register. If you join under "
+               "this version of the notice,")
+HOSTART_NEW = ("PlotArt's Living Gallery, which invited homeowners to become Art Hosts through this register, has closed and "
+               "no longer accepts registrations. If you joined under this version of the notice,")
+PAIRS = [(S5_OLD, S5_NEW), (S8_OLD, S8_NEW), (HOSTART_OLD, HOSTART_NEW), (S10_OLD, S10_NEW), (S11_OLD, S11_NEW), (S12_OLD, S12_NEW), (LABEL_OLD, LABEL_NEW)]
 
 
 def apply_v22(text: str) -> str:

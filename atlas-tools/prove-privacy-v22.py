@@ -79,6 +79,9 @@ ok(s10.count("Claude, provided by Anthropic") == 1, "V10 Section 10 must describ
 s11 = flat(priv[priv.find("<h2>11."):priv.find("<h2>12.")])
 ok("running PlotNua’s and PlotArt’s business" in s11.replace("&rsquo;", "’"), "V11 Section 11 must cover running the business")
 ok("Correspondence with artists, suppliers, partners and enquirers" in s12 and "as described in Section 5" in s12, "V12 Section 12 must list the correspondence retention")
+ok(priv.count("PlotArt's Living Gallery, which invited homeowners to become Art Hosts through this register, has closed and no longer accepts registrations.") == 1
+   and "PlotArt's Living Gallery invites homeowners to become Art Hosts" not in priv, "V13 Host Art must read as closed to new registrations (D5, 4 Dec 2026)")
+ok("deleted when your register record is deleted" in priv, "V13 existing Host Art records keep their retention and deletion wording")
 for ref in re.findall(r"Section (\d+)", corr):
     ok(f"<h2>{ref}." in priv, f"V6 Section {ref} referenced but does not exist")
 for ref in re.findall(r"Section (\d+)", sec):
