@@ -311,7 +311,7 @@ COLLECTING_BODY = _hero("Starting a collection", "How to start an art collection
 <h2>Set a budget, and a pace.</h2>
 <p>Decide what you are comfortable spending on a single work and over a year. Original prints and small works on paper are a common way in; larger paintings can follow. The selection below shows where each artist’s available work starts.</p>
 <h2>Get to know the artists.</h2>
-<p>Read each artist’s statement and biography in their gallery, look at the rest of their work, and follow how it develops. Many collections are built around a handful of artists followed over years. Ask questions: artists are usually glad to talk about how a work was made and what it means to them.</p>
+<p>Read each artist’s statement and biography in their gallery, look at the rest of their work, and follow how it develops. Many collections are built around a handful of artists followed over years. Ask questions: artists are usually glad to talk about how a work was made and what it means to them. Some also welcome <a href="../commissions/">commissions</a>.</p>
 <h2>Prints or paintings?</h2>
 <p>An original print, made by the artist through a printmaking process, is an original work; it may be one of a small edition. A painting or mixed-media work exists once. Both belong in a collection. Read more about <a href="../original-prints-ireland/">original prints and editions</a>.</p>
 <h2>Buy for the wall, not for a return.</h2>
@@ -345,7 +345,9 @@ GIFTS_BODY = _hero("Art as a gift", "Original art as a gift.", [
 </ul>
 </div></section>''' + _wall("Gift-sized original works, one from each artist", "Gift-sized original works.") + _more([
         "<h2>When a work appeals.</h2>",
-        "<p>Enquire directly with the artist. Tell them it is a gift: they confirm availability, the total price, packing and how the work reaches you.</p>"],
+        "<p>Enquire directly with the artist. Tell them it is a gift: they confirm availability, the total price, packing and how the work reaches you.</p>",
+        # buyer-guide links (Art for Hire SEO handover section 4, founder approval 1 Dec 2026)
+        '<p>For more on choosing, read about <a href="../original-prints-ireland/">what makes a print original</a> and <a href="../collecting-art-ireland/">starting a collection</a>.</p>'],
     [("../original-art-under-500/", "Original art for smaller budgets"), ("../small-artworks/", "Small original artworks"), ("../buy-original-art-ireland.html", "Buying art &amp; prices")])
 
 FIGURATIVE_BODY = _hero("Figurative art", "Figurative art.", [

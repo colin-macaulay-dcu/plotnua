@@ -59,6 +59,11 @@ check("internal link: art services (one sentence)",_pg("services.html").count('<
 _off=_pg("art-for-offices/index.html").split("<main",1)[-1].split("</main>")[0]
 check("internal links: art for offices keeps both links, one anchored 'corporate art rental in Ireland'",
       _off.count('href="../art-for-hire/"')==2 and '<a href="../art-for-hire/">corporate art rental in Ireland</a>' in _off)
+# Buyer-guide links (handover section 4, founder approval 1 Dec 2026): existing guides only, one line each.
+check("buyer-guide link: buying guide links the gift guide once",_pg("buy-original-art-ireland.html").split("<main",1)[-1].count('href="art-gifts-ireland/"')==1)
+_gift=_pg("art-gifts-ireland/index.html").split("<main",1)[-1]
+check("buyer-guide links: gift guide links original prints and collecting",'<a href="../original-prints-ireland/">what makes a print original</a>' in _gift and '<a href="../collecting-art-ireland/">starting a collection</a>' in _gift)
+check("buyer-guide link: collecting guide links commissions",'Some also welcome <a href="../commissions/">commissions</a>.' in _pg("collecting-art-ireland/index.html"))
 check("closed enquiry form unchanged",'data-enquiries="off"' in page and '<form' not in page)
 check("no public artist rental inventory invented",'class="pa-hire-card"' not in page)
 check("download is the verified template",B.verify_document(ROOT,ROOT))
