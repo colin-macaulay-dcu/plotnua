@@ -169,16 +169,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The last successful production job of this workflow; else the A4-verified baseline in flags.json; in shadow
-          # mode (or for a rehearsal) the commit main was at before this push.
+          # The commit the last production job ACTUALLY DEPLOYED (deploy step and live check succeeded; a SUPERSEDED job
+          # succeeds but deploys nothing and is never counted), read by plotnua-live-commit.py (4 Dec 2026). If that
+          # cannot be determined, LIVE stays empty: the deploy authority then decides "material" (the founder approves),
+          # never "routine". In shadow mode (or for a rehearsal) the commit main was at before this push.
           LIVE=""
           if [ "${{ steps.host.outputs.host }}" = worker ]; then
-            for r in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/plotnua-site-deploy.yml/runs?branch=main&event=push&status=success&per_page=30" -q '.workflow_runs[].id'); do
-              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/jobs" -q '.jobs[]|select(.name=="production" and .conclusion=="success")|.name' | grep -q production; then
-                LIVE=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r" -q .head_sha); break
-              fi
-            done
-            [ -n "$LIVE" ] || LIVE=$(python3 -c "import json; print(json.load(open('atlas-tools/release/flags.json')).get('plotnua_worker_baseline',''))")
+            python3 atlas-tools/release/plotnua-live-commit.py > "$RUNNER_TEMP/live.txt" 2>&1 || true
+            cat "$RUNNER_TEMP/live.txt"
+            LIVE=$(sed -n 's/^LIVE=//p' "$RUNNER_TEMP/live.txt" | tail -1)
+            [[ "$LIVE" =~ ^[0-9a-f]{40}$ ]] || { LIVE=""; echo "The live commit cannot be determined: this deploy is treated as MATERIAL (founder approval)" | tee -a "$GITHUB_STEP_SUMMARY"; }
           else
             LIVE="${{ github.event.before }}"
             [[ "$LIVE" =~ ^[0-9a-f]{40}$ ]] || LIVE=$(git rev-parse HEAD~1)
