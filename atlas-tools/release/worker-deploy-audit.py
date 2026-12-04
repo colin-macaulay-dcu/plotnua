@@ -323,7 +323,7 @@ def visible_predecessor(when, deps, complete):
     return None, f"the deployment before it ({x.get('source') or '?'}, {t(x['created_on']):%Y-%m-%d %H:%M} UTC) names no commit"
 
 
-_authority = {}
+_authority, _window_hours = {}, [48]
 
 
 def authority():
@@ -337,7 +337,11 @@ def authority():
     if not _authority:
         spec = importlib.util.spec_from_file_location("auth", HERE / "plotnua-deploy-authority.py")
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-        _authority.update(module=m, updates=m.fetch_updates(), approved=m.fetch_approved())
+        # main's update record is read page by page back to the earliest commit this audit can compare with: the
+        # window, the 14-day predecessor search and two days' margin (one page covered only about three days)
+        back = _now() - dt.timedelta(hours=_window_hours[0]) - PREDECESSOR_LOOKBACKS[-1] - dt.timedelta(days=2)
+        _authority.update(module=m, updates=m.fetch_updates(since=back.strftime("%Y-%m-%dT%H:%M:%SZ")),
+                          approved=m.fetch_approved())
     return _authority
 
 
@@ -356,6 +360,7 @@ def main(argv):
     hours = int(argv[argv.index("--hours") + 1]) if "--hours" in argv else 48
     now = _now()
     since = now - dt.timedelta(hours=hours)
+    _window_hours[0] = hours
     ack = {a["version_id"]: a for a in json.load(open(HERE.parents[1] / "governance/worker-dashboard-changes.json"))["acknowledged"]}
     problems, checked, cache, coverage = [], 0, {}, []
     strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
