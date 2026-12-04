@@ -14,6 +14,7 @@ from pathlib import Path
 import plotart_seo as SEO
 import plotart_gallery_pages as P
 import plotart_shell as S
+import plotart_search_content as C
 
 ROOT = Path(__file__).resolve().parent.parent
 launch = SEO.switches()
@@ -57,6 +58,22 @@ check("sitemap is an exact set with no duplicate URLs",
       len(re.findall(r"<loc>", xml)) == len(set(re.findall(r"<loc>(.*?)</loc>", xml))))
 check("public A-Z names have real gallery links",
       all('href="../artists/%s/"' % p["artist"]["slug"] in P.artist_index(packages) for p in packages))
+
+# Kevin Sharkey SEO package (3 Dec 2026): the identity wording and abstract classification come only from the approved
+# public gallery export. The generated abstract guide and profile must link both ways, so a future Studio republication
+# cannot silently discard the search work.
+kevin = next((p for p in packages if p["artist"]["slug"] == "kevin-sharkey"), None)
+check("Kevin Sharkey has the approved specific search title and description",
+      kevin is not None and P.artist_meta(kevin) == (
+          "Kevin Sharkey | Irish Contemporary Artist | PlotArt",
+          "Discover original abstract and figurative works by Irish artist Kevin Sharkey. See Black Magic, Twilight and Happy Couple, and enquire through PlotArt."))
+check("Kevin Sharkey's abstract works are included without misclassifying his figurative work",
+      kevin is not None and {w["slug"]: C.is_abstract(w, kevin) for w in kevin["works"] if w["availability"] == "available"}
+      == {"black-magic": True, "twilight": True, "happy-couple": False})
+check("Kevin Sharkey profile and abstract guide link to each other",
+      kevin is not None
+      and 'href="../../abstract-contemporary-art-ireland.html"' in (ROOT / "plotart/artists/kevin-sharkey/index.html").read_text()
+      and 'href="artists/kevin-sharkey/"' in (ROOT / "plotart/abstract-contemporary-art-ireland.html").read_text())
 
 # A self-contained synthetic fixture: the release gate must also work after the
 # last real artist withdraws. Never depend on an artist remaining published.
