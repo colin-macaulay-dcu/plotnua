@@ -797,6 +797,11 @@ ARTIST_META = {
     # substances". (No nationality wording: the page states what he makes and where his studio is.)
     "fintan-whelan": ("Fintan Whelan – Abstract Paintings | PlotArt",
                       "Fintan Whelan, an abstract painter with a studio in Göttingen, layers pigment, oil and raw silk into translucent surfaces. See {works}{from_price}."),
+    # bio: "self-taught Irish artist"; "known for bold, colour-driven abstract works and distinctive figurative
+    # paintings". The published works named here are computed by the gallery build, and the page remains the source of
+    # their availability and enquiry route.
+    "kevin-sharkey": ("Kevin Sharkey | Irish Contemporary Artist | PlotArt",
+                       "Discover original abstract and figurative works by Irish artist Kevin Sharkey. See Black Magic, Twilight and Happy Couple, and enquire through PlotArt."),
 }
 TITLE_LIMIT, DESCRIPTION_LIMIT = 60, 160
 
