@@ -37,6 +37,8 @@ def current_for(rel, root=None):
         return "lg"
     if rel.startswith("art-for-hire/"):
         return "hire"
+    if rel.startswith("original-art-for-everyone/"):
+        return "oafe"
     if rel.startswith("artists/"):
         if root is not None:
             parts = rel.split("/")

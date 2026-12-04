@@ -13,12 +13,14 @@ P = []
 def check(name, got, want):
     P.append(got == want); print(("PASS " if got == want else "FAIL ") + f"{name}: {got}" + ("" if got == want else f" (expected {want})"))
 studio = upd("789e5544d7", "af8a884cbf", BOT)                       # genuine Studio publication, 26 Nov
+anna = upd("19d0502e2597a3ad560620c16cf322c2f95456aa", "0b3210cf917bbb1fd50d13e12d35f7d814acb2da", BOT)  # first publication, 2 Dec
 release = upd("77c6d341", "f82d9a13", BOT)                            # release-promote, approved by the founder 28 Nov
 merge = upd("4c75fc09", "9feb5c7b", FOUNDER, "pr_merge")              # a PR merge (code), no GitHub approval
 docs = upd("f82d9a13", "f54f7b5c", FOUNDER, "pr_merge")               # PR #83: a document only
 wf = upd(sys.argv[1] + "~1", sys.argv[1], BOT) if len(sys.argv) > 1 else None   # PR #74 (workflow change) as if the App pushed it
 appr = [{"sha": sha("f82d9a13"), "run": 46136546374}]
 check("1 Studio publication by the Release App", A.classify(studio, set())[0], "routine")
+check("1b first artist publication with regenerated homepage totals", A.classify(anna, set())[0], "routine")
 check("2 founder-approved release", A.classify(release, {a["sha"] for a in appr})[0], "approved")
 check("3 code + tools pushed as the Release App without approval (disguised publication)", A.classify(release, set())[0], "material")
 check("4 PR merge of code", A.classify(merge, set())[0], "material")

@@ -28,8 +28,10 @@ import * as CU from './curation.js';   // unified gallery curation (migration 00
 import * as HP from './featured.js';   // Featured Artists in the Artists' Gallery (17 Nov 2026; was Homepage curation; migration 0016 unchanged): founder-only
 import { artistBody, artworkBody, previewPage, shown } from './render.js';
 import * as A from './assets.js';
+import * as AML from './aml.js';
 import { outcomes as OUTCOMES } from './outcomes.js';   // founder-only aggregate commercial outcomes (Sprint 1, 26 Nov 2026)
 import { send } from './mailer.js';
+import * as MG from './managed.js';   // founder-managed onboarding (migration 0039, 2 Dec 2026)
 import * as CM from './commercial.js';   // commercial leads and placements (migration 0032, 27 Nov 2026)
 import { AREAS as IDEA_AREAS, clean as ideaClean, problem as ideaProblem } from './ideas-rules.js';
 import { KINDS as G_KINDS, SPACE_TYPES as G_SPACE, AVAILABILITY as G_AVAIL, LISTING_DAYS as G_DAYS, clean as gClean, textProblem as gTextProblem, areaProblem as gAreaProblem } from './garden-rules.js';
@@ -59,6 +61,9 @@ const founderEmails = env => String(env.FOUNDER_EMAILS || '').toLowerCase().spli
 const maskEmail = e => { const [u, d] = String(e).split('@'); return (u.length <= 2 ? u[0] + '…' : u.slice(0, 2) + '…') + '@' + (d || ''); };
 
 async function audit(env, actor, role, action, artistId, detail) {
+  // Founder-managed onboarding (src/managed.js): a change made through an artist route on the artist's behalf is recorded
+  // under the founder's own address, never as the artist's
+  if (env.MANAGED_BY && role === 'artist') { actor = env.MANAGED_BY; role = 'founder'; detail = { ...(detail || {}), managed_for: artistId, via: 'managed_onboarding' }; }
   await env.DB.prepare('INSERT INTO audit (at, actor, role, action, artist_id, detail) VALUES (?,?,?,?,?,?)')
     .bind(now(), actor, role, action, artistId || null, detail ? JSON.stringify(detail).slice(0, 4000) : null).run();
 }
@@ -1189,6 +1194,9 @@ export default {
     // Gallery publication (founder requirement 29 Nov 2026): every run, a published arrangement that is not live is retried
     // here, bounded and throttled exactly as in the Studio, so retries never depend on the Galleries screen being open.
     try { await retryGalleryPublications(env, 'scheduler'); } catch { /* curation not installed */ }
+    // AML compliance notifications (2 Dec 2026): new cases every run; an overdue next action once, in the daily run
+    const amlDaily = (event && event.cron === '23 3 * * *') || (new Date(event && event.scheduledTime ? event.scheduledTime : Date.now()).getUTCHours() === 3);
+    try { await AML.notifyPending(env, { daily: amlDaily }); } catch { /* compliance tables not installed: nothing to send */ }
     // The existing daily clean-up keeps its time (03:23 UTC); the trigger itself now runs every 15 minutes.
     const at = new Date(event && event.scheduledTime ? event.scheduledTime : Date.now());
     const daily = (event && event.cron === '23 3 * * *') || (at.getUTCHours() === 3 && at.getUTCMinutes() >= 23 && at.getUTCMinutes() < 38);
@@ -1217,11 +1225,13 @@ export default {
     try { await gardenReady(env); garden_expired = await sweepGarden(env); } catch { /* noticeboard not installed */ }
     let hire = null;
     try { hire = await H.sweep(env); } catch (e) { hire = { error: String(e.message || e).slice(0, 120) }; }   // Art for Hire retention (0007)
+    let aml = null;
+    try { aml = await AML.sweep(env); } catch (e) { aml = { error: String(e.message || e).slice(0, 120) }; }   // AML records past retention (0038)
     let checkout = null;
     try { checkout = await CO.sweep(env); } catch (e) { checkout = { error: String(e.message || e).slice(0, 120) }; }   // payment pilot: lapsed reservations and quotes (0016)
     let participation_deletion = null;
     try { participation_deletion = await runDeletionSchedule(env); } catch (e) { participation_deletion = { error: String(e.message || e).slice(0, 120) }; }
-    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout });
+    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout, aml });
   },
   async fetch(req, env) {
     try { return await route(req, env); }
@@ -1356,12 +1366,13 @@ async function selftest(env, me) {
 }
 
 async function route(req, env) {
-  const url = new URL(req.url), p = url.pathname, m = req.method;
+  const url = new URL(req.url), m = req.method;
+  let p = url.pathname;   // reassigned only by founder-managed onboarding (below)
   SANDBOX = env.SANDBOX === 'true';
   // static assets (public, no data)
   const asset = { '/assets/studio.css': [A.STUDIO_CSS, 'text/css'], '/assets/plotart.css': [A.PLOTART_CSS, 'text/css'],
     '/assets/studio.js': [A.STUDIO_JS, 'text/javascript'], '/assets/admin.js': [A.ADMIN_JS, 'text/javascript'],
-    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'] }[p];
+    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'], '/assets/compliance.js': [A.COMPLIANCE_JS, 'text/javascript'] }[p];
   if (asset && m === 'GET') return res(asset[0], asset[1] + '; charset=utf-8', 200, { 'Cache-Control': 'public, max-age=300' });
   if (LOGO[p] && m === 'GET') return res(LOGO[p][0], LOGO[p][1], 200, { 'Cache-Control': 'public, max-age=86400' });
 
@@ -1515,7 +1526,7 @@ async function route(req, env) {
     return json({ ok: false }, 404);
   }
 
-  const me = await who(req, env);
+  let me = await who(req, env);
   let mm0;
   if (me.role === 'none') {
     // PLOTART-STUDIO-ACCESS-002: a verified email with no invited or active artist account sees who they are signed in
@@ -1530,6 +1541,23 @@ async function route(req, env) {
     if (req.headers.get('X-Studio') !== '1') return json({ ok: false, error: 'Refused' }, 403);
     const o = req.headers.get('Origin');
     if (o && o !== url.origin) return json({ ok: false, error: 'Refused' }, 403);
+  }
+
+  /* ---- founder-managed onboarding (2 Dec 2026, migration 0039, src/managed.js): the founder prepares a first-time artist's
+     DRAFT at their written request, through the artist's own routes and checks, recorded under the founder's address */
+  if (p.startsWith('/api/admin/managed/')) {
+    if (me.role !== 'founder') return json({ ok: false, error: 'Not available' }, 403);
+    let body = null;
+    const sub = p.replace(/^\/api\/admin\/managed\/a[0-9a-z]+/, '');
+    if (sub === '/enable' || sub === '/end') body = await req.json().catch(() => null);
+    let r;
+    try { r = await MG.resolve(env, p, m, body, me, { one, latestVersion, audit }); }
+    catch (e) { if (e && e.managedRefusal) return json({ ok: false, error: e.error }, e.status); throw e; }
+    if (r.response) return json(r.response);
+    const founder = me.email;
+    env = { ...env, MANAGED_BY: founder };
+    me = { role: 'artist', email: r.artist.email, artist: r.artist };
+    p = r.path;
   }
 
   /* ---- agreement texts: the exact fingerprinted files, to any signed-in artist or the founder (read and download) */
@@ -1552,6 +1580,23 @@ async function route(req, env) {
     if (me.role !== 'founder') return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
     if (p === '/admin' || p === '/admin/') return html(A.ADMIN_HTML);
     let mm;
+    // AML Compliance Desk (migration 0038, src/aml.js): compliance administrators only (COMPLIANCE_EMAILS; unset = founders)
+    if (p === '/admin/compliance' || p.startsWith('/api/admin/compliance')) {
+      if (!AML.isComplianceAdmin(env, me)) return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
+      if (p === '/admin/compliance') return html(A.COMPLIANCE_HTML);
+      const body = async () => (await req.json().catch(() => null)) || {};
+      if (p === '/api/admin/compliance' && m === 'GET') return json({ ok: true, ...(await AML.desk(env)) });
+      if (p === '/api/admin/compliance/cases' && m === 'POST') return json({ ok: true, ...(await AML.manualCase(env, me.email, await body())) });
+      if (p === '/api/admin/compliance/offline-sales' && m === 'POST') return json({ ok: true, ...(await AML.recordOfflineSale(env, me.email, await body())) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/offline-sales\/(os[0-9a-z]+)\/(complete|stop)$/)) && m === 'POST')
+        return json({ ok: true, ...(mm[2] === 'complete' ? await AML.completeOfflineSale(env, me.email, mm[1]) : await AML.stopOfflineSale(env, me.email, mm[1])) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)$/))) {
+        if (m === 'GET') return json({ ok: true, ...(await AML.caseView(env, mm[1])) });
+        if (m === 'POST') return json({ ok: true, ...(await AML.updateCase(env, me.email, mm[1], await body())) });
+      }
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)\/notes$/)) && m === 'POST') return json({ ok: true, ...(await AML.addNote(env, me.email, mm[1], await body())) });
+      return json({ ok: false, error: 'Not found' }, 404);
+    }
     if (p === '/admin/gallery') return html(A.ADMIN_HTML);
     if (p === '/admin/ideas') return html(A.ADMIN_HTML);
     if (p === '/api/admin/ideas' && m === 'GET') return json({ ok: true, ...(await ideasAdmin(env)) });
@@ -1857,8 +1902,25 @@ async function route(req, env) {
       if (rest.startsWith('img/')) { const img = await one(env, 'SELECT * FROM images WHERE id=? AND artist_id=? AND deleted_at IS NULL', rest.slice(4), a.id); return img ? previewImage(env, img) : html('Not found', 404); }
       const d = await load(env, a.id);
       await audit(env, me.email, 'founder', 'draft_preview_viewed', a.id, { page: rest || 'index.html' });
+      // onboarding progress for the founder (1 Dec 2026): the same checklist the artist sees, read only; nothing here
+      // submits, approves, changes or notifies anything
+      const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      let progress = '';
+      try {
+        const st = await status(env, await one(env, 'SELECT * FROM artists WHERE id=?', a.id));
+        const label = { draft: 'Setting up', in_review: 'Submitted, waiting for your review', changes_requested: 'Changes requested', approved: 'Approved, not yet live', publishing: 'Publishing', live: 'Published' }[st.state] || st.state;
+        const left = st.checklist.map(i => i.text);
+        progress = ` · <b>${esc(label)}</b> · ${st.counts.works} ${st.counts.works === 1 ? 'work' : 'works'} saved · ${left.length ? `${left.length} to finish: ${esc(left.slice(0, 4).join('; '))}${left.length > 4 ? '…' : ''}` : 'checklist complete'}`;
+        // every saved work, including those the page below can't show yet (no main photograph)
+        const works = (d.works || []).filter(w => !w.archived);
+        if (works.length) progress += `<br>Works saved: ${works.map(w => {
+          const n = (d.images || []).filter(i => i.artwork_id === w.id && !i.deleted_at).length;
+          const price = w.price_on_request ? 'price on request' : w.price_eur ? `€${Number(w.price_eur).toLocaleString('en-IE')}` : 'no price';
+          return `${esc(w.title || 'Untitled')} (${esc(price)}, ${esc(String(w.availability || '').replace(/_/g, ' '))}, ${n} ${n === 1 ? 'photo' : 'photos'})`;
+        }).join(' · ')}`;
+      } catch { progress = ''; }
       const r = previewRoute(rest, previewPkg(L.snapshot(d.artist, d.works, d.images), d.images),
-        `Unpublished draft · ${String(d.artist.display_name).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)}’s saved Studio as it is now, including changes not yet submitted · not live · read-only, founder only · <a href="/admin">Back to the review desk</a>`);
+        `View Studio · ${esc(d.artist.display_name)}’s saved Studio as it is now, including changes not yet submitted · <b>Unpublished draft, not live</b> · read-only, founder only${progress} · <a href="/admin">Back to the review desk</a>`);
       r.headers.set('Cache-Control', 'no-store');
       return r;
     }
@@ -1924,6 +1986,7 @@ async function route(req, env) {
     if (p === '/api/admin/selftest' && m === 'POST') return json({ ok: true, ...(await selftest(env, me)) });
     if (p === '/api/admin/artists' && m === 'POST') {
       const b = await req.json();
+      if (b.invite !== undefined && typeof b.invite !== 'boolean') throw new Bad('invite must be true or false');
       const email = L.artistEmail(b.email);
       if (founderEmails(env).includes(email)) throw new Bad('That is a founder address and can’t be used for an artist account', 409);
       const name = L.text(b.display_name, 2, 80, 'Name');
@@ -2024,10 +2087,12 @@ async function route(req, env) {
         ? useR2 ? `You're joining PlotArt as a Gallery Artist. Before first publication, Studio will ask you to accept the Artist Agreement and Image Licence. PlotArt charges 15% on qualifying sales it introduces. Independent sales carry no PlotArt commission. Read both documents at https://plotnua.ie/plotart/for-artists.html.\n\n`
           : `You're joining PlotArt as a Gallery Artist. Before your gallery is first published, the Studio will ask you to read and accept the PlotArt Gallery Artist Agreement, which sets out PlotArt's 15% commission on sales introduced through PlotArt. There are no fees to join or to stay.\n\n`
         : '';
-      const r = await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
+      // invite: false (founder-managed onboarding, 2 Dec 2026): the founder writes to the artist personally instead, with the
+      // Studio address; the standard invitation is not sent (recorded). Anything other than true/false/absent is refused.
+      const r = b.invite === false ? { sent: false, withheld: true } : await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
         text: `Hello ${first},\n\nWelcome to PlotArt. Your PlotArt Studio is ready: it's where you build your artist gallery, add your works and keep them up to date.\n\nSign in here: ${studio}\n\nYour PlotArt Studio is registered to:\n\n${email}\n\nPlease use this exact email address when signing in. If you sign in with a different address, even another one of your own, the Studio won't recognise you and you won't be able to reach your gallery. Each time you sign in, you'll be emailed a one-time code; there's no password.\n\n${prefillPara}${galleryPara}Your gallery will only be published once you've submitted it and PlotArt has approved it.\n\nIf you have any questions, just reply to this email.\n\nColin\nPlotArt · part of PlotNua` }).catch(() => ({ sent: false }));
-      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : 'invitation_not_sent', id, {});
-      return json({ ok: true, id, slug, invitation_sent: !!r.sent, prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
+      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : r.withheld ? 'invitation_withheld' : 'invitation_not_sent', id, {});
+      return json({ ok: true, id, slug, invitation_sent: !!r.sent, ...(r.withheld ? { invitation_withheld: true } : {}), prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
     }
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/prefill$/)) && m === 'POST') {
       // "Start profile from application" (founder decision 11 Nov 2026): the account-creation pre-fill, for an account

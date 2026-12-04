@@ -1,0 +1,65 @@
+/* Original Art. For Everyone. (founder brief, 3 Dec 2026): the campaign teaser's own identity inside PlotArt.
+   Ivory #F4F0EB throughout; anthracite #27282A for type and fine lines only. No dark panels, gradients or cards.
+   The standard PlotArt header and footer markup is unchanged (guard L24); only their colours follow the page here.
+   The approved master poster is shown whole, unaltered, never cropped or redrawn. */
+body.pa-oafe{
+  --oafe-ivory:#F4F0EB; --oafe-anth:#27282A; --oafe-anth-2:#4F5054; --oafe-hair:rgba(39,40,42,.22); --oafe-hair-2:rgba(39,40,42,.12);
+  --wall:#F4F0EB; --anth:#F4F0EB; --ivory:#27282A; --lime:#27282A; --stone:#4F5054; --mute:#5E5F63;
+  --terra:#27282A; --terra-text:#27282A; --terra-hover:#000; --paper:#27282A; --line:rgba(39,40,42,.16); --line-2:rgba(39,40,42,.4);
+  background:var(--oafe-ivory); color:var(--oafe-anth);
+}
+/* header and footer in ivory (same markup, same links) */
+body.pa-oafe .pa-head{ background:rgba(244,240,235,.96); border-bottom:1px solid var(--oafe-hair-2); --pn-sm-accent:#27282A; }
+body.pa-oafe .pa-logo, body.pa-oafe .pa-foot-brand img, body.pa-oafe img.pa-pn-p{ filter:brightness(.16); }
+body.pa-oafe .pa-util a.pa-pill--out{ background:transparent; color:var(--oafe-anth); border:1px solid var(--oafe-hair); }
+body.pa-oafe .pa-util a.pa-pill--out:hover{ background:transparent; color:var(--oafe-anth); border-color:var(--oafe-anth); }
+body.pa-oafe .pa-head--std a.pa-ig:hover, body.pa-oafe .pa-head--std a.pa-ig:focus-visible{ background:rgba(39,40,42,.06); }
+body.pa-oafe .pa-foot{ background:var(--oafe-ivory); border-top:1px solid var(--oafe-hair-2); color:var(--oafe-anth-2); }
+body.pa-oafe :where(a):focus-visible{ outline:2px solid var(--oafe-anth); outline-offset:3px; }
+@media (max-width:720px){
+  body.pa-oafe .pn-sm-btn{ background:transparent; color:var(--oafe-anth); border-color:var(--oafe-hair); }
+  body.pa-oafe .pn-sm-btn:hover{ background:rgba(39,40,42,.05); border-color:var(--oafe-anth); }
+  body.pa-oafe .pn-sm[open] .pn-sm-btn{ background:var(--oafe-anth); color:var(--oafe-ivory); border-color:var(--oafe-anth); }
+  body.pa-oafe .pn-sm-panel{ background:rgba(244,240,235,.99); border-bottom:1px solid var(--oafe-hair-2); box-shadow:0 18px 36px -18px rgba(39,40,42,.25); }
+  body.pa-oafe .pn-sm-link, body.pa-oafe .pn-sm-link.is-out{ color:var(--oafe-anth); background:transparent; border-color:var(--oafe-hair); }
+  body.pa-oafe .pn-sm-link:hover{ background:rgba(39,40,42,.05); border-color:var(--oafe-anth); }
+  body.pa-oafe .pn-sm-link[aria-current="page"]{ background:transparent; border-color:var(--oafe-anth); }
+}
+
+/* the page */
+.oafe{ max-width:1280px; margin:0 auto; padding:clamp(40px, 6vw, 96px) var(--gut) clamp(56px, 8vw, 120px); }
+.oafe-hero{ display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:clamp(40px, 7vw, 120px); align-items:center; }
+.oafe-poster{ order:2; margin:0; position:relative; padding:clamp(14px, 1.6vw, 22px); border:1px solid var(--oafe-hair); justify-self:end; width:100%; max-width:620px; }
+/* registration marks: fine architectural corners outside the mount */
+.oafe-poster::before, .oafe-poster::after{ content:""; position:absolute; width:22px; height:22px; pointer-events:none; }
+.oafe-poster::before{ top:-12px; left:-12px; border-top:1px solid var(--oafe-anth); border-left:1px solid var(--oafe-anth); }
+.oafe-poster::after{ bottom:-12px; right:-12px; border-bottom:1px solid var(--oafe-anth); border-right:1px solid var(--oafe-anth); }
+.oafe-poster img{ display:block; width:100%; height:auto; aspect-ratio:1086 / 1448; }
+.oafe-intro{ order:1; padding-bottom:clamp(8px, 2vw, 32px); max-width:34rem; }
+.oafe-statement{ font-family:var(--sans); font-weight:300; font-size:clamp(28px, 3.1vw, 44px); line-height:1.2; letter-spacing:-.012em;
+  color:var(--oafe-anth); margin:0; text-wrap:balance; }
+.oafe-meta{ margin:clamp(28px, 3vw, 44px) 0 0; padding-top:18px; border-top:1px solid var(--oafe-hair); font-size:16px; line-height:1.6; color:var(--oafe-anth-2); }
+.oafe-meta span{ display:block; }
+
+.oafe-partner{ margin-top:clamp(72px, 10vw, 152px); padding-top:clamp(28px, 3vw, 40px); border-top:1px solid var(--oafe-anth);
+  display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:clamp(24px, 7vw, 120px); align-items:start; }
+body.pa-oafe .oafe-partner h2{ font-family:var(--sans); font-weight:400; font-size:clamp(24px, 2.2vw, 32px); line-height:1.25; letter-spacing:-.008em; color:var(--oafe-anth); margin:0; }
+.oafe-partner-body{ max-width:34rem; }
+.oafe-partner p{ margin:0; font-size:18px; line-height:1.6; color:var(--oafe-anth-2); }
+/* the one action: a fine anthracite outline on ivory (founder refinement 3 Dec 2026); never a filled button */
+body.pa-oafe a.oafe-link{ display:inline-block; margin-top:26px; padding:13px 26px 14px; background:var(--oafe-ivory); color:var(--oafe-anth);
+  border:1px solid var(--oafe-anth); border-radius:0; font-size:16.5px; font-weight:500; line-height:1.2; letter-spacing:.005em; text-decoration:none; }
+body.pa-oafe a.oafe-link:hover{ box-shadow:inset 0 0 0 1px var(--oafe-anth); }
+
+@media (max-width:900px){
+  .oafe-hero, .oafe-partner{ grid-template-columns:1fr; }
+  .oafe-poster{ order:0; justify-self:center; max-width:560px; }
+  .oafe-intro{ order:1; padding-bottom:0; }
+}
+@media (max-width:520px){
+  .oafe{ padding-top:32px; }
+  .oafe-partner{ margin-top:52px; }   /* founder refinement 3 Dec 2026: the space after "More to come." about 23% shorter on phones (88px to 68px) */
+  .oafe-poster{ padding:10px; }
+  .oafe-poster::before{ top:-8px; left:-8px; width:16px; height:16px; }
+  .oafe-poster::after{ bottom:-8px; right:-8px; width:16px; height:16px; }
+}

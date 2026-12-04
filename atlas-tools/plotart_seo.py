@@ -67,6 +67,8 @@ def indexable(path, launch):
         return launch.get("buyer_guides_indexable") is True
     if path in COLLECTION_PATHS:
         return launch.get(COLLECTION_SWITCHES[path][0]) is True
+    if path == "original-art-for-everyone/index.html":   # campaign teaser (3 Dec 2026): indexed only while the page is on; not in the sitemap
+        return launch.get("oafe_page") is True and launch.get("oafe_indexable") is True
     key = {"index.html": "home_indexable", "gallery/index.html": "gallery_indexable",
            "about.html": "about_indexable", "founding-25.html": "f25_page_indexable",
            "mobile-gallery/index.html": "mobile_gallery_indexable",

@@ -1,0 +1,674 @@
+{
+ "artist": {
+  "bio": "Dáíre Lynch is a representational figurative artist born in Dublin, Ireland though now resides in West Cork. .He trained as a sound engineer before focusing his primary creative output in oil painting. \nWith a boundless reverence for life and the human form, he has birthed a world where the nuances of humanity are brought to the forefront and propose an emotive journey to the viewer.\nWhen not painting or creating, he can be found in the wilds, be it woods, lakes, or the powerful Atlantic Ocean. \nEver drawn to the savage beauty of the Atlantic waters, West Cork is where he found softened sand and vigorous salted winds to allow his roots to burrow and anchor him in these tumultuous times.\nThe seascapes are an intrinsic part of his works, a calming playground, feeding both memory and mindfulness.",
+  "county": "Cork",
+  "display_name": "daire lynch",
+  "founding": false,
+  "instagram": "dairelynch",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "open_to": [
+   "exhibitions",
+   "living_gallery",
+   "art_for_hire",
+   "mobile_gallery",
+   "commissions",
+   "talks"
+  ],
+  "portrait": {
+   "alt": "A handsome humble rogue with a winning smile",
+   "aspect": 0.596,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      358,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1192,
+    2000
+   ],
+   "role": "portrait"
+  },
+  "practice": "Visual Art  - Painter",
+  "slug": "daire-lynch",
+  "statement": null,
+  "website": "https://www.dairelynch.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "000f0d0e0e0c0800",
+   "source_sha256": "c019fe3d9513bfbeaaf3c31afdcbb89ee4890b1d09049ae8ba4ed706607373f3",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "a3ded391cc9c25a4",
+   "source_sha256": "0972b3379b476a4391c9409163f0a8c6cc03a168dfe5199aca92a691a231668f",
+   "stem": "whispers-in-the-echo-chamber-1"
+  },
+  {
+   "dhash": "e9bdb52d25272f9d",
+   "source_sha256": "fa830cfccf52eb793a6bcde71ff01b6fcbd37b7a27c7a2bd6eb79b5cd5598adb",
+   "stem": "she-steps-into-the-light-1"
+  },
+  {
+   "dhash": "ef6b4d8c9c065d9d",
+   "source_sha256": "79f60889ce1feae230c469a7c0d5caaae3deab24df7a977b9ed292b00e44d54f",
+   "stem": "babel-1"
+  },
+  {
+   "dhash": "3eadaf0767270e0c",
+   "source_sha256": "0b984bb2b2122564a51a56f5a9d850656b2a7655b72cd57b1804ce6709d7adef",
+   "stem": "oh-sister-come-be-my-keeper-1"
+  },
+  {
+   "dhash": "ec0c0d1e9e989f2e",
+   "source_sha256": "d868182cb018de516eafa398bc4c9b2f84d1981448d5b63f1ab54f660e5f0e93",
+   "stem": "it-took-the-night-to-believe-1"
+  },
+  {
+   "dhash": "1c12133764e8b9e0",
+   "source_sha256": "2121a187137d4a667b459feebe9e2ef422839e63a12b94c43a4eec52eee35133",
+   "stem": "jar-of-flies-1"
+  },
+  {
+   "dhash": "df2f3d55bd3d2d37",
+   "source_sha256": "808af828081393b08363157a4b974c9e2c481d39e4629ba28c375f5346d43fb5",
+   "stem": "warm-blood-and-honey-1"
+  },
+  {
+   "dhash": "6662323e2f676b49",
+   "source_sha256": "f5f81c32b4268ebc59544b98c71331e21e44e261861eb161cab8523f1b2f622c",
+   "stem": "afterlife-1"
+  },
+  {
+   "dhash": "3f1c4c0ec2869e46",
+   "source_sha256": "914126b97c56b761ff2ff261166774b70ed984229e9b3b11f35d6ed338d2fe8d",
+   "stem": "the-new-normal-1"
+  },
+  {
+   "dhash": "77131b59393d6c6d",
+   "source_sha256": "c31ebfd048f5998c9bc5f4f14ea711d24ca40e848b1e531850f2c99e24e5ae3c",
+   "stem": "foxes-in-the-snow-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-04T14:25:20.388Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-04T12:24:52.168Z",
+  "licence_accepted_at": "2026-12-03T15:19:06.894Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-atxg623s4a2",
+  "state": "approved",
+  "test_note": null,
+  "version": "v2"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 90,
+   "id": "wk9s1afmev5",
+   "images": [
+    {
+     "alt": "multi figurative painting of four women",
+     "aspect": 0.6656,
+     "derivatives": [
+      {
+       "file": "whispers-in-the-echo-chamber-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        399,
+        600
+       ]
+      },
+      {
+       "file": "whispers-in-the-echo-chamber-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        799,
+        1200
+       ]
+      },
+      {
+       "file": "whispers-in-the-echo-chamber-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1331,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3328,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "whispers-in-the-echo-chamber",
+   "title": "Whispers in the Echo Chamber",
+   "w_cm": 60,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 90,
+   "id": "w5d5n605ouy",
+   "images": [
+    {
+     "alt": "multi figure of five women holding and supporting each other",
+     "aspect": 1.50195,
+     "derivatives": [
+      {
+       "file": "she-steps-into-the-light-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        399
+       ]
+      },
+      {
+       "file": "she-steps-into-the-light-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        799
+       ]
+      },
+      {
+       "file": "she-steps-into-the-light-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1332
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5000,
+      3329
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "she-steps-into-the-light",
+   "title": "She Steps into the Light",
+   "w_cm": 60,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 90,
+   "id": "whfuupjcbmk",
+   "images": [
+    {
+     "alt": "multi figure five women with a night time mountain background",
+     "aspect": 0.664,
+     "derivatives": [
+      {
+       "file": "babel-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        398,
+        600
+       ]
+      },
+      {
+       "file": "babel-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        797,
+        1200
+       ]
+      },
+      {
+       "file": "babel-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1328,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3320,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "babel",
+   "title": "Babel",
+   "w_cm": 60,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 90,
+   "id": "wy9olafoyk7",
+   "images": [
+    {
+     "alt": "two women embraced, wrapped in red cloth",
+     "aspect": 0.6602,
+     "derivatives": [
+      {
+       "file": "oh-sister-come-be-my-keeper-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        396,
+        600
+       ]
+      },
+      {
+       "file": "oh-sister-come-be-my-keeper-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        792,
+        1200
+       ]
+      },
+      {
+       "file": "oh-sister-come-be-my-keeper-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1320,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3301,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "oh-sister-come-be-my-keeper",
+   "title": "Oh sister, come be my keeper, hold me dear",
+   "w_cm": 60,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 90,
+   "id": "w56gm6cbwku",
+   "images": [
+    {
+     "alt": "woman sat holding mandolin in a night scene with full moon",
+     "aspect": 0.6578,
+     "derivatives": [
+      {
+       "file": "it-took-the-night-to-believe-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        395,
+        600
+       ]
+      },
+      {
+       "file": "it-took-the-night-to-believe-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        789,
+        1200
+       ]
+      },
+      {
+       "file": "it-took-the-night-to-believe-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1316,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3289,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "it-took-the-night-to-believe",
+   "title": "It took the night to believe",
+   "w_cm": 60,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 70,
+   "id": "wx0l4p1jknd",
+   "images": [
+    {
+     "alt": "woman in blue dress, holding yellow flowers, standing thigh deep in an angry sea",
+     "aspect": 0.7158,
+     "derivatives": [
+      {
+       "file": "jar-of-flies-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        429,
+        600
+       ]
+      },
+      {
+       "file": "jar-of-flies-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        859,
+        1200
+       ]
+      },
+      {
+       "file": "jar-of-flies-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1432,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3579,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 8000,
+   "price_on_request": false,
+   "slug": "jar-of-flies",
+   "title": "Jar of Flies",
+   "w_cm": 50,
+   "year": 2023
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 10,
+   "description": null,
+   "h_cm": 60,
+   "id": "w7hc0trsny8",
+   "images": [
+    {
+     "alt": "two women  surrounded by white voile material",
+     "aspect": 0.9892,
+     "derivatives": [
+      {
+       "file": "warm-blood-and-honey-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        594,
+        600
+       ]
+      },
+      {
+       "file": "warm-blood-and-honey-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1187,
+        1200
+       ]
+      },
+      {
+       "file": "warm-blood-and-honey-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1978,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4946,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 8200,
+   "price_on_request": false,
+   "slug": "warm-blood-and-honey",
+   "title": "Warm blood and Honey",
+   "w_cm": 60,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1,
+   "description": null,
+   "h_cm": 56,
+   "id": "wttf5ux4cux",
+   "images": [
+    {
+     "alt": "female nude reclined on red cloth",
+     "aspect": 1.52672,
+     "derivatives": [
+      {
+       "file": "afterlife-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        393
+       ]
+      },
+      {
+       "file": "afterlife-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        786
+       ]
+      },
+      {
+       "file": "afterlife-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1310
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5000,
+      3275
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on panel",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "afterlife",
+   "title": "Afterlife",
+   "w_cm": 76,
+   "year": 2023
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "wcqj5ydxtes",
+   "images": [
+    {
+     "alt": "female nude on grey cloth",
+     "aspect": 0.994,
+     "derivatives": [
+      {
+       "file": "the-new-normal-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        596,
+        600
+       ]
+      },
+      {
+       "file": "the-new-normal-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1193,
+        1200
+       ]
+      },
+      {
+       "file": "the-new-normal-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1988,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4970,
+      5000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 4600,
+   "price_on_request": false,
+   "slug": "the-new-normal",
+   "title": "The New Normal",
+   "w_cm": 60,
+   "year": 2022
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "w9gzdjox4s3",
+   "images": [
+    {
+     "alt": "two females embraced, wrapped in Red cloth",
+     "aspect": 1.49964,
+     "derivatives": [
+      {
+       "file": "foxes-in-the-snow-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        400
+       ]
+      },
+      {
+       "file": "foxes-in-the-snow-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        800
+       ]
+      },
+      {
+       "file": "foxes-in-the-snow-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1334
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2062,
+      1375
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "oil on canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "foxes-in-the-snow",
+   "title": "Foxes in the Snow",
+   "w_cm": 90,
+   "year": 2026
+  }
+ ]
+}

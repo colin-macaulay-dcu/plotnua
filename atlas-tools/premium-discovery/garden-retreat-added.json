@@ -340,6 +340,27 @@
    "removedImgs": [
     "https://irishsaunacompany.com/cdn/shop/files/4-6_Person_Sauna_-_Front_View.png?width=1024"
    ]
+  },
+  {
+   "note": "AromaBuff Fitosauna website feature authorised 3 December 2026.",
+   "blocks": [
+    "AromaBuff Fitosauna",
+    "The Fitosauna is a compact, one-person indoor steam sauna. AromaBuff describes it as roughly 1 m², with a warm-up time of around 15 minutes and a steam generator that plugs into a standard socket.",
+    "Photos courtesy of AromaBuff.",
+    "See the Fitosauna range at AromaBuff"
+   ],
+   "links": [
+    "https://aromabuff.com/collections/saunas"
+   ],
+   "imgs": [
+    "assets/suppliers/aromabuff/room.webp",
+    "assets/suppliers/aromabuff/open.webp",
+    "assets/suppliers/aromabuff/in-use.webp"
+   ],
+   "ids": [
+    "aromabuff-fitosauna",
+    "aromabuff-fitosauna-title"
+   ]
   }
  ]
 }

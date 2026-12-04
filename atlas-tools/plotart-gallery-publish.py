@@ -55,6 +55,8 @@ S.HIRE_NAV = json.load(open(os.path.join(HERE, "release", "plotart-launch-switch
 ART = os.path.join(ROOT, "plotart", "artists")
 REC = os.path.join(ROOT, "image-provenance-records.json")
 VG = os.path.join(ROOT, "plotart", "gallery", "index.html")
+PUBLICATION_WAIT_SECONDS = max(0, int(os.environ.get("PLOTART_PUBLICATION_WAIT_SECONDS", "900" if PUSH else "0")))
+PUBLICATION_POLL_SECONDS = max(1, int(os.environ.get("PLOTART_PUBLICATION_POLL_SECONDS", "30")))
 
 
 # Cloudflare Access sits in front of the Studio's address: the pipeline passes it with an Access service token
@@ -265,7 +267,8 @@ def regrid(arr=None):
         base = FEAT.arrangement_in(open(VG, encoding="utf-8").read())
     members, outside, _verified = membership()
     base = {k: v for k, v in (base.items() if not base.get("_checked") else
-            {"opening": [{"artist": s_, "work": w} for s_, w in base["opening"]], "rest": [{"artist": s_, "work": w} for s_, w in base["rest"]],
+            {"opening": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["opening"]],
+             "rest": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["rest"]],
              "held": base["held"]}.items()) if k in ("opening", "rest", "held")}
     base.update(members=members, outside=outside)
     FEAT.refresh(ROOT, published(), base)
@@ -494,23 +497,87 @@ def main():
     return 1 if failed else 0
 
 
-def report_live(arr_failed):
-    """Publication status for PlotArt Studio (founder requirement 29 Nov 2026): after every run, tell the Studio what each
-    gallery page on main (the live site: every release is verified live before main moves) actually shows, as gallery
-    addresses and artwork ids only. The Studio compares it with the founder's published arrangement and says Live,
-    Publishing or Publication failed; it never infers "live" from its own database. Best-effort: a missing report leaves
-    the Studio saying Publishing, never Live."""
-    live = {}
-    for g, rel in (("contemporary", FEAT.PAGE), ("spaces", NEW_PAGES["spaces"]), ("being", NEW_PAGES["being"])):
-        try:
-            a = FEAT.arrangement_in(open(os.path.join(ROOT, "plotart", rel), encoding="utf-8").read())
-            live[g] = {"opening": [[x["artist"], x["work"]] for x in a["opening"]], "rest": [[x["artist"], x["work"]] for x in a["rest"]]}
-        except (OSError, ValueError):
-            live[g] = None                           # a holding page: not public
+def _reported_arrangement(doc):
+    """The public identifiers the Studio is allowed to receive from one rendered gallery page."""
     try:
-        r = call("POST", "/api/pipeline/gallery-order/result", {"status": "failed" if arr_failed else "live", "live": live,
-             "detail": (re.sub(r"\s+", " ", LAST_WHY[0])[:400] or "the publication was not released") if arr_failed
-             else "main %s%s" % (git("rev-parse", "HEAD")[:12], " (simulated)" if SIMULATE else "")})
+        a = FEAT.arrangement_in(doc)
+        return {"opening": [[x["artist"], x["work"]] for x in a["opening"]],
+                "rest": [[x["artist"], x["work"]] for x in a["rest"]]}
+    except ValueError:
+        return None                                  # a genuine holding page is not public yet
+
+
+def _gallery_pages(read):
+    return {g: _reported_arrangement(read(rel)) for g, rel in
+            (("contemporary", FEAT.PAGE), ("spaces", NEW_PAGES["spaces"]), ("being", NEW_PAGES["being"]))}
+
+
+def expected_gallery_pages():
+    """What this checked-out release says should be public, used only as the comparison target."""
+    return _gallery_pages(lambda rel: Path(ROOT, "plotart", rel).read_text(encoding="utf-8"))
+
+
+def public_gallery_base():
+    """The founder-approved public PlotArt address. An override exists only for the local proof."""
+    override = os.environ.get("PLOTART_PUBLIC_GALLERY_BASE", "").rstrip("/")
+    if override:
+        if not re.match(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?(?:/.*)?$", override):
+            raise ValueError("PLOTART_PUBLIC_GALLERY_BASE is for a local proof only")
+        return override
+    flags = json.loads(Path(HERE, "release", "flags.json").read_text(encoding="utf-8"))
+    return "https://plotart.ie" if flags.get("plotart_address") == "plotart.ie" else "https://plotnua.ie/plotart"
+
+
+def production_gallery_pages(base=None):
+    """Read the pages a visitor receives. Never sends the Studio bearer or Access credentials to the public site."""
+    base, errors = (base or public_gallery_base()).rstrip("/"), []
+    def read(rel):
+        path = rel[:-len("index.html")] if rel.endswith("index.html") else rel
+        url = "%s/%s" % (base, path)
+        req = urllib.request.Request(url, headers={"User-Agent": "PlotArt-live-publication-check/1.0 (+https://plotnua.ie)",
+                                                   "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.getcode() != 200:
+                    raise OSError("HTTP %s" % r.getcode())
+                return r.read().decode("utf-8")
+        except Exception as e:                       # noqa: BLE001 - a failed public read must never become "Live"
+            errors.append("%s: %s" % (path or "/", str(e)[:100]))
+            return ""
+    return _gallery_pages(read), errors
+
+
+def report_live(arr_failed):
+    """Tell the Studio what production actually serves, never what merely exists in Git.
+
+    A pushed release gets a bounded wait for the Worker deployment and edge cache. If production is still old (including
+    a release held for approval), the report is failed and carries the old public arrangement. The Studio therefore keeps
+    the page visibly non-live, retries through its existing bounded policy, and raises its existing one-time alert instead
+    of claiming that a commit on main is already the website.
+    """
+    expected = expected_gallery_pages()
+    if SIMULATE:
+        live, errors, verified = expected, [], not arr_failed
+    else:
+        deadline, live, errors, verified = time.monotonic() + (0 if arr_failed else PUBLICATION_WAIT_SECONDS), {}, [], False
+        while True:
+            live, errors = production_gallery_pages()
+            verified = not errors and live == expected
+            if verified or time.monotonic() >= deadline:
+                break
+            time.sleep(min(PUBLICATION_POLL_SECONDS, max(0, deadline - time.monotonic())))
+    head = git("rev-parse", "HEAD")[:12]
+    if arr_failed:
+        detail = re.sub(r"\s+", " ", LAST_WHY[0])[:400] or "the publication was not released"
+    elif verified:
+        detail = "public gallery verified at main %s%s" % (head, " (simulated)" if SIMULATE else "")
+    else:
+        why = ("; ".join(errors[:2]) if errors else "the public gallery still shows the earlier arrangement")
+        detail = "%s after %d minutes; main %s" % (why, PUBLICATION_WAIT_SECONDS // 60, head)
+    status = "live" if verified and not arr_failed else "failed"
+    print("PLOTART CONTENT · public gallery check · %s · %s" % (status, detail), flush=True)
+    try:
+        r = call("POST", "/api/pipeline/gallery-order/result", {"status": status, "live": live, "detail": detail})
         # persistent failure: the Studio asks for ONE notification per published arrangement; the workflow raises it
         al = (r or {}).get("alert") if isinstance(r, dict) else None
         if al and os.environ.get("RUNNER_TEMP"):

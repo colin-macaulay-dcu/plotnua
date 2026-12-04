@@ -1143,3 +1143,9 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 #pricing .afx-figs{ margin-top:clamp(24px, 3vw, 36px); }
 #pricing .afx-price{ margin-top:clamp(28px, 3vw, 40px); }
 /* ==== pa-standard:end ==== */
+/* Original Art. For Everyone. (founder brief, 3 Dec 2026): the one discreet campaign link in the standard header, after the
+   gallery and commercial links, set apart by a hairline; smaller and quieter than the gallery links */
+:where(body.pa) .pa-nav a.pa-nav-x{ position:relative; color:var(--stone); font-size:14.5px; margin-left:clamp(14px, 1.6vw, 24px); }
+:where(body.pa) .pa-nav a.pa-nav-x::before{ content:""; position:absolute; left:calc(-1 * clamp(10px, 1.1vw, 16px)); top:50%; width:1px; height:14px; margin-top:-7px; background:var(--line-2); }
+:where(body.pa) .pa-nav a.pa-nav-x:hover{ color:var(--ivory); }
+:where(body.pa) .pa-nav a.pa-nav-x[aria-current]{ color:var(--ivory); }

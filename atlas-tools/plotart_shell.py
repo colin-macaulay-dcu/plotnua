@@ -124,6 +124,9 @@ def mobile_gallery_pill(href, current=False):
 # with one, so a later Studio publication or generator change cannot bring the old terminology back.
 HOST_ART_OLD = (r'data-pa-track="nav_living_gallery(?:_menu)?">Living Gallery</a>',
                 r'<li><a href="[^"]*living-gallery\.html">Living Gallery</a></li>',
+                # Host Art retired from navigation and footer (founder, 3 Dec 2026 17:43): never back under either name
+                r'data-pa-track="nav_living_gallery(?:_menu)?"',
+                r'<li><a href="[^"]*living-gallery\.html">[^<]*</a></li>',
                 r'data-pa-track="artist_opportunity_link">(?:Living Gallery|Hotels and workplaces)</a>')
 
 
@@ -155,8 +158,11 @@ def gallery_tabs(R, current):
 # no gallery tabs, no pills; Mobile Gallery (View art at home), Services, guides and the Studio are footer links.
 NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being",
                     "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being"}
-NAV_COMMERCIAL = (("lg", "living-gallery.html", "Host Art", "nav_living_gallery"),
-                  ("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"))
+# Host Art / the Living Gallery retired as a PlotArt service (founder, 3 Dec 2026 17:26 and 17:43): no navigation item.
+NAV_COMMERCIAL = (("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"),)
+# Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,
+# shown only while the campaign teaser page is switched on (launch switch oafe_page).
+CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "Original Art. For Everyone.", "nav_original_art_for_everyone")
 PLOTNUA_PILL = ('<a class="pa-pill pa-pill--out" href="%sindex.html" data-pa-track="cross_plotnua_home"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap">'
                 '<img class="pa-pn-p" src="/assets/brand/plotnua-icon-transparent.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em">'
                 '<span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a>')
@@ -167,7 +173,7 @@ _MENU_ICON = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke
 
 def std_nav_current(current):
     """The principal-navigation key a page's 'current' marks: a gallery key, 'lg' (Host Art), 'hire' or None."""
-    return NAV_GALLERY_KEYS.get(current, current if current in ("lg", "hire") else None)
+    return NAV_GALLERY_KEYS.get(current, current if current in ("lg", "hire", "oafe") else None)
 
 
 def std_header(R, T, current=None, hire_nav=None):
@@ -185,6 +191,11 @@ def std_header(R, T, current=None, hire_nav=None):
             continue
         ac = ' aria-current="page"' if key == cur else ""
         links.append('<a class="pa-nav-c" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
+        menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s</a>' % (R, href, ac, track, label))
+    if SEO.switches().get("oafe_page") is True:
+        key, href, label, track = CAMPAIGN_LINK
+        ac = ' aria-current="page"' if key == cur else ""
+        links.append('<a class="pa-nav-x" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
         menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s</a>' % (R, href, ac, track, label))
     pill = PLOTNUA_PILL % T
     menu.append(pill.replace('class="pa-pill pa-pill--out"', 'class="pn-sm-link is-out"').replace('"cross_plotnua_home"', '"cross_plotnua_home_menu"'))
@@ -205,7 +216,7 @@ def std_footer_columns(R, T):
               L(R + "mobile-gallery/", "View art at home", "footer_view_at_home"), L(R + "large-artworks/", "Large artworks"),
               L(R + "abstract-contemporary-art-ireland.html", "Abstract and contemporary art"), L(R + "choose-art-for-living-room.html", "Art for a living room")]
     services = ([L(R + "art-for-hire/", "Art for Hire")] if sw.get("art_for_hire_page") is True else []) + [
-        L(R + "living-gallery.html", "Host Art"), L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
+        L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
         [L(R + "services.html", "Art services")] if sw.get("services_page") is True else [])
     artists = ([L(R + "join.html", "Artist submissions", "footer_join")] if sw.get("gallery_application_state") == "open" else []) + [
         L(R + "for-artists.html", "How PlotArt works with artists", "footer_for_artists"), L(STUDIO, "Artist Studio", "footer_artist_studio"),
@@ -236,7 +247,7 @@ def std_footer(R, T, fine):
             '%s  </div>\n</footer>') % (T, cols, '    <p class="fine">%s</p>\n' % fine if fine else "")
 
 
-def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", hire_nav=None, fine=ARTIST_FINE, styles=(), services_nav=None):
+def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", hire_nav=None, fine=ARTIST_FINE, styles=(), services_nav=None, body_class="", head_extra=""):
     hire_nav = HIRE_NAV if hire_nav is None else hire_nav
     services_nav = SERVICES_NAV if services_nav is None else services_nav
     depth = path.count("/")
@@ -260,10 +271,10 @@ def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", 
 <link rel="preload" href="/plotart/assets/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/plotart/assets/fonts/plotart-fonts.css?v=1">
 <link rel="stylesheet" href="{R}assets/plotart.css">{styles}
-<link rel="stylesheet" href="/assets/identity/pn-section-menu.css?v=1">
+<link rel="stylesheet" href="/assets/identity/pn-section-menu.css?v=1">{head_extra}
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
-<body class="pa">
+<body class="pa{body_class}">
 <a class="pa-skip" href="#main">Skip to content</a>
 {header}
 <main id="main">
@@ -275,4 +286,5 @@ def artist_page(path, title, desc, body, scripts=("plotart.js",), current="vg", 
 </body>
 </html>
 """.format(analytics=ANALYTICS_HEAD, title=E(title), desc=E(desc), robots=robots, R=R, T=T, header=header, body=body, footer=std_footer(R, T, fine), sc=sc,
-           styles="".join('\n<link rel="stylesheet" href="%s">' % s for s in styles))
+           styles="".join('\n<link rel="stylesheet" href="%s">' % s for s in styles),
+           body_class=(" " + body_class) if body_class else "", head_extra=head_extra)

@@ -88,11 +88,14 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L24 The PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page provides
       content, the footer provides supporting links. Every PlotArt page with a header carries exactly the ONE standard
       header and footer (plotart_shell.std_header / std_footer, applied by plotart-standard-chrome.py): logo (home) ·
-      Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; the five-column footer.
+      Contemporary · Spaces · Being · Art for Hire (Host Art retired 3 Dec 2026), the PlotNua link and Artist login; the five-column footer.
       No page carries pills, a Galleries menu, gallery tabs or a second navigation band.
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
+  L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
+      form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
+      hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
 """
 import html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
@@ -195,6 +198,15 @@ if SERVICES_ON:
                                                   # N.I. Couriers logo, 25 Nov 2026 (ORG-NICOURIERS / IPO-NICOURIERS-20261125)
                                                   "nicouriers-logo.png")}
     PAGES.append(SERVICES_PAGE)
+# Original Art. For Everyone. (founder brief 3 Dec 2026): the campaign teaser page, its stylesheet and the approved master
+# poster's web derivatives (image-provenance-records.json) exist ONLY while the launch switch oafe_page is on, and the one
+# discreet navigation link with them. Off: no teaser file may exist and no page may link to it (L1, L2). Checked by L26.
+OAFE_ON = launch.get("oafe_page") is True
+OAFE_PAGE = "original-art-for-everyone/index.html"
+OAFE_IMAGES = {"assets/campaign/original-art-for-everyone" + f for f in (".png", "-720.webp", "-1086.webp")}
+if OAFE_ON:
+    ALLOWED |= {OAFE_PAGE, "assets/oafe.css"} | OAFE_IMAGES
+    PAGES.append(OAFE_PAGE)
 # No prices on the Services page (Hang-It asked for its pricing to be removed, 19 Nov 2026): the ordinary L3 rule applies.
 ALLOWED |= {"assets/fonts/" + f for f in os.listdir(os.path.join(SITE, "plotart", "assets", "fonts"))} if os.path.isdir(os.path.join(SITE, "plotart", "assets", "fonts")) else set()   # self-hosted fonts (founder approval 27 Nov 2026)
 ALLOWED |= {"assets/plotart-refine.css", "assets/plotart-refine.js"}   # Refine on All Artworks (founder approval 21 Nov 2026)
@@ -662,12 +674,12 @@ if os.path.exists(smp):
 # straight after Discover PlotArt and be exactly the shell's (checked below, with its current link).
 # Mobile Gallery is its own pill again, straight after the Galleries menu and before Living Gallery and Art for Hire, the order
 # of the homepage's Beyond the Gallery tiles (founder decisions, 25 Nov 2026).
-NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "Host Art", "PlotNua ↗"]   # Host Art: the Living Gallery page (founder brief 28 Nov 2026)
+NAV_WANT = ["Discover PlotArt", "Mobile Gallery", "PlotNua ↗"]   # Host Art retired from navigation (founder, 3 Dec 2026)
 if HIRE_ON:
     NAV_WANT.insert(3, "Art for Hire")                                                    # the fourth gallery tab (3B-6)
 if SERVICES_ON:
     NAV_WANT.insert(len(NAV_WANT) - 1, "Services")                                        # Art Services & Providers (19 Nov 2026)
-NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": "Host Art", "founding-25.html": None, "invitation.html": None, "about.html": None,
+NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": None, "founding-25.html": None, "invitation.html": None, "about.html": None,
                "mobile-gallery/index.html": "Mobile Gallery", "mobile-gallery/gallery.html": "Mobile Gallery", "spaces/index.html": None, "being/index.html": None}
 # the page each Galleries menu link is current on (the menu itself is then marked as the current section)
 DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being"}
@@ -676,7 +688,8 @@ NAV_CURRENT.update({"join.html": None, "curatorial-policy.html": None})
 NAV_CURRENT[HIRE_PAGE] = "Art for Hire"
 NAV_CURRENT[SERVICES_PAGE] = "Services"
 # Design standard (founder approval 29 Nov 2026): every page carries the ONE standard header (plotart_shell.std_header):
-# logo (home) · Contemporary · Spaces · Being · Host Art · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
+# logo (home) · Contemporary · Spaces · Being · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
+# (Host Art retired from navigation and footer, founder 3 Dec 2026 17:43.)
 for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
     p = os.path.join(PA, name)
     if os.path.exists(p):
@@ -690,7 +703,7 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
             need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
-        need(_labels == ["Contemporary", "Spaces", "Being", "Host Art"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        need(_labels == ["Contemporary", "Spaces", "Being"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
         hv = visible_text(head.group(0)) if head else ""
         need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
              "L11 %s header offers a destination that belongs in the footer" % name)
@@ -871,7 +884,7 @@ for _d, _, _fs in os.walk(PA):
     for _f in _fs:
         if _f.endswith(".html"):
             _t = open(os.path.join(_d, _f), encoding="utf-8").read()
-            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label instead of the Host Art terms" % os.path.relpath(os.path.join(_d, _f), PA))
+            need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label or a retired Host Art navigation or footer link" % os.path.relpath(os.path.join(_d, _f), PA))
 # Art for Hire and Host Art on the homepage (design standard, founder approval 29 Nov 2026): one compact band after the
 # galleries, one sentence each, linking only to their own pages, keeping the approved distinction (Host Art is exposure,
 # discovery and sales; Art for Hire is the customer's own premises for an agreed rental period) and promising nothing.
@@ -880,9 +893,9 @@ need("pa-beyond" not in home and "Beyond the Gallery" not in visible_text(home) 
 _hsv = re.search(r'<!-- pa-home-services:begin.*?-->(.*?)<!-- pa-home-services:end -->', home, re.S)
 _hsvv = re.sub(r"\s+", " ", visible_text(_hsv.group(1))) if _hsv else ""
 need(_hsv is not None and home.index("<!-- pa-galleries:end -->") < home.index("<!-- pa-home-services:begin")
-     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else []) + ["living-gallery.html"]
-     and "for an agreed rental period" in _hsvv and "seen, discovered and sold" in _hsvv,
-     "L21 the homepage must carry the Art for Hire and Host Art band after the galleries, each linking only to its own page")
+     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else [])
+     and (not HIRE_ON or "for an agreed rental period" in _hsvv) and "living-gallery" not in _hsv.group(1) and "Host Art" not in _hsvv,
+     "L21 the homepage must carry the Art for Hire band after the galleries, linking only to its own page, and no Host Art promotion (retired 3 Dec 2026)")
 need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirmed|no homes", _hsvv, re.I),
      "L21 the homepage Art for Hire and Host Art band promises availability, a booking or free art")
 _hv = re.sub(r"\s+", " ", visible_text(home))
@@ -1345,9 +1358,33 @@ for _old, _new in sorted(RETIRED.items()):
 for _f in sorted(f for f in ARTIST_FILES if f.endswith("/gallery.json")):
     need(json.load(open(os.path.join(PA, _f), encoding="utf-8"))["artist"]["slug"] not in RETIRED, "L25 %s uses a retired address" % _f)
 
+# L26 · Original Art. For Everyone. (founder brief 3 Dec 2026): a teaser only. No form, entry mechanism, prize value, date,
+# sponsor, campaign artwork, PDF or funding claim; partnership conversations by email to the existing business address only;
+# the master poster shown whole (the byte-identical master as fallback, its WebP derivatives as sources) with its AI label.
+if OAFE_ON:
+    _op = open(os.path.join(PA, OAFE_PAGE), encoding="utf-8").read()
+    _ob = _op[_op.find('<main'):_op.find('</main>')] if '<main' in _op else _op
+    _ot = visible_text(_ob)
+    need("<form" not in _op.lower() and "<input" not in _op.lower(), "L26 the teaser page carries a form or input")
+    need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|sponsor|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
+         "L26 the teaser page mentions an entry mechanism, prize, date, sponsor or funding")
+    need(not re.search(r'href="[^"]*\.pdf', _op, re.I), "L26 the teaser page links a PDF")
+    _mails = re.findall(r'href="mailto:([^"?]+)', _ob)
+    need(_mails == ["hello@plotnua.ie"], "L26 the teaser page must offer exactly one partnership email, to hello@plotnua.ie (found %s)" % _mails)
+    need(all(x in _ot for x in ("We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists.",
+                                "A new initiative from PlotArt.", "More to come.", "Be part of something new.",
+                                "We welcome conversations with individuals, brands and organisations who share our ambition.", "Partner with us")),
+         "L26 the teaser page's approved wording has changed")
+    _imgs = re.findall(r'(?:src|srcset)="([^"]+)"', _ob)
+    need(sorted({u.split()[0] for x in _imgs for u in x.split(",")}) == ["../assets/campaign/original-art-for-everyone-1086.webp", "../assets/campaign/original-art-for-everyone-720.webp", "../assets/campaign/original-art-for-everyone.png"],
+         "L26 the teaser page shows an image other than the approved poster (%s)" % _imgs)
+    # PN-FDR-2026-12-03-OAFE-POSTER-CAPTION: no visible caption for this campaign graphic only; its alt text discloses it
+    need(all("AI-generated campaign graphic" in a for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', _ob)) and "<img" in _ob,
+         "L26 the poster's alt text must disclose the AI generation (PN-FDR-2026-12-03-OAFE-POSTER-CAPTION)")
+    need(re.search(r'<h1\b', _ob) is not None, "L26 the teaser page has no heading")
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L25 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L26 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))

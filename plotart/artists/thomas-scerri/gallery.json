@@ -1,0 +1,211 @@
+{
+ "artist": {
+  "bio": "Thomas Scerri (b.1990) is a Maltese visual artist based in Cork. He studied Digital Arts at the University of Malta where he obtained a BA and an MFA. He has developed a practice that often combines painting and sculpture, with metal featuring prominently in his sculptural work.\n\nHis primary focus lies in exploring the intricate interplay between the man-made and the natural. The relationship between human intervention and the surroundings is a recurring theme in his artistic practice that aims to encourage the audience to contemplate the potential consequences of unsustainable human intervention. \n\nScerri’s practice is also motivated by a search for meaning and tranquility within an increasingly fast-paced, technologically driven world. Materiality also plays a vital role in his work, informed by a sculptural sensibility in which texture and tactility are central elements. Processes of layering - through the addition and subtraction of material - serve as a means of engaging with the passage of time. The work frequently commences with mundane urban subjects that are distilled to their bare essence.",
+  "county": "Cork",
+  "display_name": "Thomas Scerri",
+  "founding": false,
+  "instagram": "thomscer",
+  "medium": "mixed_media",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "A portrait photo of the artist",
+   "aspect": 0.66333,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      398,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    2985,
+    4500
+   ],
+   "role": "portrait"
+  },
+  "practice": "Visual Artist",
+  "slug": "thomas-scerri",
+  "statement": null,
+  "website": "https://www.thomscer.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "3c582c24cdccc4e0",
+   "source_sha256": "fc49d510a8df5c0dce40dd76987ec7cb073e88b8b660a0c437a8842f38d8f85f",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "3179797979797923",
+   "source_sha256": "5b2bdb080b423c5112fe7c8042e2eed8fe96bc4ce2d3c35024bce39de5ed18b4",
+   "stem": "is-it-homesickness-or-is-it-1"
+  },
+  {
+   "dhash": "1f3ff0f8f8f87d1f",
+   "source_sha256": "f2f5c0ba3b5f30be9c002458d3b0550306f70805a0b1d1c42a45ff8ed199cd49",
+   "stem": "is-it-homesickness-or-is-it-2"
+  },
+  {
+   "dhash": "3f3f7c74647c370f",
+   "source_sha256": "d08013aa5a6a3de939f70a8c3b64eae46a7a81bc9db0d6b3f9d0631d112831dc",
+   "stem": "untitled-sketch-on-paper-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-04T11:04:49.751Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-04T11:04:49.751Z",
+  "licence_accepted_at": "2026-12-03T08:13:20.051Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-a19hjnhp7p2",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "This piece is part of an ongoing series entitled “My dream was to buy a terraced house in a street of terraced houses” which explores the dualities of nostalgia and homesickness while navigating in a new country. As the name implies, this piece directly questions the blurred distinction between these two emotions.",
+   "h_cm": 40,
+   "id": "wrfmdk9owwx",
+   "images": [
+    {
+     "alt": "Pink and blue semi-abstract painting on panel",
+     "aspect": 1.49987,
+     "derivatives": [
+      {
+       "file": "is-it-homesickness-or-is-it-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        400
+       ]
+      },
+      {
+       "file": "is-it-homesickness-or-is-it-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        800
+       ]
+      },
+      {
+       "file": "is-it-homesickness-or-is-it-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1333
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5878,
+      3919
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed pink and blue semi abstract painting on panel",
+     "aspect": 0.66672,
+     "derivatives": [
+      {
+       "file": "is-it-homesickness-or-is-it-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        400,
+        600
+       ]
+      },
+      {
+       "file": "is-it-homesickness-or-is-it-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1333,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3927,
+      5890
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on panel",
+   "price_eur": 690,
+   "price_on_request": false,
+   "slug": "is-it-homesickness-or-is-it",
+   "title": "Is it homesickness or is it nostalgia?",
+   "w_cm": 30,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": null,
+   "h_cm": 30,
+   "id": "w2bimuzortc",
+   "images": [
+    {
+     "alt": "Framed green and pink interior painting on paper",
+     "aspect": 0.66667,
+     "derivatives": [
+      {
+       "file": "untitled-sketch-on-paper-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        400,
+        600
+       ]
+      },
+      {
+       "file": "untitled-sketch-on-paper-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        800,
+        1200
+       ]
+      },
+      {
+       "file": "untitled-sketch-on-paper-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1333,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3334,
+      5001
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on paper",
+   "price_eur": 290,
+   "price_on_request": false,
+   "slug": "untitled-sketch-on-paper",
+   "title": "Untitled (Sketch on paper)",
+   "w_cm": 25,
+   "year": 2025
+  }
+ ]
+}

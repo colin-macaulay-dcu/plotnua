@@ -24,7 +24,8 @@ HOME_GX = re.compile(re.escape(HOME_GX_BEGIN) + r".*?" + re.escape(HOME_GX_END),
 # central to my practice"), Lena Fawaz ("emerging abstract artist"), Naomi Taitz Duffy ("abstract painter ... geometric
 # abstraction"), Nessa McCormack ("I am an abstract painter") and Olivia Jones ("hard-edge geometric abstraction").
 # Artists who describe a mix (abstraction and representation, abstraction and pop art, abstract painting and
-# photography) are left out.
+# photography) are left out. Kevin Sharkey's published biography describes both abstract works and figurative paintings,
+# so he remains a mixed-practice artist here; his individually identified abstract works are recorded in ABSTRACT_WORKS.
 ABSTRACT_ARTISTS = frozenset({"leah-hewson", "anna-marie-savage", "carmel-marrinan", "clare-o-connor", "fintan-whelan", "karen-ebbs",
                               "lena-fawaz", "naomi-taitz-duffy", "nessa-mccormack", "olivia-jones"})
 # Growth round 2 (27 Nov 2026): the abstract page lists EVERY available abstract work (is_abstract below), no longer a
@@ -115,6 +116,8 @@ ABSTRACT_WORKS = frozenset({
     "w017upqj4w2",  # Sarah Fitzgibbon: Boxed in (alt: "Green and Purple abstract halftone screen print")
     "wlxhll1c2g2",  # Sarah Fitzgibbon: Chromatic Construction II (alt: "Green and pink abstract halftone screen print")
     "wdnw495vv27",  # Ciaran McCoy (PIGSY): One Two Three (iii) (alt: "Large portrait abstract painting with five red circular forms")
+    "w63ypuwjmtn",  # Kevin Sharkey: Black Magic (alt: "Abstract painting: looping white poured lines ...")
+    "w88bqkks83j",  # Kevin Sharkey: Twilight (alt: "Abstract painting: a sweeping red and yellow form ...")
 })
 
 

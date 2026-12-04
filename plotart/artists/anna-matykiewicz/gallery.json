@@ -1,0 +1,272 @@
+{
+ "artist": {
+  "bio": "I am a Polish-born visual artist based in County Wicklow, Ireland, having moved to Ireland in 2004. During my first year here, I travelled between Poland and Ireland to complete my studies, graduating in 2005 with a BA in Visual Communication from Schola Posnaniensis in Poznań. For several years, I balanced working in the corporate world with developing my artistic practice. In 2012, I made the decision to dedicate myself fully to painting, establishing a full-time studio practice.\n\nMy paintings often begin with something quite ordinary – a face, a scene from a film, a passing gesture or an image that stays with me without an obvious reason. I am drawn to acrylic and ink for their immediacy and fast-drying qualities, which allow me to work spontaneously, build layers and respond to unexpected marks without overthinking. As a painting develops, my original idea often changes. I enjoy the freedom to obscure, reveal or completely transform what is already there. This unpredictability is what keeps painting exciting for me.\n\nOver the years, my work has evolved from more defined portraiture towards a freer and more intuitive approach to painting. I enjoy questioning how much of a figure needs to remain visible for its presence to be felt. Sometimes this leads to quiet, atmospheric paintings; at other times, to bold colours, expressive gestures and fragmented forms.\n\nI am interested in psychology, symbolism, mythology and the ways in which we experience and interpret the world around us. Rather than committing to a particular style, I want to remain open to change, experimentation and the possibility of surprising myself. I see my artistic practice as something that evolves alongside my own experiences, interests and perceptions.\n\nMy work has been exhibited in Ireland and internationally, including solo exhibitions in Dublin and the UK, and presentations at The Other Art Fair in London and Bristol. My paintings are held in private collections internationally and form part of the permanent collection of the Copelouzos Family Art Museum in Athens, Greece. In 2021, my artistic practice was featured in the TG4 documentary series Samhlú – Croí Cruthaitheach. I am a professional member of Visual Artists Ireland.",
+  "county": "Wicklow",
+  "display_name": "Anna Matykiewicz",
+  "founding": false,
+  "instagram": "annamatart",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "The artist in her studio",
+   "aspect": 0.87326,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      524,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    4823,
+    5523
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "anna-matykiewicz",
+  "statement": "Anna Matykiewicz is an internationally collected visual artist based in Ireland. Combining spontaneity with intuitive mark-making, she uses acrylic and ink to transform faces and figures into layered, expressive compositions. Her paintings explore the complexities of human presence, particularly the female experience, where vulnerability, strength and uncertainty coexist.",
+  "website": "https://annamatart.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "133933b19498980e",
+   "source_sha256": "1dec7091d4636584b841018b2d13f1e939e7cf021d972cb56a71f4dbfacff23c",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "6c3cf1e1393a38f1",
+   "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
+   "stem": "emergence-1"
+  },
+  {
+   "dhash": "343c71633a3a30f8",
+   "source_sha256": "f7a711e58cf98a8bd11adad995c1f4915dc35b240ab1c72354458687ac4b1a4e",
+   "stem": "emergence-2"
+  },
+  {
+   "dhash": "b6b9e0b3d9e1f122",
+   "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
+   "stem": "nocturnal-body-xii-1"
+  },
+  {
+   "dhash": "3b39042470242444",
+   "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
+   "stem": "between-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-02T17:08:48.251Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-02T17:08:48.251Z",
+  "licence_accepted_at": "2026-12-02T13:35:20.967Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-amu23pod8tt",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1,
+   "description": "A figure moves between presence and disappearance, emerging from a pale, atmospheric space. Warm flesh tones dissolve into washes of light, while the dark green-black arm introduces a sense of shadow and transformation. The work explores the body as something fluid and uncertain—simultaneously material, suspended and becoming.\nPresence without resolution.",
+   "h_cm": 90,
+   "id": "wyb8b0z1nuv",
+   "images": [
+    {
+     "alt": "Semi abstract, figurative painting",
+     "aspect": 0.78414,
+     "derivatives": [
+      {
+       "file": "emergence-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        470,
+        600
+       ]
+      },
+      {
+       "file": "emergence-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        941,
+        1200
+       ]
+      },
+      {
+       "file": "emergence-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1568,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4846,
+      6180
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Artwork in Studio",
+     "aspect": 0.72418,
+     "derivatives": [
+      {
+       "file": "emergence-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        435,
+        600
+       ]
+      },
+      {
+       "file": "emergence-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1448,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3337,
+      4608
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Ink on Canvas",
+   "price_eur": 1650,
+   "price_on_request": false,
+   "slug": "emergence",
+   "title": "Emergence",
+   "w_cm": 70,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 1,
+   "description": "A quieter and more fragile work in the series, Nocturnal Body XII allows the figure to remain partially unresolved. Delicate lines, washes and dripping paint create a sense of vulnerability, as though the body is slowly emerging from — or dissolving into — the surface.",
+   "h_cm": 90,
+   "id": "wp7t9o7501p",
+   "images": [
+    {
+     "alt": "Semi abstract, figurative painting",
+     "aspect": 0.76943,
+     "derivatives": [
+      {
+       "file": "nocturnal-body-xii-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        462,
+        600
+       ]
+      },
+      {
+       "file": "nocturnal-body-xii-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        923,
+        1200
+       ]
+      },
+      {
+       "file": "nocturnal-body-xii-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1539,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4465,
+      5803
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Ink on Canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "nocturnal-body-xii",
+   "title": "Nocturnal Body XII",
+   "w_cm": 70,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 1,
+   "description": "This painting revisits an image from an earlier period of the artist’s practice, transforming a familiar face through a new language of layering, erasure and abstraction. Rather than recreating the past, the work allows it to return altered — as memory, fragment and trace.\nPresence without resolution.",
+   "h_cm": 80,
+   "id": "ws2sn2isgo4",
+   "images": [
+    {
+     "alt": "Semi abstract, portrait painting",
+     "aspect": 0.74593,
+     "derivatives": [
+      {
+       "file": "between-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        448,
+        600
+       ]
+      },
+      {
+       "file": "between-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        895,
+        1200
+       ]
+      },
+      {
+       "file": "between-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1492,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2980,
+      3995
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Ink on Canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "between",
+   "title": "Between",
+   "w_cm": 60,
+   "year": 2026
+  }
+ ]
+}

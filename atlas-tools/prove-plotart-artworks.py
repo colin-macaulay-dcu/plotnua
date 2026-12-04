@@ -348,8 +348,8 @@ def newcomer(slug, accepted, approved, first=None):
     return n
 
 
-pk = packages + [newcomer("test-new-b", "2026-12-02T00:00:00Z", "2026-12-03T00:00:00Z"),
-                 newcomer("test-new-a", "2026-12-01T00:00:00Z", "2026-12-04T00:00:00Z")]
+pk = packages + [newcomer("test-new-b", "2098-12-02T00:00:00Z", "2098-12-03T00:00:00Z"),
+                 newcomer("test-new-a", "2098-12-01T00:00:00Z", "2098-12-04T00:00:00Z")]
 for p in COLLS:
     seen = first_seen(order_of(pk, p))
     recorded = [a for a in seen if not a.startswith("test-new-")]
@@ -364,9 +364,9 @@ for p in COLLS:
 # from the order they were first approved. They follow the recorded artists in FIRST-APPROVAL order, and nothing routine
 # moves them: a licence re-acceptance, a republish (new approval date) or an edited name (independent fixture, not read
 # from the code).
-pkn = packages + [newcomer("test-zed", "2026-12-01T09:00:00Z", "2026-12-01T10:00:00.000Z", first="2026-12-01T10:00:00.000Z"),
-                  newcomer("test-amy", "2026-12-02T09:00:00Z", "2026-12-02T10:00:00.000Z", first="2026-12-02T10:00:00.000Z"),
-                  newcomer("test-mid", "2026-12-03T09:00:00Z", "2026-12-03T10:00:00.000Z", first="2026-12-03T10:00:00.000Z")]
+pkn = packages + [newcomer("test-zed", "2098-12-01T09:00:00Z", "2098-12-01T10:00:00.000Z", first="2098-12-01T10:00:00.000Z"),
+                  newcomer("test-amy", "2098-12-02T09:00:00Z", "2098-12-02T10:00:00.000Z", first="2098-12-02T10:00:00.000Z"),
+                  newcomer("test-mid", "2098-12-03T09:00:00Z", "2098-12-03T10:00:00.000Z", first="2098-12-03T10:00:00.000Z")]
 WANT_NEW = ["test-zed", "test-amy", "test-mid"]
 for p in COLLS:
     base_n = order_of(pkn, p)

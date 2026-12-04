@@ -39,6 +39,11 @@
           "host": "cdn.shopify.com",
           "path_prefix": "/s/files/1/0601/8967/1489/",
           "why": "Powersheds' own Shopify store namespace; the store id is part of the prefix, so the scope is their files and nobody else's."
+        },
+        {
+          "host": "cdn.sanity.io",
+          "path_prefix": "/images/h2jacbbf/production_intl/",
+          "why": "Powersheds' own Sanity project (h2jacbbf), which serves the image library of powersheds.com, including the customer gallery on its Apex Log Cabin page (read 2 December 2026). The project id is part of the prefix, so the scope is their files and nobody else's. Only the four files listed in apex_log_cabin_customer_photos are cleared on this host."
         }
       ],
       "evidence": "Granted in writing by Power Sheds, BY EMAIL, recorded in Atlas 28 September 2026 as Image Permission Outreach IPO-POWERSHEDS-0001 (reczCyWXPWvoA27GX), Permission Method 'Reply by Email', Permission Outcome 'Granted with Conditions — Founder Confirmed'. The email thread is the evidence; it is held privately (evidence reference PN-EVID-RIGHTS-ORG-000065-20260928).",
@@ -50,7 +55,54 @@
       "note": "ORGANISATION ID CORRECTED BEFORE PUSH. This record was first written with ORG-000194, which is Nua Modular (recuvqPv7XW0b0PFJ), not Power Sheds. The Airtable record id recZyvRt8pDg5spUU was always correct and is what the gate keys on, so nothing was ever mis-authorised -- but a publication-rights record carrying another organisation's code is not something to leave standing. Verified against the live Organisations table: recZyvRt8pDg5spUU is Powersheds, ORG-000065.\n\nNOT A ONE-CLICK GRANT, and must never be represented as one. No PERM-W-2.0 wording was shown to Powersheds and no decision token was ever issued to them; this row belongs to the reply-by-email arm. Scope is exactly as evidenced and no wider: selected imagery from the Powersheds website, used when featuring Powersheds on PlotNua, carrying the credit 'Image: Powersheds'. Exercised on one page only, powersheds-preview.html, which is noindex and unlisted. The gate refuses the image if that credit ever disappears from the page. REMOVAL: delete image_url in supplier-outreach/powersheds/powersheds-manifest.json and rebuild -- the builder renders no image without one -- then regenerate this manifest.\n\nSUPPLIER NAME CORRECTED 2026-10-08. Powersheds replied by email approving the feature as shown and asking that 'Power Sheds' be written 'Powersheds' (wording held privately, PN-EVID-RIGHTS-ORG-000065-20261008). That email is two things: the supplier's approval of the feature as shown, and an explicit correction of its own company name. It is NOT a new or wider grant — the grant is still exactly IPO-POWERSHEDS-0001 of 28 September 2026 and its scope is unchanged. Under founder decision of 2026-10-08 the required credit moved from 'Image: Power Sheds' to 'Image: Powersheds', and the credit, this record, the generated manifest, powersheds-preview.html and the recommendation universe were changed in ONE atomic pass, because the gate refuses any image whose required credit is absent from the page and they cannot be allowed to drift apart. The ORGANISATION ID note above is preserved verbatim. The evidence sentence was neutralised on 10 Nov 2026 (M8C) so that no correspondence is published; the wording in force at the time is held privately. Corroboration already held: the registered entity is 'Powersheds Limited, UK company number 11790351'.",
       "atlas_permission_record": "reczCyWXPWvoA27GX",
       "atlas_permission_ref": "IPO-POWERSHEDS-0001",
-      "permission_date": "2026-09-28"
+      "permission_date": "2026-09-28",
+      "apex_log_cabin_customer_photos": {
+        "confirmed_on": "2026-12-02",
+        "evidence": "Cleared in writing by Powersheds by email on 2 December 2026, in reply to a request naming these four exact files: all four may be used on the PlotNua website and Instagram, credited to Powersheds. The correspondence is held privately (evidence reference PN-EVID-RIGHTS-ORG-000065-20261202).",
+        "product_code": "PROD-000382",
+        "product_record": "recrmlUXvX9TbgTj7",
+        "source_page": "https://www.powersheds.com/products/apex-log-cabin",
+        "scope": [
+          "plotnua.ie publication",
+          "Instagram"
+        ],
+        "photo_credit": "Photo: Powersheds",
+        "conditions": [
+          "Credit Powersheds on every use.",
+          "Powersheds may request removal or change of any image at any time, and PlotNua complies (the conditions of the main grant apply)."
+        ],
+        "files": [
+          {
+            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
+            "sha256": "29246611710438ad87bb6cfeb0504fa03eccbbbad6c475e10c629ac50844282d",
+            "width": 2048,
+            "height": 1536,
+            "kind": "Photograph"
+          },
+          {
+            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/d3e4db61f05e95738e09a72a2c7fdab437d12ac9-2048x1536.jpg",
+            "sha256": "7fa3d67b7811d18d62a5b9045f9e6c96b042eefb0c6a858630f918baa26f7a12",
+            "width": 2048,
+            "height": 1536,
+            "kind": "Photograph"
+          },
+          {
+            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/fdc415365b1f2937af1009496bb793abd08a4c2a-1920x1440.jpg",
+            "sha256": "d34f83c43c1ed8115200e846041982a6783619d01e2ea6180aae014e41e74103",
+            "width": 1920,
+            "height": 1440,
+            "kind": "Photograph"
+          },
+          {
+            "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/e5fcda0491ff86382565373aa60966c0a708d63b-1440x1920.jpg",
+            "sha256": "1ce46a256ee26781bc6d769594c7ecfea80891148501d4168e6fa981efee8171",
+            "width": 1440,
+            "height": 1920,
+            "kind": "Photograph"
+          }
+        ],
+        "note": "Customer photographs from the 'Made by us, shared by you' gallery on the Powersheds Apex Log Cabin page. They show customers' Apex Log Cabins, not necessarily the 16x12 size, so no surface may describe them as a particular size. sha256 values are of the files as served on 2 December 2026. Served unmodified from Powersheds' own Sanity project; never rehosted. No Atlas Asset record exists for them yet: they reach the garden-room universe through the hand list in .github/scripts/apply_authorised_imagery.py."
+      }
     },
     {
       "organisation_record": "recyfWvDVODL06P8l",
@@ -232,6 +284,83 @@
       "organisation_record": "recjNpnrIr2KT5BWh",
       "organisation_code": "ORG-000153",
       "organisation_name": "BIOBUILDS",
+      "wanderlust_supplied_media": {
+        "confirmed_on": "2026-12-02",
+        "evidence": "Supplier delivery and image conditions supplied by BIOBUILDS. PlotNua founder confirmed website clearance for all eleven named files on 2 December 2026.",
+        "product_code": "PROD-000523",
+        "scope": [
+          "plotnua.ie publication",
+          "Instagram carousel"
+        ],
+        "photo_credit": "Photo: BIOBUILDS",
+        "credit_url": "https://www.biobuilds.com/ie",
+        "photo_edits_allowed": [
+          "resize",
+          "crop"
+        ],
+        "conditions": [
+          "Keep the subject unchanged",
+          "Do not add a logo",
+          "Use the one-bedroom plan shown in the Irish configurator"
+        ],
+        "files": [
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-01.jpg",
+            "sha256": "2e32e32799a02122abf6fc3731556e79710ae10bcbf5f7dfb9264c1c5c5e0739",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-02.jpg",
+            "sha256": "4f944f20f2182819bf79730c633f8448daca896d5a11504e2755cf68b5503760",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-03.jpg",
+            "sha256": "1ba2cff0b0af6cc6ba35eef19bd800ebff30415823f7e22e9e7673ac21082680",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-04.jpg",
+            "sha256": "ffdfe0f23f6c9400b80c7f5ff34f226f3e12ab9331c11413538e3ac457cb1132",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-05.jpg",
+            "sha256": "50e34c52d2edcc94c100f086f782922f1985fb6439c031007c1a6b41f0fb36e0",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-exterior-06.jpg",
+            "sha256": "bce223ee2594cc0906faf8e08daf200e0801a6dbbfbc019322f8181116d6e76b",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-07.jpg",
+            "sha256": "9336ce325c1884c063c929adb015f1081d9db424e68585637ec97505a232f519",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-08.jpg",
+            "sha256": "17d7209ddcc227d541bdaa6529ff59f6a73c1909aed185907361aa5a859db677",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-09.jpg",
+            "sha256": "6022810299b0f96e7a97992e92ade101763146e1fb3648ea7fea5b2cb22f8fdf",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-interior-10.jpg",
+            "sha256": "c0a3f4a613be57a446489a5e327d74bcf88200f663697a1af0564dc0b629312d",
+            "kind": "Photograph"
+          },
+          {
+            "filename": "BIOBUILDS-Wanderlust-48-plan-1-bedroom.png",
+            "sha256": "f4745d1fe364ec5a13a29fb6ff9fdbe47635a77d8b9db7a3c09a22c3595162b6",
+            "kind": "One-bedroom floor plan"
+          }
+        ]
+      },
       "permission_outcome": "Granted with Conditions — Founder Confirmed",
       "permitted_domain": "biobuilds.com",
       "required_credit": "© BIOBUILDS",
@@ -1615,6 +1744,40 @@
       },
       "public_visibility": "PUBLISHABLE",
       "hold_reason": null
+    },
+    {
+      "organisation_record": "rec3KQosPunuWzPJE",
+      "organisation_code": "ORG-AROMABUFF",
+      "organisation_name": "AromaBuff",
+      "permission_outcome": "Granted — Founder Confirmed",
+      "permitted_domain": "aromabuff.com",
+      "required_credit": "AromaBuff",
+      "evidence": "PN-EVID-RIGHTS-ORG-AROMABUFF-20261203.",
+      "conditions": [
+        "Website feature only, limited to the three supplied photographs declared in image-provenance-records.json."
+      ],
+      "atlas_permission_record": "rec0iVPTF7PIZ0PUg",
+      "atlas_permission_ref": "IPO-AROMABUFF-20261203",
+      "permission_date": "2026-12-03",
+      "permission": {
+        "state": "GRANTED",
+        "ref": "IPO-AROMABUFF-20261203",
+        "record": "rec0iVPTF7PIZ0PUg",
+        "date": "2026-12-03",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit"
+        ],
+        "pre_live_review_requested": false
+      },
+      "public_visibility": "PUBLISHABLE",
+      "listing_review": {
+        "state": "NOT_REQUIRED"
+      }
     }
   ]
 }

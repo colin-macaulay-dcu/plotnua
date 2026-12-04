@@ -15,6 +15,7 @@ import * as S from './stripe.js';
 import { PAYMENT_TERMS } from './payment-terms.js';
 
 import { Bad } from './lib.js';
+import * as AML from './aml.js';
 import { send } from './mailer.js';
 import * as B from './basket.js';
 import { basketDoc } from './basket-terms.js';
@@ -868,6 +869,9 @@ export async function issueQuote(env, founder, id, b = {}) {
   if (b.linked_check_confirmed !== true) throw new Bad('Confirm that, as far as you know, this purchase is not linked to other purchases by this buyer or anyone acting with them (other email addresses, household, business, agents, staged payments)', 400);
   const t = now();
   const { artist, e, money } = await priced(env, o, t);
+  // AML transaction gate (src/aml.js): the quoted total with delivery, plus apparently linked transactions on any channel
+  await AML.gate(env, { source: 'online_quote', source_ref: o.id, artist_ids: [o.artist_id], artwork_cents: money.artwork_cents,
+    delivery_cents: money.delivery_cents, buyer: { email: o.buyer_email } });
   if (e.bp !== o.commission_bp || money.commission_cents !== o.commission_cents) {
     await move(env, o, 'draft', 'system', 'commission_changed', { artist_approved_version: null, artist_approved_at: null, artist_confirmations: null, commission_bp: null,
       commission_cents: null, commission_basis: null, entitlement: null, quote_version: o.quote_version + 1 }, { was: o.commission_bp, now: e.bp });
@@ -962,6 +966,7 @@ export async function startCheckout(env, token, b) {
   if (!(o.commission_bp > 0)) throw new Bad('The seller cannot take payments through PlotArt for this order. Please contact hello@plotnua.ie.', 409);
   await workAvailable(env, o.artist_id, o.artwork_id).catch(() => { throw new Bad('Sorry, this artwork is no longer available.', 409); });
   if (!(await linkedCheck(env, o)).ok) throw new Bad('This purchase cannot be completed through the pilot. Please contact hello@plotnua.ie.', 409);
+  await AML.recheck(env, 'online_quote', o.id);   // before money moves: concurrent or split purchases, fail closed
   // an open session for this quote version that still has time left is reused (a double click opens the same checkout)
   const open = await one(env, "SELECT * FROM checkout_sessions WHERE order_id = ? AND status = 'open'", o.id);
   if (open && open.quote_version === o.quote_version && addMin(t, 5) < open.expires_at) return { url: open.url, reused: true };

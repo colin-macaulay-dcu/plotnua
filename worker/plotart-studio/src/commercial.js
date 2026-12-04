@@ -11,6 +11,7 @@
      3. websiteEnquiry(): the Art for Hire "Request a selection" form (Phase 2, switched off until approved).
    Business rental amounts follow PA-BHR-2026-11 v1.1: 4% of the work's price per month, 3% to the artist and 1% to
    PlotArt, rounded to the cent exactly as the website table. General hire (PA-AFH) and introducer shares are not modelled. */
+import * as AML from './aml.js';
 import { Bad, now, rid, privateHint } from './lib.js';
 import * as T from './test-artists.js';
 
@@ -190,6 +191,15 @@ export async function addDocument(env, actor, id, b) {
   try {
     const placement = b.placement_id ? await one(env, 'SELECT id FROM commercial_placements WHERE id = ? AND lead_id = ?', String(b.placement_id), l.id) : null;
     if (b.placement_id && !placement) throw new Bad('That placement isn’t part of this lead');
+    // AML gate (src/aml.js): a sale invoice (no rental placement) enters the ledger; at EUR 10,000 or more, alone or with
+    // apparently linked transactions, it cannot be recorded until the Compliance Desk has cleared the case. Rental
+    // invoices are not gated: their treatment is an open question with the AMLCU.
+    if (kind === 'invoice' && !placement && b.amount !== undefined && b.amount !== null && b.amount !== '') {
+      const amount = cents(b.amount, 'Amount') || 0, vat = cents(b.vat, 'VAT') || 0;
+      const r = await AML.assess(env, { source: 'commercial_invoice', source_ref: `invoice:${number}`, state: 'pending', artwork_cents: amount, other_cents: vat,
+        buyer: { name: l.business || l.contact_name, email: l.contact_email, phone: l.contact_phone, town: l.location } });
+      if (!r.ok) throw new Bad(`This invoice reaches the EUR 10,000 anti-money-laundering threshold (with any linked transactions). It is held on the Compliance Desk as ${r.case.reference}; record it once the case is cleared.`, 409);
+    }
     await env.DB.prepare(`INSERT INTO commercial_documents (id, lead_id, kind, number, status, issued_on, period_from, period_to, placement_id, amount_cents, vat_cents, link, note, created_at, updated_at)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(did, l.id, kind, number, status, day(b.issued_on, 'Date'), day(b.period_from, 'Period start'), day(b.period_to, 'Period end'),
       placement ? placement.id : null, cents(b.amount, 'Amount'), cents(b.vat, 'VAT'), str(b.link, 500, 'Link'), str(b.note, 300, 'Note'), t, t).run();

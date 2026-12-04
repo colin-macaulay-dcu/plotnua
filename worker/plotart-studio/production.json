@@ -5,7 +5,9 @@
     "INSTANT_PUBLISH_DISPATCH": "true",
     "MAILER": "resend",
     "APPLICATION_REVIEW_PUBLIC_URL": "https://plotart-application-review.colin-a41.workers.dev",
-    "TEST_ARTIST_IDS": "ahnn1xynrsr"
+    "TEST_ARTIST_IDS": "ahnn1xynrsr",
+    "COMPLIANCE_NOTIFY_EMAIL": "colin@plotnua.ie",
+    "STUDIO_PUBLIC_URL": "https://plotart-studio.colin-a41.workers.dev"
   },
   "checkout_live": {
     "confirmation": "ENABLE LIVE PLOTART CHECKOUT",
