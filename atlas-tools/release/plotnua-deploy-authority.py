@@ -36,6 +36,7 @@ Exit 0 always for a decision; 2 for usage errors (treated as material by the wor
 """
 import fnmatch, json, os, re, subprocess, sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = "plotnua-release[bot]"
@@ -45,6 +46,10 @@ ATLAS = {"atlas-stats.json", "index.html"}
 SHA = re.compile(r"^[0-9a-f]{40}$")
 FOUNDER = os.environ.get("FOUNDER", "colin-macaulay-dcu")
 REPO = os.environ.get("GITHUB_REPOSITORY", "colin-macaulay-dcu/plotnua")
+# GitHub canonicalises pagination links to /repositories/<permanent id>/..., even when the first request used
+# /repos/<owner>/<name>/.... The Actions variable follows a transfer or rename; the default is this repository's
+# immutable GitHub id for offline proof and local use.
+REPO_ID = os.environ.get("GITHUB_REPOSITORY_ID", "1317728357")
 # What decides what plotnua.ie serves besides the published files themselves: always material when changed.
 # Deliberately broad: every Worker (worker/, including the shared site-common/serve.js the site imports), every release
 # and deploy tool (atlas-tools/release/), the build and its allowlist, Jekyll's config, dependencies and workflows.
@@ -121,10 +126,19 @@ def fetch_updates(live=None, head=None, since=None):
             return out
         if not nxt:
             return out   # the whole record (time_period=quarter) has been read
-        if not nxt.startswith(f"https://api.github.com/{ACTIVITY.split('?')[0]}?"):
+        url = urlparse(nxt)
+        query = parse_qs(url.query, keep_blank_values=True)
+        valid_activity_page = (url.scheme == "https" and url.netloc == "api.github.com"
+                               and url.path in {f"/repos/{REPO}/activity", f"/repositories/{REPO_ID}/activity"}
+                               and set(query) == {"ref", "per_page", "time_period", "after"}
+                               and query.get("ref") == ["refs/heads/main"]
+                               and query.get("per_page") == [str(ACTIVITY_PER_PAGE)]
+                               and query.get("time_period") == ["quarter"]
+                               and len(query.get("after", [])) == 1 and bool(query["after"][0]))
+        if not valid_activity_page:
             raise RuntimeError("the next page of main's activity record is not GitHub's record of this repository "
                                "(fail closed)")
-        path = nxt[len("https://api.github.com/"):]
+        path = url.path.lstrip("/") + "?" + url.query
     raise RuntimeError(f"main's activity record is longer than the hard cap of {ACTIVITY_MAX_PAGES} pages "
                        f"({ACTIVITY_MAX_PAGES * ACTIVITY_PER_PAGE} updates) before the live commit was reached: the "
                        f"window cannot be proven, so the change is treated as material (fail closed)")
