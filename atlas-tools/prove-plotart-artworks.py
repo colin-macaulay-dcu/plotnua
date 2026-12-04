@@ -97,7 +97,7 @@ for p, w in available:
     im = P.main_image(w)
     exp = [">%s</a></h3>" % html.escape(w["title"], quote=True), ">%s</a></p>" % html.escape(p["artist"]["display_name"], quote=True),
            '<p class="pa-coll-meta">%s<' % html.escape(w["medium"], quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
-           '<p class="pa-coll-price">%s</p>' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(im["alt"], quote=True)]
+           '<p class="pa-coll-price">%s</p>' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, im), quote=True)]   # C6: the artist's alt, composed when weak
     miss = [e for e in exp if e not in c]
     if miss:
         mism.append((w["slug"], miss))

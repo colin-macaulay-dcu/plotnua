@@ -90,8 +90,8 @@ COLLECTION
 <section class="pa-coll-more"><div class="pa-wrap">
 <h2>Before you choose.</h2>
 <p>Measure the wall you have in mind, read the medium and dimensions, and ask the artist about framing, delivery and the total price. Each artist’s gallery tells you more about their practice and the rest of their work. If nothing here suits the space, you can <a href="../commissions/" data-pa-track="artworks_commissions">commission a new work from an artist based or working in Ireland</a>.</p>
-<div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../choose-art-for-living-room.html">Choosing art for your living room →</a><a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Abstract &amp; contemporary art →</a><a class="pa-btn pa-btn--ghost" href="../large-artworks/">Large artworks, 100 cm or more →</a><a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-500/">Original art for smaller budgets →</a></div>
-<p class="pa-coll-browse">Browse by medium, size and occasion: <a href="../oil-paintings-ireland/">oil paintings</a>, <a href="../original-prints-ireland/">original prints</a>, <a href="../mixed-media-art-ireland/">mixed media and collage</a>, <a href="../small-artworks/">small artworks</a>, <a href="../figurative-art-ireland/">figurative art</a>, <a href="../coastal-art-ireland/">coastal art</a>, <a href="../art-for-offices/">art for offices</a>, <a href="../art-gifts-ireland/">original art as a gift</a> and <a href="../collecting-art-ireland/">how to start a collection</a>.</p>
+<div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../choose-art-for-living-room.html">Choosing art for your living room →</a><a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Irish abstract art →</a><a class="pa-btn pa-btn--ghost" href="../large-artworks/">Large artworks, 100 cm or more →</a><a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-500/">Original art for smaller budgets →</a></div>
+<p class="pa-coll-browse">Browse by medium, size and occasion: <a href="../oil-paintings-ireland/">oil paintings</a>, <a href="../acrylic-paintings-ireland/">acrylic paintings</a>, <a href="../original-prints-ireland/">original prints</a>, <a href="../mixed-media-art-ireland/">mixed media and collage</a>, <a href="../small-artworks/">small artworks</a>, <a href="../figurative-art-ireland/">figurative art</a>, <a href="../coastal-art-ireland/">coastal art</a>, <a href="../art-for-offices/">art for offices</a>, <a href="../art-gifts-ireland/">original art as a gift</a> and <a href="../collecting-art-ireland/">how to start a collection</a>.</p>
 </div></section>
 '''
 
@@ -150,7 +150,7 @@ COLLECTION
 <li><strong>Buying a gift?</strong> Tell the artist, and ask how the work is packed and whether it can be collected or sent.</li>
 <li><strong>Get it in writing.</strong> Confirm the work, the total price and the arrangements before you pay.</li>
 </ul>
-<div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-1000/">Original art for a first significant purchase →</a><a class="pa-btn pa-btn--ghost" href="../art-gifts-ireland/">Original art as a gift →</a><a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a></div>
+<div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a><a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Irish abstract art →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-1000/">Original art for a first significant purchase →</a><a class="pa-btn pa-btn--ghost" href="../art-gifts-ireland/">Original art as a gift →</a><a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a></div>
 </div></section>
 '''
 
@@ -176,6 +176,10 @@ COLLECTION
 <li><strong>Ask about framing.</strong> Check whether the work is framed or glazed, and whether the size given includes the frame.</li>
 <li><strong>Get it in writing.</strong> Confirm the work, the total price and the arrangements with the artist before you pay.</li>
 </ul>
+<h2>Buying a landscape painting in Ireland.</h2>
+<p>Every work here is an original, sold by the artist who made it: one painting, not a print of one. Where an artist also offers prints or editions, the artwork page says so. The asking price is the artist’s own, and the artwork page shows the size, the medium and how to buy.</p>
+<p>Landscape work often comes in series, painted in the same place over a season. If one painting holds you, ask the artist about others from the same series: two or three hung together can read like a walk through the same stretch of country. For a place that matters to you, some artists take <a href="../commissions/">commissions</a>.</p>
+<p>A landscape is easier to judge in the room it will hang in. Check the wall with the <a href="../art-size-calculator.html">art size calculator</a>, or ask about <a href="../mobile-gallery/">viewing art at home</a>. For a first purchase, see <a href="../original-art-under-1000/">original art for a first significant purchase</a>.</p>
 <div class="pa-coll-links"><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a><a class="pa-btn pa-btn--ghost" href="../coastal-art-ireland/">Coastal &amp; seascape art →</a><a class="pa-btn pa-btn--ghost" href="../original-art-under-500/">Original art for smaller budgets →</a><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a></div>
 </div></section>
 '''
@@ -264,6 +268,18 @@ OIL_BODY = _hero("Oil paintings", "Original oil paintings for sale in Ireland.",
                ("Check the weight.", 'Large canvases and panels can be heavy. Ask about fixings, and see <a href="../large-artworks/">large artworks</a> for works of 100 cm or more.')])],
     [("../large-artworks/", "Large artworks"), ("../mixed-media-art-ireland/", "Mixed media &amp; collage"), ("../buy-original-art-ireland.html", "Buying art &amp; prices")])
 
+ACRYLIC_BODY = _hero("Acrylic paintings", "Original acrylic paintings for sale in Ireland.", [
+    '<p class="pa-lede">Paintings made mainly in acrylic, by artists based or working in Ireland: on canvas, linen, board and paper. Every painting is shown whole, with the artist’s own medium line, dimensions and asking price.</p>',
+    '<p class="pa-coll-how">Acrylic dries quickly, so a painter can build bright, flat colour, sharp edges or many fast layers in a single session, and it stays flexible as it cures. Some artists work it thin like watercolour; others build heavy, textured surfaces. A close photograph shows which.</p>',
+    '<p class="pa-coll-how">Each artwork page shows how to buy that work. Most are bought by enquiry through PlotArt, and you agree the price, delivery and payment before anything is paid.</p>']) + _wall(
+    "Available original acrylic paintings") + _more([
+        "<h2>Living with an acrylic painting.</h2>",
+        _list([("Choose the light.", "Hang it away from direct sun and radiators. Acrylic is stable, but strong sunlight still fades some pigments over time."),
+               ("Ask about varnish.", "Many acrylic paintings are finished with a protective varnish. Ask the artist, and dust only with a soft, dry brush."),
+               ("Works on paper.", "An acrylic on paper usually needs a frame with glazing. Ask whether it comes framed."),
+               ("Check the edges.", "Many canvases are shown unframed with painted edges; others suit a floating frame. Ask the artist which they intend.")])],
+    [("../oil-paintings-ireland/", "Oil paintings"), ("../abstract-contemporary-art-ireland.html", "Irish abstract art"), ("../buy-original-art-ireland.html", "Buying art &amp; prices")])
+
 MIXED_BODY = _hero("Mixed media &amp; collage", "Mixed media and collage art.", [
     '<p class="pa-lede">Works that combine materials: acrylic with collage and resin, spray paint with oil stick and pencil, raw silk with oil, print with ink and pen. By artists based or working in Ireland, each shown whole with the artist’s own account of how it was made.</p>',
     '<p class="pa-coll-how">Mixed media lets an artist build a surface in layers: paint over paper, handwritten text over gesture, resin poured over collage to seal it under a glassy skin. The medium line under each work names the artist’s materials, and the artwork page often explains the process in their own words.</p>',
@@ -275,7 +291,7 @@ MIXED_BODY = _hero("Mixed media &amp; collage", "Mixed media and collage art.", 
                ("Look at depth and edges.", "Layered surfaces and deep panels cast shadows. Decide whether the work hangs as it is or in a frame."),
                ("Think about the light.", "Texture changes with the direction of light. A side light brings a layered surface to life; direct sun fades paper and pigment."),
                ("Keep it dust-free.", "Clean only with a soft, dry brush, and ask the artist about anything else.")])],
-    [("../abstract-contemporary-art-ireland.html", "Abstract &amp; contemporary art"), ("../original-prints-ireland/", "Original prints"), ("../oil-paintings-ireland/", "Oil paintings")])
+    [("../abstract-contemporary-art-ireland.html", "Irish abstract art"), ("../original-prints-ireland/", "Original prints"), ("../oil-paintings-ireland/", "Oil paintings")])
 
 OFFICE_BODY = _hero("Art for offices", "Art for offices and workspaces.", [
     '<p class="pa-lede">Original paintings and mixed-media works for receptions, meeting rooms, corridors and shared workspaces, bought directly from artists based or working in Ireland. This selection shows the available works of 80 cm or more on the longest side, largest first: sizes that hold a wall seen from across a room.</p>',
@@ -372,7 +388,10 @@ COASTAL_BODY = _hero("Coastal art", "Coastal and seascape art.", [
         _list([("Hang a series together.", "Works from one series sit well side by side, in a row or a grid. Ask the artist about choosing more than one."),
                ("Ask about framing.", "Many coastal works are made on heavy paper or board. Ask whether a work is framed and glazed, and whether the size given includes the frame."),
                ("Keep it from the sun.", "Works on paper are sensitive to light: hang them away from direct sun and damp, in a hallway, a bedroom or a study."),
-               ("Measure the wall.", 'Small works can look lost on a wide wall; the <a href="../art-size-calculator.html">art size calculator</a> helps you judge a group.')])],
+               ("Measure the wall.", 'Small works can look lost on a wide wall; the <a href="../art-size-calculator.html">art size calculator</a> helps you judge a group.')]),
+        "<h2>Buying coastal art in Ireland.</h2>",
+        "<p>Each work here is an original, sold by the artist who made it. The artwork page shows the size, the medium, the artist’s asking price and how to buy; where an artist also offers prints or editions, the page says so. Ask the artist about delivery or collection, and whether the price includes framing.</p>",
+        '<p>For a stretch of coast that matters to you, some artists take <a href="../commissions/">commissions</a>. To see how a work sits in your own room before you decide, ask about <a href="../mobile-gallery/">viewing art at home</a>. Smaller coastal works are also in <a href="../original-art-under-500/">original art for smaller budgets</a>.</p>'],
     [("../landscape-paintings-ireland/", "Landscape paintings"), ("../small-artworks/", "Small original artworks"), ("../mixed-media-art-ireland/", "Mixed media &amp; collage")])
 
 
@@ -387,6 +406,7 @@ def being_note():
 PAGES.update({"original-art-under-1000/index.html": (None, None, U1000_BODY),
               "original-prints-ireland/index.html": (None, None, PRINTS_BODY),
               "oil-paintings-ireland/index.html": (None, None, OIL_BODY),
+              "acrylic-paintings-ireland/index.html": (None, None, ACRYLIC_BODY),
               "mixed-media-art-ireland/index.html": (None, None, MIXED_BODY),
               "art-for-offices/index.html": (None, None, OFFICE_BODY),
               "small-artworks/index.html": (None, None, SMALL_BODY),

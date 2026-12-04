@@ -650,8 +650,9 @@ if vg:
     # (artwork titles in the cards' credit lines are the artists' own titles and may carry quotation marks)
     need(not re.search(r"testimonial|“|”|\bsaid\b", visible_text(re.sub(r"<figcaption\b.*?</figcaption>", " ", _vgm, flags=re.S)), re.I), "L11 the Virtual Gallery carries a quotation or testimonial")
     # search title changed by the founder for the three-gallery Phase A (24 Nov 2026), and again in the SEO and analytics
-    # package (founder approval 26 Nov 2026, section 2.4); the address /plotart/gallery/ is unchanged
-    need("<title>Contemporary Irish Art: Abstract &amp; Expressive | PlotArt</title>" in vg and vg.count("Contemporary Irish Art: Abstract &amp; Expressive | PlotArt") == 3,
+    # package (founder approval 26 Nov 2026, section 2.4), and once more (founder approval 1 Dec 2026: "Abstract" removed so the
+    # page no longer competes with the abstract guide; wording from the gallery's own line); the address is unchanged
+    need("<title>Contemporary Irish Art: Expressive &amp; Experimental | PlotArt</title>" in vg and vg.count("Contemporary Irish Art: Expressive &amp; Experimental | PlotArt") == 3,
          "L11 the Contemporary Art gallery's search title (title, og:title, twitter:title) is not the approved one")
 smp = os.path.join(SITE, "sitemap.xml")
 if os.path.exists(smp):

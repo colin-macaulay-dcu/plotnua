@@ -113,6 +113,7 @@ jobs:
           [ "$INDEXING" = noindex ] || { echo "FAIL  verify expects the testing setting INDEXING = noindex"; exit 1; }
           python3 ../../atlas-tools/plotart_site_build.py ../.. dist --mode test
           node test/prove-site.mjs "$PWD/dist" "$GITHUB_WORKSPACE" | tail -3
+          node test/prove-gallery-moves.mjs | tail -1   # retired gallery addresses (SEO Phase 2, 1 Dec 2026)
           python3 -c "import json;r=json.load(open('dist/.build-report.json'));print('pages and files', r['pages_and_files'], '· sitemap', r['sitemap_urls'], '· analytics blocks removed', r['analytics_blocks_removed'], '· tracking scripts', len(r['tracking_or_consent_scripts']))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Privacy regression test (nothing before consent or after Reject; analytics only after Accept)
         run: |
@@ -172,6 +173,7 @@ jobs:
           echo "INDEXING=$INDEXING" >> "$GITHUB_ENV"
           python3 ../../atlas-tools/plotart_site_build.py ../.. dist --mode "$MODE"
           node test/prove-site.mjs "$PWD/dist" "$GITHUB_WORKSPACE"
+          node test/prove-gallery-moves.mjs
       - name: Privacy regression test (nothing before consent or after Reject; analytics only after Accept)
         run: |
           set -o pipefail   # the output is shown in the run summary; a finding must still fail the step

@@ -27,7 +27,10 @@ const src = join(root, 'plotart');
 let pages = 0;
 // retired artist addresses (30 Nov 2026): their GitHub Pages redirect pages are not part of plotart.ie (301, section R)
 const RETIRED = JSON.parse(readFileSync(join(root, 'worker/plotart-site/redirects.json'), 'utf8')).artists || [];
-const isRetired = rel => RETIRED.some(e => rel.startsWith(`artists/${e.from}/`));
+// retired GALLERY addresses (SEO Phase 2, 1 Dec 2026): their redirect pages stay for plotnua.ie until the cutover; on
+// plotart.ie they answer 301 (or Portraiture's temporary 302): proven in test/prove-gallery-moves.mjs
+const GALLERIES = JSON.parse(readFileSync(join(root, 'worker/plotart-site/redirects.json'), 'utf8')).galleries || [];
+const isRetired = rel => RETIRED.some(e => rel.startsWith(`artists/${e.from}/`)) || GALLERIES.some(e => rel === `${e.from}/index.html`);
 for (const f of walk(src)) {
   const rel = relative(src, f).split('\\').join('/');
   if (isRetired(rel)) continue;
