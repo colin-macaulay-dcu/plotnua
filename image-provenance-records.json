@@ -34107,6 +34107,285 @@
       "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
       "subject": "artwork",
       "work_slug": "happy-couple"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/portrait-600.webp",
+      "bytes": 11266,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        398,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d079b661c412a9f34caa837b6206b33efad7480b9988af8e516ec4f274eb8150",
+      "source_sha256": "fc49d510a8df5c0dce40dd76987ec7cb073e88b8b660a0c437a8842f38d8f85f",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/is-it-homesickness-or-is-it-1-600.webp",
+      "bytes": 6104,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        400
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6abb408c7939c8f3db7f517cee91436b428c1f2e7ca699b4d55d496c3cd1308e",
+      "source_sha256": "5b2bdb080b423c5112fe7c8042e2eed8fe96bc4ce2d3c35024bce39de5ed18b4",
+      "subject": "artwork",
+      "work_slug": "is-it-homesickness-or-is-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/is-it-homesickness-or-is-it-1-1200.webp",
+      "bytes": 22522,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        800
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a8e0d6ba760f31f63afdbdd411d7f0cfd754a1506c4dfaa7d944fb2e210c6ef8",
+      "source_sha256": "5b2bdb080b423c5112fe7c8042e2eed8fe96bc4ce2d3c35024bce39de5ed18b4",
+      "subject": "artwork",
+      "work_slug": "is-it-homesickness-or-is-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/is-it-homesickness-or-is-it-1-2000.webp",
+      "bytes": 62866,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1333
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c5db5d8d37287030a5d905f9341c0bcc6c435fe39fc4318dd4ae53e603deff38",
+      "source_sha256": "5b2bdb080b423c5112fe7c8042e2eed8fe96bc4ce2d3c35024bce39de5ed18b4",
+      "subject": "artwork",
+      "work_slug": "is-it-homesickness-or-is-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/is-it-homesickness-or-is-it-2-600.webp",
+      "bytes": 9268,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        400,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9740f370a8ceebf644c5ec0be8fc4446631d4abda7e107f5a696af9188662a21",
+      "source_sha256": "f2f5c0ba3b5f30be9c002458d3b0550306f70805a0b1d1c42a45ff8ed199cd49",
+      "subject": "artwork",
+      "work_slug": "is-it-homesickness-or-is-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/is-it-homesickness-or-is-it-2-2000.webp",
+      "bytes": 184214,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1333,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "452e2450de649606c44ba5029369508e2ce212bb822814d71d5ae22cafd5a692",
+      "source_sha256": "f2f5c0ba3b5f30be9c002458d3b0550306f70805a0b1d1c42a45ff8ed199cd49",
+      "subject": "artwork",
+      "work_slug": "is-it-homesickness-or-is-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/untitled-sketch-on-paper-1-600.webp",
+      "bytes": 6758,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        400,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7b512c96455a30bc3d4d14e6801c92ef47817dfbf315ff32e5183945d2a245dc",
+      "source_sha256": "d08013aa5a6a3de939f70a8c3b64eae46a7a81bc9db0d6b3f9d0631d112831dc",
+      "subject": "artwork",
+      "work_slug": "untitled-sketch-on-paper"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/untitled-sketch-on-paper-1-1200.webp",
+      "bytes": 34578,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        800,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9fee0450ea66733270db34f47fe385e4187a9a5c6db960568e49f933bd38b5ea",
+      "source_sha256": "d08013aa5a6a3de939f70a8c3b64eae46a7a81bc9db0d6b3f9d0631d112831dc",
+      "subject": "artwork",
+      "work_slug": "untitled-sketch-on-paper"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "thomas-scerri",
+      "asset": "plotart/artists/thomas-scerri/img/untitled-sketch-on-paper-1-2000.webp",
+      "bytes": 165314,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a19hjnhp7p2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1333,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3a26a0b3b6e9ca5265f26836fb65bef51d00abcef1f49703a152e86252cf328a",
+      "source_sha256": "d08013aa5a6a3de939f70a8c3b64eae46a7a81bc9db0d6b3f9d0631d112831dc",
+      "subject": "artwork",
+      "work_slug": "untitled-sketch-on-paper"
     }
   ],
   "legacy_undeclared": [
