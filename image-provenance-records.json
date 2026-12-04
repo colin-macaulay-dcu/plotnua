@@ -34665,6 +34665,843 @@
       "source_sha256": "6ca3cdefc60c6d60c660263d4519fe413dc246e6b31ca695af9bd77ccd9bdc76",
       "subject": "artwork",
       "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/portrait-600.webp",
+      "bytes": 29130,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (U.S. Web Coated (SWOP) v2)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "187ee502c38a26f902e0bf9438de583e2134d6fe3a2a519c7ecc7dfaa15e05fc",
+      "source_sha256": "cf26fef3362f27fd808552a648a2d7800c872230327f6b3a269fb4b620fcc5bb",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/behind-the-moon-1-600.webp",
+      "bytes": 22294,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        476,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a2aa0af12634531e7e3bbba455e56e7c550b461330abbff5ebf20eee45de2f6d",
+      "source_sha256": "e321816c9bf8393a257edad33ca3e9e1ec3d5b7f20a97b03519ae9a5de577012",
+      "subject": "artwork",
+      "work_slug": "behind-the-moon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/behind-the-moon-1-1200.webp",
+      "bytes": 100288,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        952,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "26caed26bf5a0e2b75541bf8815ad4d108dcce14b68bce124c3020eaca24ff0f",
+      "source_sha256": "e321816c9bf8393a257edad33ca3e9e1ec3d5b7f20a97b03519ae9a5de577012",
+      "subject": "artwork",
+      "work_slug": "behind-the-moon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/behind-the-moon-1-2000.webp",
+      "bytes": 281382,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1586,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6f6fe41ce8b6e1382d7177b7c942bff5eec50727d1428ab758ed5cc20075e113",
+      "source_sha256": "e321816c9bf8393a257edad33ca3e9e1ec3d5b7f20a97b03519ae9a5de577012",
+      "subject": "artwork",
+      "work_slug": "behind-the-moon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/behind-the-moon-2-600.webp",
+      "bytes": 30554,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        556,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7a4f5c61072b389543b8d19c28870dab8c14f15b1e8b2a6bb384c702c1faa7d4",
+      "source_sha256": "d810c0d2eca444558014c74ad907c705f33d187915ba49b50aa697b70355f4d6",
+      "subject": "artwork",
+      "work_slug": "behind-the-moon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/behind-the-moon-2-2000.webp",
+      "bytes": 308912,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1855,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7e9e8fff60a2add00e92360d75e40de38ec1e9eae539e039d688647c7cc03d05",
+      "source_sha256": "d810c0d2eca444558014c74ad907c705f33d187915ba49b50aa697b70355f4d6",
+      "subject": "artwork",
+      "work_slug": "behind-the-moon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-1-600.webp",
+      "bytes": 43776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        593
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ff625db6b4bf320cb2bfc4b67f70edad7c08ce9e74a560693b7b70ddb13b3cb3",
+      "source_sha256": "cd439726746783ef0a90e8d887bc6dd5fd499cb8ef5768e19637a97452365fc4",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-1-1200.webp",
+      "bytes": 202688,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1186
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9f3d89458cc1a5fb4db9de56f2ab7741a0bc567049357d15944ffffbfac524fd",
+      "source_sha256": "cd439726746783ef0a90e8d887bc6dd5fd499cb8ef5768e19637a97452365fc4",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-1-2000.webp",
+      "bytes": 535622,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1977
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2c71a1acccb6e504bf8eb41be2258028f9fd0c921d6c7965cc8185d68f8b0e8a",
+      "source_sha256": "cd439726746783ef0a90e8d887bc6dd5fd499cb8ef5768e19637a97452365fc4",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-2-600.webp",
+      "bytes": 18592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "83bdbed7a73bef82ee669b0bda3d68cecda2723ea2c3b468c947bc28baeaa769",
+      "source_sha256": "e1ffdd823d988dec18e4e6ee95a854eb5c76519545f1f20f7211cb0add3463bd",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-2-2000.webp",
+      "bytes": 239790,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9d3f534509afbbeef412f5addd05568da33907684478570628280c2fe2d2c76f",
+      "source_sha256": "e1ffdd823d988dec18e4e6ee95a854eb5c76519545f1f20f7211cb0add3463bd",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-3-600.webp",
+      "bytes": 27812,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4144c442e0816bbbef3263c7fa640f90be074a675e4ad65d6e2892f09180baed",
+      "source_sha256": "d7673754447cfd46cace136ce9f9f3ce91df477099e55633d02e4b3177897916",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/hold-time-i-3-2000.webp",
+      "bytes": 204970,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b3510ec8954e0e9ca00b1e5924bab022a4e8f47b0fb43f126b15347df5fb2d0",
+      "source_sha256": "d7673754447cfd46cace136ce9f9f3ce91df477099e55633d02e4b3177897916",
+      "subject": "artwork",
+      "work_slug": "hold-time-i"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/sea-change-1-600.webp",
+      "bytes": 27302,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        475,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e0635286689d140ef955153e2076a803b9c8c5bdc0e0b3b93d3fb9d215dd6d65",
+      "source_sha256": "a9ce797a1e8f790e705dc63f32228b27bf0aece1054b1eac2ad8f9493626563a",
+      "subject": "artwork",
+      "work_slug": "sea-change"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/sea-change-1-1200.webp",
+      "bytes": 77916,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        950,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7a84f3d246b1c6933a6b0c1142407a13051327388fdbb709863298e87a7a978c",
+      "source_sha256": "a9ce797a1e8f790e705dc63f32228b27bf0aece1054b1eac2ad8f9493626563a",
+      "subject": "artwork",
+      "work_slug": "sea-change"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/sea-change-1-2000.webp",
+      "bytes": 173312,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1583,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f6083142b5479d285b3a092dd1a14052ba160b84c0bfa831169a535a8060a797",
+      "source_sha256": "a9ce797a1e8f790e705dc63f32228b27bf0aece1054b1eac2ad8f9493626563a",
+      "subject": "artwork",
+      "work_slug": "sea-change"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/sea-change-2-600.webp",
+      "bytes": 36938,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6de0224850bdb856cc6059e6aa816e1af408ff23b969d15d664efc485c0995c6",
+      "source_sha256": "6833d93afe8e2b053eebc2d6331c3680089013ef481d023db3861ea402ec8b7a",
+      "subject": "artwork",
+      "work_slug": "sea-change"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/sea-change-2-2000.webp",
+      "bytes": 230822,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a4a97eb1e935aa3f61d401973246465074b53a1851ff7f1ebbf253831507e244",
+      "source_sha256": "6833d93afe8e2b053eebc2d6331c3680089013ef481d023db3861ea402ec8b7a",
+      "subject": "artwork",
+      "work_slug": "sea-change"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-1-600.webp",
+      "bytes": 45234,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        506,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4289b5100a40263ab433d570ee11510baab4ea9bea4addbb2da33c0791278f51",
+      "source_sha256": "76f675a17c27e639f339d5e187d0dcb3bf1cdae8ca60f089c281763e5fb7ea94",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-1-1200.webp",
+      "bytes": 136632,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1012,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "531a4537d825a36272a8e6bb5a537a0b4e2e5ab1a980efa250965ace3590cbf6",
+      "source_sha256": "76f675a17c27e639f339d5e187d0dcb3bf1cdae8ca60f089c281763e5fb7ea94",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-1-2000.webp",
+      "bytes": 290302,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1687,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8d2f6e44883e4755bbcb0dbbc745eb4c2cd9acbbb0f7fcce46c81419570b0833",
+      "source_sha256": "76f675a17c27e639f339d5e187d0dcb3bf1cdae8ca60f089c281763e5fb7ea94",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-2-600.webp",
+      "bytes": 9748,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bd7f4474e63bf9ac8192e8fc9902e4127a554ef5f93d3c6365fd4f45a3bfa683",
+      "source_sha256": "8b55bed519bb914061168b774f0772676a5703bb6488fa9237d7fdbe83bafe3f",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-2-2000.webp",
+      "bytes": 122304,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c2daf526709d7b72ca8d6eeea7f3699ebe9e1f4969c2fe145b02dce04bc55970",
+      "source_sha256": "8b55bed519bb914061168b774f0772676a5703bb6488fa9237d7fdbe83bafe3f",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-3-600.webp",
+      "bytes": 39534,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "17da93d6f851831367399cc298442515e312ebcb63e43d0e65207832e8fcfd31",
+      "source_sha256": "4627b48dd380e23edf1a301f94a8fa4353468294ee8619f3f646b174f1970eca",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-3-2000.webp",
+      "bytes": 327166,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a875ba34cb50c9c34ae2cfe4b7205b651e4e68f88595948d27f37780d457c715",
+      "source_sha256": "4627b48dd380e23edf1a301f94a8fa4353468294ee8619f3f646b174f1970eca",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-4-600.webp",
+      "bytes": 29154,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "afc748d441dd315940ec88ca0ec0dec501aaaeb3949053ac17f2029716886035",
+      "source_sha256": "a86a0ba09ef1b50dd8c31a3899601177ab88be6d54d995fe00751175a85c0c6b",
+      "subject": "artwork",
+      "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "derval-freeman",
+      "asset": "plotart/artists/derval-freeman/img/fathom-4-2000.webp",
+      "bytes": 175196,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aquem2l8lnv",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0295442e66ba2158270a7e01bebe389fb2086c6bd7f1d669879de483b159d19a",
+      "source_sha256": "a86a0ba09ef1b50dd8c31a3899601177ab88be6d54d995fe00751175a85c0c6b",
+      "subject": "artwork",
+      "work_slug": "fathom"
     }
   ],
   "legacy_undeclared": [
