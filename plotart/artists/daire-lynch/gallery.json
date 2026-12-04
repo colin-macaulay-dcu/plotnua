@@ -98,7 +98,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-04T12:24:52.168Z",
+  "approved_at": "2026-12-04T14:25:20.388Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-04T12:24:52.168Z",
   "licence_accepted_at": "2026-12-03T15:19:06.894Z",
@@ -106,7 +106,7 @@
   "permission_ref": "PA-PERM-atxg623s4a2",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -383,7 +383,7 @@
    ],
    "materials": null,
    "medium": "oil on canvas",
-   "price_eur": null,
+   "price_eur": 10000,
    "price_on_request": false,
    "slug": "it-took-the-night-to-believe",
    "title": "It took the night to believe",
