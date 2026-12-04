@@ -65,7 +65,10 @@ FP = A.git("rev-list", "--first-parent", "-n", "261", "8a9eea44").stdout.split()
 LONG = [{"id": 10**6 - i, "ref": "refs/heads/main", "before": FP[i + 1], "after": FP[i], "actor": {"login": FOUNDER},
          "activity_type": "pr_merge", "timestamp": "2026-12-%02dT00:00:00Z" % (30 - i // 10)} for i in range(260)]
 ALL_APPROVED = [{"sha": u["after"], "run": 1} for u in LONG]
-BASE_URL = "https://api.github.com/" + A.ACTIVITY.split("?")[0] + "?ref=refs%2Fheads%2Fmain&per_page=100&after="
+BASE_URL = ("https://api.github.com/" + A.ACTIVITY.split("?")[0]
+            + "?ref=refs%2Fheads%2Fmain&per_page=100&time_period=quarter&after=")
+CANONICAL_BASE_URL = ("https://api.github.com/repositories/" + A.REPO_ID
+                      + "/activity?ref=refs%2Fheads%2Fmain&per_page=100&time_period=quarter&after=")
 def pager(M, record, mode="cursor"):
     calls = []
     def page(path):
@@ -76,6 +79,8 @@ def pager(M, record, mode="cursor"):
         k = int(path.rsplit("&after=c", 1)[1]) if "&after=c" in path else 0
         nxt = BASE_URL + "c%d" % (k + 1) if (k + 1) * 100 < len(record) else None
         if mode == "foreign" and nxt: nxt = "https://api.github.com/repos/someone/else/activity?after=c%d" % (k + 1)
+        if mode == "canonical" and nxt: nxt = CANONICAL_BASE_URL + "c%d" % (k + 1)
+        if mode == "wrong-id" and nxt: nxt = CANONICAL_BASE_URL.replace(A.REPO_ID, "999999999") + "c%d" % (k + 1)
         return record[k * 100:(k + 1) * 100], nxt
     M.api_page = page
     return calls
@@ -98,6 +103,10 @@ CASES = {
         lambda M: (pager(M, LONG, "ignores-cursor"), "same page" in raises(lambda: M.fetch_updates(LIVE_OLD, HEAD_NEW)))[1], True),
  "21": ("a next page outside this repository's record fails closed",
         lambda M: (pager(M, LONG, "foreign"), "not GitHub's record" in raises(lambda: M.fetch_updates(LIVE_OLD, HEAD_NEW)))[1], True),
+ "21a": ("GitHub's permanent repository-id pagination link is accepted for this repository",
+         lambda M: (lambda c: (len(M.fetch_updates(LIVE_OLD, HEAD_NEW)), len(c)))(pager(M, LONG, "canonical")), (260, 3)),
+ "21b": ("a permanent repository-id pagination link for any other repository fails closed",
+         lambda M: (pager(M, LONG, "wrong-id"), "not GitHub's record" in raises(lambda: M.fetch_updates(LIVE_OLD, HEAD_NEW)))[1], True),
  "22": ("a record that ends before LIVE (quarter exhausted) is still a gap: material",
         lambda M: (pager(M, LONG[:150]), M.decide(LIVE_OLD, HEAD_NEW, M.fetch_updates(LIVE_OLD, HEAD_NEW), ALL_APPROVED)[1])[1], "material"),
  "23": ("the audit's time-bounded read stops at the first page reaching before `since`",
@@ -125,7 +134,7 @@ check("17c the old single-page read of the same window was a gap (material): the
 MUT = [("pagination: only the first page is read", "17", "        if not nxt:\n            return out", "        if True:\n            return out"),
        ("the hard cap fails closed", "19", '    raise RuntimeError(f"main\'s activity record is longer than the hard cap', '    return out\n    raise RuntimeError(f"main\'s activity record is longer than the hard cap'),
        ("a repeated page fails closed", "20", "        if items and not new:", "        if False:"),
-       ("a foreign next page fails closed", "21", "        if not nxt.startswith(", "        if False and not nxt.startswith("),
+       ("a foreign next page fails closed", "21", "        if not valid_activity_page:", "        if False:"),
        ("the read stops once the window is covered", "18", "        if live and head and reaches(live, head, out):", "        if False:")]
 for label, key, old, new in MUT:
     if SRC.count(old) != 1:
