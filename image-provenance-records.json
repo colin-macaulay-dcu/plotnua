@@ -35502,6 +35502,967 @@
       "source_sha256": "a86a0ba09ef1b50dd8c31a3899601177ab88be6d54d995fe00751175a85c0c6b",
       "subject": "artwork",
       "work_slug": "fathom"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/portrait-600.webp",
+      "bytes": 9836,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        358,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a8d1a4d4332d13484c0d9ba8ca74e82dc3e883e0c612c0d48596f0d75475d1d7",
+      "source_sha256": "c019fe3d9513bfbeaaf3c31afdcbb89ee4890b1d09049ae8ba4ed706607373f3",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/whispers-in-the-echo-chamber-1-600.webp",
+      "bytes": 35798,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        399,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "28d072b2e7fc36da83f7bbe0549ddf601395ab0f5a6d1a936dd9df2204c133b3",
+      "source_sha256": "0972b3379b476a4391c9409163f0a8c6cc03a168dfe5199aca92a691a231668f",
+      "subject": "artwork",
+      "work_slug": "whispers-in-the-echo-chamber"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/whispers-in-the-echo-chamber-1-1200.webp",
+      "bytes": 108652,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        799,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "666885eb2b3cdaa0308bdde27416ad95c764f3ba21eaf699e6f256acefe5495e",
+      "source_sha256": "0972b3379b476a4391c9409163f0a8c6cc03a168dfe5199aca92a691a231668f",
+      "subject": "artwork",
+      "work_slug": "whispers-in-the-echo-chamber"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/whispers-in-the-echo-chamber-1-2000.webp",
+      "bytes": 282294,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1331,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "92866eaa3ec2e6b7f840ff4094ba5d78e7d5a2b6f3765499aad46d1cf979ba72",
+      "source_sha256": "0972b3379b476a4391c9409163f0a8c6cc03a168dfe5199aca92a691a231668f",
+      "subject": "artwork",
+      "work_slug": "whispers-in-the-echo-chamber"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/she-steps-into-the-light-1-600.webp",
+      "bytes": 20226,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        399
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f1a0e45f4732b00eb9e6c2cbd8418a7001fac14ef06c57dae598c17e1725c64f",
+      "source_sha256": "fa830cfccf52eb793a6bcde71ff01b6fcbd37b7a27c7a2bd6eb79b5cd5598adb",
+      "subject": "artwork",
+      "work_slug": "she-steps-into-the-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/she-steps-into-the-light-1-1200.webp",
+      "bytes": 59524,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        799
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9a5132c4ecdbd5587213a64336cd88ab418fc69a2b90f9b676e79ce43ed1f6af",
+      "source_sha256": "fa830cfccf52eb793a6bcde71ff01b6fcbd37b7a27c7a2bd6eb79b5cd5598adb",
+      "subject": "artwork",
+      "work_slug": "she-steps-into-the-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/she-steps-into-the-light-1-2000.webp",
+      "bytes": 144828,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1332
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0e7cc11c26971d8e464c60d33f219efcd729d80839efcafc5012f8d12ccec5c",
+      "source_sha256": "fa830cfccf52eb793a6bcde71ff01b6fcbd37b7a27c7a2bd6eb79b5cd5598adb",
+      "subject": "artwork",
+      "work_slug": "she-steps-into-the-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/babel-1-600.webp",
+      "bytes": 39064,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        398,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fe6b318b6f92f80e19a8369d0269a5de105228563ae990a00ab1b94070addf5a",
+      "source_sha256": "79f60889ce1feae230c469a7c0d5caaae3deab24df7a977b9ed292b00e44d54f",
+      "subject": "artwork",
+      "work_slug": "babel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/babel-1-1200.webp",
+      "bytes": 118450,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        797,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae509fba208b177376533993b62e7f7a05206fb04f3e44bd02a8517c6e371c0c",
+      "source_sha256": "79f60889ce1feae230c469a7c0d5caaae3deab24df7a977b9ed292b00e44d54f",
+      "subject": "artwork",
+      "work_slug": "babel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/babel-1-2000.webp",
+      "bytes": 330902,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1328,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1bade326f446737e5e3edb716b16e1ba7612c35a27aad49e10c980957dc5859e",
+      "source_sha256": "79f60889ce1feae230c469a7c0d5caaae3deab24df7a977b9ed292b00e44d54f",
+      "subject": "artwork",
+      "work_slug": "babel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/oh-sister-come-be-my-keeper-1-600.webp",
+      "bytes": 25464,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        396,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e8a228217a9b10d73262b42f1312a75421d4cb1f2f957e481cfe6b25be9039c",
+      "source_sha256": "0b984bb2b2122564a51a56f5a9d850656b2a7655b72cd57b1804ce6709d7adef",
+      "subject": "artwork",
+      "work_slug": "oh-sister-come-be-my-keeper"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/oh-sister-come-be-my-keeper-1-1200.webp",
+      "bytes": 85476,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        792,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ab3a807245a68fc3c4125cb17c0ff63956c32310d8f43137f97841864a26c24e",
+      "source_sha256": "0b984bb2b2122564a51a56f5a9d850656b2a7655b72cd57b1804ce6709d7adef",
+      "subject": "artwork",
+      "work_slug": "oh-sister-come-be-my-keeper"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/oh-sister-come-be-my-keeper-1-2000.webp",
+      "bytes": 279300,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1320,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b67d87c54cb4b442a59f2d95671e895202506e297f4ad3dabdd44de8c2c01827",
+      "source_sha256": "0b984bb2b2122564a51a56f5a9d850656b2a7655b72cd57b1804ce6709d7adef",
+      "subject": "artwork",
+      "work_slug": "oh-sister-come-be-my-keeper"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/it-took-the-night-to-believe-1-600.webp",
+      "bytes": 30278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        395,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "93b2bc5a3ec82ad6281ec0d7b2e72fc7cd9cd85d23524f1127a2eaada90b4083",
+      "source_sha256": "d868182cb018de516eafa398bc4c9b2f84d1981448d5b63f1ab54f660e5f0e93",
+      "subject": "artwork",
+      "work_slug": "it-took-the-night-to-believe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/it-took-the-night-to-believe-1-1200.webp",
+      "bytes": 86886,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        789,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "76631398f1d94a294bc5b4d467f506e969787b9e02c5e6ee7120785476547b7f",
+      "source_sha256": "d868182cb018de516eafa398bc4c9b2f84d1981448d5b63f1ab54f660e5f0e93",
+      "subject": "artwork",
+      "work_slug": "it-took-the-night-to-believe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/it-took-the-night-to-believe-1-2000.webp",
+      "bytes": 246516,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1316,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e63a4eed9b725ef90f7cb634d1627428649fead58c9201b9b19c55899abde77d",
+      "source_sha256": "d868182cb018de516eafa398bc4c9b2f84d1981448d5b63f1ab54f660e5f0e93",
+      "subject": "artwork",
+      "work_slug": "it-took-the-night-to-believe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/jar-of-flies-1-600.webp",
+      "bytes": 46124,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        429,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13b3a011c6466faffa0bc8c6eccd14f3b1acb576b9ba8ba0c185e85754df400f",
+      "source_sha256": "2121a187137d4a667b459feebe9e2ef422839e63a12b94c43a4eec52eee35133",
+      "subject": "artwork",
+      "work_slug": "jar-of-flies"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/jar-of-flies-1-1200.webp",
+      "bytes": 156222,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        859,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d38b32f718fcccb88a71556de258c5bca9c50a66e25aa7a908ca24502387a13a",
+      "source_sha256": "2121a187137d4a667b459feebe9e2ef422839e63a12b94c43a4eec52eee35133",
+      "subject": "artwork",
+      "work_slug": "jar-of-flies"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/jar-of-flies-1-2000.webp",
+      "bytes": 461442,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1432,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d19bcf808d58a1c444f62f01664173055860e49d3deb60e2f823513c7390bf43",
+      "source_sha256": "2121a187137d4a667b459feebe9e2ef422839e63a12b94c43a4eec52eee35133",
+      "subject": "artwork",
+      "work_slug": "jar-of-flies"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/warm-blood-and-honey-1-600.webp",
+      "bytes": 59800,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        594,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "04af88381c4dbaf171a0b2003715a1e408723186e7d338d51742caf306161fb5",
+      "source_sha256": "808af828081393b08363157a4b974c9e2c481d39e4629ba28c375f5346d43fb5",
+      "subject": "artwork",
+      "work_slug": "warm-blood-and-honey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/warm-blood-and-honey-1-1200.webp",
+      "bytes": 328688,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1187,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d8455ade364e20a3e479a5eeb8d67e7eb80b3a7465a8a5a60cdbbcce60553f92",
+      "source_sha256": "808af828081393b08363157a4b974c9e2c481d39e4629ba28c375f5346d43fb5",
+      "subject": "artwork",
+      "work_slug": "warm-blood-and-honey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/warm-blood-and-honey-1-2000.webp",
+      "bytes": 839320,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1978,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5d2a894cfcca661f47799ee1145b1e5bd5dd46326bf2c6a291533082ea90c9ee",
+      "source_sha256": "808af828081393b08363157a4b974c9e2c481d39e4629ba28c375f5346d43fb5",
+      "subject": "artwork",
+      "work_slug": "warm-blood-and-honey"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/afterlife-1-600.webp",
+      "bytes": 16270,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        393
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "40a01f6cd172b62daa8f7d98966feeeb33469b69999361b590b1ca0d521f3c52",
+      "source_sha256": "f5f81c32b4268ebc59544b98c71331e21e44e261861eb161cab8523f1b2f622c",
+      "subject": "artwork",
+      "work_slug": "afterlife"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/afterlife-1-1200.webp",
+      "bytes": 78788,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        786
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "027a791b86767324236e5bf8d16ec49b6289b0b4dc0870f727866458f9a1f6f7",
+      "source_sha256": "f5f81c32b4268ebc59544b98c71331e21e44e261861eb161cab8523f1b2f622c",
+      "subject": "artwork",
+      "work_slug": "afterlife"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/afterlife-1-2000.webp",
+      "bytes": 280730,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1310
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "16b43665f52788a455353361d1a0baeda20e5c89911ae022a292bc8ec6bbbb36",
+      "source_sha256": "f5f81c32b4268ebc59544b98c71331e21e44e261861eb161cab8523f1b2f622c",
+      "subject": "artwork",
+      "work_slug": "afterlife"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/the-new-normal-1-600.webp",
+      "bytes": 25966,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        596,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aab53d01acd26ba0b946ee4a2ea35344cc87b3b0bad445b53ff158ada1cfa03d",
+      "source_sha256": "914126b97c56b761ff2ff261166774b70ed984229e9b3b11f35d6ed338d2fe8d",
+      "subject": "artwork",
+      "work_slug": "the-new-normal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/the-new-normal-1-1200.webp",
+      "bytes": 207528,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1193,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5ba5737d558978c55e7448c1a5049f922eef150742f9c1f2286d15b18e73e47a",
+      "source_sha256": "914126b97c56b761ff2ff261166774b70ed984229e9b3b11f35d6ed338d2fe8d",
+      "subject": "artwork",
+      "work_slug": "the-new-normal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/the-new-normal-1-2000.webp",
+      "bytes": 853830,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1988,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4d020c99c9ec7fd9b0b53fc4cac896ff3f776d72a0878efb6df450095a040e50",
+      "source_sha256": "914126b97c56b761ff2ff261166774b70ed984229e9b3b11f35d6ed338d2fe8d",
+      "subject": "artwork",
+      "work_slug": "the-new-normal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/foxes-in-the-snow-1-600.webp",
+      "bytes": 17042,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        400
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b2bc9e8e489dcc2cff2a5dc80e5986af76baf22b98e5f0ea0ddc6347cfeba97f",
+      "source_sha256": "c31ebfd048f5998c9bc5f4f14ea711d24ca40e848b1e531850f2c99e24e5ae3c",
+      "subject": "artwork",
+      "work_slug": "foxes-in-the-snow"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/foxes-in-the-snow-1-1200.webp",
+      "bytes": 42258,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        800
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "15fa2c796e2c7d938c886eac3b08d8150d7952ba9aba7531bf76041095b742c7",
+      "source_sha256": "c31ebfd048f5998c9bc5f4f14ea711d24ca40e848b1e531850f2c99e24e5ae3c",
+      "subject": "artwork",
+      "work_slug": "foxes-in-the-snow"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daire-lynch",
+      "asset": "plotart/artists/daire-lynch/img/foxes-in-the-snow-1-2000.webp",
+      "bytes": 85718,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-atxg623s4a2",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1334
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a278e5370137cdfd3ba0c9dcdd6d3fcad437fc1e1f680993fe3987a1a4b0cc36",
+      "source_sha256": "c31ebfd048f5998c9bc5f4f14ea711d24ca40e848b1e531850f2c99e24e5ae3c",
+      "subject": "artwork",
+      "work_slug": "foxes-in-the-snow"
     }
   ],
   "legacy_undeclared": [
