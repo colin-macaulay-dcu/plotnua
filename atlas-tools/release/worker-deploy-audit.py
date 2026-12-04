@@ -231,15 +231,22 @@ def run_jobs(run_id):
     return _jobs[run_id]
 
 
-_logs = {}
+_logs, _log_failures = {}, {}
 
 
 def job_log(job_id):
-    """The job's raw log text (cached); None if GitHub no longer has it or it cannot be read."""
+    """The job's raw log text (cached); None if GitHub no longer has it or it cannot be read. Each failure is counted by
+    its HTTP status (reported, never the log or the error text): on 4 Dec 2026 no audit run had ever read a job log
+    (0 "verified by version id" in every run, although each production job prints its version id), and the audit's
+    report did not say so."""
     if job_id not in _logs:
         r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job_id}/logs"], capture_output=True, text=True,
                            timeout=GH_TIMEOUT)
         _logs[job_id] = r.stdout if r.returncode == 0 else None
+        if r.returncode:
+            code = re.search(r"HTTP (\d{3})", r.stderr or "")
+            k = "HTTP " + code.group(1) if code else "exit %d" % r.returncode
+            _log_failures[k] = _log_failures.get(k, 0) + 1
     return _logs[job_id]
 
 
@@ -256,6 +263,14 @@ def evidence(d, hit):
     if m and hit[3].startswith(m.group(1)):
         return "verified-commit"
     return "window-only"
+
+
+def printed(log, pattern):
+    """The last line the job itself printed that matches `pattern` at its start (never an echoed script line, which
+    GitHub prefixes with colour codes); None when there is none."""
+    hits = [re.match(pattern, re.sub(r"^\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line)) for line in (log or "").splitlines()]
+    hits = [h for h in hits if h]
+    return hits[-1] if hits else None
 
 
 def said(log, marker):
@@ -408,6 +423,7 @@ def main(argv):
     strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
     rows = []
     _unknown.clear()
+    _log_failures.clear()
 
     def authorised_window(name, when):
         """The first job of an authorised workflow whose time encloses `when`; for plotnua-site only production jobs."""
@@ -434,9 +450,76 @@ def main(argv):
             return
         head = A.git("rev-parse", commit).stdout.strip()
         live = A.git("rev-parse", live).stdout.strip() if len(live) < 40 else live
-        if not covered(live, head):
+        if covered(live, head):
+            return
+        ok, why, unreadable = run_authority(run, live, head)
+        if ok:   # the authority the deploying run itself recorded at the time covers what it actually replaced
+            if rows and rows[-1]["run"] == run:
+                rows[-1]["authority"] = why
+            return
+        if unreadable:
+            problems.append(f"plotnua-site: {commit[:12]} went live at {when:%Y-%m-%d %H:%M} UTC{where} as a MATERIAL change by "
+                            f"today's records, and the authority recorded at the time cannot be checked: {why}")
+        else:
             problems.append(f"plotnua-site: {commit[:12]} went live at {when:%Y-%m-%d %H:%M} UTC{where} as a MATERIAL change "
-                            f"without the founder's approval")
+                            f"without the founder's approval ({why})")
+
+    def run_authority(run, live, head):
+        """(authorised, how, unreadable): the authority the DEPLOYING run recorded at the time it deployed (founder
+        decision, 4 Dec 2026: the audit must not re-classify a past deployment with today's records alone).
+
+        The run must be a push run of plotnua-site-deploy.yml on main for exactly this commit. Its host job printed the
+        commit it compared with ("Live commit: L") and the deploy authority's verdict ("DECISION=..."), and the
+        workflow then gated production on it:
+          routine | approved  the approval job did not run (it runs only for "material");
+          material            the approval job succeeded AND GitHub's run approvals record the founder's own "approved"
+                              review of THAT run in plotnua-site-production.
+        That authority covers L..head. It covers this deployment when L is what Cloudflare shows was live before it, or
+        an ancestor of it (a wider range); when L is newer (a SUPERSEDED commit the run took for live), live..L must be
+        covered in turn by the ranges above. Fail closed: an unreadable log, a missing or contradictory line, several
+        host attempts that disagree, or no founder review covers nothing. An unreadable GitHub record stops the audit."""
+        auth = authority()
+        A = auth["module"]
+        r = gh(f"repos/{REPO}/actions/runs/{run}")
+        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main" or r.get("event") != "push"
+                or r.get("head_sha") != head):
+            return False, f"run {run} is not a push run of {SITE_WORKFLOW} on main for this commit", False
+        jobs = run_jobs(run)
+        hosts = [j for j in jobs if j.get("name") == "host" and j.get("conclusion") == "success"]
+        if not hosts:
+            return False, f"run {run} has no successful host job", False
+        seen = set()
+        for h in hosts:
+            log = job_log(h["id"])
+            if log is None:
+                return False, f"the host job log of run {run}, which recorded its live commit and decision, is unreadable", True
+            L, D = printed(log, r"Live commit: ([0-9a-f]{40})\s*$"), printed(log, r"DECISION=(routine|approved|material)\s*$")
+            seen.add((L.group(1) if L else None, D.group(1) if D else None))
+        if len(seen) != 1:
+            return False, f"the host attempts of run {run} recorded different live commits or decisions", False
+        L, D = seen.pop()
+        if not (L and D):
+            return False, f"run {run}'s host job recorded no live commit or no decision", False
+        ran = [j for j in jobs if j.get("name") == "approval" and j.get("conclusion") not in (None, "skipped")]
+        if D in ("routine", "approved"):
+            if ran:
+                return False, f"run {run} recorded decision={D} but its approval job ran", False
+            how = f"decision={D} recorded by run {run}"
+        else:
+            founder = any(a.get("state") == "approved" and (a.get("user") or {}).get("login") == A.FOUNDER
+                          and any(e.get("name") == "plotnua-site-production" for e in a.get("environments", []))
+                          for a in gh(f"repos/{REPO}/actions/runs/{run}/approvals"))
+            if not (ran and all(j.get("conclusion") == "success" for j in ran) and founder):
+                return False, f"run {run} recorded decision=material without the founder's approval of that run", False
+            how = f"material, approved by the founder in plotnua-site-production in run {run}"
+        anc = lambda a, b: a == b or A.git("merge-base", "--is-ancestor", a, b).returncode == 0
+        if not anc(live, head):
+            return False, f"{head[:12]} does not contain the commit live before it", False
+        if anc(L, live):
+            return True, f"{how}, from {L[:12]}", False
+        if anc(live, L) and anc(L, head) and covered(live, L):
+            return True, f"{how}, from {L[:12]}; {live[:12]}..{L[:12]} covered", False
+        return False, f"{how}, but only from {L[:12]}; {live[:12]}..{L[:12]} is not covered", False
 
     decided, ranges = {}, {}
 
@@ -587,7 +670,7 @@ def main(argv):
     for run, why in sorted(_unknown.items()):
         problems.append(f"plotnua-site: production run {run}: whether it left its commit live cannot be determined ({why})")
     report = {"evidence": strength, "deployments": rows, "checked_deployments": checked, "workers": len(scripts), "window_hours": hours, "discrepancies": problems,
-              "coverage": coverage or "complete",
+              "coverage": coverage or "complete", "unreadable_job_logs": dict(_log_failures),
               "time": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     if "--report" in argv:
         Path(argv[argv.index("--report") + 1]).write_text(redact(json.dumps(report, indent=1)))
@@ -599,9 +682,13 @@ def main(argv):
         emit("  %d production run(s) checked from GitHub run records only" % strength["github-run-only"])
     for c in coverage:
         emit("  COVERAGE  " + c)
+    if _log_failures:
+        emit("  JOB LOGS  %d GitHub job log(s) could not be read (%s): evidence that depends on them is not counted"
+             % (sum(_log_failures.values()), ", ".join(f"{k} x{n}" for k, n in sorted(_log_failures.items()))))
     for r in rows:
         emit(f"  {r['evidence']:22} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}"
-              + (f"  after {r['predecessor']}" if r.get("predecessor") else ""))
+             + (f"  after {r['predecessor']}" if r.get("predecessor") else "")
+             + (f"; authorised as recorded at the time: {r['authority']}" if r.get("authority") else ""))
     for p in problems:
         emit("  DISCREPANCY  " + p)
     return 1 if problems else 0
