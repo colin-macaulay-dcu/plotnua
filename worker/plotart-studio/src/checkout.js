@@ -12,6 +12,7 @@
    evidence → close. Refunds and disputes are booked in an append-only ledger. */
 import * as R from './checkout-rules.js';
 import * as S from './stripe.js';
+import * as PM from './payment-methods.js';   // Klarna switch (Stage 2, K2): off by default; card only unless switched on and eligible
 import { PAYMENT_TERMS } from './payment-terms.js';
 
 import { Bad } from './lib.js';
@@ -990,7 +991,7 @@ export async function startCheckout(env, token, b) {
     s = await S.createSession(env, { account: o.provider_account, idem: `plotart-${o.id}-v${o.quote_version}-s${n + 1}`, order: o, title: `${art.title || 'Original artwork'} by ${seller.name}`,
       artworkCents: o.artwork_cents, deliveryCents: o.delivery_cents, feeCents: o.commission_cents, expiresAt: sessionExpires, buyerEmail: o.buyer_email,
       successUrl: `${env.CHECKOUT_ORIGIN}/q/${token}/return?result=success`, cancelUrl: `${env.CHECKOUT_ORIGIN}/q/${token}/return?result=cancel`,
-      statement: `${o.reference} · sold by ${seller.name} · introduced by PlotArt` });
+      statement: `${o.reference} · sold by ${seller.name} · introduced by PlotArt`, paymentMethods: PM.sessionPaymentMethods(env, o) });
   } catch (e) {
     await run(env, 'DELETE FROM artwork_reservations WHERE order_id = ?', o.id);
     throw new Bad(e instanceof S.StripeError ? `Checkout could not be opened: ${e.message}` : 'Checkout could not be opened', e.status && e.status < 500 ? 409 : 502);
