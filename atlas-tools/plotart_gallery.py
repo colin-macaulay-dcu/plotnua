@@ -62,6 +62,15 @@ _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$")
 TOP_KEYS = {"schema", "artist", "works", "publication"}
 
 
+def withhold_price(work):
+    """Price on request (platform rule, founder 4 Dec 2026): when the artist chose "Show 'Price on request' instead", the
+    price they stored stays in PlotArt Studio and is never published: not on a page, in structured data, in a collection
+    or in the public package (plotart/artists/<slug>/gallery.json). Returns the work as it may be published."""
+    if work.get("price_on_request"):
+        work = dict(work, price_eur=None)
+    return work
+
+
 def check_first_approved(pub):
     """first_approved_at, when present, is a UTC timestamp (A12 correction, 17 Nov 2026)."""
     v = pub.get("first_approved_at")

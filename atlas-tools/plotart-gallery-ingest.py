@@ -106,6 +106,9 @@ def main(export_dir, root):
                                      "price_eur", "price_on_request", "availability", "description",
                                      "ai_involvement", "ai_note", "ai_founder_decision")}
         ww["images"] = imgs
+        # Price on request (platform rule, founder 4 Dec 2026): a price the artist chose to withhold is never written to
+        # the public package, whatever the export carries. The artist's stored price stays in PlotArt Studio.
+        ww = G.withhold_price(ww)
         if w["ai_involvement"] == "generated" and w.get("ai_founder_decision") != "approved":
             warns.append("%s: declared as entirely prompt-generated; needs your eligibility decision" % w["slug"])
         if w["availability"] == "available" and w.get("price_eur") is None and not w.get("price_on_request"):

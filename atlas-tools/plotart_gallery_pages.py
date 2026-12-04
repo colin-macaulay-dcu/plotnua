@@ -71,9 +71,13 @@ def euro(n):
 
 
 def price_line(w):
+    # The visible price honours the artist's "price on request" choice (4 Dec 2026), exactly as the artwork meta
+    # (artwork_description), the structured-data Offer (plotart_seo.artwork_offer), the artist meta's lowest price and the
+    # under-€500 collection (plotart_search_content.is_under) already do: a work with price_on_request shows
+    # "Price on request" even when the export also carries a price_eur. No artwork data is changed here.
     a = w["availability"]
     if a == "available":
-        return euro(w["price_eur"]) if w.get("price_eur") else "Price on request"
+        return euro(w["price_eur"]) if w.get("price_eur") and not w.get("price_on_request") else "Price on request"
     return STATUS[a]
 
 
