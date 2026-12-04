@@ -44,7 +44,9 @@ FORBIDDEN = {"handling_note", "artist_email", "email", "replacement_value", "pri
 TITLE = "Art for Hire: Art Rental for Businesses in Ireland | PlotArt"
 DESC = ("Art for Hire: business art rental in Ireland. Original works by PlotArt artists for offices, hotels and clinics, "
         "agreed individually with each artist.")
-FINE = ("Works offered for hire are listed by their artists and checked by PlotArt. PlotArt introduces hirers to artists: it doesn't take "
+# No introductions (founder, 1 Dec 2026 decisions; 4 Dec 2026 direction): PlotArt selects the work and agrees the terms, and
+# enquiries come to PlotArt by email. The small print no longer says that artists list works or that PlotArt introduces hirers.
+FINE = ("Works offered for hire are selected by PlotArt and approved by their artists. PlotArt doesn't take "
         "artwork rent or deposits, arrange transport or insure work. Any PlotArt fee is separately agreed and invoiced. Photographs of artworks are supplied by the artist and credited where taken by someone else.")
 
 
@@ -186,7 +188,7 @@ def body(cards, api, form, bar=""):
 %(opportunities)s
 
 <section class="pa-hire-gal afh3-works" id="afh3-works" aria-labelledby="pa-hire-gal-h" data-hire-section%(works_hidden)s><div class="pa-wrap">
-  <div class="afh3-works-h"><h2 id="pa-hire-gal-h">Available to hire</h2><p>Every work is offered by its artist and checked by PlotArt.</p></div>
+  <div class="afh3-works-h"><h2 id="pa-hire-gal-h">Available to hire</h2><p>Every work is selected by PlotArt and approved by its artist.</p></div>
   <p class="pa-hire-note" data-hire-status role="status" hidden></p>
   <noscript><p class="pa-hire-note">Please turn on JavaScript to see which works are available for hire right now.</p></noscript>
   <p class="pa-hire-note" id="pa-hire-closed" data-hire-closed tabindex="-1" hidden>To ask about a work, email PlotArt with details of your space.</p>
