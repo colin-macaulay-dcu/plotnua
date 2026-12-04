@@ -74,6 +74,12 @@ check("Kevin Sharkey profile and abstract guide link to each other",
       kevin is not None
       and 'href="../../abstract-contemporary-art-ireland.html"' in (ROOT / "plotart/artists/kevin-sharkey/index.html").read_text()
       and 'href="artists/kevin-sharkey/"' in (ROOT / "plotart/abstract-contemporary-art-ireland.html").read_text())
+kevin_page = (ROOT / "plotart/artists/kevin-sharkey/index.html").read_text()
+check("Kevin Sharkey contextual headings use the full name, never Kevin alone",
+      "See Kevin Sharkey’s work" in kevin_page
+      and '<h2 id="agAboutH">About Kevin Sharkey</h2>' in kevin_page
+      and "See Kevin’s work" not in kevin_page
+      and '<h2 id="agAboutH">About Kevin</h2>' not in kevin_page)
 
 # A self-contained synthetic fixture: the release gate must also work after the
 # last real artist withdraws. Never depend on an artist remaining published.
