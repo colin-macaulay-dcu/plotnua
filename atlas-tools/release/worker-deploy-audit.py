@@ -56,8 +56,11 @@ def cf(path):
     return d["result"]
 
 
+GH_TIMEOUT = 120   # seconds per GitHub API call: a stalled call fails the audit (and alerts) instead of hanging silently
+
+
 def gh(path):
-    out = subprocess.run(["gh", "api", path], capture_output=True, text=True)
+    out = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=GH_TIMEOUT)
     if out.returncode:
         raise RuntimeError("GitHub API %s unreadable" % path.split("?")[0])
     return json.loads(out.stdout)
@@ -92,7 +95,8 @@ _logs = {}
 def job_log(job_id):
     """The job's raw log text (cached); '' if GitHub no longer has it."""
     if job_id not in _logs:
-        r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job_id}/logs"], capture_output=True, text=True)
+        r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job_id}/logs"], capture_output=True, text=True,
+                           timeout=GH_TIMEOUT)
         _logs[job_id] = r.stdout if r.returncode == 0 else ""
     return _logs[job_id]
 
@@ -112,10 +116,22 @@ def evidence(d, hit):
     return "window-only"
 
 
+_authority = {}
+
+
 def authority():
-    spec = importlib.util.spec_from_file_location("auth", HERE / "plotnua-deploy-authority.py")
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m
+    """The deploy authority module and its two GitHub record sets, loaded ONCE per audit.
+
+    The founder-approval record (fetch_approved) costs several hundred sequential GitHub API calls (about 140 s,
+    4 Dec 2026). Since the A4/A5 cutover every routine publication deploys plotnua-site to production, so the
+    48-hour window holds dozens of production deployments; fetching both records afresh for each one (twice for
+    the approvals) ran the audit past its 20-minute limit on 2, 3 and 4 Dec 2026. The records describe main as a
+    whole, not one deployment, so one read per audit gives every deployment exactly the same evidence as before."""
+    if not _authority:
+        spec = importlib.util.spec_from_file_location("auth", HERE / "plotnua-deploy-authority.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        _authority.update(module=m, updates=m.fetch_updates(), approved=m.fetch_approved())
+    return _authority
 
 
 def main(argv):
@@ -165,14 +181,15 @@ def main(argv):
             # plotnua.ie production: the deployed commit must pass the deploy authority on its own
             m = re.fullmatch(r"main ([0-9a-f]{12})", msg)
             if name == "plotnua-site" and m and hit[4] == "production":
-                A = authority()
+                auth = authority()
+                A = auth["module"]
                 head = A.git("rev-parse", m.group(1)).stdout.strip()
                 prev = next((re.fullmatch(r"main ([0-9a-f]{12})", (x.get("annotations") or {}).get("workers/message", ""))
                              for x in deps if t(x["created_on"]) < when and (x.get("annotations") or {}).get("workers/message", "").startswith("main ")), None)
                 live = A.git("rev-parse", prev.group(1)).stdout.strip() if prev else \
                     json.load(open(HERE / "flags.json")).get("plotnua_worker_baseline", "")
-                lines, decision = A.decide(live, head, A.fetch_updates(), A.fetch_approved())
-                approved_run = any(a["run"] == hit[2] and a.get("environment") == "plotnua-site-production" for a in A.fetch_approved())
+                lines, decision = A.decide(live, head, auth["updates"], auth["approved"])
+                approved_run = any(a["run"] == hit[2] and a.get("environment") == "plotnua-site-production" for a in auth["approved"])
                 if decision == "material" and not approved_run:
                     problems.append(f"plotnua-site: {m.group(1)} went live at {when:%Y-%m-%d %H:%M} UTC as a MATERIAL change without the founder's approval")
     report = {"evidence": strength, "deployments": rows, "checked_deployments": checked, "workers": len(scripts), "window_hours": hours, "discrepancies": problems,
