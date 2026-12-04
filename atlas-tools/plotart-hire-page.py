@@ -39,9 +39,11 @@ PROVINCES = (("Connacht", ("Galway", "Leitrim", "Mayo", "Roscommon", "Sligo")),
              ("Munster", ("Clare", "Cork", "Kerry", "Limerick", "Tipperary", "Waterford")),
              ("Ulster", ("Antrim", "Armagh", "Cavan", "Derry", "Donegal", "Down", "Fermanagh", "Monaghan", "Tyrone")))
 FORBIDDEN = {"handling_note", "artist_email", "email", "replacement_value", "price_eur", "fee", "private"}
-TITLE = "Art for Hire: Original Irish Art for Businesses | PlotArt"   # SEO and analytics package, 26 Nov 2026 (section 2.4)
-DESC = ("Proposed terms for renting original Irish art for offices, hotels, restaurants and clinics. Rentals are being prepared: "
-        "register your interest.")
+# Art for Hire SEO (founder approval 1 Dec 2026, 21:24 and 21:29; handover sections 2.1 and 2.2): enquiries are open by
+# email, rental terms are agreed for each placement and no public price is stated.
+TITLE = "Art for Hire: Art Rental for Businesses in Ireland | PlotArt"
+DESC = ("Art for Hire: business art rental in Ireland. Original works by PlotArt artists for offices, hotels and clinics, "
+        "agreed individually with each artist.")
 FINE = ("Works offered for hire are listed by their artists and checked by PlotArt. PlotArt introduces hirers to artists: it doesn't take "
         "artwork rent or deposits, arrange transport or insure work. Any PlotArt fee is separately agreed and invoiced. Photographs of artworks are supplied by the artist and credited where taken by someone else.")
 
@@ -160,9 +162,12 @@ def body(cards, api, form, bar=""):
     # the approved-works catalogue (hidden until works are approved), the full terms on demand, then one closing action.
     # PlotArt coordinates every placement; the approved rates, splits and protections are unchanged.
     business_on = SHELL.SEO.switches().get("business_rental_information") is True
-    lede = ("Rent original Irish art for your workplace, hotel or project. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
+    # Intro line under the H1 (handover section 2.5, approved 1 Dec 2026), followed by the coordination statement guard L17 requires.
+    lede = ("Art rental for offices, hotels, clinics and workplaces across the island of Ireland, including Dublin and Belfast. "
+            "Selected works by PlotArt artists can be considered for six-month business rental, agreed individually with the artist. "
+            "Every work remains for sale. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
             if business_on else "Hire original Irish art for an interior, a staged home or a project. PlotArt selects the work and coordinates it with the artist.")
-    second = '<a class="afh3-link" href="#pricing">See pricing</a>' if business_on else '<a class="afh3-link" href="#open-artists">See the artists</a>'
+    second = '<a class="afh3-link" href="#afh3-how">How it works</a>' if business_on else '<a class="afh3-link" href="#open-artists">See the artists</a>'
     return """
 <section class="afh3-hero" aria-labelledby="afh3-h">
   <div class="afh3-hero-art"><img src="%(art)s" alt="%(alt)s" width="1332" height="940" fetchpriority="high"></div>
@@ -184,10 +189,11 @@ def body(cards, api, form, bar=""):
   <div class="afh3-works-h"><h2 id="pa-hire-gal-h">Available to hire</h2><p>Every work is offered by its artist and checked by PlotArt.</p></div>
   <p class="pa-hire-note" data-hire-status role="status" hidden></p>
   <noscript><p class="pa-hire-note">Please turn on JavaScript to see which works are available for hire right now.</p></noscript>
-  <p class="pa-hire-note" id="pa-hire-closed" data-hire-closed tabindex="-1" hidden>Hire enquiries are not yet open.</p>
+  <p class="pa-hire-note" id="pa-hire-closed" data-hire-closed tabindex="-1" hidden>To ask about a work, email PlotArt with details of your space.</p>
   %(region)s
 </div></section>
 %(terms)s
+%(faq)s
 <section class="afx-sec afx-close" id="next-steps" aria-labelledby="afx-close-h"><div class="pa-wrap">
   <h2 class="afx-h2" id="afx-close-h">Tell us about your space.</h2>
   <p class="afx-lede">We’ll come back with a first selection, or a few questions.</p>
@@ -199,46 +205,81 @@ def body(cards, api, form, bar=""):
        "works_hidden": "" if cards else " hidden", "lede": lede, "second": second, "sel": BUSINESS.SELECTION, "brief": BUSINESS.BRIEF,
        "business": ("\n" + BUSINESS.REGION + "\n") if business_on else "", "terms": BUSINESS.TERMS if business_on else ARTISTS_ONLY,
        "artist_line": BUSINESS.ARTIST_LINE if business_on else "", "api": E(api), "enq": "on" if form else "off",
-       "status": status(bool(cards), form, business_on), "sizes": SIZES}
+       "status": status(bool(cards), form, business_on), "sizes": SIZES, "faq": faq() if business_on else ""}
 
 
-# Growth package (27 Nov 2026): where Art for Hire stands, said plainly. Every statement has a source in the repository:
+# Where Art for Hire stands (growth package, 27 Nov 2026; corrected to the founder's decisions of 1 Dec 2026, 21:24 and 21:29,
+# handover section 2.3). Every statement has a source in the repository or the founder's decision:
+#  - Art for Hire is open: businesses are invited to email PlotArt (plotart_business_rental.SELECTION); the online enquiry
+#    form stays OFF (art_for_hire_enquiry_form false; HIRE_ENQUIRIES_ENABLED / HIRE_TERMS_ENABLED unchanged);
 #  - artists open to hire: the artist opportunity list (plotart_opportunities, "art_for_hire"), which is interest only;
-#  - register interest: the hello@plotnua.ie selection request (plotart_business_rental.SELECTION);
-#  - works listed for hire: none can be while HIRE_TERMS_ENABLED is "false" in worker/plotart-studio/wrangler.toml (hire.js:
-#    artist acceptance of PA-AFH, the artist's own offer and founder approval are all required); said from the catalogue;
-#  - enquiries: art_for_hire_enquiry_form (launch switches) is false;
-#  - the rental terms: plotart-business-rental-terms.md (PA-BHR-2026-11 v1.1) describes them as the "proposed business rental
-#    model", "not an executed contract", "not been independently reviewed by a solicitor or insurer", and "Each work requires
-#    the artist's express approval".
-# No price or percentage appears here: the only figures stay inside the approved business region (guard L17).
+#  - works listed for hire: said from the catalogue; each artist must approve each work and its terms (hire.js);
+#  - rental terms are agreed individually for each placement, with the artist's approval; the agreement template
+#    (plotart-business-rental-terms.md, PA-BHR-2026-11 v1.1) has not been independently reviewed by a solicitor or insurer.
+# No price or percentage appears here: the public page states no rental rate (founder decision, 1 Dec 2026; guard L17).
 def status(listed, form, business_on):
     works = ("Works their artists have approved for hire are shown under “Available to hire” below." if listed else
              "No work is listed for hire yet. Each artist must approve each work, and its terms, before it can be offered.")
     enquiries = ("You can enquire about a listed work on this page." if form else
-                 "Hire enquiries through this page are not yet open. To register interest, email PlotArt.")
-    terms = ('<dt>The rental terms</dt><dd>The monthly rate, the six-month initial term, the artist’s and PlotArt’s shares, and the '
-             'arrangements for insurance, transport and sales described below are PlotArt’s proposed model. They are not yet in use.</dd>'
+                 "To ask about Art for Hire, email PlotArt with details of your space.")
+    terms = ('<dt>The rental terms</dt><dd>Rental terms are agreed individually for each placement, with the artist’s approval.</dd>'
              '<dt>The agreement</dt><dd>The agreement template has not yet been independently reviewed by a solicitor or an insurer. '
              'Nothing is agreed until each side signs the completed details.</dd>') if business_on else ""
     return """<section class="afx-sec" id="status" aria-labelledby="afx-status-h"><div class="pa-wrap">
-  <div class="afx-head"><h2 class="afx-h2" id="afx-status-h">Where Art for Hire stands.</h2><p class="afx-lede">Art for Hire is being prepared. Here is what you can do today, and what is still proposed.</p></div>
+  <div class="afx-head"><h2 class="afx-h2" id="afx-status-h">Where Art for Hire stands.</h2><p class="afx-lede">Art for Hire is open to businesses across the island of Ireland. Each placement is agreed individually with the artist.</p></div>
   <div class="afx-offers">
     <article class="afx-offer afx-offer--main">
       <h3>Available now</h3><p class="afx-for">Open to businesses and artists today.</p>
       <dl><dt>Meet the artists</dt><dd>Browse the PlotArt artists who have said they would welcome conversations about hiring out their work.</dd>
-      <dt>Register interest</dt><dd>Email PlotArt about your space: location, wall sizes, number of works, budget and dates. We’ll come back with a first selection, or a few questions.</dd>
+      <dt>Ask about Art for Hire</dt><dd>Email PlotArt about your space: location, wall sizes, number of works, budget and dates. We’ll come back with a first selection, or a few questions.</dd>
       <dt>See sizes and prices</dt><dd>Every available work is in <a href="../artworks/">All Artworks</a>, with the artist’s own measurements and asking price.</dd>%(guide)s</dl>
-      <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Register interest</a></p>
+      <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Email PlotArt</a></p>
     </article>
     <article class="afx-offer">
-      <h3>Proposed</h3><p class="afx-for">Not yet in place.</p>
+      <h3>Each placement</h3><p class="afx-for">Agreed individually with the artist.</p>
       <dl>%(terms)s<dt>Works for hire</dt><dd>%(works)s</dd><dt>Enquiries</dt><dd>%(enquiries)s</dd></dl>
     </article>
   </div>
   <p class="afx-note">Nothing on this page means that an artist has agreed to rental terms. Terms would apply only to a specific work, once its artist has approved it and a written agreement is signed.</p>
 </div></section>""" % {"guide": ('<dt>For artists</dt><dd>Read the proposed artist guide and agreement template (PDF, below).</dd>' if business_on else ""),
                         "sel": BUSINESS.SELECTION, "terms": terms, "works": works, "enquiries": enquiries}
+
+
+# Art for Hire FAQ (handover section 2.6; the seven questions approved exactly as written by the founder, 1 Dec 2026, 21:29):
+# a compact disclosure list after "The details." No percentages, euro figures, worked examples, tax statements, delivery
+# promises or claims that particular works are available now. FAQPage structured data is not added: the PlotArt SEO
+# helper (plotart_seo) has no FAQPage support, and the handover allows it only without new code paths or dependencies.
+FAQ = (
+    ("What is Art for Hire?",
+     "Art for Hire is PlotArt’s business art rental service. Selected original works by PlotArt artists can be considered for "
+     "six-month rental by businesses, with every placement agreed individually with the artist."),
+    ("Who is it for?",
+     "Offices, hotels, restaurants, clinics and shared workspaces looking for original art by artists living and working in Ireland."),
+    ("Where is Art for Hire available?",
+     "Across the island of Ireland, including Dublin and Northern Ireland, subject to the practical, insurance and cross-border "
+     "arrangements for each placement. We do not offer rental outside Ireland."),
+    ("How are artworks chosen?",
+     "Tell us about your space, wall sizes and the number of works you have in mind, and we will suggest a selection. Each "
+     "placement is confirmed only once the artist has approved it."),
+    ("Can we buy a work we are renting?",
+     "Yes. Every rented work remains available for purchase, and buying is always welcome."),
+    ("Who arranges transport, installation, removal and insurance?",
+     "The renting business arranges and pays for them, and they are agreed in writing before any artwork is moved."),
+    ("How are rental terms agreed?",
+     "Terms are agreed individually for each placement, with the artist’s approval, before anything is confirmed. To begin, "
+     "email us with details of your space."),
+)
+
+
+def faq():
+    items = "\n".join('    <details><summary>%s</summary><div><p>%s</p></div></details>' % (E(q), E(a).replace(
+        "email us", '<a href="%s" data-pa-track="hire_request_selection">email us</a>' % BUSINESS.SELECTION, 1)) for q, a in FAQ)
+    return """<section class="afx-sec" id="faq" aria-labelledby="afx-faq-h"><div class="pa-wrap">
+  <div class="afx-head"><h2 class="afx-h2" id="afx-faq-h">Questions.</h2></div>
+  <div class="afx-details">
+%s
+  </div>
+</div></section>""" % items
 
 
 # Sizes and spaces (growth package, 27 Nov 2026): no longer published (design standard, founder approval 29 Nov 2026); the
