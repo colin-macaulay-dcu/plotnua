@@ -26,6 +26,8 @@ STANDARD = [
     ("node atlas-tools/prove-plotart-wall-size.cjs", "WALL SIZE CALCULATIONS ·", "PlotArt wall-size geometry, input validation and shared comparisons"),
     ("python3 atlas-tools/prove-plotart-buyers.py", "PLOTART BUYERS ·", "PlotArt buyer guide copy, prices and automatic withdrawal cleanup"),
     ("python3 atlas-tools/prove-plotart-search.py", "PLOTART SEARCH ·", "PlotArt public search and sitemap boundary"),
+    ("python3 atlas-tools/prove-plotart-price-on-request.py", "14 checks, 14 passed, 0 failed", "PlotArt Price on request rule P1-P9 (4 Dec 2026)"),
+    ("node worker/plotart-studio/test/prove-price-on-request.mjs", "9 checks, 9 passed, 0 failed", "Studio Price on request preview and export S1-S4"),
     ("python3 atlas-tools/build-global-header.py --check", "CHECK OK — 2 pages", "global header builder"),
     # 27 since DISC-031 The Natural Swimming Garden (26 Oct 2026); production had 26 after the maker guides.
     # 28 since the DISC-033 The Hidden Flood Barrier release candidate (27 Oct 2026).

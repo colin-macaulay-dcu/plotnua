@@ -25,8 +25,11 @@ export function nameHeading(name) {
   return `<h1 style="--pa-name-ch:${longest}">${nameWords(name)}</h1>`;
 }
 
+/* The artist's "Show 'Price on request' instead" choice wins over a stored price, here exactly as on the website
+   (atlas-tools/plotart_gallery_pages.price_line): the preview shows the work as the public will see it. The stored price
+   stays in the Studio for the artist's and founder's own use. Platform rule, founder 4 Dec 2026. */
 export function priceLine(w) {
-  if (w.availability === 'available') return w.price_eur ? euro(w.price_eur) : 'Price on request';
+  if (w.availability === 'available') return w.price_eur && !w.price_on_request ? euro(w.price_eur) : 'Price on request';
   return STATUS[w.availability];
 }
 export function sizeLine(w) {

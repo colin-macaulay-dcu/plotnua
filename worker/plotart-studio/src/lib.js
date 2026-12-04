@@ -331,7 +331,9 @@ export function exportGallery(snap, { version, approvedAt, licenceVersion, licen
       ...(a.exhibitions ? { exhibitions: a.exhibitions } : {}) },
     works: snap.works.map((w, i) => ({
       id: w.id, slug: w.slug, title: w.title, year: w.year, medium: w.medium, materials: w.materials, h_cm: w.h_cm, w_cm: w.w_cm,
-      d_cm: w.d_cm, price_eur: w.price_eur, price_on_request: w.price_on_request, availability: w.availability,
+      // a price the artist chose to withhold ("Price on request") never leaves the Studio: the export is published as
+      // public data (plotart/artists/<slug>/gallery.json). The Studio keeps it. Platform rule, founder 4 Dec 2026.
+      d_cm: w.d_cm, price_eur: w.price_on_request ? null : w.price_eur, price_on_request: !!w.price_on_request, availability: w.availability,
       description: w.description, order: i + 1, ai_involvement: w.ai_involvement, ai_note: w.ai_note,
       ai_founder_decision: aiDecisions[w.id] || null,
       images: w.images.map(m => img(m, m.role)) })),

@@ -81,6 +81,14 @@ jobs:
           python3 atlas-tools/prove-plotart-wall-size.py
           node atlas-tools/prove-plotart-wall-size.cjs
 
+      # PRICE ON REQUEST (platform rule, founder approval 4 Dec 2026): a price the artist chose to withhold is never shown
+      # or published: not on a page, in structured data, in a collection or in the public gallery data; the Studio preview
+      # shows it as the public will see it. Publicly priced works are unaffected.
+      - name: Prove the Price on request rule (website, public data and Studio)
+        run: |
+          python3 atlas-tools/prove-plotart-price-on-request.py
+          node worker/plotart-studio/test/prove-price-on-request.mjs
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
