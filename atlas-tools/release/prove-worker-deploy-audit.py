@@ -70,7 +70,7 @@ def auto_versions(runs, extra=(), drop=()):
 
 
 def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mod=None, cf_mode="capped", per_page=100,
-             vers_cap=None, gh_fail=None, many=None):
+             vers_cap=None, gh_fail=None, many=None, hours=48):
     """site_deps: [(time, sha, run)] or deployment dicts, newest first; runs: {run: R(...)}; other: {Worker: [deployments]};
     versions: {Worker: [versions]} (plotnua-site defaults to auto_versions(runs)); cf_mode: "capped" (the observed
     behaviour: the latest 10, whatever the page) or "paged" (page/per_page honoured) or "endless"."""
@@ -93,7 +93,7 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
             jobs.append({"id": run * 10 + 3, "name": "approval", "conclusion": v["approval"], "started_at": iso(at - M(8)),
                          "completed_at": iso(at - M(5))})
         if v.get("site_at"):
-            jobs.append({"id": run * 10 + 2, "name": "site", "conclusion": "success", "started_at": iso(v["site_at"] - M(2)),
+            jobs.append({"id": run * 10 + 2, "name": "site", "conclusion": v.get("site_conclusion", "success"), "started_at": iso(v["site_at"] - M(2)),
                          "completed_at": iso(v["site_at"] + M(2))})
         return jobs
 
@@ -122,14 +122,14 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
                                            "path": f".github/workflows/{wf}"} for i in range(100)]}
             c = re.search(r"created=>=([0-9TZ:-]+)", path)
             since = W.t(c.group(1)) if c else None
-            sel = [{"id": r, "head_sha": v["sha"], "head_branch": "main", "event": "push", "path": f".github/workflows/{wf}"}
+            sel = [{"id": r, "head_sha": v["sha"], "head_branch": v.get("branch", "main"), "event": v.get("event", "push"), "path": f".github/workflows/{wf}"}
                    for r, v in runs.items() if v.get("wf", SITE_WF) == wf and (since is None or v["at"] - M(10) >= since)]
             return {"workflow_runs": sel if page == 1 else []}
         run = int(path.split("/runs/")[1].split("/")[0])
         if run >= 9 * 10**11: return {"jobs": []}
         v = runs[run]
         if re.search(r"/runs/\d+$", path):   # the run record
-            return {"id": run, "head_sha": v["sha"], "head_branch": "main", "event": v.get("event", "push"),
+            return {"id": run, "head_sha": v["sha"], "head_branch": v.get("branch", "main"), "event": v.get("event", "push"),
                     "path": ".github/workflows/" + v.get("wf", SITE_WF)}
         if path.endswith("/approvals"):      # GitHub's run approvals record
             return v.get("approvals", [])
@@ -139,13 +139,14 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
 
     logs = {r * 10: v["log"] for r, v in runs.items() if "log" in v}
     logs.update({r * 10 + 1: v["host_log"] for r, v in runs.items() if "host_log" in v})
+    logs.update({r * 10 + 2: v["site_log"] for r, v in runs.items() if "site_log" in v})
     W.cf, W.gh, W.job_log = cf, gh, lambda job_id: logs.get(job_id, "")
     W.CF_PER_PAGE, W._now = per_page, lambda: NOW
     for c in (W._jobs, W._logs, W._production, W._authority, W._unknown, W._log_failures): c.clear()
     W._authority.update(module=A, updates=UPDATES, approved=approvals)
     out, rep = io.StringIO(), Path(tempfile.mkdtemp()) / "audit.json"
     with contextlib.redirect_stdout(out):
-        code = W.main(["audit", "--hours", "48", "--report", str(rep)])
+        code = W.main(["audit", "--hours", str(hours), "--report", str(rep)])
     return code, out.getvalue(), json.loads(rep.read_text())
 
 
@@ -377,6 +378,45 @@ def log_failures():
     return m.job_log(1) is None and m.job_log(2) is None and m._log_failures == {"HTTP 403": 2} and 'emit("  JOB LOGS' in SRC
 check("R6.10 an unreadable job log is counted by its HTTP status and the audit prints a JOB LOGS line", log_failures(), "")
 
+# ---- R7 founder-approved historical decisions for issue #148 (4 Dec 2026) -----------------------------------------
+HIST_RUN = 45990734111
+HIST_AT = dt.datetime.fromisoformat("2026-11-27T11:29:00+00:00")
+HIST_VERSION = "11111111-2222-4333-8444-555555555555"
+def historical_test(W, run=HIST_RUN, at=HIST_AT, message=None, event="workflow_dispatch", site_log=None, branch="main"):
+    message = message if message is not None else "test " + CONTENT[:12]
+    site_log = site_log if site_log is not None else "Current Version ID: " + HIST_VERSION
+    rr = {run: R(at, CONTENT, deployed=False, event=event, branch=branch, site_at=at, site_log=site_log)}
+    return scenario([dep(0, at, message, versions=[HIST_VERSION])], rr, mod=W, hours=200)
+case("R7.1", "an exact named pre-cutover workers.dev-only test deployment is recognised",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and any(x.get("evidence") == "pre-cutover-test"
+                                                                                for x in r["deployments"]), o))(*historical_test(W)))
+case("R7.2", "a pre-cutover test run not named in the founder-approved record remains a discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and not any(x.get("evidence") == "pre-cutover-test" for x in r["deployments"]), o))(
+         *historical_test(W, run=45990734112)))
+case("R7.3", "a named test run after the public-site cutover remains a discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and not any(x.get("evidence") == "pre-cutover-test" for x in r["deployments"]), o))(
+         *historical_test(W, at=dt.datetime.fromisoformat("2026-12-01T00:00:00+00:00"))))
+case("R7.4", "the historical test message must be exactly test <run sha12>",
+     lambda W: (lambda c, o, r: (c == 1 and not any(x.get("evidence") == "pre-cutover-test" for x in r["deployments"]), o))(
+         *historical_test(W, message="manual test " + CONTENT[:12])))
+case("R7.5", "the historical run must be workflow_dispatch on main",
+     lambda W: (lambda c, o, r: (c == 1 and not any(x.get("evidence") == "pre-cutover-test" for x in r["deployments"]), o))(
+         *historical_test(W, event="push")))
+case("R7.6", "every deployed version id must be printed by that run's successful site job",
+     lambda W: (lambda c, o, r: (c == 1 and not any(x.get("evidence") == "pre-cutover-test" for x in r["deployments"]), o))(
+         *historical_test(W, site_log="Uploaded plotnua-site")))
+
+GAP_END = dt.datetime.fromisoformat("2026-11-27T00:09:00+00:00")
+GAP_RUNS = {7000 + i: R(GAP_END + H(i), "a" * 40, wf="plotart-site-deploy.yml", job="deploy") for i in range(10)}
+GAP_DEPS = [dep(i, v["at"], "main aaaaaaaaaaaa") for i, v in enumerate(GAP_RUNS.values())]
+def historical_gap(W, hours):
+    return scenario([], GAP_RUNS, other={"plotart-site": GAP_DEPS}, versions={"plotart-site": []}, mod=W, hours=hours)
+case("R7.7", "the exact accepted plotart-site historical gap stays visibly PARTIAL but is not a discrepancy",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and r["coverage"] != "complete"
+                                  and "founder-accepted historical gap" in o, o))(*historical_gap(W, 263)))
+case("R7.8", "a gap beginning before the accepted interval remains a discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and disc(r, "COVERAGE GAP"), o))(*historical_gap(W, 265)))
+
 # ---- R4 governance kept ---------------------------------------------------------------------------------------------
 WFP = ROOT / ".github/workflows/worker-deploy-audit.yml"
 def wf_checks(text):
@@ -426,6 +466,12 @@ check("R4.4 the authorised workflows of every Worker are unchanged from #149's b
     "plotnua-art-space-register": ["application-review-deploy.yml", "commercial-capture-config.yml"]}
       and W.TEST_WORKERS == {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
       and W.NON_DEPLOYING == {"host", "check", "preview", "approval", "authority"}, "")
+hist = json.load(open(ROOT / "governance/worker-audit-historical-decisions.json"))
+check("R4.5 the historical decision record names only the seven reviewed runs and the two accepted gaps",
+      set(hist["pre_cutover_test_runs"]) == {45990734111, 45999691613, 46001487388, 46003923865, 46035459737, 46151835077, 46176334389}
+      and {(g["worker"], g["from"], g["to"]) for g in hist["accepted_coverage_gaps"]} == {
+          ("plotart-site", "2026-11-23T22:28:00Z", "2026-11-27T00:09:00Z"),
+          ("plotnua-site", "2026-11-23T22:28:00Z", "2026-11-27T11:29:00Z")}, "")
 
 # ---- R5 the account id is never printed or reported (4 Dec 2026, #149 assurance review) -----------------------------
 FAKE_ID = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"                       # synthetic: the shape of a Cloudflare account id
@@ -488,7 +534,8 @@ for key, (label, fn) in CASES.items():
 # ---- mutations: remove each guard; the case it protects must then fail -------------------------------------------------
 MUTATIONS = [
     ("gap without a complete version history is a discrepancy", "R1.3",
-     '        if why:\n            problems.append(f"{name}: COVERAGE GAP', '        if False:\n            problems.append(f"{name}: COVERAGE GAP'),
+     '        if why and not accepted_gap:\n            problems.append(f"{name}: COVERAGE GAP',
+     '        if False:\n            problems.append(f"{name}: COVERAGE GAP'),
     ("version numbers must be contiguous", "R1.4",
      "    if any(a - b != 1 for a, b in zip(nums, nums[1:])):", "    if False:"),
     ("a non-workflow version in the gap is a discrepancy", "R1.5",
@@ -554,6 +601,15 @@ MUTATIONS = [
     ("only a push run of the deploy workflow on main can record authority", "R6.9",
      '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main" or r.get("event") != "push"',
      '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main"'),
+    ("only a named historical run may count", "R7.2", "w[2] in test_runs and w[4] == \"site\"", "True and w[4] == \"site\""),
+    ("the historical exception ends at the recorded public-site cutover", "R7.3", "when >= cutover", "False"),
+    ("the historical message must match exactly", "R7.4", 're.fullmatch(r"test ([0-9a-f]{12})", msg)',
+     're.search(r"test ([0-9a-f]{12})", msg)'),
+    ("the historical run must be workflow_dispatch", "R7.5", 'record.get("event") != "workflow_dispatch"', "False"),
+    ("the historical job log must name every deployed version", "R7.6",
+     "log is None or not all(v in log for v in versions)", "False"),
+    ("an accepted gap must stay wholly inside its reviewed interval", "R7.8",
+     't(g["from"]) <= start and end <= t(g["to"])', "True"),
     ("an approval range counts only from plotnua-site-production", "R3.6",
      '            if a.get("environment") != "plotnua-site-production" or a.get("sha") == live:', '            if a.get("sha") == live:'),
     ("a superseded run's approval carries through the range it showed", "R2.7",

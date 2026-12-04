@@ -48,6 +48,13 @@ GitHub does not mask, so every run printed it in the step's env block. The workf
 or not at all: without it the audit reads it from Cloudflare with the existing token (exactly one account, else it
 stops with exit 2 and an alert). Everything the audit prints, and its report, passes through redact(): the account id,
 and any other 32-hex identifier, is replaced by "[account id masked]".
+
+HISTORICAL DECISIONS (founder approval 4 Dec 2026, issue #148). Seven named workflow_dispatch runs on 27-28 Nov may
+count as workers.dev-only test deployments of plotnua-site before the public-site cutover, but only when the deployment
+is before the recorded cutover, its exact "test <sha12>" message matches the run, it falls inside that run's successful
+site job, and every deployed version id is present in that job's log. Two exact pre-cutover evidence gaps are accepted
+as historical limitations; they remain visibly PARTIAL coverage and never make a wider or later gap pass. Both
+decisions are data in governance/worker-audit-historical-decisions.json and are changed only by review.
 """
 import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
@@ -419,6 +426,10 @@ def main(argv):
     since = now - dt.timedelta(hours=hours)
     _window_hours[0] = hours
     ack = {a["version_id"]: a for a in json.load(open(HERE.parents[1] / "governance/worker-dashboard-changes.json"))["acknowledged"]}
+    historical = json.load(open(HERE.parents[1] / "governance/worker-audit-historical-decisions.json"))
+    test_runs = {int(r) for r in historical["pre_cutover_test_runs"]}
+    cutover = t(historical["plotnua_public_worker_cutover"])
+    accepted_gaps = historical["accepted_coverage_gaps"]
     problems, checked, cache, coverage = [], 0, {}, []
     strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
     rows = []
@@ -436,6 +447,44 @@ def main(argv):
             if hit:
                 return hit
         return None
+
+    def pre_cutover_test(name, deployment, when):
+        """The one founder-approved historical exception: an exact, logged workers.dev-only test deploy.
+
+        It is deliberately narrower than authorised_window(): only the seven reviewed run ids, before the cutover,
+        workflow_dispatch on main, the successful `site` job, an exact test message for that run's commit, and every
+        version id printed by that same job. Missing or unreadable evidence returns no match and remains a discrepancy.
+        """
+        if name != "plotnua-site" or when >= cutover or deployment.get("source") != "wrangler":
+            return None
+        msg = (deployment.get("annotations") or {}).get("workers/message", "")
+        m = re.fullmatch(r"test ([0-9a-f]{12})", msg)
+        versions = [v.get("version_id") for v in deployment.get("versions", []) if v.get("version_id")]
+        if not m or not versions:
+            return None
+        key = (SITE_WORKFLOW, False)
+        if key not in cache:
+            cache[key] = windows(SITE_WORKFLOW, since - dt.timedelta(hours=2))
+        matches = [w for w in cache[key] if w[2] in test_runs and w[4] == "site"
+                   and w[0] - SLACK_BEFORE <= when <= w[1] + SLACK_AFTER and w[3].startswith(m.group(1))]
+        if len(matches) != 1:
+            return None
+        hit = matches[0]
+        record = gh(f"repos/{REPO}/actions/runs/{hit[2]}")
+        job = next((j for j in run_jobs(hit[2]) if j.get("id") == hit[5]), None)
+        if (record.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or record.get("head_branch") != "main"
+                or record.get("event") != "workflow_dispatch" or not job or job.get("name") != "site"
+                or job.get("conclusion") != "success"):
+            return None
+        log = job_log(hit[5])
+        if log is None or not all(v in log for v in versions):
+            return None
+        return hit
+
+    def accepted_coverage_gap(name, start, end):
+        """True only when this incomplete interval is wholly inside an exact founder-accepted historical gap."""
+        return any(g.get("worker") == name and t(g["from"]) <= start and end <= t(g["to"])
+                   for g in accepted_gaps)
 
     def judge(commit, run, when, live, how, where):
         """plotnua.ie production: the deployed commit must pass the deploy authority against what was live before it.
@@ -584,16 +633,20 @@ def main(argv):
             if src not in WORKFLOW_SOURCES:
                 problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src} (not by an authorised workflow)")
                 continue
-            hit = authorised_window(name, when)
+            historical_test = pre_cutover_test(name, d, when)
+            hit = historical_test or authorised_window(name, when)
             if hit:
-                ev = evidence(d, hit)
-                strength[ev] += 1
+                ev = "pre-cutover-test" if historical_test else evidence(d, hit)
+                strength[ev] = strength.get(ev, 0) + 1
                 rows.append({"worker": name, "deployment": d.get("id"), "versions": [v.get("version_id") for v in d.get("versions", [])],
                              "time": d["created_on"], "run": hit[2], "commit": hit[3], "job": hit[4], "evidence": ev})
             if not hit:
                 problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC ({src}) matches no authorised workflow run on main")
                 continue
             if name != "plotnua-site":
+                continue
+            if historical_test:
+                rows[-1]["authority"] = "founder-approved workers.dev-only pre-cutover test"
                 continue
             # plotnua.ie production: a production job may deploy only its own commit ("main <sha12>") or roll back to the
             # version live before it; any other deployment inside a run window (a hand-run wrangler) is not authorised.
@@ -624,7 +677,8 @@ def main(argv):
         gap = f"{since:%Y-%m-%d %H:%M} to {oldest:%Y-%m-%d %H:%M} UTC"
         vers, why = versions_since(name, since)
         in_gap = [v for v in vers if v["created_on"] and since <= t(v["created_on"]) < oldest]
-        if why:
+        accepted_gap = bool(why) and accepted_coverage_gap(name, since, oldest)
+        if why and not accepted_gap:
             problems.append(f"{name}: COVERAGE GAP {gap}: Cloudflare lists only the latest {len(deps)} deployments and "
                             f"{why}, so deployments in the gap cannot be examined")
         for v in in_gap:
@@ -664,7 +718,7 @@ def main(argv):
                 judge(sha, run, at, prev, how, f" (GitHub run {run}, older than Cloudflare's list)")
         coverage.append(f"{name}: Cloudflare lists only the latest {len(deps)} deployments (oldest {oldest:%Y-%m-%d %H:%M} UTC); "
                         f"the gap {gap} was checked from Cloudflare's version history "
-                        f"({'complete' if not why else 'INCOMPLETE: ' + why}; {len(in_gap)} version(s))"
+                        f"({'complete' if not why else 'INCOMPLETE: ' + why + ('; founder-accepted historical gap' if accepted_gap else '')}; {len(in_gap)} version(s))"
                         + (f" and GitHub run records ({older} production run(s) on main)" if name == "plotnua-site" else "")
                         + "; a rollback to an existing version inside the gap leaves no version and cannot be seen")
     for run, why in sorted(_unknown.items()):
