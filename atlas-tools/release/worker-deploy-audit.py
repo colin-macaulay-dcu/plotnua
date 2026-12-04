@@ -40,8 +40,14 @@ governance/worker-dashboard-changes.json. Discrepancies exit 1, and the workflow
 issue, which GitHub e-mails to the founder. Reads only: Cloudflare (account-level Workers read through the existing
 token), GitHub's public run records. A version's author is never kept, reported or printed.
 
-Env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GH_TOKEN (read), GITHUB_REPOSITORY. Logs are public: no identifier,
-e-mail address or credential is printed.
+Env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (optional, from a SECRET so GitHub masks it), GH_TOKEN (read),
+GITHUB_REPOSITORY. Logs are public: no identifier, e-mail address or credential is printed.
+
+ACCOUNT ID (4 Dec 2026, #149 assurance review). The workflow passed the account id from a repository VARIABLE, which
+GitHub does not mask, so every run printed it in the step's env block. The workflow now passes it from a secret (masked)
+or not at all: without it the audit reads it from Cloudflare with the existing token (exactly one account, else it
+stops with exit 2 and an alert). Everything the audit prints, and its report, passes through redact(): the account id,
+and any other 32-hex identifier, is replaced by "[account id masked]".
 """
 import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
@@ -81,11 +87,47 @@ WORKFLOW_SOURCES = ("wrangler", "api")   # how Cloudflare records a workflow's w
 UNKNOWN = "unknown"
 
 
-def cf(path):
-    req = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts/%s%s" % (os.environ["CLOUDFLARE_ACCOUNT_ID"], path),
-                                 headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]})
+MASK = "[account id masked]"
+HEX32 = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{32}(?![0-9A-Fa-f])")   # the shape of a Cloudflare account id
+_account = []
+
+
+def redact(text):
+    """Remove the account id (and any 32-hex identifier) from text the audit prints or reports."""
+    for a in _account + [os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()]:
+        if a:
+            text = re.sub(re.escape(a), MASK, text, flags=re.I)
+    return HEX32.sub(MASK, text)
+
+
+def emit(text):
+    print(redact(text))
+
+
+def _cf_get(url):
+    token = os.environ["CLOUDFLARE_API_TOKEN"]
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
     with urllib.request.urlopen(req, timeout=30) as r:
-        d = json.load(r)
+        return json.load(r)
+
+
+def account_id():
+    """The account id: from the environment (a masked secret), else the one account the token can see. Never printed."""
+    if not _account:
+        a = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        if not a:
+            d = _cf_get("https://api.cloudflare.com/client/v4/accounts?per_page=50")
+            ids = [x.get("id") for x in (d.get("result") or []) if x.get("id")] if d.get("success") else []
+            if len(ids) != 1:
+                raise RuntimeError(f"the Cloudflare account cannot be determined (the token sees {len(ids)} accounts): "
+                                   "set the CLOUDFLARE_ACCOUNT_ID secret in the plotart-site environment")
+            a = ids[0]
+        _account.append(a)
+    return _account[0]
+
+
+def cf(path):
+    d = _cf_get("https://api.cloudflare.com/client/v4/accounts/%s%s" % (account_id(), path))
     if not d.get("success"):
         raise RuntimeError("Cloudflare API refused %s" % path.split("?")[0].rsplit("/", 2)[-2:])
     return d["result"]
@@ -548,26 +590,30 @@ def main(argv):
               "coverage": coverage or "complete",
               "time": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     if "--report" in argv:
-        Path(argv[argv.index("--report") + 1]).write_text(json.dumps(report, indent=1))
-    print(f"WORKER DEPLOY AUDIT · {len(scripts)} Workers · {checked} deployment(s) in {hours} h · {len(problems)} discrepancy(ies)"
+        Path(argv[argv.index("--report") + 1]).write_text(redact(json.dumps(report, indent=1)))
+    emit(f"WORKER DEPLOY AUDIT · {len(scripts)} Workers · {checked} deployment(s) in {hours} h · {len(problems)} discrepancy(ies)"
           f" · coverage {'PARTIAL' if coverage else 'complete'}")
-    print("  evidence: %d verified by version id, %d verified by commit, %d consistent with a run window only"
+    emit("  evidence: %d verified by version id, %d verified by commit, %d consistent with a run window only"
           % (strength["verified-version"], strength["verified-commit"], strength["window-only"]))
     if strength.get("github-run-only"):
-        print("  %d production run(s) checked from GitHub run records only" % strength["github-run-only"])
+        emit("  %d production run(s) checked from GitHub run records only" % strength["github-run-only"])
     for c in coverage:
-        print("  COVERAGE  " + c)
+        emit("  COVERAGE  " + c)
     for r in rows:
-        print(f"  {r['evidence']:22} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}"
+        emit(f"  {r['evidence']:22} {r['worker']:28} {r['time'][:16]}  run {r['run']}  {r['commit'][:12]}  {r['job']}"
               + (f"  after {r['predecessor']}" if r.get("predecessor") else ""))
     for p in problems:
-        print("  DISCREPANCY  " + p)
+        emit("  DISCREPANCY  " + p)
     return 1 if problems else 0
 
 
-if __name__ == "__main__":
+def run(argv):
     try:
-        sys.exit(main(sys.argv))
+        return main(argv)
     except Exception as e:  # an audit that cannot read its sources is itself an alert
-        print(f"WORKER DEPLOY AUDIT · could not complete: {e}")
-        sys.exit(2)
+        emit(f"WORKER DEPLOY AUDIT · could not complete: {e}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv))

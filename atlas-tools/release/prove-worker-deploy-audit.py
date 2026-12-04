@@ -339,6 +339,8 @@ def wf_checks(text):
     if not run or not (run.get("timeout-minutes", 999) < job.get("timeout-minutes", 0)): bad.append("step timeout below job timeout")
     if not alert or alert.get("if") != "failure() || cancelled()": bad.append("alert on failure() || cancelled()")
     if not alert or steps.index(alert) < steps.index(run): bad.append("alert after the audit")
+    if "vars.CLOUDFLARE_ACCOUNT_ID" in text or (run and "vars." in str(run.get("env"))):
+        bad.append("account id from a variable (GitHub prints it in the public log)")
     return bad
 WFT = WFP.read_text()
 check("R4.1 the audit workflow keeps main-only, schedule, read-only, step timeout, pipefail and the alert step",
@@ -346,7 +348,8 @@ check("R4.1 the audit workflow keeps main-only, schedule, read-only, step timeou
 for label, old, new in [("main-only condition", "if: github.ref == 'refs/heads/main'", "if: always()"),
                         ("alert condition", "if: failure() || cancelled()", "if: failure()"),
                         ("step timeout", "timeout-minutes: 15", "timeout-minutes: 25"),
-                        ("pipefail", "set -o pipefail\n", "\n")]:
+                        ("pipefail", "set -o pipefail\n", "\n"),
+                        ("account id source (a secret, masked)", "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", "${{ vars.CLOUDFLARE_ACCOUNT_ID }}")]:
     check(f"R4.1m mutating the workflow's {label} is caught", WFT.count(old) == 1 and wf_checks(WFT.replace(old, new)), label)
 env = {k: v for k, v in os.environ.items() if not k.startswith("CLOUDFLARE_")}
 r = subprocess.run([sys.executable, str(AUDIT)], capture_output=True, text=True, env=env, cwd=ROOT, timeout=60)
@@ -366,6 +369,59 @@ check("R4.4 the authorised workflows of every Worker are unchanged from #149's b
     "plotnua-art-space-register": ["application-review-deploy.yml", "commercial-capture-config.yml"]}
       and W.TEST_WORKERS == {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
       and W.NON_DEPLOYING == {"host", "check", "preview", "approval", "authority"}, "")
+
+# ---- R5 the account id is never printed or reported (4 Dec 2026, #149 assurance review) -----------------------------
+FAKE_ID = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"                       # synthetic: the shape of a Cloudflare account id
+HEX32 = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{32}(?![0-9A-Fa-f])")
+def leak_free(*texts):
+    return not any(FAKE_ID in x.lower() or HEX32.search(x) for x in texts)
+@contextlib.contextmanager
+def account_env(value):
+    old = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    os.environ["CLOUDFLARE_ACCOUNT_ID"] = value
+    try: yield
+    finally:
+        if old is None: os.environ.pop("CLOUDFLARE_ACCOUNT_ID", None)
+        else: os.environ["CLOUDFLARE_ACCOUNT_ID"] = old
+def with_id_everywhere(W):
+    """The id reaches the audit's data on every printed path: an unknown Worker's name, a dashboard deployment's
+    source, a coverage line and a discrepancy (upper case too)."""
+    with account_env(FAKE_ID):
+        W._account.clear()
+        other = {f"stray-{FAKE_ID}": [dep(0, NOW - H(2), "x")],
+                 "plotnua-art-space-register": [dep(1, NOW - H(3), None, src=f"dash {FAKE_ID.upper()}")]}
+        return scenario(listed, runs, other, mod=W)
+case("R5.1", "the account id appears nowhere in the audit's printed output (any path, any case)",
+     lambda W: (lambda c, o, r: (leak_free(o) and "[account id masked]" in o, o))(*with_id_everywhere(W)))
+case("R5.2", "the account id appears nowhere in the audit's report",
+     lambda W: (lambda c, o, r: (leak_free(json.dumps(r)), json.dumps(r)[:400]))(*with_id_everywhere(W)))
+def other_id(W):
+    """An id of the same shape that is NOT the configured one (another account, a discovered id): masked by shape."""
+    with account_env(FAKE_ID):
+        W._account.clear()
+        return scenario(short, runs, {f"stray-{'ab' * 16}": [dep(0, NOW - H(2), "x")]}, mod=W)
+case("R5.5", "any other 32-hex identifier is masked by its shape, not only the configured account id",
+     lambda W: (lambda c, o, r: (leak_free(o, json.dumps(r)), o))(*other_id(W)))
+def failing_with_url(W):
+    with account_env(FAKE_ID):
+        W._account.clear()
+        def cf(path): raise RuntimeError(f"refused https://api.cloudflare.com/client/v4/accounts/{FAKE_ID}{path}")
+        W.cf = cf
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): code = W.run(["audit"])
+    return code, out.getvalue()
+case("R5.3", "an audit that fails with the account URL in its error exits 2 and never prints the id",
+     lambda W: (lambda c, o: (c == 2 and "could not complete" in o and leak_free(o), o))(*failing_with_url(W)))
+def discovered(W, accounts):
+    with account_env(""):
+        W._account.clear()
+        W._cf_get = lambda url: {"success": True, "result": [{"id": a} for a in accounts]}
+        e = raises(W.account_id)
+        return (W._account[0] if W._account else None), e
+case("R5.4", "without the secret the account comes from Cloudflare only when the token sees exactly one",
+     lambda W: (lambda one, none, two: (one == (FAKE_ID, None) and none[1] and two[1] and "cannot be determined" in two[1]
+                                        and leak_free(two[1]), (one, none, two)))(
+         discovered(W, [FAKE_ID]), discovered(W, []), discovered(W, [FAKE_ID, "1" * 32])))
 
 # ---- run every case on the audit as it is ---------------------------------------------------------------------------
 for key, (label, fn) in CASES.items():
@@ -433,6 +489,15 @@ MUTATIONS = [
      "            if (L == live or covered(live, L, depth - 1)) and", "            if True and"),
     ("a dashboard deployment is a discrepancy unless acknowledged", "c",
      '                problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src}', "                (f\"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src}"),
+]
+MUTATIONS += [
+    ("everything printed is redacted", "R5.1", "def emit(text):\n    print(redact(text))", "def emit(text):\n    print(text)"),
+    ("the 32-hex shape is masked, not only the configured value", "R5.5",
+     "    return HEX32.sub(MASK, text)", "    return text"),
+    ("the report is redacted", "R5.2", "write_text(redact(json.dumps(report, indent=1)))", "write_text(json.dumps(report, indent=1))"),
+    ("a failure message is redacted", "R5.3", '        emit(f"WORKER DEPLOY AUDIT · could not complete: {e}")',
+     '        print(f"WORKER DEPLOY AUDIT · could not complete: {e}")'),
+    ("a discovered account must be the only one", "R5.4", "            if len(ids) != 1:", "            if not ids:"),
 ]
 for label, key, old, new in MUTATIONS:
     n = SRC.count(old)
