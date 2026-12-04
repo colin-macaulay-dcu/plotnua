@@ -44,9 +44,10 @@ S10_NEW = S10_OLD + (
     "and Google Drive). Google may process this information outside the European Economic Area; where it does, it relies on "
     "the safeguards in its data processing terms, including the EU&ndash;US Data Privacy Framework and standard contractual "
     "clauses.</p>\n"
-    "    <p>PlotArt's outreach uses an AI assistant, Claude, provided by Anthropic, which is based in the United States and "
-    "processes this information for PlotNua under its Data Processing Addendum. That addendum includes the EU Standard "
-    "Contractual Clauses for transfers from the European Economic Area.</p>\n")
+    "    <p>PlotArt's outreach uses an AI assistant, Claude, provided by Anthropic Ireland, Limited, which processes this "
+    "information for PlotNua under its Data Processing Addendum. Anthropic may process it in the United States, including "
+    "through its affiliate Anthropic, PBC; the addendum includes the EU Standard Contractual Clauses for transfers from the "
+    "European Economic Area.</p>\n")
 S12_OLD = ("    <p>PlotArt business enquiries, rentals and placements are kept for 24 months after the last contact or, where an "
            "invoice was issued, until 31 December of the sixth year after it, as described in Section 8.</p>\n")
 S12_NEW = S12_OLD + (
