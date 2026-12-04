@@ -379,10 +379,19 @@ def artist_related_line(pkg, launch=None):
     rel = sorted(count, key=lambda r: (-count[r], RELATED.index(r)))[:RELATED_MAX]
     if not rel:
         return ""
-    name = pkg["artist"]["display_name"]
-    first = name.split(" ")[0] if " " in name else name
+    name = artist_reference_name(pkg["artist"])
     return '<p class="pa-aw-cta-note">See %s’s work in the %s collection%s.</p>' % (
-        E(first), _series(['<a href="%s" data-pa-track="artist_related_collection">%s</a>' % (E(h), E(t)) for _, _, h, t in rel]), "s" if len(rel) > 1 else "")
+        E(name), _series(['<a href="%s" data-pa-track="artist_related_collection">%s</a>' % (E(h), E(t)) for _, _, h, t in rel]), "s" if len(rel) > 1 else "")
+
+
+# Most artist-page prose uses a first name after the full-name H1. Kevin Sharkey's search package deliberately repeats
+# the complete name in its two contextual headings, so those additional visible signals never collapse to "Kevin".
+FULL_NAME_REFERENCES = frozenset({"kevin-sharkey"})
+
+
+def artist_reference_name(artist):
+    name = artist["display_name"]
+    return name if artist.get("slug") in FULL_NAME_REFERENCES else (name.split(" ")[0] if " " in name else name)
 
 
 MORE_BY_MAX = 3   # one row of the gallery grid
@@ -481,7 +490,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
-       E(name.split(" ")[0] if " " in name else name), bio,
+       E(artist_reference_name(a)), bio,
        ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
        cv,
        name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
