@@ -89,6 +89,9 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
         jobs = [{"id": run * 10 + 1, "name": "host", "conclusion": "success", "started_at": iso(at - M(9)), "completed_at": iso(at - M(8))},
                 {"id": run * 10, "name": "production", "conclusion": v.get("conclusion", "success"), "started_at": iso(at - M(4)),
                  "completed_at": iso(at + M(1)), "steps": steps}]
+        if v.get("approval"):   # the founder's checkpoint job ("success", or "skipped" for routine/approved)
+            jobs.append({"id": run * 10 + 3, "name": "approval", "conclusion": v["approval"], "started_at": iso(at - M(8)),
+                         "completed_at": iso(at - M(5))})
         if v.get("site_at"):
             jobs.append({"id": run * 10 + 2, "name": "site", "conclusion": "success", "started_at": iso(v["site_at"] - M(2)),
                          "completed_at": iso(v["site_at"] + M(2))})
@@ -125,6 +128,11 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
         run = int(path.split("/runs/")[1].split("/")[0])
         if run >= 9 * 10**11: return {"jobs": []}
         v = runs[run]
+        if re.search(r"/runs/\d+$", path):   # the run record
+            return {"id": run, "head_sha": v["sha"], "head_branch": "main", "event": v.get("event", "push"),
+                    "path": ".github/workflows/" + v.get("wf", SITE_WF)}
+        if path.endswith("/approvals"):      # GitHub's run approvals record
+            return v.get("approvals", [])
         if v.get("wf", SITE_WF) == SITE_WF: return {"jobs": site_jobs(run, v)}
         return {"jobs": [{"id": run * 10, "name": v.get("job", "deploy"), "conclusion": "success", "started_at": iso(v["at"] - M(4)),
                           "completed_at": iso(v["at"] + M(1))}]}
@@ -133,7 +141,7 @@ def scenario(site_deps, runs, other=None, approvals=APPROVALS, versions=None, mo
     logs.update({r * 10 + 1: v["host_log"] for r, v in runs.items() if "host_log" in v})
     W.cf, W.gh, W.job_log = cf, gh, lambda job_id: logs.get(job_id, "")
     W.CF_PER_PAGE, W._now = per_page, lambda: NOW
-    for c in (W._jobs, W._logs, W._production, W._authority, W._unknown): c.clear()
+    for c in (W._jobs, W._logs, W._production, W._authority, W._unknown, W._log_failures): c.clear()
     W._authority.update(module=A, updates=UPDATES, approved=approvals)
     out, rep = io.StringIO(), Path(tempfile.mkdtemp()) / "audit.json"
     with contextlib.redirect_stdout(out):
@@ -320,6 +328,55 @@ case("R3.6", "a range approval counts only from plotnua-site-production (the sam
          *scenario([(T0, CONTENT, 4002), (T0 - H(1), BEFORE, 4003)], ENV,
                    approvals=[{"sha": CONTENT, "run": 4002, "environment": "website-production"}], mod=W)))
 
+# ---- R6 authority as recorded by the DEPLOYING run at the time (retrospective audit run 47418884708, 4 Dec 2026) -------
+# Eight plotnua.ie deployments of 1-3 Dec were reported "MATERIAL without the founder's approval" although each deploying
+# run had recorded its authority (founder approval in plotnua-site-production, or decision=routine/approved). Here the
+# deploy authority's records of TODAY do not reproduce it (no approvals listed): EARLIER -> BEFORE -> #143 are material.
+FOUNDER_OK = [{"state": "approved", "user": {"login": FOUNDER}, "environments": [{"name": "plotnua-site-production"}]}]
+def rec(W, host_log, approval=None, approvals_=None, approved=(), extra=None, **kw):
+    rr = {4500: R(T0, PR143, host_log=host_log, approval=approval, approvals=approvals_ or [], **kw), 4499: R(NOW - H(51), EARLIER)}   # 4499: before the window
+    rr.update(extra or {})
+    return scenario([(T0, PR143, 4500), (NOW - H(51), EARLIER, 4499)], rr, approvals=list(approved), mod=W)
+def HL(live, decision): return f"2026-12-01T08:10:00.0000000Z Live commit: {live}\n2026-12-01T08:11:00.0000000Z DECISION={decision}\n"
+case("R6.1", "the deploying run recorded decision=material and the founder approved THAT run in plotnua-site-production -> no discrepancy",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and any(x.get("authority", "").startswith("material, approved by the founder")
+                                                                             for x in r["deployments"]), o))(
+         *rec(W, HL(EARLIER, "material"), approval="success", approvals_=FOUNDER_OK)))
+case("R6.2", "the deploying run recorded decision=routine (approval job not run) for exactly that range -> no discrepancy",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and "decision=routine recorded by run 4500" in o, o))(
+         *rec(W, HL(EARLIER, "routine"), approval="skipped")))
+case("R6.3", "the deploying run's host log unreadable -> discrepancy that says the recorded authority cannot be checked (fail closed)",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "cannot be checked", "unreadable"), o))(
+         *rec(W, None, approval="success", approvals_=FOUNDER_OK)))
+case("R6.4", "decision=material and an approval job that succeeded, but no founder review of that run -> discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "without the founder's approval of that run"), o))(
+         *rec(W, HL(EARLIER, "material"), approval="success",
+              approvals_=[{"state": "approved", "user": {"login": "someone-else"}, "environments": [{"name": "plotnua-site-production"}]}])))
+case("R6.5", "decision=routine recorded although the approval job ran: contradictory record -> discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "its approval job ran"), o))(
+         *rec(W, HL(EARLIER, "routine"), approval="success", approvals_=FOUNDER_OK)))
+case("R6.6", "the run compared with a newer commit (BEFORE) than was live (EARLIER): EARLIER..BEFORE uncovered -> discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "is not covered"), o))(
+         *rec(W, HL(BEFORE, "routine"), approval="skipped")))
+case("R6.7", "the same, with EARLIER..BEFORE approved by the founder in a SUPERSEDED run -> covered, no discrepancy",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"], o))(
+         *rec(W, HL(BEFORE, "routine"), approval="skipped", approved=[{"sha": BEFORE, "run": 4498, "environment": "plotnua-site-production"}],
+              extra={4498: R(T0 - M(30), BEFORE, deployed=False, host_log="Live commit: " + EARLIER)})))
+case("R6.8", "only the echoed script names a decision (no line the job printed) -> no recorded authority -> discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "recorded no live commit or no decision"), o))(
+         *rec(W, f"2026-12-01T08:10:00.0000000Z Live commit: {EARLIER}\n2026-12-01T08:10:30.0000000Z \x1b[36;1m  echo DECISION=routine",
+              approval="skipped")))
+case("R6.9", "a record from a run that was not a push run on main (a dispatched rehearsal) does not count -> discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "is not a push run"), o))(
+         *rec(W, HL(EARLIER, "routine"), approval="skipped", event="workflow_dispatch")))
+def log_failures():
+    """An unreadable job log is counted by its HTTP status and reported (never its text): job_log as written, with gh
+    replaced by a process that fails as GitHub does."""
+    m = load_src(SRC)
+    m.subprocess = types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(returncode=1, stdout="", stderr="gh: Forbidden (HTTP 403)"))
+    return m.job_log(1) is None and m.job_log(2) is None and m._log_failures == {"HTTP 403": 2} and 'emit("  JOB LOGS' in SRC
+check("R6.10 an unreadable job log is counted by its HTTP status and the audit prints a JOB LOGS line", log_failures(), "")
+
 # ---- R4 governance kept ---------------------------------------------------------------------------------------------
 WFP = ROOT / ".github/workflows/worker-deploy-audit.yml"
 def wf_checks(text):
@@ -480,7 +537,23 @@ MUTATIONS = [
     ("plotnua.ie deployments match production jobs only", "R3.4",
      '                        and (name != "plotnua-site" or w[4] == "production")), None)', "), None)"),
     ("the founder's approval is checked for material changes", "b",
-     "        if not covered(live, head):", "        if False:"),
+     "        if covered(live, head):\n            return", "        if True:\n            return"),
+    ("the deploying run's recorded authority is consulted", "R6.2",
+     "        ok, why, unreadable = run_authority(run, live, head)", "        ok, why, unreadable = False, 'not consulted', False"),
+    ("an unreadable host log is reported as unreadable evidence, not as a missing approval", "R6.3",
+     "            if log is None:\n                return False, f\"the host job log", "            if False:\n                return False, f\"the host job log"),
+    ("a recorded material decision counts only with the founder's own review of that run", "R6.4",
+     "            if not (ran and all(j.get(\"conclusion\") == \"success\" for j in ran) and founder):", "            if not ran:"),
+    ("a recorded routine decision is rejected when the approval job ran", "R6.5",
+     "            if ran:\n                return False, f\"run {run} recorded decision={D}", "            if False:\n                return False, f\"run {run} recorded decision={D}"),
+    ("the part between the live commit and the run's own live commit must be covered", "R6.6",
+     "        if anc(live, L) and anc(L, head) and covered(live, L):", "        if anc(live, L) and anc(L, head):"),
+    ("a recorded line counts only when the job printed it (never the echoed script)", "R6.8",
+     '    hits = [re.match(pattern, re.sub(r"^\\d{4}-\\d\\d-\\d\\dT[\\d:.]+Z ", "", line)) for line in (log or "").splitlines()]',
+     "    hits = [re.search(pattern, line) for line in (log or \"\").splitlines()]"),
+    ("only a push run of the deploy workflow on main can record authority", "R6.9",
+     '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main" or r.get("event") != "push"',
+     '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main"'),
     ("an approval range counts only from plotnua-site-production", "R3.6",
      '            if a.get("environment") != "plotnua-site-production" or a.get("sha") == live:', '            if a.get("sha") == live:'),
     ("a superseded run's approval carries through the range it showed", "R2.7",
