@@ -9,14 +9,15 @@
 import { createSite } from '../../site-common/serve.js';
 import { retiredArtist, retiredGallery } from '../../plotart-site/src/index.js';   // retired addresses: one hop, not two (30 Nov / 1 Dec 2026)
 
-export function plotartMove(url, env) {
+// `launch` (optional, proofs only) stands in for the launch switches; the Worker itself always uses the shipped switches.
+export function plotartMove(url, env, launch) {
   if (env.PLOTART_ADDRESS !== 'plotart.ie') return null;
   const p = url.pathname;
   if (p !== '/plotart' && !p.startsWith('/plotart/')) return null;
   const rest = p.length > 8 ? p.slice(8) : '/';
   // A retired gallery with a PERMANENT destination goes straight there; a temporary one (Portraiture while Being is in
   // preparation) keeps its own address, so the permanent plotnua.ie 301 never fixes a temporary destination.
-  const g = retiredGallery(rest);
+  const g = retiredGallery(rest, launch);
   return 'https://plotart.ie' + (retiredArtist(rest) || (g && g.status === 301 ? g.to : rest)) + url.search;
 }
 
