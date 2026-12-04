@@ -10,6 +10,11 @@ stubbed) run the three cases, and each result is committed and checked by the RE
       together; the opened page shows its published arrangement
   S3  Spaces returned to preparation: the public page goes back to its holding page; nothing is left saying it is open
   F*  planted faults the content boundary must refuse
+  M1  mutation: the same S1 release WITHOUT the artist navigation refresh must be refused (the proof would catch a
+      publisher that dropped it)
+The starting state of Spaces and Being is taken from the launch switches on HEAD, and each step runs the publisher's
+curation_sync gallery-page sequence (status, open-gallery re-grid, artist/artwork navigation refresh, homepage panels).
+Commits use a throw-away identity from the environment: the proof never writes git config (a worktree shares it).
 Never touches GitHub, the Studio, Cloudflare or production."""
 import importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 
@@ -17,6 +22,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp()
 W = os.path.join(T, "w")
 fails = 0
+# commits in the throw-away worktree get an identity from the environment, never from `git config` (which a worktree
+# shares with the main checkout); the publisher's own git/run subprocesses inherit it
+os.environ.update(GIT_AUTHOR_NAME="gallery-sync-proof", GIT_AUTHOR_EMAIL="proof@example.test",
+                  GIT_COMMITTER_NAME="gallery-sync-proof", GIT_COMMITTER_EMAIL="proof@example.test")
 
 
 def sh(*a, cwd=None, check=True):
@@ -35,18 +44,27 @@ try:
     spec = importlib.util.spec_from_file_location("pub", os.path.join(W, "atlas-tools", "plotart-gallery-publish.py"))
     PUB = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(PUB)
-    sh("git", "config", "user.name", "t"); sh("git", "config", "user.email", "t@t")
     pkgs = PUB.published()
     elig = lambda p: [w for w in p["works"] if w.get("availability") == "available" and any(i.get("role") == "main" and i.get("derivatives") for i in w.get("images") or [])]
     # Spaces members as published on the live Spaces page (not a fixed list): an artist who joins Spaces in Studio
     # (Jonathan Dickson, 1 Dec 2026) must stay a member in this simulation, or the guard rightly sees their header as stale.
     named = ["daniel-chester", "louise-shearer", "martina-furlong", "steve-healy"]
-    members = re.search(r"<!-- pa-members:([a-z0-9,-]*) -->", open(os.path.join(W, "plotart", "spaces", "index.html"), encoding="utf-8").read())
-    spaces = sorted(set(filter(None, members.group(1).split(","))) | set(named)) if members else named
+
+    def page_members(g):
+        m = re.search(r"<!-- pa-members:([a-z0-9,-]*) -->", open(os.path.join(W, "plotart", g, "index.html"), encoding="utf-8").read())
+        return set(filter(None, m.group(1).split(","))) if m else set()
+    spaces = sorted(page_members("spaces") | set(named))
     being_artist = next(p for p in pkgs if p["artist"]["slug"] not in spaces and p.get("publication", {}).get("state") == "approved" and elig(p))
     bslug, bwork = being_artist["artist"]["slug"], elig(being_artist)[0]["id"]
+    # Being's members likewise as published (Being has been open since founder curation, 2-4 Dec 2026), plus the
+    # artist whose work this simulation places first in the Being opening
+    being = sorted(page_members("being") | {bslug})
     work = {p["artist"]["slug"]: elig(p)[0]["id"] for p in pkgs if p["artist"]["slug"] in named}
-    STATE = {"spaces": "open", "being": "in_preparation"}
+    # the starting gallery state is whatever the launch switches on HEAD say, never an assumption
+    sw0 = json.load(open(os.path.join(W, PUB.SWITCHES_FILE), encoding="utf-8"))
+    STATE = {g: sw0["%s_gallery_state" % g] for g in ("spaces", "being")}
+    START = dict(STATE)
+    print("start · spaces %s, being %s (launch switches on HEAD)" % (STATE["spaces"], STATE["being"]))
     OPEN = {"spaces": [{"position": 1, "artist": "martina-furlong", "work": work["martina-furlong"]}, {"position": 2, "artist": "daniel-chester", "work": work["daniel-chester"]}],
             "being": [{"position": 1, "artist": bslug, "work": bwork}]}
     REST = {"spaces": [{"artist": "louise-shearer", "work": work["louise-shearer"]}, {"artist": "steve-healy", "work": work["steve-healy"]}], "being": []}
@@ -57,15 +75,22 @@ try:
                 {"gallery": g, "status": STATE[g], "opening": OPEN[g] if STATE[g] == "open" else [], "rest": REST[g] if STATE[g] == "open" else [], "held": []}
                 for g in ("spaces", "being")]}
         if path == "/api/pipeline/galleries":
-            return {"installed": True, "galleries": [{"gallery": "contemporary", "artists": []}, {"gallery": "spaces", "artists": spaces}, {"gallery": "being", "artists": [bslug]}]}
+            return {"installed": True, "galleries": [{"gallery": "contemporary", "artists": []}, {"gallery": "spaces", "artists": spaces}, {"gallery": "being", "artists": being}]}
         return None
     PUB._get = stub
 
-    def step(label):
-        """What curation_sync does for the gallery pages, then commit; returns (boundary output, launch output)."""
+    def sync(navigation=True):
+        """The gallery-page sequence of the real publisher's curation_sync, in its order; returns the status change."""
         status = PUB.gallery_state_sync()
         PUB.regrid_open_galleries()
+        if navigation:
+            PUB.refresh_artist_navigation()
         PUB.home_from_opening()
+        return status
+
+    def step(label, navigation=True):
+        """What curation_sync does for the gallery pages, then commit; returns (boundary output, launch output)."""
+        status = sync(navigation)
         if status:
             good, out = PUB.run("python3 atlas-tools/release/plotart-repin-manifest.py . 'proof'")
             assert good, out
@@ -80,7 +105,9 @@ try:
 
     read = lambda rel: open(os.path.join(W, "plotart", rel), encoding="utf-8").read()
     panel = lambda key: (re.search(r'data-pa-gallery="%s">(.*?)</li>' % key, read("index.html"), re.S) or [None, ""])[1]
+    base0 = sh("git", "rev-parse", "HEAD")
     print("S1 · a new published Spaces opening")
+    STATE["spaces"] = "open"             # S1 is about an open Spaces gallery (opened here when HEAD has it in preparation)
     bo, go = step("Spaces opening changed")
     ok("the Spaces page opens with the newly published first work", read("spaces/index.html").find('data-pa-opening="martina-furlong:%s"' % work["martina-furlong"]) != -1)
     ok("the homepage Spaces panel follows it in the same release", "artists/martina-furlong/img/" in panel("spaces"), panel("spaces")[:200])
@@ -88,6 +115,14 @@ try:
     ok("the launch guard passes (L1-L24, manifest)", "PLOTART LAUNCH · OK" in go, go[-400:])
 
     print("S2 · Being opened in PlotArt Studio")
+    if STATE["being"] == "open":
+        # Being is already open on HEAD: return it to preparation first (itself a coordinated status release, checked
+        # with the same strength), so S2 still proves the opening transition
+        STATE["being"] = "in_preparation"
+        bo, go = step("Being back to preparation (before S2)")
+        ok("S2a Being returned to preparation first: the Being page is its holding page", "pa-gh-status" in read("being/index.html") and "data-pa-opening" not in read("being/index.html"))
+        ok("S2a the content boundary accepts it", "CONTENT BOUNDARY · OK" in bo, bo[-600:])
+        ok("S2a the launch guard passes", "PLOTART LAUNCH · OK" in go, go[-600:])
     STATE["being"] = "open"
     bo, go = step("Being opened")
     sw = json.load(open(os.path.join(W, PUB.SWITCHES_FILE)))
@@ -124,7 +159,7 @@ try:
 
     def reopen_spaces_plus(extra):
         STATE["spaces"] = "open"
-        PUB.gallery_state_sync(); PUB.regrid_open_galleries(); PUB.home_from_opening()
+        sync()
         extra()
         PUB.run("python3 atlas-tools/release/plotart-repin-manifest.py . 'fault'")
         STATE["spaces"] = "in_preparation"
@@ -135,6 +170,18 @@ try:
     fault("F3 the homepage Being panel pointed at another artwork by hand", lambda: edit("plotart/index.html", "artists/%s/img/" % bslug, "artists/%s/img/x" % bslug),
           "the gallery panels differ from what the published gallery openings render")
     fault("F4 a manifest re-pin without a status change", lambda: edit(PUB.MANIFEST_FILE, '"note": "', '"note": "x '), "the manifest changes only with a gallery status change")
+
+    print("M1 · mutation: the S1 release without the artist navigation refresh")
+    sh("git", "reset", "-q", "--hard", base0)
+    STATE.update(START)
+    STATE["spaces"] = "open"
+    bo, go = step("S1 without refresh_artist_navigation", navigation=False)
+    l24 = "PLOTART LAUNCH · FAILED" in go and "L24" in go
+    ok("dropping the navigation refresh is caught (launch guard L24 fails, or the content boundary refuses)",
+       l24 or "CONTENT BOUNDARY · REFUSED" in bo, go[-300:] + " | " + bo[-300:])
+    print("  (mutation outcome · launch guard: %s · content boundary: %s)" % (
+        "FAILED L24" if l24 else ("OK" if "PLOTART LAUNCH · OK" in go else "other"),
+        "REFUSED" if "CONTENT BOUNDARY · REFUSED" in bo else ("OK" if "CONTENT BOUNDARY · OK" in bo else "other")))
 finally:
     subprocess.run(["git", "worktree", "remove", "--force", W], cwd=REPO, capture_output=True)
     shutil.rmtree(T, ignore_errors=True)
