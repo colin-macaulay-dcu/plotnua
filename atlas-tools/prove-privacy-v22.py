@@ -54,6 +54,33 @@ s12 = flat(priv[priv.find("<h2>12."):priv.find("<h2>13.")])
 ok("deleted within 6 months" in s12 and "12 months after our last contact" in s12, "V5 Section 12 must list the outreach retention, matching Section 8")
 ok(priv.count("Last updated: December 2026") == 1 and "Last updated: November 2026" not in priv, "V7 the Last updated label must read December 2026 exactly once")
 ok("Last updated: November 2026" in V.without_v22(priv), "V7 the page beneath V22 must still read November 2026")
+ok("art hosting" not in sec, "V8 the outreach purposes must not offer art hosting (Living Gallery / Host Art retired 3 Dec 2026)")
+ok(priv.count('id="correspondence"') == 1, "V9 the #correspondence sub-section must exist exactly once")
+c = priv.find('id="correspondence"')
+s5 = flat(priv[priv.find("<h2>5."):priv.find("<h2>6.")])
+corr = flat(priv[c:priv.find("</section>", c)]) if c > 0 else ""
+ok(c > priv.find("<h2>5.") and c < priv.find("<h2>6."), "V9 the correspondence sub-section must sit in Section 5")
+for need, why in [("artists and prospective artists", "artists"), ("suppliers and commercial partners", "suppliers and partners"),
+                  ("business contacts once a conversation is under way", "business contacts"),
+                  ("emails PlotNua or PlotArt or sends us a message on social media", "enquirers"),
+                  ("we tell you where we found them", "Art 14 source"), ("legitimate interests", "lawful basis"),
+                  ("legal obligations", "legal-obligation basis"), ("not to contact you again", "objection"),
+                  ("Airtable (Section 10)", "supplier records location"), ("held by Meta under its own terms", "social messages"),
+                  ("as described in Section 10", "AI cross-reference"), ("a person at PlotNua decides anything that matters to you", "human decision"),
+                  ("deleted 12 months after our last contact", "no-arrangement retention"),
+                  ("six years after we last publish that image", "image-permission retention"),
+                  ("six years after the agreement ends", "legal-commercial retention")]:
+    ok(need in corr, "V9 the correspondence sub-section must say: " + why)
+for need, why in [("Claude, provided by Anthropic Ireland, Limited", "processor entity"), ("business administration", "AI scope"),
+                  ("Section 5", "correspondence cross-reference"), ("does not use it to train its models", "no training"),
+                  ("Anthropic, PBC", "US affiliate"), ("Standard Contractual Clauses", "transfer safeguard")]:
+    ok(need in s10, "V10 Section 10 must state: " + why)
+ok(s10.count("Claude, provided by Anthropic") == 1, "V10 Section 10 must describe the AI assistant once, not per activity")
+s11 = flat(priv[priv.find("<h2>11."):priv.find("<h2>12.")])
+ok("running PlotNua’s and PlotArt’s business" in s11.replace("&rsquo;", "’"), "V11 Section 11 must cover running the business")
+ok("Correspondence with artists, suppliers, partners and enquirers" in s12 and "as described in Section 5" in s12, "V12 Section 12 must list the correspondence retention")
+for ref in re.findall(r"Section (\d+)", corr):
+    ok(f"<h2>{ref}." in priv, f"V6 Section {ref} referenced but does not exist")
 for ref in re.findall(r"Section (\d+)", sec):
     ok(f"<h2>{ref}." in priv, f"V6 Section {ref} referenced but does not exist")
 if bad:
