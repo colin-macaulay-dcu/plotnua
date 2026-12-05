@@ -390,7 +390,7 @@ def signed_job_log():
     def open_log(request, timeout):
         requests.append(request)
         if len(requests) == 1:
-            raise m.urllib.error.HTTPError("", 302, "", {"Location": location}, None)
+            raise m.urllib.error.HTTPError("", 302, "", {"Location": location}, io.BytesIO())
         return io.BytesIO(b"DECISION=material\n")
 
     original_token = os.environ.get("GH_TOKEN")
