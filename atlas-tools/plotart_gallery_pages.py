@@ -309,7 +309,7 @@ RELATED = (  # (key, page under plotart/, link from an artist folder, anchor)
     ("landscape", "landscape-paintings-ireland/index.html", "../../landscape-paintings-ireland/", "landscape and coastal works"),
     ("figurative", "figurative-art-ireland/index.html", "../../figurative-art-ireland/", "figurative and portrait art"),
     ("abstract", "abstract-contemporary-art-ireland.html", "../../abstract-contemporary-art-ireland.html", "abstract and contemporary art"),
-    ("prints", "original-prints-ireland/index.html", "../../original-prints-ireland/", "original prints and limited editions"),
+    ("prints", "original-prints-ireland/index.html", "../../original-prints-ireland/", "original prints and limited search_numbers"),
     ("oil", "oil-paintings-ireland/index.html", "../../oil-paintings-ireland/", "oil paintings"),
     ("mixed", "mixed-media-art-ireland/index.html", "../../mixed-media-art-ireland/", "mixed media and collage"),
     ("small", "small-artworks/index.html", "../../small-artworks/", "small original artworks"),
@@ -536,17 +536,30 @@ def artwork_kind(medium):
 TITLE_MAX = 60
 
 
-def artwork_title(pkg, w):
+def _search_work_title(w, search_number):
+    title = SEO.clean_title(w["title"])
+    if search_number is None:
+        return title
+    suffix = " (%d)" % search_number
+    if len(title) + len(suffix) > TITLE_MAX:
+        title = title[:TITLE_MAX - len(suffix) - 1].rstrip() + "…"
+    return title + suffix
+
+
+def artwork_title(pkg, w, search_number=None):
     """The first of these that fits in TITLE_MAX characters (page fixes, 27 Nov 2026, fix 1): '<Title> by <Artist> |
     Original <kind> | PlotArt', then without '| PlotArt' (search shows the site name anyway), then '<Title> by <Artist> |
     PlotArt', '<Title> by <Artist>', and the title alone. The title is the artist's own, less one pair of wrapping quotation
     marks (SEO.clean_title). No price (it goes stale and reads as retail) and no size: both are in the description."""
-    title = SEO.clean_title(w["title"])
+    title = _search_work_title(w, search_number)
     base = "%s by %s" % (title, pkg["artist"]["display_name"])
     kind = artwork_kind(w["medium"])
     options = (["%s | Original %s | PlotArt" % (base, kind), "%s | Original %s" % (base, kind)] if kind else []) + \
         ["%s | PlotArt" % base, base, title]
-    return next((t for t in options if len(t) <= TITLE_MAX), title)
+    if len(title) > TITLE_MAX:
+        suffix = " (%d)" % search_number if search_number is not None else ""
+        options[-1] = SEO.clean_title(w["title"])[:TITLE_MAX - len(suffix) - 1].rstrip() + "…" + suffix
+    return next(t for t in options if len(t) <= TITLE_MAX)
 
 
 _MATERIAL_WORDS = frozenset("""oil oils bar acrylic acyrlic crylic paint mixed media on in canvas linen wood wooden panel paper board and
@@ -563,14 +576,14 @@ def _lower_first(t):
 DESCRIPTION_MAX = 160
 
 
-def artwork_description(pkg, w):
+def artwork_description(pkg, w, search_number=None):
     """Section 2.5, reworded in the page fixes (27 Nov 2026, fix 2) to open with the work's own title, so no two works share
     a description: title, artist, medium, size, the price only when the work has a public price, and what the buyer can do
     now. Says "enquire", never "buy online" (whether a work can be bought online is decided live by the checkout). Over
     DESCRIPTION_MAX characters, the last sentence goes first, then the medium."""
     a = pkg["artist"]
     size = " × ".join("%g" % v for v in (w["h_cm"], w["w_cm"])) + " cm"
-    head = "%s by %s" % (SEO.clean_title(w["title"]), a["display_name"])
+    head = "%s by %s" % (_search_work_title(w, search_number), a["display_name"])
     av = w["availability"]
     if av == "available":
         priced = w.get("price_eur") and not w.get("price_on_request")
@@ -929,8 +942,15 @@ def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None, gallery_
     out = [render(base + "index.html", title, description, artist_body(pkg, enquiry_endpoint=enquiry_endpoint), scripts,
                   artist_current)]
     ws = shown(pkg)
+    # Index works with the same artist-supplied title separately without renaming them in the gallery.
+    slugs_by_title = {}
+    for w in ws:
+        slugs_by_title.setdefault(SEO.clean_title(w["title"]), []).append(w["slug"])
+    search_numbers = {slug: number for slugs in slugs_by_title.values() if len(slugs) > 1
+                for number, slug in enumerate(sorted(slugs), 1)}
     for i, w in enumerate(ws):
-        out.append(render(base + w["slug"] + ".html", artwork_title(pkg, w), artwork_description(pkg, w),
+        search_number = search_numbers.get(w["slug"])
+        out.append(render(base + w["slug"] + ".html", artwork_title(pkg, w, search_number), artwork_description(pkg, w, search_number),
                           artwork_body(pkg, w, ws[i - 1] if i else None, ws[i + 1] if i + 1 < len(ws) else None, enquiry_endpoint=enquiry_endpoint, basket_origin=basket_origin),
                           art_scripts, work_current.get(w["id"], artist_current)))
     return [(path, SEO.enrich_artist(path, doc, pkg)) for path, doc in out]
