@@ -2,7 +2,8 @@
 """Live checks for the PlotArt domain migration (R1, prepared 26 Nov 2026). Read-only: GET/HEAD and DNS lookups only.
 
   site      every PlotArt page and file of plotart/ answers 200 at <base>/<path>; pages carry the plotart.ie canonical;
-            --indexing noindex|index checks the X-Robots-Tag header (testing vs after cutover)
+            --indexing noindex|index checks the X-Robots-Tag header (testing vs after cutover); retired artist and
+            gallery addresses (worker/plotart-site/redirects.json) must answer exactly the Worker's 301 (or 302) instead
   redirects every https://plotnua.ie/plotart/<path> answers 301 with Location https://plotart.ie/<path>, query kept
   plotnua   PlotNua itself is unaffected: its own pages answer 200 from https://plotnua.ie (not redirected)
   dns       plotnua.ie mail and verification records still match the inventory taken on 26 Nov 2026
@@ -63,6 +64,23 @@ def retired_paths(root):
     return out
 
 
+def retired_galleries(root):
+    """{old public path: (new public path, status)} for the retired GALLERY addresses (redirects.json "galleries", SEO
+    Phase 2, founder approval 1 Dec 2026), exactly as the Worker's retiredGallery() answers them: one 301 to /<to>/, or,
+    for an entry with while_in_preparation whose gallery's launch switch is not 'open', a temporary 302 to that page."""
+    with open(os.path.join(root, "worker", "plotart-site", "redirects.json"), encoding="utf-8") as f:
+        galleries = json.load(f).get("galleries", [])
+    with open(os.path.join(root, "atlas-tools", "release", "plotart-launch-switches.json"), encoding="utf-8") as f:
+        launch = json.load(f)
+    out = {}
+    for e in galleries:
+        if e.get("while_in_preparation") and launch.get(e["to"] + "_gallery_state") != "open":
+            out[e["from"] + "/"] = (e["while_in_preparation"] + "/", 302)
+        else:
+            out[e["from"] + "/"] = (e["to"] + "/", 301)
+    return out
+
+
 def paths(root):
     out = []
     src = os.path.join(root, "plotart")
@@ -102,15 +120,21 @@ def site(root, base, indexing):
                 if b"plotnua.ie/plotart" in body:
                     return f"old address in page: /{p}"
         return check
-    def moved(old, new):
+    def moved(old, new, status=301):
         def check():
             s, h, _ = fetch(f"{base}/{old}?utm_source=check", "HEAD")
             loc = {k.lower(): v for k, v in h.items()}.get("location", "")
-            if s != 301 or loc != f"{base}/{new}?utm_source=check":
-                return f"retired address: {s} {base}/{old} -> {loc or '-'} (expected 301 to /{new})"
+            if s != status or loc != f"{base}/{new}?utm_source=check":
+                return f"retired address: {s} {base}/{old} -> {loc or '-'} (expected {status} to /{new})"
         return check
-    ps = paths(root)
-    return ps, run([job(p) for p in ps] + [moved(o, n) for o, n in sorted(retired_paths(root).items())])
+    galleries = retired_galleries(root)
+    # a retired gallery's old page stays in plotart/ for plotnua.ie's redirect check, but plotart.ie answers it with the
+    # Worker's redirect: check that redirect exactly, for every form of the address, instead of a 200
+    ps = [p for p in paths(root) if p not in galleries and not any(p == o + "index.html" for o in galleries)]
+    forms = [(o + suffix, n, st) for o, (n, st) in galleries.items() for suffix in ("", "index.html")] + \
+            [(o[:-1], n, st) for o, (n, st) in galleries.items()]
+    return ps, run([job(p) for p in ps] + [moved(o, n) for o, n in sorted(retired_paths(root).items())]
+                   + [moved(o, n, st) for o, n, st in sorted(forms)])
 
 
 def redirects(root):
