@@ -36711,6 +36711,161 @@
       "source_sha256": "38de20b9522f6ec1b28075d087d4f86a279db871281a81e90594e6b7c60fbc6d",
       "subject": "artwork",
       "work_slug": "who-decides-what-s-real"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/my-favourite-day-said-pooh-1-600.webp",
+      "bytes": 86076,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        398,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5b77be1584aa12f4e0d0d3b6259fd19390d9ec78bbc2cc9260a61918113d20c4",
+      "source_sha256": "bb3afa15648a21d136734a19f23724cbe6a6215b3c98f6fa2da2f60a0c01e8f3",
+      "subject": "artwork",
+      "work_slug": "my-favourite-day-said-pooh"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/my-favourite-day-said-pooh-1-1200.webp",
+      "bytes": 344594,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        797,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5bf96a8ec2e8ac8ca585de7b8fa35c87a2ae784967947192a079359936a1f9e2",
+      "source_sha256": "bb3afa15648a21d136734a19f23724cbe6a6215b3c98f6fa2da2f60a0c01e8f3",
+      "subject": "artwork",
+      "work_slug": "my-favourite-day-said-pooh"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/my-favourite-day-said-pooh-1-2000.webp",
+      "bytes": 856578,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1328,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f0025633a08132f3fe6b66217ba51a3c29b536f83f61fb6400a38e560be24e74",
+      "source_sha256": "bb3afa15648a21d136734a19f23724cbe6a6215b3c98f6fa2da2f60a0c01e8f3",
+      "subject": "artwork",
+      "work_slug": "my-favourite-day-said-pooh"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/my-favourite-day-said-pooh-2-600.webp",
+      "bytes": 76686,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e606608f70244fae9852edf87050c2cda9f09cefea517b65575c54ce69211498",
+      "source_sha256": "9fd4a3c848766f291395a5b6234319f3ffcee9171f4e7e0ea110d9329ad43464",
+      "subject": "artwork",
+      "work_slug": "my-favourite-day-said-pooh"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/my-favourite-day-said-pooh-2-2000.webp",
+      "bytes": 938174,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "42ffa2f1d1eca7efa80569ce43b38b199fca49dbf8207bb6388af3880f246822",
+      "source_sha256": "9fd4a3c848766f291395a5b6234319f3ffcee9171f4e7e0ea110d9329ad43464",
+      "subject": "artwork",
+      "work_slug": "my-favourite-day-said-pooh"
     }
   ],
   "legacy_undeclared": [
