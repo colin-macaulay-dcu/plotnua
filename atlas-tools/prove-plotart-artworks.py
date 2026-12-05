@@ -464,7 +464,7 @@ for _p in C.LANDING:
     check("G3 %s: CollectionPage, ItemList, canonical and sitemap entry" % _p,
           '"@type":"CollectionPage"' in _doc and '"@type":"ItemList"' in _doc
           and ('<link rel="canonical" href="%s">' % SEO.canonical(_p)) in _doc
-          and ("<loc>%s</loc>" % SEO.canonical(_p)) in (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+          and ("<loc>%s</loc>" % SEO.canonical(_p)) in sm)
     check("G3 %s: never in the main navigation" % _p, ('href="%s"' % SEO.canonical(_p)) not in (ROOT / "plotart/index.html").read_text(encoding="utf-8")
           and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-nav.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
     _empty = C.collection([], _p)
