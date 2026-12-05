@@ -537,7 +537,7 @@ def main(argv):
         version = "d3851caa-294a-4b46-be3e-bbabd8786e73"
         commit = "f54f7b5c212e55b31987738b21fec4acbfec482d"
         if (run not in test_runs or when >= cutover or deployment.get("source") != "wrangler"
-                or (deployment.get("annotations") or {}).get("workers/message")
+                or (deployment.get("annotations") or {}).get("workers/message") not in (None, "", f"test {commit[:12]}")
                 or [v.get("version_id") for v in deployment.get("versions", [])] != [version]):
             return None
         record = gh(f"repos/{REPO}/actions/runs/{run}")
