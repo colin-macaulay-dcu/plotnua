@@ -501,7 +501,7 @@ check("R4.4 the authorised workflows of every Worker are unchanged from #149's b
       and W.TEST_WORKERS == {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
       and W.NON_DEPLOYING == {"host", "check", "preview", "approval", "authority"}, "")
 hist = json.load(open(ROOT / "governance/worker-audit-historical-decisions.json"))
-MANUAL_ACKS = []   # (Worker, (version ids)) of each founder-approved entry; changed only together with the record
+MANUAL_ACKS = [("plotart-studio", ("c4b09aeb-8fc0-4f1f-b540-f4c264fc1626",)), ("plotart-studio", ("570dba1b-a766-42ee-92a0-9c81d9195523",))]   # (Worker, (version ids)) of each founder-approved entry; changed only together with the record
 check("R4.5 the historical decision record names only the seven reviewed runs and the two accepted gaps",
       set(hist["pre_cutover_test_runs"]) == {45990734111, 45999691613, 46001487388, 46003923865, 46035459737, 46151835077, 46176334389}
       and {(g["worker"], g["from"], g["to"]) for g in hist["accepted_coverage_gaps"]} == {
