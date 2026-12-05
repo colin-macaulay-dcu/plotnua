@@ -35,6 +35,7 @@ on:
       - 'assets/identity/**'
       - 'assets/founder/**'
       - 'assets/img/**'
+      - 'assets/og/**'
       - '404.html'
       - 'sitemap.xml'
       - 'worker/plotart-site/**'

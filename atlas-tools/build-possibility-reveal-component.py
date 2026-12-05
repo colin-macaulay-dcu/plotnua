@@ -511,6 +511,7 @@ def h3_guard(rec, snip, js_t, index):
     return bad
 
 if __name__ == '__main__':
+    sys.exit('RETIRED (founder decision D5, 5 Dec 2026, governance/PN-FDR-2026-12-05-D5-POSSIBILITY-REVEAL-BEFORE.md): the Possibility Reveal BEFORE (house-L1-L2A) has been removed (no licence is recorded for the reference photographs used in developing it). This builder must not recreate it or mount the component.')
     SRC = sys.argv[sys.argv.index('--source') + 1] if '--source' in sys.argv else None
     CHECK = '--check' in sys.argv
     if CHECK:

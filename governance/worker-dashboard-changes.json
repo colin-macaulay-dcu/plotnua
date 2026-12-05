@@ -7,6 +7,13 @@
       "time": "2026-11-27T07:48:45Z",
       "change": "Add variable: EXTRA_ORIGINS = https://plotart.ie",
       "reason": "Domain migration R1 test go-live: this Worker's production deploys keep dashboard variables (--keep-vars), so the value declared in worker/art-space-register/wrangler.toml (commit 0301e285) was also set in the dashboard. Live value verified equal to the repository on 28 Nov 2026."
+    },
+    {
+      "worker": "plotnua-art-space-register",
+      "version_id": "2cc23244-62c7-4326-b379-075ea0becc98",
+      "time": "2026-12-03T18:35:43Z",
+      "change": "Set variable: WRITES_ENABLED = false",
+      "reason": "Living Gallery / Host Art retirement (founder decision 3 Dec 2026 17:26): homeowner registrations closed at the founder's request, recorded in plotnua-infrastructure records/workstreams/plotart-growth/living-gallery-klarna.md. Reported as a discrepancy by the catch-up audit (run 47395113452, ops alert #148). Version id, time, change and source (Dashboard; Ready, 100% of traffic) verified by the founder in the Cloudflare dashboard on 4 Dec 2026."
     }
   ]
 }

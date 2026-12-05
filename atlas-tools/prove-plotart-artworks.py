@@ -150,8 +150,12 @@ check("A6 with the switch off the page is noindex (indexable() honours artworks_
 
 # A7
 sm = (ROOT / "sitemap.xml").read_text()
-on = dict(launch, artworks_indexable=True, artworks_in_sitemap=True)
 check("A7 sitemap.xml is exactly the generated PlotArt region for the current switches", SEO.update_sitemap(sm, packages, launch) == sm)
+if launch.get("plotart_domain_sitemap") is True:   # domain cutover: PlotArt is listed only in plotart.ie's own sitemap
+    check("A7 cutover: PlotNua's sitemap lists no PlotArt URL", "plotnua.ie/plotart" not in sm)
+    launch = dict(launch, plotart_domain_sitemap=False)   # the region the plotart.ie sitemap is generated from
+    sm = SEO.update_sitemap(sm, packages, launch)
+on = dict(launch, artworks_indexable=True, artworks_in_sitemap=True)
 want_listed = SEO.indexable(PATH, launch) and launch.get("artworks_in_sitemap") is True
 check("A7 the collection is listed exactly %s, by its canonical URL" % ("once" if want_listed else "never"),
       sm.count("<loc>https://plotnua.ie/plotart/artworks/</loc>") == (1 if want_listed else 0))
@@ -460,7 +464,7 @@ for _p in C.LANDING:
     check("G3 %s: CollectionPage, ItemList, canonical and sitemap entry" % _p,
           '"@type":"CollectionPage"' in _doc and '"@type":"ItemList"' in _doc
           and ('<link rel="canonical" href="%s">' % SEO.canonical(_p)) in _doc
-          and ("<loc>%s</loc>" % SEO.canonical(_p)) in (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+          and ("<loc>%s</loc>" % SEO.canonical(_p)) in sm)
     check("G3 %s: never in the main navigation" % _p, ('href="%s"' % SEO.canonical(_p)) not in (ROOT / "plotart/index.html").read_text(encoding="utf-8")
           and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-nav.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
     _empty = C.collection([], _p)

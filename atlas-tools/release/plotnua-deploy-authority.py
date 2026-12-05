@@ -36,6 +36,7 @@ Exit 0 always for a decision; 2 for usage errors (treated as material by the wor
 """
 import fnmatch, json, os, re, subprocess, sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = "plotnua-release[bot]"
@@ -45,6 +46,10 @@ ATLAS = {"atlas-stats.json", "index.html"}
 SHA = re.compile(r"^[0-9a-f]{40}$")
 FOUNDER = os.environ.get("FOUNDER", "colin-macaulay-dcu")
 REPO = os.environ.get("GITHUB_REPOSITORY", "colin-macaulay-dcu/plotnua")
+# GitHub canonicalises pagination links to /repositories/<permanent id>/..., even when the first request used
+# /repos/<owner>/<name>/.... The Actions variable follows a transfer or rename; the default is this repository's
+# immutable GitHub id for offline proof and local use.
+REPO_ID = os.environ.get("GITHUB_REPOSITORY_ID", "1317728357")
 # What decides what plotnua.ie serves besides the published files themselves: always material when changed.
 # Deliberately broad: every Worker (worker/, including the shared site-common/serve.js the site imports), every release
 # and deploy tool (atlas-tools/release/), the build and its allowlist, Jekyll's config, dependencies and workflows.
@@ -64,8 +69,79 @@ def api(path):
     return json.loads(r.stdout)
 
 
-def fetch_updates():
-    return api(f"repos/{REPO}/activity?ref=refs/heads/main&per_page=100&time_period=quarter")
+# GitHub's record of main is read page by page (4 Dec 2026): one page (100 updates) covered about three days, so any
+# older change read as a gap, i.e. "material" (a fail-closed false positive). The activity API ignores page=N and
+# pages by cursor only (its Link header), so the walk follows rel="next". A hard cap stops it: a record longer than
+# the cap is never treated as complete, the read fails and the decision is material (fail closed).
+ACTIVITY_PER_PAGE, ACTIVITY_MAX_PAGES = 100, 30
+ACTIVITY = f"repos/{REPO}/activity?ref=refs/heads/main&per_page={ACTIVITY_PER_PAGE}&time_period=quarter"
+
+
+def api_page(path):
+    """One page of a GitHub list: (items, path of the next page or None), from the Link header."""
+    r = subprocess.run(["gh", "api", "--include", path], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"GitHub API {path.split('?')[0]} unreadable")
+    head, _, body = r.stdout.replace("\r\n", "\n").partition("\n\n")
+    link = next((l.split(":", 1)[1] for l in head.splitlines() if l.lower().startswith("link:")), "")
+    m = re.search(r'<([^>]+)>;\s*rel="next"', link)
+    return json.loads(body), (m.group(1) if m else None)
+
+
+def reaches(live, head, updates):
+    """Do the updates read so far lead back from HEAD to LIVE without a gap? (decide() makes every other check.)"""
+    by_after = {}
+    for u in updates:
+        if u.get("ref") in (None, "refs/heads/main") and SHA.match(u.get("after", "")):
+            by_after.setdefault(u["after"], u)
+    cur, seen = head, set()
+    while cur != live:
+        u = by_after.get(cur)
+        if u is None or cur in seen:
+            return False
+        seen.add(cur)
+        cur = u.get("before", "")
+    return True
+
+
+def fetch_updates(live=None, head=None, since=None):
+    """Every recorded update of main needed for the window, newest first: pages are read until the updates lead back
+    from HEAD to LIVE (or, given `since`, reach back before that time), or the record ends. Longer than
+    ACTIVITY_MAX_PAGES pages, a repeated page or a next page outside this record: RuntimeError (fail closed)."""
+    if live and head and (live == head or not (SHA.match(live) and SHA.match(head))
+                          or git("merge-base", "--is-ancestor", live, head).returncode):
+        return api_page(ACTIVITY)[0]   # decide() needs no record here: it is "routine" or "material" on its own
+    out, ids, path = [], set(), ACTIVITY
+    for _ in range(ACTIVITY_MAX_PAGES):
+        items, nxt = api_page(path)
+        new = [u for u in items if u.get("id") is None or u["id"] not in ids]
+        if items and not new:
+            raise RuntimeError("GitHub returned the same page of main's activity record twice: the record cannot be "
+                               "read in full, so the window is not proven (fail closed)")
+        ids.update(u["id"] for u in new if u.get("id") is not None)
+        out += new
+        if live and head and reaches(live, head, out):
+            return out
+        if since and any(u.get("timestamp") and u["timestamp"] < since for u in new):
+            return out
+        if not nxt:
+            return out   # the whole record (time_period=quarter) has been read
+        url = urlparse(nxt)
+        query = parse_qs(url.query, keep_blank_values=True)
+        valid_activity_page = (url.scheme == "https" and url.netloc == "api.github.com"
+                               and url.path in {f"/repos/{REPO}/activity", f"/repositories/{REPO_ID}/activity"}
+                               and set(query) == {"ref", "per_page", "time_period", "after"}
+                               and query.get("ref") == ["refs/heads/main"]
+                               and query.get("per_page") == [str(ACTIVITY_PER_PAGE)]
+                               and query.get("time_period") == ["quarter"]
+                               and len(query.get("after", [])) == 1 and bool(query["after"][0]))
+        if not valid_activity_page:
+            raise RuntimeError("the next page of main's activity record is not GitHub's record of this repository "
+                               "(fail closed)")
+        path = url.path.lstrip("/") + "?" + url.query
+    raise RuntimeError(f"main's activity record is longer than the hard cap of {ACTIVITY_MAX_PAGES} pages "
+                       f"({ACTIVITY_MAX_PAGES * ACTIVITY_PER_PAGE} updates) before the live commit was reached: the "
+                       f"window cannot be proven, so the change is treated as material (fail closed)")
 
 
 def fetch_approved():
@@ -240,12 +316,12 @@ def main(argv):
     live, head = argv[1], argv[2]
     try:
         if "--fetch" in argv:
-            updates, approvals = fetch_updates(), fetch_approved()
+            updates, approvals = fetch_updates(live, head), fetch_approved()
         else:
             updates = json.loads(Path(argv[argv.index("--updates") + 1]).read_text())
             approvals = json.loads(Path(argv[argv.index("--approved") + 1]).read_text()) if "--approved" in argv else []
     except Exception as e:  # unreadable record: fail closed
-        print(f"record unreadable ({e})"); print("DECISION=material"); return 0
+        print(f"record unreadable or incomplete ({e})"); print("DECISION=material"); return 0
     lines, decision = decide(live, head, updates, approvals)
     for l in lines:
         print(l)

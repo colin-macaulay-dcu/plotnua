@@ -61,5 +61,6 @@
   "being_indexable": false,
   "being_in_sitemap": false,
   "acrylic_paintings_indexable": true,
-  "acrylic_paintings_in_sitemap": true
+  "acrylic_paintings_in_sitemap": true,
+  "plotart_domain_sitemap": true
 }
