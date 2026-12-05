@@ -4,6 +4,9 @@ Builder side, on the real published galleries in this checkout (read-only; every
 temporary copy). Checks the page the content pipeline writes, the arrangement it reads from PlotArt Studio (the new
 route and, until the new Studio is deployed, the live Studio's showcase / gallery order / Artists in Focus routes), and
 that the content boundary and launch guard refuse a wrong page.
+Gallery membership is authoritative (founder approval 29 Nov 2026): the page introduces its verified Contemporary members
+only, and records every other published artist as verified not a member (Spaces and Being are open since 2-4 Dec 2026).
+The arrangements below therefore carry the membership recorded on the published page, as the publisher's regrid() does.
   python3 atlas-tools/prove-plotart-gallery-curation.py"""
 import copy, importlib.util, json, os, re, shutil, subprocess, sys, tempfile, urllib.error
 from pathlib import Path
@@ -25,8 +28,12 @@ doc0 = (ROOT / "plotart" / F.PAGE).read_text()
 A0 = F.arrangement_in(doc0)
 check("B0 the page is exactly what its own arrangement renders from the published galleries", F.consistent(doc0, PK))
 shown = F.shown_artists(doc0)
-check("B1 every published artist exactly once (opening row, then Explore the Gallery), in the founder's order, none held",
-      len(shown) == len(set(shown)) and sorted(shown) == SL and A0["held"] == [], shown)
+# every published artist is accounted for exactly once: introduced once if a verified Contemporary member, otherwise
+# recorded as verified not a member (never silently left out, never shown)
+MEM_OK = A0["members"] is not None and not set(A0["members"]) & set(A0["outside"]) and sorted(A0["members"] + A0["outside"]) == SL
+check("B1 every published Contemporary member exactly once (opening row, then Explore the Gallery), in the founder's order, none held; every other published artist recorded as verified not a member",
+      MEM_OK and len(shown) == len(set(shown)) and sorted(shown) == sorted(A0["members"]) and A0["held"] == [],
+      (shown, A0["members"], A0["outside"]))
 vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", doc0.split("<main", 1)[1], flags=re.S)))
 check("B2 no prices or sale details on the gallery overview; no Artists in Focus, Explore More Artists or second heading",
       not re.search(r"€|Price on request|\bsold\b|\bcm\b", vis, re.I) and "Artists in Focus" not in vis and "Explore More Artists" not in vis and "Explore the Gallery" not in vis and 'id="vgColH"' not in doc0)
@@ -46,8 +53,12 @@ check("B5 F.intro uses only the artist's own words (every introduction, ellipsis
           F.intro(by[s]["artist"]["bio"]).rstrip("…").strip() in " ".join(by[s]["artist"]["bio"].split()) for s in SL if by[s]["artist"].get("bio")))
 
 # ---- the rules, on copies of the real packages
-def arr(op, rest, held=()):
-    return {"opening": [{"artist": s, "work": w} for s, w in op], "rest": [{"artist": s, "work": w} for s, w in rest], "held": list(held)}
+def arr(op, rest, held=(), members=None):
+    """An arrangement as the publisher's regrid() passes it: the places, plus the verified membership (the page's own record
+    unless a case names other members)."""
+    mem = sorted(A0["members"] if members is None else members)
+    return {"opening": [{"artist": s, "work": w} for s, w in op], "rest": [{"artist": s, "work": w} for s, w in rest], "held": list(held),
+            "members": mem, "outside": [x for x in A0["outside"] if x not in mem]}
 o3 = [(x["artist"], x["work"]) for x in A0["opening"]]
 rest0 = [(x["artist"], x["work"]) for x in A0["rest"]]
 pk = copy.deepcopy(PK); byc = {p["artist"]["slug"]: p for p in pk}
@@ -118,7 +129,7 @@ dd3 = F.update(doc0, arrd(o3, rest0, set()), PK)
 check("B8g with no display-only choice the page is byte-identical to before (no pa-display list is written)", dd3 == F.update(doc0, arr(o3, rest0), PK) and "pa-display" not in dd3)
 newcomer = copy.deepcopy(by[rest0[0][0]]); newcomer["artist"].update(slug="aaa-newcomer", display_name="Aaa Newcomer")
 newcomer["publication"].update(approved_at="2099-01-01T00:00:00Z", first_approved_at="2099-01-01T00:00:00Z")
-d4 = F.update(doc0, arr(o3, rest0), PK + [newcomer])
+d4 = F.update(doc0, arr(o3, rest0, members=A0["members"] + ["aaa-newcomer"]), PK + [newcomer])   # verified a Contemporary member
 check("B9 a newly published artist the arrangement does not name is added at the END of the gallery, never in the opening row and displacing nobody",
       F.shown_artists(d4)[-1] == "aaa-newcomer" and F.shown_artists(d4)[:-1] == F.shown_artists(doc0) and "aaa-newcomer" not in [x["artist"] for x in F.arrangement_in(d4)["opening"]])
 bad = []
