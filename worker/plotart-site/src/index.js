@@ -1,4 +1,5 @@
 import REDIRECTS from '../redirects.json' with { type: 'json' };   // retired artist addresses (see below)
+import LAUNCH from '../../../atlas-tools/release/plotart-launch-switches.json' with { type: 'json' };   // gallery states (retiredGallery)
 // PlotArt public site on plotart.ie (domain migration R1, prepared 26 Nov 2026).
 // Serves the static build of plotart/ (atlas-tools/plotart_site_build.py) from Workers Static Assets.
 // It reproduces the GitHub Pages URL behaviour exactly, so every existing PlotArt address maps one-to-one:
@@ -15,6 +16,19 @@ const APEX = 'plotart.ie';
 // under it answer with a genuine 301 to the same path under /artists/<to>, query kept, before any file is looked up.
 // The single source is ../redirects.json (also read by the PlotNua Worker, the content pipeline and the launch guard).
 const RETIRED = new Map((REDIRECTS.artists || []).map(e => [e.from, e.to]));
+
+// Retired GALLERY addresses (SEO Phase 2, founder approval 1 Dec 2026): /<from>, /<from>/ and /<from>/index.html answer with one
+// 301 to /<to>/. Portraiture's destination, Being, is in preparation (no artwork), so while being_gallery_state is not 'open' it
+// answers a TEMPORARY 302 to the live figurative collection instead, and becomes the permanent 301 to /being/ automatically when
+// Being opens (the launch switches are part of this Worker's build, and a change to them redeploys it).
+const GALLERY_MOVES = new Map((REDIRECTS.galleries || []).map(e => [e.from, e]));
+export function retiredGallery(pathname, launch = LAUNCH) {
+  const m = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/(?:index\.html)?)?$/.exec(pathname);
+  if (!m || !GALLERY_MOVES.has(m[1])) return null;
+  const e = GALLERY_MOVES.get(m[1]);
+  if (e.while_in_preparation && launch[e.to + '_gallery_state'] !== 'open') return { to: `/${e.while_in_preparation}/`, status: 302 };
+  return { to: `/${e.to}/`, status: 301 };
+}
 export function retiredArtist(pathname) {
   const m = /^\/artists\/([a-z0-9]+(?:-[a-z0-9]+)*)(\/.*)?$/.exec(pathname);
   if (!m || !RETIRED.has(m[1])) return null;
@@ -69,7 +83,7 @@ function finish(env, response, extra = {}) {
   return r;
 }
 
-const redirect = (env, location) => finish(env, new Response(null, { status: 301, headers: { Location: location } }));
+const redirect = (env, location, status = 301) => finish(env, new Response(null, { status, headers: { Location: location } }));
 
 export async function handle(request, env0) {
   const url = new URL(request.url);
@@ -81,6 +95,8 @@ export async function handle(request, env0) {
   }
   const moved = retiredArtist(url.pathname);
   if (moved) return redirect(env, `${url.origin}${moved}${url.search}`);
+  const gmoved = retiredGallery(url.pathname);
+  if (gmoved) return redirect(env, `${url.origin}${gmoved.to}${url.search}`, gmoved.status);
   let path;
   try { path = decodeURIComponent(url.pathname); } catch { path = null; }
   if (path === null || path.includes('\0') || path.split('/').includes('..')) {
