@@ -55,5 +55,6 @@
   "spaces_gallery_state": "open",
   "being_gallery_state": "open",
   "oafe_page": true,
-  "oafe_indexable": true
+  "oafe_indexable": true,
+  "plotart_domain_sitemap": true
 }
