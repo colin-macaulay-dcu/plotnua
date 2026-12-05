@@ -62,7 +62,7 @@ be acknowledged only by an exact entry in the same file: the Worker, every versi
 dashboard shows them) and its time (to within 60 seconds). Never for plotnua-site. Nothing else passes: a split deployment, another Worker,
 another time or a dashboard deployment stays a discrepancy. An acknowledged entry is reported as acknowledged-manual.
 """
-import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.request
+import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -248,19 +248,45 @@ def run_jobs(run_id):
 _logs, _log_failures = {}, {}
 
 
+class NoLogRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def download_job_log(job_id):
+    """Fetch GitHub's signed download separately so the runner token stays on api.github.com."""
+    opener = urllib.request.build_opener(NoLogRedirect)
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{REPO}/actions/jobs/{job_id}/logs",
+        headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28"},
+    )
+    try:
+        with opener.open(request, timeout=GH_TIMEOUT) as response:
+            return response.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        if error.code != 302:
+            raise
+        location = error.headers.get("Location", "")
+        error.close()
+
+    target = urllib.parse.urlsplit(location)
+    if target.scheme != "https" or not target.hostname or target.username or target.password:
+        raise ValueError("Invalid job log download URL")
+    with opener.open(location, timeout=GH_TIMEOUT) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
 def job_log(job_id):
-    """The job's raw log text (cached); None if GitHub no longer has it or it cannot be read. Each failure is counted by
-    its HTTP status (reported, never the log or the error text): on 4 Dec 2026 no audit run had ever read a job log
-    (0 "verified by version id" in every run, although each production job prints its version id), and the audit's
-    report did not say so."""
+    """Cache log text; report only failure categories and keep missing evidence fail-closed."""
     if job_id not in _logs:
-        r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/jobs/{job_id}/logs"], capture_output=True, text=True,
-                           timeout=GH_TIMEOUT)
-        _logs[job_id] = r.stdout if r.returncode == 0 else None
-        if r.returncode:
-            code = re.search(r"HTTP (\d{3})", r.stderr or "")
-            k = "HTTP " + code.group(1) if code else "exit %d" % r.returncode
-            _log_failures[k] = _log_failures.get(k, 0) + 1
+        try:
+            _logs[job_id] = download_job_log(job_id)
+        except (OSError, ValueError, KeyError) as error:
+            _logs[job_id] = None
+            reason = f"HTTP {error.code}" if isinstance(error, urllib.error.HTTPError) else type(error).__name__
+            _log_failures[reason] = _log_failures.get(reason, 0) + 1
     return _logs[job_id]
 
 
