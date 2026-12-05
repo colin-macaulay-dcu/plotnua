@@ -531,6 +531,27 @@ def main(argv):
             return None
         return hit
 
+    def unlabelled_cutover_predecessor(deployment, when):
+        """Recover the last workers.dev test baseline from its exact logged Cloudflare version."""
+        run = 46176334389
+        version = "d3851caa-294a-4b46-be3e-bbabd8786e73"
+        commit = "f54f7b5c212e55b31987738b21fec4acbfec482d"
+        if (run not in test_runs or when >= cutover or deployment.get("source") != "wrangler"
+                or (deployment.get("annotations") or {}).get("workers/message")
+                or [v.get("version_id") for v in deployment.get("versions", [])] != [version]):
+            return None
+        record = gh(f"repos/{REPO}/actions/runs/{run}")
+        if (record.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW
+                or record.get("head_branch") != "main" or record.get("event") != "workflow_dispatch"
+                or record.get("head_sha") != commit):
+            return None
+        jobs = [job for job in run_jobs(run) if job.get("name") == "site" and job.get("conclusion") == "success"
+                and job.get("started_at") and job.get("completed_at")
+                and t(job["started_at"]) - SLACK_BEFORE <= when <= t(job["completed_at"]) + SLACK_AFTER]
+        if len(jobs) == 1 and printed(job_log(jobs[0]["id"]), rf"Current Version ID: {version}\s*$"):
+            return commit
+        return None
+
     def accepted_coverage_gap(name, start, end):
         """True only when this incomplete interval is wholly inside an exact founder-accepted historical gap."""
         return any(g.get("worker") == name and t(g["from"]) <= start and end <= t(g["to"])
@@ -714,6 +735,11 @@ def main(argv):
             if not m:
                 continue   # the run's own automatic rollback to the version that was live before it
             prev, how = visible_predecessor(when, deps, complete=not full and len(deps) < CF_LIST_LIMIT)
+            if prev is None and how is not None:
+                prior = max((d for d in deps if t(d["created_on"]) < when), key=lambda d: t(d["created_on"]))
+                matched = unlabelled_cutover_predecessor(prior, t(prior["created_on"]))
+                if matched:
+                    prev, how = matched, "exact Cloudflare version logged by pre-cutover test run 46176334389"
             if prev == "baseline" or (prev is None and how is None):   # not listed: the last run that deployed before it
                 g = github_predecessor(when, hit[2], since)
                 if g:
