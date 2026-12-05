@@ -1,0 +1,128 @@
+# PlotArt · Commercial Studio capture configuration (founder, 29 Nov 2026). Installs the tokens and switches that let Gmail
+# replies and Art Space Register home registrations reach Studio → Commercial, with NO founder dashboard work and NO secret
+# value ever visible: tokens are generated on the runner (masked), handed straight to `wrangler secret put` on stdin and
+# then discarded. Every step waits in the environment "studio-production." until the founder presses Approve.
+#
+#   host_forward_tokens  one fresh random token installed as HOST_REGISTER_TOKEN on the enquiry relay (plotart-enquiry)
+#                        AND as STUDIO_HOST_TOKEN on the Art Space Register (plotnua-art-space-register). Rotates on rerun.
+#   host_forward_on      deploys the register at an approved commit keeping every live variable and secret, and switches
+#                        forwarding on: STUDIO_HOST_FORWARD, STUDIO_HOST_URL, and PRIVACY_VERSION = STUDIO_HOST_PRIVACY_VERSION
+#                        = the privacy notice that tells homeowners about Studio (V21). Refused unless that notice is live
+#                        on plotnua.ie and the relay's /v1/host-register route answers (switched on in enquiry-production.json).
+#   host_forward_off     the same deploy with forwarding off (rollback).
+#   lead_capture_google  sets the relay's LEAD_CAPTURE_GOOGLE_AUD: the founder's Apps Script project client id (an identifier,
+#                        not a secret, from its showAudience()). Gmail capture then authenticates with the founder's own
+#                        Google identity token; no shared capture secret exists anywhere.
+# Logs are public: they print step names and PASS/FAIL only.
+name: Commercial capture configuration
+run-name: "Commercial capture ${{ inputs.step }} at ${{ inputs.commit }}${{ inputs.dry_run && ' (dry run)' || '' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Full 40-character commit on main (used by host_forward_on/off)"
+        required: true
+        type: string
+      step:
+        description: "What to configure"
+        required: true
+        type: choice
+        options: [host_forward_tokens, host_forward_on, host_forward_off, lead_capture_google]
+      google_aud:
+        description: "lead_capture_google only: the Apps Script client id from showAudience() (not a secret)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run: checks only, nothing sent to Cloudflare"
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: plotart-studio-cloudflare
+  cancel-in-progress: false
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: "studio-production."
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The commit is on main
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "REFUSED: give the full 40-character commit ID"; exit 1; }
+          git fetch -q origin main
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo "REFUSED: not on main"; exit 1; }
+      - name: Preconditions for switching forwarding on
+        if: ${{ inputs.step == 'host_forward_on' }}
+        run: |
+          curl -fsS "https://plotnua.ie/privacy.html?cb=$RANDOM" | grep -q 'PLOTNUA-HOST-ART-PRIVACY-V21' || { echo "REFUSED: privacy notice V21 is not live on plotnua.ie"; exit 1; }
+          grep -q 'STUDIO_HOST_PRIVACY_VERSION' worker/art-space-register/src/index.js || { echo "REFUSED: this commit's register has no privacy-version gate"; exit 1; }
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://plotart-enquiry.colin-a41.workers.dev/v1/host-register -H 'content-type: application/json' -d '{}')
+          [ "$CODE" = 401 ] || { echo "REFUSED: the relay's host-register route is not switched on yet (answered $CODE, expected 401 without a token)"; exit 1; }
+          echo "PASS  V21 live; register gated by notice version; relay route on"
+      - name: Host forwarding token (generated, never printed)
+        if: ${{ inputs.step == 'host_forward_tokens' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          T=$(openssl rand -hex 32); echo "::add-mask::$T"
+          if [ "$DRY" = true ]; then echo "DRY RUN: a token was generated and would be installed on plotart-enquiry and plotnua-art-space-register"; exit 0; fi
+          printf '%s' "$T" | npx --yes wrangler@4.150.0 secret put HOST_REGISTER_TOKEN --name plotart-enquiry > "$RUNNER_TEMP/s1.log" 2>&1 || { echo "FAIL  relay token not installed"; exit 1; }
+          printf '%s' "$T" | npx --yes wrangler@4.150.0 secret put STUDIO_HOST_TOKEN --name plotnua-art-space-register > "$RUNNER_TEMP/s2.log" 2>&1 || { echo "FAIL  register token not installed"; exit 1; }
+          unset T; rm -f "$RUNNER_TEMP"/s?.log
+          echo "PASS  host forwarding token installed on both Workers (value never shown)"
+      - name: Gmail capture audience (Google identity tokens; no shared secret)
+        if: ${{ inputs.step == 'lead_capture_google' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AUD: ${{ inputs.google_aud }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          [[ "$AUD" =~ ^[0-9]{6,20}-[a-z0-9]{10,64}\.apps\.googleusercontent\.com$ ]] || { echo "REFUSED: google_aud must be an Apps Script OAuth client id (NNNN-xxxx.apps.googleusercontent.com)"; exit 1; }
+          if [ "$DRY" = true ]; then echo "DRY RUN: the audience is well formed and would be set on plotart-enquiry"; exit 0; fi
+          printf '%s' "$AUD" | npx --yes wrangler@4.150.0 secret put LEAD_CAPTURE_GOOGLE_AUD --name plotart-enquiry > "$RUNNER_TEMP/s3.log" 2>&1 || { echo "FAIL  audience not set"; exit 1; }
+          rm -f "$RUNNER_TEMP/s3.log"; echo "PASS  Gmail capture accepts only the founder's Google identity for this Apps Script"
+      - name: Register deploy with forwarding on or off (every live variable and secret kept)
+        if: ${{ inputs.step == 'host_forward_on' || inputs.step == 'host_forward_off' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          STEP: ${{ inputs.step }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('worker/art-space-register/wrangler.toml')
+          s = p.read_text().split('[env.test]')[0]
+          s = re.sub(r'(?ms)^\[vars\]\n.*?(?=^\[)', '', s)   # omit source vars: --keep-vars keeps the live ones
+          assert '[vars]' not in s and 'review-entry.js' in s
+          p.with_name('wrangler.capture-production.toml').write_text(s)
+          PY
+          V=2026-11-HOST-ART-V21
+          if [ "$STEP" = host_forward_on ]; then ON=true; else ON=false; fi
+          ARGS=(deploy --config worker/art-space-register/wrangler.capture-production.toml --keep-vars
+                --var STUDIO_HOST_FORWARD:$ON --var STUDIO_HOST_URL:https://plotart-enquiry.colin-a41.workers.dev/v1/host-register)
+          if [ "$ON" = true ]; then ARGS+=(--var STUDIO_HOST_PRIVACY_VERSION:$V --var PRIVACY_VERSION:$V); fi
+          if [ "$DRY" = true ]; then ARGS+=(--dry-run --outdir "$RUNNER_TEMP/build"); fi
+          npx --yes wrangler@4.150.0 "${ARGS[@]}" > "$RUNNER_TEMP/deploy.log" 2>&1 \
+            || { echo "FAIL  the register deploy did not complete"; grep -iE 'error|permission' "$RUNNER_TEMP/deploy.log" | grep -viE 'token|https?://' | head -5; exit 1; }
+          if [ "$DRY" = true ]; then echo "DRY RUN OK: forwarding would be $ON"; else echo "PASS  register deployed; forwarding $ON"; fi

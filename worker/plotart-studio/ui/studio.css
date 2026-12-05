@@ -610,6 +610,8 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-cu-grid img, .st-cu-grid .st-gm-noimg{ width:100%; height:110px; object-fit:contain; display:block; }
 .st-cu-grid p{ margin:6px 0 0; font-size:13px; }
 .st-cu-save{ margin-top:12px; }
+.st-cu-pub{ margin:10px 0 0; font-size:14px; line-height:1.5; }
+.st-cu-pub.is-live b{ color:var(--sage, #9fbf8a); }
 @media (max-width:720px){ .st-cu-row{ grid-template-columns:2em 52px minmax(0,1fr); } .st-cu-ctl{ grid-column:1 / -1; justify-content:flex-start; } .st-cu-thumb{ width:52px; height:52px; } }
 
 /* Commercial (migration 0030): compact forms and timeline */
@@ -619,3 +621,57 @@ body.st{ background:var(--anth); min-height:100vh; }
 .cm-tl li{ padding:12px 0; border-top:1px solid var(--line); line-height:1.5; }
 .cm-tl details summary{ cursor:pointer; color:var(--stone); font-size:14px; }
 .st-table td form.st-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+
+/* Manage galleries (founder brief 29 Nov 2026) */
+.st-gm-sum{ color:var(--mute); font-size:13px; display:block; margin-top:2px; }
+.st-gm-table td{ vertical-align:top; }
+.st-gm-state{ display:inline-block; font-weight:500; }
+.st-gm-live{ color:var(--ivory); }
+.st-gm-founder_approved, .st-gm-artist_accepted, .st-gm-proposed{ color:#E7D7A6; }
+.st-gm-none, .st-gm-withdrawn, .st-gm-declined, .st-gm-refused{ color:var(--mute); }
+.st-gm-move{ margin-top:12px; align-items:center; gap:10px; flex-wrap:wrap; }
+.st-gm-move select{ margin-left:6px; }
+.st-gm-more{ display:inline; } .st-gm-more summary{ display:inline; cursor:pointer; text-decoration:underline; margin-left:4px; }
+.st-gm-more[open]{ display:block; margin-top:6px; }
+.st-gm-move-note{ color:#E7D7A6; font-size:13px; }
+/* Founder-controlled gallery placement (29 Nov 2026): three choices and one Save; bulk placement above the Artists table */
+.st-gm-choose{ border:0; padding:0; margin:8px 0 12px; display:grid; gap:10px; }
+.st-gm-choose legend{ margin-bottom:6px; padding:0; }
+.st-gm-opt{ display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+.st-gm-opt input{ margin-top:4px; width:18px; height:18px; accent-color:var(--ivory); }
+.st-gm-opt > span{ flex:1 1 220px; }
+.st-gm-bulk{ align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+.st-gm-bulk select{ margin-left:6px; }
+/* Artists screen (29 Nov 2026): search and filters, gallery toggles in every row, floating bulk bar */
+.st-ar-tools{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 12px; }
+.st-ar-tools input, .st-ar-tools select{ min-height:40px; }
+.st-ar-q{ flex:1 1 220px; } .st-ar-q input{ width:100%; }
+.st-gt{ display:flex; flex-wrap:wrap; gap:6px; min-width:150px; }
+.st-gt-b{ font:inherit; font-size:13px; line-height:1.2; padding:6px 10px; border-radius:999px; border:1px solid rgba(236,230,218,.28); background:transparent; color:var(--stone, #b9b2a5); cursor:pointer; min-height:32px; }
+.st-gt-b.is-on{ background:var(--ivory, #ece6da); color:#1d1d1b; border-color:var(--ivory, #ece6da); font-weight:600; }
+.st-gt-b.is-wait{ border-style:dashed; color:#E7D7A6; }
+.st-gt-b:focus-visible{ outline:2px solid var(--ivory, #ece6da); outline-offset:2px; }
+.st-gt-b[disabled]{ opacity:.5; cursor:progress; }
+.st-gt-msg{ margin:6px 0 0; font-size:13px; color:var(--stone, #b9b2a5); min-height:0; }
+.st-ar-bulk{ position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:50; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  max-width:calc(100vw - 32px); padding:12px 16px; border-radius:14px; background:#26282a; border:1px solid rgba(236,230,218,.22); box-shadow:0 10px 30px rgba(0,0,0,.45); }
+.st-ar-bulk[hidden]{ display:none; }
+.st-ar-bulk #gm-bulk-n{ font-weight:600; color:var(--ivory, #ece6da); }
+@media (max-width:640px){ .st-ar-bulk{ left:8px; right:8px; transform:none; bottom:8px; } }
+.st-ar-more > summary{ cursor:pointer; color:var(--stone, #b9b2a5); font-size:14px; padding:6px 0; white-space:nowrap; }
+.st-ar-more[open] > .st-row{ margin-top:8px; }
+/* Review desk artist counters (1 Dec 2026): each one filters the artist list below */
+.st-kpis--pop{ display:grid; gap:10px; margin:0 0 16px; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.st-kpi--btn{ text-align:left; font:inherit; color:inherit; cursor:pointer; }
+.st-kpi--btn:hover{ border-color:rgba(242,235,224,.28); }
+.st-kpi--btn:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }
+.st-kpi--btn span{ display:block; }
+.st-kpi--btn small{ display:block; margin-top:4px; font-size:11.5px; }
+/* Galleries: compact status panel, actual counts only */
+.st-gm-counts{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:4px 0 10px; }
+.st-gm-counts b{ font-family:var(--serif); font-size:22px; font-weight:400; color:var(--ivory); margin-right:4px; }
+.st-ar-view{ margin:0 0 6px; white-space:nowrap; }
+/* Curate: display-only works and name-only artists (1 Dec 2026) */
+.st-cu-disp{ display:block; font-size:11px; color:var(--mute); letter-spacing:.03em; }
+.st-cu-noimg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; color:var(--mute); text-align:center; }
+.st-cu-grid li.is-textonly{ align-self:end; }

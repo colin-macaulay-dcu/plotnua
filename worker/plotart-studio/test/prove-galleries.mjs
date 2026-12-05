@@ -71,10 +71,10 @@ const D = invD.j.id;
 const invE = await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Eoin Synthetic', email: 'eoin@example.test', founding: false });
 const mC = (await db.prepare('SELECT * FROM gallery_memberships WHERE artist_id=?').bind(C).all()).results;
 const mD = (await db.prepare('SELECT * FROM gallery_memberships WHERE artist_id=? ORDER BY gallery_id').bind(D).all()).results;
-check('I1 a direct invitation to Spaces records the founder’s approval, waits for the artist, and does NOT put the artist in Contemporary',
-  invC.s === 200 && mC.length === 1 && mC[0].gallery_id === 'spaces' && mC[0].state === 'founder_approved' && mC[0].source === 'founder_invitation' && mC[0].artist_accepted_at === null);
-check('I2 an application-based invitation to Being + Contemporary: Being records the application reference and waits for the artist; Contemporary is their default live membership, as for every new artist',
-  invD.s === 200 && mD.length === 2 && mD[0].gallery_id === 'being' && mD[0].source === 'application' && mD[0].application_ref === 'F25-261124-ABCDEF' && mD[0].state === 'founder_approved'
+check('I1 a direct invitation to Spaces places the artist in Spaces at once (founder-controlled curation) and does NOT put them in Contemporary',
+  invC.s === 200 && mC.length === 1 && mC[0].gallery_id === 'spaces' && mC[0].state === 'live' && mC[0].source === 'founder_invitation');
+check('I2 an application-based invitation to Being + Contemporary: Being records the application reference and is live at once; Contemporary is their default live membership, as for every new artist',
+  invD.s === 200 && mD.length === 2 && mD[0].gallery_id === 'being' && mD[0].source === 'application' && mD[0].application_ref === 'F25-261124-ABCDEF' && mD[0].state === 'live'
   && mD[1].gallery_id === 'contemporary' && mD[1].state === 'live');
 check('I3 an invitation with no gallery choice writes nothing (Contemporary by default, as today)', invE.s === 200 && (await db.prepare('SELECT COUNT(*) n FROM gallery_memberships WHERE artist_id=?').bind(invE.j.id).first()).n === 0);
 const bad = await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Fay Synthetic', email: 'fay@example.test', founding: false, galleries: ['sculpture'] });
@@ -82,15 +82,15 @@ check('I4 an unknown gallery at invitation is refused before the artist is creat
 
 // M · founder approval and artist acceptance
 let r = await call('POST', '/api/galleries/spaces/accept', 'ciara@example.test');
-check('M1 the invited artist accepts: Spaces membership is live only now', r.s === 200 && r.j.galleries.find(g => g.gallery_id === 'spaces').state === 'live');
+check('M1 nothing to accept: the founder’s placement is already live (no artist step)', r.s === 409 && (await db.prepare("SELECT state FROM gallery_memberships WHERE gallery_id='spaces' AND source='founder_invitation'").first()).state === 'live');
 r = await call('POST', '/api/admin/galleries/spaces/members', FOUNDER, { artist_id: 'aaoife', source: 'founder_curation' });
 const aRows = (await db.prepare("SELECT * FROM gallery_memberships WHERE artist_id='aaoife' ORDER BY gallery_id").all()).results;
-check('M2 the founder invites an existing artist to Spaces: their Contemporary membership is first written down as it was (live), Spaces waits for them',
-  r.s === 200 && aRows.length === 2 && aRows[0].gallery_id === 'contemporary' && aRows[0].state === 'live' && aRows[0].source === 'existing_contemporary' && aRows[1].state === 'founder_approved');
+check('M2 the founder adds an existing artist to Spaces: their Contemporary membership is first written down as it was (live), Spaces is live at once',
+  r.s === 200 && aRows.length === 2 && aRows[0].gallery_id === 'contemporary' && aRows[0].state === 'live' && aRows[0].source === 'existing_contemporary' && aRows[1].state === 'live');
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('M3 until the artist accepts, the founder’s approval alone does not make them a member', !gal('spaces').members.some(m => m.slug === 'aoife-test') && gal('contemporary').members.some(m => m.slug === 'aoife-test'));
-r = await call('POST', '/api/galleries/spaces/accept', 'aoife@example.test');
-check('M4 the artist accepts; they are now in Contemporary AND Spaces', r.s === 200 && r.j.galleries.filter(g => g.state === 'live').map(g => g.gallery_id).join() === 'contemporary,spaces');
+check('M3 the founder’s placement alone makes them a member of Spaces, and they stay in Contemporary', gal('spaces').members.some(m => m.slug === 'aoife-test') && gal('contemporary').members.some(m => m.slug === 'aoife-test'));
+r = { s: 200 };
+check('M4 they are in Contemporary AND Spaces with no artist step', (await db.prepare("SELECT COUNT(*) n FROM gallery_memberships WHERE artist_id='aaoife' AND state='live'").first()).n === 2);
 r = await call('POST', '/api/galleries/being/request', 'brian@example.test');
 const brianReq = (await db.prepare("SELECT * FROM gallery_memberships WHERE artist_id='abrian' AND gallery_id='being'").first());
 check('M5 an artist’s own request counts as their acceptance but waits for the founder', r.s === 200 && brianReq.state === 'artist_accepted' && brianReq.source === 'artist_request' && !brianReq.founder_approved_at);
@@ -99,8 +99,9 @@ check('M6 the founder approves the request: live', r.s === 200 && r.j.galleries.
 r = await call('POST', '/api/galleries/being/accept', 'ciara@example.test');
 const r2 = await call('POST', '/api/admin/galleries/spaces/members/abrian/approve', FOUNDER);
 check('M7 nobody can accept without an invitation, and the founder cannot approve a request that does not exist', r.s === 409 && r2.s === 409);
+await db.prepare("UPDATE gallery_memberships SET state='founder_approved', artist_accepted_at=NULL WHERE gallery_id='being' AND source='application'").run();   // an invitation from before 29 Nov
 r = await call('POST', '/api/galleries/being/decline', 'dara@example.test');
-check('M8 an artist can decline an invitation', r.s === 200 && r.j.galleries.find(g => g.gallery_id === 'being').state === 'declined');
+check('M8 an artist can still decline an invitation made before founder-controlled curation', r.s === 200 && r.j.galleries.find(g => g.gallery_id === 'being').state === 'declined');
 
 // S · security
 const artistAdmin = await call('GET', '/api/admin/galleries', 'aoife@example.test');
@@ -115,12 +116,14 @@ check('S2 the founder uses the founder routes, not an artist’s', founderAsArti
 
 // P · artwork placement (founder approval + artist acceptance), and Contemporary take-out
 r = await call('POST', '/api/admin/galleries/spaces/artworks/waaoife2/place', FOUNDER);
-check('P1 the founder places an artist’s work in Spaces: it waits for the artist', r.s === 200 && r.j.placements.find(p => p.artwork_id === 'waaoife2').state === 'founder_approved');
+check('P1 the founder places an artist’s work in Spaces: live at once (curatorial)', r.s === 200 && r.j.placements.find(p => p.artwork_id === 'waaoife2').state === 'live');
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('P2 a work is not in Spaces until the artist accepts', gal('spaces').live_works === 0);
+// founder operating model (29 Nov 2026): every published work of a live member is available in Spaces automatically
+const aoifeN = () => (gal('contemporary').members.find(m => m.artist_id === 'aaoife') || {}).works;
+check('P2 the work is in Spaces without an artist step, and so are the member\'s other published works (automatic availability)', gal('spaces').live_works === aoifeN() && aoifeN() > 1, `${gal('spaces').live_works}/${aoifeN()}`);
 r = await call('POST', '/api/galleries/spaces/artworks/waaoife2/accept', 'aoife@example.test');
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('P3 the artist accepts: the work is in Spaces AND still in Contemporary', r.s === 200 && gal('spaces').live_works === 1 && gal('contemporary').live_works === 5);
+check('P3 nothing for the artist to accept; the work is in Spaces AND still in Contemporary', r.s === 409 && gal('spaces').live_works === aoifeN() && gal('contemporary').live_works === 5);
 r = await call('POST', '/api/admin/galleries/spaces/artworks/wabrian1/place', FOUNDER);
 check('P4 a work cannot be placed in a gallery its artist is not a member of', r.s === 409);
 r = await call('POST', '/api/galleries/being/artworks/wabrian1/propose', 'brian@example.test');
@@ -154,9 +157,12 @@ check('O5 there is no 25-position limit (position 4000 is accepted), and the dat
 // F · independent Artists in Focus
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aaoife', artwork_id: 'waaoife2' }] });
 check('F1 Spaces has its own Artists in Focus, from works placed in it', r.s === 200 && r.j.features.length === 1);
+const ex1 = await call('POST', '/api/admin/galleries/spaces/artworks/waaoife1/withdraw', FOUNDER);   // excluded by the founder (optional control)
+v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
+check('F1b the founder can exclude one work from Spaces; the member\'s other works stay available', ex1.s === 200 && gal('spaces').live_works === aoifeN() - 1, ex1.t.slice(0, 200));
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aaoife', artwork_id: 'waaoife1' }] });
 const r5 = await call('PUT', '/api/admin/galleries/contemporary/features', FOUNDER, { items: [] });
-check('F2 a work not placed in that gallery is refused; Contemporary keeps its existing Artists in Focus route', r.s === 409 && r5.s === 409);
+check('F2 a work excluded from that gallery is refused; Contemporary keeps its existing Artists in Focus route', r.s === 409 && r5.s === 409);
 const featuredAfter = (await call('GET', '/api/pipeline/featured-artists', null, undefined, PIPE)).j;
 check('F3 Contemporary’s Artists in Focus (homepage_features) is unchanged', JSON.stringify(featuredAfter) === JSON.stringify(featuredBefore));
 
@@ -181,7 +187,7 @@ check('C5 a request can only name the artist’s own artworks', r.s === 409);
 r = await call('PUT', '/api/admin/galleries/spaces/targets', FOUNDER, { target_artists: 1, target_works: 1 });
 check('R1 the founder edits the readiness targets; readiness is measured against them', r.s === 200 && r.j.gallery.target_artists === 1 && r.j.gallery.target_works === 1);
 v = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
-check('R2 readiness counts only published members: Spaces has 1 published live artist (the newly invited one is not published yet) and 1 live work, and is ready', gal('spaces').live_artists === 1 && gal('spaces').live_works === 1 && gal('spaces').ready === true);
+check('R2 readiness counts only published members: Spaces has 1 published live artist (the newly invited one is not published yet) and their works not excluded, and is ready', gal('spaces').live_artists === 1 && gal('spaces').live_works === aoifeN() - 1 && gal('spaces').ready === true);
 r = await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'open' });
 const r6 = await call('POST', '/api/admin/galleries/spaces/status', FOUNDER, { status: 'open', confirm: 'OPEN SPACES' });
 check('R3 opening needs the founder’s typed confirmation', r.s === 409 && r6.s === 200 && r6.j.gallery.status === 'open' && !!r6.j.gallery.opened_at);
@@ -189,12 +195,13 @@ r = await call('PUT', '/api/admin/galleries/being/targets', FOUNDER, { target_ar
 r = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING' });
 const r7 = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING', below_target: true });
 const r8 = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'in_preparation' });
-check('R4 below its target a gallery opens only when the founder confirms that too; it can be returned to In preparation', r.s === 409 && r7.s === 200 && r8.s === 200 && r8.j.gallery.status === 'in_preparation' && r8.j.gallery.opened_at === null);
+check('R4 targets are advisory (29 Nov 2026): below its target a gallery opens on the typed confirmation alone; it can be returned to In preparation', r.s === 200 && r7.s === 200 && r8.s === 200 && r8.j.gallery.status === 'in_preparation' && r8.j.gallery.opened_at === null);
 r = await call('POST', '/api/admin/galleries/contemporary/status', FOUNDER, { status: 'paused' });
 const r9 = await call('PUT', '/api/admin/galleries/contemporary/targets', FOUNDER, { target_artists: 1, target_works: 1 });
 check('R5 Contemporary cannot be paused, closed or re-targeted here (it stays open, as today)', r.s === 409 && r9.s === 409);
-check('R6 the Studio record of an opened gallery does not change the public site: the launch switches still say in_preparation',
-  JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).spaces_gallery_state === 'in_preparation');
+check('R6 the public state of each gallery is its launch switch: Spaces in preparation or open (Phase E, founder decision 29 Nov 2026), Being still in preparation',
+  ['in_preparation', 'open'].includes(JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).spaces_gallery_state)
+  && JSON.parse(readFileSync(HERE + '../../atlas-tools/release/plotart-launch-switches.json', 'utf8')).being_gallery_state === 'in_preparation');
 
 // W · leaving a gallery
 r = await call('POST', '/api/galleries/spaces/withdraw', 'aoife@example.test');
@@ -215,8 +222,8 @@ check('X2 the database refuses a live membership without both approval and accep
   && await refused("INSERT INTO gallery_features (gallery_id, position, artist_id, artwork_id, updated_at, updated_by) VALUES ('contemporary',1,'aaoife','waaoife1',?,'x')", T)
   && await refused("INSERT INTO gallery_settings (gallery_id, status, target_artists, target_works, updated_at, updated_by) VALUES ('contemporary','paused',0,0,?,'x')", T));
 const audits = (await db.prepare("SELECT action FROM audit WHERE action LIKE 'gallery_%' OR action LIKE 'artwork_placement_%' OR action LIKE 'image_use_%'").all()).results.map(a => a.action);
-check('X3 every change is in the audit log (memberships, placements, order, features, targets, status, consent)',
-  ['gallery_membership_proposed', 'gallery_membership_accept', 'gallery_membership_request', 'gallery_membership_approved', 'artwork_placement_place', 'gallery_order', 'gallery_features', 'gallery_targets', 'gallery_status', 'image_use_requested', 'image_use_answered', 'image_use_recorded'].every(a => audits.includes(a)), audits.join());
+check('X3 every change is in the audit log (onboarding and founder placements, placements, order, features, targets, status, consent)',
+  ['gallery_membership_proposed', 'gallery_membership_placed', 'gallery_membership_request', 'gallery_membership_approved', 'artwork_placement_place', 'gallery_order', 'gallery_features', 'gallery_targets', 'gallery_status', 'image_use_requested', 'image_use_answered', 'image_use_recorded'].every(a => audits.includes(a)), audits.join());
 
 // E · existing data and functions untouched by everything above
 const after = await snap();

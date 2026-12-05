@@ -182,6 +182,10 @@ for f in pkgs:
             # page fixes (27 Nov 2026): the declared additions only (without_page_fixes), only while main's renderer predates them
             if not SAME_RENDERER and not hasattr(M, "display_alt"):
                 b[k] = without_page_fixes(pkg, k, b.get(k))
+            # artist names keep each word together (1 Dec 2026): the profile heading's declared markup only, only while main's
+            # renderer predates it (name_heading, name_words); the name's text is unchanged
+            if not hasattr(M, "name_heading") and b.get(k) is not None:
+                b[k] = re.sub(r'<span class="pa-ag-nw">(.*?)</span>', r"\1", re.sub(r'<h1 style="--pa-name-ch:\d+">', "<h1>", b[k]))
             if a[k] == b.get(k) or (k == "index" and OPP.open_to(pkg)):   # 17 Nov 2026: pills change the gallery page of an artist who shows something
                 same += 1
             else:

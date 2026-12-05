@@ -19,7 +19,8 @@ import * as BP from './basket-public.js';
 import * as BG from './basket-staging-gallery.js';     // multi-artist basket on the same checkout (development 21 Nov 2026): test mode only, off by default
 import * as CO from './checkout.js';   // managed checkout pilot (development 16 Nov 2026): test mode only, off by default
 import * as O from './opportunities.js';   // Opportunities & delivery (development 13 Nov 2026): expressions of interest only
-import * as G from './galleries.js';   // Three galleries (Phase B, migration 0023): memberships, placements, order, Artists in Focus, image-use consent
+import * as G from './galleries.js';
+import * as RN from './rental.js';   // business rental: standing per-work permission and one-tap placement answers (0034)   // Three galleries (Phase B, migration 0023): memberships, placements, order, Artists in Focus, image-use consent
 import * as LOC from './location.js';   // Artist location and delivery coverage (Phase C, migration 0025), kept apart
 import * as T from './test-artists.js';
 import * as SC from './showcase.js';
@@ -27,8 +28,10 @@ import * as CU from './curation.js';   // unified gallery curation (migration 00
 import * as HP from './featured.js';   // Featured Artists in the Artists' Gallery (17 Nov 2026; was Homepage curation; migration 0016 unchanged): founder-only
 import { artistBody, artworkBody, previewPage, shown } from './render.js';
 import * as A from './assets.js';
+import * as AML from './aml.js';
 import { outcomes as OUTCOMES } from './outcomes.js';   // founder-only aggregate commercial outcomes (Sprint 1, 26 Nov 2026)
 import { send } from './mailer.js';
+import * as MG from './managed.js';   // founder-managed onboarding (migration 0039, 2 Dec 2026)
 import * as CM from './commercial.js';   // commercial leads and placements (migration 0032, 27 Nov 2026)
 import { AREAS as IDEA_AREAS, clean as ideaClean, problem as ideaProblem } from './ideas-rules.js';
 import { KINDS as G_KINDS, SPACE_TYPES as G_SPACE, AVAILABILITY as G_AVAIL, LISTING_DAYS as G_DAYS, clean as gClean, textProblem as gTextProblem, areaProblem as gAreaProblem } from './garden-rules.js';
@@ -58,6 +61,9 @@ const founderEmails = env => String(env.FOUNDER_EMAILS || '').toLowerCase().spli
 const maskEmail = e => { const [u, d] = String(e).split('@'); return (u.length <= 2 ? u[0] + '…' : u.slice(0, 2) + '…') + '@' + (d || ''); };
 
 async function audit(env, actor, role, action, artistId, detail) {
+  // Founder-managed onboarding (src/managed.js): a change made through an artist route on the artist's behalf is recorded
+  // under the founder's own address, never as the artist's
+  if (env.MANAGED_BY && role === 'artist') { actor = env.MANAGED_BY; role = 'founder'; detail = { ...(detail || {}), managed_for: artistId, via: 'managed_onboarding' }; }
   await env.DB.prepare('INSERT INTO audit (at, actor, role, action, artist_id, detail) VALUES (?,?,?,?,?,?)')
     .bind(now(), actor, role, action, artistId || null, detail ? JSON.stringify(detail).slice(0, 4000) : null).run();
 }
@@ -588,25 +594,68 @@ async function ownImage(env, artist, id) {
   return i;
 }
 
-/* Instant changes (availability, removal, order) reach the live gallery without review: a new version is made from the
-   latest version with ONLY those fields applied, and queued (auto-published when INSTANT_AUTOPUBLISH is on). */
+/* Instant changes (availability, removal, order) reach the live gallery without review: a new version is made with ONLY
+   those fields applied, and queued (auto-published when INSTANT_AUTOPUBLISH is on).
+
+   What the update is built on (publication lifecycle audit, 30 Nov 2026):
+   - normally the LIVE (published) version, so an automatic update can never carry anything that is not already on the
+     website: no unpublished profile text, artwork detail, price or photograph travels without the founder;
+   - when founder-approved content is waiting for the founder's Publish (or its publication failed), the update joins it:
+     one combined version, queued for the founder (kind 'reviewed', awaiting_founder) in place of the older one, so the
+     founder publishes both together and an older version can never overwrite the newer availability;
+   - when approved content is already being published (ready/exporting), the update is built on it and queued behind it,
+     exactly as before.
+   An older update still waiting for the founder is superseded, never published after a newer one. */
+const STALL_MINUTES = 30;   // a publishing run finishes in minutes; this long with no result means it was interrupted
+const STALL_REQUEUES = 2;   // automatic re-sends of a stalled publication before it is shown to the founder as failed
+async function liveSnapshot(env, artistId) {
+  const n = await liveVersion(env, artistId);
+  const v = n && await one(env, 'SELECT * FROM versions WHERE artist_id=? AND version=?', artistId, n);
+  return v ? { ...v, snap: JSON.parse(v.snapshot) } : null;
+}
+// The newest version that is live or an automatic update on its way (waiting, ready or exporting): by construction the live
+// gallery plus instant changes only. Building on it keeps updates in order (a withdrawal on its way is never undone by a
+// later update built on the older live version).
+async function instantBaseSnapshot(env, artistId, live) {
+  const r = await one(env, `SELECT version FROM publish_queue WHERE artist_id=? AND version>=? AND kind='instant' AND status IN ('awaiting_founder','ready','exporting')
+    ORDER BY version DESC LIMIT 1`, artistId, live ? live.version : 0);
+  const v = r && await one(env, 'SELECT * FROM versions WHERE artist_id=? AND version=?', artistId, r.version);
+  return v ? { ...v, snap: JSON.parse(v.snapshot) } : live;
+}
 async function instant(env, artist, actor, what) {
   const lv = await latestVersion(env, artist.id);
   if (!lv) return null;
   const d = await load(env, artist.id);
-  const next = L.applyInstant(lv.snap, L.snapshot(d.artist, d.works, d.images));
+  const work = L.snapshot(d.artist, d.works, d.images);
+  const live = await liveSnapshot(env, artist.id);
+  const above = live ? live.version : 0;
+  const held = await one(env, "SELECT id, version, status FROM publish_queue WHERE artist_id=? AND kind='reviewed' AND status IN ('awaiting_founder','failed') AND version>? ORDER BY version DESC LIMIT 1", artist.id, above);
+  const moving = await one(env, "SELECT id FROM publish_queue WHERE artist_id=? AND kind='reviewed' AND status IN ('ready','exporting') AND version>? LIMIT 1", artist.id, above);
+  let base, route;
+  if (held && !moving) { base = lv; route = 'with_approved'; }
+  else if (moving || !live) { base = lv; route = 'after_approved'; }
+  else { base = await instantBaseSnapshot(env, artist.id, live); route = 'from_live'; }
+  if (route === 'after_approved' && !moving && !live) return null;   // nothing live and nothing approved: it travels with the first submission
+  const next = L.applyInstant(base.snap, work);
   if (JSON.stringify(next) === JSON.stringify(lv.snap)) return null;
+  // no artwork detail, price or photograph beyond what the update is built on (defence in depth: applyInstant guarantees it;
+  // a location withdrawal is the one profile change it may carry, and the website's instant boundary checks that too)
+  if (L.changes(base.snap, next).some(c => c.work && c.tier !== 'instant')) throw new Bad('This update would change more than availability, removal or order', 500);
   const v = lv.version + 1;
+  const combined = route === 'with_approved';
+  const auto = !combined && env.INSTANT_AUTOPUBLISH === 'true' && !T.isTest(env, artist.id);   // a test account is never sent to the website
+  const detail = combined ? `Approved changes (version ${held.version}) waiting for you to publish, together with the artist’s newer update: ${what}` : null;
   await env.DB.batch([
     env.DB.prepare('INSERT INTO versions (artist_id, version, snapshot, source, created_at, ai_decisions) VALUES (?,?,?,?,?,?)')
       .bind(artist.id, v, JSON.stringify(next), 'instant', now(), lv.ai_decisions || null),
     env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE artist_id=? AND kind='instant' AND status='awaiting_founder'").bind(now(), artist.id),
-    env.DB.prepare('INSERT INTO publish_queue (id, artist_id, version, kind, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?)')
-      .bind(rid('q'), artist.id, v, 'instant', env.INSTANT_AUTOPUBLISH === 'true' && !T.isTest(env, artist.id) ? 'ready' : 'awaiting_founder', now(), now()),   // a test account is never sent to the website
+    ...(combined ? [env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE id=? AND status IN ('awaiting_founder','failed')").bind(now(), held.id)] : []),
+    env.DB.prepare('INSERT INTO publish_queue (id, artist_id, version, kind, status, detail, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)')
+      .bind(rid('q'), artist.id, v, combined ? 'reviewed' : 'instant', auto ? 'ready' : 'awaiting_founder', detail, now(), now()),
   ]);
   // publish at once only when the founder has switched this on (instant updates are pre-authorised; default: the schedule)
-  const publish = env.INSTANT_AUTOPUBLISH === 'true' && env.INSTANT_PUBLISH_DISPATCH === 'true' ? await requestGalleryPublish(env) : 'scheduled';
-  await audit(env, actor, 'artist', 'instant_change', artist.id, { what, version: v, publish });
+  const publish = auto && env.INSTANT_PUBLISH_DISPATCH === 'true' ? await requestGalleryPublish(env) : combined ? 'held_for_founder' : 'scheduled';
+  await audit(env, actor, 'artist', 'instant_change', artist.id, { what, version: v, publish, route, ...(combined ? { joins_approved_version: held.version } : {}) });
   return v;
 }
 
@@ -870,13 +919,13 @@ async function overview(env) {
   const foundingReservations = await all(env, 'SELECT position, note FROM gallery_positions WHERE reserved = 1 AND artist_id IS NULL ORDER BY position');
   // a gallery is live while its newest released job is not a removal (VISIBLE_SQL), whatever is queued behind it (17 Nov 2026)
   const visible = new Set((await all(env, VISIBLE_SQL)).map(r => r.artist_id));
+  // (29 Nov 2026) each artist's reads run side by side, eight at a time, instead of one artist after another: the same
+  // reads and the same answer, in a fraction of the time (39 artists took about 22 s in production).
+  const row = async a => { const [st, pt, terms] = await Promise.all([status(env, a), participation(env, a), termsFor(env, a.id)]);
+    return { ...a, programme: AG.programmeOf(a, terms), state: st.state, works: st.counts.works, problems: st.problems.length, live_version: st.live_version, gallery_live: visible.has(a.id), latest_version: st.latest_version, agreement: st.agreement,
+      leave_requested_at: pt.request ? pt.request.at : null, ended_at: pt.ended ? pt.ended.at : null }; };
   const out = [];
-  for (const a of artists) {
-    const st = await status(env, a);
-    const pt = await participation(env, a);
-    out.push({ ...a, programme: AG.programmeOf(a, await termsFor(env, a.id)), state: st.state, works: st.counts.works, problems: st.problems.length, live_version: st.live_version, gallery_live: visible.has(a.id), latest_version: st.latest_version, agreement: st.agreement,
-      leave_requested_at: pt.request ? pt.request.at : null, ended_at: pt.ended ? pt.ended.at : null });
-  }
+  for (let k = 0; k < artists.length; k += 8) out.push(...await Promise.all(artists.slice(k, k + 8).map(row)));
   const subs = await all(env, `SELECT s.id, s.artist_id, s.created_at, s.tier, s.note, a.display_name FROM submissions s JOIN artists a ON a.id = s.artist_id
     WHERE s.status = 'pending' ORDER BY (s.tier = 'light'), s.created_at`);
   // a failed job is shown only while it is the artist's newest version: once a newer version exists (waiting, publishing
@@ -1035,6 +1084,20 @@ async function requestIdeasPublish(env, workflow = 'plotnua-ideas-publish.yml') 
 // failure marked on the item in the Review desk. The scheduled run stays as the fallback. An artist's own instant
 // updates (sold, availability, withdrawal, order) start it only when INSTANT_PUBLISH_DISPATCH is "true" (off by default).
 const requestGalleryPublish = env => requestIdeasPublish(env, 'plotart-content-publish.yml');
+/* Automatic publication retry (29 Nov 2026), from the Studio's 15-minute schedule and whenever Curate is opened: a published
+   arrangement still not live 12 minutes after Publish starts the publisher again. Bounded: at most CU.MAX_RETRIES per
+   published arrangement, and at most one request every 10 minutes; the workflow runs one publication at a time and each run
+   publishes the LATEST published arrangement, never an older one. After the last retry, the publisher raises one notification. */
+async function retryGalleryPublications(env, actor, v) {
+  v = v || await CU.view(env, await HP.published(env, pubSql(env)));
+  if (!v.installed || !v.galleries.some(x => ['publishing', 'failed'].includes(x.publication.state) && !x.publication.retries_exhausted
+    && x.publication.since && Date.now() - Date.parse(x.publication.since) > 12 * 60e3)) return null;
+  const lastReq = await one(env, "SELECT at FROM audit WHERE action = 'gallery_publish_requested' ORDER BY at DESC LIMIT 1");
+  if (lastReq && Date.now() - Date.parse(lastReq.at) <= 10 * 60e3) return null;
+  const r = await requestGalleryPublish(env);
+  await audit(env, actor, actor === 'scheduler' ? 'system' : 'founder', 'gallery_publish_requested', null, { reason: 'automatic retry', result: r });
+  return r;
+}
 async function pipelineIdeas(env) {
   // Public fields only (founder decision 1 Nov 2026): wording, area, county where the visitor allowed it, month and
   // year, and a "Now a PlotNua Discovery" link. No reference, id, exact time, status or moderation detail.
@@ -1127,7 +1190,17 @@ async function pipelineGarden(env) {
 export default {
   /* Daily clean-up (cron trigger): enquiries past their 24-month limit are deleted, and photographs removed more than
      30 days ago are erased from storage (Gallery Publication and Image Licence 6.3). */
-  async scheduled(_event, env) {
+  async scheduled(event, env) {
+    // Gallery publication (founder requirement 29 Nov 2026): every run, a published arrangement that is not live is retried
+    // here, bounded and throttled exactly as in the Studio, so retries never depend on the Galleries screen being open.
+    try { await retryGalleryPublications(env, 'scheduler'); } catch { /* curation not installed */ }
+    // AML compliance notifications (2 Dec 2026): new cases every run; an overdue next action once, in the daily run
+    const amlDaily = (event && event.cron === '23 3 * * *') || (new Date(event && event.scheduledTime ? event.scheduledTime : Date.now()).getUTCHours() === 3);
+    try { await AML.notifyPending(env, { daily: amlDaily }); } catch { /* compliance tables not installed: nothing to send */ }
+    // The existing daily clean-up keeps its time (03:23 UTC); the trigger itself now runs every 15 minutes.
+    const at = new Date(event && event.scheduledTime ? event.scheduledTime : Date.now());
+    const daily = (event && event.cron === '23 3 * * *') || (at.getUTCHours() === 3 && at.getUTCMinutes() >= 23 && at.getUTCMinutes() < 38);
+    if (!daily) return;
     let enquiries_logged = 0;
     try { await CM.expire(env); } catch { /* commercial leads not installed */ }   // retention: migration 0032
     try { enquiries_logged = await logMissingRelayEnquiries(env); } catch { /* enquiry log not installed */ }
@@ -1152,11 +1225,13 @@ export default {
     try { await gardenReady(env); garden_expired = await sweepGarden(env); } catch { /* noticeboard not installed */ }
     let hire = null;
     try { hire = await H.sweep(env); } catch (e) { hire = { error: String(e.message || e).slice(0, 120) }; }   // Art for Hire retention (0007)
+    let aml = null;
+    try { aml = await AML.sweep(env); } catch (e) { aml = { error: String(e.message || e).slice(0, 120) }; }   // AML records past retention (0038)
     let checkout = null;
     try { checkout = await CO.sweep(env); } catch (e) { checkout = { error: String(e.message || e).slice(0, 120) }; }   // payment pilot: lapsed reservations and quotes (0016)
     let participation_deletion = null;
     try { participation_deletion = await runDeletionSchedule(env); } catch (e) { participation_deletion = { error: String(e.message || e).slice(0, 120) }; }
-    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout });
+    await audit(env, 'scheduler', 'system', 'cleanup', null, { images_erased: gone.length, images_kept_while_shown: due.length - gone.length, ideas_deleted, garden_expired, participation_deletion, enquiries_logged, hire, checkout, aml });
   },
   async fetch(req, env) {
     try { return await route(req, env); }
@@ -1291,12 +1366,13 @@ async function selftest(env, me) {
 }
 
 async function route(req, env) {
-  const url = new URL(req.url), p = url.pathname, m = req.method;
+  const url = new URL(req.url), m = req.method;
+  let p = url.pathname;   // reassigned only by founder-managed onboarding (below)
   SANDBOX = env.SANDBOX === 'true';
   // static assets (public, no data)
   const asset = { '/assets/studio.css': [A.STUDIO_CSS, 'text/css'], '/assets/plotart.css': [A.PLOTART_CSS, 'text/css'],
     '/assets/studio.js': [A.STUDIO_JS, 'text/javascript'], '/assets/admin.js': [A.ADMIN_JS, 'text/javascript'],
-    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'] }[p];
+    '/assets/plotnua-mark.svg': [A.MARK_SVG, 'image/svg+xml'], '/assets/plotnua-icon.svg': [A.PN_ICON_SVG, 'image/svg+xml'], '/assets/checkout-pilot.js': [A.CHECKOUT_JS, 'text/javascript'], '/assets/commercial.js': [A.COMMERCIAL_JS, 'text/javascript'], '/assets/compliance.js': [A.COMPLIANCE_JS, 'text/javascript'] }[p];
   if (asset && m === 'GET') return res(asset[0], asset[1] + '; charset=utf-8', 200, { 'Cache-Control': 'public, max-age=300' });
   if (LOGO[p] && m === 'GET') return res(LOGO[p][0], LOGO[p][1], 200, { 'Cache-Control': 'public, max-age=86400' });
 
@@ -1342,6 +1418,21 @@ async function route(req, env) {
     }
     if (p === '/api/pipeline/gallery-order/result' && m === 'POST') {
       const b = await req.json();
+      if (b && b.live && typeof b.live === 'object') {
+        // what each gallery page on the live site shows (gallery addresses and artwork ids only), for the publication status
+        const ok = x => x === null || (x && Array.isArray(x.opening) && Array.isArray(x.rest) && [...x.opening, ...x.rest].every(i => Array.isArray(i) && /^[a-z0-9-]{1,80}$/.test(i[0]) && (i[1] === null || /^w[0-9a-z]{4,30}$/.test(i[1]))));
+        if (Object.keys(b.live).some(g => !['contemporary', 'spaces', 'being'].includes(g) || !ok(b.live[g]))) return json({ ok: false, error: 'Refused' }, 400);
+        const live = Object.fromEntries(['contemporary', 'spaces', 'being'].filter(g => g in b.live).map(g => [g, b.live[g]]));
+        const rec = { status: b.status === 'failed' ? 'failed' : 'live', detail: String(b.detail || '').slice(0, 400), live };
+        if (JSON.stringify(rec).length <= 3900) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, rec);
+        else await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, { status: rec.status, detail: 'report too large to record', live: {} });
+        // persistent failure (founder requirement 29 Nov 2026): once a gallery's automatic retries are used up and it is still
+        // not live, the publisher is asked to raise ONE notification for that published arrangement (never repeated)
+        const pubState = await CU.publication(env, await HP.published(env, pubSql(env)));
+        const stuck = Object.entries(pubState).filter(([, x]) => x.state === 'failed' && x.retries_exhausted && !x.alerted).map(([g]) => g);
+        for (const g of stuck) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_alerted', null, { gallery: g });
+        return json({ ok: true, ...(stuck.length ? { alert: { title: 'PlotArt gallery publication failed', body: `The published arrangement of ${stuck.join(' and ')} is not live after ${CU.MAX_RETRIES} automatic retries. Last reason: ${rec.detail || 'not recorded'}. Open PlotArt Studio → Galleries → Curate to see the status; publishing again retries.` } } : {}) });
+      }
       await audit(env, 'pipeline', 'pipeline', b.status === 'published' ? 'gallery_order_published' : 'gallery_order_failed', null, { detail: String(b.detail || '').slice(0, 2000) });
       return json({ ok: true });
     }
@@ -1376,10 +1467,66 @@ async function route(req, env) {
       await audit(env, 'pipeline', 'pipeline', ok ? 'published' : 'publish_failed', q.artist_id, { queue: q.id, version: q.version, detail: b.detail });
       return json({ ok: true });
     }
+    // Publication recovery (30 Nov 2026). The pipeline asks, at the start of every run, for (a) publications left
+    // 'exporting' with no result for STALL_MINUTES (a cancelled or interrupted run) and (b) automatic updates refused by
+    // the instant boundary as it was before its 30 Nov fix. It reports what is really on the website; nothing here
+    // publishes by itself, approves anything, or touches founder-held items.
+    if (p === '/api/pipeline/recovery' && m === 'GET') {
+      const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
+      const stalled = (await all(env, `SELECT q.id, q.artist_id, q.version, q.kind, q.updated_at, a.slug FROM publish_queue q JOIN artists a ON a.id=q.artist_id
+        WHERE q.status='exporting' AND q.updated_at < ? ORDER BY q.version`, cut)).filter(q => !T.isTest(env, q.artist_id));
+      const refused = (await all(env, `SELECT q.id, q.artist_id, q.version FROM publish_queue q WHERE q.status='failed' AND q.kind='instant'
+        AND q.detail LIKE '%content-only boundary refused%' AND q.detail LIKE '%artwork details changed%'
+        AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))
+        ORDER BY q.version`)).filter(q => !T.isTest(env, q.artist_id));
+      const done = new Set((await all(env, "SELECT detail FROM audit WHERE action='publish_auto_retry'")).map(r => { try { return JSON.parse(r.detail).queue; } catch { return null; } }));
+      return json({ ok: true, stall_minutes: STALL_MINUTES, stalled, refused_instant: refused.filter(q => !done.has(q.id)) });
+    }
+    if ((mm = p.match(/^\/api\/pipeline\/reconcile\/(q[0-9a-z]+)$/)) && m === 'POST') {
+      const b = await req.json();
+      const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
+      const q = await one(env, "SELECT * FROM publish_queue WHERE id=? AND status='exporting' AND updated_at < ?", mm[1], cut);
+      if (!q) throw new Bad('Not a stalled publication', 409);
+      T.refuse(env, q.artist_id, 'its gallery is never published.');
+      if (b.live === true) {
+        // the website already carries exactly this version (checked by the pipeline on main): record what happened
+        await env.DB.prepare("UPDATE publish_queue SET status='published', detail=?, updated_at=? WHERE id=? AND status='exporting'").bind(String(b.detail || 'live on the website; result recorded by recovery').slice(0, 2000), now(), q.id).run();
+        await env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE artist_id=? AND status IN ('published','failed') AND version<?").bind(now(), q.artist_id, q.version).run();
+        await env.DB.prepare('UPDATE artists SET first_published_at=COALESCE(first_published_at, ?), updated_at=? WHERE id=?').bind(now(), now(), q.artist_id).run();
+        await audit(env, 'pipeline', 'pipeline', 'publish_reconciled', q.artist_id, { queue: q.id, version: q.version, live: true, detail: b.detail });
+        return json({ ok: true, status: 'published' });
+      }
+      // not on the website: send it again (the same approved version; the founder already published it, or it is an automatic
+      // update) at most STALL_REQUEUES times, and never over a newer version; after that it is a failure for the founder
+      const n = (await one(env, "SELECT COUNT(*) AS n FROM audit WHERE action='publish_stall_requeued' AND artist_id=? AND detail LIKE ?", q.artist_id, `%"queue":"${q.id}"%`)).n;
+      const newer = await one(env, "SELECT id FROM publish_queue WHERE artist_id=? AND id<>? AND version>? AND status<>'superseded' LIMIT 1", q.artist_id, q.id, q.version);
+      if (n < STALL_REQUEUES && !newer) {
+        await env.DB.prepare("UPDATE publish_queue SET status='ready', updated_at=? WHERE id=? AND status='exporting'").bind(now(), q.id).run();
+        await audit(env, 'pipeline', 'pipeline', 'publish_stall_requeued', q.artist_id, { queue: q.id, version: q.version, attempt: n + 1 });
+        return json({ ok: true, status: 'ready' });
+      }
+      const why = newer ? 'Stopped: a newer version exists' : `Stalled: no result from ${n + 1} publishing runs and not on the website`;
+      await env.DB.prepare("UPDATE publish_queue SET status=?, detail=?, updated_at=? WHERE id=? AND status='exporting'").bind(newer ? 'superseded' : 'failed', why, now(), q.id).run();
+      await audit(env, 'pipeline', 'pipeline', newer ? 'publish_stall_superseded' : 'publish_failed', q.artist_id, { queue: q.id, version: q.version, detail: why });
+      return json({ ok: true, status: newer ? 'superseded' : 'failed' });
+    }
+    if ((mm = p.match(/^\/api\/pipeline\/requeue\/(q[0-9a-z]+)$/)) && m === 'POST') {
+      // an automatic update refused by the instant boundary before its fix: sent once more, unchanged, through the fixed
+      // boundary (which still refuses anything beyond availability, removal or order). Once per item, never twice.
+      const q = await one(env, `SELECT * FROM publish_queue q WHERE id=? AND status='failed' AND kind='instant' AND detail LIKE '%content-only boundary refused%'
+        AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))`, mm[1]);
+      if (!q) throw new Bad('Not an automatic update that can be sent again', 409);
+      T.refuse(env, q.artist_id, 'its gallery is never published.');
+      if (await one(env, "SELECT id FROM audit WHERE action='publish_auto_retry' AND detail LIKE ? LIMIT 1", `%"queue":"${q.id}"%`)) throw new Bad('Already sent again once', 409);
+      const r = await env.DB.prepare("UPDATE publish_queue SET status='ready', updated_at=? WHERE id=? AND status='failed'").bind(now(), q.id).run();
+      if (!r.meta || r.meta.changes !== 1) throw new Bad('Already sent again once', 409);
+      await audit(env, 'pipeline', 'pipeline', 'publish_auto_retry', q.artist_id, { queue: q.id, version: q.version, reason: 'instant boundary corrected 30 Nov 2026', previous_failure: String(q.detail || '').slice(0, 2000) });
+      return json({ ok: true, status: 'ready' });
+    }
     return json({ ok: false }, 404);
   }
 
-  const me = await who(req, env);
+  let me = await who(req, env);
   let mm0;
   if (me.role === 'none') {
     // PLOTART-STUDIO-ACCESS-002: a verified email with no invited or active artist account sees who they are signed in
@@ -1394,6 +1541,23 @@ async function route(req, env) {
     if (req.headers.get('X-Studio') !== '1') return json({ ok: false, error: 'Refused' }, 403);
     const o = req.headers.get('Origin');
     if (o && o !== url.origin) return json({ ok: false, error: 'Refused' }, 403);
+  }
+
+  /* ---- founder-managed onboarding (2 Dec 2026, migration 0039, src/managed.js): the founder prepares a first-time artist's
+     DRAFT at their written request, through the artist's own routes and checks, recorded under the founder's address */
+  if (p.startsWith('/api/admin/managed/')) {
+    if (me.role !== 'founder') return json({ ok: false, error: 'Not available' }, 403);
+    let body = null;
+    const sub = p.replace(/^\/api\/admin\/managed\/a[0-9a-z]+/, '');
+    if (sub === '/enable' || sub === '/end') body = await req.json().catch(() => null);
+    let r;
+    try { r = await MG.resolve(env, p, m, body, me, { one, latestVersion, audit }); }
+    catch (e) { if (e && e.managedRefusal) return json({ ok: false, error: e.error }, e.status); throw e; }
+    if (r.response) return json(r.response);
+    const founder = me.email;
+    env = { ...env, MANAGED_BY: founder };
+    me = { role: 'artist', email: r.artist.email, artist: r.artist };
+    p = r.path;
   }
 
   /* ---- agreement texts: the exact fingerprinted files, to any signed-in artist or the founder (read and download) */
@@ -1416,6 +1580,23 @@ async function route(req, env) {
     if (me.role !== 'founder') return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
     if (p === '/admin' || p === '/admin/') return html(A.ADMIN_HTML);
     let mm;
+    // AML Compliance Desk (migration 0038, src/aml.js): compliance administrators only (COMPLIANCE_EMAILS; unset = founders)
+    if (p === '/admin/compliance' || p.startsWith('/api/admin/compliance')) {
+      if (!AML.isComplianceAdmin(env, me)) return p.startsWith('/api/') ? json({ ok: false, error: 'Not available' }, 403) : html('Not available', 403);
+      if (p === '/admin/compliance') return html(A.COMPLIANCE_HTML);
+      const body = async () => (await req.json().catch(() => null)) || {};
+      if (p === '/api/admin/compliance' && m === 'GET') return json({ ok: true, ...(await AML.desk(env)) });
+      if (p === '/api/admin/compliance/cases' && m === 'POST') return json({ ok: true, ...(await AML.manualCase(env, me.email, await body())) });
+      if (p === '/api/admin/compliance/offline-sales' && m === 'POST') return json({ ok: true, ...(await AML.recordOfflineSale(env, me.email, await body())) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/offline-sales\/(os[0-9a-z]+)\/(complete|stop)$/)) && m === 'POST')
+        return json({ ok: true, ...(mm[2] === 'complete' ? await AML.completeOfflineSale(env, me.email, mm[1]) : await AML.stopOfflineSale(env, me.email, mm[1])) });
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)$/))) {
+        if (m === 'GET') return json({ ok: true, ...(await AML.caseView(env, mm[1])) });
+        if (m === 'POST') return json({ ok: true, ...(await AML.updateCase(env, me.email, mm[1], await body())) });
+      }
+      if ((mm = p.match(/^\/api\/admin\/compliance\/cases\/(ac[0-9a-z]+)\/notes$/)) && m === 'POST') return json({ ok: true, ...(await AML.addNote(env, me.email, mm[1], await body())) });
+      return json({ ok: false, error: 'Not found' }, 404);
+    }
     if (p === '/admin/gallery') return html(A.ADMIN_HTML);
     if (p === '/admin/ideas') return html(A.ADMIN_HTML);
     if (p === '/api/admin/ideas' && m === 'GET') return json({ ok: true, ...(await ideasAdmin(env)) });
@@ -1435,6 +1616,7 @@ async function route(req, env) {
       if ((mm = p.match(/^\/api\/admin\/commercial\/leads\/(cl[0-9a-z]+)$/))) {
         if (m === 'GET') return json({ ok: true, ...(await CM.view(env, mm[1])) });
         if (m === 'PATCH') return json({ ok: true, ...(await CM.updateLead(env, me.email, mm[1], await body())) });
+        if (m === 'DELETE') return json({ ok: true, ...(await CM.deleteLead(env, me.email, mm[1], await body())) });
       }
       if ((mm = p.match(/^\/api\/admin\/commercial\/leads\/(cl[0-9a-z]+)\/(notes|selections|documents|placements)$/)) && m === 'POST') {
         const f = { notes: CM.note, selections: CM.addSelection, documents: CM.addDocument, placements: CM.addPlacement }[mm[2]];
@@ -1493,11 +1675,17 @@ async function route(req, env) {
     if (p === '/api/admin/showcase' && m === 'GET') return json({ ok: true, ...(await SC.view(env, await HP.published(env, pubSql(env)))) });
     // Unified curation (0029): one arrangement per gallery; the separate showcase writes are closed once it is installed,
     // so the opening row and the rest are only ever saved and published together.
-    if (p === '/api/admin/curation' && m === 'GET') return json({ ok: true, ...(await CU.view(env, await HP.published(env, pubSql(env)))) });
+    if (p === '/api/admin/curation' && m === 'GET') {
+      const v = await CU.view(env, await HP.published(env, pubSql(env)));
+      await retryGalleryPublications(env, me.email, v);
+      return json({ ok: true, ...v });
+    }
     if ((mm = p.match(/^\/api\/admin\/curation\/([a-z]+)$/)) && m === 'PUT') return json({ ok: true, ...(await CU.saveDraft(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
     if ((mm = p.match(/^\/api\/admin\/curation\/([a-z]+)\/publish$/)) && m === 'POST') {
       const r = await CU.publish(env, me.email, mm[1], await HP.published(env, pubSql(env)));
-      return json({ ok: true, ...r, publish: await requestGalleryPublish(env) });
+      const publish = await requestGalleryPublish(env);
+      await audit(env, me.email, 'founder', 'gallery_publish_requested', null, { reason: 'Publish in Curate', gallery: mm[1], result: publish });
+      return json({ ok: true, ...(await CU.view(env, await HP.published(env, pubSql(env)))), publish });
     }
     if (p.startsWith('/api/admin/showcase/') && ['PUT', 'POST'].includes(m) && await CU.installed(env)) throw new Bad('The opening row is now part of Curate: arrange the whole gallery there', 409);
     if ((mm = p.match(/^\/api\/admin\/showcase\/([a-z]+)$/)) && m === 'PUT') return json({ ok: true, ...(await SC.saveDraft(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
@@ -1518,7 +1706,24 @@ async function route(req, env) {
           works: a.works.map(w => ({ id: w.id, title: w.title, year: w.year, image: w.image })) })) });
     }
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/targets$/)) && m === 'PUT') return json({ ok: true, gallery: await G.setTargets(env, me.email, mm[1], await req.json().catch(() => null)) });
-    if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/status$/)) && m === 'POST') return json({ ok: true, ...(await G.setStatus(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/status$/)) && m === 'POST') {
+      // One coordinated process (29 Nov 2026): the Studio status is the gallery's public status. Opening needs something to
+      // show, publishes the default arrangement if none was ever published, and starts publishing at once (the publisher
+      // then opens or closes the public page, verified and released like any gallery update; the schedule is the fallback).
+      const body = await req.json().catch(() => null), pub = await HP.published(env, pubSql(env));
+      if (body && body.status === 'open' && body.confirm) await CU.readyToOpen(env, mm[1], pub);
+      const r = await G.setStatus(env, me.email, mm[1], body, pub);
+      if (r.changed && body.status === 'open') await CU.publishIfNever(env, me.email, mm[1], pub);
+      return json({ ok: true, ...r, publish: r.changed ? await requestGalleryPublish(env) : 'none' });
+    }
+    // Manage galleries from an artist's record (founder brief 29 Nov 2026): read, one action per gallery, and move.
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries$/)) && m === 'GET') return json({ ok: true, ...(await G.artistGalleries(env, mm[1], await HP.published(env, pubSql(env)))) });
+    // Founder-controlled curation (29 Nov 2026): Save gallery placement on one artist, and bulk placement from the Artists screen.
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries$/)) && m === 'PUT') return json({ ok: true, ...(await G.savePlacement(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/placement$/)) && m === 'POST') return json({ ok: true, ...(await G.bulkPlacement(env, me.email, mm[1], await req.json().catch(() => null))) });
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries\/move$/)) && m === 'POST') return json({ ok: true, ...(await G.founderMove(env, me.email, mm[1], await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/galleries\/([a-z_]+)\/(add|approve|refuse|cancel|remove)$/)) && m === 'POST')
+      return json({ ok: true, ...(await G.founderArtistAction(env, me.email, mm[1], mm[2], mm[3], await HP.published(env, pubSql(env)))) });
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/members$/)) && m === 'POST') return json({ ok: true, ...(await G.founderPropose(env, me.email, mm[1], await req.json().catch(() => null))) });
     if ((mm = p.match(/^\/api\/admin\/galleries\/([a-z_]+)\/members\/(a[0-9a-z]+)\/(approve|refuse|withdraw)$/)) && m === 'POST')
       return json({ ok: true, ...(mm[3] === 'approve' ? await G.founderApprove(env, me.email, mm[1], mm[2]) : await G.founderClose(env, me.email, mm[1], mm[2], mm[3] === 'refuse' ? 'refused' : 'withdrawn')) });
@@ -1697,8 +1902,25 @@ async function route(req, env) {
       if (rest.startsWith('img/')) { const img = await one(env, 'SELECT * FROM images WHERE id=? AND artist_id=? AND deleted_at IS NULL', rest.slice(4), a.id); return img ? previewImage(env, img) : html('Not found', 404); }
       const d = await load(env, a.id);
       await audit(env, me.email, 'founder', 'draft_preview_viewed', a.id, { page: rest || 'index.html' });
+      // onboarding progress for the founder (1 Dec 2026): the same checklist the artist sees, read only; nothing here
+      // submits, approves, changes or notifies anything
+      const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      let progress = '';
+      try {
+        const st = await status(env, await one(env, 'SELECT * FROM artists WHERE id=?', a.id));
+        const label = { draft: 'Setting up', in_review: 'Submitted, waiting for your review', changes_requested: 'Changes requested', approved: 'Approved, not yet live', publishing: 'Publishing', live: 'Published' }[st.state] || st.state;
+        const left = st.checklist.map(i => i.text);
+        progress = ` · <b>${esc(label)}</b> · ${st.counts.works} ${st.counts.works === 1 ? 'work' : 'works'} saved · ${left.length ? `${left.length} to finish: ${esc(left.slice(0, 4).join('; '))}${left.length > 4 ? '…' : ''}` : 'checklist complete'}`;
+        // every saved work, including those the page below can't show yet (no main photograph)
+        const works = (d.works || []).filter(w => !w.archived);
+        if (works.length) progress += `<br>Works saved: ${works.map(w => {
+          const n = (d.images || []).filter(i => i.artwork_id === w.id && !i.deleted_at).length;
+          const price = w.price_on_request ? 'price on request' : w.price_eur ? `€${Number(w.price_eur).toLocaleString('en-IE')}` : 'no price';
+          return `${esc(w.title || 'Untitled')} (${esc(price)}, ${esc(String(w.availability || '').replace(/_/g, ' '))}, ${n} ${n === 1 ? 'photo' : 'photos'})`;
+        }).join(' · ')}`;
+      } catch { progress = ''; }
       const r = previewRoute(rest, previewPkg(L.snapshot(d.artist, d.works, d.images), d.images),
-        `Unpublished draft · ${String(d.artist.display_name).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)}’s saved Studio as it is now, including changes not yet submitted · not live · read-only, founder only · <a href="/admin">Back to the review desk</a>`);
+        `View Studio · ${esc(d.artist.display_name)}’s saved Studio as it is now, including changes not yet submitted · <b>Unpublished draft, not live</b> · read-only, founder only${progress} · <a href="/admin">Back to the review desk</a>`);
       r.headers.set('Cache-Control', 'no-store');
       return r;
     }
@@ -1764,6 +1986,7 @@ async function route(req, env) {
     if (p === '/api/admin/selftest' && m === 'POST') return json({ ok: true, ...(await selftest(env, me)) });
     if (p === '/api/admin/artists' && m === 'POST') {
       const b = await req.json();
+      if (b.invite !== undefined && typeof b.invite !== 'boolean') throw new Bad('invite must be true or false');
       const email = L.artistEmail(b.email);
       if (founderEmails(env).includes(email)) throw new Bad('That is a founder address and can’t be used for an artist account', 409);
       const name = L.text(b.display_name, 2, 80, 'Name');
@@ -1815,6 +2038,7 @@ async function route(req, env) {
       // Three galleries (Phase B): an optional choice of galleries at invitation. Absent: Contemporary by default, as today.
       if (b.galleries !== undefined && !G.validInviteGalleries(b.galleries)) throw new Bad('Choose one or more galleries');
       if (b.galleries !== undefined && !(await G.installed(env))) throw new Bad('Gallery choice at invitation needs the three-gallery records (migration 0023)', 503);
+      if (b.galleries !== undefined) await G.hasProv(env);   // founder placement provenance (0033), read once before the batch
       const id = rid('a'), at = now();
       const writes = [
         foundingException && foundingReservation
@@ -1863,10 +2087,12 @@ async function route(req, env) {
         ? useR2 ? `You're joining PlotArt as a Gallery Artist. Before first publication, Studio will ask you to accept the Artist Agreement and Image Licence. PlotArt charges 15% on qualifying sales it introduces. Independent sales carry no PlotArt commission. Read both documents at https://plotnua.ie/plotart/for-artists.html.\n\n`
           : `You're joining PlotArt as a Gallery Artist. Before your gallery is first published, the Studio will ask you to read and accept the PlotArt Gallery Artist Agreement, which sets out PlotArt's 15% commission on sales introduced through PlotArt. There are no fees to join or to stay.\n\n`
         : '';
-      const r = await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
+      // invite: false (founder-managed onboarding, 2 Dec 2026): the founder writes to the artist personally instead, with the
+      // Studio address; the standard invitation is not sent (recorded). Anything other than true/false/absent is refused.
+      const r = b.invite === false ? { sent: false, withheld: true } : await send(env, { to: email, replyTo: 'hello@plotnua.ie', subject: 'Your PlotArt Studio is ready',
         text: `Hello ${first},\n\nWelcome to PlotArt. Your PlotArt Studio is ready: it's where you build your artist gallery, add your works and keep them up to date.\n\nSign in here: ${studio}\n\nYour PlotArt Studio is registered to:\n\n${email}\n\nPlease use this exact email address when signing in. If you sign in with a different address, even another one of your own, the Studio won't recognise you and you won't be able to reach your gallery. Each time you sign in, you'll be emailed a one-time code; there's no password.\n\n${prefillPara}${galleryPara}Your gallery will only be published once you've submitted it and PlotArt has approved it.\n\nIf you have any questions, just reply to this email.\n\nColin\nPlotArt · part of PlotNua` }).catch(() => ({ sent: false }));
-      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : 'invitation_not_sent', id, {});
-      return json({ ok: true, id, slug, invitation_sent: !!r.sent, prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
+      await audit(env, me.email, 'founder', r.sent ? 'invitation_sent' : r.withheld ? 'invitation_withheld' : 'invitation_not_sent', id, {});
+      return json({ ok: true, id, slug, invitation_sent: !!r.sent, ...(r.withheld ? { invitation_withheld: true } : {}), prefill: { fields: prefill.fields, skipped: prefill.skipped, reason: prefill.reason || null } });
     }
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/prefill$/)) && m === 'POST') {
       // "Start profile from application" (founder decision 11 Nov 2026): the account-creation pre-fill, for an account
@@ -1981,6 +2207,10 @@ async function route(req, env) {
   if (p === '/' || p === '/index.html') return html(A.STUDIO_HTML);
   /* Three galleries (Phase B, migration 0023): the artist's own memberships, placements and image-use requests only. */
   if (p === '/api/galleries' && m === 'GET') return json({ ok: true, ...(await G.artistView(env, artist)) });
+  // Business rental (Option A, 29 Nov 2026; migration 0034): the artist's standing permission per work, and one-tap placement answers
+  if (p === '/api/rental' && m === 'GET') return json({ ok: true, ...(await RN.artistView(env, artist, await HP.published(env, pubSql(env)))) });
+  if (p === '/api/rental' && m === 'PUT') return json({ ok: true, ...(await RN.save(env, artist, await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });
+  { const rq = p.match(/^\/api\/rental\/requests\/(cs[0-9a-z]+)\/(approve|decline)$/); if (rq && m === 'POST') return json({ ok: true, ...(await RN.answer(env, artist, rq[1], rq[2], await HP.published(env, pubSql(env)))) }); }
   { const g3 = p.match(/^\/api\/galleries\/([a-z_]+)\/(request|accept|decline|withdraw)$/);
     if (g3 && m === 'POST') return json({ ok: true, ...(await G.artistAct(env, artist, g3[1], g3[2])) }); }
   { const g3 = p.match(/^\/api\/galleries\/([a-z_]+)\/artworks\/(w[0-9a-z]+)\/(propose|accept|decline|withdraw)$/);

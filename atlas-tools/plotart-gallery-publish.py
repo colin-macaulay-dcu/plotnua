@@ -31,6 +31,7 @@ import plotart_seo as SEO  # noqa: E402
 import plotart_search_content as C  # noqa: E402
 import plotart_opportunities as OPP  # noqa: E402  (artist opportunity lists, 16 Nov 2026)
 import plotart_featured as FEAT  # noqa: E402  (Featured Artists in the Artists' Gallery, 17 Nov 2026; was the homepage)
+import plotart_redirects as RD  # noqa: E402  (retired artist addresses, 30 Nov 2026)
 
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 STUDIO, TOKEN = arg("--studio"), arg("--token")
@@ -54,6 +55,8 @@ S.HIRE_NAV = json.load(open(os.path.join(HERE, "release", "plotart-launch-switch
 ART = os.path.join(ROOT, "plotart", "artists")
 REC = os.path.join(ROOT, "image-provenance-records.json")
 VG = os.path.join(ROOT, "plotart", "gallery", "index.html")
+PUBLICATION_WAIT_SECONDS = max(0, int(os.environ.get("PLOTART_PUBLICATION_WAIT_SECONDS", "900" if PUSH else "0")))
+PUBLICATION_POLL_SECONDS = max(1, int(os.environ.get("PLOTART_PUBLICATION_POLL_SECONDS", "30")))
 
 
 # Cloudflare Access sits in front of the Studio's address: the pipeline passes it with an Access service token
@@ -71,7 +74,12 @@ def call(method, path, body=None, raw=False):
     req = urllib.request.Request(STUDIO.rstrip("/") + path, method=method, data=json.dumps(body).encode() if body is not None else None,
                                  headers=HEADERS)
     with urllib.request.urlopen(req, timeout=120) as r:
-        return (r.read(), dict(r.headers)) if raw else json.loads(r.read())
+        if raw:
+            return r.read(), dict(r.headers)
+        data = json.loads(r.read())
+        # Studio answers name artists by address; a retired address always means its new one (30 Nov 2026), except in a
+        # gallery export, which one() checks against the artist the retired address belonged to first
+        return data if path.startswith("/api/pipeline/export/") else RD.canon_deep(data)
 
 
 def git(*a, check=True):
@@ -104,10 +112,23 @@ def write_gallery(pkg, img_src):
     # a published gallery with no works on show and no portrait has no images at all (founder decision 1 Nov 2026)
     for f in (sorted(os.listdir(img_src)) if os.path.isdir(img_src) else []):
         shutil.copyfile(os.path.join(img_src, f), os.path.join(d, "img", f))
-    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET):
+    for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
         open(os.path.join(ROOT, "plotart", path), "w", encoding="utf-8").write(doc)
     public = {k: pkg[k] for k in ("schema", "artist", "works", "publication", "provenance_sources")}
     json.dump(public, open(os.path.join(d, "gallery.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+
+
+def refresh_artist_navigation():
+    """Re-render artist and artwork pages after gallery membership/curation changes, so their one active gallery link
+    follows the published gallery records. Images and public package data are untouched."""
+    changed = []
+    for pkg in published():
+        for path, doc in P.gallery_pages(pkg, S.artist_page, enquiry_endpoint=ENDPOINT, basket_origin=BASKET, gallery_root=ROOT):
+            target = os.path.join(ROOT, "plotart", path)
+            if open(target, encoding="utf-8").read() != doc:
+                open(target, "w", encoding="utf-8").write(doc)
+                changed.append(path)
+    return changed
 
 
 def layout():
@@ -131,12 +152,126 @@ def layout():
     return {"positions": r.get("positions", []), "extra": r.get("extra", [])}
 
 
+def home_from_opening():
+    """The homepage gallery panels (build-plotart-galleries.py, pa-galleries region) after the opening may have changed: the
+    Contemporary panel shows the first work of the Studio-curated opening (founder approval 29 Nov 2026)."""
+    import importlib.util as _u
+    spec = _u.spec_from_file_location("build_plotart_galleries", os.path.join(ROOT, "atlas-tools", "build-plotart-galleries.py"))
+    gx = _u.module_from_spec(spec)
+    spec.loader.exec_module(gx)
+    home = os.path.join(ROOT, "plotart", "index.html")
+    doc = gx.plan(ROOT)["index.html"]
+    if open(home, encoding="utf-8").read() != doc:
+        open(home, "w", encoding="utf-8").write(doc)
+
+
+NEW_PAGES = {"spaces": "spaces/index.html", "being": "being/index.html"}
+SWITCHES_FILE, MANIFEST_FILE = "atlas-tools/release/plotart-launch-switches.json", "atlas-tools/release/plotart-launch-manifest.json"
+
+
+def gallery_state_sync():
+    """One coordinated process (founder decision 29 Nov 2026): the public state of Spaces and Being follows PlotArt Studio.
+    A gallery is public ('open') exactly when the Studio records it open AND its published arrangement names at least one
+    artist; otherwise it is 'in_preparation' (a paused or unpublished gallery is never shown half-empty). When a state
+    differs, the launch switch is set and every page that depends on it is rebuilt by its own builder (gallery pages and
+    homepage panels, the standard header and footer, the buyer-guide notes); an opened page is then filled from its
+    arrangement by regrid_open_galleries(), and an open page is pinned outside its generated regions like Contemporary.
+    No answer from the Studio: nothing changes (never a guess). Returns a short description of the change, or ''."""
+    try:
+        cur = _get("/api/pipeline/gallery-curation")
+    except Exception:                                # noqa: BLE001
+        return ""
+    if not (cur or {}).get("installed"):
+        return ""
+    path = os.path.join(ROOT, SWITCHES_FILE)
+    text = open(path, encoding="utf-8").read()
+    sw, done = json.loads(text), []
+    for g in NEW_PAGES:
+        a = next((x for x in cur.get("galleries", []) if x.get("gallery") == g), None)
+        if a is None:
+            continue
+        want = "open" if a.get("status") == "open" and (a.get("opening") or a.get("rest")) else "in_preparation"
+        key = "%s_gallery_state" % g
+        if sw.get(key) != want:
+            text, n = re.subn(r'("%s"\s*:\s*)"[a-z_]+"' % key, lambda m, w=want: m.group(1) + '"%s"' % w, text, count=1)
+            if n != 1:
+                raise ValueError("the launch switch %s could not be set" % key)
+            done.append("%s %s" % (g, "opened" if want == "open" else "back to preparation"))
+    if not done:
+        return ""
+    open(path, "w", encoding="utf-8").write(text)
+    for cmd in ("python3 atlas-tools/build-plotart-galleries.py .", "python3 atlas-tools/plotart-standard-chrome.py .",
+                "python3 atlas-tools/build-plotart-artworks.py"):
+        ok_, out_ = run(cmd)
+        if not ok_:
+            raise ValueError("%s failed: %s" % (cmd.split()[1], out_[-200:]))
+    mp = os.path.join(ROOT, MANIFEST_FILE)
+    man = json.load(open(mp, encoding="utf-8"))
+    sw = json.loads(text)
+    for g, rel in NEW_PAGES.items():
+        if sw.get("%s_gallery_state" % g) == "open":
+            man.setdefault("outside_grid", {}).setdefault(rel, "")
+        else:
+            man.get("outside_grid", {}).pop(rel, None)
+    open(mp, "w", encoding="utf-8").write(json.dumps(man, indent=2, ensure_ascii=False) + "\n")
+    print("PLOTART CONTENT · gallery status · %s" % ", ".join(done), flush=True)
+    return ", ".join(done)
+
+
+def regrid_open_galleries():
+    """Spaces and Being, once open (Phase E, founder decision 29 Nov 2026): each open gallery page is re-rendered from the
+    founder's published arrangement for it in Studio (GET /api/pipeline/gallery-curation) and its verified live members
+    (GET /api/pipeline/galleries), exactly as the Contemporary page. Only open pages (switch open, and the Studio says open)
+    that already carry both generated regions are touched; when the Studio cannot answer, the page is kept unchanged.
+    Returns the pages changed (paths under plotart/)."""
+    changed = []
+    todo = [g for g in NEW_PAGES if S.gallery_state(g) == "open"]
+    if not todo:
+        return changed
+    try:
+        cur, gal = _get("/api/pipeline/gallery-curation"), _get("/api/pipeline/galleries")
+    except Exception:                                # noqa: BLE001 - an unavailable Studio keeps the pages as they are
+        return changed
+    if not (cur or {}).get("installed") or not (gal or {}).get("installed"):
+        return changed
+    pkgs = published()
+    pub = sorted(p["artist"]["slug"] for p in pkgs if p.get("publication", {}).get("state") == "approved")
+    for g in todo:
+        a = next((x for x in cur.get("galleries", []) if x.get("gallery") == g), None)
+        m = next((x for x in gal.get("galleries", []) if x.get("gallery") == g), None)
+        if a is None or m is None or a.get("status") != "open" or not isinstance(m.get("artists"), list):
+            continue
+        path = os.path.join(ROOT, "plotart", NEW_PAGES[g])
+        doc = open(path, encoding="utf-8").read()
+        if P.vg_region(doc) is None or not FEAT.REGION.search(doc):
+            continue
+        members = sorted(set(m["artists"]) & set(pub))
+        arr = FEAT.check_arrangement({"opening": sorted(a.get("opening", []), key=lambda i: i.get("position", 0)), "rest": a.get("rest", []),
+                                      "held": a.get("held", []), "members": members, "outside": [s_ for s_ in pub if s_ not in members]})
+        new = FEAT.update(doc, arr, pkgs)
+        if new != doc:
+            open(path, "w", encoding="utf-8").write(new)
+            changed.append(NEW_PAGES[g])
+        print("PLOTART CONTENT · %s gallery · %d members, %d opening · %s" % (g, len(members), len(arr["opening"]), "updated" if new != doc else "unchanged"), flush=True)
+    return changed
+
+
 def regrid(arr=None):
     """Rebuild the Contemporary gallery page from the published galleries and the founder's arrangement (one curated
-    gallery, 26 Nov 2026): the opening row, then Explore the Gallery, each artist once. With no arrangement from the
-    Studio this run, the page's own arrangement is kept (so withdrawn or unpublished work drops out, and newly published
-    artists are added at the end, on every publication)."""
-    FEAT.refresh(ROOT, published(), ARRANGEMENT if arr is None else arr)
+    gallery, 26 Nov 2026): the opening row, then the rest, each MEMBER once. With no arrangement from the Studio this run,
+    the page's own arrangement is kept. Gallery membership is applied every time (membership(); founder approval 29 Nov
+    2026): only verified members are shown, newly published members are added at the end, and a publication whose
+    membership cannot be verified stops (MembershipUnverified) rather than guess."""
+    base = ARRANGEMENT if arr is None else arr
+    if base is None:
+        base = FEAT.arrangement_in(open(VG, encoding="utf-8").read())
+    members, outside, _verified = membership()
+    base = {k: v for k, v in (base.items() if not base.get("_checked") else
+            {"opening": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["opening"]],
+             "rest": [dict({"artist": s_, "work": w}, **({"display": True} if (s_, w) in set(base.get("display") or []) else {})) for s_, w in base["rest"]],
+             "held": base["held"]}.items()) if k in ("opening", "rest", "held")}
+    base.update(members=members, outside=outside)
+    FEAT.refresh(ROOT, published(), base)
 
 
 def records(slug, new):
@@ -223,6 +358,14 @@ def fetch_image(qid, iid, tries=3):
 
 def one(q):
     ex = call("POST", "/api/pipeline/export/" + q["id"])
+    raw_slug = ex["gallery"]["artist"]["slug"]
+    owner = {e["from"]: e.get("artist_id") for e in RD.entries()}
+    if raw_slug in owner:
+        # a retired address (worker/plotart-site/redirects.json) is honoured only for the artist it belonged to, and then
+        # always means the new address; anyone else given it is refused, never published over the moved gallery
+        if not owner[raw_slug] or owner[raw_slug] != q["artist_id"]:
+            return "refused: gallery address %s is retired (it now redirects to another gallery)" % raw_slug
+    ex = RD.canon_deep(ex)
     g, slug = ex["gallery"], ex["gallery"]["artist"]["slug"]
     if not G.SLUG.match(slug):
         return "refused: invalid gallery address"
@@ -282,6 +425,47 @@ def test_accounts_consistent():
                         "atlas-tools/release/plotart-test-artists.json (id and gallery address) first" % ", ".join(a.get("id", "?") for a in missing))
 
 
+def instant_boundary_corrected():
+    """True once the content boundary carries the 30 Nov 2026 instant check (data-level, prices shown again)."""
+    try:
+        return "INSTANT_CHECK = 2" in open(os.path.join(HERE, "release", "plotart-content-boundary.py"), encoding="utf-8").read()
+    except OSError:
+        return False
+
+
+def recover():
+    """Publication recovery (30 Nov 2026), before the queue is read. (a) A publication left 'exporting' by an interrupted
+    run is reported as it really is on main: live (this exact version is in the artist's gallery.json, or a removed gallery
+    is gone) or not live (the Studio sends it again, at most twice, then shows it to the founder as failed). (b) Automatic
+    updates refused by the instant boundary before its fix are sent once more through the corrected boundary, which still
+    refuses anything beyond availability, removal or order. Nothing here approves or publishes by itself."""
+    try:
+        r = call("GET", "/api/pipeline/recovery")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return          # a Studio without recovery: nothing to do
+        raise
+    for q in r.get("stalled", []):
+        slug = RD.canon(q.get("slug") or "")
+        live = False
+        if G.SLUG.match(slug or ""):
+            f = os.path.join(ART, slug, "gallery.json")
+            if q.get("kind") == "remove":
+                live = not os.path.exists(f)
+            elif os.path.exists(f):
+                live = (json.load(open(f, encoding="utf-8")).get("publication") or {}).get("version") == "v%d" % q["version"]
+        head = git("rev-parse", "--short=12", "HEAD")
+        res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": live, "detail": ("live on main %s; result recorded by recovery" % head) if live else "not on main %s" % head})
+        print("PLOTART CONTENT · %s v%d · stalled publication · %s" % (q["artist_id"], q["version"], res.get("status")), flush=True)
+    if instant_boundary_corrected():
+        for q in r.get("refused_instant", []):
+            try:
+                call("POST", "/api/pipeline/requeue/" + q["id"], {})
+                print("PLOTART CONTENT · %s v%d · automatic update refused before the boundary fix · sent once more" % (q["artist_id"], q["version"]), flush=True)
+            except urllib.error.HTTPError as e:
+                print("PLOTART CONTENT · %s v%d · not sent again (%s)" % (q["artist_id"], q["version"], e.code), flush=True)
+
+
 def main():
     if git("status", "--porcelain"):
         sys.exit("REFUSED: the checkout is not clean")
@@ -291,6 +475,10 @@ def main():
         sys.exit("REFUSED: %s" % e)
     global ARRANGEMENT
     ARRANGEMENT = arrangement()
+    try:
+        recover()           # never blocks publishing: a recovery problem is reported and the queue runs as before
+    except Exception as e:  # noqa: BLE001
+        print("PLOTART CONTENT · recovery skipped (%s: %s)" % (type(e).__name__, str(e)[:300]), flush=True)
     items = call("GET", "/api/pipeline/queue")["items"]
     failed = 0
     for q in items:
@@ -301,10 +489,103 @@ def main():
                 break
             print("PLOTART CONTENT · %s v%d · main moved during the release: rebuilding on the new main (attempt %d of %d)"
                   % (q["artist_id"], q["version"], n + 1, REBUILDS), flush=True)
-    failed += with_rebuilds("gallery arrangement", curation_sync)
+    arr_failed = with_rebuilds("gallery arrangement", curation_sync)
+    failed += arr_failed
+    report_live(arr_failed)
     if not items:
         print("PLOTART CONTENT · nothing to publish")
     return 1 if failed else 0
+
+
+def _reported_arrangement(doc):
+    """The public identifiers the Studio is allowed to receive from one rendered gallery page."""
+    try:
+        a = FEAT.arrangement_in(doc)
+        return {"opening": [[x["artist"], x["work"]] for x in a["opening"]],
+                "rest": [[x["artist"], x["work"]] for x in a["rest"]]}
+    except ValueError:
+        return None                                  # a genuine holding page is not public yet
+
+
+def _gallery_pages(read):
+    return {g: _reported_arrangement(read(rel)) for g, rel in
+            (("contemporary", FEAT.PAGE), ("spaces", NEW_PAGES["spaces"]), ("being", NEW_PAGES["being"]))}
+
+
+def expected_gallery_pages():
+    """What this checked-out release says should be public, used only as the comparison target."""
+    return _gallery_pages(lambda rel: Path(ROOT, "plotart", rel).read_text(encoding="utf-8"))
+
+
+def public_gallery_base():
+    """The founder-approved public PlotArt address. An override exists only for the local proof."""
+    override = os.environ.get("PLOTART_PUBLIC_GALLERY_BASE", "").rstrip("/")
+    if override:
+        if not re.match(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?(?:/.*)?$", override):
+            raise ValueError("PLOTART_PUBLIC_GALLERY_BASE is for a local proof only")
+        return override
+    flags = json.loads(Path(HERE, "release", "flags.json").read_text(encoding="utf-8"))
+    return "https://plotart.ie" if flags.get("plotart_address") == "plotart.ie" else "https://plotnua.ie/plotart"
+
+
+def production_gallery_pages(base=None):
+    """Read the pages a visitor receives. Never sends the Studio bearer or Access credentials to the public site."""
+    base, errors = (base or public_gallery_base()).rstrip("/"), []
+    def read(rel):
+        path = rel[:-len("index.html")] if rel.endswith("index.html") else rel
+        url = "%s/%s" % (base, path)
+        req = urllib.request.Request(url, headers={"User-Agent": "PlotArt-live-publication-check/1.0 (+https://plotnua.ie)",
+                                                   "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.getcode() != 200:
+                    raise OSError("HTTP %s" % r.getcode())
+                return r.read().decode("utf-8")
+        except Exception as e:                       # noqa: BLE001 - a failed public read must never become "Live"
+            errors.append("%s: %s" % (path or "/", str(e)[:100]))
+            return ""
+    return _gallery_pages(read), errors
+
+
+def report_live(arr_failed):
+    """Tell the Studio what production actually serves, never what merely exists in Git.
+
+    A pushed release gets a bounded wait for the Worker deployment and edge cache. If production is still old (including
+    a release held for approval), the report is failed and carries the old public arrangement. The Studio therefore keeps
+    the page visibly non-live, retries through its existing bounded policy, and raises its existing one-time alert instead
+    of claiming that a commit on main is already the website.
+    """
+    expected = expected_gallery_pages()
+    if SIMULATE:
+        live, errors, verified = expected, [], not arr_failed
+    else:
+        deadline, live, errors, verified = time.monotonic() + (0 if arr_failed else PUBLICATION_WAIT_SECONDS), {}, [], False
+        while True:
+            live, errors = production_gallery_pages()
+            verified = not errors and live == expected
+            if verified or time.monotonic() >= deadline:
+                break
+            time.sleep(min(PUBLICATION_POLL_SECONDS, max(0, deadline - time.monotonic())))
+    head = git("rev-parse", "HEAD")[:12]
+    if arr_failed:
+        detail = re.sub(r"\s+", " ", LAST_WHY[0])[:400] or "the publication was not released"
+    elif verified:
+        detail = "public gallery verified at main %s%s" % (head, " (simulated)" if SIMULATE else "")
+    else:
+        why = ("; ".join(errors[:2]) if errors else "the public gallery still shows the earlier arrangement")
+        detail = "%s after %d minutes; main %s" % (why, PUBLICATION_WAIT_SECONDS // 60, head)
+    status = "live" if verified and not arr_failed else "failed"
+    print("PLOTART CONTENT · public gallery check · %s · %s" % (status, detail), flush=True)
+    try:
+        r = call("POST", "/api/pipeline/gallery-order/result", {"status": status, "live": live, "detail": detail})
+        # persistent failure: the Studio asks for ONE notification per published arrangement; the workflow raises it
+        al = (r or {}).get("alert") if isinstance(r, dict) else None
+        if al and os.environ.get("RUNNER_TEMP"):
+            json.dump({"title": str(al.get("title", ""))[:120], "body": str(al.get("body", ""))[:1500]},
+                      open(os.path.join(os.environ["RUNNER_TEMP"], "plotart-publication-alert.json"), "w", encoding="utf-8"))
+            print("PLOTART CONTENT · persistent publication failure: notification requested", flush=True)
+    except Exception:                                # noqa: BLE001
+        pass
 
 
 def with_rebuilds(label, once):
@@ -332,11 +613,14 @@ def publish_item(q, final=True):
             sm.write_text(SEO.update_sitemap(sm.read_text(), published(), SEO.switches()))
             C.refresh(ROOT, published())
             regrid()                            # the founder's arrangement: opening row and Explore the Gallery, published work only
+            regrid_open_galleries()             # Spaces and Being, once open: the same, from their own arrangement and members
+            refresh_artist_navigation()         # active gallery link follows those published membership/curation records
+            home_from_opening()                 # design standard (29 Nov 2026): the homepage Contemporary panel is the opening's first work
             OPP.refresh(ROOT, published())     # the opportunity lists (only published artists, only what they chose to show), with the same representative artworks
     except Exception as e:                       # noqa: BLE001 - any failure refuses this item, never a half-publish
         why = "refused: %s: %s" % (type(e).__name__, e)
     if why is None:
-        git("add", "-A", "plotart/artists", "plotart/gallery/index.html", "image-provenance-records.json", "sitemap.xml", *["plotart/" + p for p in SEO.GENERATED_PATHS],
+        git("add", "-A", "plotart/artists", "plotart/gallery/index.html", *["plotart/" + p for p in NEW_PAGES.values()], "image-provenance-records.json", "sitemap.xml", *["plotart/" + p for p in SEO.GENERATED_PATHS],
             *["plotart/" + p for p in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", p))])
         git("-c", "user.name=PlotArt content pipeline", "-c", "user.email=hello@plotnua.ie", "commit", "-q", "-m",
             "PlotArt content: %s · version %d · %s (Studio queue %s)" % (q["artist_id"], q["version"], q["kind"], q["id"]))
@@ -383,24 +667,42 @@ def curation_sync(final=True):
             return 0, False
         before = open(os.path.join(ROOT, page), encoding="utf-8").read()
         opp = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))}
+        status = gallery_state_sync()      # one process with the Studio (29 Nov 2026): Spaces/Being public state follows it
         regrid()
+        news = {q: open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read() for q in NEW_PAGES.values()}
+        regrid_open_galleries()            # Spaces and Being, once open (Phase E, 29 Nov 2026)
+        refresh_artist_navigation()        # the same curation change updates artist/artwork navigation
+        home_from_opening()                # the homepage gallery panels follow each published opening (29 Nov 2026)
         OPP.refresh(ROOT, published())     # the representative artworks mirror to Living Gallery, Art for Hire and the lists
-        after = open(os.path.join(ROOT, page), encoding="utf-8").read()
-        blank = lambda d: FEAT.outside(d[:P.vg_region(d)[0]] + P.VG_BEGIN + P.VG_END + d[P.vg_region(d)[1]:])
-        if P.vg_region(before) is None or blank(before) != blank(after):
-            raise ValueError("the arrangement update would change the page outside its two generated regions")
-        for q, b in opp.items():
-            if OPP.outside(b) != OPP.outside(open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()):
-                raise ValueError("the arrangement update would change plotart/%s outside its opportunity region" % q)
+        if status:
+            # a gallery opened or closed: the switch, the pages that depend on it and their manifest pins change together;
+            # the content boundary re-runs every builder on the release and the launch guard checks the whole site
+            ok_, out_ = run("python3 atlas-tools/release/plotart-repin-manifest.py . 'gallery status follows PlotArt Studio (%s)'" % status)
+            if not ok_:
+                raise ValueError("the manifest could not be re-pinned: " + out_[-200:])
+        else:
+            for q, b in news.items():
+                a2 = open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()
+                if a2 != b and FEAT.outside(b[:P.vg_region(b)[0]] + P.VG_BEGIN + P.VG_END + b[P.vg_region(b)[1]:]) != FEAT.outside(a2[:P.vg_region(a2)[0]] + P.VG_BEGIN + P.VG_END + a2[P.vg_region(a2)[1]:]):
+                    raise ValueError("the arrangement update would change plotart/%s outside its two generated regions" % q)
+            after = open(os.path.join(ROOT, page), encoding="utf-8").read()
+            blank = lambda d: FEAT.outside(d[:P.vg_region(d)[0]] + P.VG_BEGIN + P.VG_END + d[P.vg_region(d)[1]:])
+            if P.vg_region(before) is None or blank(before) != blank(after):
+                raise ValueError("the arrangement update would change the page outside its two generated regions")
+            for q, b in opp.items():
+                if OPP.outside(b) != OPP.outside(open(os.path.join(ROOT, "plotart", q), encoding="utf-8").read()):
+                    raise ValueError("the arrangement update would change plotart/%s outside its opportunity region" % q)
     except Exception as e:                           # noqa: BLE001
-        subprocess.run(["git", "checkout", "-q", "--", page, *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))]], cwd=ROOT)
+        subprocess.run(["git", "checkout", "-q", "--", "plotart", SWITCHES_FILE, MANIFEST_FILE], cwd=ROOT)
+        subprocess.run(["git", "clean", "-qfd", "plotart"], cwd=ROOT)
         print("PLOTART CONTENT · gallery arrangement · FAILED · %s" % e)
+        LAST_WHY[0] = str(e)
         return 1, False
     if not git("status", "--porcelain"):
         return 0, False
-    git("add", page, *["plotart/" + q for q in OPP.PAGES if os.path.exists(os.path.join(ROOT, "plotart", q))])
+    git("add", "-A", "plotart", SWITCHES_FILE, MANIFEST_FILE)
     git("-c", "user.name=PlotArt content pipeline", "-c", "user.email=hello@plotnua.ie", "commit", "-q", "-m",
-        "PlotArt content: gallery arrangement (founder's Curate in PlotArt Studio)")
+        "PlotArt content: gallery arrangement (founder's Curate in PlotArt Studio)" + ("; gallery status: %s" % status if status else ""))
     why = guards(base, False)
     if why is None and PUSH:
         ok1, o1 = run("git push origin HEAD:refs/heads/content/plotart-arrangement-%s" % git("rev-parse", "--short", "HEAD"))
@@ -419,11 +721,14 @@ def curation_sync(final=True):
              "detail": (why or "commit %s%s" % (sha[:12], " (simulated)" if SIMULATE else ""))[:1900]})
     except Exception:                                # noqa: BLE001
         pass
+    if why:
+        LAST_WHY[0] = why
     print("PLOTART CONTENT · gallery arrangement · %s" % ("FAILED · " + why[:300] if why else ("published " if PUSH else "verified (simulated) ") + sha[:12]))
     return (1, moved) if why else (0, False)
 
 
 ARRANGEMENT = None   # the founder's arrangement for Contemporary, read once per run
+LAST_WHY = [""]      # why the last arrangement publication was refused (for the Studio's status line)
 
 
 def _get(path):
@@ -433,6 +738,45 @@ def _get(path):
         if e.code == 404:
             return None
         raise
+
+
+class MembershipUnverified(Exception):
+    """No reliable membership: the affected publication stops (never a guess, founder approval 29 Nov 2026)."""
+
+
+def membership():
+    """Gallery membership is authoritative (founder approval 29 Nov 2026). Returns (members, outside, verified) for
+    Contemporary: the published artists who are live Contemporary members in PlotArt Studio and those who are not, as
+    gallery addresses. From GET /api/pipeline/galleries when the Studio answers with a complete, plausible record for all
+    three galleries; otherwise the record last verified and kept on the page (verified=False), which is never widened and
+    never shrunk without the Studio. Raises MembershipUnverified when there is neither, or when a published artist's
+    membership is unknown (published since the last verified record while the Studio is unavailable)."""
+    pub = sorted(p["artist"]["slug"] for p in published() if p.get("publication", {}).get("state") == "approved")
+    doc = open(os.path.join(ROOT, "plotart", FEAT.PAGE), encoding="utf-8").read()
+    last = FEAT.arrangement_in(doc)
+    try:
+        r = _get("/api/pipeline/galleries")
+    except Exception:                                # noqa: BLE001 - an unavailable Studio is a missing answer, never an empty one
+        r = None
+    gal = {x.get("gallery"): x for x in (r or {}).get("galleries", [])} if (r or {}).get("installed") is True else {}
+    ok = set(gal) >= {"contemporary", "spaces", "being"} and all(isinstance(gal[g].get("artists"), list) for g in ("contemporary", "spaces", "being"))
+    if ok:
+        members = sorted(set(gal["contemporary"]["artists"]) & set(pub))
+        if last["members"] and not members:
+            raise MembershipUnverified("the Studio reported no Contemporary members at all while %d are recorded: refused as implausible" % len(last["members"]))
+        outside = [s_ for s_ in pub if s_ not in members]
+        for g in ("contemporary", "spaces", "being"):
+            print("PLOTART CONTENT · %s membership (verified) · %s" % (g, ", ".join(sorted(set(gal[g]["artists"]) & set(pub))) or "none"), flush=True)
+        if outside:
+            print("PLOTART CONTENT · published, not in Contemporary · %s" % ", ".join(outside), flush=True)
+        return members, outside, True
+    if last["members"] is None:
+        raise MembershipUnverified("the Studio's gallery membership is unavailable and no verified membership is recorded yet")
+    unknown = [s_ for s_ in pub if s_ not in set(last["members"]) | set(last["outside"])]
+    if unknown:
+        raise MembershipUnverified("gallery membership unavailable for %s (published since the last verified record)" % ", ".join(unknown))
+    print("PLOTART CONTENT · Studio membership unavailable: the last verified membership is kept unchanged", flush=True)
+    return [s_ for s_ in last["members"] if s_ in pub], [s_ for s_ in last["outside"] if s_ in pub], False
 
 
 def arrangement():

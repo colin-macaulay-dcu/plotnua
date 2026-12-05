@@ -27,8 +27,14 @@ def pin(man, site, f):
     re-pinned living-gallery.html without it, so the guard refused them for a test-setup reason)."""
     p = os.path.join(site, "plotart", f)
     man["files"][f] = hashlib.sha256(open(p, "rb").read()).hexdigest()
-    if f in man.get("outside_opportunity_lists", {}) and f != "art-for-hire/index.html":
-        man["outside_opportunity_lists"][f] = hashlib.sha256(OPP.outside(open(p, encoding="utf-8").read()).encode()).hexdigest()
+    if f in man.get("outside_opportunity_lists", {}):
+        blank = OPP.outside(open(p, encoding="utf-8").read()).encode()
+        if f == "art-for-hire/index.html":   # as the guard: the works catalogue region blanked too (outside_hire)
+            hb, he = b"<!-- pa-hire-catalogue:begin -->", b"<!-- pa-hire-catalogue:end -->"
+            a_, b_ = blank.find(hb), blank.find(he)
+            if blank.count(hb) == 1 and blank.count(he) == 1 and 0 <= a_ < b_:
+                blank = blank[:a_] + hb + b"<!-- catalogue -->" + blank[b_:]
+        man["outside_opportunity_lists"][f] = hashlib.sha256(blank).hexdigest()
     if f in man.get("outside_grid", {}):                 # the Artists' Gallery: outside its collection AND Featured Artists regions
         raw = open(p, "rb").read()
         a, b = raw.find(b"<!-- pa-vg-collection:begin -->"), raw.find(b"<!-- pa-vg-collection:end -->")
@@ -39,6 +45,11 @@ def pin(man, site, f):
 def check(name, ok, detail=""):
     results.append(bool(ok)); print("  %s  %s%s" % ("PASS" if ok else "FAIL", name, "" if ok or not detail else "  [%s]" % str(detail)[-300:]))
 
+def _pages(site):
+    pa = os.path.join(site, "plotart")
+    return sorted(os.path.relpath(os.path.join(d, f), pa) for d, _, fs in os.walk(pa) for f in fs if f.endswith(".html"))
+
+
 def build(tmp, state):
     site = os.path.join(tmp, state)
     shutil.copytree(os.path.join(ROOT, "plotart"), os.path.join(site, "plotart"))
@@ -47,7 +58,17 @@ def build(tmp, state):
     swp = os.path.join(site, "switches.json"); json.dump(sw, open(swp, "w"))
     r = subprocess.run([sys.executable, os.path.join(ROOT, "atlas-tools", "build-plotart-join.py"), "--out", site, "--switches", swp], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+    # the design standard (29 Nov 2026): the shared footer links to Artist submissions only while submissions are open, so a
+    # release that changes the state also re-applies the standard header and footer with that state's switches (as the
+    # release would) and re-pins every page it changes
+    before = {f: open(os.path.join(site, "plotart", f), "rb").read() for f in _pages(site)}
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "atlas-tools", "plotart-standard-chrome.py"), site, "--switches", swp], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    chrome_changed = [f for f in _pages(site) if open(os.path.join(site, "plotart", f), "rb").read() != before.get(f)]
     man = json.load(open(MAN, encoding="utf-8"))
+    for f in chrome_changed:
+        if f in man["files"]:
+            pin(man, site, f)
     if state == "open":   # the opening release also applies privacy V15 (prepared, not applied while closed)
         sys.path.insert(0, os.path.join(ROOT, "atlas-tools")); import privacy_v15_layer as V15
         _p = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
@@ -123,12 +144,16 @@ def closed_matches(built, f, m):
     """True when the closed build `built` of page f is exactly what closing must leave of the committed page m."""
     if not COMMITTED_OPEN:
         return built == m
+    # the design standard (29 Nov 2026): closing also takes the Artist submissions link out of the shared footer
+    m = _unlink(m, '<li><a href="%sjoin.html" data-pa-track="footer_join">Artist submissions</a></li>' % ("../" * f.count("/")))
+    if m is None:
+        return False
     if f == "founding-25.html":
         return built == _cut(m, "<!-- pa-artist-apply-pointer:begin -->", "<!-- pa-artist-apply-pointer:end -->", before="\n  ")
     if f == "living-gallery.html":   # the For artists "Artist submissions" link (16 Nov 2026; reworded 20 Nov 2026); the gallery link stays
         return built == _cut(m, "<!-- pa-artist-apply-living:begin -->", "<!-- pa-artist-apply-living:end -->")
-    if f == "gallery/index.html":
-        return built == _cut(m, "<!-- pa-artist-apply-gallery:begin -->", "<!-- pa-artist-apply-gallery:end -->")   # inline in the closing section (21 Nov 2026)
+    if f == "gallery/index.html":   # since the design standard (29 Nov 2026) the gallery page carries no application link at all
+        return built == m
     if f == "index.html":
         m = _unlink(m, '\n<link rel="stylesheet" href="assets/plotart-join.css">')
         HB, HE = "<!-- pa-artist-apply:begin -->", "<!-- pa-artist-apply:end -->"
@@ -209,15 +234,17 @@ try:
                      ("W5 Founding Artists keep their own agreement; new artists join as Gallery Artists", "Founding Artists keep their own agreement; artists joining now become Gallery Artists." in jv),
                      ("W6 no worked calculation, euro amount, large figure or 'deserves to be discovered' anywhere in the recruitment",
                       "€" not in jv and 'class="big"' not in j and "deserves" not in jv + bv and "€" not in bv),
-                     ("W7 the homepage band is the Artist Submissions band: no figures or commercial terms, links to Join PlotArt and the gallery",
-                      "Artist Submissions" in bv and not re.search(r"\d|%|commission|fee|exclusiv", bv, re.I) and 'href="join.html"' in band and 'href="gallery/"' in band),
-                     ("W9 the Artists' Gallery carries one 'Artist submissions →' button in its introduction, above the collection, linking to Join PlotArt's gallery section",
-                      gal_ok(open(os.path.join(site, "plotart", "gallery", "index.html"), encoding="utf-8").read())),
-                     ("W10 the Living Gallery For artists section keeps its Artists' Gallery link and, only while open, the one Artist submissions link",
-                      (lambda lgo: lgo.count("pa-artist-apply-living:begin") == 1 and 'href="gallery/" data-pa-track="living_artists_gallery"' in lgo
+                     ("W7 the homepage artist line (design standard, 29 Nov 2026): one understated line linking only to Join PlotArt, no figures or commercial terms",
+                      re.sub(r"\s+([.,:])", r"\1", bv).strip() == "Artists working in Ireland: artist submissions." and not re.search(r"\d|%|commission|fee|exclusiv", bv, re.I) and re.findall(r'href="([^"]+)"', band) == ["join.html"]),
+                     ("W9 the gallery page carries no application link in any state; the shared footer links to Artist submissions only while open (design standard, 29 Nov 2026)",
+                      all("pa-artist-apply-gallery" not in open(os.path.join(S[st][0], "plotart", "gallery", "index.html"), encoding="utf-8").read() for st in S)
+                      and 'data-pa-track="footer_join">Artist submissions</a>' in open(os.path.join(site, "plotart", "gallery", "index.html"), encoding="utf-8").read()
+                      and not any('data-pa-track="footer_join"' in open(os.path.join(S[st][0], "plotart", f), encoding="utf-8").read()
+                                  for st in ("not_open", "paused", "closed") for f in ("index.html", "gallery/index.html", "about.html"))),
+                     ("W10 the Living Gallery For artists section carries, only while open, the one Artist submissions link",
+                      (lambda lgo: lgo.count("pa-artist-apply-living:begin") == 1
                        and '<!-- pa-artist-apply-living:begin --><a class="pa-btn pa-btn--solid" href="join.html" data-pa-track="living_artists_join">Artist submissions</a><!-- pa-artist-apply-living:end -->' in lgo)(open(os.path.join(site, "plotart", "living-gallery.html"), encoding="utf-8").read())
                       and all('join.html' not in open(os.path.join(S[st][0], "plotart", "living-gallery.html"), encoding="utf-8").read()
-                              and 'href="gallery/" data-pa-track="living_artists_gallery"' in open(os.path.join(S[st][0], "plotart", "living-gallery.html"), encoding="utf-8").read()
                               for st in ("not_open", "paused", "closed"))),
                      ("W8 the scoped stylesheet is linked by the homepage only while open (and by no page of the not_open, paused or closed builds)",
                       'href="assets/plotart-join.css"' in home_o and not any('plotart-join.css' in open(os.path.join(S[st][0], "plotart", f), encoding="utf-8").read()
@@ -236,14 +263,14 @@ try:
         ("B10 the independent-sales sentence removed", "open", "join.html", " It doesn’t apply to your independent sales.", ""),
         ("B11 the 24-month explanation removed", "open", "join.html", "An introduction counts for 24 months.", "Introductions count."),
         ("B12 a selection board mentioned", "open", "join.html", "We review every submission individually and may ask to see a little more.", "Our selection board reads every submission."),
-        ("B13 commercial terms on the homepage band", "open", "index.html", "Spaces or Being galleries.", "Spaces or Being galleries. 15% commission. No fees. No exclusivity."),
+        ("B13 commercial terms on the homepage artist line", "open", "index.html", "artist submissions</a>.", "artist submissions</a>. 15% commission. No fees. No exclusivity."),
         ("B14 a criterion dropped from the policy", "open", "curatorial-policy.html", "<h3>Contribution to the gallery</h3>", "<h3>Fit</h3>"),
         ("B15 'deserves to be discovered' brought back", "open", "join.html", "<h2>A gallery of your own.</h2>", "<h2>Your art deserves to be discovered.</h2>"),
         ("B16 the programme distinction removed", "open", "join.html", " Founding Artists keep their own agreement; artists joining now become Gallery Artists.", ""),
         ("B17 opening without the privacy section for artist applications (V15)", "open", "../privacy.html", "PLOTNUA-PLOTART-ARTIST-APPLICATIONS-PRIVACY-V15", "NO-V15"),
         ("B18 the 15% made bold", "open", "join.html", "PlotArt’s commission is 15% of", "PlotArt’s commission is <strong>15%</strong> of"),
-        ("B23 commercial terms on the Artists' Gallery link", "open", "gallery/index.html", 'Artist submissions <span aria-hidden="true">→</span></a>', 'Artist submissions <span aria-hidden="true">→</span> 15% commission. No fees.</a>'),
-        ("B24 the Artists' Gallery button published while applications are closed", "closed", "gallery/index.html", '<p class="pa-vg2-sub">Discover original Irish art and the artists behind it.</p></div>', '<p class="pa-vg2-sub">Discover original Irish art and the artists behind it.</p></div>\n<!-- pa-artist-apply-gallery:begin --><a href="../join.html#your-gallery">Apply to join →</a><!-- pa-artist-apply-gallery:end -->'),
+        ("B23 an application link put back on the gallery page (footer only since 29 Nov 2026)", "open", "gallery/index.html", 'data-pa-track="gallery_browse_artworks">All artworks</a></p>', 'data-pa-track="gallery_browse_artworks">All artworks</a></p><!-- pa-artist-apply-gallery:begin --><a href="../join.html#your-gallery">Artist submissions →</a><!-- pa-artist-apply-gallery:end -->'),
+        ("B24 the Artists' Gallery button published while applications are closed", "closed", "gallery/index.html", 'data-pa-track="gallery_browse_artworks">All artworks</a></p>', 'data-pa-track="gallery_browse_artworks">All artworks</a></p>\n<!-- pa-artist-apply-gallery:begin --><a href="../join.html#your-gallery">Apply to join →</a><!-- pa-artist-apply-gallery:end -->'),
         ("B19 a Direct Approach no longer needs to come before the sale is agreed", "open", "join.html", " before the sale is agreed that they found you", " that they found you"),
         ("B20 commission widened from original work to any work", "open", "join.html", "an original work or signed limited-edition print sold", "any work or product sold"),
         ("B21 collectors already known no longer independent", "open", "join.html", " Collectors you already knew, or who found you another way, are independent.", ""),
@@ -262,7 +289,7 @@ try:
             edit(site2, f, old, new); rp = (f,) if not f.startswith("../") else ()
         ok, out = guard(site2, os.path.join(site2, "switches.json"), os.path.join(site2, "manifest.json"), repin=rp)
         fails = [l.strip() for l in out.splitlines() if l.startswith("  L")]
-        check(name + " is refused (" + ", ".join(sorted({x.split()[0] for x in fails})) + ")", not ok and fails and all(x.split()[0] in ("L1", "L2", "L3", "L4", "L18", "L8", "L9") for x in fails) and any(x.split()[0] in ("L3", "L4", "L18") for x in fails), out)
+        check(name + " is refused (" + ", ".join(sorted({x.split()[0] for x in fails})) + ")", not ok and fails and all(x.split()[0] in ("L1", "L2", "L3", "L4", "L18", "L8", "L9", "L24") for x in fails) and any(x.split()[0] in ("L3", "L4", "L18") for x in fails), out)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 fail = results.count(False)

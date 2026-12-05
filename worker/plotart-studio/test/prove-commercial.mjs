@@ -139,6 +139,18 @@ const H2 = await S3.db.prepare("SELECT * FROM commercial_leads WHERE source = 'h
 check('H3 an Art Space Register home becomes one Art Hosting lead (space home, no address), never twice',
   r1.s === 200 && r2.j.duplicate === true && H2 && H2.interest === 'hosting' && H2.space === 'home' && H2.location === 'Galway' && H2.contact_name === 'Hannah'
   && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 1, JSON.stringify([r1, r2, H2]));
+const r3 = await reg({ ...homeReg, reference: 'recOTHER00000001' });
+check('H3b the register reference is the only identity: a different registration that shares an email is its own lead, never merged', r3.s === 200 && !r3.j.duplicate
+  && (await S3.db.prepare("SELECT COUNT(*) AS n FROM commercial_leads WHERE source = 'host_register'").first()).n === 2, JSON.stringify(r3));
+const firstHost = await S3.db.prepare("SELECT l.id, l.reference FROM commercial_leads l JOIN commercial_events e ON e.lead_id = l.id WHERE e.gmail_message_id = ?").bind('asr:' + homeReg.reference).first();
+const del3 = await S3.mf.dispatchFetch(S3.url + `/api/admin/commercial/leads/${firstHost.id}`, { method: 'DELETE', headers: { 'X-Studio': '1', 'Content-Type': 'application/json', 'Cf-Access-Jwt-Assertion': token(FOUNDER) }, body: JSON.stringify({ confirm: firstHost.reference }) });
+const late = await reg(homeReg);
+const aud = await S3.db.prepare("SELECT detail FROM audit WHERE action = 'commercial_lead_deleted' ORDER BY id DESC LIMIT 1").first();
+check('H3d a deleted or withdrawn registration is never recreated by a late re-send, and the audit keeps only references (no name or email)',
+  del3.status === 200 && late.s === 200 && late.j.suppressed === true && !(await S3.db.prepare("SELECT 1 FROM commercial_events WHERE gmail_message_id = ?").bind('asr:' + homeReg.reference).first())
+  && aud && !/hannah|@/i.test(aud.detail) && /register_ref/.test(aud.detail), JSON.stringify([del3.status, late, aud]));
+const H3r = await S3.db.prepare("SELECT created_at, retain_until FROM commercial_leads WHERE source = 'host_register'").first();
+check('H3c a home registration’s Studio record is kept 12 months after the last contact (as the register), not 24', H3r && H3r.retain_until === addMonths(H3r.created_at.slice(0, 10), 12), JSON.stringify(H3r));
 await S3.mf.dispose();
 // consent per space: the seeded artist chose only "Art Hosting at home"
 const nowIso = new Date().toISOString();
@@ -151,14 +163,30 @@ const pHome = await propose(homeLead.id), pVenue = await propose(venueLead.id), 
 const selHome = await S.db.prepare('SELECT * FROM commercial_selections WHERE lead_id = ?').bind(homeLead.id).first();
 check('H4 a home host can be offered a work whose artist chose Art Hosting at home (hosting, no amount; the artist is still asked)',
   pHome.s === 200 && selHome && selHome.arrangement === 'hosting' && selHome.monthly_cents === null && selHome.status !== 'client_chosen', JSON.stringify([pHome.s, pHome.j, selHome]));
+const hChooseEarly = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'client_chosen' });
+const hPlaceEarly = await api('POST', `/api/admin/commercial/leads/${homeLead.id}/placements`, { selection_id: selHome.id, start_on: '2026-12-07' });
+const hApprove = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'artist_approved', evidence: 'email 29 Nov' });
+const hChoose = await api('PATCH', '/api/admin/commercial/selections/' + selHome.id, { status: 'client_chosen' });
+const hPlace = await api('POST', `/api/admin/commercial/leads/${homeLead.id}/placements`, { selection_id: selHome.id, start_on: '2026-12-07' });
+check('H4b a hosting placement is confirmed only after the artist approves that work (recorded with evidence) and the host chooses it',
+  hChooseEarly.s >= 400 && hPlaceEarly.s >= 400 && hApprove.s === 200 && hChoose.s === 200 && hPlace.s === 200, JSON.stringify([hChooseEarly.s, hPlaceEarly.s, hApprove.s, hChoose.s, hPlace.s, hPlace.j.error]));
 check('H5 consent is never widened: the same artist’s work is refused for a venue, and for a host whose space isn’t set',
   pVenue.s === 400 && /businesses and venues/.test(pVenue.j.error || '') && pUnset.s === 400 && /home, a business or a venue/.test(pUnset.j.error || '')
   && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_selections WHERE lead_id IN (?, ?)').bind(venueLead.id, unsetLead.id).first()).n === 0, JSON.stringify([pVenue, pUnset]));
+const pship = (await api('POST', '/api/admin/commercial/leads', { business: 'Gallery Partner Ltd', interest: 'partnership', source: 'email' }));
+check('H5b partnerships are their own classification, apart from hosting, rental and sales', pship.s === 200 && pship.j.lead && pship.j.lead.interest === 'partnership', JSON.stringify(pship.j));
 const ov = (await api('GET', '/api/admin/commercial')).j;
 check('H6 the overview counts open Art Host enquiries by space (home, business, venue, to sort)',
   ov.totals && ov.totals.hosts_open.home === 1 && ov.totals.hosts_open.venue === 1 && ov.totals.hosts_open.unset === 2 && ov.leads.some(l => l.space === 'home'), JSON.stringify(ov.totals));
 const cat = (await api('GET', '/api/admin/commercial/catalogue')).j;
 check('H7 the catalogue marks each work with its artist’s hosting choices (home yes, businesses and venues no)', cat.works.length > 0 && cat.works.every(w => w.host_home === true && w.host_business === false), JSON.stringify(cat.works[0]));
+const delBad = await api('DELETE', `/api/admin/commercial/leads/${homeLead.id}`, { confirm: 'wrong' });
+const delOk = await api('DELETE', `/api/admin/commercial/leads/${homeLead.id}`, { confirm: homeLead.reference });
+check('H8 erasure on request: refused without the reference typed, then the lead and everything attached are deleted',
+  delBad.s === 400 && delOk.s === 200 && !(await S.db.prepare('SELECT id FROM commercial_leads WHERE id = ?').bind(homeLead.id).first())
+  && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_selections WHERE lead_id = ?').bind(homeLead.id).first()).n === 0, JSON.stringify([delBad.j, delOk.j]));
+const withInv = await S.db.prepare("SELECT lead_id, l.reference FROM commercial_documents d JOIN commercial_leads l ON l.id = d.lead_id WHERE d.kind = 'invoice' AND d.status IN ('issued','paid') LIMIT 1").first();
+if (withInv) check('H9 a lead with an issued invoice is kept for Revenue records', (await api('DELETE', `/api/admin/commercial/leads/${withInv.lead_id}`, { confirm: withInv.reference })).s === 400);
 await S.mf.dispose();
 
 /* switched off by default */

@@ -68,10 +68,15 @@
    "dhash": "0e464653514d4664",
    "source_sha256": "8f6186f5e541a939ca0ea19ca744c99813834fd35076359dfabd3ef706c389b3",
    "stem": "welcome-to-inch-island-1"
+  },
+  {
+   "dhash": "86cc4b2172f16dcc",
+   "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
+   "stem": "worlds-within-worlds-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-28T19:15:12.847Z",
+  "approved_at": "2026-12-02T22:05:09.010Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T22:41:57.876Z",
   "licence_accepted_at": "2026-11-19T16:23:00.626Z",
@@ -79,7 +84,7 @@
   "permission_ref": "PA-PERM-a4p7ruywdrw",
   "state": "approved",
   "test_note": null,
-  "version": "v6"
+  "version": "v7"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -362,6 +367,62 @@
    "title": "Welcome To Inch Island",
    "w_cm": 140,
    "year": 2021
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 120,
+   "id": "wfizdohqjjm",
+   "images": [
+    {
+     "alt": "Metaphysical, psychedelic, stream of consciousness",
+     "aspect": 0.77096,
+     "derivatives": [
+      {
+       "file": "worlds-within-worlds-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        463,
+        600
+       ]
+      },
+      {
+       "file": "worlds-within-worlds-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        925,
+        1200
+       ]
+      },
+      {
+       "file": "worlds-within-worlds-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1542,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4561,
+      5916
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 7500,
+   "price_on_request": false,
+   "slug": "worlds-within-worlds",
+   "title": "Worlds Within Worlds",
+   "w_cm": 100,
+   "year": 2019
   }
  ]
 }

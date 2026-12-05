@@ -23,7 +23,15 @@
 # ROUTINE ATLAS REFRESH (founder policy, 20 Nov 2026): a release that verify-atlas-refresh.sh finds to be EXACTLY the daily
 # Atlas statistics refresh (pushed by the Release App, one commit on main, only the six homepage figures and
 # atlas-stats.json) goes to job "promote-atlas" instead, without approval; that job checks it again before release.
-# Worker and database changes are NOT released here: they keep their own workflows. The PlotArt, Garden and Idea Board
+# ROUTINE RELEASES (automated release governance, founder approval 29 Nov 2026): the preview runs the trusted classifier
+# (atlas-tools/release/risk-classify.py and auto-policy.json, copied from MAIN before the candidate is looked at, so a
+# candidate can never classify or authorise itself). A ROUTINE candidate (only routine paths, no protected file, no
+# commission, rental-rate, agreement, privacy, payment, credential, access or switch line, only additive migrations) goes
+# to job "promote-routine" without approval; that job classifies it again, fail closed, and then uses the same promote.sh
+# (freshness, atomic main + prod/ tag, live check, automatic rollback). Everything else, any error and any doubt waits
+# for the founder in website-production exactly as before.
+# Worker and database changes are NOT released here: they keep their own workflows (studio-auto-release.yml starts
+# the Studio's after a successful run of this one). The PlotArt, Garden and Idea Board
 # publishers promote their own releases (and those releases' rollbacks) themselves, so this workflow leaves those
 # branches alone and never races them.
 name: Release to production
@@ -55,7 +63,8 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/ideas-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
-      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-')
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -63,6 +72,7 @@ jobs:
     outputs:
       release: ${{ steps.preview.outputs.release }}
       atlas: ${{ steps.preview.outputs.atlas }}
+      routine: ${{ steps.preview.outputs.routine }}
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -108,6 +118,7 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
       needs.preview.outputs.release == 'true' && needs.approval.result == 'success'
     concurrency:
       group: production-site
@@ -118,7 +129,7 @@ jobs:
     environment:
       name: release-automation
       deployment: false
-    timeout-minutes: 60   # includes waiting for an automatic rollback's own gate
+    timeout-minutes: 90   # includes waiting for a carried release's gate (up to 3) and an automatic rollback's own gate
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -151,7 +162,9 @@ jobs:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
-          bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
+          # approval follows the change (1 Dec 2026): promote.sh when main is unchanged; otherwise carried onto the newer
+          # main only if it moved by routine work in other files, byte-for-byte the same change, gate passed on it
+          bash "$RUNNER_TEMP/release-tools/carry-promote.sh" "$SHA" "$BRANCH"
       # Releases the automatic rollback within this run: waits for the push-started gate on the revert's exact commit
       # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
       # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
@@ -184,6 +197,7 @@ jobs:
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
       !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
       startsWith(github.event.workflow_run.head_branch, 'release/auto/atlas-stats-') &&
       github.event.workflow_run.actor.login == 'plotnua-release[bot]' && github.event.workflow_run.event == 'push' &&
       needs.preview.outputs.atlas == 'true' && needs.preview.outputs.release != 'true'
@@ -250,3 +264,89 @@ jobs:
         if: failure()
         run: |
           bash "$RUNNER_TEMP/release-tools/ops-alert.sh" "Website release failed" "Release of ${SHA} from ${BRANCH} did not complete, see ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  # Automated release governance (founder approval, 29 Nov 2026): a ROUTINE candidate, as the TRUSTED classifier and
+  # policy copied from main judge it (risk-classify.py + auto-policy.json, never the candidate's own copies), is promoted
+  # without approval. This job classifies it again, fail closed, against the CURRENT main before anything reaches main;
+  # material or uncertain candidates are never seen here (they wait for the founder in "approval"). Otherwise identical
+  # to promote: same App, same lock, same live check and automatic rollback. A candidate touching any workflow, the
+  # release tooling or the policy is material by the policy itself, so automation can never change its own rules.
+  promote-routine:
+    needs: preview
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+      startsWith(github.event.workflow_run.head_branch, 'release/auto/') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/plotart-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/garden-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-plotart-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-garden-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/rollback-ideas-') &&
+      !startsWith(github.event.workflow_run.head_branch, 'release/auto/carry-') &&
+      github.event.workflow_run.event == 'push' &&
+      needs.preview.outputs.routine == 'true' && needs.preview.outputs.release != 'true' && needs.preview.outputs.atlas != 'true'
+    concurrency:
+      group: production-site
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    # The release App's key lives in this environment (deployment branches: main only). This workflow always runs on
+    # main (workflow_run). deployment: false = the key is available but no deployment record is created.
+    environment:
+      name: release-automation
+      deployment: false
+    timeout-minutes: 60   # includes waiting for an automatic rollback's own gate
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      # The release tooling is copied from MAIN before anything else happens, so a release branch can never change
+      # how it is itself checked, promoted or rolled back.
+      - name: Trusted copy of the release tooling (from main)
+        run: cp -r atlas-tools/release "$RUNNER_TEMP/release-tools"
+      # Fail closed: released without approval ONLY if the trusted classifier says routine against the current main.
+      - name: Routine by the trusted governance policy (refuse otherwise)
+        run: |
+          set -euo pipefail
+          git fetch -q origin "$BRANCH"
+          test "$(git rev-parse "origin/$BRANCH")" = "$SHA" || { echo "REFUSED: $BRANCH has moved"; exit 1; }
+          python3 "$RUNNER_TEMP/release-tools/risk-classify.py" "$(git rev-parse origin/main)" "$SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+      # A 1-hour token of the "PlotNua Release" GitHub App (Contents only, this repository only, no Workflows permission).
+      # promote.sh pushes main and its prod/ tag with it, in one atomic push (Stage 2, 21 Nov 2026: main is only ever moved
+      # as the App), and an automatic rollback to its release/auto/rollback-* branch, so that its gate starts on a push.
+      - name: Release push token (PlotNua Release App)
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510   # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
+      - name: Promote, verify live, roll back automatically if the live check fails
+        id: promote
+        env:
+          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
+          bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
+      # Releases the automatic rollback within this run: waits for the push-started gate on the revert's exact commit
+      # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
+      # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
+      # actually pushed a rollback; a failing rollback release is never reverted again.
+      - name: Release the automatic rollback (its own gate must pass on its exact commit)
+        if: failure() && steps.promote.outputs.rollback_sha != ''
+        env:
+          RSHA: ${{ steps.promote.outputs.rollback_sha }}
+          RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
+          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
+          bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
+      - name: Alert on failure
+        if: failure()
+        run: |
+          bash "$RUNNER_TEMP/release-tools/ops-alert.sh" "Routine website release failed" "Release of ${SHA} from ${BRANCH} did not complete, see ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

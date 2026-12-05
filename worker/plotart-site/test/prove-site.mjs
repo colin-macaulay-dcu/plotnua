@@ -25,8 +25,12 @@ const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirec
 // 1. every file of plotart/ is served at the same path on plotart.ie, byte-identical to the build
 const src = join(root, 'plotart');
 let pages = 0;
+// retired artist addresses (30 Nov 2026): their GitHub Pages redirect pages are not part of plotart.ie (301, section R)
+const RETIRED = JSON.parse(readFileSync(join(root, 'worker/plotart-site/redirects.json'), 'utf8')).artists || [];
+const isRetired = rel => RETIRED.some(e => rel.startsWith(`artists/${e.from}/`));
 for (const f of walk(src)) {
   const rel = relative(src, f).split('\\').join('/');
+  if (isRetired(rel)) continue;
   const r = await get(`https://plotart.ie/${rel}`);
   ok(r.status === 200, `200 /${rel} got ${r.status}`);
   const body = Buffer.from(await r.arrayBuffer());
@@ -68,5 +72,27 @@ ok(h.status === 200 && (await h.text()) === '', 'HEAD');
 const sm = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 ok(!/plotnua\.ie\/plotart/.test(sm) && sm.includes('<loc>https://plotart.ie/</loc>'), 'sitemap re-addressed');
 ok(report.missing_links.length === 0 && report.old_address_left_in.length === 0, 'build report clean');
+// R. retired artist addresses: a genuine 301 to the new address (one hop, path and query kept), before any file lookup;
+// the new address serves the gallery; nothing that merely begins with the same letters is redirected
+for (const e of RETIRED) {
+  const cases = [[`/artists/${e.from}/`, `/artists/${e.to}/`], [`/artists/${e.from}`, `/artists/${e.to}/`],
+    [`/artists/${e.from}/?utm_source=x`, `/artists/${e.to}/?utm_source=x`]];
+  for (const pg of e.pages) if (pg !== 'index.html') cases.push([`/artists/${e.from}/${pg}`, `/artists/${e.to}/${pg}`]);
+  for (const [from, to] of cases) {
+    const r = await get(`https://plotart.ie${from}`);
+    ok(r.status === 301 && r.headers.get('location') === `https://plotart.ie${to}`, `R 301 ${from} -> ${to} (got ${r.status} ${r.headers.get('location')})`);
+    const t = await get(`https://plotart.ie${to}`);
+    ok(t.status === 200, `R target ${to} serves the gallery (got ${t.status})`);
+  }
+  const img = readdirSync(join(dist, 'artists', e.to, 'img'))[0];
+  const ri = await get(`https://plotart.ie/artists/${e.from}/img/${img}`);
+  ok(ri.status === 301 && ri.headers.get('location') === `https://plotart.ie/artists/${e.to}/img/${img}`, `R image 301 /artists/${e.from}/img/${img}`);
+  const w = await get(`https://www.plotart.ie/artists/${e.from}/`);
+  ok(w.status === 301 && w.headers.get('location') === `https://plotart.ie/artists/${e.from}/`, 'R www goes to the apex first');
+  const near = await get(`https://plotart.ie/artists/${e.from}x/`);
+  ok(near.status === 404, `R /artists/${e.from}x/ is not redirected (got ${near.status})`);
+  ok(!statSync(join(dist, 'artists', e.from), { throwIfNoEntry: false }), `R the build holds nothing at /artists/${e.from}/`);
+}
+
 console.log(`plotart-site: ${pass} passed, ${fail} failed (${pages} pages)`);
 process.exit(fail ? 1 : 0);

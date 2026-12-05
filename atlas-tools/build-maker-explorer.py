@@ -100,7 +100,7 @@ PINS = {
     # <region> only" in its drawer header, product status and directory label in place
     # of the Irish-availability wording. A maker without m.rg renders exactly as before.
     # Previous pin: 12553309…
-    SHARED_JS:  "67189b1c81115c67be512a36d17b633de1b7f815ebaa0113852067036ce8ab67",   # Stage 3D-D2 (7 Nov 2026): R-MATCH runtime expiry
+    SHARED_JS:  "1d69b993a4c26f51a76d114ce1fc4d82a91edc99fb23b667949a1baa3005a114",   # 1 Dec 2026: time-limited notes (G15 tnotes) hidden at the time of use after "fu"; before: Stage 3D-D2 (7 Nov 2026) R-MATCH runtime expiry
     # Re-pinned 13 Oct 2026: the stylesheet is now shared with the Provider
     # Explorer (The Borrowed Garden). Every rule is scoped to
     # :is(#explore-makers, #explore-providers), which keeps each rule's
@@ -114,7 +114,12 @@ PINS = {
     # every existing rule unchanged). Previous pin: 8db1e7bb…
     # Re-pinned 8 Nov 2026 (SEO-GR4): one rule appended for the A-Z index's profile links
     # (#explore-makers .mx-az-list a.mx-az-pf); every existing rule unchanged. Previous pin: ce7df9af…
-    SHARED_CSS: "6ba0729b4e19a67bbc94b8380e098e23142d5d8005ea9ad1baf86e3f22b02d72",
+    # Re-pinned 2 Dec 2026 (Powersheds Apex Log Cabin customer photographs): one
+    # lead-and-set block appended, scoped to that product's own id
+    # (#mx-p-recrmlUXvX9TbgTj7); every existing rule unchanged. Previous pin: 6ba0729b…
+    # Revised 2 Dec 2026 (founder review): the CGI left this product, so the set is the lead
+    # across the row with three photographs beneath it, at a capped width.
+    SHARED_CSS: "a85bef1db01e406a7d95245385fa5a67921a247afcd16402a6db241f51d6bbd1",
 }
 CSS_LINK = '<link rel="stylesheet" href="maker-explorer.css">'
 JS_TAG = '<script src="maker-explorer.js"></script>'
@@ -306,6 +311,14 @@ IMG_DIMS.update({
     "recnoZpQDkfooFP2v": (1024, 1024), "recTCNM71LSYMSW4u": (1024, 1024),
     "recd2xqlMd6qyKxhI": (1024, 1024), "reckdF69PkRdLNUHs": (1024, 936),
     "recFRo2HR5jSQ9qnG": (1024, 683),  "recKjOUkGP623IS8K": (1024, 683),
+})
+
+# POWERSHEDS APEX LOG CABIN CUSTOMER PHOTOGRAPHS (2 Dec 2026): natural sizes of
+# the four cleared files, as served by Powersheds' Sanity project and recorded
+# with their sha256 in image-rights-records.json (apex_log_cabin_customer_photos).
+IMG_DIMS.update({
+    "PN-ASSET-POWERSHEDS-APEX-CP-01": (2048, 1536), "PN-ASSET-POWERSHEDS-APEX-CP-02": (2048, 1536),
+    "PN-ASSET-POWERSHEDS-APEX-CP-03": (1440, 1920), "PN-ASSET-POWERSHEDS-APEX-CP-04": (1920, 1440),
 })
 
 
@@ -513,39 +526,77 @@ def currency_register():
 # ── MAKER AND PRODUCT NOTES (G15, founder approval 27 Oct 2026) ─────────────
 # Irish Sauna Company Island Collection: one provenance line in the maker's
 # drawer and short factual lines under named products, worded by the founder
-# and held in atlas-tools/maker-product-notes.json with their evidence. A note
-# with an expiry date (an introductory price) refuses the build once that
-# date has passed, so an expired offer can never stay on the page.
+# and held in atlas-tools/maker-product-notes.json with their evidence.
+#
+# TIME-LIMITED PRICES (founder instruction 1 Dec 2026). A note with a validUntil
+# date (an introductory price) marks the product's shown price as current only
+# through that day (Europe/Dublin), exactly like an R-MATCH "fu":
+#   - while current, the note is shown as a time-limited note ("tnotes") and the
+#     figure carries "fu" = validUntil, so maker-explorer.js replaces the figure
+#     with "Price not currently verified" and drops the note at the time of use,
+#     whenever the page was built;
+#   - once passed (as of the build's price date), the note is not shown and the
+#     figure is "Price not currently verified". The note stays in the register as
+#     history. The build is never refused for it: an expired supplier price must
+#     not stop unrelated releases (it used to: 1 Dec 2026, every release).
+# The price date is PRICE_TODAY (Europe/Dublin; PLOTNUA_PRICE_AS_OF, or the older
+# PN_NOTES_TODAY, overrides it). The release gate sets it to the day the price
+# sources last changed (atlas-tools/price_as_of.py), so a release that publishes
+# price data is judged as of today and one that does not is judged as built.
 NOTES_REG = ROOT / "atlas-tools" / "maker-product-notes.json"
 _NOTES = None
+NOTE_UNTIL, NOTE_EXPIRED = {}, {}   # product id -> last current day of its time-limited price (current / passed)
 
 
 def notes_register():
-    global _NOTES
+    """(maker notes, product notes that are always shown). Time-limited notes: NOTE_UNTIL / NOTE_EXPIRED and
+    time_limited_notes()."""
+    global _NOTES, _TNOTES
     if _NOTES is not None:
         return _NOTES
     if not NOTES_REG.exists():
-        _NOTES = ({}, {})
+        _NOTES, _TNOTES = ({}, {}), {}
         return _NOTES
     R = json.loads(NOTES_REG.read_text(encoding="utf-8"))
     if R.get("schema") != "plotnua.maker-product-notes.v1": die("G15 notes register: unknown schema")
-    today = os.environ.get("PN_NOTES_TODAY") or __import__("datetime").date.today().isoformat()
+    today = os.environ.get("PN_NOTES_TODAY") or PRICE_TODAY
     maker = {}
     for k, v in (R.get("makerNotes") or {}).items():
         if not v.get("text") or not v.get("evidence"): die("G15 maker note without text or evidence: " + k)
         maker[k] = v["text"]
-    prod = {}
+    prod, tprod = {}, {}
     for pid, lst in (R.get("productNotes") or {}).items():
-        out = []
+        out, tout = [], []
         for n in lst:
             if not n.get("text") or not n.get("evidence"): die("G15 product note without text or evidence: " + pid)
-            if n.get("validUntil") and today > n["validUntil"]:
-                die("G15 the note %r for %s expired on %s: review the price in Atlas and the register"
-                    % (n["text"], pid, n["validUntil"]))
+            u = n.get("validUntil")
+            if u is not None:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(u)): die("G15 the note for %s has an invalid validUntil" % pid)
+                if today > u:
+                    NOTE_EXPIRED[pid] = max(NOTE_EXPIRED.get(pid, u), u)
+                    continue
+                NOTE_UNTIL[pid] = min(NOTE_UNTIL.get(pid, u), u)
+                tout.append(n["text"])
+                continue
             out.append(n["text"])
-        prod[pid] = out
-    _NOTES = (maker, prod)
+        if out:
+            prod[pid] = out
+        if tout:
+            tprod[pid] = tout
+    # a product whose time-limited price has passed shows no figure, even if another of its notes is still current
+    for pid in NOTE_EXPIRED:
+        NOTE_UNTIL.pop(pid, None)
+        tprod.pop(pid, None)
+    _NOTES, _TNOTES = (maker, prod), tprod
     return _NOTES
+
+
+_TNOTES = None
+
+
+def time_limited_notes():
+    notes_register()
+    return _TNOTES
 
 
 # ── GARDEN-ROOM PRICES (founder approval, 4 Nov 2026: DISC-008 pricing correction) ──
@@ -758,7 +809,10 @@ PAGES = {
         # It drops its own kicker, H2 and introduction (the gallery carries them),
         # opens with a sub-heading, and hands its headline figures to the gallery
         # through the configuration ("headline"); see CONTINUATION below.
-        "continuation": {"heading": "Browse every product"},
+        "continuation": {
+            "heading": "Browse every product",
+            "availability_note": "Waltons has no verified delivery route to the Republic of Ireland. Dunster House’s direct delivery is mainland UK only; selected models are listed by Shed Factory Ireland. Check the exact model and delivery address with the reseller. For other products, use the Confirmed filter to see listings with evidenced Irish availability.",
+        },
         "noscript": ("search PlotNua&rsquo;s garden rooms and garden homes"),
         "after": "Garden room prices are hard to compare.",
         "before": "What would you like PlotNua to check?",
@@ -864,6 +918,14 @@ def load(P):
                 nav["fu"] = e[5]["fu"]
             if pid in PNOTES:
                 nav["notes"] = list(PNOTES[pid])
+            # time-limited prices (G15, 1 Dec 2026): a passed one shows no figure; a current one carries its last day
+            if len(row) > 4 and row[4] and pid in NOTE_EXPIRED:
+                row[4] = PRICE_UNVERIFIED
+                nav.pop("fu", None)
+            elif len(row) > 4 and row[4] and row[4] != PRICE_UNVERIFIED and pid in NOTE_UNTIL:
+                nav["fu"] = min(nav.get("fu") or NOTE_UNTIL[pid], NOTE_UNTIL[pid])
+                if pid in time_limited_notes():
+                    nav["tnotes"] = list(time_limited_notes()[pid])
             if nav:
                 if len(row) == 4:
                     row.append("")
@@ -1068,6 +1130,8 @@ def section(P, tabs, researched):
     if cont:
         opening = (f'  <section class="article-section reveal" id="explore-makers" data-pn-maker-explorer data-mx-continuation aria-labelledby="mx-cont-h">\n'
                    f'    <h3 class="mx-cont-h" id="mx-cont-h">{html.escape(cont["heading"])}</h3>\n')
+        if cont.get("availability_note"):
+            opening += f'    <p class="mx-foot">{html.escape(cont["availability_note"])}</p>\n'
     else:
         opening = (f'  <section class="article-section reveal" id="explore-makers" data-pn-maker-explorer>\n'
                    f'    <div class="kicker">{html.escape(P["kicker"])}</div>\n'
@@ -1257,13 +1321,18 @@ def build(fname, P, src):
                 if len(p) <= 5:
                     continue
                 X = p[5]
-                if set(X) - {"href", "site", "img", "notes", "fu"}: die("G3 unexpected navigation field on " + p[0])
+                if set(X) - {"href", "site", "img", "notes", "tnotes", "fu"}: die("G3 unexpected navigation field on " + p[0])
                 # STAGE 3D-D2: "fu" is a shown figure's R-MATCH last current day, nothing else.
                 if "fu" in X and (not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(X["fu"])) or len(p) < 5
                                   or not p[4] or p[4] == PRICE_UNVERIFIED):
                     die("G3 %s carries a price expiry without a current figure" % p[0])
                 if X.get("notes") is not None and X["notes"] != notes_register()[1].get(p[0]):
                     die("G15 product notes that are not the register's: " + p[0])
+                if X.get("tnotes") is not None and (X["tnotes"] != time_limited_notes().get(p[0])
+                                                    or not X.get("fu") or X["fu"] > NOTE_UNTIL.get(p[0], "")):
+                    die("G15 time-limited notes that are not the register's current ones, or without their last day: " + p[0])
+                if p[0] in NOTE_EXPIRED and len(p) > 4 and p[4] and p[4] != PRICE_UNVERIFIED:
+                    die("G15 %s shows a figure after its time-limited price ended" % p[0])
                 for im in X.get("img") or []:
                     if set(im) - {"src", "alt", "kind", "w", "h", "credit", "creditHref", "label"}:
                         die("G15 unexpected image field on " + p[0])
@@ -1285,7 +1354,14 @@ def build(fname, P, src):
                             die("G3 an image outside its grant's scope: " + im["src"][:80])
                         # The grant's required credit leads; apply_authorised_imagery.py may
                         # append a named photographer after it, never instead of it.
-                        if im["credit"] != b.get("credit") or not im["credit"].startswith(G.get("required_credit") or "\0"):
+                        # A scoped file clearance on the grant may name its own credit
+                        # for the exact files it lists (Powersheds, 2 Dec 2026), and
+                        # then that credit is the one required, re-read from the manifest.
+                        SC = [v.get("photo_credit") for v in G.values() if isinstance(v, dict)
+                              and v.get("photo_credit") and isinstance(v.get("files"), list)
+                              and any(isinstance(f, dict) and f.get("url") == im["src"] for f in v["files"])]
+                        need_ok = (im["credit"] == SC[0]) if SC else im["credit"].startswith(G.get("required_credit") or "\0")
+                        if im["credit"] != b.get("credit") or not need_ok:
                             die("G3 an image without the required credit: " + im["src"][:80])
                         if im.get("creditHref") != (b.get("linkBack") or None) and not (
                                 im.get("creditHref") is None and not b.get("linkBack")):
@@ -1357,12 +1433,17 @@ def build(fname, P, src):
     cfg_text += " " + " ".join(" ".join(str(v) for v in m["o"].values()) for c in cfgs for m in c["makers"] if m.get("o"))
     cfg_text += " " + " ".join(m["cn"] for c in cfgs for m in c["makers"] if m.get("cn"))
     cfg_text += " " + " ".join(n for c in cfgs for m in c["makers"] for p in m["p"]
-                               if len(p) > 5 for n in (p[5].get("notes") or []))
+                               if len(p) > 5 for n in (p[5].get("notes") or []) + (p[5].get("tnotes") or []))
     # G15: every register note is shown exactly where it belongs, and nowhere else.
     MN, PN = notes_register()
     shown_p = {p[0]: (p[5].get("notes") if len(p) > 5 else None) for c in cfgs for m in c["makers"] for p in m["p"]}
     for pid, lst in PN.items():
         if pid in shown_p and shown_p[pid] != lst: die("G15 %s does not show its register notes" % pid)
+    shown_t = {p[0]: (p[5].get("tnotes") if len(p) > 5 else None) for c in cfgs for m in c["makers"] for p in m["p"]
+               if len(p) > 4 and p[4] and p[4] != PRICE_UNVERIFIED}
+    for pid, lst in time_limited_notes().items():
+        if pid in shown_t and shown_t[pid] != lst: die("G15 %s does not show its time-limited notes" % pid)
+    if time_limited_notes() and "X.tnotes" not in js: die("G15 the script does not render time-limited notes")
     for c in cfgs:
         for m in c["makers"]:
             if m["m"] in MN and m.get("cn") != MN[m["m"]]: die("G15 %s does not show its provenance line" % m["m"])

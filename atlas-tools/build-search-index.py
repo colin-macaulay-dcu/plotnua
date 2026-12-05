@@ -57,7 +57,7 @@ WARN_GZIP = 36 * 1024
 # its boundary check has proved every record outside the update byte-
 # identical; each such re-freeze is logged in governance/SEARCH-V1-CONTRACT.md
 # (TARGETED-UPDATE RE-FREEZES) with the update's report.
-BASE_UNIVERSE_SHA = "78105840fb97613c83445225ca360a634b773b342924cf1c721d7a9d9de8be5d"
+BASE_UNIVERSE_SHA = "ce3831f2cd3d10431cc5e93d1d03ff5ee847671408d3056223cbd7c1708cd838"
 
 ALLOWED_FIELDS = {
     "possibility": {"id", "type", "title", "standfirst", "topics", "route"},
@@ -399,6 +399,14 @@ def wl_route(rid):
 WL_TEMPLATE_KEY = "wellness"
 WL_TEMPLATE = WL_PAGE + "#p-{id}"
 wl_rows = []
+# product id -> last current day of a time-limited (introductory) price, from the founder's notes register (G15)
+WL_PRICE_UNTIL = {}
+_notes_reg = ROOT / "atlas-tools" / "maker-product-notes.json"
+if _notes_reg.exists():
+    for _pid, _lst in (json.loads(_notes_reg.read_text(encoding="utf-8")).get("productNotes") or {}).items():
+        for _n in _lst:
+            if _n.get("validUntil"):
+                WL_PRICE_UNTIL[_pid] = min(WL_PRICE_UNTIL.get(_pid, _n["validUntil"]), _n["validUntil"])
 WL_SHA = None
 if WL_UNIVERSE.exists():
     wl_bytes = WL_UNIVERSE.read_bytes()
@@ -420,6 +428,14 @@ if WL_UNIVERSE.exists():
         # never converted; the Garden Retreat directory shows it in GBP.
         safe = (qp.get("state") == "VERIFIED_NUMERIC_PRICE" and is_price(qp.get("amount"))
                 and qp.get("currency") == "EUR")
+        # TIME-LIMITED PRICES (G15, founder instruction 1 Dec 2026): an introductory price
+        # in atlas-tools/maker-product-notes.json is current only through its validUntil
+        # day, exactly as the Garden Retreat explorer shows it. While current the figure
+        # carries that day as "fu" (search.js refuses it afterwards); once passed it is not
+        # a matching price and the card says "Price not currently verified".
+        tl = WL_PRICE_UNTIL.get(q.get("id"))
+        if tl and safe and PRICE_TODAY > tl:
+            safe = False
         wl_rows.append({
             "id": q.get("id"),
             "productName": q.get("productName"),
@@ -450,6 +466,7 @@ if WL_UNIVERSE.exists():
             # forbids dropping records -- so the redundancy went, not records.
             "priceBasis": "Verified" if safe else None,
             "priceType": qp.get("type"),                # A5: read only to mark "pf"
+            **({"priceFreshUntil": tl, "priceState": "eligible"} if tl and qp.get("state") == "VERIFIED_NUMERIC_PRICE" else {}),
         })
     print("  WL products      %d  (of %d in the corpus, gate + ELIGIBLE only)"
           % (len(wl_rows), len(WL.get("products") or [])))

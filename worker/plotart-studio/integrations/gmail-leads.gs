@@ -6,16 +6,26 @@
  * relabelled "PlotArt Lead/In Studio", so later replies in that thread are picked up on the next run as long as the thread
  * keeps either label. Nothing is sent to anyone; Gmail itself is not changed except for the two labels.
  *
- * Setup (once, about five minutes):
- *   1. script.google.com → New project → paste this file.
- *   2. Project Settings → Script properties: STUDIO_URL = https://plotart-enquiry.<account>.workers.dev/v1/lead-capture
- *      and LEAD_CAPTURE_TOKEN = the token set as the Worker secret (never put it in this file).
- *   3. Run setup() once and allow access to Gmail. It creates the labels and the 10-minute trigger.
+ * Authentication (29 Nov 2026): no token, password or secret exists. Each call carries the founder's own Google
+ * identity token (ScriptApp.getIdentityToken(), signed by Google, valid about an hour); Studio checks Google's signature,
+ * that it is colin@plotnua.ie, and that it was issued to this Apps Script project (its OAuth client id, which is not a
+ * secret). Nothing can be copied out of a log and reused elsewhere.
+ *
+ * Setup (once, about three minutes):
+ *   1. script.google.com → New project → paste this file. Project Settings → tick "Show appsscript.json"; replace it with
+ *      the manifest at the end of this file (it adds the openid and email scopes the identity token needs).
+ *   2. Run setup() and allow access when Google asks (Gmail, sending requests, and your email address).
+ *   3. Run showAudience(). It logs this project's client id (not a secret). Paste it as "google_aud" when approving the
+ *      "Commercial capture configuration" step lead_capture_google in GitHub. That is the only value you ever copy.
  *   4. In Gmail, label a reply "PlotArt Lead" (or add a filter that labels replies to your outreach subjects).
  */
 const LABEL = 'PlotArt Lead', DONE = 'PlotArt Lead/In Studio', BATCH = 40, BODY_MAX = 6000;
 
+const STUDIO_CAPTURE_URL = 'https://plotart-enquiry.colin-a41.workers.dev/v1/lead-capture';
+
 function setup() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('STUDIO_URL')) props.setProperty('STUDIO_URL', STUDIO_CAPTURE_URL);
   GmailApp.getUserLabelByName(LABEL) || GmailApp.createLabel(LABEL);
   GmailApp.getUserLabelByName(DONE) || GmailApp.createLabel(DONE);
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'sync').forEach(t => ScriptApp.deleteTrigger(t));
@@ -23,9 +33,17 @@ function setup() {
   sync();
 }
 
+/* Logs this project's OAuth client id (the identity token's audience). It is an identifier, not a secret. */
+function showAudience() {
+  const p = ScriptApp.getIdentityToken().split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const body = JSON.parse(Utilities.newBlob(Utilities.base64Decode(p + '==='.slice((p.length + 3) % 4))).getDataAsString());
+  console.log('google_aud for GitHub: ' + body.aud + '   (signed in as ' + body.email + ')');
+}
+
 function sync() {
-  const props = PropertiesService.getScriptProperties(), url = props.getProperty('STUDIO_URL'), token = props.getProperty('LEAD_CAPTURE_TOKEN');
-  if (!url || !token) throw new Error('Set STUDIO_URL and LEAD_CAPTURE_TOKEN in Script properties');
+  const url = PropertiesService.getScriptProperties().getProperty('STUDIO_URL') || STUDIO_CAPTURE_URL;
+  const token = ScriptApp.getIdentityToken();   // Google-signed, short-lived; no stored secret
+  if (!token) throw new Error('No Google identity token: check the openid and email scopes in appsscript.json');
   const sent = PropertiesService.getUserProperties();   // message ids already accepted by Studio (Studio also refuses duplicates)
   const done = GmailApp.getUserLabelByName(DONE) || GmailApp.createLabel(DONE);
   const threads = GmailApp.search(`label:"${LABEL}" OR (label:"${DONE}" newer_than:30d)`, 0, 50);
@@ -63,3 +81,19 @@ function stripQuoted(text) {
   }
   return out.join('\n').trim();
 }
+
+/* appsscript.json (Project Settings → Show "appsscript.json"):
+{
+  "timeZone": "Europe/Dublin",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/gmail.labels",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "openid"
+  ]
+}
+*/

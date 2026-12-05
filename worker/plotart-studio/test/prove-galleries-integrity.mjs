@@ -57,8 +57,14 @@ const state = async (aid, g) => (await db.prepare('SELECT * FROM gallery_members
 const pstate = async (wid, g) => (await db.prepare('SELECT * FROM artwork_placements WHERE artwork_id = ? AND gallery_id = ?').bind(wid, g).first());
 const pipe = async () => (await call('GET', '/api/pipeline/galleries', null, undefined, PIPE)).j.galleries;
 const pg = async g => (await pipe()).find(x => x.gallery === g);
-const join = async (aid, email, g) => { const a = await call('POST', `/api/admin/galleries/${g}/members`, FOUNDER, { artist_id: aid }); const b = await call('POST', `/api/galleries/${g}/accept`, email); return a.s === 200 && b.s === 200; };
-const placeLive = async (wid, email, g) => { const a = await call('POST', `/api/admin/galleries/${g}/artworks/${wid}/place`, FOUNDER); const b = await call('POST', `/api/galleries/${g}/artworks/${wid}/accept`, email); return a.s === 200 && b.s === 200; };
+// founder-controlled curation (29 Nov 2026): the founder's add / placement is live at once; no artist step
+const join = async (aid, email, g) => (await call('POST', `/api/admin/galleries/${g}/members`, FOUNDER, { artist_id: aid })).s === 200 && (await state(aid, g)).state === 'live';
+const placeLive = async (wid, email, g) => (await call('POST', `/api/admin/galleries/${g}/artworks/${wid}/place`, FOUNDER)).s === 200 && (await pstate(wid, g)).state === 'live';
+const legacyPlace = (wid, aid, g) => db.prepare(`INSERT INTO artwork_placements (artwork_id, artist_id, gallery_id, state, proposed_by, proposed_at, founder_approved_by, founder_approved_at, updated_at)
+  VALUES (?,?,?,'founder_approved','f',?,'f',?,?) ON CONFLICT(artwork_id, gallery_id) DO UPDATE SET state='founder_approved', artist_accepted_at=NULL, closed_by=NULL, closed_at=NULL, founder_approved_by='f', founder_approved_at=excluded.founder_approved_at, updated_at=excluded.updated_at`).bind(wid, aid, g, new Date().toISOString(), new Date().toISOString(), new Date().toISOString()).run();
+// an invitation written before 29 Nov 2026 (still waiting for the artist), for the artist-side protections that still apply to it
+const legacyInvite = (aid, g) => db.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, proposed_by, proposed_at, founder_approved_by, founder_approved_at, updated_at)
+  VALUES (?,?,'founder_approved','founder_curation','f',?,'f',?,?) ON CONFLICT(artist_id, gallery_id) DO UPDATE SET state='founder_approved', artist_accepted_at=NULL, closed_by=NULL, closed_at=NULL, founder_approved_by='f', founder_approved_at=excluded.founder_approved_at, updated_at=excluded.updated_at`).bind(aid, g, new Date().toISOString(), new Date().toISOString(), new Date().toISOString()).run();
 const ana0 = JSON.stringify(await artistRows(db, 'aeve'));   // an artist nothing here should touch
 
 /* ---- I1 · placements are always the artwork's own artist ---- */
@@ -74,7 +80,8 @@ await db.prepare(`INSERT INTO artwork_placements (artwork_id, artist_id, gallery
   VALUES ('waben2','aana','spaces','live','x','2026-11-24T00:00:00.000Z','x','2026-11-24T00:00:00.000Z','2026-11-24T00:00:00.000Z','2026-11-24T00:00:00.000Z')`).run();
 const l1 = await pg('spaces'), anaView = (await call('GET', '/api/galleries', A)).j, adm = (await call('GET', '/api/admin/galleries', FOUNDER)).j;
 check('I1.4 even a corrupt row naming the wrong artist is ignored everywhere: not in the gallery, not in either artist’s view, not in the founder’s list',
-  !l1.works.some(w => w.work === 'work-2' && w.artist === 'ben-test') && !anaView.placements.some(p => p.artwork_id === 'waben2') && !adm.placements.some(p => p.artwork_id === 'waben2'),
+  // (29 Nov 2026) Ben's own works are available in Spaces automatically as a member; the corrupt row adds nothing to Ana
+  l1.works.filter(w => w.artist === 'ana-test').length === 3 && l1.works.filter(w => w.artist === 'ben-test').length === 2 && !anaView.placements.some(p => p.artwork_id === 'waben2') && !adm.placements.some(p => p.artwork_id === 'waben2'),
   JSON.stringify(l1.works));
 await db.prepare("DELETE FROM artwork_placements WHERE artwork_id = 'waben2'").run();
 
@@ -82,8 +89,9 @@ await db.prepare("DELETE FROM artwork_placements WHERE artwork_id = 'waben2'").r
 await placeLive('waben1', B, 'spaces');
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waben1' }] });
 check('I2.1 Artists in Focus refuses an artist paired with another artist’s work', r.s === 409 && (await G.features(env, 'spaces')).length === 0);
+await call('POST', '/api/admin/galleries/spaces/artworks/waana2/withdraw', FOUNDER);   // excluded from Spaces by the founder
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waana2' }] });
-check('I2.2 … and the artist’s own work that is not placed in this gallery', r.s === 409);
+check('I2.2 … and the artist’s own work that is excluded from this gallery', r.s === 409);
 r = await call('PUT', '/api/admin/galleries/spaces/features', FOUNDER, { items: [{ artist_id: 'aana', artwork_id: 'waana1' }, { artist_id: 'aben', artwork_id: 'waben1' }] });
 check('I2.3 their own placed works are accepted', r.s === 200 && r.j.features.length === 2);
 await db.prepare("INSERT INTO gallery_features (gallery_id, position, artist_id, artwork_id, updated_at, updated_by) VALUES ('spaces', 3, 'acara', 'waana2', '2026-11-24T00:00:00.000Z', 'x')").run();
@@ -150,9 +158,9 @@ check('I4.8 a fresh yes works again, and stops working the moment the artist lea
 /* ---- I5 · no obsolete acceptance is ever reused ---- */
 await call('POST', '/api/galleries/being/request', D);
 await call('POST', '/api/galleries/being/withdraw', D);
-await call('POST', '/api/admin/galleries/being/members', FOUNDER, { artist_id: 'adia' });
+await legacyInvite('adia', 'being');
 let m = await state('adia', 'being');
-check('I5.1 a request the artist withdrew does not count as acceptance of a later invitation (invited, not live; no acceptance date)',
+check('I5.1 a request the artist withdrew does not count as acceptance of a later (pre-29 Nov) invitation (invited, not live; no acceptance date)',
   m.state === 'founder_approved' && m.artist_accepted_at === null, JSON.stringify(m));
 await call('POST', '/api/galleries/being/decline', D);
 await call('POST', '/api/galleries/being/request', D);
@@ -164,40 +172,39 @@ await call('POST', '/api/galleries/being/artworks/wadia1/propose', D);
 await call('POST', '/api/galleries/being/artworks/wadia1/withdraw', D);
 await call('POST', '/api/admin/galleries/being/artworks/wadia1/place', FOUNDER);
 let p = await pstate('wadia1', 'being');
-check('I5.3 a work proposal the artist withdrew does not count as acceptance of a later placement (approved, not live)', p.state === 'founder_approved' && p.artist_accepted_at === null, JSON.stringify(p));
+check('I5.3 after the artist withdrew their own proposal, a founder placement is the founder’s curatorial decision: live, recorded by the founder', p.state === 'live' && p.founder_approved_by === FOUNDER && p.proposed_by === FOUNDER, JSON.stringify(p));
 await call('POST', '/api/galleries/being/artworks/wadia1/accept', D);
 await call('PUT', '/api/admin/galleries/being/order', FOUNDER, { artists: ['adia'] });
 await call('PUT', '/api/admin/galleries/being/features', FOUNDER, { items: [{ artist_id: 'adia', artwork_id: 'wadia1' }] });
 const before5 = (await pg('being'));
 await call('POST', '/api/galleries/being/withdraw', D);
 await call('POST', '/api/admin/galleries/being/members', FOUNDER, { artist_id: 'adia' });
-await call('POST', '/api/galleries/being/accept', D);
 const after5 = await pg('being');
 p = await pstate('wadia1', 'being');
-check('I5.4 leaving a gallery closes the artist’s placements, order position and Artists in Focus there; re-joining later revives none of them',
-  before5.works.length === 1 && before5.order.length === 1 && before5.features.length === 1 && p.state === 'withdrawn'
-  && after5.artists.includes('dia-test') && after5.works.length === 0 && after5.order.length === 0 && after5.features.length === 0, JSON.stringify({ before5, after5 }));
+check('I5.4 leaving a gallery closes the artist’s placements, order position and Artists in Focus there; re-joining later revives none of them (their published works are simply available again, 29 Nov 2026)',
+  before5.works.length === 2 && before5.order.length === 1 && before5.features.length === 1 && p.state === 'withdrawn'
+  && after5.artists.includes('dia-test') && after5.works.length === 2 && after5.order.length === 0 && after5.features.length === 0, JSON.stringify({ before5, after5 }));
 
 /* ---- I6 · simultaneous requests cannot bypass the transitions ---- */
 // Forced interleavings: the competing request runs exactly between this request's read and its write.
 const racing = (compete) => { let h = compete; return { DB: { prepare: (...a) => db.prepare(...a), batch: async s => { if (h) { const f = h; h = null; await f(); } return db.batch(s); } } }; };
 const outcome = async f => { try { await f(); return 'ok'; } catch (e) { return e.status || e.message; } };
 const founderE = FOUNDER, artE = { id: 'aeve', email: E };
-await G.founderPropose(env, founderE, 'spaces', { artist_id: 'aeve' });
+await legacyInvite('aeve', 'spaces');
 let o = await outcome(() => G.artistAct(racing(() => G.founderClose(env, founderE, 'spaces', 'aeve', 'withdrawn')), artE, 'spaces', 'accept'));
 check('I6.1 artist accepts while the founder withdraws the invitation: the accept is refused (409); the membership stays withdrawn, never live',
   o === 409 && (await state('aeve', 'spaces')).state === 'withdrawn', o);
-await G.founderPropose(env, founderE, 'spaces', { artist_id: 'aeve' });
+await legacyInvite('aeve', 'spaces');
 o = await outcome(() => G.founderClose(racing(() => G.artistAct(env, artE, 'spaces', 'accept')), founderE, 'spaces', 'aeve', 'withdrawn'));
 check('I6.2 the founder withdraws an invitation the artist accepted a moment earlier: refused (409) rather than acting on stale state; live stands (the founder can then withdraw it knowingly)',
   o === 409 && (await state('aeve', 'spaces')).state === 'live', o);
 await G.artistAct(env, artE, 'being', 'request');
 o = await outcome(() => G.founderApprove(racing(() => G.artistAct(env, artE, 'being', 'withdraw')), founderE, 'being', 'aeve'));
 check('I6.3 the founder approves a request the artist is withdrawing: refused (409); withdrawn, never live', o === 409 && (await state('aeve', 'being')).state === 'withdrawn', o);
-await G.founderPlacement(env, founderE, 'spaces', 'waeve1', 'place');
+await legacyPlace('waeve1', 'aeve', 'spaces');
 o = await outcome(() => G.artistPlacement(racing(() => G.founderPlacement(env, founderE, 'spaces', 'waeve1', 'withdraw')), artE, 'spaces', 'waeve1', 'accept'));
 check('I6.4 a work is accepted while the founder withdraws it: refused (409); the placement stays withdrawn', o === 409 && (await pstate('waeve1', 'spaces')).state === 'withdrawn', o);
-await G.founderPlacement(env, founderE, 'spaces', 'waeve1', 'place');
+await legacyPlace('waeve1', 'aeve', 'spaces');
 o = await outcome(() => G.artistPlacement(racing(() => G.founderClose(env, founderE, 'spaces', 'aeve', 'withdrawn')), artE, 'spaces', 'waeve1', 'accept'));
 check('I6.5 a work is accepted while the artist’s membership is withdrawn: refused (409); the work is not live in a gallery its artist has left',
   o === 409 && (await pstate('waeve1', 'spaces')).state === 'withdrawn' && (await state('aeve', 'spaces')).state === 'withdrawn', o);
@@ -213,7 +220,7 @@ check('I6.7 the founder invites while the artist requests the same gallery: one 
 // Stress: real concurrent HTTP requests, 25 rounds of "artist accepts" against "founder withdraws".
 let bad = 0, both = 0, rounds = 0;
 for (let i = 0; i < 25; i++) {
-  await G.founderPropose(env, founderE, 'spaces', { artist_id: 'aeve' }).catch(() => {});
+  await legacyInvite('aeve', 'spaces');   // a pre-29 Nov invitation: the only kind an artist can still accept
   if ((await state('aeve', 'spaces')).state !== 'founder_approved') { bad++; continue; }
   const [x, y] = await Promise.all([call('POST', '/api/galleries/spaces/accept', E), call('POST', '/api/admin/galleries/spaces/members/aeve/withdraw', FOUNDER)]);
   const st = (await state('aeve', 'spaces')).state; rounds++;
@@ -236,8 +243,8 @@ check('I7.1 an invitation whose second gallery fails to write creates NOTHING: n
 await unfault('f1');
 r = await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Faye Fault', email: 'faye@example.test', programme: 'gallery_artist', galleries: ['spaces', 'being'] });
 const fRows = r.j.id ? (await db.prepare('SELECT gallery_id, state, source FROM gallery_memberships WHERE artist_id = ? ORDER BY gallery_id').bind(r.j.id).all()).results : [];
-check('I7.2 the same invitation without the fault creates the artist, the 15% terms and both invitations together (not Contemporary: it was not chosen)',
-  r.s === 200 && JSON.stringify(fRows) === JSON.stringify([{ gallery_id: 'being', state: 'founder_approved', source: 'founder_invitation' }, { gallery_id: 'spaces', state: 'founder_approved', source: 'founder_invitation' }])
+check('I7.2 the same invitation without the fault creates the artist, the 15% terms and both gallery placements together (not Contemporary: it was not chosen)',
+  r.s === 200 && JSON.stringify(fRows) === JSON.stringify([{ gallery_id: 'being', state: 'live', source: 'founder_invitation' }, { gallery_id: 'spaces', state: 'live', source: 'founder_invitation' }])
   && (await db.prepare('SELECT commission_bp FROM artist_terms WHERE artist_id = ?').bind(r.j.id).first()).commission_bp === 1500, JSON.stringify(fRows));
 await seedPublished(db, { id: 'agus', slug: 'gus-test', email: 'gus@example.test', name: 'Gus Test', works: 1, number: 6 });
 await fault('f2', "BEFORE INSERT ON gallery_memberships WHEN NEW.gallery_id = 'spaces'");

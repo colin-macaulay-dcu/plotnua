@@ -1,0 +1,116 @@
+{
+ "artist": {
+  "bio": "Siobhan Heraty is an Irish contemporary artist creating atmospheric abstract landscapes that explore the relationship between place, memory and emotion.\n\nWorking intuitively in layers of acrylic and mixed media, her paintings are influenced by sea, mountains, shifting skies and the changing light of the Irish landscape. Hovering between abstraction, seascape and landscape, the work remains intentionally open to interpretation, inviting freedom to experience.\n\nOriginally from Co. Wicklow and now based in Dublin, Siobhan now works from her studio in Cabinteely Park, part of MART Studios in partnership with Dún Laoghaire-Rathdown County Council Arts Office.",
+  "county": null,
+  "display_name": "Siobhan Heraty",
+  "founding": false,
+  "instagram": "siobhanheratyart",
+  "medium": "painting",
+  "portrait": {
+   "alt": "The artist in her studio",
+   "aspect": 1.0,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    800,
+    800
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "siobhan-heraty",
+  "statement": "Light-filled abstract seascapes and landscapes.",
+  "website": "https://www.siobhanheratyart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "0909414323677674",
+   "source_sha256": "9f53e922bfbb71927f8072461280d737d6e0ea5c11ec9c07ae46c3d89bb67093",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "0505070403b19f07",
+   "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+   "stem": "whisperlight-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-01T23:50:38.512Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-01T23:50:38.512Z",
+  "licence_accepted_at": "2026-11-30T00:59:56.350Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-ae13tg3cqa5",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "Presented in a white wooden tray frame.\nFramed dimensions 106x106x5cm",
+   "h_cm": 100,
+   "id": "wxvf30h81cj",
+   "images": [
+    {
+     "alt": "Abstract landscape with blues and golds",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "whisperlight-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "whisperlight-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "whisperlight-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and marble dust on canvas",
+   "price_eur": 1750,
+   "price_on_request": false,
+   "slug": "whisperlight",
+   "title": "Whisperlight",
+   "w_cm": 100,
+   "year": 2026
+  }
+ ]
+}

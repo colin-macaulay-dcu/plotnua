@@ -53,7 +53,9 @@ BASE_SNAPSHOT_SHA256 = "6855b4d804b830fea5c4fad5db15f469e9c642768ae2147de16497cb
 
 # BASE wording -> (new wording or None when removed, reason). Founder-reviewable.
 EDITORIAL = {
-    "I have space for art I’m an artist looking for space": ("Become an Art Host I’m an artist looking for space", "Host Art: the Living Gallery's call to action, in the next governed Discovery update (founder decision 28 Nov 2026)"),
+    "I have space for art I’m an artist looking for space": ("Explore my space I’m an artist looking for space", "Host Art retired and homeowner registrations paused (founder, 3 Dec 2026 17:43): the homeowner button only opens the space check; was 'Become an Art Host' (28 Nov 2026)"),
+    "Both are expressions of interest only: free, private and non-binding.": ("The artist register is an expression of interest only: free, private and non-binding.", "homeowner registrations paused (founder, 3 Dec 2026 17:43): only the artist register remains an expression of interest"),
+    "If you have space, five short questions come first; at the end, you can choose to join the Art Space Register.": ("New homeowner registrations are paused.", "homeowner registrations paused (founder, 3 Dec 2026 17:43): the check no longer ends with the Art Space Register"),
     "PlotArt is in development.": ("Discover original Irish art with PlotArt.", "Public gallery status and buyer links, visibility work authorised 8 Nov 2026; home matching stays in development"),
     "PlotNua does not publish price guides.": ("Published asking prices describe individual works, rather than market-wide price ranges.", "Published artist-supplied prices are live; no market-wide valuation is offered, 8 Nov 2026"),
     "Company": ("PlotNua", "footer heading: PlotNua is a registered business name, not a company (legal information, founder decision A1-a, 28 Oct 2026)"),
@@ -95,7 +97,9 @@ EDITORIAL = {
 # until the founder approves this change). Each is a sentence and a link target
 # added on purpose, with its reason; P3 and P6 accept exactly these and nothing else.
 ADDED_SENTENCES = {
-    "Become an Art Host I’m an artist looking for space": "the two PlotArt buttons, the first renamed for Host Art (founder decision 28 Nov 2026; BASE text recorded in EDITORIAL)",
+    "Explore my space I’m an artist looking for space": "the two PlotArt buttons; Host Art retired 3 Dec 2026 (BASE text recorded in EDITORIAL)",
+    "The artist register is an expression of interest only: free, private and non-binding.": "homeowner registrations paused, 3 Dec 2026 (BASE text recorded in EDITORIAL)",
+    "New homeowner registrations are paused.": "homeowner registrations paused, 3 Dec 2026 (BASE text recorded in EDITORIAL)",
     "Legal information": "footer link to the Terms page legal information (legal information, founder decision A1-a, 28 Oct 2026)",
     # written as visible() reads them: a link's closing tag becomes a space before the full stop
     "Discover original Irish art with PlotArt.": "Live gallery and buyer resources, 8 Nov 2026",
@@ -107,8 +111,6 @@ ADDED_SENTENCES = {
     "Explore PlotArt": "button to the PlotArt homepage (integration, proposed 27 Oct 2026)",
     "Artists can also find out about the PlotArt Founding 25 , the founding group of artists based or working in Ireland.": "Founding 25 described as the founding group (Gallery Artist Programme Phase 1, 13 Nov 2026)",
     "Applications have closed.": "Founding 25 status matches the closed application page (Gallery Artist Programme Phase 1, 13 Nov 2026)",
-    "The PlotArt Living Gallery is a separate, proposed programme exploring how original work could be shown in homes like yours.": "Living Gallery pointer: A Home for Art and the Living Gallery linked both ways (PlotArt clarity, founder decision 28 Oct 2026)",
-    "It isn’t running yet.": "status beside the Living Gallery pointer (PlotArt clarity, 28 Oct 2026)",
     "When you choose to open: a few people, one evening, the work on your walls.": "caption for the relocated hosting photograph dfb125ba in section 01 (Release 6, founder approval 31 Oct 2026)",
 }
 ADDED_HREFS = {
@@ -119,7 +121,6 @@ ADDED_HREFS = {
     "plotart/": "PlotArt homepage (limited launch)",
     "terms.html#legal-information": "footer Legal information link (legal information, founder decision A1-a, 28 Oct 2026)",
     "plotart/founding-25.html": "Founding 25 page: terms and closed status (limited launch; recruitment closed 13 Nov 2026)",
-    "plotart/living-gallery.html": "Living Gallery, linked both ways with A Home for Art (PlotArt clarity, founder decision 28 Oct 2026)",
 }
 INTERFACE = [
     "How it works", "Store", "Display", "Open", "Help sell", "Less of your home and time", "More involvement",
@@ -143,7 +144,8 @@ STAY_ON_VIEW = [
     "Any arrangement would need to be agreed directly with the artist or gallery.",
     "Published asking prices describe individual works, rather than market-wide price ranges.",
     "This matching service is not live yet.",
-    "Both are expressions of interest only: free, private and non-binding.",
+    "The artist register is an expression of interest only: free, private and non-binding.",   # homeowner registrations paused 3 Dec 2026
+    "New homeowner registrations are paused.",
     "PlotNua is not currently matching participants or arranging exhibitions, and has not verified any space or artist.",
     "Neither is a rate: every arrangement is settled between two people, in advance.",
     "Do not assume a home policy protects somebody else’s artwork.",
@@ -165,7 +167,10 @@ class Refused(Exception): pass
 def seo_gr2_home(h):
     """SEO-GR2 (founder approval 8 Nov 2026): a homepage link "index.html[#x]" is now "/[#x]", the
     homepage's canonical URL. Declared mapping applied to the BASE links; nothing else is relaxed."""
-    return "/" + h[len("index.html"):] if h == "index.html" or h.startswith(("index.html#", "index.html?")) else h
+    h = "/" + h[len("index.html"):] if h == "index.html" or h.startswith(("index.html#", "index.html?")) else h
+    # PlotNua Instagram correction (founder approval 29 Nov 2026): the footer link to the old handle is now @plot.nua.
+    # Declared mapping applied to the BASE links; nothing else is relaxed.
+    return "https://www.instagram.com/plot.nua/" if h == "https://instagram.com/plotnua" else h
 
 COOKIEBOT_OLD, COOKIEBOT_NEW = "8a5219c1-0f84-4a7e-9c17-d22fab76adc1", "b8abbc45-15b0-4d27-8f95-83ebd240a305"
 import sys as _sys, os as _os

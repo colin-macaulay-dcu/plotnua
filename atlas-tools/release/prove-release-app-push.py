@@ -15,7 +15,8 @@ its release/auto/ branch with the "PlotNua Release" App token, and nothing may d
   A7  "Release to production" not leaving the self-promoting publishers' branches (and their rollbacks) to them
   A8  the App key referenced anywhere outside those environment-scoped jobs
   A12 the freshness canceller (release-freshness.yml, job stale): the only job allowed actions: write, and only to run
-      refresh-stale-candidates.sh --cancel, with no secret, no App token and no push (27 Nov 2026)
+      refresh-stale-candidates.sh --cancel (and, freshness v2 29 Nov 2026, --after-promote "$RUN_ID"), with no secret,
+      no App token and no push (27 Nov 2026)
   A11 promote.sh pushing main or a prod/ tag other than as the App, in one atomic push (Stage 2, 21 Nov 2026)
 
   python3 atlas-tools/release/prove-release-app-push.py [--self-test]
@@ -32,7 +33,9 @@ RELEASING = {
     "release-promote.yml": {"promote": ["Promote, verify live, roll back automatically if the live check fails",
                                         "Release the automatic rollback (its own gate must pass on its exact commit)"],
                             "promote-atlas": ["Promote, verify live, roll back automatically if the live check fails",
-                                              "Release the automatic rollback (its own gate must pass on its exact commit)"]},
+                                              "Release the automatic rollback (its own gate must pass on its exact commit)"],
+                            "promote-routine": ["Promote, verify live, roll back automatically if the live check fails",
+                                                "Release the automatic rollback (its own gate must pass on its exact commit)"]},
     "plotnua-garden-publish.yml": {"publish": ["Publish approved noticeboard listings (content-only, guarded, gated)"],
                                    "promote": ["Wait for the gate on this exact commit, promote, verify live"]},
     "plotnua-ideas-publish.yml": {"publish": ["Publish approved ideas (content-only, guarded, fast-forward)"],
@@ -41,6 +44,7 @@ RELEASING = {
     "atlas-stats.yml": {"refresh": ["Commit, only if a governed figure changed"]},
     "atlas-match-universe-refresh.yml": {"refresh": ["Publish the candidates, only if they are genuinely different"]},
     "release-freshness.yml": {"refresh": ["Refresh stale candidates as new release branches"]},   # 27 Nov 2026
+    "price-expiry-refresh.yml": {"refresh": ["Commit and request the routine release, only if a price fell back"]},   # 1 Dec 2026
 }
 SELF_PROMOTING = ["plotart", "garden", "ideas"]
 
@@ -175,16 +179,35 @@ def check(workflows, texts, tools):
         errs.append("A10 promote-atlas must re-check verify-atlas-refresh.sh before the App token is created")
     if any("verify-atlas-refresh" in str(s.get("run", "")) for s in (pr.get("steps") or [])):
         errs.append("A10 the ordinary promote job must never accept an Atlas check in place of the founder's approval")
-    if set(jobs) != {"preview", "approval", "promote", "promote-atlas"}:
-        errs.append("A10 Release to production must have exactly the jobs preview, approval, promote and promote-atlas")
+    # A13 routine releases (automated release governance, founder approval 29 Nov 2026): only a candidate the trusted
+    # classifier (main's copy) calls routine, push-started, never one offered for approval, re-classified before the token
+    rr = jobs.get("promote-routine") or {}
+    rcond = str(rr.get("if", ""))
+    rneeds = rr.get("needs") if isinstance(rr.get("needs"), list) else [rr.get("needs")]
+    for need_txt in ("github.event.workflow_run.event == 'push'", "needs.preview.outputs.routine == 'true'",
+                     "needs.preview.outputs.release != 'true'", "needs.preview.outputs.atlas != 'true'"):
+        if need_txt not in rcond:
+            errs.append("A13 promote-routine must require %s" % need_txt)
+    if rneeds != ["preview"] or re.search(r"\b(?:always|failure|cancelled)\s*\(", rcond) or (rr.get("concurrency") or {}).get("group") != "production-site":
+        errs.append("A13 promote-routine must need only the preview, use no status function and take the production-site lock")
+    rst = rr.get("steps") or []
+    ci = [i for i, s in enumerate(rst) if '"$RUNNER_TEMP/release-tools/risk-classify.py"' in str(s.get("run", ""))]
+    ti = [i for i, s in enumerate(rst) if "cp -r atlas-tools/release \"$RUNNER_TEMP/release-tools\"" in str(s.get("run", ""))]
+    ri = [i for i, s in enumerate(rst) if s.get("id") == "app"]
+    if len(ci) != 1 or not ti or not ri or not (ti[0] < ci[0] < ri[0]) or any((s.get("with") or {}).get("ref", "main") != "main" for s in rst if str(s.get("uses", "")).startswith("actions/checkout")):
+        errs.append("A13 promote-routine must re-classify with main's copy of risk-classify.py before the App token is created")
+    if any("risk-classify" in str(s.get("run", "")) for s in (pr.get("steps") or [])):
+        errs.append("A13 the ordinary promote job must never accept a classification in place of the founder's approval")
+    if set(jobs) != {"preview", "approval", "promote", "promote-atlas", "promote-routine"}:
+        errs.append("A10 Release to production must have exactly the jobs preview, approval, promote, promote-atlas and promote-routine")
     # A12 the freshness canceller: actions: write in exactly one non-releasing job, which only cancels
     rf = workflows.get("release-freshness.yml")
     if rf is not None:
         sj = (rf.get("jobs") or {}).get("stale") or {}
         runs = [str(x.get("run", "")) for x in (sj.get("steps") or []) if x.get("run")]
-        if (sj.get("permissions") or {}).get("actions") != "write" or runs != ["bash atlas-tools/release/refresh-stale-candidates.sh --cancel"] \
+        if (sj.get("permissions") or {}).get("actions") != "write" or runs not in A12_STALE_RUNS \
                 or "secrets." in json.dumps(sj) or sj.get("environment") or any(x.get("id") == "app" for x in (sj.get("steps") or [])):
-            errs.append("A12 release-freshness.yml/stale must only run refresh-stale-candidates.sh --cancel, with actions: write and no secret or App token")
+            errs.append("A12 release-freshness.yml/stale must only run refresh-stale-candidates.sh --cancel (and, freshness v2, --after-promote \"$RUN_ID\"), with actions: write and no secret or App token")
         for jn, jj in (rf.get("jobs") or {}).items():
             if jn != "stale" and (jj.get("permissions") or {}).get("actions") == "write":
                 errs.append("A12 release-freshness.yml/%s must not hold actions: write" % jn)
@@ -199,6 +222,13 @@ def check(workflows, texts, tools):
         if "RELEASE_APP_KEY" in t and os.path.basename(path) not in allowed:
             errs.append("A8 %s references the release App key" % os.path.relpath(path, ROOT))
     return errs
+
+
+# A12: the stale job's exact commands. Freshness v2 (founder approval 29 Nov 2026) adds the second step, which also only
+# reads runs and lists a stale candidate: no secret, no App token, no push.
+A12_STALE_RUNS = (["bash atlas-tools/release/refresh-stale-candidates.sh --cancel"],
+                  ["bash atlas-tools/release/refresh-stale-candidates.sh --cancel",
+                   'bash atlas-tools/release/refresh-stale-candidates.sh --after-promote "$RUN_ID"'])
 
 
 def gather():
@@ -249,11 +279,17 @@ def self_test():
     case("a publisher made to wait for website approval", lambda w,t,tl: w["plotnua-garden-publish.yml"]["jobs"]["promote"].__setitem__("environment", "website-production"), "A9")
     case("Atlas exception widened to any branch", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-atlas"].__setitem__("if", w["release-promote.yml"]["jobs"]["promote-atlas"]["if"].replace("'release/auto/atlas-stats-'", "'release/auto/'")), "A10")
     case("Atlas exception no longer requires the App", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-atlas"].__setitem__("if", w["release-promote.yml"]["jobs"]["promote-atlas"]["if"].replace("github.event.workflow_run.actor.login == 'plotnua-release[bot]'", "true")), "A10")
+    case("routine release no longer requires a routine classification", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-routine"].__setitem__("if", w["release-promote.yml"]["jobs"]["promote-routine"]["if"].replace("needs.preview.outputs.routine == 'true'", "true")), "A13")
+    case("routine release runs with always()", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-routine"].__setitem__("if", "always() && " + w["release-promote.yml"]["jobs"]["promote-routine"]["if"]), "A13")
+    case("routine re-classification dropped", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-routine"].__setitem__("steps", [s for s in w["release-promote.yml"]["jobs"]["promote-routine"]["steps"] if "risk-classify" not in str(s.get("run",""))]), "A13")
+    case("routine job checks out the candidate's own tooling", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-routine"]["steps"][0]["with"].__setitem__("ref", "${{ github.event.workflow_run.head_sha }}"), "A13")
     case("Atlas re-check dropped", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-atlas"].__setitem__("steps", [s for s in w["release-promote.yml"]["jobs"]["promote-atlas"]["steps"] if "verify-atlas" not in str(s.get("run",""))]), "A10")
     case("Atlas job made to run always()", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote-atlas"].__setitem__("if", "always() && " + w["release-promote.yml"]["jobs"]["promote-atlas"]["if"]), "A10")
     case("a third unapproved release job added", lambda w,t,tl: w["release-promote.yml"]["jobs"].__setitem__("promote-fast", {"runs-on": "ubuntu-latest", "steps": []}), "A10")
     case("freshness canceller given the App key", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"].append({"id": "app", "uses": PIN}), "A12")
     case("freshness canceller runs more than the cancel", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"].append({"run": "gh workflow run x"}), "A12")
+    case("freshness canceller runs the refresher (v2 allows only --cancel and --after-promote)", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"][-1].__setitem__("run", "bash atlas-tools/release/refresh-stale-candidates.sh --refresh x"), "A12")
+    case("freshness canceller after-promote step given a secret", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["stale"]["steps"][-1].setdefault("env", {}).__setitem__("T", "${{ secrets.RELEASE_APP_KEY }}"), "A12")
     case("freshness refresh given actions: write", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["refresh"]["permissions"].__setitem__("actions", "write"), "A4")
     case("freshness refresh without the release-automation environment", lambda w,t,tl: w["release-freshness.yml"]["jobs"]["refresh"].__setitem__("environment", "x"), "A1")
     case("refresh script pushes main", lambda w,t,tl: tl.__setitem__(os.path.join(REL, "refresh-stale-candidates.sh"), tl[os.path.join(REL, "refresh-stale-candidates.sh")] + "\ngit push origin HEAD:refs/heads/main\n"), "A12")

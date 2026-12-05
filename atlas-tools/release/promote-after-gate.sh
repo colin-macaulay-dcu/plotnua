@@ -16,7 +16,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 POLL="${GATE_POLL:-15}"; TRIES="${GATE_TRIES:-120}"
 status() {
   if [ -n "${GATE_STATUS_CMD:-}" ]; then $GATE_STATUS_CMD "$1" "$2"; return; fi
-  gh run list -R "${GITHUB_REPOSITORY:?}" -w image-rights-gate.yml --branch "$1" -L 5 --json headSha,status,conclusion \
+  # GitHub's branch AND commit server-side filters can return no workflow runs even when the workflow's unfiltered list
+  # already contains the exact green run (observed on automatic release branches on 2 Dec 2026). Fetch the recent Image
+  # rights runs without either unreliable filter, then make the immutable commit SHA the authority locally.
+  gh run list -R "${GITHUB_REPOSITORY:?}" -w image-rights-gate.yml -L 30 --json headSha,status,conclusion \
     -q "[.[] | select(.headSha == \"$2\")] | if any(.status == \"completed\" and .conclusion == \"success\") then \"completed\tsuccess\" elif any(.status != \"completed\") or length == 0 then \"waiting\t\" else \"completed\t\" + (map(.conclusion) | join(\",\")) end" 2>/dev/null || true
 }
 wait_gate() {   # <sha> <branch>

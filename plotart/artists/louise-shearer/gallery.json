@@ -61,10 +61,25 @@
    "dhash": "9f8fa72b3b3565fc",
    "source_sha256": "40da07b682a1193acbd159ada47f0177a09202e1ec8700b86c65fc5c0f050771",
    "stem": "be-here-now-2"
+  },
+  {
+   "dhash": "0088402333e3cdce",
+   "source_sha256": "31126d309ad083438981f6d397feed31edd49a914c734b215ab12249cae02394",
+   "stem": "the-place-that-dreamed-us-1"
+  },
+  {
+   "dhash": "c6c0cf799bcb79e1",
+   "source_sha256": "e757de7366ce472d981745504c267c70abd1d13a8e0ea649e23a023cf49a18ef",
+   "stem": "the-place-that-dreamed-us-2"
+  },
+  {
+   "dhash": "6cf090e1718181c2",
+   "source_sha256": "38de20b9522f6ec1b28075d087d4f86a279db871281a81e90594e6b7c60fbc6d",
+   "stem": "who-decides-what-s-real-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-22T19:17:31.934Z",
+  "approved_at": "2026-12-05T11:47:00.642Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-22T19:14:55.566Z",
   "licence_accepted_at": "2026-11-22T18:55:23.941Z",
@@ -72,7 +87,7 @@
   "permission_ref": "PA-PERM-aoek4ojec3r",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -270,6 +285,146 @@
    "slug": "be-here-now",
    "title": "Be Here Now",
    "w_cm": 120,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 6,
+   "description": null,
+   "h_cm": 120,
+   "id": "wlc0lltnxy8",
+   "images": [
+    {
+     "alt": "Abstract Landscape",
+     "aspect": 0.80361,
+     "derivatives": [
+      {
+       "file": "the-place-that-dreamed-us-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        482,
+        600
+       ]
+      },
+      {
+       "file": "the-place-that-dreamed-us-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        964,
+        1200
+       ]
+      },
+      {
+       "file": "the-place-that-dreamed-us-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1607,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2001,
+      2490
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "View on wall",
+     "aspect": 0.70016,
+     "derivatives": [
+      {
+       "file": "the-place-that-dreamed-us-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        420,
+        600
+       ]
+      },
+      {
+       "file": "the-place-that-dreamed-us-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1400,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2578,
+      3682
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and oil on canvas",
+   "price_eur": 3100,
+   "price_on_request": false,
+   "slug": "the-place-that-dreamed-us",
+   "title": "The Place that Dreamed Us",
+   "w_cm": 100,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 75,
+   "description": null,
+   "h_cm": 75,
+   "id": "wonm3ecthok",
+   "images": [
+    {
+     "alt": "Abstract Landscape",
+     "aspect": 0.99469,
+     "derivatives": [
+      {
+       "file": "who-decides-what-s-real-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        597,
+        600
+       ]
+      },
+      {
+       "file": "who-decides-what-s-real-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1194,
+        1200
+       ]
+      },
+      {
+       "file": "who-decides-what-s-real-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1989,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2059,
+      2070
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and oil on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "who-decides-what-s-real",
+   "title": "Who Decides What’s Real?",
+   "w_cm": 5,
    "year": 2026
   }
  ]

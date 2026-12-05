@@ -85,7 +85,10 @@ HEALTH_CMD=true bash "$P" "$S" feature/x >/dev/null 2>&1; rc=$?
 ok "only release/auto/* branches can be promoted" '[ $rc = 1 ]'
 ok "promote.sh never forces a push" '! grep -qE "push[^#]*(-f|--force)" "$P"'
 # 4 promote-after-gate.sh (fix 5 Nov 2026): releases started inside a workflow, and automatic rollbacks, reach main
+# The exact-commit assertion below protects slash-containing automatic release branches from silent gate lookup misses.
 PA="$(dirname "$P")/promote-after-gate.sh"
+ok "after-gate: GitHub fetches recent gate runs without unreliable branch/commit filters, then exact-matches the SHA locally" \
+  '! grep -Fq -- '\''--commit "$2"'\'' "$PA" && ! grep -Fq -- '\''--branch "$1"'\'' "$PA" && grep -Fq -- '\''-w image-rights-gate.yml -L 30'\'' "$PA" && grep -Fq '\''select(.headSha'\'' "$PA"'
 printf '#!/bin/bash\nif grep -qx "$2" "%s/checks-passed"; then printf "completed\\tsuccess\\n"; elif grep -qx "$2" "%s/gate-failed" 2>/dev/null; then printf "completed\\tfailure\\n"; else printf "in_progress\\t\\n"; fi\n' "$T" "$T" > "$T/gstatus"; chmod +x "$T/gstatus"
 export GATE_STATUS_CMD="$T/gstatus" GATE_POLL=0 GATE_TRIES=3
 git fetch -q origin; git checkout -q -B tmp origin/main
@@ -171,4 +174,7 @@ ok "stage 2: promote.sh pushes main only through the atomic App push (no other p
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately
 echo; bash "$(dirname "$P")/prove-atlas-refresh.sh" 2>/dev/null; rc=$?; ok "routine Atlas refresh exception proof passes (prove-atlas-refresh.sh)" '[ $rc = 0 ]'
 echo; bash "$(dirname "$P")/prove-founder-approval.sh" 2>/dev/null; rc=$?; ok "founder approval checkpoint proof passes (prove-founder-approval.sh)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/prove-risk-classify.py" 2>/dev/null; rc=$?; ok "automated release governance classifier proof passes (prove-risk-classify.py)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/prove-governance-workflows.py" 2>/dev/null; rc=$?; ok "governance workflow wiring proof passes (prove-governance-workflows.py)" '[ $rc = 0 ]'
+echo; python3 "$(dirname "$P")/studio/prove-cf-token-scope.py" 2>/dev/null; rc=$?; ok "Cloudflare deploy credential scope check proof passes (studio/prove-cf-token-scope.py)" '[ $rc = 0 ]'
 echo; echo "RELEASE PROMOTE PROOF · $([ $fails = 0 ] && echo OK || echo FAIL) · $fails failed"; rm -rf "$T"; exit $fails

@@ -481,7 +481,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
     const tabs = await fp.$$eval('.st-tabs a', as => as.map(a => [a.textContent, a.getAttribute('aria-current')]));
     txt = await fp.textContent('#basket-readiness');
     check('U5a Review desk "Basket readiness" tab: every Review desk tab kept, this one current; the same readiness table with online purchase per artist; one dashboard (no second copy)',
-      tabs.length === 12 && tabs[0][0] === 'Review desk' && tabs[11][0] === 'Basket readiness' && tabs[11][1] === 'page' && tabs.filter(t => t[1]).length === 1
+      tabs.length === 13 && tabs[0][0] === 'Review desk' && tabs[11][0] === 'Basket readiness' && tabs[11][1] === 'page' && tabs[12][0] === 'Compliance' && tabs.filter(t => t[1]).length === 1
       && /Fia Founding \(Founding\)/.test(txt) && /Online purchase/.test(txt) && /of \d+ available artworks can be bought online/.test(txt) && (await fp.$$('#basket-readiness')).length === 1
       && /Open the Payment pilot page/.test(await fp.textContent('#app')), { tabs, txt: txt.slice(0, 600) });
     if (UISHOT) { await fp.screenshot({ path: `${UISHOT}/review-desk-basket-tab.png`, fullPage: true }); await fp.setViewportSize({ width: 390, height: 844 }); await fp.screenshot({ path: `${UISHOT}/review-desk-basket-tab-phone.png`, fullPage: true }); await fp.setViewportSize({ width: 1280, height: 900 }); }
@@ -502,7 +502,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
       fit.every(f => f.inside && !f.scroll && !f.page && f.font === '14px') && fit.find(f => f.w === 768).rows >= 2 && ph.wrap === 'nowrap' && ph.scroll && !ph.page && st === '13.5px', { fit, ph, st });
     await fp.setViewportSize({ width: 1280, height: 900 });
     const dk = await fp.goto(S.url + '/admin', { waitUntil: 'load' }).then(() => fp.$$eval('.st-tabs a', as => as.map(a => [a.textContent, a.getAttribute('href')])));
-    check('U5b the Review desk itself shows the Basket readiness tab, after Opportunities', dk.length === 12 && dk[10][0] === 'Opportunities' && dk[11][0] === 'Basket readiness' && dk[11][1] === '/admin/baskets', dk);
+    check('U5b the Review desk itself shows the Basket readiness tab, after Opportunities (then Compliance, migration 0038)', dk.length === 13 && dk[10][0] === 'Opportunities' && dk[11][0] === 'Basket readiness' && dk[11][1] === '/admin/baskets' && dk[12][0] === 'Compliance' && dk[12][1] === '/admin/compliance', dk);
     await fc.close();
     // buyer: a discreet, collapsed "Seller and returns information" per artist, desktop and phone
     // every earlier work has been sold by now: three fresh synthetic works (one Gallery, two Founding), published, with offers
@@ -931,6 +931,38 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
     const src = readFileSync(HERE + 'src/basket.js', 'utf8');
     check('DS27 live checkout honours a review recorded on the production database (as the Studio records it) and ignores one recorded elsewhere',
       !before.approved && after.approved && /'founder:' \+ founder, now\(\), env\.ENVIRONMENT === 'production' \? 1 : 0\)/.test(src), { before, after });
+  }
+  /* ---------------------------------------------------------------- AML gate on the live basket path (migration 0038) */
+  console.log('— AML gate: EUR 10,000 with delivery and linked purchases, through the public checkout Worker');
+  {
+    const setPrice = async (id, eur) => { await db.prepare('UPDATE artworks SET price_eur = ? WHERE id = ?').bind(eur, id).run();
+      const w = await one('SELECT artist_id FROM artworks WHERE id = ?', id), v = await one('SELECT version, snapshot FROM versions WHERE artist_id = ? ORDER BY version DESC LIMIT 1', w.artist_id), snap = JSON.parse(v.snapshot);
+      for (const x of snap.works) if (x.id === id) { x.price_eur = eur; x.price_on_request = 0; }
+      await db.prepare('UPDATE versions SET snapshot = ? WHERE artist_id = ? AND version = ?').bind(JSON.stringify(snap), w.artist_id, v.version).run(); };
+    const ready = async (id, eur, deliveryCents) => { await fresh('wagal1', id); await setPrice(id, eur);
+      const pr = await call('PUT', `/api/checkout/basket/offers/${id}`, GAL, { confirm: true, delivery_cents: deliveryCents, delivery: { ...DELIVERY, covered_value_cents: eur * 100 } }); if (pr.s !== 200) console.log('DEBUGPUT', id, pr.s, JSON.stringify(pr.j).slice(0, 300)); await approveOffers([id]); };
+    const AB = (k, extra = {}) => ({ name: `Aml Buyer ${k}`, email: `aml${k}@example.test`, address_line1: `${k} Test Road`, address_line2: '', town: 'Ennis', county: 'Clare', eircode: `V95 ${String(k).padStart(2, '0')}${String(k).padStart(2, '0')}`, phone: `+353 65 555 0${100 + k}`, island: 'no', ...extra });
+    const tryOpen = (ids, who) => pub('POST', '/basket/checkout', { json: { artworks: ids, accept_terms: 'PA-BBT-TEST-01', ...who } });
+    await ready('waml1', 9800, 30000); await ready('waml2', 9999, 0); await ready('waml3', 6000, 0); await ready('waml4', 6000, 0); await ready('waml5', 500, 0);
+    let calls = M.calls.length;
+    r = await tryOpen(['waml1'], AB(1));
+    const ac1 = await one("SELECT * FROM aml_cases WHERE buyer_email = 'aml1@example.test'");
+    check('AB1 EUR 9,800 + EUR 300 delivery through the public basket: held with the approved message, no Stripe call, no basket, a case on the desk',
+      r.s === 409 && r.j.error === 'For purchases of this value, PlotArt is required to complete additional verification checks under Irish anti-money laundering legislation. We will contact you to assist with the next steps.'
+      && M.calls.length === calls && !(await one("SELECT * FROM checkout_baskets WHERE buyer_email = 'aml1@example.test'")) && ac1 && ac1.aggregate_cents === 1_010_000, { r: r.j, ac1 });
+    r = await tryOpen(['waml2'], AB(2));
+    check('AB2 EUR 9,999 with no delivery opens the basket as before (ordinary checkout unaffected)', r.s === 200 && !!r.j.url, r.j);
+    r = await tryOpen(['waml3'], AB(3));
+    const okFirst = r.s === 200;
+    r = await tryOpen(['waml4'], AB(30, { eircode: 'V95 0303' }));
+    check('AB3 two EUR 6,000 purchases by different emails at the same Eircode: the first opens, the second is held as linked', okFirst && r.s === 409 && /anti-money laundering/.test(r.j.error)
+      && (await one("SELECT trigger FROM aml_cases WHERE buyer_email = 'aml30@example.test'")).trigger === 'linked', r.j);
+    r = await pub('POST', '/basket/checkout', { json: { artworks: ['waml1'], accept_terms: 'PA-BBT-TEST-01', ...AB(4), expected_total_cents: 500000, total_cents: 500000, price_cents: 1 } });
+    check('AB4 a manipulated browser total cannot bypass the gate (the server prices the basket)', r.s === 409 && /anti-money laundering|price in your basket has changed/.test(r.j.error) && !(await one("SELECT * FROM checkout_baskets WHERE buyer_email = 'aml4@example.test'")), r.j);
+    await db.prepare('ALTER TABLE aml_ledger RENAME TO aml_ledger_off').run();
+    r = await tryOpen(['waml5'], AB(5));
+    await db.prepare('ALTER TABLE aml_ledger_off RENAME TO aml_ledger').run();
+    check('AB5 if the compliance service is unavailable, online purchase fails safely (503) rather than skipping the check', r.s === 503 && !(await one("SELECT * FROM checkout_baskets WHERE buyer_email = 'aml5@example.test'")), r);
   }
   if (SHOTS) {   // review screenshots (BASKET_SCREENSHOTS=dir): the buyer basket with the Ireland-only notice, and the founder's review section
     await fresh('wagal1', 'wds4'); await call('PUT', '/api/checkout/basket/offers/wds4', GAL, { confirm: true, delivery_cents: 4500, delivery: DELIVERY }); await approveOffers(['wds4']);

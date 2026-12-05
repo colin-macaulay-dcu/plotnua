@@ -35,6 +35,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # the authorised plotart.ie releases are rebuilt from their exact commits
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -59,14 +61,23 @@ jobs:
           run-id: ${{ inputs.baseline_run_id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/base
+      - name: Find and rebuild the authorised plotart.ie releases (read-only; proves the rules first)
+        if: inputs.mode == 'compare' || inputs.mode == 'a4'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 atlas-tools/release/prove-cutover-classify.py
+          mkdir -p "$RUNNER_TEMP/plotart-releases"
+          python3 atlas-tools/release/authorised-releases.py . "$RUNNER_TEMP/plotart-releases" > "$RUNNER_TEMP/plotart-releases.json"
+          python3 -c "import json,sys; [print('authorised plotart.ie release', r['commit'][:12], 'run', r['run_id'], 'authority', r['authority']) for r in json.load(open(sys.argv[1]))]" "$RUNNER_TEMP/plotart-releases.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Compare with the baseline (a4 adds the absolute A4 assertions)
         if: inputs.mode == 'compare' || inputs.mode == 'a4'
         run: |
           set -o pipefail
           [[ "${{ inputs.baseline_run_id }}" =~ ^[0-9]+$ ]] || { echo "give the baseline run ID"; exit 1; }
           python3 atlas-tools/release/cutover-check.py "${{ inputs.mode }}" --dist "$RUNNER_TEMP/dist" --baseline "$RUNNER_TEMP/base/cutover-baseline.json" \
-            --out "$RUNNER_TEMP/cutover-after.json" | tee "$RUNNER_TEMP/log.txt"
-          grep -E "CHANGED|FAIL|note|delegation|CUTOVER CHECK|A4" "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY" || true
+            --out "$RUNNER_TEMP/cutover-after.json" --plotart-releases "$RUNNER_TEMP/plotart-releases.json" | tee "$RUNNER_TEMP/log.txt"
+          grep -E "CHANGED|FAIL|note|explained [^W]|delegation|CUTOVER CHECK|A4" "$RUNNER_TEMP/log.txt" >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always() && (inputs.mode == 'compare' || inputs.mode == 'a4')
         with:

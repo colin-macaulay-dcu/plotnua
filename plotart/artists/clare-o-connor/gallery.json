@@ -54,6 +54,36 @@
    "stem": "navigating-the-labyrinth-series-1"
   },
   {
+   "dhash": "5b8c44542e6d6e6b",
+   "source_sha256": "0d001073d8c1cbc5f01205681d411cd947e88ec1ac5410bc05dba859d7a68064",
+   "stem": "navigating-the-labyrinth-no-2-1"
+  },
+  {
+   "dhash": "daccc4b49cace6a2",
+   "source_sha256": "85b725db5c8249d390928802dd4ee889bd75e28b75719925e08cb29979d9532a",
+   "stem": "navigating-the-labyrinth-no-2-2"
+  },
+  {
+   "dhash": "3125850744c3c389",
+   "source_sha256": "b4dba5ccd7be6852a1c93e7cbcc28cb28a7e2d58f45f5efd66f5b2f161abe21f",
+   "stem": "navigating-the-labyrinth-no-3-1"
+  },
+  {
+   "dhash": "33258d0547c2c28b",
+   "source_sha256": "7110a2bb6f33b473e2cf81fa1d66ed4ce6984f3950938e763cd1a14a5356bf34",
+   "stem": "navigating-the-labyrinth-no-3-2"
+  },
+  {
+   "dhash": "646271787cccd8d8",
+   "source_sha256": "502e6ae816adda80e5f2478654d301af082cfd80bbc7ff46bae04b9c5555efbd",
+   "stem": "navigating-the-labyrinth-no-4-1"
+  },
+  {
+   "dhash": "606072b8fcc8d8f8",
+   "source_sha256": "922df2393ee5e8455e6a40fb5f45006efd2d1eaff9a116c2b9c15d6f4015a48c",
+   "stem": "navigating-the-labyrinth-no-4-2"
+  },
+  {
    "dhash": "c316163e5c765612",
    "source_sha256": "cb74a9a817347651df9ecb9a9776f3aa076ca7b7e1f39158cd54a42ffa7e7eae",
    "stem": "energetic-labyrinths-no-17-1"
@@ -115,7 +145,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-20T13:41:06.764Z",
+  "approved_at": "2026-12-01T13:44:20.472Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T07:42:21.882Z",
   "licence_accepted_at": "2026-11-18T20:15:34.624Z",
@@ -123,7 +153,7 @@
   "permission_ref": "PA-PERM-ane34unrj3c",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v17"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -238,6 +268,258 @@
    "title": "Navigating the Labyrinth Series",
    "w_cm": 120,
    "year": 2013
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 174,
+   "id": "wzw9r1f7jsc",
+   "images": [
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripe",
+     "aspect": 0.82728,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        496,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        993,
+        1200
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1655,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2232,
+      2698
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripe",
+     "aspect": 0.86276,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-2-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        518,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-2-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1726,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2609,
+      3024
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic & Varnish on Canvas Framed",
+   "medium": "Acrylic, collage & varnish on Canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "navigating-the-labyrinth-no-2",
+   "title": "Navigating the Labyrinth No. 2",
+   "w_cm": 145,
+   "year": 2016
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 174,
+   "id": "wsvfjw9lbga",
+   "images": [
+    {
+     "alt": "Multi coloured Abstract painting with coloured stripes and triangles and splodges and drips of paint",
+     "aspect": 0.81863,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-3-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        491,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-3-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        982,
+        1200
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-3-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1637,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2347,
+      2867
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed Multi coloured Abstract painting with coloured stripes and triangles and splodges and drips of paint",
+     "aspect": 0.8621,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-3-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        517,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-3-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1724,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2607,
+      3024
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic & Varnish on Canvas Framed",
+   "medium": "Acrylic, collage & varnish on Canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "navigating-the-labyrinth-no-3",
+   "title": "Navigating The Labyrinth No. 3",
+   "w_cm": 145,
+   "year": 2016
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 174,
+   "id": "wzs1ycu6x69",
+   "images": [
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripes and collages",
+     "aspect": 0.81521,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-4-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        489,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-4-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        978,
+        1200
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-4-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1630,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2241,
+      2749
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Multi coloured Abstract painting with coloured and black and white stripes and collages",
+     "aspect": 0.88062,
+     "derivatives": [
+      {
+       "file": "navigating-the-labyrinth-no-4-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        528,
+        600
+       ]
+      },
+      {
+       "file": "navigating-the-labyrinth-no-4-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1761,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2663,
+      3024
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic & Varnish on Canvas Framed",
+   "medium": "Acrylic, collage & varnish on Canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "navigating-the-labyrinth-no-4",
+   "title": "Navigating The Labyrinth No 4",
+   "w_cm": 145,
+   "year": 2016
   },
   {
    "ai_founder_decision": null,

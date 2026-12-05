@@ -1,0 +1,48 @@
+{
+  "what_this_is": "Exact historical decisions for Worker deployment audit issue #148, approved by the founder on 4 Dec 2026. These entries do not authorise any future deployment and may be changed only by a reviewed commit.",
+  "plotnua_public_worker_cutover": "2026-11-30T23:09:00Z",
+  "pre_cutover_test_runs": [
+    45990734111,
+    45999691613,
+    46001487388,
+    46003923865,
+    46035459737,
+    46151835077,
+    46176334389
+  ],
+  "pre_cutover_test_rule": "Before the recorded cutover only: plotnua-site, source wrangler, exact message test <sha12> matching the named workflow_dispatch run on main, inside that run's successful site job, with every deployed version id present in that job's log.",
+  "accepted_coverage_gaps": [
+    {
+      "worker": "plotart-site",
+      "from": "2026-11-23T22:28:00Z",
+      "to": "2026-11-27T00:09:00Z",
+      "decision": "Accepted as an irreducible pre-cutover historical limitation. No versions or production runs were found; a rollback inside the interval would leave no record. Coverage must remain reported as PARTIAL."
+    },
+    {
+      "worker": "plotnua-site",
+      "from": "2026-11-23T22:28:00Z",
+      "to": "2026-11-27T11:29:00Z",
+      "decision": "Accepted as an irreducible pre-cutover historical limitation. No versions or production runs were found; a rollback inside the interval would leave no record. Coverage must remain reported as PARTIAL."
+    }
+  ],
+  "acknowledged_manual_deployments": [
+    {
+      "worker": "plotart-studio",
+      "version_ids": [
+        "c4b09aeb-8fc0-4f1f-b540-f4c264fc1626"
+      ],
+      "time": "2026-12-01T07:26:36Z",
+      "change": "Not identified by Cloudflare; left unconfirmed",
+      "reason": "Manual Studio work by the founder on 1 Dec 2026 at about 07:26 Irish time (UTC), during the A4/A5 cutover morning; confirmed by the founder on 5 Dec 2026 (register Q2d). Cloudflare labels the deployment 'Manually deployed, Wrangler'. Superseded at about 07:41 UTC by the governed Studio deploy run 46599226935. Reported by audit run 47519229755 (ops alert #153)."
+    },
+    {
+      "worker": "plotart-studio",
+      "version_ids": [
+        "570dba1b-a766-42ee-92a0-9c81d9195523"
+      ],
+      "time": "2026-12-01T07:26:40Z",
+      "change": "Not identified by Cloudflare; left unconfirmed",
+      "reason": "Manual Studio work by the founder on 1 Dec 2026 at about 07:26 Irish time (UTC), during the A4/A5 cutover morning; confirmed by the founder on 5 Dec 2026 (register Q2d). Cloudflare labels the deployment 'Manually deployed, Wrangler'. Superseded at about 07:41 UTC by the governed Studio deploy run 46599226935. Reported by audit run 47519229755 (ops alert #153)."
+    }
+  ]
+}

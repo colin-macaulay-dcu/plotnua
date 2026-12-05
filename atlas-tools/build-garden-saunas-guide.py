@@ -333,7 +333,17 @@ def prove(ev, page, files):
     mut("S5 an invented price", f_page=lambda p: p.replace("</main>", "<p>from €999</p></main>"))
     mut("S6 a supplier image", f_page=lambda p: p.replace("</main>", '<img src="https://x.ie/a.jpg" alt=""></main>'))
     mut("S7 stale evidence", f_ev=lambda e: e.update(captured="2026-09-01"))
-    mut("S7 a time-limited price without its later price", f_ev=lambda e: [p["price"].update(schedule=p["price"]["schedule"][:1]) for m in e["makers"] for p in m["products"] if p["price"].get("schedule")])
+    def _cut_schedule(e):
+        """S7: a time-limited price without its later price. Works whether or not the evidence currently holds a dated
+        schedule (since 1 Dec 2026 none does: the ISC introductory prices ended and are pending confirmation)."""
+        sched = [p for m in e["makers"] for p in m["products"] if p["price"].get("schedule")]
+        if sched:
+            for p in sched:
+                p["price"].update(schedule=p["price"]["schedule"][:1])
+        else:
+            p = e["makers"][0]["products"][0]
+            p["price"].update(schedule=[{"price": "€1", "until": "2026-11-29", "label": "introductory price"}])
+    mut("S7 a time-limited price without its later price", f_ev=_cut_schedule)
     mut("S4 a maker without a visible summary", f_ev=lambda e: e["makers"][0].pop("summary"))
     mut("S8 disclosure removed", f_page=lambda p: p.replace(DISCLOSURE, "PlotNua is independent"))
     mut("S8 agreed-not-live disclosure removed",

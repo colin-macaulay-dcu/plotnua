@@ -15,6 +15,11 @@ Artworks. Nothing is written or invented here; anything missing is simply left o
 What can be shown comes ONLY from the published galleries (plotart/artists/*/gallery.json):
   - opening row: the founder's chosen work must be shown AND available in the approved, published gallery, with a main
     photograph; otherwise the place is LEFT EMPTY (no substitution; the Studio names the vacancy to the founder);
+    (1 Dec 2026) places 4+ only: for an artist with NO available work, a display-only work (sold or not for sale) may be
+    chosen, and the first one is used automatically. Cards never show price or availability.
+    (1 Dec 2026, 22:37) DELIBERATE founder curation: an item marked "display": true names a display-only work the founder
+    chose on purpose; it is shown in any place, the opening row included, while it stays published for display. The page
+    records these choices in a pa-display list. Automatic selection is unchanged (available work first).
   - places 4+: the founder's chosen work when it is eligible in the same way, otherwise the artist's first eligible work
     (their own order); with no eligible work the card shows the artist without an artwork image (never a broken one);
   - a published artist the arrangement does not name is added at the end, in the order galleries were first approved
@@ -22,7 +27,7 @@ What can be shown comes ONLY from the published galleries (plotart/artists/*/gal
 Images are the artist's own published derivatives, never cropped (CSS: contain, natural proportions), with their alt text.
 
 The arrangement the publishing pipeline receives (gallery addresses and artwork ids only) is
-  {"opening": [{"artist", "work"}...<=3], "rest": [{"artist", "work" or null}...], "held": [gallery address...]}
+  {"opening": [{"artist", "work", "display"?}...<=3], "rest": [{"artist", "work" or null, "display"?}...], "held": [gallery address...]}
 and the page records it (data-pa-opening / data-pa-curated, and a held list), so it can be read back and re-rendered
 exactly (arrangement_in), which is how the guards prove the page is what the published galleries render.
 """
@@ -37,6 +42,15 @@ REGION = re.compile(re.escape(FEAT_BEGIN) + r".*?" + re.escape(FEAT_END), re.S)
 OPEN_ITEM = re.compile(r'data-pa-opening="([a-z0-9-]+):([a-z0-9]+)"')
 CUR_ITEM = re.compile(r'data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)"')
 HELD = re.compile(r"<!-- pa-held:([a-z0-9,-]*) -->")
+# Gallery membership is authoritative (founder approval 29 Nov 2026): the page shows ONLY the gallery's live members in PlotArt
+# Studio, as last verified by the publisher (GET /api/pipeline/galleries), recorded on the page. There is no catch-all: a
+# published artist who is not a recorded member is never shown, never appended, never in the opening row. A page without the
+# record is the earlier, unverified page; the publisher never writes one, and refuses to publish an artist whose membership it
+# cannot verify (see plotart-gallery-publish.py).
+MEMBERS = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
+OUTSIDE = re.compile(r"<!-- pa-outside:([a-z0-9,-]*) -->")
+# the founder's DELIBERATE display-only choices (1 Dec 2026, 22:37): "address:work" pairs, written only when there are any
+CHOSEN_DISPLAY = re.compile(r"<!-- pa-display:([a-z0-9,:-]*) -->")     # published artists verified as NOT members at the same time
 PAGE = "gallery/index.html"           # under plotart/
 BASE = "../"                         # from plotart/gallery/ to plotart/
 OPEN_MAX = 3
@@ -91,32 +105,63 @@ def _eligible(pkg, w):
             and w.get("availability") == "available" and _main(w) is not None)
 
 
+DISPLAY = ("sold", "not_for_sale")   # display-only (founder, 1 Dec 2026): approved for public display, not for sale
+
+
+def _display(pkg, w):
+    """A display-only work may represent its artist: shown in the approved, published gallery with a main photograph,
+    and sold or not for sale. Gallery cards never show price or availability, so nothing here offers it for sale."""
+    return (pkg.get("publication", {}).get("state") == "approved" and w in P.shown(pkg)
+            and w.get("availability") in DISPLAY and _main(w) is not None)
+
+
 def check_arrangement(arr):
     """The arrangement from PlotArt Studio (or read back from the page), checked: public identifiers only, each artist
     once, at most three opening places. An arrangement already checked is returned as it is."""
     if isinstance(arr, dict) and arr.get("_checked"):
         return arr
-    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held"}:
+    if not isinstance(arr, dict) or set(arr) - {"opening", "rest", "held", "members", "outside"}:
         raise ValueError("the gallery arrangement carries an unexpected field")
-    op, rest, held = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or []
-    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list):
+    op, rest, held, mem = arr.get("opening") or [], arr.get("rest") or [], arr.get("held") or [], arr.get("members")
+    if not isinstance(op, list) or len(op) > OPEN_MAX or not isinstance(rest, list) or not isinstance(held, list) or not (mem is None or isinstance(mem, list)):
         raise ValueError("the gallery arrangement is malformed")
-    out = {"opening": [], "rest": [], "held": []}
+    out = {"opening": [], "rest": [], "held": [], "members": None, "outside": []}
+    outside = arr.get("outside") or []
+    if mem is not None:
+        for s_ in list(mem) + list(outside):
+            if not isinstance(s_, str) or not SLUG.match(s_):
+                raise ValueError("a gallery member is not a gallery address")
+        if set(mem) & set(outside):
+            raise ValueError("an artist is recorded both as a member and as not a member")
+        out["members"], out["outside"] = sorted(set(mem)), sorted(set(outside))
+    elif outside:
+        raise ValueError("non-members recorded without the members they were verified with")
+    keep = (lambda s_: True) if out["members"] is None else (lambda s_, m=set(out["members"]): s_ in m)
+    chosen = set()     # deliberate display-only choices: {"display": true} on an item that names its work
+    for it in list(op) + list(rest):
+        if isinstance(it, dict) and "display" in it:
+            if it["display"] is not True or not isinstance(it.get("work"), str):
+                raise ValueError("a display-only choice must be true and name its artwork: %r" % (it,))
+            chosen.add((it.get("artist"), it["work"]))
     for it in op:
-        if not isinstance(it, dict) or set(it) - {"position", "artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
+        if not isinstance(it, dict) or set(it) - {"position", "artist", "work", "display"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not isinstance(it.get("work"), str) or not WORK_ID.match(it["work"]):
             raise ValueError("an opening place carries an unexpected field or value: %r" % (it,))
-        out["opening"].append((it["artist"], it["work"]))
+        if keep(it["artist"]):                  # never a non-member, whatever the arrangement says
+            out["opening"].append((it["artist"], it["work"]))
     for it in rest:
         w = it.get("work") if isinstance(it, dict) else None
-        if not isinstance(it, dict) or set(it) - {"artist", "work"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
+        if not isinstance(it, dict) or set(it) - {"artist", "work", "display"} or not isinstance(it.get("artist"), str) or not SLUG.match(it["artist"]) \
                 or not (w is None or (isinstance(w, str) and WORK_ID.match(w))):
             raise ValueError("a gallery place carries an unexpected field or value: %r" % (it,))
-        out["rest"].append((it["artist"], w))
+        if keep(it["artist"]):
+            out["rest"].append((it["artist"], w))
     for s in held:
         if not isinstance(s, str) or not SLUG.match(s):
             raise ValueError("a held opening place is not a gallery address")
-        out["held"].append(s)
+        if keep(s):
+            out["held"].append(s)
+    out["display"] = sorted(p for p in chosen if p in set(out["opening"]) | set(out["rest"]))
     names = [s for s, _ in out["opening"]] + [s for s, _ in out["rest"]]
     if len(names) != len(set(names)):
         raise ValueError("an artist appears more than once in the gallery arrangement")
@@ -124,11 +169,20 @@ def check_arrangement(arr):
     return out
 
 
-def representative(pkg, choice):
-    """(work, main image) the card shows: the chosen work when eligible, else the artist's first eligible work, else
-    (None, None)."""
+def representative(pkg, choice, deliberate=False):
+    """(work, main image) the card shows: the chosen work when eligible, else the artist's first eligible (available)
+    work. An artist with NO available work (founder, 1 Dec 2026): the chosen display-only work, else their first one.
+    Else (None, None): the artist is introduced by name only, never with an empty tile.
+    deliberate (founder curation, 1 Dec 2026, 22:37): the founder chose this display-only work on purpose, so it is shown
+    while it stays published for display, whatever else the artist has. Pages that need an available work (Art for Hire,
+    the opportunity lists) never pass it."""
+    if deliberate:
+        d = next((x for x in pkg["works"] if x.get("id") == choice and _display(pkg, x)), None)
+        if d is not None:
+            return d, _main(d)
     ws = [w for w in pkg["works"] if _eligible(pkg, w)]
-    w = next((x for x in ws if x.get("id") == choice), None) or (ws[0] if ws else None)
+    ds = [] if ws else [w for w in pkg["works"] if _display(pkg, w)]   # display-only only when nothing is available
+    w = next((x for x in ws + ds if x.get("id") == choice), None) or (ws[0] if ws else None) or (ds[0] if ds else None)
     return (w, _main(w)) if w else (None, None)
 
 
@@ -141,7 +195,7 @@ def _credit(w, im, page):
 def _text(pkg, gallery, cls=""):
     a = pkg["artist"]
     meta, words = P.meta_line(a), intro(a.get("bio"))
-    return ('<div class="pa-fa-text%s"><h3 class="pa-fa-name">%s</h3>%s%s'
+    return ('<div class="pa-fa-text%s"><h2 class="pa-fa-name">%s</h2>%s%s'
             '<p class="pa-fa-act"><a class="pa-fa-cta" href="%s" data-pa-track="gallery_card_artist">View Gallery <span aria-hidden="true">&rarr;</span>'
             '<span class="pa-vgc-sr"> of %s</span></a></p></div>') % (
         cls, E(a["display_name"]), ('<p class="pa-fa-practice">%s</p>' % E(meta)) if meta else "",
@@ -184,18 +238,20 @@ def resolve(arr, packages):
     """(opening [(pkg, work, image)], rest [(pkg, work|None, image|None, choice|None)]) as the page shows them."""
     a = check_arrangement(arr)
     by = {p["artist"]["slug"]: p for p in packages if p.get("publication", {}).get("state") == "approved"}
-    opening = []
+    opening, chosen = [], set(a.get("display") or [])
     for slug, wid in a["opening"]:
         pkg = by.get(slug)
         w = next((x for x in pkg["works"] if x.get("id") == wid), None) if pkg else None
-        if w is not None and _eligible(pkg, w):
+        if w is not None and (_eligible(pkg, w) or ((slug, wid) in chosen and _display(pkg, w))):
             opening.append((pkg, w, _main(w)))
     named = {s for s, _ in a["opening"]} | {s for s, _ in a["rest"]} | set(a["held"])
+    # members not yet placed are added at the end; with no verified record (the earlier page only) every published artist was
+    members = (lambda s_: True) if a["members"] is None else (lambda s_, m=set(a["members"]): s_ in m)
     rest = []
-    for slug, choice in a["rest"] + [(p["artist"]["slug"], None) for p in P.gallery_order(list(by.values())) if p["artist"]["slug"] not in named]:
+    for slug, choice in a["rest"] + [(p["artist"]["slug"], None) for p in P.gallery_order(list(by.values())) if p["artist"]["slug"] not in named and members(p["artist"]["slug"])]:
         pkg = by.get(slug)
         if pkg:
-            w, im = representative(pkg, choice)
+            w, im = representative(pkg, choice, (slug, choice) in chosen)
             rest.append((pkg, w, im, choice))
     return opening, rest
 
@@ -218,7 +274,10 @@ def collection(arr, packages, base=BASE):
     cards = "".join(_card(p, w, im, base, c) for p, w, im, c in rest)
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
     pkgs = [p for p in packages if p.get("publication", {}).get("state") == "approved"]
-    return "%s\n  <!-- pa-held:%s -->%s\n  %s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), ol, P.artist_index(P.gallery_order(pkgs)), P.VG_END)
+    # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
+    nm = ("\n  <!-- pa-members:%s -->\n  <!-- pa-outside:%s -->" % (",".join(a["members"]), ",".join(a["outside"]))) if a["members"] is not None else ""
+    dm = ("\n  <!-- pa-display:%s -->" % ",".join("%s:%s" % p for p in a["display"])) if a.get("display") else ""
+    return "%s\n  <!-- pa-held:%s -->%s%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, dm, ol, P.VG_END)
 
 
 def region(doc):
@@ -234,10 +293,14 @@ def arrangement_in(doc):
     if span is None:
         raise ValueError("the gallery collection region is missing or repeated")
     reg = doc[span[0]:span[1]]
-    h = HELD.search(reg)
-    return {"opening": [{"artist": s, "work": w} for s, w in OPEN_ITEM.findall(region(doc))],
-            "rest": [{"artist": s, "work": None if w == "auto" else w} for s, w in CUR_ITEM.findall(reg)],
-            "held": [x for x in (h.group(1).split(",") if h else []) if x]}
+    h, n, o, d = HELD.search(reg), MEMBERS.search(reg), OUTSIDE.search(reg), CHOSEN_DISPLAY.search(reg)
+    dc = {tuple(x.split(":", 1)) for x in (d.group(1).split(",") if d else []) if ":" in x}
+    flag = lambda s, w: {"display": True} if (s, w) in dc else {}
+    return {"opening": [{"artist": s, "work": w, **flag(s, w)} for s, w in OPEN_ITEM.findall(region(doc))],
+            "rest": [{"artist": s, "work": None if w == "auto" else w, **flag(s, w)} for s, w in CUR_ITEM.findall(reg)],
+            "held": [x for x in (h.group(1).split(",") if h else []) if x],
+            "members": [x for x in n.group(1).split(",") if x] if n else None,
+            "outside": [x for x in (o.group(1).split(",") if o else []) if x]}
 
 
 def choices_in(doc):

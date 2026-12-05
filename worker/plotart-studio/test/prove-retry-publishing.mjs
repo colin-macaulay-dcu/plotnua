@@ -190,6 +190,11 @@ console.log('— an instant update made after an approved gallery failed (Nick M
 const instantAfterFail = async (n, name) => {
   const a = await artistWithFailedV1(n, name);
   await call('POST', `/api/artworks/${a.wid}/availability`, a.email, { availability: 'sold' });
+  // Since 30 Nov 2026 such a change JOINS the failed approved v1 (one combined version for the founder, checks F1-F6).
+  // N1-N9 keep proving Retry for jobs queued the earlier way (Naomi Taitz Duffy's v7 is one), so that state is rebuilt
+  // exactly: the same v2 snapshot, queued as an instant update, with v1 still failed.
+  await db.batch([db.prepare("UPDATE publish_queue SET kind='instant', status='awaiting_founder', detail=NULL WHERE artist_id=? AND version=2").bind(a.id),
+    db.prepare("UPDATE publish_queue SET status='failed' WHERE id=?").bind(a.q)]);
   const q2 = await q1("SELECT * FROM publish_queue WHERE artist_id=? AND kind='instant' ORDER BY version DESC LIMIT 1", a.id);
   await call('POST', `/api/admin/queue/${q2.id}/publish`, FOUNDER, {});          // production: INSTANT_AUTOPUBLISH makes it ready itself
   await pipe('POST', `/api/pipeline/export/${q2.id}`);
@@ -237,6 +242,92 @@ x = await call('POST', `/api/admin/queue/${IZ.q2}/retry`, FOUNDER, {});
 check('N9 if the approved submission behind it is no longer approved, the instant retry is refused; nothing starts',
   x.s === 409 && /no longer approved/.test(x.j.error) && fresh().length === 0, JSON.stringify(x.j));
 
+console.log('— the publication lifecycle (30 Nov 2026): an automatic update never carries unpublished content');
+const FF = await artistWithFailedV1(61, 'Fay Folded');                 // approved v1 failed (or not yet published by the founder)
+await call('POST', `/api/artworks/${FF.wid}/availability`, FF.email, { availability: 'sold' });
+const fq = await qa('SELECT * FROM publish_queue WHERE artist_id=? ORDER BY version', FF.id);
+check('F1 an availability change on top of approved, unpublished content joins it: ONE combined version for the founder (reviewed, waiting), the older v1 superseded, no instant job that could only fail',
+  fq.length === 2 && fq[0].status === 'superseded' && fq[1].kind === 'reviewed' && fq[1].status === 'awaiting_founder' && fq[1].version === 2
+  && /waiting for you to publish/.test(fq[1].detail || '') && fresh().length === 0, JSON.stringify(fq));
+x = await call('POST', `/api/admin/queue/${fq[1].id}/publish`, FOUNDER, {});
+const fex = await pipe('POST', `/api/pipeline/export/${fq[1].id}`);
+check('F2 the founder publishes it (the agreement gate applies as for any reviewed publication) and it carries the approved gallery with the newer availability',
+  x.s === 200 && fex.s === 200 && fex.j.gallery.works[0].availability === 'sold' && onlyPublish(fresh()), JSON.stringify([x.j, fex.j]).slice(0, 300));
+await pipe('POST', `/api/pipeline/result/${fq[1].id}`, { status: 'published', detail: 'published' });
+// a live gallery whose newest version carries content that never went live (a job queued the earlier way, now failed)
+await db.batch([
+  db.prepare("INSERT INTO versions (artist_id, version, snapshot, source, created_at) SELECT artist_id, 3, json_set(snapshot, '$.works[0].title', 'Walk 61 (unapproved title)'), 'instant', ? FROM versions WHERE artist_id=? AND version=2").bind(T0, FF.id),
+  db.prepare("INSERT INTO publish_queue (id, artist_id, version, kind, status, detail, created_at, updated_at) VALUES ('qfoldlegacy', ?, 3, 'instant', 'failed', 'content-only boundary refused: x.html: artwork details changed; only availability, removal or order are instant', ?, ?)").bind(FF.id, T0, T0)]);
+await call('POST', `/api/artworks/${FF.wid}/availability`, FF.email, { availability: 'reserved' });
+const f4 = await q1("SELECT q.kind, q.status, v.snapshot FROM publish_queue q JOIN versions v ON v.artist_id=q.artist_id AND v.version=q.version WHERE q.artist_id=? AND q.version=4", FF.id);
+const f4s = f4 && JSON.parse(f4.snapshot);
+check('F3 on a LIVE gallery the update is built on the live version: availability travels, the never-published title does not',
+  f4 && f4.kind === 'instant' && f4s.works[0].availability === 'reserved' && f4s.works[0].title === 'Walk 61', JSON.stringify(f4).slice(0, 300));
+await call('POST', `/api/artworks/${FF.wid}/availability`, FF.email, { availability: 'available' });
+const f5 = await qa("SELECT version, status FROM publish_queue WHERE artist_id=? AND version>=4 ORDER BY version", FF.id);
+check('F4 an older automatic update still waiting is superseded by the newer one: an older version never publishes over a newer',
+  f5.length === 2 && f5[0].status === 'superseded' && f5[1].status === 'awaiting_founder', JSON.stringify(f5));
+const fa = await q1("SELECT detail FROM audit WHERE action='instant_change' AND artist_id=? ORDER BY id DESC LIMIT 1", FF.id);
+check('F5 the audit records how each automatic update was built', /"route":"from_live"/.test(fa.detail || ''), fa && fa.detail);
+const FN = await (async () => {                                      // nothing live, nothing approved: no update at all
+  const email = 'fnever@example.test';
+  const id = (await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Finn Never', email, founding: true })).j.id;
+  const wid = (await call('POST', '/api/artworks', email)).j.id;
+  await call('POST', `/api/artworks/${wid}/availability`, email, { availability: 'sold' });
+  return id;
+})();
+check('F6 a gallery that is neither live nor approved gets no automatic update (the change travels with the first submission)',
+  !(await q1('SELECT id FROM publish_queue WHERE artist_id=?', FN)) && fresh().length === 0);
+
+console.log('— publication recovery: stalled jobs and refused automatic updates');
+const old = new Date(Date.now() - 45 * 60_000).toISOString();
+const S1 = await artistWithFailedV1(71, 'Sal Stalled');               // a run published it but never reported (Naomi v6)
+await db.prepare("UPDATE publish_queue SET status='exporting', detail=NULL, updated_at=? WHERE id=?").bind(old, S1.q).run();
+const S2 = await artistWithFailedV1(72, 'Sid Stuck');                 // a run was cancelled before publishing it
+await db.prepare("UPDATE publish_queue SET status='exporting', detail=NULL, updated_at=? WHERE id=?").bind(old, S2.q).run();
+const S3 = await artistWithFailedV1(73, 'Sue Recent');                // exporting for a few minutes only: a run is still working
+await db.prepare("UPDATE publish_queue SET status='exporting', detail=NULL, updated_at=? WHERE id=?").bind(new Date().toISOString(), S3.q).run();
+let rc = await pipe('GET', '/api/pipeline/recovery');
+const ids = (rc.j.stalled || []).map(q => q.id);
+check('S1 recovery lists jobs left exporting for 30 minutes or more, with the gallery address; a job exporting for minutes is left alone',
+  rc.s === 200 && ids.includes(S1.q) && ids.includes(S2.q) && !ids.includes(S3.q) && rc.j.stalled.every(q => q.slug), JSON.stringify(rc.j).slice(0, 400));
+const noAuth = await mf.dispatchFetch(url + '/api/pipeline/recovery');
+check('S2 only the pipeline (its token) can ask', noAuth.status === 401 || noAuth.status === 403, noAuth.status);
+x = await pipe('POST', `/api/pipeline/reconcile/${S1.q}`, { live: true, detail: 'live on main abc' });
+check('S3 a stalled job that is live on the website is recorded as published (and the gallery counts as published)',
+  x.s === 200 && (await q1('SELECT status FROM publish_queue WHERE id=?', S1.q)).status === 'published' && (await q1('SELECT first_published_at FROM artists WHERE id=?', S1.id)).first_published_at);
+x = await pipe('POST', `/api/pipeline/reconcile/${S2.q}`, { live: false });
+const s2a = (await q1('SELECT status FROM publish_queue WHERE id=?', S2.q)).status;
+await db.prepare("UPDATE publish_queue SET status='exporting', updated_at=? WHERE id=?").bind(old, S2.q).run();
+await pipe('POST', `/api/pipeline/reconcile/${S2.q}`, { live: false });
+const s2b = (await q1('SELECT status FROM publish_queue WHERE id=?', S2.q)).status;
+await db.prepare("UPDATE publish_queue SET status='exporting', updated_at=? WHERE id=?").bind(old, S2.q).run();
+await pipe('POST', `/api/pipeline/reconcile/${S2.q}`, { live: false });
+const s2c = await q1('SELECT status, detail FROM publish_queue WHERE id=?', S2.q);
+check('S4 a stalled job that is not live is sent again (same approved version) at most twice, then shown to the founder as failed with the reason',
+  s2a === 'ready' && s2b === 'ready' && s2c.status === 'failed' && /Stalled: no result/.test(s2c.detail), JSON.stringify([s2a, s2b, s2c]));
+x = await pipe('POST', `/api/pipeline/reconcile/${S3.q}`, { live: true });
+check('S5 a job still within its run cannot be reconciled', x.s === 409 && (await q1('SELECT status FROM publish_queue WHERE id=?', S3.q)).status === 'exporting');
+// a refused automatic update (Naomi Taitz Duffy v7): sent once more after the boundary fix, never twice
+const NR = await instantAfterFail(74, 'Nell Refused');
+await db.batch([db.prepare("UPDATE publish_queue SET status='published' WHERE id=?").bind(NR.q),
+  db.prepare("UPDATE publish_queue SET detail='content-only boundary refused: plotart/artists/x/y.html: artwork details changed; only availability, removal or order are instant' WHERE id=?").bind(NR.q2)]);
+rc = await pipe('GET', '/api/pipeline/recovery');
+check('S6 recovery lists an automatic update refused by the old instant check, only while it is the artist’s newest version',
+  rc.j.refused_instant.some(q => q.id === NR.q2) && !rc.j.refused_instant.some(q => q.id === NK.q2), JSON.stringify(rc.j.refused_instant));
+x = await pipe('POST', `/api/pipeline/requeue/${NR.q2}`, {});
+const nrRow = await q1('SELECT status, kind FROM publish_queue WHERE id=?', NR.q2);
+check('S7 it is sent once more unchanged (same job, still instant: the corrected instant-only boundary decides)', x.s === 200 && nrRow.status === 'ready' && nrRow.kind === 'instant', JSON.stringify([x.j, nrRow]));
+await pipe('POST', `/api/pipeline/export/${NR.q2}`);
+await pipe('POST', `/api/pipeline/result/${NR.q2}`, { status: 'failed', detail: 'content-only boundary refused: plotart/artists/x/gallery.json: y: title changed (needs review) artwork details changed' });
+x = await pipe('POST', `/api/pipeline/requeue/${NR.q2}`, {});
+rc = await pipe('GET', '/api/pipeline/recovery');
+check('S8 never twice: a second refusal stays failed for the founder, and it is no longer listed', x.s === 409 && !rc.j.refused_instant.some(q => q.id === NR.q2)
+  && (await q1('SELECT status FROM publish_queue WHERE id=?', NR.q2)).status === 'failed', JSON.stringify(x.j));
+x = await pipe('POST', `/api/pipeline/requeue/${FF.q}`, {});
+check('S9 a founder-reviewed job is never re-sent this way', x.s === 409);
+fresh();
+
 console.log('— normal publishing and other artists');
 const P = await (async () => {
   const email = 'plain@example.test';
@@ -266,7 +357,11 @@ const li = pg.locator('li', { has: pg.locator(`[data-retry="${D.q}"]`) });
 const txt = await li.innerText().catch(() => '');
 check('R23 a failed job shows "publishing failed", the failing check (FAIL P9 …) and a Retry publishing button; ready/waiting jobs do not',
   /publishing failed/.test(txt) && /Last attempt: Image provenance refused: FAIL P9/.test(txt) && /Retry publishing/.test(txt)
-  && !(await pg.locator(`[data-retry="${P.q}"]`).count()) && (await pg.locator('[data-retry]').count()) === 6 && (await pg.locator(`[data-retry="${IW.q2}"]`).count()) === 1 && (await pg.locator(`[data-retry="${IZ.q2}"]`).count()) === 1 && !(await pg.locator(`[data-retry="${N.q}"]`).count()), txt);
+  && !(await pg.locator(`[data-retry="${P.q}"]`).count()) && (await pg.locator('[data-retry]').count()) === 8 && (await pg.locator(`[data-retry="${IW.q2}"]`).count()) === 1 && (await pg.locator(`[data-retry="${IZ.q2}"]`).count()) === 1 && !(await pg.locator(`[data-retry="${N.q}"]`).count()), txt);
+const decideTxt = await pg.locator('#desk-decide').innerText(), autoTxt = await pg.locator('#desk-auto').innerText();
+check('R23b the Review Desk keeps what needs the founder apart: failed and waiting jobs under "Needs your decision", jobs on their way under "Publishing automatically" (no buttons there)',
+  (await pg.locator('#desk-decide [data-retry]').count()) === 8 && (await pg.locator('#desk-auto [data-retry], #desk-auto [data-pub]').count()) === 0
+  && /Plain Publish/.test(autoTxt) && !/Plain Publish/.test(decideTxt) && /need your decision/.test(await pg.locator('.st-kpis').innerText()), autoTxt.slice(0, 300));
 const btn = li.locator('[data-retry]');
 await btn.click();
 check('R24 the first press only asks to confirm (nothing sent)', /Retry publishing to plotnua.ie\?/.test(await btn.innerText()) && fresh().length === 0);

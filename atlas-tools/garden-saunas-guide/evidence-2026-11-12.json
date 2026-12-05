@@ -136,56 +136,74 @@
           "name": "The Clare (1–2 person)",
           "url": "https://irishsaunacompany.com/products/the-clare-1-2-person-garden-sauna",
           "price": {
-            "text": "€6,500 until 29 Nov 2026, then €7,500",
-            "schedule": [
-              {
-                "price": "€6,500",
-                "until": "2026-11-29",
-                "label": "introductory price"
-              },
-              {
-                "price": "€7,500",
-                "from": "2026-11-30"
-              }
-            ],
-            "basis": "delivery additional",
-            "vat": "including VAT"
+            "text": "Price pending confirmation; contact Irish Sauna Company",
+            "basis": "the earlier offer ended 30 Nov 2026; delivery additional",
+            "vat": "to be confirmed with the maker"
           },
           "external": "1.5 × 1.5 × 2.4 m",
           "capacity": "1–2 people",
           "heater": "Harvia The Wall SW60 6 kW electric heater, included",
           "lead_time": "production generally 2–3 weeks from deposit",
-          "atlas_price_note": "Unchanged until 29 Nov; changes on 30 Nov."
+          "atlas_price_note": "ISC-7 (1 Dec 2026): introductory price ended 30 Nov 2026; current price pending confirmation (Atlas Product Pricing note).",
+          "price_history": [
+            {
+              "text": "€6,500 until 29 Nov 2026, then €7,500",
+              "schedule": [
+                {
+                  "price": "€6,500",
+                  "until": "2026-11-29",
+                  "label": "introductory price"
+                },
+                {
+                  "price": "€7,500",
+                  "from": "2026-11-30"
+                }
+              ],
+              "basis": "delivery additional",
+              "vat": "including VAT",
+              "ended": "2026-11-30",
+              "correction": "ISC-7, founder instruction 1 Dec 2026: the introductory offer ended on 30 Nov 2026; the founder's check of the product page on 1 Dec 2026 could not independently confirm the stated later price, so no current price is published until it is re-verified."
+            }
+          ]
         },
         {
           "name": "The Inis Mor (2–4 person)",
           "url": "https://irishsaunacompany.com/products/the-inis-mor-2-4-person-garden-sauna",
           "price": {
-            "text": "€8,400 until 29 Nov 2026, then €9,300",
-            "schedule": [
-              {
-                "price": "€8,400",
-                "until": "2026-11-29",
-                "label": "introductory price"
-              },
-              {
-                "price": "€9,300",
-                "from": "2026-11-30"
-              }
-            ],
-            "basis": "delivery additional",
-            "vat": "including VAT"
+            "text": "Price pending confirmation; contact Irish Sauna Company",
+            "basis": "the earlier offer ended 30 Nov 2026; delivery additional",
+            "vat": "to be confirmed with the maker"
           },
           "external": "2.0 × 2.0 × 2.4 m",
           "capacity": "2–4 people",
           "heater": "Harvia The Wall SW80 8 kW electric heater, included",
           "lead_time": "production generally 2–3 weeks from deposit",
-          "atlas_price_note": "Renamed from 'The Inis'; Atlas URL /products/the-inis-2-4-person-garden-sauna still resolves to the same product."
+          "atlas_price_note": "ISC-7 (1 Dec 2026): introductory price ended 30 Nov 2026; current price pending confirmation (Atlas Product Pricing note).",
+          "price_history": [
+            {
+              "text": "€8,400 until 29 Nov 2026, then €9,300",
+              "schedule": [
+                {
+                  "price": "€8,400",
+                  "until": "2026-11-29",
+                  "label": "introductory price"
+                },
+                {
+                  "price": "€9,300",
+                  "from": "2026-11-30"
+                }
+              ],
+              "basis": "delivery additional",
+              "vat": "including VAT",
+              "ended": "2026-11-30",
+              "correction": "ISC-7, founder instruction 1 Dec 2026: the introductory offer ended on 30 Nov 2026; the founder's check of the product page on 1 Dec 2026 could not independently confirm the stated later price, so no current price is published until it is re-verified."
+            }
+          ]
         }
       ],
       "summary": {
-        "price": "€6,500 until 29 Nov 2026, then €7,500",
-        "basis": "The Clare; including VAT and heater; delivery extra",
+        "price": "Price pending confirmation",
+        "basis": "offers ended 30 Nov 2026; contact the maker for current prices",
         "delivery": "Delivered assembled from Connemara; delivery quoted by location."
       }
     },
@@ -417,5 +435,13 @@
     "Arctic Wellness: whether the listed unit price is the installed figure, and the VAT basis, are not stated; the Nordic page gives two sets of dimensions."
   ],
   "recheck_2": "12 Nov 2026 (second pass, founder refinement brief): OGNYX product variants and configurator re-read; Irish Sauna Company price schedule recorded as dated periods; Pineca list prices spot-checked on five models.",
-  "recheck_3": "12 Nov 2026 (third pass, release preparation): Arctic Wellness prebuilt pages re-read for the price basis; all 34 published Pineca sauna pages re-read; Irish Sauna Company catalogue re-read."
+  "recheck_3": "12 Nov 2026 (third pass, release preparation): Arctic Wellness prebuilt pages re-read for the price basis; all 34 published Pineca sauna pages re-read; Irish Sauna Company catalogue re-read.",
+  "corrections": [
+    {
+      "date": "2026-12-01",
+      "id": "ISC-7",
+      "what": "Irish Sauna Company: the introductory prices (The Clare €6,500, The Inis Mor €8,400, until 29/30 Nov 2026) ended; the later prices (€7,500 / €9,300) could not be independently confirmed on 1 Dec 2026. Prices shown as pending confirmation; the earlier schedules are kept under price_history.",
+      "source": "founder instruction 1 Dec 2026"
+    }
+  ]
 }

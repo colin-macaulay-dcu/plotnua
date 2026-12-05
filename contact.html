@@ -384,6 +384,7 @@
 
         <button type="submit" class="btn-primary" id="cf-submit">Send Enquiry</button>
 
+        <p id="cf-status" role="status"></p>
         <p class="form-privacy">Your details will only be used to respond to your enquiry. We will never add you to mailing lists, and we never sell your information. Your message reaches us through our form provider, Formspree. Read our <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -426,7 +427,7 @@
       <div class="footer-col">
         <h2>Social</h2>
         <ul>
-          <li><a href="https://instagram.com/plotnua" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.instagram.com/plot.nua/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://facebook.com/plotnua" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://linkedin.com/company/plotnua" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://pinterest.com/plotnua" target="_blank" rel="noopener">Pinterest</a></li>
@@ -463,26 +464,57 @@
   })();
 </script>
 
-<!-- FORM SUBMIT STATE — lightweight, progressive enhancement only.
-     On a legitimate first submit, the button is disabled and its label
-     changes to "Sending…" to prevent accidental double-clicks, but the
-     native form submission is left to proceed normally (no preventDefault),
-     so the form still works exactly as before if JavaScript is
-     unavailable. A second submit attempt while already disabled is
-     blocked outright, purely as a duplicate-submission guard. -->
 <script>
-  (function(){
+  (function () {
     const form = document.getElementById('contactForm');
-    const submitBtn = document.getElementById('cf-submit');
-    if (!form || !submitBtn) return;
+    const submit = document.getElementById('cf-submit');
+    const status = document.getElementById('cf-status');
+    if (!form || !submit || !status || typeof fetch !== 'function') return;
 
-    form.addEventListener('submit', function(e){
-      if (submitBtn.disabled){
-        e.preventDefault();
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (submit.disabled) return;
+
+      submit.disabled = true;
+      const label = submit.textContent;
+      submit.textContent = 'Sending…';
+      status.textContent = '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+          redirect: 'error'
+        });
+        if (!response.ok || (await response.json()).ok !== true) {
+          throw new Error('Formspree did not confirm the submission');
+        }
+      } catch {
+        status.textContent = 'We couldn’t confirm that your message was sent. If you haven’t received a reply, you can contact us at hello@plotnua.ie.';
+        submit.textContent = label;
+        submit.disabled = false;
         return;
       }
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+
+      let redirected = false;
+      function showThanks() {
+        if (redirected) return;
+        redirected = true;
+        window.location.assign('/thanks.html');
+      }
+
+      if (typeof gtag !== 'function' || !(window.siteConsent && window.siteConsent.statistics)) {
+        showThanks();
+        return;
+      }
+
+      window.setTimeout(showThanks, 1000);
+      gtag('event', 'generate_lead', {
+        lead_type: 'contact',
+        event_callback: showThanks,
+        event_timeout: 800
+      });
     });
   })();
 </script>

@@ -6,7 +6,7 @@ V20 is an EXACT, REVERSIBLE edit on V19:
        (only the artist whose work is involved), the Art for Hire request form, and how long it is kept.
   S12  Section 12: one line on retention (24 months after the last contact; invoices until 31 December of the sixth year).
 The "Last updated" label is governed by the V4/V5 verifiers. without_v20() returns the exact page beneath V20
-(privacy_v19_layer.without_v19 takes V20 off first).
+(privacy_v19_layer.without_v19 takes V20 off first; without_v20 takes V21 off first).
 
     python3 atlas-tools/privacy_v20_layer.py --apply     write V20 into privacy.html (with the founder's release approval)
 """
@@ -46,6 +46,8 @@ def apply_v20(text: str) -> str:
 def without_v20(text: str) -> str:
     """The exact page beneath V20. A page without V20 passes through untouched; a page that carries the V20 marker but
     not exactly the governed V20 text raises."""
+    from privacy_v21_layer import without_v21       # V21 (Host Art and the Art Space Register, 28 Nov 2026) sits on top of V20: take it off first
+    text = without_v21(text)
     if MARKER not in text:
         return text
     for _, new in PAIRS:

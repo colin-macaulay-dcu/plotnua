@@ -1,7 +1,7 @@
 {
  "artist": {
   "bio": "NICK MUNIER\nNick Munier | Contemporary Artist\nNick Munier is a contemporary artist whose creative journey has taken him from the high-pressure world of professional kitchens and television to the freedom and experimentation of abstract art.\nBest known for his appearances on MasterChef Ireland and Hell’s Kitchen, Nick enjoyed a successful career in hospitality, working alongside some of the most influential figures in the culinary world, including legendary chef Marco Pierre White.\nIn November 2026, Nick featured in the BBC Two documentary The Rise of the Rockstar Chef, exploring the extraordinary career and influence of Marco Pierre White.\nToday, Nick channels his creativity into painting, producing bold, expressive works that are full of colour, energy and individuality. Working primarily with acrylics, oil sticks, collage and décollage, he combines different materials and techniques to create richly layered compositions that often blur the boundaries between abstraction and contemporary pop art.\nDrawing inspiration from music, fashion, people and everyday life, Nick approaches each painting with a sense of spontaneity and experimentation. His work is instinctive and unapologetically expressive, often incorporating unexpected shapes, textures and contrasts.\nThere is a distinctive confidence and playfulness to Nick’s paintings, reflecting a creative personality that has never been particularly interested in following convention.\nHis transition from the culinary world to contemporary art is a natural evolution of a career driven by imagination, individuality and a willingness to push creative boundaries.",
-  "county": null,
+  "county": "Dublin",
   "display_name": "Nick Munier",
   "founding": true,
   "instagram": "Nmunier",
@@ -61,10 +61,15 @@
    "dhash": "626a72e8cce4c4da",
    "source_sha256": "a632e012d45cb0e646ecf565f7693ce9dec5665e941e1d06ccb749080b0b4ee3",
    "stem": "i-love-you-1"
+  },
+  {
+   "dhash": "16ccccccc4e4c80e",
+   "source_sha256": "a7f7ccd7f27044ca0bd32171120dfac775543c48608e7c47936c3e949bf8e99b",
+   "stem": "wild-bloom-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-21T13:52:12.145Z",
+  "approved_at": "2026-12-01T13:20:16.942Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T22:35:37.377Z",
   "licence_accepted_at": "2026-11-12T09:21:45.672Z",
@@ -72,7 +77,7 @@
   "permission_ref": "PA-PERM-a05ira7lpep",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -241,6 +246,62 @@
    "price_on_request": false,
    "slug": "i-love-you",
    "title": "I love you",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "Wild tropical but what can you see",
+   "h_cm": 60,
+   "id": "wfzh513jhmu",
+   "images": [
+    {
+     "alt": "Colour back ground",
+     "aspect": 0.81633,
+     "derivatives": [
+      {
+       "file": "wild-bloom-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        490,
+        600
+       ]
+      },
+      {
+       "file": "wild-bloom-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        980,
+        1200
+       ]
+      },
+      {
+       "file": "wild-bloom-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1633,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2449,
+      3000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic",
+   "price_eur": 375,
+   "price_on_request": true,
+   "slug": "wild-bloom",
+   "title": "Wild bloom",
    "w_cm": 50,
    "year": 2026
   }

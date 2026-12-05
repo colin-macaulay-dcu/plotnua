@@ -15,6 +15,10 @@ TOPIC="$1"; WAIT=1; [ "${2:-}" = "--no-wait" ] && WAIT=0
 SHA=$(git rev-parse HEAD); BR="release/auto/$TOPIC-${SHA:0:7}"
 git fetch -q origin main
 git merge-base --is-ancestor origin/main "$SHA" || { echo "REFUSED: HEAD does not contain the current main"; exit 1; }
+# Studio changed? Its committed bundle must match its sources, or the Studio deploy guard would refuse it after release (29 Nov 2026)
+if ! git diff --quiet origin/main "$SHA" -- worker/plotart-studio plotart/assets assets/brand; then
+  bash "$(cd "$(dirname "$0")" && pwd)/studio/check-bundle.sh" "$SHA" || { echo "REFUSED: nothing pushed"; exit 1; }
+fi
 bash "$(cd "$(dirname "$0")" && pwd)/push-release-branch.sh" "$SHA" "$BR" || { echo "REFUSED: $BR was not pushed: nothing released"; exit 1; }
 echo "requested: ${SHA:0:7} on $BR (gate starts on the push; if it passes, the release WAITS for the founder's approval, except a routine Atlas statistics refresh pushed by the Release App)"
 echo "approve or reject: https://github.com/colin-macaulay-dcu/plotnua/actions/workflows/release-promote.yml (the waiting run: Review deployments, website-production)"

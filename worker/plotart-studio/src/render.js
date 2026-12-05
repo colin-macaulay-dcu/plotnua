@@ -14,6 +14,17 @@ const g6 = v => String(Number(Number(v).toPrecision(6)));
 
 export const shown = p => p.works.filter(w => SHOWN.includes(w.availability));
 const euro = n => '€' + Number(n).toLocaleString('en-US');
+// The artist's name as the public template writes it (plotart_gallery_pages.name_words / name_heading, 1 Dec 2026): each
+// word kept on one line; in a letter-spaced name two or more spaces separate the words. The text is unchanged.
+const nameParts = name => String(name).split(/\S\s{2,}\S/.test(String(name).trim()) ? /(\s{2,})/ : /(\s+)/);
+export function nameWords(name) {
+  return nameParts(name).map((x, i) => (i % 2 ? E(x) : (x ? `<span class="pa-ag-nw">${E(x)}</span>` : ''))).join('');
+}
+export function nameHeading(name) {
+  const longest = Math.max(1, ...nameParts(name).filter((x, i) => !(i % 2) && x).map(x => x.length));
+  return `<h1 style="--pa-name-ch:${longest}">${nameWords(name)}</h1>`;
+}
+
 export function priceLine(w) {
   if (w.availability === 'available') return w.price_eur ? euro(w.price_eur) : 'Price on request';
   return STATUS[w.availability];
@@ -75,7 +86,7 @@ export function artistBody(p) {
 <section class="pa-ag-hero${portrait ? ' has-portrait' : ''}"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Virtual Gallery</a><span aria-hidden="true">/</span><span aria-current="page">${E(name)}</span></nav>
   <div class="pa-ag-id">${portrait}<div>
-    ${a.founding ? '<span class="pa-gcard-badge">Founding Artist</span>' : ''}<h1>${E(name)}</h1>
+    ${a.founding ? '<span class="pa-gcard-badge">Founding Artist</span>' : ''}${nameHeading(name)}
     ${meta ? `<p class="pa-ag-meta">${E(meta)}</p>` : ''}${a.statement ? `<p class="pa-ag-statement">${E(a.statement)}</p>` : ''}${cv ? EXHIBITIONS_JUMP : ''}
   </div></div>
 </div></section>
@@ -92,7 +103,7 @@ export function artistBody(p) {
 </div></section>
 ${cv}
 <section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
-  <p class="pa-ag-enq-t">Interested in ${E(name)}'s work?</p>
+  <p class="pa-ag-enq-t">Interested in ${nameWords(name)}'s work?</p>
   <p class="pa-ag-enq-l">Send an enquiry through PlotArt and we'll put you in touch with the artist.</p>
   <a class="pa-btn pa-btn--solid" href="${E(enquiryHref(p))}" data-pa-track="artist_enquiry">Enquire through PlotArt</a>
 </div></section>
@@ -139,6 +150,8 @@ export function artworkBody(p, w, prev, next) {
 }
 
 const FINE = "Artworks in this gallery are offered by the artist. PlotArt introduces buyers to artists. The artist is the seller and arranges delivery. Photographs of artworks are supplied by the artist and credited where taken by someone else.";
+// The artist's private preview carries the public site's standard header (PlotArt design standard, founder approval
+// 29 Nov 2026; plotart_shell.std_header), with every link off.
 export function previewPage(title, body, bar) {
   return `<!DOCTYPE html>
 <html lang="en-IE">
@@ -156,10 +169,11 @@ export function previewPage(title, body, bar) {
 </head>
 <body class="pa">
 <div class="st-pv-bar" role="note">${bar}</div>
-<header class="pa-head pa-head--pills">
+<header class="pa-head pa-head--std">
   <div class="pa-wrap">
     <span class="pa-brand"><img class="pa-logo" src="/assets/brand/plotart-logo-stacked.svg" width="63" height="62" alt=""></span>
-    <nav class="pa-pills" aria-label="PlotArt (preview: links off)"><a class="pa-pill">Discover PlotArt</a><a class="pa-pill" aria-current="page">Virtual Gallery</a><a class="pa-pill">Mobile Gallery</a><a class="pa-pill">Host Art</a><a class="pa-pill pa-pill--out"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap"><img class="pa-pn-p" src="/assets/plotnua-icon.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em"><span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a></nav>
+    <nav class="pa-nav" aria-label="PlotArt (preview: links off)"><a class="pa-nav-g" aria-current="true">Contemporary</a><a class="pa-nav-g">Spaces</a><a class="pa-nav-g">Being</a><a class="pa-nav-c">Host Art</a><a class="pa-nav-c">Art for Hire</a></nav>
+    <div class="pa-util"><a class="pa-pill pa-pill--out"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap"><img class="pa-pn-p" src="/assets/plotnua-icon.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em"><span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a><a class="pa-ulogin">Artist login</a></div>
   </div>
 </header>
 <main id="main">

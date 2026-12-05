@@ -1,0 +1,366 @@
+{
+ "artist": {
+  "bio": "Martina Furlong was born in Co.Wexford, Ireland, where she now resides after many years living in London, UK. She received a BA (Hons) in Fine Art Painting from Limerick School of Art and Design in 1996. \n\nMartina's work explores our spiritual ties to the landscape, and how it links us to our ancestors, history and culture. Her paintings tell the stories the land holds and celebrates the connection between us, the earth and life beyond. This is where our ancestors sat, where they harvested their food, celebrated, lamented and were laid to rest. Their ancient conversation, now whispers in the wind.\n\n She paints colourful, textured abstracts and landscapes, mostly in oils but also uses acrylics and mixed media. They show her love of colour, shape, line and movement. While Martina's paintings are influenced by the things she sees and experiences daily, as a painting progresses her unconscious takes over and it becomes an organic, intuitive process.\n\nIn her work Martina likes to mix reality with memories, imagination and intuition and paint her own interpretation of it. She exaggerates colour, applies layer upon layer of paint, then works back into the surface with various tools as well as pallet knives and brushes to create sensuous works of art with a wonderful tactile quality.",
+  "county": "Wexford",
+  "display_name": "MARTINA FURLONG",
+  "founding": false,
+  "instagram": "martinafurlongartist",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "Artist Martina Furlong sitting in her studio surrounded by paintings",
+   "aspect": 1.33333,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      450
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    2000,
+    1500
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "martina-furlong",
+  "statement": null,
+  "website": "https://www.martinafurlong.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "674753109093d3d8",
+   "source_sha256": "69222c9bf3ba5b67038083a675fafa2c94fb4421a84bf7a67a6e8f7ff5ac128d",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "3f3266666727071a",
+   "source_sha256": "6635d3a53966faf706ec1df4334ba7955fe962a06ee8f4c71c4c2baa4a040c7a",
+   "stem": "my-perception-1"
+  },
+  {
+   "dhash": "1110130f0f12081d",
+   "source_sha256": "b632c1ac91e1ffaf5b40bd79ae742c1264d9a5e35b8109d5031982f6e24e8914",
+   "stem": "my-perception-2"
+  },
+  {
+   "dhash": "f5af0e39a8bc4fb7",
+   "source_sha256": "a55ad428150b85abf7e2556b23d6de2105e9a8a8cef5e0a2008d9745f7472ec5",
+   "stem": "my-perception-3"
+  },
+  {
+   "dhash": "fb716eae283b4959",
+   "source_sha256": "4ee2a52229875cb484b47d01696aaf8c15f29c607d7c73dd7e6ef8f35a3ca1aa",
+   "stem": "uisci-costa-1"
+  },
+  {
+   "dhash": "909202629a2939b9",
+   "source_sha256": "6ca5cadaf74199cccec8388e06e3b2217d979e191b3e8bb6dcedbc3ee345ca13",
+   "stem": "to-remain-open-1"
+  },
+  {
+   "dhash": "33222662494b172c",
+   "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
+   "stem": "a-dream-within-a-dream-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-11-29T19:01:14.591Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-11-29T09:59:02.247Z",
+  "licence_accepted_at": "2026-11-29T09:18:39.975Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-a01dpqtlq1x",
+  "state": "approved",
+  "test_note": null,
+  "version": "v4"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "'My Perception' is a heavily textured abstract landscape painting. It is inspired by the rugged and magical Irish landscape.",
+   "h_cm": 100,
+   "id": "wk6irm5kzpy",
+   "images": [
+    {
+     "alt": "Abstract landscape oil painting with green, blue, yellow, white, brown and wine.",
+     "aspect": 0.68815,
+     "derivatives": [
+      {
+       "file": "my-perception-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        413,
+        600
+       ]
+      },
+      {
+       "file": "my-perception-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        826,
+        1200
+       ]
+      },
+      {
+       "file": "my-perception-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1376,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3224,
+      4685
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Abstract landscape painting detail with sky and mountains in white, blue, green and burnt sienna.",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "my-perception-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "my-perception-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2700,
+      3600
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Abstract landscape painting detail with circles in yellow ochre, burnt sienna, blue and green.",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "my-perception-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "my-perception-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2250,
+      3000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "my-perception",
+   "title": "My Perception",
+   "w_cm": 70,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 100,
+   "id": "wssb54fonos",
+   "images": [
+    {
+     "alt": "Blue abstract painting with sky mountains trees and water",
+     "aspect": 0.69002,
+     "derivatives": [
+      {
+       "file": "uisci-costa-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        414,
+        600
+       ]
+      },
+      {
+       "file": "uisci-costa-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        828,
+        1200
+       ]
+      },
+      {
+       "file": "uisci-costa-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1380,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2620,
+      3797
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "uisci-costa",
+   "title": "Uiscí Cósta",
+   "w_cm": 70,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 80,
+   "id": "wzlv8emsgxy",
+   "images": [
+    {
+     "alt": "Multicoloured abstract painting with impressions of trees fields and sky",
+     "aspect": 0.99164,
+     "derivatives": [
+      {
+       "file": "to-remain-open-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        595,
+        600
+       ]
+      },
+      {
+       "file": "to-remain-open-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1190,
+        1200
+       ]
+      },
+      {
+       "file": "to-remain-open-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1983,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3084,
+      3110
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 1600,
+   "price_on_request": false,
+   "slug": "to-remain-open",
+   "title": "To Remain Open",
+   "w_cm": 80,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 70,
+   "id": "wlnrmiwf6f8",
+   "images": [
+    {
+     "alt": "Abstract landscape painting in yellow, brown, green, white and blue with impressions of mountains trees and sky",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "a-dream-within-a-dream-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "a-dream-within-a-dream-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "a-dream-within-a-dream-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3375,
+      3375
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1400,
+   "price_on_request": false,
+   "slug": "a-dream-within-a-dream",
+   "title": "A Dream Within a Dream",
+   "w_cm": 70,
+   "year": 2024
+  }
+ ]
+}

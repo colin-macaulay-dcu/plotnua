@@ -1,0 +1,158 @@
+# PlotArt Studio · automatic release after a website release (automated release governance, founder approval 29 Nov 2026).
+#
+# Runs from main (workflow_run always uses main's copy of this file) whenever "Release to production" finishes
+# successfully, or by hand. It holds NO credential: it only reads main and starts the existing, governed workflows.
+#   1. Plan (atlas-tools/release/studio/auto-plan.py, main's copy): what the Studio Worker is built from that changed
+#      between the live Studio release and main, how the trusted classifier judges it, and which new migrations it needs.
+#   2. Migrations first, in order. An ADDITIVE migration (new tables and indexes only, as judged by the governed
+#      migration checker) is started in studio-d1-migration.yml, which runs it in studio-database-auto after its two
+#      verified backups (Time Travel restore point + encrypted full export) and fails if any other table changed.
+#      A VERIFIED DATA CORRECTION (founder approval 30 Nov 2026; release/studio/correction.py, initially artists.slug only)
+#      is started the same way and runs in studio-database-auto with the same backups plus its preflight, single-batch
+#      apply and record-by-record verification. Any other migration is NOT started: it needs the founder's written
+#      approval of its SHA-256, and nothing is deployed.
+#   Partial release (30 Nov 2026): the website is released first, so a correction that fails leaves the Studio behind the
+#      website (the content pipeline maps the old address to the new one meanwhile, so publishing stays correct). The
+#      scheduled run below retries ONLY such a failed migration, at most 3 attempts in all; after the third failure it
+#      stops retrying and opens one ops-alert issue (website and Studio disagree until it is resolved).
+#   3. Studio deploy (studio-deploy.yml) for main. That workflow decides the approval itself, with main's classifier:
+#      routine -> studio-production-auto (no approval; token scope verified; gallery order checked; automatic rollback),
+#      material or uncertain -> "studio-production." (waits for the founder, as before).
+# Fails closed: any error stops the chain and opens an ops-alert issue. Logs are public: no credential or artist data.
+name: PlotArt Studio automatic release
+run-name: "Studio automatic release (${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || 'by hand' }})"
+
+on:
+  workflow_run:
+    workflows: ["Release to production"]
+    types: [completed]
+  schedule:
+    - cron: '23 */6 * * *'     # retries a failed additive migration or correction only (see above); otherwise does nothing
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write      # start studio-d1-migration.yml and studio-deploy.yml (workflow_dispatch) and read their runs
+  issues: write       # ops-alert issues
+
+concurrency:
+  group: plotart-studio-auto-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Plan (main's classifier, Studio scope)
+        id: plan
+        run: |
+          MAIN=$(git rev-parse HEAD)
+          LIVE=$(gh run list -R "$R" --workflow studio-deploy.yml --status success --limit 100 --json displayTitle \
+                 --jq '[.[].displayTitle | select(test("^Studio deploy [0-9a-f]{40}$"))][0] // "" | sub("^Studio deploy "; "")')
+          [ -n "$LIVE" ] || LIVE=$(sed -n 's/^BASELINE=\([0-9a-f]\{40\}\).*/\1/p' atlas-tools/release/studio/guard.sh)
+          git merge-base --is-ancestor "$LIVE" "$MAIN" || { echo "REFUSED: main does not contain the live Studio release"; exit 1; }
+          python3 atlas-tools/release/studio/auto-plan.py "$LIVE" "$MAIN" > "$RUNNER_TEMP/plan.json"
+          echo "main=$MAIN" >> "$GITHUB_OUTPUT"
+          python3 - "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          p = json.load(open(sys.argv[1]))
+          print("### Studio automatic release plan")
+          print(f"- Live Studio `{p['live'][:7]}` -> main `{p['target'][:7]}`; Studio changes: **{'yes' if p['studio_changed'] else 'no'}**; class: **{p['class']}**")
+          for r in p["reasons"][:15]: print(f"  - {r}")
+          for m in p["migrations"]: print(f"- Migration `{m['file']}` ({m.get('class', 'additive' if m['additive'] else 'destructive')}), tables `{m['tables']}`, SHA-256 `{m['sha256']}`")
+          PY
+      - name: Migrations first (additive and verified corrections; anything else waits for the founder)
+        id: mig
+        env:
+          MAIN: ${{ steps.plan.outputs.main }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          STOP=no; TRIED=no
+          while IFS=$'\t' read -r F S T A C; do
+            [ -n "$F" ] || continue
+            DONE=$(gh api "repos/$R/actions/workflows/studio-d1-migration.yml/runs?status=success&per_page=100" \
+              --jq "[.workflow_runs[] | select(.display_title | startswith(\"Studio migration $F \")) | select(.display_title | test(\"\\\\(dry run\\\\)$\") | not)] | length")
+            if [ "$DONE" != 0 ]; then echo "already applied: $F"; continue; fi
+            if [ "$C" != additive ] && [ "$C" != correction ]; then
+              echo "- **$F is not additive: it waits for the founder's written approval of its SHA-256. Nothing was migrated or deployed.**" >> "$GITHUB_STEP_SUMMARY"
+              STOP=yes; break
+            fi
+            FAILED=$(gh api "repos/$R/actions/workflows/studio-d1-migration.yml/runs?status=failure&per_page=100" \
+              --jq "[.workflow_runs[] | select(.display_title | startswith(\"Studio migration $F \")) | select(.display_title | test(\"\\\\(dry run\\\\)$\") | not)] | length")
+            if [ "$FAILED" -ge 3 ]; then
+              bash atlas-tools/release/ops-alert.sh "Studio migration $F failed 3 times" "Automatic retries have stopped. The website is already released, so the website and PlotArt Studio disagree until this is resolved (publishing stays correct: the content pipeline maps any retired address). Backups were taken before every attempt. See ${{ github.server_url }}/$R/actions/workflows/studio-d1-migration.yml"
+              echo "- **$F failed 3 times: automatic retries stopped; ops-alert opened. Nothing deployed.**" >> "$GITHUB_STEP_SUMMARY"
+              STOP=yes; break
+            fi
+            if [ "$EVENT" = schedule ] && [ "$FAILED" = 0 ]; then
+              echo "scheduled run: $F has not failed (the release's own run handles it); nothing started"; STOP=yes; break
+            fi
+            TRIED=yes
+            if [ "$C" = correction ]; then
+              EFFECTS="Verified data correction under the automated release governance policy (30 Nov 2026): exactly one record's allowlisted field changes to its new value, rechecked against its expected previous value, with one audit row ($T); nothing else changes."
+            else
+              EFFECTS="Additive migration released under the automated release governance policy (29 Nov 2026): it only creates new tables and indexes ($T); no existing table or record changes."
+            fi
+            SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run studio-d1-migration.yml -R "$R" --ref main -f commit="$MAIN" -f migration="$F" -f migration_sha256="$S" -f tables="$T" \
+              -f expected_effects="$EFFECTS" -f dry_run=false
+            ID=""; for _ in $(seq 1 30); do sleep 10
+              ID=$(gh run list -R "$R" --workflow studio-d1-migration.yml --event workflow_dispatch --limit 10 --json databaseId,displayTitle,createdAt \
+                   --jq "[.[] | select(.createdAt >= \"$SINCE\") | select(.displayTitle | startswith(\"Studio migration $F \"))][0].databaseId // empty"); [ -n "$ID" ] && break; done
+            [ -n "$ID" ] || { echo "FAIL  the migration run for $F did not start"; exit 1; }
+            gh run watch "$ID" -R "$R" --exit-status --interval 20 > /dev/null || { echo "FAIL  migration $F did not complete: nothing deployed (see run $ID)"; exit 1; }
+            echo "- Migration \`$F\` applied (run $ID, with its two verified backups)" >> "$GITHUB_STEP_SUMMARY"
+          done < <(python3 -c 'import json,sys; [print("\t".join([m["file"], m["sha256"], m["tables"], str(m["additive"]).lower(), m.get("class", "additive" if m["additive"] else "destructive")])) for m in json.load(open(sys.argv[1]))["migrations"]]' "$RUNNER_TEMP/plan.json")
+          # a scheduled run only ever retries: with nothing retried it never starts a deployment
+          if [ "$EVENT" = schedule ] && [ "$TRIED" = no ]; then STOP=yes; fi
+          echo "stop=$STOP" >> "$GITHUB_OUTPUT"
+      - name: Studio deploy (studio-deploy.yml decides the approval with main's classifier)
+        if: steps.mig.outputs.stop == 'no'
+        env:
+          MAIN: ${{ steps.plan.outputs.main }}
+        run: |
+          set -euo pipefail
+          CHANGED=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["studio_changed"])' "$RUNNER_TEMP/plan.json")
+          CLASS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["class"])' "$RUNNER_TEMP/plan.json")
+          [ "$CHANGED" = True ] || { echo "- Nothing in the Studio changes: no deployment" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          OPEN=$(gh run list -R "$R" --workflow studio-deploy.yml --limit 20 --json displayTitle,status,conclusion \
+                 --jq "[.[] | select(.displayTitle == \"Studio deploy $MAIN\") | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+          [ "$OPEN" = 0 ] || { echo "- A deployment of \`${MAIN:0:7}\` is already running, waiting or done" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # OBSOLETE DEPLOYMENTS WAITING FOR APPROVAL (founder instruction, 1 Dec 2026). One Studio deploy run holds the deploy
+          # queue at a time, and a run WAITING for an approval holds it too: on 30 Nov an obsolete run waited overnight and
+          # every newer deployment behind it was dropped. A run is withdrawn here only when (a) it is waiting for approval
+          # (nothing executing, nothing sent to Cloudflare) and (b) main contains its commit, so the deployment started
+          # below carries every one of its changes. A run in progress is never touched. No approval is bypassed: main's
+          # classifier routes the new deployment, and anything material in it waits for the founder again.
+          gh run list -R "$R" --workflow studio-deploy.yml --limit 30 --json databaseId,displayTitle,status \
+            --jq '.[] | select(.status == "waiting") | "\(.databaseId) \(.displayTitle)"' | while read -r ID _ _ C _; do
+            [[ "$C" =~ ^[0-9a-f]{40}$ ]] || continue
+            git merge-base --is-ancestor "$C" "$MAIN" 2>/dev/null || { echo "waiting run $ID (${C:0:7}) is not contained in main: left waiting"; continue; }
+            gh api -X POST "repos/$R/actions/runs/$ID/force-cancel" > /dev/null \
+              && echo "- Withdrew obsolete Studio deploy run $ID (\`${C:0:7}\`, waiting for approval): main \`${MAIN:0:7}\` contains it and is deployed instead" >> "$GITHUB_STEP_SUMMARY"
+          done
+          SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run studio-deploy.yml -R "$R" --ref main -f commit="$MAIN" -f dry_run=false
+          if [ "$CLASS" != routine ]; then
+            echo "- Studio deploy of \`${MAIN:0:7}\` started; it is **material** and waits for the founder's approval in \`studio-production.\`" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          ID=""; for _ in $(seq 1 30); do sleep 10
+            ID=$(gh run list -R "$R" --workflow studio-deploy.yml --event workflow_dispatch --limit 10 --json databaseId,displayTitle,createdAt \
+                 --jq "[.[] | select(.createdAt >= \"$SINCE\") | select(.displayTitle == \"Studio deploy $MAIN\")][0].databaseId // empty"); [ -n "$ID" ] && break; done
+          [ -n "$ID" ] || { echo "FAIL  the Studio deploy run did not start"; exit 1; }
+          gh run watch "$ID" -R "$R" --exit-status --interval 20 > /dev/null || { echo "FAIL  the routine Studio deploy did not complete (run $ID); a failed production check rolls back automatically"; exit 1; }
+          echo "- Routine Studio deploy of \`${MAIN:0:7}\` completed and verified (run $ID)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Alert on failure
+        if: failure()
+        run: bash atlas-tools/release/ops-alert.sh "Studio automatic release failed" "See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

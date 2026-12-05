@@ -2,6 +2,8 @@
 packages (see plotart_gallery.py). Public fields only; the whole artwork image is always shown
 (object-fit: contain), never cropped."""
 import html
+import json
+import os
 import re
 import plotart_opportunities as OPP  # noqa: E402  (opportunities shown publicly, 16 Nov 2026)
 import plotart_seo as SEO
@@ -38,6 +40,27 @@ def enquiry_form(pkg, w, endpoint, commission=False):
 STATUS = {"available": "Available", "reserved": "Reserved", "sold": "Sold", "not_for_sale": "Not for sale"}
 SHOWN = ("available", "reserved", "sold", "not_for_sale")
 
+
+
+def _name_parts(name):
+    name = str(name)
+    sep = re.compile(r"(\s{2,})") if re.search(r"\S\s{2,}\S", name.strip()) else re.compile(r"(\s+)")
+    return sep.split(name)
+
+
+def name_words(name):
+    """The artist's name, exactly as the artist styles it, with each word kept on one line (1 Dec 2026, mobile name
+    wrapping). In a letter-spaced name ("R o n a n  B o w e s") a run of two or more spaces separates the words, otherwise
+    a single space does; without this every letter of a letter-spaced name is a word of its own and may break onto a new
+    line. The text is unchanged; only <span class="pa-ag-nw"> is added around each word."""
+    return "".join(E(x) if i % 2 else ('<span class="pa-ag-nw">%s</span>' % E(x) if x else "") for i, x in enumerate(_name_parts(name)))
+
+
+def name_heading(name):
+    """The profile <h1>: name_words, with --pa-name-ch (the longest word, in characters) so the mobile style can size the
+    name to fit the screen."""
+    longest = max([len(x) for x in _name_parts(name)[::2] if x] or [1])
+    return '<h1 style="--pa-name-ch:%d">%s</h1>' % (longest, name_words(name))
 
 def shown(pkg):
     return [w for w in pkg["works"] if w["availability"] in SHOWN]
@@ -174,7 +197,7 @@ def commission_block(pkg, enquiry_endpoint):
             '\n  <div class="pa-ag-enq-c"><a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_commission_enquiry"%s>'
             'Enquire about a commission</a>%s</div>'
             '\n</div></section>\n') % (
-        E(name), E(commission_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint, commission=True))
+        name_words(name), E(commission_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint, commission=True))
 
 
 def enquiry_href(pkg, w=None):
@@ -356,10 +379,19 @@ def artist_related_line(pkg, launch=None):
     rel = sorted(count, key=lambda r: (-count[r], RELATED.index(r)))[:RELATED_MAX]
     if not rel:
         return ""
-    name = pkg["artist"]["display_name"]
-    first = name.split(" ")[0] if " " in name else name
+    name = artist_reference_name(pkg["artist"])
     return '<p class="pa-aw-cta-note">See %s’s work in the %s collection%s.</p>' % (
-        E(first), _series(['<a href="%s" data-pa-track="artist_related_collection">%s</a>' % (E(h), E(t)) for _, _, h, t in rel]), "s" if len(rel) > 1 else "")
+        E(name), _series(['<a href="%s" data-pa-track="artist_related_collection">%s</a>' % (E(h), E(t)) for _, _, h, t in rel]), "s" if len(rel) > 1 else "")
+
+
+# Most artist-page prose uses a first name after the full-name H1. Kevin Sharkey's search package deliberately repeats
+# the complete name in its two contextual headings, so those additional visible signals never collapse to "Kevin".
+FULL_NAME_REFERENCES = frozenset({"kevin-sharkey"})
+
+
+def artist_reference_name(artist):
+    name = artist["display_name"]
+    return name if artist.get("slug") in FULL_NAME_REFERENCES else (name.split(" ")[0] if " " in name else name)
 
 
 MORE_BY_MAX = 3   # one row of the gallery grid
@@ -381,6 +413,25 @@ def more_by(pkg, w):
         E(name), "".join(work_tile(pkg, x, sizes, "artwork_more_by_artist") for x in others))
 
 
+# Additional artist links (founder instruction, 30 Nov 2026): founder-curated links kept in atlas-tools/plotart-artist-links.json,
+# outside the Studio export, so every Studio publication and republication keeps them. Shown after Website and Instagram in
+# the same style. https only; a malformed file refuses the build rather than publishing a bad link.
+ADDITIONAL_LINKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plotart-artist-links.json")
+_LINK_URL = re.compile(r"^https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/[A-Za-z0-9._~/%-]*$")
+
+
+def additional_links(slug):
+    if not slug or not os.path.exists(ADDITIONAL_LINKS_FILE):
+        return []
+    data = json.load(open(ADDITIONAL_LINKS_FILE, encoding="utf-8"))
+    out = data.get("artists", {}).get(slug, [])
+    for x in out:
+        label, url = str(x.get("label", "")), str(x.get("url", ""))
+        if not (1 <= len(label.strip()) <= 40) or label != label.strip() or "<" in label or not _LINK_URL.match(url):
+            raise G.Refused("additional link for %s is not a valid label and https address: %r" % (slug, x))
+    return out
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -400,13 +451,15 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span></a>' % E(a["website"]))
     if a.get("instagram"):
         links.append('<a href="https://www.instagram.com/%s/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>' % E(a["instagram"]))
+    for x in additional_links(a.get("slug")):
+        links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(a["bio"]))
     cv = exhibitions_section(a)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
   <div class="pa-ag-id">%s<div>
-    %s<h1>%s</h1>
+    %s%s
     %s%s%s%s
   </div></div>
 </div></section>
@@ -429,7 +482,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 """ % (checks_panel(pkg, blocks) if preview else "",
        " has-portrait" if portrait else "", E(name), portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
-       E(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
+       name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
        OPP.artist_line(pkg),
@@ -437,10 +490,10 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
-       E(name.split(" ")[0] if " " in name else name), bio,
+       E(artist_reference_name(a)), bio,
        ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
        cv,
-       E(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
+       name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 
 
 def basket_block(w, origin):
@@ -704,9 +757,10 @@ def vg_collection(pkgs, spaces=25, layout=None, featured=()):
     # numbered twenty-five-position table) was removed on 21 Nov 2026 (founder brief "Remove public Founding positions
     # section"): a public presentation change only. The founding records, numbers, agreements, the Studio's Gallery order
     # and Review Desk, and the Founding 25 page are unchanged; the positions still order the wall above.
+    # Design standard (founder approval 29 Nov 2026): no Artists A–Z list under the gallery; every artist already appears
+    # once above (artist_index is kept for reference only and is not published).
     return """%s%s
-  %s
-  %s""" % (VG_BEGIN, hang, artist_index(pkgs), VG_END)
+  %s""" % (VG_BEGIN, hang, VG_END)
 
 
 def vg_region(html_text):
@@ -752,6 +806,11 @@ ARTIST_META = {
     # substances". (No nationality wording: the page states what he makes and where his studio is.)
     "fintan-whelan": ("Fintan Whelan – Abstract Paintings | PlotArt",
                       "Fintan Whelan, an abstract painter with a studio in Göttingen, layers pigment, oil and raw silk into translucent surfaces. See {works}{from_price}."),
+    # bio: "self-taught Irish artist"; "known for bold, colour-driven abstract works and distinctive figurative
+    # paintings". The published works named here are computed by the gallery build, and the page remains the source of
+    # their availability and enquiry route.
+    "kevin-sharkey": ("Kevin Sharkey | Irish Contemporary Artist | PlotArt",
+                       "Discover original abstract and figurative works by Irish artist Kevin Sharkey. See Black Magic, Twilight and Happy Couple, and enquire through PlotArt."),
 }
 TITLE_LIMIT, DESCRIPTION_LIMIT = 60, 160
 
@@ -804,7 +863,42 @@ def artist_meta(pkg):
     return title, description
 
 
-def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None):
+_NAV_GALLERIES = (("contemporary", "gallery/index.html"), ("spaces", "spaces/index.html"), ("being", "being/index.html"))
+_NAV_MEMBER = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
+_NAV_WORK = re.compile(r'data-pa-(?:opening|curated)="([a-z0-9-]+):([a-z0-9]+)"')
+
+
+def gallery_navigation(root, pkg):
+    """Return (artist current, {work id: current}) from the gallery pages' published membership and curation records.
+
+    Artist and artwork addresses are shared across galleries, so an unambiguous published placement selects that gallery;
+    anything absent or shared keeps the long-standing Contemporary default. The section aliases deliberately produce
+    aria-current="true", not "page": the current page is the artist or artwork, within that gallery section.
+    """
+    slug = pkg["artist"]["slug"]
+    memberships, placements = [], {}
+    for key, rel in _NAV_GALLERIES:
+        path = os.path.join(str(root), "plotart", rel)
+        try:
+            doc = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
+        member = _NAV_MEMBER.search(doc)
+        if member and slug in set(filter(None, member.group(1).split(","))):
+            memberships.append(key)
+        for artist, work in _NAV_WORK.findall(doc):
+            if artist == slug:
+                placements.setdefault(work, []).append(key)
+
+    def section(keys):
+        unique = list(dict.fromkeys(keys))
+        return "gallery:%s" % unique[0] if len(unique) == 1 else "vg"
+
+    artist_current = section(memberships)
+    return artist_current, {w["id"]: section(placements.get(w["id"], memberships)) for w in shown(pkg)}
+
+
+def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None, gallery_root=None):
     """Every page of one artist's gallery: [(path under plotart/, html)]. `page` is the page shell
     (plotart_shell.artist_page in production, build-plotart's page() in the builder)."""
     a = pkg["artist"]
@@ -812,9 +906,17 @@ def gallery_pages(pkg, page, enquiry_endpoint=None, basket_origin=None):
     scripts = ("plotart.js", "pa-enquiry.js") if enquiry_endpoint else ("plotart.js",)
     art_scripts = scripts + ("pa-basket.js",) if basket_origin else scripts
     title, description = artist_meta(pkg)
-    out = [page(base + "index.html", title, description, artist_body(pkg, enquiry_endpoint=enquiry_endpoint), scripts)]
+    artist_current, work_current = gallery_navigation(gallery_root, pkg) if gallery_root is not None else (None, {})
+
+    def render(path, page_title, page_description, body, page_scripts, current=None):
+        args = (path, page_title, page_description, body, page_scripts)
+        return page(*args, current=current) if current is not None else page(*args)
+
+    out = [render(base + "index.html", title, description, artist_body(pkg, enquiry_endpoint=enquiry_endpoint), scripts,
+                  artist_current)]
     ws = shown(pkg)
     for i, w in enumerate(ws):
-        out.append(page(base + w["slug"] + ".html", artwork_title(pkg, w), artwork_description(pkg, w),
-                        artwork_body(pkg, w, ws[i - 1] if i else None, ws[i + 1] if i + 1 < len(ws) else None, enquiry_endpoint=enquiry_endpoint, basket_origin=basket_origin), art_scripts))
+        out.append(render(base + w["slug"] + ".html", artwork_title(pkg, w), artwork_description(pkg, w),
+                          artwork_body(pkg, w, ws[i - 1] if i else None, ws[i + 1] if i + 1 < len(ws) else None, enquiry_endpoint=enquiry_endpoint, basket_origin=basket_origin),
+                          art_scripts, work_current.get(w["id"], artist_current)))
     return [(path, SEO.enrich_artist(path, doc, pkg)) for path, doc in out]

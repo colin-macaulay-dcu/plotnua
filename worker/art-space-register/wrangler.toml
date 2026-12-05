@@ -18,7 +18,9 @@ preview_urls = false    # one endpoint, not a family of live hostnames.
 # the Worker's durable 25-per-day cap. This Worker shares NO binding, base or
 # credential with worker/garden-register.
 # ---------------------------------------------------------------------------
-WRITES_ENABLED  = "true"
+# PAUSED 3 Dec 2026 (founder, 17:43): new homeowner registrations paused, every record kept. The register page is
+# closed (build-art-space-register.py INTEREST_PUBLIC = False); guard R2 refuses writes on while the page is closed.
+WRITES_ENABLED  = "false"
 EMAIL_ENABLED   = "false"   # there is NO mail adapter in this Worker.
 ORIGIN          = "https://plotnua.ie"
 EXTRA_ORIGINS   = "https://plotart.ie"   # domain migration R1, test go-live: production keeps its dashboard variables (--keep-vars), so this is set there too
@@ -99,6 +101,9 @@ APP_PRIVACY_VERSION = ""
 # Workers Logs. The code itself logs nothing (no console calls, no IP, no
 # user agent). Takes effect on the next `npx wrangler deploy` (writes stay off).
 # ---------------------------------------------------------------------------
+[triggers]
+crons = ["17 */6 * * *"]   # Host Art (28 Nov 2026): reconcile home registrations with PlotArt Studio; does nothing while STUDIO_HOST_FORWARD is "false"
+
 [observability]
 enabled = false
 

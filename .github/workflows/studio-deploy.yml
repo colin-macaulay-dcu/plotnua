@@ -10,6 +10,11 @@
 #   5. It deploys exactly that commit and checks the gallery order and reserved position 01 before and after.
 #      The live release is read from this workflow's own history of successful real runs (read-only):
 #      no job in this workflow can change the repository.
+# Automated release governance (founder approval 29 Nov 2026): "check" also runs the trusted classifier (risk-classify.py
+# from main, Studio scope, from the live release to this commit). A ROUTINE change deploys in "studio-production-auto"
+# (main only, no reviewer, holding only the Workers-Scripts deploy token): the token's scope is verified first, the gallery
+# order is saved and compared by separate jobs in release-automation, and a failed comparison rolls the Worker back at
+# once. Anything MATERIAL or uncertain deploys in "studio-production." and waits for the founder exactly as before.
 # dry_run: true goes through the same approval and builds the Worker without contacting Cloudflare (for testing).
 # Logs are public: no step prints a credential, an identifier from the environment, or any artist information.
 name: PlotArt Studio deploy
@@ -27,10 +32,19 @@ on:
         required: true
         type: boolean
         default: true
+      founder_approval:
+        description: "Always wait for the founder's approval, even for a routine change (can only make the route stricter)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   actions: read            # to read this workflow's own run history (which commit is live); nothing is written
+
+env:
+  AUTO_ENV: studio-production-auto     # the only no-reviewer environment holding a Cloudflare credential for this Worker
+  STUDIO_SCOPE: "worker/plotart-studio/,assets/brand/,plotart/assets/"
 
 concurrency:
   group: plotart-studio-cloudflare
@@ -40,6 +54,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    outputs:
+      environment: ${{ steps.route.outputs.environment }}
+      auto: ${{ steps.route.outputs.auto }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,11 +80,65 @@ jobs:
           COMMIT: ${{ inputs.commit }}
           MODE: ${{ inputs.dry_run && '--allow-unchanged' || '' }}
         run: bash atlas-tools/release/studio/guard.sh "$COMMIT" $MODE
+      # Governance (29 Nov 2026): this checkout is main (the job refuses any other ref), so the classifier and its policy
+      # are main's, never the commit's own. Routine -> studio-production-auto; anything else, any error -> the founder.
+      - name: Which approval this deployment needs (trusted classifier from main)
+        id: route
+        env:
+          STUDIO_LIVE_COMMIT: ${{ steps.live.outputs.commit }}
+          COMMIT: ${{ inputs.commit }}
+          FORCE_FOUNDER: ${{ inputs.founder_approval }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          LIVE="${STUDIO_LIVE_COMMIT:-$(sed -n 's/^BASELINE=\([0-9a-f]\{40\}\).*/\1/p' atlas-tools/release/studio/guard.sh)}"
+          E="studio-production."; A=false
+          if [ "$FORCE_FOUNDER" != true ] && CLS=$(python3 atlas-tools/release/risk-classify.py "$LIVE" "$COMMIT" "$STUDIO_SCOPE" 2>&1); then E="$AUTO_ENV"; A=true; fi
+          # a DRY RUN of a commit with no Studio change since the live release sends nothing and changes nothing: it checks
+          # the routine environment and its credential without asking the founder (1 Dec 2026; it used to wait for approval)
+          if [ "$FORCE_FOUNDER" != true ] && [ "$DRY" = true ] && git diff --quiet "$LIVE" "$COMMIT" -- $(echo "$STUDIO_SCOPE" | tr ',' ' '); then
+            E="$AUTO_ENV"; A=true; CLS="dry run, no Studio change since the live release: credential and routine-environment check only"; fi
+          [ "$FORCE_FOUNDER" != true ] || CLS="founder approval requested for this run"
+          echo "environment=$E" >> "$GITHUB_OUTPUT"; echo "auto=$A" >> "$GITHUB_OUTPUT"
+          { echo "### Approval route"; echo "- Environment: \`$E\` ($([ $A = true ] && echo 'routine: no approval' || echo 'founder approval'))"
+            echo "$CLS" | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "route: $E"
+
+  # Routine deployments only: the gallery order is read with the pipeline credentials held by release-automation (main
+  # only), so the no-reviewer deploy environment never holds them.
+  order-before:
+    needs: check
+    if: needs.check.outputs.auto == 'true' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    environment:
+      name: release-automation
+      deployment: false
+    outputs:
+      fingerprint: ${{ steps.save.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gallery order before
+        id: save
+        env:
+          STUDIO_URL: ${{ secrets.STUDIO_URL }}
+          STUDIO_PIPELINE_TOKEN: ${{ secrets.STUDIO_PIPELINE_TOKEN }}
+          STUDIO_ACCESS_CLIENT_ID: ${{ secrets.STUDIO_ACCESS_CLIENT_ID }}
+          STUDIO_ACCESS_CLIENT_SECRET: ${{ secrets.STUDIO_ACCESS_CLIENT_SECRET }}
+        run: |
+          node atlas-tools/release/studio/order-check.mjs save "$RUNNER_TEMP/order-before"
+          echo "fingerprint=$(cat "$RUNNER_TEMP/order-before")" >> "$GITHUB_OUTPUT"
 
   deploy:
-    needs: check
+    needs: [check, order-before]
+    if: always() && needs.check.result == 'success' && (needs.check.outputs.auto != 'true' || inputs.dry_run || needs.order-before.result == 'success')
     runs-on: ubuntu-latest
-    environment: "studio-production."   # the configured environment's exact name, including the final full stop
+    environment: ${{ needs.check.outputs.environment }}   # "studio-production." (founder approval) or studio-production-auto (routine)
+    outputs:
+      deployed: ${{ steps.deploy.outcome }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,6 +165,28 @@ jobs:
         run: |
           bash atlas-tools/release/studio/guard.sh "$COMMIT" $MODE
           test "$(git rev-parse HEAD)" = "$COMMIT" || { echo "REFUSED: the checked-out tree is not $COMMIT"; exit 1; }
+      - name: Routine again, by main's classifier (defence in depth; only in the no-reviewer environment)
+        if: needs.check.outputs.environment == env.AUTO_ENV
+        env:
+          STUDIO_LIVE_COMMIT: ${{ steps.live.outputs.commit }}
+          COMMIT: ${{ inputs.commit }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/trusted"
+          git fetch -q origin main 2>/dev/null || true   # the full-history checkout already holds origin/main
+          git archive origin/main atlas-tools/release/risk-classify.py atlas-tools/release/auto-policy.json atlas-tools/release/retired_addresses.py atlas-tools/release/studio/migration-check.py atlas-tools/release/studio/correction.py atlas-tools/release/studio/cf-token-scope.py | tar -x -C "$RUNNER_TEMP/trusted"
+          LIVE="${STUDIO_LIVE_COMMIT:-$(git show origin/main:atlas-tools/release/studio/guard.sh | sed -n 's/^BASELINE=\([0-9a-f]\{40\}\).*/\1/p')}"
+          if [ "$DRY" = true ] && git diff --quiet "$LIVE" "$COMMIT" -- $(echo "$STUDIO_SCOPE" | tr ',' ' '); then
+            echo "dry run, no Studio change since the live release: nothing can be deployed"; exit 0; fi
+          python3 "$RUNNER_TEMP/trusted/atlas-tools/release/risk-classify.py" "$LIVE" "$COMMIT" "$STUDIO_SCOPE" || { echo "REFUSED: not routine by main's policy: no deployment without the founder's approval"; exit 1; }
+      - name: The deploy credential is no broader than a Workers deployment (only in the no-reviewer environment)
+        if: needs.check.outputs.environment == env.AUTO_ENV
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail   # fix 29 Nov 2026: without it the tee hid a failed scope check and the job went on
+          python3 "$RUNNER_TEMP/trusted/atlas-tools/release/studio/cf-token-scope.py" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Production configuration (identifiers from the environment, never printed)
         env:
           STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
@@ -101,7 +194,7 @@ jobs:
           STUDIO_ACCESS_TEAM: ${{ vars.STUDIO_ACCESS_TEAM }}
         run: python3 atlas-tools/release/studio/render-config.py worker/plotart-studio
       - name: Gallery order before
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && needs.check.outputs.auto != 'true' }}
         env:
           STUDIO_URL: ${{ secrets.STUDIO_URL }}
           STUDIO_PIPELINE_TOKEN: ${{ secrets.STUDIO_PIPELINE_TOKEN }}
@@ -134,7 +227,7 @@ jobs:
       # repository and "Actions: read and write", to start the Idea Board publishing workflow when the founder approves,
       # edits or removes an idea. Kept in this environment's secrets; passed to Cloudflare on stdin; never printed.
       - name: Studio publishing token (only when the environment holds one)
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && needs.check.outputs.auto != 'true' }}
         working-directory: worker/plotart-studio
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
@@ -146,7 +239,7 @@ jobs:
             && echo "publishing token installed in the Studio" || { echo "FAIL  the publishing token could not be installed"; grep -iE "error" "$RUNNER_TEMP/secret.log" | grep -viE "token" | head -3; exit 1; }
       - name: Gallery order after
         id: after
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && needs.check.outputs.auto != 'true' }}
         env:
           STUDIO_URL: ${{ secrets.STUDIO_URL }}
           STUDIO_PIPELINE_TOKEN: ${{ secrets.STUDIO_PIPELINE_TOKEN }}
@@ -163,3 +256,60 @@ jobs:
         run: |
           npx --yes wrangler@4.150.0 rollback --config wrangler.production.toml --message "automatic rollback: failed post-deploy check (run ${{ github.run_id }})" -y > "$RUNNER_TEMP/rb.log" 2>&1 && echo "rolled back to the previous version" || { echo "FAIL  automatic rollback did not complete"; exit 1; }
           echo "- **rolled back automatically** after the post-deploy check failed" >> "$GITHUB_STEP_SUMMARY"
+
+  # Routine deployments only: production verification after the deployment, then an immediate rollback if it fails.
+  order-after:
+    needs: [check, order-before, deploy]
+    if: always() && needs.check.outputs.auto == 'true' && !inputs.dry_run && needs.deploy.outputs.deployed == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: release-automation
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gallery order after (identical, and 01 still held)
+        env:
+          BEFORE: ${{ needs.order-before.outputs.fingerprint }}
+          STUDIO_URL: ${{ secrets.STUDIO_URL }}
+          STUDIO_PIPELINE_TOKEN: ${{ secrets.STUDIO_PIPELINE_TOKEN }}
+          STUDIO_ACCESS_CLIENT_ID: ${{ secrets.STUDIO_ACCESS_CLIENT_ID }}
+          STUDIO_ACCESS_CLIENT_SECRET: ${{ secrets.STUDIO_ACCESS_CLIENT_SECRET }}
+        run: |
+          [[ "$BEFORE" =~ ^[0-9a-f]{64}$ ]] || { echo "FAIL  no saved gallery order"; exit 1; }
+          printf '%s' "$BEFORE" > "$RUNNER_TEMP/order-before"
+          node atlas-tools/release/studio/order-check.mjs compare "$RUNNER_TEMP/order-before"
+
+  rollback:
+    needs: [check, deploy, order-after]
+    if: always() && needs.check.outputs.auto == 'true' && needs.deploy.outputs.deployed == 'success' && needs.order-after.result != 'success'
+    runs-on: ubuntu-latest
+    environment: studio-production-auto
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Production configuration (identifiers from the environment, never printed)
+        env:
+          STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
+          STUDIO_ACCESS_AUD: ${{ vars.STUDIO_ACCESS_AUD }}
+          STUDIO_ACCESS_TEAM: ${{ vars.STUDIO_ACCESS_TEAM }}
+        run: python3 atlas-tools/release/studio/render-config.py worker/plotart-studio
+      - name: Automatic rollback to the previous version
+        working-directory: worker/plotart-studio
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STUDIO_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.150.0 rollback --config wrangler.production.toml --message "automatic rollback: failed post-deploy check (run ${{ github.run_id }})" -y > "$RUNNER_TEMP/rb.log" 2>&1 && echo "rolled back to the previous version" || { echo "FAIL  automatic rollback did not complete"; exit 1; }
+          echo "- **rolled back automatically** after the post-deploy check failed" >> "$GITHUB_STEP_SUMMARY"
+      - name: The run is marked failed (so this commit is never recorded as the live Studio release)
+        run: exit 1

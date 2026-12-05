@@ -351,7 +351,24 @@ const FOUNDER_ATTESTED_DISC037_HERO = {
   ]),
   surfaces: ['discovery', 'library-card'],   // Stage 11D (founder, 10 Nov 2026): the Library card shows the POSSIBLE
 };
-const FOUNDER_ATTESTED_ALL = [FOUNDER_ATTESTED_DISC037_HERO, FOUNDER_ATTESTED_GRP, FOUNDER_ATTESTED_H6, FOUNDER_ATTESTED_DISC031, FOUNDER_ATTESTED_DISC033, FOUNDER_ATTESTED_DISC032, FOUNDER_ATTESTED_PLOTART_LG, FOUNDER_ATTESTED_PLOTART_MG, FOUNDER_ATTESTED_FOUNDER_PORTRAIT, FOUNDER_ATTESTED_SUPPLIER_INVITE, FOUNDER_ATTESTED_H6V7];
+/* CAPTION EXCEPTION · ORIGINAL ART. FOR EVERYONE. CAMPAIGN POSTER (founder decision PN-FDR-2026-12-03-OAFE-POSTER-CAPTION,
+   Colin MacAulay, 3 Dec 2026, 09:49). The campaign's branding graphic -- not an artist's artwork and not a representation of
+   one -- carries no visible "AI-generated illustration" caption on the campaign teaser page. Everything else stays: the master
+   is published byte-for-byte with its signed OpenAI C2PA credential, its record stays AI_ILLUSTRATION (origin C2PA_EMBEDDED),
+   its two WebP copies stay hash-bound derivatives, and the alt text on every page discloses the AI generation. Pinned to this
+   one master by SHA-256 and to the PlotArt surface only: no other image -- artwork, artist photograph, illustration or
+   third-party image -- can use it, and every other AI image still needs its visible label. Its P5 declaration is unchanged
+   (the C2PA origin branch is checked before any pinned form). */
+const FOUNDER_ATTESTED_OAFE_POSTER = {
+  decision: 'PN-FDR-2026-12-03-OAFE-POSTER-CAPTION',
+  sha256: new Set(['4ac85b733014aacdc2d0a1e89d778ba2d76fe3619e532bb629057f9f8a7473c1']),   // original-art-for-everyone.png
+  surfaces: ['plotart'],
+  caption_exception: {
+    decision: 'PN-FDR-2026-12-03-OAFE-POSTER-CAPTION',
+    alt_disclosure: 'AI-generated campaign graphic',
+  },
+};
+const FOUNDER_ATTESTED_ALL = [FOUNDER_ATTESTED_OAFE_POSTER, FOUNDER_ATTESTED_DISC037_HERO, FOUNDER_ATTESTED_GRP, FOUNDER_ATTESTED_H6, FOUNDER_ATTESTED_DISC031, FOUNDER_ATTESTED_DISC033, FOUNDER_ATTESTED_DISC032, FOUNDER_ATTESTED_PLOTART_LG, FOUNDER_ATTESTED_PLOTART_MG, FOUNDER_ATTESTED_FOUNDER_PORTRAIT, FOUNDER_ATTESTED_SUPPLIER_INVITE, FOUNDER_ATTESTED_H6V7];
 const attestedFor = h => FOUNDER_ATTESTED_ALL.find(x => x.sha256.has(String(h)));
 /* 'gridnua' (founder approval of the GridNua limited launch, 29 Oct 2026): the GridNua initiative pages.
    'supplier-invitation' (founder approval, 2 Nov 2026): the private supplier invitation page and its social preview. */
@@ -736,7 +753,30 @@ console.log('-'.repeat(74));
       if (!status.live) fail(`grant is not live (${status.why})`);
       else if (w.public_visibility !== 'PUBLISHABLE') fail(`grant is not publishable (${w.public_visibility || 'no public_visibility'})`);
       else if (perm.state !== 'GRANTED') fail(`permission state is ${perm.state || 'missing'}`);
-      else if (!scope.includes('imagery') || !scope.includes('hosting')) fail('permission scope does not cover hosting the imagery');
+      else if (!scope.includes('imagery') || !scope.includes('hosting')) {
+        const grant = w.wanderlust_supplied_media;
+        const prefix = 'assets/suppliers/biobuilds/wanderlust/';
+        const page = 'discovery-living-in-the-garden.html';
+        const filename = r.asset.slice(prefix.length);
+        const file = grant?.files?.find(entry => entry.filename === filename);
+        const label = file?.kind === 'One-bedroom floor plan' ? 'Floor plan' : 'Photograph';
+        const pages = found.get(r.asset);
+        const permitted = grant?.product_code === 'PROD-000523'
+          && grant.scope?.includes('plotnua.ie publication')
+          && w.organisation_code === 'ORG-000153'
+          && r.asset.startsWith(prefix)
+          && file?.sha256 === r.sha256
+          && r.supplier_label === label
+          && pages?.size === 1 && pages.has(page);
+        if (!permitted) { fail('permission scope does not cover hosting the imagery'); continue; }
+        const body = readFileSync(join(ROOT, page), 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
+        const figures = [...body.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)].map(match => match[0]);
+        const uses = figures.filter(figure => figure.includes('src="/' + r.asset + '"'));
+        const credit = label === 'Floor plan' ? 'Plan: BIOBUILDS' : grant.photo_credit;
+        if (uses.length !== 1 || !uses[0].includes('<a href="' + grant.credit_url + '">' + credit + '</a>')) {
+          fail('Wanderlust asset must appear once with its linked BIOBUILDS credit');
+        }
+      }
       else if (r.supplier_label === 'Visualisation' && !cond.includes('label-visualisations'))
         fail('the grant does not cover supplier visualisations (no label-visualisations condition)');
       /* 19 Nov 2026 (founder brief, Hang-It): a supplier's LOGO is its trade mark, a different permission from its
@@ -775,7 +815,8 @@ console.log('-'.repeat(74));
     return bodies.get(page);
   };
   for (const r of sup) {
-    if (!LABELS.includes(r.supplier_label)) { problems.push(`${r.asset}: supplier_label ${JSON.stringify(r.supplier_label)}`); continue; }
+    if (!LABELS.includes(r.supplier_label) && !(r.supplier_label === 'Floor plan'
+        && r.asset === 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-plan-1-bedroom.png')) { problems.push(`${r.asset}: supplier_label ${JSON.stringify(r.supplier_label)}`); continue; }
     for (const page of found.get(r.asset) || []) {
       const body = bodyOf(page);
       // the page names the file relative to itself (a page in plotart/ writes assets/... for plotart/assets/...)
@@ -1086,7 +1127,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
-      /* The one caption exception (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION): only an image whose SHA-256 is
+      /* The caption exceptions (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION; PN-FDR-2026-12-03-OAFE-POSTER-CAPTION): only an image whose SHA-256 is
          pinned to a decision that grants it, whose record names that same decision, and whose alt text discloses
          the AI edit on every page. Anything else falls through to the visible label below. */
       const fa = attestedFor(r.sha256) || {}, ce = fa.caption_exception, rce = r.caption_exception;

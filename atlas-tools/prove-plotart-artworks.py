@@ -269,7 +269,7 @@ else:
 # reordered both collections). Covers All Artworks AND Large Artworks. Expected values are an independent fixture,
 # not read from C.COLLECTION_ARTIST_ORDER: the order the artists were first published, and the order both pages
 # had before the five updates (commit 6ec021f^).
-FIRST_PUBLISHED = ["leah-hewson", "ciaran-mccoy", "mark-kavanagh-rasher", "daniel-chester", "anna-marie-savage",
+FIRST_PUBLISHED = ["leah-hewson", "pigsy", "mark-kavanagh-rasher", "daniel-chester", "anna-marie-savage",
                    "fintan-whelan", "nessa-mccormack", "karen-ebbs",
                    "lena-fawaz", "sarah-fitzgibbon"]   # 17 Nov 2026, in the order both collections already showed them
 COLLS = ["artworks/index.html", "large-artworks/index.html"]
@@ -352,8 +352,8 @@ def newcomer(slug, accepted, approved, first=None):
     return n
 
 
-pk = packages + [newcomer("test-new-b", "2026-12-02T00:00:00Z", "2026-12-03T00:00:00Z"),
-                 newcomer("test-new-a", "2026-12-01T00:00:00Z", "2026-12-04T00:00:00Z")]
+pk = packages + [newcomer("test-new-b", "2098-12-02T00:00:00Z", "2098-12-03T00:00:00Z"),
+                 newcomer("test-new-a", "2098-12-01T00:00:00Z", "2098-12-04T00:00:00Z")]
 for p in COLLS:
     seen = first_seen(order_of(pk, p))
     recorded = [a for a in seen if not a.startswith("test-new-")]
@@ -368,9 +368,9 @@ for p in COLLS:
 # from the order they were first approved. They follow the recorded artists in FIRST-APPROVAL order, and nothing routine
 # moves them: a licence re-acceptance, a republish (new approval date) or an edited name (independent fixture, not read
 # from the code).
-pkn = packages + [newcomer("test-zed", "2026-12-01T09:00:00Z", "2026-12-01T10:00:00.000Z", first="2026-12-01T10:00:00.000Z"),
-                  newcomer("test-amy", "2026-12-02T09:00:00Z", "2026-12-02T10:00:00.000Z", first="2026-12-02T10:00:00.000Z"),
-                  newcomer("test-mid", "2026-12-03T09:00:00Z", "2026-12-03T10:00:00.000Z", first="2026-12-03T10:00:00.000Z")]
+pkn = packages + [newcomer("test-zed", "2098-12-01T09:00:00Z", "2098-12-01T10:00:00.000Z", first="2098-12-01T10:00:00.000Z"),
+                  newcomer("test-amy", "2098-12-02T09:00:00Z", "2098-12-02T10:00:00.000Z", first="2098-12-02T10:00:00.000Z"),
+                  newcomer("test-mid", "2098-12-03T09:00:00Z", "2098-12-03T10:00:00.000Z", first="2098-12-03T10:00:00.000Z")]
 WANT_NEW = ["test-zed", "test-amy", "test-mid"]
 for p in COLLS:
     base_n = order_of(pkn, p)
@@ -466,7 +466,7 @@ for _p in C.LANDING:
           and ('<link rel="canonical" href="%s">' % SEO.canonical(_p)) in _doc
           and ("<loc>%s</loc>" % SEO.canonical(_p)) in (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     check("G3 %s: never in the main navigation" % _p, ('href="%s"' % SEO.canonical(_p)) not in (ROOT / "plotart/index.html").read_text(encoding="utf-8")
-          and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-pills.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
+          and ('href="%s"' % _p.replace("index.html", "")) not in re.search(r'<nav class="pa-nav.*?</nav>', (ROOT / "plotart/index.html").read_text(encoding="utf-8"), re.S).group(0))
     _empty = C.collection([], _p)
     check("G3 %s: graceful empty state" % _p, C.COLLECTIONS[_p]["empty"] in _empty and "pa-coll-grid" not in _empty and "../gallery/" in _empty)
     check("G3 %s: no nationality claim and no meta keywords" % _p, "Irish artist" not in _doc and 'name="keywords"' not in _doc)

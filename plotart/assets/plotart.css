@@ -715,6 +715,20 @@ body.pa .pa-vgc-pos > a:focus-visible{ outline-offset:-3px; border-radius:0; }
 .pa-ag-portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
 .pa-ag-hero h1{ font-size:clamp(46px, 7vw, 96px); margin:12px 0 10px; }
 .pa-ag-meta{ margin:0; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra-text); }
+/* Artist names on small screens (1 Dec 2026). A word of the name never breaks across lines (this matters most for a
+   letter-spaced name, where every letter would otherwise be its own word). Below 640px the profile stacks: portrait, then
+   the name at full width, sized so its longest word fits the screen (--pa-name-ch, written by the page template), then the
+   discipline, location and badges. The desktop layout is unchanged. */
+.pa-ag-nw{ white-space:nowrap; }
+.pa-ag-id > div{ min-width:0; }
+.pa-ag-hero h1{ text-wrap:balance; }
+@media (max-width:639px){
+  .pa-ag-id{ flex-direction:column; align-items:flex-start; gap:18px; }
+  .pa-ag-id > div{ width:100%; }
+  .pa-ag-portrait{ width:88px; }
+  .pa-ag-hero h1{ margin:8px 0 12px; line-height:1.02;
+    font-size:clamp(26px, calc((100vw - 2 * var(--gut)) / (var(--pa-name-ch, 8) * .56)), 46px); }
+}
 .pa-ag-statement{ margin:18px 0 0; max-width:40ch; font-family:var(--serif); font-size:clamp(22px, 2.4vw, 30px); line-height:1.25; color:var(--lime); }
 .pa-ag-works{ background:linear-gradient(180deg, #29292B 0%, #262628 100%); border-top:1px solid var(--line); }
 .pa-ag-works .pa-wrap{ padding-top:clamp(28px, 3vw, 44px); padding-bottom:clamp(56px, 7vw, 104px); }
@@ -1008,3 +1022,130 @@ html.pa-lb-on{ overflow:hidden; }
 @media (max-width:980px){ .pa-pills.pa-pills--hire{ grid-template-columns:repeat(4, minmax(0, 1fr)); } }   /* 4 + 3: no pill left alone */
 @media (max-width:860px){ :where(body.pa) .pa-pills .pa-pill--dd{ padding:0 4px; font-size:13px; letter-spacing:0; } }
 /* ==== pa-galleries-nav:end ==== */
+
+/* ==== pa-standard:begin · PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page
+   provides content, the footer provides supporting links. One header (typographic, sticky) and one footer on every page
+   (plotart_shell.std_header / std_footer; guard L24). ==== */
+.pa-head--std .pa-wrap{ min-height:88px; padding-top:8px; padding-bottom:8px; gap:clamp(20px, 3vw, 44px); flex-wrap:nowrap; }
+.pa-head--std .pa-logo{ height:70px; }
+.pa-nav{ display:flex; align-items:center; gap:clamp(18px, 2.2vw, 34px); flex:1; min-width:0; }
+:where(body.pa) .pa-nav a{ text-decoration:none; white-space:nowrap; padding:8px 0; border-bottom:1px solid transparent; letter-spacing:.005em; }
+:where(body.pa) .pa-nav a.pa-nav-g{ color:var(--ivory); font-size:17px; font-weight:500; }
+:where(body.pa) .pa-nav a.pa-nav-c{ color:var(--stone); font-size:16px; }
+:where(body.pa) .pa-nav a.pa-nav-c:first-of-type, :where(body.pa) .pa-nav a.pa-nav-g + a.pa-nav-c{ margin-left:clamp(6px, 1.8vw, 26px); }
+:where(body.pa) .pa-nav a:hover{ color:var(--ivory); border-bottom-color:var(--line-2); }
+:where(body.pa) .pa-nav a[aria-current]{ color:var(--ivory); border-bottom-color:var(--ivory); }
+.pa-util{ display:flex; align-items:center; gap:18px; margin-left:auto; flex:none; }
+:where(body.pa) .pa-util a.pa-pill--out{ display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 15px; border-radius:999px; font-size:14.5px;
+  background:#1F3B2E; border:1px solid rgba(143,175,138,.30); color:#F2EFE6; text-decoration:none; }
+:where(body.pa) .pa-util a.pa-pill--out:hover{ background:#244536; color:#fff; }
+:where(body.pa) a.pa-ulogin{ color:var(--stone); font-size:14.5px; text-decoration:none; white-space:nowrap; }
+:where(body.pa) a.pa-ulogin:hover{ color:var(--ivory); text-decoration:underline; }
+@media (max-width:1100px) and (min-width:721px){
+  .pa-head--std .pa-wrap{ flex-wrap:wrap; row-gap:0; }
+  .pa-head--std .pa-nav{ order:3; flex-basis:100%; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
+  .pa-head--std .pa-logo{ height:60px; }
+}
+@media (max-width:720px){
+  .pa-head--std .pa-nav, .pa-head--std .pa-util{ display:none; }
+  .pa-head--std .pa-wrap{ min-height:64px; padding-top:4px; padding-bottom:4px; }
+  .pa-head--std .pa-logo{ height:56px; }
+  .pa-head--std{ --pn-sm-top:72px; }
+  .pa-head--std a.pa-ig{ margin-left:auto; }
+  .pa-head--std .pa-ig + .pn-sm{ margin-left:6px; }
+}
+.pa-foot--std{ padding:56px 0 36px; }
+.pa-foot--std .pa-wrap{ grid-template-columns:1.3fr repeat(5, 1fr); gap:28px; }
+.pa-foot--std .pa-foot-brand img{ width:44px; height:auto; }
+.pa-foot--std .pa-foot-brand p{ margin:12px 0 0; max-width:30ch; font-size:14.5px; color:var(--stone); }
+body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:13.5px; color:var(--mute); margin-bottom:12px; }
+.pa-foot--std ul{ gap:9px; }
+:where(body.pa) .pa-foot--std a{ color:var(--stone); font-size:15px; }
+:where(body.pa) .pa-foot--std a:hover{ color:var(--ivory); }
+.pa-foot--std .pa-foot-brand a{ font-size:inherit; text-decoration:underline; }
+/* PlotArt Instagram (29 Nov 2026): quiet monochrome icon in the header on every width; secondary text link in the footer */
+:where(body.pa) .pa-head--std a.pa-ig{ display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; height:40px; border-radius:999px; color:var(--stone); text-decoration:none; }
+:where(body.pa) .pa-head--std a.pa-ig:hover, :where(body.pa) .pa-head--std a.pa-ig:focus-visible{ color:var(--ivory); background:rgba(242,235,224,.06); }
+@media (min-width:721px){ .pa-head--std .pa-util + a.pa-ig{ margin-left:calc(8px - clamp(20px, 3vw, 44px)); } }
+.pa-foot--std .pa-foot-brand .pa-foot-social{ margin-top:16px; }
+:where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a{ display:inline-flex; align-items:center; gap:9px; text-decoration:none; color:var(--stone); font-size:14.5px; }
+:where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a:hover, :where(body.pa) .pa-foot--std .pa-foot-brand .pa-foot-social a:focus-visible{ color:var(--ivory); }
+@media (max-width:1100px){ .pa-foot--std .pa-wrap{ grid-template-columns:repeat(3, 1fr); } .pa-foot--std .pa-foot-brand{ grid-column:1 / -1; } }
+@media (max-width:600px){ .pa-foot--std .pa-wrap{ grid-template-columns:1fr 1fr; gap:28px 20px; } :where(body.pa) .pa-foot--std a{ display:inline-block; padding:3px 0; } }
+.pa-textlink{ color:var(--ivory); text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px; font-size:15px; }
+/* Homepage (design standard): heading, one line, the three gallery panels, the discreet availability link, Art for Hire and
+   Host Art, two short lines. The Contemporary panel shows its Studio-curated opening's first work (whole, never cropped). */
+.pa-gx.pa-gx--std{ padding:clamp(48px, 7vw, 96px) 0 0; }
+.pa-gx--std .pa-gx-h1{ font-size:clamp(46px, 6.4vw, 92px); line-height:1; margin:0; }
+.pa-gx-line{ font-family:var(--serif); font-size:clamp(22px, 2.2vw, 30px); color:var(--stone); margin:14px 0 0; }
+.pa-gx-panels{ list-style:none; margin:clamp(32px, 4vw, 52px) 0 0; padding:0; display:grid; grid-template-columns:2fr 1fr; grid-template-rows:auto auto; gap:clamp(14px, 1.8vw, 24px); }
+.pa-gx-panels.is-equal{ grid-template-columns:repeat(3, 1fr); grid-template-rows:auto; }
+.pa-gx-panels.has-two-open{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:auto auto; }
+.pa-gxp > a{ display:flex; flex-direction:column; justify-content:flex-end; height:100%; box-sizing:border-box; text-decoration:none; color:var(--ivory);
+  border:1px solid var(--line); border-radius:4px; padding:clamp(22px, 2.6vw, 34px); }
+.pa-gxp h2{ font-size:clamp(36px, 3.6vw, 52px); line-height:1; }
+.pa-gxp p{ color:var(--stone); margin:10px 0 0; }
+.pa-gxp small{ display:block; color:var(--mute); font-size:13.5px; margin-top:12px; }
+.pa-gxp > a:hover h2, .pa-gxp > a:focus-visible h2{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.12em; }
+.pa-gx-panels:not(.is-equal):not(.has-two-open) .pa-gxp--art{ grid-row:1 / span 2; }
+.pa-gxp--art > a{ flex-direction:row; align-items:stretch; padding:0; background:#232426; border-color:transparent; }
+.pa-gxp-art{ flex:1.1; display:flex; align-items:center; justify-content:center; padding:clamp(20px, 3vw, 44px); }
+.pa-gxp-art img{ max-height:440px; width:auto; height:auto; max-width:100%; object-fit:contain; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+.pa-gxp-t{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; }
+.pa-gxp--art .pa-gxp-t{ padding:clamp(24px, 3vw, 40px); border-left:1px solid var(--line); }
+.pa-gx-panels.is-equal .pa-gxp--art > a{ flex-direction:column; }
+.pa-gx-panels.is-equal .pa-gxp--art .pa-gxp-t{ border-left:0; border-top:1px solid var(--line); }
+.pa-gx-panels.has-two-open .pa-gxp--art{ grid-row:1; }
+.pa-gx-panels.has-two-open .pa-gxp:not(.pa-gxp--art){ grid-column:1 / -1; }
+.pa-gx-panels.has-two-open .pa-gxp-art{ padding:clamp(18px, 2vw, 28px); }
+.pa-gx-panels.has-two-open .pa-gxp-art img{ max-height:300px; }
+.pa-gx--std .pa-gx-avail{ margin:22px 0 0; font-size:15px; color:var(--mute); }
+.pa-hsv{ padding:clamp(56px, 7vw, 88px) 0 0; }
+.pa-hsv-grid{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
+.pa-hsv-grid a{ text-decoration:none; color:var(--ivory); padding:clamp(24px, 3vw, 36px) clamp(0px, 2vw, 28px) clamp(24px, 3vw, 36px) 0; }
+.pa-hsv-grid a + a{ border-left:1px solid var(--line); padding-left:clamp(20px, 3vw, 36px); }
+.pa-hsv-grid h2{ font-size:clamp(30px, 2.8vw, 40px); }
+.pa-hsv-grid a:hover h2, .pa-hsv-grid a:focus-visible h2{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.12em; }
+.pa-hsv-grid p{ color:var(--stone); margin:8px 0 0; max-width:46ch; }
+.pa-home-lines{ padding-top:28px; padding-bottom:clamp(56px, 7vw, 88px); }
+.pa-home-line{ margin:6px 0 0; color:var(--mute); font-size:15px; }
+.pa-home-line a{ color:var(--ivory); text-decoration:underline; text-underline-offset:.25em; }
+@media (max-width:900px){
+  .pa-gx-panels, .pa-gx-panels.is-equal{ grid-template-columns:1fr 1fr; }
+  .pa-gx-panels .pa-gxp--art{ grid-column:1 / -1; grid-row:auto !important; }
+  .pa-gx-panels.has-two-open .pa-gxp--art{ grid-column:auto; }
+  .pa-gxp--art > a{ flex-direction:column; }
+  .pa-gxp--art .pa-gxp-t{ border-left:0; border-top:1px solid var(--line); }
+  .pa-gxp-art img{ max-height:380px; }
+  .pa-gx-panels.has-two-open .pa-gxp-art img{ max-height:240px; }
+  .pa-hsv-grid{ grid-template-columns:1fr; }
+  .pa-hsv-grid a + a{ border-left:0; border-top:1px solid var(--line); padding-left:0; }
+}
+@media (max-width:520px){
+  .pa-gx-panels, .pa-gx-panels.is-equal, .pa-gx-panels.has-two-open{ grid-template-columns:1fr; }
+  .pa-gx-panels.has-two-open .pa-gxp--art > a{ flex-direction:row; }
+  .pa-gx-panels.has-two-open .pa-gxp--art .pa-gxp-t{ border-top:0; border-left:1px solid var(--line); padding:18px; }
+  .pa-gx-panels.has-two-open .pa-gxp-art{ flex:0 0 42%; padding:14px; }
+  .pa-gx-panels.has-two-open .pa-gxp-art img{ max-height:190px; }
+  .pa-gx-panels.has-two-open .pa-gxp h2{ font-size:32px; }
+}
+/* Spaces and Being in preparation: heading block, status, one link, one compact line for artists. No placeholder artwork. */
+.pa-gh.pa-gh--std{ padding-bottom:clamp(24px, 3vw, 40px); }
+.pa-gh.pa-gh--std .pa-gh-status{ border:0; padding:0; background:none; color:var(--mute); letter-spacing:.02em; text-transform:none; font-size:14.5px; margin:22px 0 0; }
+.pa-gh-next{ margin:16px 0 0; }
+.pa-gh-artists.pa-gh-artists--std{ padding:clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 80px); border-top:1px solid var(--line); }
+.pa-gh-artists.pa-gh-artists--std .pa-wrap{ display:block; }
+.pa-gh-artists.pa-gh-artists--std p{ color:var(--mute); max-width:70ch; margin:0; }
+/* Galleries: artist introductions are shortened to three lines; the full text is on each artist's page. */
+.pa-vg2-collection .pa-fa-intro{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.pa-vg2-hero .pa-textlink{ font-size:15px; }
+/* Art for Hire: one pricing section carries the prominent figures, the split and the table. */
+#pricing .afx-figs{ margin-top:clamp(24px, 3vw, 36px); }
+#pricing .afx-price{ margin-top:clamp(28px, 3vw, 40px); }
+/* ==== pa-standard:end ==== */
+/* Original Art. For Everyone. (founder brief, 3 Dec 2026): the one discreet campaign link in the standard header, after the
+   gallery and commercial links, set apart by a hairline; smaller and quieter than the gallery links */
+:where(body.pa) .pa-nav a.pa-nav-x{ position:relative; color:var(--stone); font-size:14.5px; margin-left:clamp(14px, 1.6vw, 24px); }
+:where(body.pa) .pa-nav a.pa-nav-x::before{ content:""; position:absolute; left:calc(-1 * clamp(10px, 1.1vw, 16px)); top:50%; width:1px; height:14px; margin-top:-7px; background:var(--line-2); }
+:where(body.pa) .pa-nav a.pa-nav-x:hover{ color:var(--ivory); }
+:where(body.pa) .pa-nav a.pa-nav-x[aria-current]{ color:var(--ivory); }

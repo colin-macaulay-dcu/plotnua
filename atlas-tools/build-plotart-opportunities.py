@@ -117,7 +117,7 @@ def render(packages, path=PATH):
         title, desc = OPP.commissions_meta(packages)
     home = (ROOT / "plotart/index.html").read_text(encoding="utf-8")
     header = re.search(r'<header class="pa-head.*?</header>', home, re.S).group(0).replace(' aria-current="page"', "")
-    footer = re.search(r'<footer class="pa-foot">.*?</footer>', home, re.S).group(0)
+    footer = re.search(r'<footer class="pa-foot[^"]*">.*?</footer>', home, re.S).group(0)
     # one level down: every relative link in the shared header and footer gains ../
     fix = lambda s: re.sub(r'(href|src|srcset)="(?!https?:|/|#|mailto:)([^"]+)"', lambda m: '%s="../%s"' % (m.group(1), m.group(2)), s)
     header, footer = fix(header), fix(footer)

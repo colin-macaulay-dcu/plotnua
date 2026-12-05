@@ -7,12 +7,14 @@
 // PLOTART_ADDRESS = "plotart.ie" (only at the founder-approved cutover) answers /plotart and /plotart/<path> with an
 // exact 301 to https://plotart.ie/<path>, query kept. Paths that merely begin with the same letters are never matched.
 import { createSite } from '../../site-common/serve.js';
+import { retiredArtist } from '../../plotart-site/src/index.js';   // retired artist addresses: one hop, not two (30 Nov 2026)
 
 export function plotartMove(url, env) {
   if (env.PLOTART_ADDRESS !== 'plotart.ie') return null;
   const p = url.pathname;
   if (p !== '/plotart' && !p.startsWith('/plotart/')) return null;
-  return 'https://plotart.ie' + (p.length > 8 ? p.slice(8) : '/') + url.search;
+  const rest = p.length > 8 ? p.slice(8) : '/';
+  return 'https://plotart.ie' + (retiredArtist(rest) || rest) + url.search;
 }
 
 const site = createSite({ apex: 'plotnua.ie', redirect: plotartMove, cacheControl: 'max-age=600' }); // as GitHub Pages

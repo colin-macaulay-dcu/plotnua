@@ -58,15 +58,19 @@ const d1 = (await rows('gallery_showcase', 'draft')) + '|' + (await rows('galler
 const bad = [
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items, { artist_id: 'adan', artwork_id: null }] }),                         // an artist twice
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: TEST, artwork_id: 'watestacct1' }] }),                          // test account
-  await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: null }, ...items.slice(1, 4)] }),          // opening without an artwork
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: 'waben1' }] }),                             // another artist's work
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items.slice(0, 3), { artist_id: 'aeve', artwork_id: 'waann2' }] }),       // 4+ another artist's work
   await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [...items.slice(0, 3), { artist_id: 'azzz', artwork_id: null }] }),           // not a member
   await call('PUT', '/api/admin/curation/contemporary', 'ann@example.test', { items }),                                                                 // an artist
 ];
-check('C4 refused, changing nothing: an artist twice, a test account, an opening place without an available artwork, another artist\'s work (opening or later), a non-member; only the founder can save',
-  bad.slice(0, 6).every(x => x.s === 400 || x.s === 409) && bad[6].s === 403 && (await rows('gallery_showcase', 'draft')) + '|' + (await rows('gallery_curation', 'draft')) === d1,
+check('C4 refused, changing nothing: an artist twice, a test account, another artist\'s work (opening or later), a non-member; only the founder can save',
+  bad.slice(0, 5).every(x => x.s === 400 || x.s === 409) && bad[5].s === 403 && (await rows('gallery_showcase', 'draft')) + '|' + (await rows('gallery_curation', 'draft')) === d1,
   JSON.stringify(bad.map(x => x.s)));
+// founder operating model (29 Nov 2026): an opening place saved without an artwork takes the artist's first available work
+const auto1 = await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aann', artwork_id: null }, ...items.slice(1, 4)] });
+check('C4b an opening place without a chosen artwork is saved with the artist\'s first available work (selected automatically)',
+  auto1.s === 200 && (await rows('gallery_showcase', 'draft')).startsWith('1:ann=waann1,'), auto1.t.slice(0, 200));
+await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items });   // back to the draft above
 const old = [await call('PUT', '/api/admin/showcase/contemporary', FOUNDER, { items: [{ position: 1, artist_id: 'aann', artwork_id: 'waann1' }] }), await call('POST', '/api/admin/showcase/contemporary/publish', FOUNDER)];
 check('C5 the separate showcase writes are closed once curation is installed (no partial update outside Curate)', old.every(x => x.s === 409) && (await rows('gallery_showcase', 'draft')).startsWith('1:dan'), JSON.stringify(old.map(x => x.s)));
 let dup = 'refused'; try { await db.prepare("INSERT INTO gallery_curation VALUES ('contemporary','draft',9,'adan',NULL,'2026-11-26T00:00:00.000Z','f@x.ie')").run(); dup = 'ok'; } catch { /* */ }
@@ -116,7 +120,7 @@ check('C14 founding positions, Artists in Focus records, gallery order, membersh
   JSON.stringify(JSON.parse(await keep()).slice(0, 4)) === JSON.stringify(JSON.parse(k0).slice(0, 4)));
 
 /* ---- U · the founder's Curate screen ---- */
-const b = await chromium.launch();
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 const ctx = await b.newContext({ viewport: { width: 1400, height: 1100 }, extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': token(FOUNDER) } });
 const pg = await ctx.newPage(); pg.on('dialog', d => d.accept()); const errs = []; pg.on('pageerror', e => errs.push(String(e)));
 await pg.goto(url + '/admin', { waitUntil: 'networkidle' }); await pg.waitForTimeout(600);
@@ -129,10 +133,13 @@ await pg.locator('.st-gm-tabs button[data-g="contemporary"]').click(); await pg.
 const card = await pg.locator('.st-cu').innerText();
 const names = async () => pg.$$eval('.st-cu-row .st-cu-who .st-work-t', x => x.map(e => e.textContent.replace('TEST', '').trim()));
 const n0 = await names();
+const newState = await pg.locator('.st-cu-pub').innerText();
+const newPublish = await pg.locator('[data-cu-publish]').innerText();
 check('U2 Galleries → Curate: one list with the opening row marked, every artist once, a preview of the whole page; no separate Showcase, Artists in Focus or Order cards',
   /Curate Contemporary/.test(card) && n0.join() === 'Dan Test,Ben Test,Cai Test,Eve Test,Ann Test,Fay Test,Gil Test' && (await pg.locator('.st-cu-row.is-open').count()) === 3
   && (await pg.locator('.st-cu-prev .st-sc-preview li').count()) === 2 && (await pg.locator('.st-cu-grid li').count()) === 4
-  && !(await pg.locator('.st-sc').count()) && !(await pg.locator('.st-gm-focuslist').count()) && !/Artists in Focus ·/.test(card), n0.join() + ' | ' + card.slice(0, 300));
+  && !(await pg.locator('.st-sc').count()) && !(await pg.locator('.st-gm-focuslist').count()) && !/Artists in Focus ·/.test(card)
+  && newPublish === 'Save & publish…' && /Newly published artists/.test(newState) && /not saved or published/.test(newState), n0.join() + ' | ' + card.slice(0, 300));
 // move Gil (last) into the opening row (position 1), choose Ben's other work, Ann to automatic; save; publish
 await pg.selectOption('[data-cu-to="6"]', '0'); await pg.waitForTimeout(200);
 const n1 = await names();
@@ -140,14 +147,24 @@ await pg.click('.st-cu-row[data-i="2"] [data-cu="pick"]:not(.st-cu-thumb)'); awa
 await pg.click('.st-cu-row[data-i="2"] [data-cu="art"][data-w="waben3"]'); await pg.waitForTimeout(150);
 if (OUT) { await pg.locator('.st-cu').screenshot({ path: OUT + '/studio-curate.png' }); }
 const pubDisabled = await pg.locator('[data-cu-publish]').isDisabled();
+const dirtyState = await pg.locator('.st-cu-pub').innerText();
+const dirtyPublish = await pg.locator('[data-cu-publish]').innerText();
 await pg.click('[data-cu-save]'); await pg.waitForTimeout(800);
 const saveMsg = await pg.locator('.st-gm-msg').innerText().catch(() => '');
+const savedState = await pg.locator('.st-cu-pub').innerText();
 const sd = await rows('gallery_showcase', 'draft'), cd = await rows('gallery_curation', 'draft');
 if (saveMsg) console.log('save message:', saveMsg);
+// Recreate an unsaved edit without changing the intended final order, then use the one-step path: it must save first and publish.
+await pg.selectOption('[data-cu-to="0"]', '1'); await pg.waitForTimeout(100);
+await pg.selectOption('[data-cu-to="1"]', '0'); await pg.waitForTimeout(100);
+const combinedPublish = await pg.locator('[data-cu-publish]').innerText();
 await pg.click('[data-cu-publish]', { timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(900);
 const p4 = await pipe();
 check('U3 the founder moves an artist into the opening row (their first available work preselected), changes another artist\'s artwork through the thumbnail picker, saves a private draft, then publishes explicitly',
-  n1.slice(0, 3).join() === 'Gil Test,Dan Test,Ben Test' && pubDisabled && sd === '1:gil=wagil1,2:dan=wadan2,3:ben=waben3' && cd === '4:cai=wacai1,5:eve=waeve3,6:ann,7:fay=wafay2'
+  n1.slice(0, 3).join() === 'Gil Test,Dan Test,Ben Test' && !pubDisabled && dirtyPublish === 'Save & publish…'
+  && /Not live yet/.test(dirtyState) && /not been saved or published/.test(dirtyState) && /Draft saved, not live yet|not in the publication now running/.test(savedState)
+  && combinedPublish === 'Save & publish…'
+  && sd === '1:gil=wagil1,2:dan=wadan2,3:ben=waben3' && cd === '4:cai=wacai1,5:eve=waeve3,6:ann,7:fay=wafay2'
   && JSON.stringify(p4.galleries[0].opening.map(o => `${o.artist}:${o.work}`)) === '["gil-test:wagil1","dan-test:wadan2","ben-test:waben3"]' && JSON.stringify(p4.galleries[0].held) === '[]' && !errs.length,
   JSON.stringify({ n1, sd, cd, op: p4.galleries[0].opening, errs }));
 await b.close(); await mf.dispose();

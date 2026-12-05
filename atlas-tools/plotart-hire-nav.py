@@ -14,6 +14,10 @@ art_for_hire_page = true (the founder's release approval); --preview writes a pr
 Strict: a page whose PlotArt navigation does not have exactly the expected shape stops the run with nothing written.
 Idempotent: a page that already has the tab is left alone. Used now for the private preview only; at release the founder
 approves running it on the site (with plotart_shell.HIRE_NAV switched on for pages the pipeline writes)."""
+import sys as _sys
+if __name__ == "__main__":
+    _sys.exit("RETIRED (29 Nov 2026): PlotArt pages carry the one standard header and footer (plotart_shell.std_header/std_footer;\n"
+              "atlas-tools/plotart-standard-chrome.py; guard L24). This pill-navigation patch must not be run.")
 import os
 import re
 import sys

@@ -63,5 +63,13 @@ for (const [from, to] of [['/plotart', 'https://plotart.ie/'], ['/plotart/', 'ht
 }
 for (const p of ['/', '/discoveries.html', '/plotart-x.html', '/plotartist/', '/plotart.html', '/assets/plotart/x'])
   ok((await get('https://plotnua.ie' + p, cut)).headers.get('location')?.includes('plotart.ie') !== true, `cutover leaves ${p} alone`);
+// retired artist addresses (30 Nov 2026): at the cutover the old address goes to the new one in ONE hop; before it, nothing
+for (const [from, to] of [['/plotart/artists/ciaran-mccoy/', 'https://plotart.ie/artists/pigsy/'],
+  ['/plotart/artists/ciaran-mccoy/hope.html?utm_source=x', 'https://plotart.ie/artists/pigsy/hope.html?utm_source=x'],
+  ['/plotart/artists/ciaran-mccoy', 'https://plotart.ie/artists/pigsy/']]) {
+  const r = await get('https://plotnua.ie' + from, cut);
+  ok(r.status === 301 && r.headers.get('location') === to, `cutover: retired ${from} -> ${to} in one hop (got ${r.headers.get('location')})`);
+}
+ok((await get('https://plotnua.ie/plotart/artists/ciaran-mccoy/', env())).status === 200, 'before the cutover the old address serves its redirect page (200), never a 301 to plotart.ie');
 console.log(`plotnua-site: ${pass} passed, ${fail} failed (${files.length} files)`);
 process.exit(fail ? 1 : 0);

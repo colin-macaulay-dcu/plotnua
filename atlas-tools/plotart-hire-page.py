@@ -178,7 +178,6 @@ def body(cards, api, form, bar=""):
 <p class="afh3-hero-credit-m">%(credit)s</p>
 %(status)s
 %(business)s
-%(sizes)s
 %(opportunities)s
 
 <section class="pa-hire-gal afh3-works" id="afh3-works" aria-labelledby="pa-hire-gal-h" data-hire-section%(works_hidden)s><div class="pa-wrap">
@@ -242,7 +241,8 @@ def status(listed, form, business_on):
                         "sel": BUSINESS.SELECTION, "terms": terms, "works": works, "enquiries": enquiries}
 
 
-# Sizes and spaces (growth package, 27 Nov 2026): practical guidance only; every work's size comes from its artist's gallery.
+# Sizes and spaces (growth package, 27 Nov 2026): no longer published (design standard, founder approval 29 Nov 2026); the
+# pricing section links to the art size calculator instead. Kept for reference only.
 SIZES = """<section class="afx-sec" id="sizes" aria-labelledby="afx-sizes-h"><div class="pa-wrap">
   <div class="afx-head"><h2 class="afx-h2" id="afx-sizes-h">Sizes for working spaces.</h2><p class="afx-lede">Offices, hotels, restaurants and clinics each ask something different of a work of art.</p></div>
   <div class="afx-offers">
