@@ -24,5 +24,6 @@
       "to": "2026-11-27T11:29:00Z",
       "decision": "Accepted as an irreducible pre-cutover historical limitation. No versions or production runs were found; a rollback inside the interval would leave no record. Coverage must remain reported as PARTIAL."
     }
-  ]
+  ],
+  "acknowledged_manual_deployments": []
 }

@@ -411,11 +411,45 @@ GAP_RUNS = {7000 + i: R(GAP_END + H(i), "a" * 40, wf="plotart-site-deploy.yml", 
 GAP_DEPS = [dep(i, v["at"], "main aaaaaaaaaaaa") for i, v in enumerate(GAP_RUNS.values())]
 def historical_gap(W, hours):
     return scenario([], GAP_RUNS, other={"plotart-site": GAP_DEPS}, versions={"plotart-site": []}, mod=W, hours=hours)
+GAP_FROM = dt.datetime.fromisoformat("2026-11-23T22:28:00+00:00")
+def hours_back_to(at):   # a window that starts at `at` (rounded so it never starts later), whatever today's date
+    return int((NOW - at).total_seconds() // 3600) + 1
+# 5 Dec 2026: the windows were fixed hour counts (263 and 265 h), so they drifted with the clock and R7.8 began to fail
+# on 5 Dec. They now start at fixed points: inside the accepted interval (R7.7) and two hours before it (R7.8).
 case("R7.7", "the exact accepted plotart-site historical gap stays visibly PARTIAL but is not a discrepancy",
      lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and r["coverage"] != "complete"
-                                  and "founder-accepted historical gap" in o, o))(*historical_gap(W, 263)))
+                                  and "founder-accepted historical gap" in o, o))(*historical_gap(W, hours_back_to(GAP_FROM + H(2)))))
 case("R7.8", "a gap beginning before the accepted interval remains a discrepancy",
-     lambda W: (lambda c, o, r: (c == 1 and disc(r, "COVERAGE GAP"), o))(*historical_gap(W, 265)))
+     lambda W: (lambda c, o, r: (c == 1 and disc(r, "COVERAGE GAP"), o))(*historical_gap(W, hours_back_to(GAP_FROM - H(2)))))
+
+# ---- R8 acknowledged manual deployments (proposal, 5 Dec 2026, issue #153) ------------------------------------------
+MAN_AT = (NOW - H(3)).replace(second=0)
+MAN_VERS = ["aaaaaaaa-0000-4000-8000-000000000001"]
+def manual_case(W, worker="plotart-studio", entry_worker="plotart-studio", versions=MAN_VERS, entry_versions=MAN_VERS,
+                at=MAN_AT, entry_at=MAN_AT, src="wrangler"):
+    d = dep(0, at, "", src=src, versions=versions)
+    hist = json.load(open(ROOT / "governance/worker-audit-historical-decisions.json"))
+    hist["acknowledged_manual_deployments"] = [{"worker": entry_worker, "version_ids": entry_versions,
+                                                "time": iso(entry_at), "change": "proof", "reason": "proof"}]
+    f = Path(tempfile.mkdtemp()) / "hist.json"; f.write_text(json.dumps(hist))
+    W.HISTORICAL_FILE = f
+    try:
+        return scenario(short, runs, {worker: [d]}, mod=W)
+    finally:
+        W.HISTORICAL_FILE = ROOT / "governance/worker-audit-historical-decisions.json"
+ackd = lambda r: any(x.get("evidence") == "acknowledged-manual" for x in r["deployments"])
+case("R8.1", "an exact acknowledged manual deployment is reported as acknowledged-manual, not a discrepancy",
+     lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and ackd(r), o))(*manual_case(W)))
+case("R8.2", "a manual deployment with a version not in the entry remains a discrepancy",
+     lambda W: (lambda c, o, r: (c == 1 and not ackd(r), o))(*manual_case(W, versions=MAN_VERS + ["bbbbbbbb-0000-4000-8000-000000000002"])))
+case("R8.3", "an entry counts only for its own Worker",
+     lambda W: (lambda c, o, r: (c == 1 and not ackd(r), o))(*manual_case(W, entry_worker="plotart-site")))
+case("R8.4", "the deployment time must match the entry to within 60 seconds",
+     lambda W: (lambda c, o, r: (c == 1 and not ackd(r), o))(*manual_case(W, entry_at=MAN_AT - M(5))))
+case("R8.5", "plotnua-site can never be acknowledged this way",
+     lambda W: (lambda c, o, r: (c == 1 and not ackd(r), o))(*manual_case(W, worker="plotnua-site", entry_worker="plotnua-site")))
+case("R8.6", "a dashboard deployment is not cleared by a manual entry",
+     lambda W: (lambda c, o, r: (c == 1 and not ackd(r), o))(*manual_case(W, src="dash")))
 
 # ---- R4 governance kept ---------------------------------------------------------------------------------------------
 WFP = ROOT / ".github/workflows/worker-deploy-audit.yml"
@@ -467,11 +501,14 @@ check("R4.4 the authorised workflows of every Worker are unchanged from #149's b
       and W.TEST_WORKERS == {"plotart-checkout-test", "plotart-studio-test", "plotnua-site-staging"}
       and W.NON_DEPLOYING == {"host", "check", "preview", "approval", "authority"}, "")
 hist = json.load(open(ROOT / "governance/worker-audit-historical-decisions.json"))
+MANUAL_ACKS = []   # (Worker, (version ids)) of each founder-approved entry; changed only together with the record
 check("R4.5 the historical decision record names only the seven reviewed runs and the two accepted gaps",
       set(hist["pre_cutover_test_runs"]) == {45990734111, 45999691613, 46001487388, 46003923865, 46035459737, 46151835077, 46176334389}
       and {(g["worker"], g["from"], g["to"]) for g in hist["accepted_coverage_gaps"]} == {
           ("plotart-site", "2026-11-23T22:28:00Z", "2026-11-27T00:09:00Z"),
-          ("plotnua-site", "2026-11-23T22:28:00Z", "2026-11-27T11:29:00Z")}, "")
+          ("plotnua-site", "2026-11-23T22:28:00Z", "2026-11-27T11:29:00Z")}
+      and [(a["worker"], tuple(a["version_ids"])) for a in hist.get("acknowledged_manual_deployments", [])] == MANUAL_ACKS
+      and all(a["worker"] != "plotnua-site" and a["version_ids"] and a["reason"] for a in hist.get("acknowledged_manual_deployments", [])), "")
 
 # ---- R5 the account id is never printed or reported (4 Dec 2026, #149 assurance review) -----------------------------
 FAKE_ID = "0f1e2d3c4b5a69788796a5b4c3d2e1f0"                       # synthetic: the shape of a Cloudflare account id
@@ -627,6 +664,13 @@ MUTATIONS += [
     ("a failure message is redacted", "R5.3", '        emit(f"WORKER DEPLOY AUDIT · could not complete: {e}")',
      '        print(f"WORKER DEPLOY AUDIT · could not complete: {e}")'),
     ("a discovered account must be the only one", "R5.4", "            if len(ids) != 1:", "            if not ids:"),
+    ("a manual entry must list every deployed version", "R8.2",
+     "            if not vs or vs != sorted(a.get(\"version_ids\", [])):", "            if not vs:"),
+    ("a manual entry counts only for its own Worker", "R8.3", "            if a.get(\"worker\") != name:", "            if False:"),
+    ("a manual entry must match the deployment time", "R8.4", "            if abs((when - t(a[\"time\"])).total_seconds()) > 60:", "            if False:"),
+    ("plotnua-site is never acknowledged as a manual deployment", "R8.5",
+     "        if name == \"plotnua-site\" or deployment.get(\"source\") not in WORKFLOW_SOURCES:",
+     "        if deployment.get(\"source\") not in WORKFLOW_SOURCES:"),
 ]
 for label, key, old, new in MUTATIONS:
     n = SRC.count(old)

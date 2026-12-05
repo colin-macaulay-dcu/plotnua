@@ -55,11 +55,18 @@ is before the recorded cutover, its exact "test <sha12>" message matches the run
 site job, and every deployed version id is present in that job's log. Two exact pre-cutover evidence gaps are accepted
 as historical limitations; they remain visibly PARTIAL coverage and never make a wider or later gap pass. Both
 decisions are data in governance/worker-audit-historical-decisions.json and are changed only by review.
+
+ACKNOWLEDGED MANUAL DEPLOYMENTS (proposal, 5 Dec 2026, issue #153). A deployment Cloudflare records as made with
+wrangler or the API, but which no authorised workflow run made (for example, the founder setting a secret by hand), may
+be acknowledged only by an exact entry in the same file: the Worker, every version id it deploys (as the Cloudflare
+dashboard shows them) and its time (to within 60 seconds). Never for plotnua-site. Nothing else passes: a split deployment, another Worker,
+another time or a dashboard deployment stays a discrepancy. An acknowledged entry is reported as acknowledged-manual.
 """
 import datetime as dt, importlib.util, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+HISTORICAL_FILE = HERE.parents[1] / "governance/worker-audit-historical-decisions.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "colin-macaulay-dcu/plotnua")
 # Worker -> the workflows allowed to deploy it (all on main, all already behind their own approval rules)
 AUTHORISED = {
@@ -426,7 +433,8 @@ def main(argv):
     since = now - dt.timedelta(hours=hours)
     _window_hours[0] = hours
     ack = {a["version_id"]: a for a in json.load(open(HERE.parents[1] / "governance/worker-dashboard-changes.json"))["acknowledged"]}
-    historical = json.load(open(HERE.parents[1] / "governance/worker-audit-historical-decisions.json"))
+    historical = json.load(open(HISTORICAL_FILE))
+    manual = historical.get("acknowledged_manual_deployments", [])
     test_runs = {int(r) for r in historical["pre_cutover_test_runs"]}
     cutover = t(historical["plotnua_public_worker_cutover"])
     accepted_gaps = historical["accepted_coverage_gaps"]
@@ -446,6 +454,22 @@ def main(argv):
                         and (name != "plotnua-site" or w[4] == "production")), None)
             if hit:
                 return hit
+        return None
+
+    def manual_ack(name, deployment, when):
+        """A founder-acknowledged deployment made by hand with wrangler or the API (never plotnua-site): on its own
+        Worker, deploying exactly the listed version ids, at the listed time (to within 60 seconds)."""
+        if name == "plotnua-site" or deployment.get("source") not in WORKFLOW_SOURCES:
+            return None
+        vs = sorted(v.get("version_id") for v in deployment.get("versions", []) if v.get("version_id"))
+        for a in manual:
+            if a.get("worker") != name:
+                continue
+            if not vs or vs != sorted(a.get("version_ids", [])):
+                continue
+            if abs((when - t(a["time"])).total_seconds()) > 60:
+                continue
+            return a
         return None
 
     def pre_cutover_test(name, deployment, when):
@@ -632,6 +656,11 @@ def main(argv):
                 continue
             if src not in WORKFLOW_SOURCES:
                 problems.append(f"{name}: deployment at {when:%Y-%m-%d %H:%M} UTC made from the {src} (not by an authorised workflow)")
+                continue
+            if manual_ack(name, d, when):
+                strength["acknowledged-manual"] = strength.get("acknowledged-manual", 0) + 1
+                rows.append({"worker": name, "deployment": d.get("id"), "time": d["created_on"], "evidence": "acknowledged-manual",
+                             "versions": [v.get("version_id") for v in d.get("versions", [])], "run": None, "commit": "", "job": "manual"})
                 continue
             historical_test = pre_cutover_test(name, d, when)
             hit = historical_test or authorised_window(name, when)
