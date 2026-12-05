@@ -891,8 +891,6 @@
       return out.join(', ');
     };
     const isOnline = i => i.prefs && i.prefs.interests.includes('online_only');
-    const PUBK = ['exhibitions', 'living_gallery', 'art_for_hire', 'mobile_gallery', 'venues', 'commissions', 'talks'];
-    const pub = p => PUBK.filter(k => p.interests.includes(k));
     const match = i => {
       const p = i.prefs;
       if (f.status === 'answered' && !p) return false;
@@ -927,9 +925,7 @@
       if (isOnline(i)) return `<li class="st-opp-row"><div>${who}</div><div><span class="st-pill st-pill--warn">Online only for now</span>${p.artwork_county ? `<span class="st-opp-k">Artwork in Co. ${E(p.artwork_county)}</span>` : ''}${p.note ? `<p class="st-opp-note">${E(p.note)}</p>` : ''}</div><div class="st-muted st-opp-when">${E(when(p.updated_at))}</div></li>`;
       return `<li class="st-opp-row"><div>${who}</div>
         <div><div class="st-chips" style="margin:0 0 6px">${p.interests.map(k => `<span class="st-chip">${E(O.interest_short[k])}</span>`).join('')}${p.care_condition ? `<span class="st-chip st-chip--care" title="${E(O.care ? O.care.label : '')}">${E(O.care ? O.care.short : 'Depends on care, handling and insurance')}</span>` : ''}</div>
-          ${O.public ? `<span class="st-opp-k">Public gallery: ${p.public_display === true ? (p.public_notice === 'PA-OPP-FOUNDER-CONFIRMED-2026-11' ? 'shown (agreement obtained by the founder; only while the gallery is published)' : 'shown (only while the gallery is published)') : p.public_display === false ? 'kept private' : '<i>not confirmed yet: not shown</i>'}</span>` : ''}
-          ${O.public && p.public_display === null && pub(p).length ? `<div class="st-opp-fc" style="margin:8px 0"><label class="st-check"><input type="checkbox" data-fc="${E(i.id)}"> <span>I personally obtained ${E(i.display_name)}’s agreement to show these publicly: ${pub(p).map(k => E(O.interest_short[k])).join(', ')}</span></label>
-            <button type="button" class="st-btn st-btn--small" data-fcgo="${E(i.id)}" disabled style="margin-top:6px">Show these publicly</button></div>` : ''}
+          ${O.public ? `<span class="st-opp-k">Public gallery: ${p.public_display === true ? 'shown (only while the gallery is published)' : p.public_display === false ? 'kept private' : p.founder_recorded ? '<i>not shown: waiting for the artist to confirm in Studio</i> <span class="st-muted">(your record of their agreement in person is kept)</span>' : '<i>not confirmed yet: not shown</i>'}</span>` : ''}
           <span class="st-opp-k">Artwork kept in: ${p.artwork_county ? `Co. ${E(p.artwork_county)}` : '<i>not given</i>'}</span>
           <span class="st-opp-k">Placements, deliver &amp; collect: ${followsGeneral(i) ? `Same as general delivery (${i.general ? E(i.general.line) : 'no general delivery'})` : p.coverage_mode ? E(coverage(p)) : '<i>not given</i>'}${O.v27 && p.placement_area === null && p.coverage_mode ? ' <span class="st-muted">· not yet confirmed</span>' : ''}</span>
           <span class="st-opp-k">Placements, transport: ${p.transport.length ? p.transport.map(k => E(trLabel(i, k))).join(', ') : '<i>not given</i>'}</span>
@@ -948,6 +944,8 @@
         ${O.public ? `<div class="st-kpi"><b>${T.shown}</b><span>shown publicly</span></div><div class="st-kpi"><b>${T.undecided}</b><span>not confirmed yet</span></div>` : ''}
         <div class="st-kpi"><b>${T.artists}</b><span>artists in Studio</span></div>
       </div>
+      ${O.public && T.founder_recorded ? `<section class="st-card" id="of-fr"><p style="margin:0">${T.founder_recorded === 1 ? '1 artist’s' : `${T.founder_recorded} artists’`} opportunities were shown on the strength of an agreement you recorded for them. They are no longer shown: each artist is asked to confirm with one click when they next open PlotArt Studio, and their answers are kept.</p>
+        <div class="st-actions"><button type="button" class="st-btn st-btn--small" id="of-fr-go">Remove “Open to” from their live galleries now</button></div><p class="st-muted" id="of-fr-msg" aria-live="polite" style="margin:6px 0 0"></p></section>` : ''}
       <section class="st-card">
         <h3 class="st-opp-h3">Interest by opportunity</h3>
         <div class="st-opts st-opts--sm" style="margin-top:6px">${Object.keys(O.interests).filter(k => k !== 'online_only').map(k => `<button type="button" class="st-opt st-opt--sm st-opt--count" data-int="${k}" aria-pressed="false">${E(O.interest_short[k])} <b>${T.by_interest[k]}</b></button>`).join('')}</div>
@@ -971,12 +969,10 @@
       $('#of-reset').hidden = !Object.values(f).some(Boolean);
       app.querySelectorAll('[data-int]').forEach(b => b.setAttribute('aria-pressed', String(f.interest === b.dataset.int)));
     };
-    $('#of-list').addEventListener('change', e => { const c = e.target.closest('[data-fc]'); if (c) app.querySelector(`[data-fcgo="${c.dataset.fc}"]`).disabled = !c.checked; });
-    $('#of-list').addEventListener('click', async e => {
-      const b = e.target.closest('[data-fcgo]'); if (!b || b.disabled) return;
-      const it = d.items.find(x => x.id === b.dataset.fcgo); b.disabled = true;
-      try { await api('POST', '/api/admin/opportunities/confirm', { artist_id: it.id, interests: it.prefs.interests, confirm: true }); await opportunities(); }
-      catch (err) { b.disabled = false; b.insertAdjacentHTML('afterend', `<p class="st-err" role="alert">${E(err.message)}</p>`); }
+    $('#of-fr-go')?.addEventListener('click', async e => {
+      const b = e.currentTarget; b.disabled = true;
+      try { const r = await api('POST', '/api/admin/opportunities/withdraw-founder-recorded', {}); $('#of-fr-msg').textContent = `Done · ${r.items.filter(x => x.instant_version).length} website update(s) on their way`; }
+      catch (err) { b.disabled = false; $('#of-fr-msg').textContent = err.message; }
     });
     const bind = (id, k) => $(id).addEventListener('change', e => { f[k] = e.target.value; draw(); });
     bind('#of-status', 'status'); bind('#of-int', 'interest'); bind('#of-county', 'county'); bind('#of-reach', 'reach'); bind('#of-tr', 'transport'); if ($('#of-gen')) bind('#of-gen', 'general'); if ($('#of-how')) bind('#of-how', 'how');
