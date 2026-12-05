@@ -136,9 +136,13 @@ export function validate(body, { noteMax = NOTE_MAX, care = true, publicOn = fal
 /* Founder confirmation (17 Nov 2026 correction): for an artist who answered BEFORE the public choice existed (public_display
    NULL), the founder may record that he obtained that artist's agreement in person to show the opportunities they chose.
    Recorded under its own notice id and audit action, never as the artist's own click; it cannot override a decision the
-   artist made (0 or 1), and it shows only the answers saved at that moment. */
+   artist made (0 or 1), and it shows only the answers saved at that moment. RETIRED 5 Dec 2026 (decision D6, below). */
 export const FOUNDER_NOTICE = 'PA-OPP-FOUNDER-CONFIRMED-2026-11';
-export const founderStatement = name => `I personally obtained ${name}’s agreement to show the opportunities they chose on their public PlotArt gallery and PlotArt’s opportunity pages.`;
+/* Decision D6 (5 Dec 2026): public display is recorded only by the artist's own choice in PlotArt Studio. A display
+   recorded under FOUNDER_NOTICE is KEPT exactly as stored, audit trail included, but shows NOTHING
+   publicly: it reads as "not decided" until the artist chooses with one click in PlotArt Studio (answers preserved; the
+   "Open for commissions" box stays unticked and is never switched on silently). The founder can no longer record new ones. */
+export const founderRecorded = r => Boolean(r && r.public_notice === FOUNDER_NOTICE && (r.public_display === 1 || r.public_display === true || r.founder_recorded === true));
 export const PUBLIC_KEYS = ['exhibitions', 'living_gallery', 'art_for_hire', 'mobile_gallery', 'venues', 'commissions', 'talks'];
 export const PUBLIC_NOTICE = 'PA-OPP-PUBLIC-2026-11-R2';   // the wording below (shown only by the artist's own choice); privacy notice V17 describes it
 export const PUBLIC = {
@@ -150,9 +154,9 @@ export const PUBLIC = {
   commissions: 'Also show “Open for commissions” and an “Enquire about a commission” button on my gallery',
 };
 export function publicKeys(p) {
-  return p && p.public_display === true ? PUBLIC_KEYS.filter(k => p.interests.includes(k)) : [];
+  return p && p.public_display === true && !founderRecorded(p) ? PUBLIC_KEYS.filter(k => p.interests.includes(k)) : [];
 }
-export const publicState = p => !p ? 'unanswered' : p.public_display === true ? 'shown' : p.public_display === false ? 'private' : 'undecided';
+export const publicState = p => !p ? 'unanswered' : founderRecorded(p) ? 'undecided' : p.public_display === true ? 'shown' : p.public_display === false ? 'private' : 'undecided';
 
 /* Founder filter: does this saved record say the artist could reach a venue in the given county? */
 export function covers(p, county) {

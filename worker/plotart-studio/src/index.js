@@ -1753,11 +1753,18 @@ async function route(req, env) {
       }
       return json({ ok: true, ...v });
     }
-    // the founder records an agreement obtained in person (visibility only; answers untouched); a live gallery gets an instant update
-    if (p === '/api/admin/opportunities/confirm' && m === 'POST') {
-      const r = await O.founderConfirm(env, me.email, await req.json().catch(() => null));
-      const artist = await one(env, 'SELECT * FROM artists WHERE id = ?', r.artist_id);
-      return json({ ok: true, ...r, instant_version: await instant(env, artist, me.email, 'opportunities_shown_founder_confirmed') });
+    // decision D6 (5 Dec 2026): the founder can no longer record an artist's agreement to public display (refused, 410)
+    if (p === '/api/admin/opportunities/confirm' && m === 'POST') await O.founderConfirm();
+    // displays recorded that way already show nothing; this sends each affected live gallery its usual instant update, so the
+    // website drops "Open to" now rather than at the artist's next change. Only open_to changes; repeating it changes nothing.
+    if (p === '/api/admin/opportunities/withdraw-founder-recorded' && m === 'POST') {
+      const items = [];
+      for (const id of await O.founderRecordedIds(env)) {
+        const artist = await one(env, 'SELECT * FROM artists WHERE id = ?', id);
+        if (artist) items.push({ artist_id: id, instant_version: await instant(env, artist, me.email, 'opportunities_hidden_until_artist_confirms') });
+      }
+      await audit(env, me.email, 'founder', 'opportunities_founder_recorded_withdrawn', null, { artists: items.length, updates: items.filter(x => x.instant_version).length });
+      return json({ ok: true, items });
     }
     /* Managed checkout pilot (test mode; off by default). Separate from the gallery, its publishing and the agreements. */
     if (p === '/admin/checkout') return html(A.CHECKOUT_HTML);
