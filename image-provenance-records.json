@@ -18473,409 +18473,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/portrait-600.webp",
-      "bytes": 15668,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        450
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "b2d64564406259288c8ea829cb3bb5043135783a432363ee4d8c4eb1e5b91e14",
-      "source_sha256": "7c8f7d4b475d270f489adf7092eaebf5afd61a496ac0d9bbcccb557dd5a22211",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-600.webp",
-      "bytes": 84908,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        595,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f0596586a7cf8a3e667caa78bce0b8a120c03ab905b6cfa57e4f634c7dc0ac02",
-      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-1200.webp",
-      "bytes": 289480,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1189,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "81a266ce8a3975defe959747a028183045049029f6d69a58208ecb5cba49be78",
-      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-2000.webp",
-      "bytes": 587592,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1982,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9d7efeb728994bd995155b9a7ebfa8fe129838ce80b873ecf82feed183b9d93b",
-      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-2-600.webp",
-      "bytes": 45892,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        586
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1a623d7b453b00552acc62ee1f987a8cd3c129fd4423b8db37b9f403dc22578f",
-      "source_sha256": "a41fdda2e6170f1912ebccb2350dfe09b46e32bb60275eeaeeec590cb6a908b3",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-2-2000.webp",
-      "bytes": 469930,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1954
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c99422a47dd5dd9698408ad6c38f89f908980edf44a8a36a4b1bc2ffbbe59e23",
-      "source_sha256": "a41fdda2e6170f1912ebccb2350dfe09b46e32bb60275eeaeeec590cb6a908b3",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-3-600.webp",
-      "bytes": 32410,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "b8d5890bfd60e33a803789430615f1c1bd314e3c4beb933126be2a758b42bff4",
-      "source_sha256": "b0c8b04221e1e0ef71380aae93fe05090bbcf8fe04917211668b10148cd5353a",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-3-2000.webp",
-      "bytes": 251990,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e6418072fc27b75fa4c08a1557531c115ebbcfc5bacc057b12ee32d947611a2e",
-      "source_sha256": "b0c8b04221e1e0ef71380aae93fe05090bbcf8fe04917211668b10148cd5353a",
-      "subject": "artwork",
-      "work_slug": "a-room-with-a-view"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-600.webp",
-      "bytes": 51698,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        507
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a8a281f2097d172ff06a98fb4f94d3620fba6d6fba956cc4997c578b6e127390",
-      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
-      "subject": "artwork",
-      "work_slug": "be-here-now"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-1200.webp",
-      "bytes": 198278,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1015
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "13690891443dcd64283f9e4e16f4aa2328a601fb1a16ce3faee715c675400588",
-      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
-      "subject": "artwork",
-      "work_slug": "be-here-now"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-2000.webp",
-      "bytes": 476350,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1691
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "da802e0ab922cb606367bebd4d723a54444cfa61552848aefbc62f7674d1e3ae",
-      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
-      "subject": "artwork",
-      "work_slug": "be-here-now"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/be-here-now-2-600.webp",
-      "bytes": 32458,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        498
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "67d125e26bcb5a49eb620012f3b6cf67cdbd8da2cb6295e3cd06a6784e413c82",
-      "source_sha256": "40da07b682a1193acbd159ada47f0177a09202e1ec8700b86c65fc5c0f050771",
-      "subject": "artwork",
-      "work_slug": "be-here-now"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "louise-shearer",
-      "asset": "plotart/artists/louise-shearer/img/be-here-now-2-2000.webp",
-      "bytes": 248686,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-aoek4ojec3r",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1659
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2e08c9cad93a4ccb1d45a037bf7a4d84ed6f6e41ac210269746f62110ee4b35e",
-      "source_sha256": "40da07b682a1193acbd159ada47f0177a09202e1ec8700b86c65fc5c0f050771",
-      "subject": "artwork",
-      "work_slug": "be-here-now"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "karen-ebbs",
       "asset": "plotart/artists/karen-ebbs/img/portrait-600.webp",
       "bytes": 58760,
@@ -36485,6 +36082,657 @@
       "source_sha256": "c31ebfd048f5998c9bc5f4f14ea711d24ca40e848b1e531850f2c99e24e5ae3c",
       "subject": "artwork",
       "work_slug": "foxes-in-the-snow"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/portrait-600.webp",
+      "bytes": 15668,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b2d64564406259288c8ea829cb3bb5043135783a432363ee4d8c4eb1e5b91e14",
+      "source_sha256": "7c8f7d4b475d270f489adf7092eaebf5afd61a496ac0d9bbcccb557dd5a22211",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-600.webp",
+      "bytes": 84908,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        595,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f0596586a7cf8a3e667caa78bce0b8a120c03ab905b6cfa57e4f634c7dc0ac02",
+      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-1200.webp",
+      "bytes": 289480,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1189,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "81a266ce8a3975defe959747a028183045049029f6d69a58208ecb5cba49be78",
+      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-1-2000.webp",
+      "bytes": 587592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1982,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9d7efeb728994bd995155b9a7ebfa8fe129838ce80b873ecf82feed183b9d93b",
+      "source_sha256": "0352430c95391ca9d68488d2859f7c416ddfb483d4feee2775524730c379add6",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-2-600.webp",
+      "bytes": 45892,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        586
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1a623d7b453b00552acc62ee1f987a8cd3c129fd4423b8db37b9f403dc22578f",
+      "source_sha256": "a41fdda2e6170f1912ebccb2350dfe09b46e32bb60275eeaeeec590cb6a908b3",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-2-2000.webp",
+      "bytes": 469930,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1954
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c99422a47dd5dd9698408ad6c38f89f908980edf44a8a36a4b1bc2ffbbe59e23",
+      "source_sha256": "a41fdda2e6170f1912ebccb2350dfe09b46e32bb60275eeaeeec590cb6a908b3",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-3-600.webp",
+      "bytes": 32410,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b8d5890bfd60e33a803789430615f1c1bd314e3c4beb933126be2a758b42bff4",
+      "source_sha256": "b0c8b04221e1e0ef71380aae93fe05090bbcf8fe04917211668b10148cd5353a",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/a-room-with-a-view-3-2000.webp",
+      "bytes": 251990,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e6418072fc27b75fa4c08a1557531c115ebbcfc5bacc057b12ee32d947611a2e",
+      "source_sha256": "b0c8b04221e1e0ef71380aae93fe05090bbcf8fe04917211668b10148cd5353a",
+      "subject": "artwork",
+      "work_slug": "a-room-with-a-view"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-600.webp",
+      "bytes": 51698,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        507
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a8a281f2097d172ff06a98fb4f94d3620fba6d6fba956cc4997c578b6e127390",
+      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
+      "subject": "artwork",
+      "work_slug": "be-here-now"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-1200.webp",
+      "bytes": 198278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1015
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13690891443dcd64283f9e4e16f4aa2328a601fb1a16ce3faee715c675400588",
+      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
+      "subject": "artwork",
+      "work_slug": "be-here-now"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/be-here-now-1-2000.webp",
+      "bytes": 476350,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1691
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da802e0ab922cb606367bebd4d723a54444cfa61552848aefbc62f7674d1e3ae",
+      "source_sha256": "7aebcae47cd7ae1292db3402d3a790c568cc5251c9884d5c67a332946ec26aa8",
+      "subject": "artwork",
+      "work_slug": "be-here-now"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/be-here-now-2-600.webp",
+      "bytes": 32458,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        498
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "67d125e26bcb5a49eb620012f3b6cf67cdbd8da2cb6295e3cd06a6784e413c82",
+      "source_sha256": "40da07b682a1193acbd159ada47f0177a09202e1ec8700b86c65fc5c0f050771",
+      "subject": "artwork",
+      "work_slug": "be-here-now"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/be-here-now-2-2000.webp",
+      "bytes": 248686,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1659
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2e08c9cad93a4ccb1d45a037bf7a4d84ed6f6e41ac210269746f62110ee4b35e",
+      "source_sha256": "40da07b682a1193acbd159ada47f0177a09202e1ec8700b86c65fc5c0f050771",
+      "subject": "artwork",
+      "work_slug": "be-here-now"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/the-place-that-dreamed-us-1-600.webp",
+      "bytes": 36174,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        482,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5a11efa8c3535d975c5c0184c4aac7d816581affa6ed93471a4d473fa508292e",
+      "source_sha256": "31126d309ad083438981f6d397feed31edd49a914c734b215ab12249cae02394",
+      "subject": "artwork",
+      "work_slug": "the-place-that-dreamed-us"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/the-place-that-dreamed-us-1-1200.webp",
+      "bytes": 109134,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        964,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6b2bcf200e1cceeb8e582987d36c46b6019be5c01e0aea8c940a9158af38c417",
+      "source_sha256": "31126d309ad083438981f6d397feed31edd49a914c734b215ab12249cae02394",
+      "subject": "artwork",
+      "work_slug": "the-place-that-dreamed-us"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/the-place-that-dreamed-us-1-2000.webp",
+      "bytes": 248924,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1607,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2efcb2d6c0742f163c7c5885caab239af6a127a8914cf3175e6eba72eee8f946",
+      "source_sha256": "31126d309ad083438981f6d397feed31edd49a914c734b215ab12249cae02394",
+      "subject": "artwork",
+      "work_slug": "the-place-that-dreamed-us"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/the-place-that-dreamed-us-2-600.webp",
+      "bytes": 28670,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        420,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "79edd1615dd26641b1d2cb46a87288effb399052b7605efee636876aa784f4e0",
+      "source_sha256": "e757de7366ce472d981745504c267c70abd1d13a8e0ea649e23a023cf49a18ef",
+      "subject": "artwork",
+      "work_slug": "the-place-that-dreamed-us"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/the-place-that-dreamed-us-2-2000.webp",
+      "bytes": 235712,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1400,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2bd002580309542752ac57a060eec65a09fbbadbb8a55732147fa94e66592dbe",
+      "source_sha256": "e757de7366ce472d981745504c267c70abd1d13a8e0ea649e23a023cf49a18ef",
+      "subject": "artwork",
+      "work_slug": "the-place-that-dreamed-us"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/who-decides-what-s-real-1-600.webp",
+      "bytes": 50136,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        597,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1b406aef6e654c896a63d814eecf3708c32ae8419bfe4c763945401459fb3d2b",
+      "source_sha256": "38de20b9522f6ec1b28075d087d4f86a279db871281a81e90594e6b7c60fbc6d",
+      "subject": "artwork",
+      "work_slug": "who-decides-what-s-real"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/who-decides-what-s-real-1-1200.webp",
+      "bytes": 244178,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1194,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fcafc3697832b1ca6b014961cecd3263c14347b9ac8094597e08402f61ace22e",
+      "source_sha256": "38de20b9522f6ec1b28075d087d4f86a279db871281a81e90594e6b7c60fbc6d",
+      "subject": "artwork",
+      "work_slug": "who-decides-what-s-real"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-shearer",
+      "asset": "plotart/artists/louise-shearer/img/who-decides-what-s-real-1-2000.webp",
+      "bytes": 629654,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-aoek4ojec3r",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1989,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "abf19d038c7c0eab3be59d5f06de3d54d9b96d9ad3e6f8d472fc41a3e82d15eb",
+      "source_sha256": "38de20b9522f6ec1b28075d087d4f86a279db871281a81e90594e6b7c60fbc6d",
+      "subject": "artwork",
+      "work_slug": "who-decides-what-s-real"
     }
   ],
   "legacy_undeclared": [
