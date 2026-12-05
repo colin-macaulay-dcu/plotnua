@@ -36888,6 +36888,843 @@
       "source_sha256": "9fd4a3c848766f291395a5b6234319f3ffcee9171f4e7e0ea110d9329ad43464",
       "subject": "artwork",
       "work_slug": "my-favourite-day-said-pooh"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/coming-full-circle-1-600.webp",
+      "bytes": 140050,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        597,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c2f29962ad0f8c02ac9feced9a98f8b2a58fd06722433f7bee895cd683bcd701",
+      "source_sha256": "cff57b1cc6aef59d4a37b5b1c7ee75e7af20e7912c8306c908cfc611330559f8",
+      "subject": "artwork",
+      "work_slug": "coming-full-circle"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/coming-full-circle-1-1200.webp",
+      "bytes": 519112,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1194,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "536353593754a57099805d78a62df2fde06cd83b3fd773212c2e56ae80ea8cb0",
+      "source_sha256": "cff57b1cc6aef59d4a37b5b1c7ee75e7af20e7912c8306c908cfc611330559f8",
+      "subject": "artwork",
+      "work_slug": "coming-full-circle"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/coming-full-circle-1-2000.webp",
+      "bytes": 1148442,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1990,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2ef2ec70ee83bfd9e4499e0b3efac4f97fa6d7e802daf3248e9c9cb4ff0b61bd",
+      "source_sha256": "cff57b1cc6aef59d4a37b5b1c7ee75e7af20e7912c8306c908cfc611330559f8",
+      "subject": "artwork",
+      "work_slug": "coming-full-circle"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-sparks-1-600.webp",
+      "bytes": 95146,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        595,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13d2a9f017d59e5a87fe6ea4a1d17112ee31c3795b7f70d995576b565470e55d",
+      "source_sha256": "38aecac380c43a1fa329ff135a2986c8132d3cbd2f2381d6ffad5bcb04ea0869",
+      "subject": "artwork",
+      "work_slug": "divine-sparks"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-sparks-1-1200.webp",
+      "bytes": 338932,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1190,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5852fcf5c228f787174212509841c75237d473e0b71a203cf8b2e19a5e491c0e",
+      "source_sha256": "38aecac380c43a1fa329ff135a2986c8132d3cbd2f2381d6ffad5bcb04ea0869",
+      "subject": "artwork",
+      "work_slug": "divine-sparks"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-sparks-1-2000.webp",
+      "bytes": 720890,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1983,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0a9ae05a8cc017fe5304e75d0950ddb8bee3a0ee9e0c21d8f88f4001c0a70036",
+      "source_sha256": "38aecac380c43a1fa329ff135a2986c8132d3cbd2f2381d6ffad5bcb04ea0869",
+      "subject": "artwork",
+      "work_slug": "divine-sparks"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/in-my-element-1-600.webp",
+      "bytes": 94168,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        499,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c56e2464154e05bcbbe271b49ac880e7e74e0a8ed5fd96f73fc9b40651fc1da1",
+      "source_sha256": "6112492c80596f1932ad8b85b725f130fc1f2e3c9ffc45a7f9a53eeb9e296410",
+      "subject": "artwork",
+      "work_slug": "in-my-element"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/in-my-element-1-1200.webp",
+      "bytes": 369488,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        997,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "84a461fcfb4a48a08cbce0b10362a8e077263b8f01e2fd3a6431dbf1f792273e",
+      "source_sha256": "6112492c80596f1932ad8b85b725f130fc1f2e3c9ffc45a7f9a53eeb9e296410",
+      "subject": "artwork",
+      "work_slug": "in-my-element"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/in-my-element-1-2000.webp",
+      "bytes": 907038,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1662,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4f95cd87bab668e420060920c42e5b0df4a6daa2a2120a0c1c6e6b72bbde64f8",
+      "source_sha256": "6112492c80596f1932ad8b85b725f130fc1f2e3c9ffc45a7f9a53eeb9e296410",
+      "subject": "artwork",
+      "work_slug": "in-my-element"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-1-600.webp",
+      "bytes": 63554,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        597
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d538819bb85d2b5c5d50cf7b076f2ac88ec277b215f12933dc48329aecc2a246",
+      "source_sha256": "8a9fad7a02e5d67473d7050c5de733f28c17f060b37c10910869395421ac571e",
+      "subject": "artwork",
+      "work_slug": "divine-spark"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-1-1200.webp",
+      "bytes": 202636,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1193
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "53625326da243e8a8cb76f85f602a96f3a17e500415eebe541e9498adf041a15",
+      "source_sha256": "8a9fad7a02e5d67473d7050c5de733f28c17f060b37c10910869395421ac571e",
+      "subject": "artwork",
+      "work_slug": "divine-spark"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-1-2000.webp",
+      "bytes": 422130,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1989
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b8d3eefef07a9e6837cae8df022ea440aa8822abb117c660171a4f4ac3ba20a",
+      "source_sha256": "8a9fad7a02e5d67473d7050c5de733f28c17f060b37c10910869395421ac571e",
+      "subject": "artwork",
+      "work_slug": "divine-spark"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-2-1-600.webp",
+      "bytes": 44870,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        595,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e698b28cc73fe9b9a2e83f1496557991358d9d17ba3429d7572d0dc8cb5ef8e2",
+      "source_sha256": "28b1b4712ca8900d38e6cc54239c3472192dcb6245b1dac4e31300771e35f72e",
+      "subject": "artwork",
+      "work_slug": "divine-spark-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-2-1-1200.webp",
+      "bytes": 133392,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1190,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b73d15fbd325dc2c7d6cd54b1c4def27f325ac0dbf86b3c51042886d50ef9645",
+      "source_sha256": "28b1b4712ca8900d38e6cc54239c3472192dcb6245b1dac4e31300771e35f72e",
+      "subject": "artwork",
+      "work_slug": "divine-spark-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-2-1-2000.webp",
+      "bytes": 286582,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1984,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf8fea43d5d4159256c559c384fbe60015cf21bfc0a30ea7e429c8b9433fa737",
+      "source_sha256": "28b1b4712ca8900d38e6cc54239c3472192dcb6245b1dac4e31300771e35f72e",
+      "subject": "artwork",
+      "work_slug": "divine-spark-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-3-1-600.webp",
+      "bytes": 68552,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        593,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "950c9b01f34aa836f8f5d4d4087e1539bcc171d3b4e5869149846546411ddc3a",
+      "source_sha256": "5a740c672c0a72d08ddb1d173e37ae6befee32fa53fc15d0227b3352b0878316",
+      "subject": "artwork",
+      "work_slug": "divine-spark-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-3-1-1200.webp",
+      "bytes": 215888,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1185,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2b16f14694dad63b9d81b7772b454eb7d9c40311f816b8d9b30a4c4a70e79ece",
+      "source_sha256": "5a740c672c0a72d08ddb1d173e37ae6befee32fa53fc15d0227b3352b0878316",
+      "subject": "artwork",
+      "work_slug": "divine-spark-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-3-1-2000.webp",
+      "bytes": 438660,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1976,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "56970a526526cc7e2bd9eafd348249b60c5b1c81a4a6de57a4535e1a72b0590d",
+      "source_sha256": "5a740c672c0a72d08ddb1d173e37ae6befee32fa53fc15d0227b3352b0878316",
+      "subject": "artwork",
+      "work_slug": "divine-spark-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-4-1-600.webp",
+      "bytes": 70140,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        596,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6da3dda5aab1a98274f58400b5d12353e502e827d52cd745082c29c8920701ce",
+      "source_sha256": "594a679f532ce3d35f80287f934aec26e9fe43f333f08faafc24983d6fc527ed",
+      "subject": "artwork",
+      "work_slug": "divine-spark-4"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-4-1-1200.webp",
+      "bytes": 219686,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1192,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f10500df45cf4e9e1f7f0f207d57d331bae4c05f4c6628c973bc2029cf37cc7f",
+      "source_sha256": "594a679f532ce3d35f80287f934aec26e9fe43f333f08faafc24983d6fc527ed",
+      "subject": "artwork",
+      "work_slug": "divine-spark-4"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-4-1-2000.webp",
+      "bytes": 461384,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1987,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0ef2545fb8b6a4ca66665581436c6a3095f7b1d77a27d63dd971d98694917949",
+      "source_sha256": "594a679f532ce3d35f80287f934aec26e9fe43f333f08faafc24983d6fc527ed",
+      "subject": "artwork",
+      "work_slug": "divine-spark-4"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-5-1-600.webp",
+      "bytes": 73574,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        593,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "885195f6d56de29a0cc87508a49aa365c8301aaadc360bd529a745989e83eac4",
+      "source_sha256": "123d60abf533f3647e10467e7a543ff6e4d3f83ee34c51689053d57f3b1df434",
+      "subject": "artwork",
+      "work_slug": "divine-spark-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-5-1-1200.webp",
+      "bytes": 252128,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1185,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "62e45c85a9452db4070a5eacc8d992063a0e8b9fbf71f5f71106705b86900c88",
+      "source_sha256": "123d60abf533f3647e10467e7a543ff6e4d3f83ee34c51689053d57f3b1df434",
+      "subject": "artwork",
+      "work_slug": "divine-spark-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/divine-spark-5-1-2000.webp",
+      "bytes": 538110,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1976,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2d50ef7c0c3eb1e4afd5eb98c67ff7913b70d84ec06cd5b17564a59cb39900e4",
+      "source_sha256": "123d60abf533f3647e10467e7a543ff6e4d3f83ee34c51689053d57f3b1df434",
+      "subject": "artwork",
+      "work_slug": "divine-spark-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/growing-things-in-the-dark-1-600.webp",
+      "bytes": 91502,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        594
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1d3d557e5c683d4de052ba4b26086f579127d5f6d399f5aa48c5b3de44455154",
+      "source_sha256": "00f63b4bbf65ac0aeb32865c2b2bb13a827822f8af7497045b7d43bba842acc6",
+      "subject": "artwork",
+      "work_slug": "growing-things-in-the-dark"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/growing-things-in-the-dark-1-1200.webp",
+      "bytes": 333706,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1188
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b814383d12ed340b481119f03c957f1d2cccc6881795d3bad81d9ee50634ecc8",
+      "source_sha256": "00f63b4bbf65ac0aeb32865c2b2bb13a827822f8af7497045b7d43bba842acc6",
+      "subject": "artwork",
+      "work_slug": "growing-things-in-the-dark"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "helen-o-connell",
+      "asset": "plotart/artists/helen-o-connell/img/growing-things-in-the-dark-1-2000.webp",
+      "bytes": 692408,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ax7lc6310dp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1980
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f938e9a1006ff58c455168c248c8412ffa2ee00b65aec8006b85750598a4695a",
+      "source_sha256": "00f63b4bbf65ac0aeb32865c2b2bb13a827822f8af7497045b7d43bba842acc6",
+      "subject": "artwork",
+      "work_slug": "growing-things-in-the-dark"
     }
   ],
   "legacy_undeclared": [

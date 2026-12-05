@@ -22,10 +22,55 @@
    "dhash": "632f2b2fbd3337dc",
    "source_sha256": "9fd4a3c848766f291395a5b6234319f3ffcee9171f4e7e0ea110d9329ad43464",
    "stem": "my-favourite-day-said-pooh-2"
+  },
+  {
+   "dhash": "c38f3622b68cb894",
+   "source_sha256": "cff57b1cc6aef59d4a37b5b1c7ee75e7af20e7912c8306c908cfc611330559f8",
+   "stem": "coming-full-circle-1"
+  },
+  {
+   "dhash": "023232e2d0901113",
+   "source_sha256": "38aecac380c43a1fa329ff135a2986c8132d3cbd2f2381d6ffad5bcb04ea0869",
+   "stem": "divine-sparks-1"
+  },
+  {
+   "dhash": "d9bfad26e7e5e65d",
+   "source_sha256": "6112492c80596f1932ad8b85b725f130fc1f2e3c9ffc45a7f9a53eeb9e296410",
+   "stem": "in-my-element-1"
+  },
+  {
+   "dhash": "a273f1f1f1d969e6",
+   "source_sha256": "8a9fad7a02e5d67473d7050c5de733f28c17f060b37c10910869395421ac571e",
+   "stem": "divine-spark-1"
+  },
+  {
+   "dhash": "b85ad0f2b2e6a2a4",
+   "source_sha256": "28b1b4712ca8900d38e6cc54239c3472192dcb6245b1dac4e31300771e35f72e",
+   "stem": "divine-spark-2-1"
+  },
+  {
+   "dhash": "9ecc60f2e2c0c482",
+   "source_sha256": "5a740c672c0a72d08ddb1d173e37ae6befee32fa53fc15d0227b3352b0878316",
+   "stem": "divine-spark-3-1"
+  },
+  {
+   "dhash": "9a92969e9a9ad8fc",
+   "source_sha256": "594a679f532ce3d35f80287f934aec26e9fe43f333f08faafc24983d6fc527ed",
+   "stem": "divine-spark-4-1"
+  },
+  {
+   "dhash": "a88e8eba223272f8",
+   "source_sha256": "123d60abf533f3647e10467e7a543ff6e4d3f83ee34c51689053d57f3b1df434",
+   "stem": "divine-spark-5-1"
+  },
+  {
+   "dhash": "f89696969686a2b2",
+   "source_sha256": "00f63b4bbf65ac0aeb32865c2b2bb13a827822f8af7497045b7d43bba842acc6",
+   "stem": "growing-things-in-the-dark-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-05T12:28:14.252Z",
+  "approved_at": "2026-12-05T21:51:53.907Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-05T12:28:14.252Z",
   "licence_accepted_at": "2026-12-05T10:19:04.197Z",
@@ -33,7 +78,7 @@
   "permission_ref": "PA-PERM-ax7lc6310dp",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -119,6 +164,510 @@
    "slug": "my-favourite-day-said-pooh",
    "title": "\"My favourite day\" said Pooh",
    "w_cm": 80,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "A circle has no obvious beginning or end. Coming full circle is a nod to the endless cycles of life, change and renewal.",
+   "h_cm": 53.5,
+   "id": "wegguzz3ksx",
+   "images": [
+    {
+     "alt": "A painting of a blue and orange circle",
+     "aspect": 0.99513,
+     "derivatives": [
+      {
+       "file": "coming-full-circle-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        597,
+        600
+       ]
+      },
+      {
+       "file": "coming-full-circle-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1194,
+        1200
+       ]
+      },
+      {
+       "file": "coming-full-circle-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1990,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2452,
+      2464
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media",
+   "medium": "Acrylic on board",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "coming-full-circle",
+   "title": "Coming full circle",
+   "w_cm": 53.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "These four are part of a larger series called 'Divine Sparks'....more to follow! They work well individually and together. Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "wa89mq4jglk",
+   "images": [
+    {
+     "alt": "4 abstract paintings",
+     "aspect": 0.99174,
+     "derivatives": [
+      {
+       "file": "divine-sparks-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        595,
+        600
+       ]
+      },
+      {
+       "file": "divine-sparks-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1190,
+        1200
+       ]
+      },
+      {
+       "file": "divine-sparks-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1983,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2762,
+      2785
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media",
+   "medium": "Acrylic on wood",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-sparks",
+   "title": "Divine Sparks",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Hopefully this one speaks for itself!",
+   "h_cm": 120,
+   "id": "w10q91zjtc1",
+   "images": [
+    {
+     "alt": "Colourful abstract",
+     "aspect": 0.83087,
+     "derivatives": [
+      {
+       "file": "in-my-element-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        499,
+        600
+       ]
+      },
+      {
+       "file": "in-my-element-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        997,
+        1200
+       ]
+      },
+      {
+       "file": "in-my-element-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1662,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2923,
+      3518
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on canvas - unframed",
+   "medium": "Acrylic on canvass",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "in-my-element",
+   "title": "In My Element",
+   "w_cm": 100,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "wi8mgvcko8o",
+   "images": [
+    {
+     "alt": "Small abstract, yellow and pink stripes",
+     "aspect": 1.0055,
+     "derivatives": [
+      {
+       "file": "divine-spark-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        597
+       ]
+      },
+      {
+       "file": "divine-spark-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1193
+       ]
+      },
+      {
+       "file": "divine-spark-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1989
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2927,
+      2911
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on wood",
+   "medium": "Acrylic on wood",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-spark",
+   "title": "Divine Spark",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "w59lvp40wbi",
+   "images": [
+    {
+     "alt": "Green and peach abstract",
+     "aspect": 0.99178,
+     "derivatives": [
+      {
+       "file": "divine-spark-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        595,
+        600
+       ]
+      },
+      {
+       "file": "divine-spark-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1190,
+        1200
+       ]
+      },
+      {
+       "file": "divine-spark-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1984,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2656,
+      2678
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on wood",
+   "medium": "Acrylic on wood",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-spark-2",
+   "title": "Divine Spark",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "wx115lo2e7z",
+   "images": [
+    {
+     "alt": "Yellow and orange abstract",
+     "aspect": 0.98783,
+     "derivatives": [
+      {
+       "file": "divine-spark-3-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        593,
+        600
+       ]
+      },
+      {
+       "file": "divine-spark-3-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1185,
+        1200
+       ]
+      },
+      {
+       "file": "divine-spark-3-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1976,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2921,
+      2957
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on board",
+   "medium": "Acrylic on board",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-spark-3",
+   "title": "Divine Spark",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "w4k9ym1apav",
+   "images": [
+    {
+     "alt": "White, black and orange on green",
+     "aspect": 0.99343,
+     "derivatives": [
+      {
+       "file": "divine-spark-4-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        596,
+        600
+       ]
+      },
+      {
+       "file": "divine-spark-4-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1192,
+        1200
+       ]
+      },
+      {
+       "file": "divine-spark-4-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1987,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      3044
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on board",
+   "medium": "Acrylic on board",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-spark-4",
+   "title": "Divine Spark",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "Divine Sparks...the little piece of light or energy that exists within everything.",
+   "h_cm": 16.5,
+   "id": "wssijkqz1cf",
+   "images": [
+    {
+     "alt": "Pink, orange and white on board",
+     "aspect": 0.98778,
+     "derivatives": [
+      {
+       "file": "divine-spark-5-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        593,
+        600
+       ]
+      },
+      {
+       "file": "divine-spark-5-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1185,
+        1200
+       ]
+      },
+      {
+       "file": "divine-spark-5-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1976,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2990,
+      3027
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media",
+   "medium": "Acrylic on board",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "divine-spark-5",
+   "title": "Divine Spark",
+   "w_cm": 16.5,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Growth doesn't always happen in the light, where everyone can see it. Growing things in the dark is about the unseen processes in life, the quiet moments of transformation.",
+   "h_cm": 38,
+   "id": "wrpcbaa0pg0",
+   "images": [
+    {
+     "alt": "Black, white and pink abstract",
+     "aspect": 1.0101,
+     "derivatives": [
+      {
+       "file": "growing-things-in-the-dark-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        594
+       ]
+      },
+      {
+       "file": "growing-things-in-the-dark-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1188
+       ]
+      },
+      {
+       "file": "growing-things-in-the-dark-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1980
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2599,
+      2573
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic and mixed media on wood",
+   "medium": "Acrylic on wood",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "growing-things-in-the-dark",
+   "title": "Growing things in the dark",
+   "w_cm": 38,
    "year": 2026
   }
  ]
