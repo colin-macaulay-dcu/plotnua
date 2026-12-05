@@ -659,8 +659,20 @@ if os.path.exists(smp):
     _sm = re.findall(r"<loc>([^<]*plotart[^<]*)</loc>", open(smp, encoding="utf-8").read())
     _packages = SEO.public_packages(SITE)
     _want_sm = [SEO.canonical(p) for p in SEO.sitemap_paths(_packages, launch)] + ([MG_URL] if launch.get("mobile_gallery_indexable") is True else [])
-    need(len(_sm) == len(set(_sm)) and sorted(_sm) == sorted(_want_sm),
-         "L11 sitemap must list exactly the approved indexable PlotArt pages, no drafts or withdrawn works")
+    if launch.get("plotart_domain_sitemap") is True:
+        # Domain cutover B1 (5 Dec 2026): PlotArt is listed only in https://plotart.ie/sitemap.xml. PlotNua's sitemap must
+        # list no PlotArt address, and plotart.ie's sitemap, built by plotart_site_build.plotart_sitemap from these same
+        # switches and the hand-listed rows, must list exactly the approved indexable pages (re-addressed to plotart.ie).
+        import plotart_site_build as PSB
+        need(not _sm, "L11 PlotNua's sitemap still lists a PlotArt address after the domain cutover")
+        _pa_xml, _ = PSB.plotart_sitemap(SITE, "live")
+        _pa_sm = re.findall(r"<loc>([^<]*)</loc>", _pa_xml)
+        _pa_want = [PSB.ABS_OLD.sub(PSB.NEW, u) for u in _want_sm]
+        need(len(_pa_sm) == len(set(_pa_sm)) and sorted(_pa_sm) == sorted(_pa_want),
+             "L11 plotart.ie's sitemap must list exactly the approved indexable PlotArt pages, no drafts or withdrawn works")
+    else:
+        need(len(_sm) == len(set(_sm)) and sorted(_sm) == sorted(_want_sm),
+             "L11 sitemap must list exactly the approved indexable PlotArt pages, no drafts or withdrawn works")
     _xml = open(smp, encoding="utf-8").read()
     try:
         need(SEO.update_sitemap(_xml, _packages, launch) == _xml, "L11 generated PlotArt sitemap region is stale")
