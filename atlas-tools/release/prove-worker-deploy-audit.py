@@ -371,12 +371,46 @@ case("R6.9", "a record from a run that was not a push run on main (a dispatched 
      lambda W: (lambda c, o, r: (c == 1 and len(r["discrepancies"]) == 1 and disc(r, PR143[:12], "MATERIAL", "is not a push run"), o))(
          *rec(W, HL(EARLIER, "routine"), approval="skipped", event="workflow_dispatch")))
 def log_failures():
-    """An unreadable job log is counted by its HTTP status and reported (never its text): job_log as written, with gh
-    replaced by a process that fails as GitHub does."""
     m = load_src(SRC)
-    m.subprocess = types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(returncode=1, stdout="", stderr="gh: Forbidden (HTTP 403)"))
-    return m.job_log(1) is None and m.job_log(2) is None and m._log_failures == {"HTTP 403": 2} and 'emit("  JOB LOGS' in SRC
-check("R6.10 an unreadable job log is counted by its HTTP status and the audit prints a JOB LOGS line", log_failures(), "")
+
+    def forbidden(job_id):
+        raise m.urllib.error.HTTPError("", 403, "", {}, None)
+
+    m.download_job_log = forbidden
+    return m.job_log(1) is None and m.job_log(1) is None and m.job_log(2) is None and m._log_failures == {"HTTP 403": 2} and 'emit("  JOB LOGS' in SRC
+
+check("R6.10 unreadable job logs are cached and counted by HTTP status", log_failures(), "")
+
+
+def signed_job_log():
+    m = load_src(SRC)
+    location = "https://logs.example.test/job?signature=example"
+    requests = []
+
+    def open_log(request, timeout):
+        requests.append(request)
+        if len(requests) == 1:
+            raise m.urllib.error.HTTPError("", 302, "", {"Location": location}, io.BytesIO())
+        return io.BytesIO(b"DECISION=material\n")
+
+    original_token = os.environ.get("GH_TOKEN")
+    try:
+        os.environ["GH_TOKEN"] = "mock-audit-token"
+        from unittest.mock import patch
+        with patch.object(m.urllib.request, "build_opener", return_value=types.SimpleNamespace(open=open_log)):
+            output = m.job_log(17)
+    finally:
+        if original_token is None:
+            os.environ.pop("GH_TOKEN", None)
+        else:
+            os.environ["GH_TOKEN"] = original_token
+    return (output == "DECISION=material\n" and len(requests) == 2
+            and requests[0].full_url.startswith("https://api.github.com/")
+            and requests[0].get_header("Authorization") == "Bearer mock-audit-token"
+            and requests[1] == location)
+
+
+check("R6.11 signed job log downloads never forward the GitHub token", signed_job_log(), "")
 
 # ---- R7 founder-approved historical decisions for issue #148 (4 Dec 2026) -----------------------------------------
 HIST_RUN = 45990734111
