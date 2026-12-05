@@ -232,48 +232,51 @@ const ft = await f.locator('#app').innerText();
 check('U7 the Review Desk shows "shown publicly" and "not confirmed yet" counts and each artist’s public status', /shown publicly/.test(ft) && /not confirmed yet/.test(ft) && /Public gallery: shown/.test(ft) && f.errs.length === 0, ft.slice(0, 400));
 await shot(f, 'review-desk-opportunities-1280.png');
 
-/* ---- founder confirmation of an agreement obtained in person (17 Nov 2026 correction) */
-console.log('— founder confirmation');
+/* ---- founder-recorded displays (decision D6, 5 Dec 2026): the founder's in-person confirmation of 17 Nov 2026 is retired.
+   A display recorded that way shows nothing until the artist confirms with one click in Studio; the record is kept. */
+console.log('— founder-recorded displays hidden until the artist confirms (D6)');
 await seedPublished(db, { id: 'afc', slug: 'fc-test', email: 'fc-test@example.test', name: 'Fay Confirm', works: 2, number: 7 });
 await seedPublished(db, { id: 'afd', slug: 'fd-test', email: 'fd-test@example.test', name: 'Fred Decided', works: 1, number: 8 });
 await answer(db, 'afc', ['exhibitions', 'living_gallery', 'art_for_hire', 'commissions']);   // saved before 0015: NULL
 await answer(db, 'afd', ['living_gallery']);
 await db.prepare("UPDATE artist_opportunities SET public_display=0, public_decided_at=?, public_notice=? WHERE artist_id='afd'").bind('2026-11-16T21:00:00.000Z', R.PUBLIC_NOTICE).run();
+const FC = { artist_id: 'afd', interests: ['living_gallery'], confirm: true };
+r = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, { artist_id: 'afc', interests: ['exhibitions', 'living_gallery', 'art_for_hire', 'commissions'], confirm: true });
+const r2 = await call('POST', '/api/admin/opportunities/confirm', 'fc-test@example.test', FC);
+check('F1 the founder can no longer record an artist’s agreement (410; the artist 403); nothing changes and nothing is audited',
+  r.s === 410 && r2.s === 403 && (await row('afc')).public_display === null
+  && !(await db.prepare("SELECT 1 FROM audit WHERE action='opportunities_shown_founder_confirmed'").first()), JSON.stringify([r.s, r2.s]));
+// a display recorded on 16 Nov under the founder's notice (simulated: shown once, then marked as the founder's record)
+await call('PUT', '/api/opportunities/visibility', 'fc-test@example.test', { show: true });
+await db.prepare("UPDATE artist_opportunities SET public_notice=? WHERE artist_id='afc'").bind(R.FOUNDER_NOTICE).run();
+await db.prepare("DELETE FROM audit WHERE action='opportunities_shown' AND artist_id='afc'").run();
 const fcBefore = await row('afc'), fcVers = (await versions('afc')).length;
-const FC = { artist_id: 'afc', interests: ['exhibitions', 'living_gallery', 'art_for_hire', 'commissions'], confirm: true };
-r = await call('POST', '/api/admin/opportunities/confirm', 'fc-test@example.test', FC);
-const r2 = await call('POST', '/api/admin/opportunities/confirm', null, FC);
-check('F1 only the founder can record it: the artist (403) and a signed-out caller are refused; nothing changes',
-  r.s === 403 && r2.s !== 200 && (await row('afc')).public_display === null);
-r = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, { ...FC, interests: ['exhibitions'] });
-const r3 = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, { ...FC, confirm: 'yes' });
-const r4 = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, { ...FC, public_display: true });
-check('F2 refused without the explicit confirmation, with stale answers, or with any extra field; nothing changes',
-  r.s === 409 && r3.s === 400 && r4.s === 400 && (await row('afc')).public_display === null && (await versions('afc')).length === fcVers, JSON.stringify([r.s, r3.s, r4.s]));
-r = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, { artist_id: 'afd', interests: ['living_gallery'], confirm: true });
-check('F3 it can never override the artist’s own choice ("kept private" stays private)', r.s === 409 && (await row('afd')).public_display === 0);
-r = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, FC);
-const fc = await row('afc'), fcSnap = await lastSnap('afc');
-const fcAud = await db.prepare("SELECT * FROM audit WHERE action='opportunities_shown_founder_confirmed' AND artist_id='afc'").first();
-check('F4 confirmed: shown under the founder’s own notice id, answers and every other column unchanged, audited with the statement',
-  r.s === 200 && fc.public_display === 1 && fc.public_notice === R.FOUNDER_NOTICE && fc.interests === fcBefore.interests && fc.practical_note === fcBefore.practical_note
-  && fc.artwork_county === fcBefore.artwork_county && fc.transport === fcBefore.transport && fcAud && fcAud.actor === FOUNDER && /personally obtained Fay Confirm/.test(fcAud.detail), JSON.stringify(r.j));
-check('F5 the live gallery gets an instant update carrying ONLY the public kinds (open_to), nothing private; works unchanged',
-  JSON.stringify(fcSnap.artist.open_to) === '["exhibitions","living_gallery","art_for_hire","commissions"]' && !SECRET.test(JSON.stringify(fcSnap))
-  && fcSnap.works.length === 2 && (await versions('afc')).length === fcVers + 1, JSON.stringify(fcSnap.artist));
-r = await call('POST', '/api/admin/opportunities/confirm', FOUNDER, FC);
-check('F6 a second confirmation is refused (already decided); the artist can still keep them private with one click',
-  r.s === 409 && (await call('PUT', '/api/opportunities/visibility', 'fc-test@example.test', { show: false })).s === 200 && (await row('afc')).public_display === 0);
-// the Review Desk control
-await db.prepare("UPDATE artist_opportunities SET public_display=NULL, public_decided_at=NULL, public_notice=NULL WHERE artist_id='afc'").run();
+check('F2 it shows nothing and the artist is asked again: the dashboard says "confirm" and the Studio reads "not decided"',
+  (await call('GET', '/api/me', 'fc-test@example.test')).j.opportunities === 'confirm'
+  && (await call('GET', '/api/opportunities', 'fc-test@example.test')).j.saved.public_display === null
+  && (await call('GET', '/api/opportunities', 'fc-test@example.test')).j.shown.length === 0);
+r = await call('POST', '/api/admin/opportunities/withdraw-founder-recorded', 'fc-test@example.test', {});
+const rw = await call('POST', '/api/admin/opportunities/withdraw-founder-recorded', FOUNDER, {});
+const fcSnap = await lastSnap('afc');
+check('F3 only the founder can send the withdrawal; it gives the live gallery an instant update WITHOUT open_to; works unchanged; the record is kept',
+  r.s === 403 && rw.s === 200 && rw.j.items.length === 1 && rw.j.items[0].artist_id === 'afc' && !('open_to' in fcSnap.artist) && fcSnap.works.length === 2
+  && (await versions('afc')).length === fcVers + 1 && JSON.stringify(await row('afc')) === JSON.stringify(fcBefore), JSON.stringify([r.s, rw.j, fcSnap.artist]));
+const rw2 = await call('POST', '/api/admin/opportunities/withdraw-founder-recorded', FOUNDER, {});
+check('F4 repeating the withdrawal changes nothing (no further version)', rw2.s === 200 && rw2.j.items[0].instant_version === null && (await versions('afc')).length === fcVers + 1);
+// the Review Desk
 await f.goto(S.url + '/admin/opportunities', { waitUntil: 'load' }); await f.waitForTimeout(900);
-const box = f.locator('[data-fc="afc"]'), go = f.locator('[data-fcgo="afc"]');
-const shownBefore = await box.count() === 1 && await go.isDisabled() && /I personally obtained Fay Confirm’s agreement to show these publicly: Exhibitions, Art Hosting, Art for Hire, Commissions/.test(await f.locator('#app').innerText());
-const noneForDecided = await f.locator('[data-fc="afd"]').count() === 0 && await f.locator('[data-fc="aorla"]').count() === 0;
-await box.check(); await go.click(); await f.waitForTimeout(900);
-check('F7 Review Desk: only "not confirmed yet" answers offer it; the button stays disabled until the statement is ticked; one click shows them',
-  shownBefore && noneForDecided && (await row('afc')).public_display === 1 && /agreement obtained by the founder/.test(await f.locator('#app').innerText()));
-await shot(f, 'review-desk-founder-confirm-1280.png');
+const fdt = await f.locator('#app').innerText();
+check('F5 Review Desk: no "I personally obtained" control anywhere; the artist is labelled as waiting to confirm; the withdrawal button is offered',
+  await f.locator('[data-fc]').count() === 0 && !/I personally obtained/.test(fdt) && /waiting for the artist to confirm in Studio/.test(fdt)
+  && await f.locator('#of-fr-go').count() === 1 && f.errs.length === 0, fdt.slice(0, 400));
+await shot(f, 'review-desk-founder-recorded-1280.png');
+r = await call('PUT', '/api/opportunities/visibility', 'fc-test@example.test', { show: true });
+const fc = await row('afc'), fcSnap2 = await lastSnap('afc');
+check('F6 the artist’s own one click shows them again under the Studio notice, answers unchanged, open_to back on the gallery; "Open for commissions" untouched',
+  r.s === 200 && fc.public_display === 1 && fc.public_notice === R.PUBLIC_NOTICE && fc.interests === fcBefore.interests && fc.practical_note === fcBefore.practical_note
+  && JSON.stringify(fcSnap2.artist.open_to) === '["exhibitions","living_gallery","art_for_hire","commissions"]' && !SECRET.test(JSON.stringify(fcSnap2))
+  && r.j.commissions_switched_on === false, JSON.stringify([r.j, fcSnap2.artist]));
+check('F7 "Kept private" by the artist is never affected (no withdrawal, no prompt)', (await row('afd')).public_display === 0 && (await call('GET', '/api/me', 'fd-test@example.test')).j.opportunities === 'answered');
 } catch (e) { console.error(e); results.push(false); }
 finally { if (browser) await browser.close(); if (S) await S.mf.dispose(); if (P) await P.mf.dispose(); }
 const fail = results.filter(x => !x).length;
