@@ -171,6 +171,36 @@ git fetch -q origin; R=$(git rev-parse origin/release/auto/rollback-s2c 2>/dev/n
 ok "stage 2: automatic rollback in Actions: revert released as the App, main back to the previous content, both tagged" '[ $rc = 2 ] && [ "$(main)" = "$R" ] && [ -z "$(git diff "$B" "$(main)")" ] && [ "$(tags "${S:0:7}")" = 1 ] && [ "$(tags "${R:0:7}")" = 1 ]'
 ok "stage 2: ... and the token never appears in that output either" '! printf "%s" "$o" | grep -q SECRETTOKEN'
 ok "stage 2: promote.sh pushes main only through the atomic App push (no other push of main)" '! grep -vE "^\s*#" "$P" | grep -qE "git[^#]*push[^#]*refs/heads/main" && [ "$(grep -c "push -q --atomic" "$P")" = 2 ] && [ "$(grep -vE "^\s*#" "$P" | grep -cE "(^|[^_])push[^#]*refs/(heads/main|tags)")" = 0 ]'
+# 6 targeted Cloudflare purge (regression: "Release to production" run 47706855231, 6 Dec 2026): only after Pages confirms a
+# build of the EXACT commit, before the unchanged live check, never deciding the release; the rollback is purged the same way
+unset GITHUB_ACTIONS RELEASE_PUSH_TOKEN RELEASE_PUSH_REMOTE
+printf '#!/bin/bash\necho "pages_built=${CONFIRM:-$(git ls-remote origin refs/heads/main | cut -f1)}" >> "$PAGES_OUT"; echo pages >> "%s/order"\n' "$T" > "$T/pg"
+printf '#!/bin/bash\necho "purge $1 $2" >> "%s/order"; exit ${PURGE_RC:-0}\n' "$T" > "$T/pu"
+printf '#!/bin/bash\necho "health $1" >> "%s/order"; [ "$1" != "${BAD:-none}" ]\n' "$T" > "$T/hp"; chmod +x "$T/pg" "$T/pu" "$T/hp"
+P6() { : > "$T/order"; : > "$T/sum6"; GITHUB_STEP_SUMMARY="$T/sum6" PAGES_CMD="$T/pg" PURGE_CMD="$T/pu" HEALTH_CMD="$T/hp" "$@"; }
+git fetch -q origin; B=$(main); S=$(rel p6a v6a); gate release/auto/p6a
+P6 bash "$P" "$S" release/auto/p6a >/dev/null 2>&1; rc=$?
+ok "purge: released, and the order is Pages confirmed -> purge (main before, release) -> live check" '[ $rc = 0 ] && [ "$(main)" = "$S" ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$B" "$S" "$S")" ]'
+git fetch -q origin; B=$(main); S=$(rel p6b v6b); gate release/auto/p6b
+: > "$T/order"; : > "$T/sum6"; GITHUB_STEP_SUMMARY="$T/sum6" PAGES_CMD=true PURGE_CMD="$T/pu" HEALTH_CMD="$T/hp" bash "$P" "$S" release/auto/p6b >/dev/null 2>&1; rc=$?
+ok "purge: not attempted when Pages did not confirm the build; the live check still runs and decides" '[ $rc = 0 ] && [ "$(cat "$T/order")" = "health $S" ] && grep -q "purge not attempted" "$T/sum6"'
+git fetch -q origin; B=$(main); S=$(rel p6c v6c); gate release/auto/p6c
+CONFIRM=$B P6 bash "$P" "$S" release/auto/p6c >/dev/null 2>&1; rc=$?
+ok "purge: not attempted when Pages confirmed a DIFFERENT commit (only the exact candidate counts)" '[ $rc = 0 ] && [ "$(cat "$T/order")" = "$(printf "pages\nhealth %s" "$S")" ]'
+git fetch -q origin; B=$(main); S=$(rel p6d v6d); gate release/auto/p6d
+PURGE_RC=3 P6 bash "$P" "$S" release/auto/p6d >/dev/null 2>&1; rc=$?
+ok "purge: skipped (no token, exit 3) never blocks: the live check runs and the release stands when it passes" '[ $rc = 0 ] && [ "$(main)" = "$S" ] && grep -q "health $S" "$T/order" && grep -q "did not complete (exit 3)" "$T/sum6"'
+git fetch -q origin; B=$(main); S=$(rel p6e BROKEN6); gate release/auto/p6e
+PURGE_RC=1 BAD=$S P6 bash "$P" "$S" release/auto/p6e >/dev/null 2>&1; rc=$?
+git fetch -q origin; RB="release/auto/rollback-p6e"; R=$(git rev-parse "origin/$RB" 2>/dev/null || echo none)
+ok "purge: a FAILED purge leaves the byte-for-byte live check in charge: it fails, and the automatic rollback is created" '[ $rc = 2 ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$B" "$S" "$S")" ] && [ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
+P6 bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
+ok "purge: the rollback release purges the same pages (bad release -> revert) before ITS live check, then restores main" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$S" "$R" "$R")" ] && [ -z "$(git diff "$B" "$(main)")" ]'
+ok "purge: promote.sh runs the purge only between the Pages build and the live check (static order in the script)" 'n=$(grep -vE "^\s*#" "$P"); [ $(printf "%s" "$n" | grep -n "^\$PAGES_CMD" | cut -d: -f1) -lt $(printf "%s" "$n" | grep -n "\$PURGE_CMD \"\$BEFORE\" \"\$SHA\"" | cut -d: -f1) ] && [ $(printf "%s" "$n" | grep -n "\$PURGE_CMD \"\$BEFORE\"" | cut -d: -f1) -lt $(printf "%s" "$n" | grep -n "^if \$HEALTH_CMD" | cut -d: -f1) ]'
+mkdir -p "$T/fakecurl"; printf '#!/bin/bash\ncase "$*" in *"-X POST"*) exit 0;; esac\nprintf "{\\"status\\":\\"built\\",\\"commit\\":\\"%%s\\"}" "$(git ls-remote origin refs/heads/main | cut -f1)"\n' > "$T/fakecurl/curl"; chmod +x "$T/fakecurl/curl"
+: > "$T/pout"; o=$(PATH="$T/fakecurl:$PATH" PAGES_OUT="$T/pout" GITHUB_REPOSITORY=x/y GH_TOKEN=dummy bash "$(dirname "$P")/pages-build.sh" 2>&1); rc=$?
+ok "pages-build.sh records the confirmation for the exact commit main points at (pages_built=<40-char sha>)" '[ $rc = 0 ] && [ "$(cat "$T/pout")" = "pages_built=$(main)" ]'
+echo; python3 "$(dirname "$P")/prove-cf-purge.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "targeted Cloudflare purge proof passes (prove-cf-purge.py)" '[ $rc = 0 ]'
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately
 echo; bash "$(dirname "$P")/prove-atlas-refresh.sh" 2>/dev/null; rc=$?; ok "routine Atlas refresh exception proof passes (prove-atlas-refresh.sh)" '[ $rc = 0 ]'
 echo; bash "$(dirname "$P")/prove-founder-approval.sh" 2>/dev/null; rc=$?; ok "founder approval checkpoint proof passes (prove-founder-approval.sh)" '[ $rc = 0 ]'
