@@ -189,7 +189,7 @@ def home_region(arts=None, avail=None, root=None):
     panel_class = " is-equal" if open_count == len(works) else (" has-two-open" if open_count == 2 else "")
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
-            '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse all artworks <span aria-hidden="true">→</span></a></p>\n'
+            '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>\n'
             '  <ul class="pa-gx-panels%s" aria-label="PlotArt galleries">\n' % panel_class +
             "".join(tile(k, arts, works[k]) for k, *_ in S.GALLERIES) + '  </ul>\n' + avail + '\n</div></section>\n' + HOME_END)
 
