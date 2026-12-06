@@ -34,7 +34,7 @@
   },
   "practice": "Painter",
   "slug": "daniel-chester",
-  "statement": "Painter of landscapes inspired by romanticism art",
+  "statement": "Painter of Irish landscapes inspired by romanticism art",
   "website": "https://www.danielchesterartist.com"
  },
  "provenance_sources": [
@@ -57,10 +57,15 @@
    "dhash": "01010141014747c3",
    "source_sha256": "52de778d0d844eec5bde4f8f5b867c62a94dd63709406ce35f7e13c6cfa873a3",
    "stem": "the-crossing-1"
+  },
+  {
+   "dhash": "414124200988c8e0",
+   "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
+   "stem": "winter-lake-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-06T11:39:37.490Z",
+  "approved_at": "2026-12-06T11:43:54.181Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-11T19:54:16.639Z",
   "licence_accepted_at": "2026-11-10T21:22:55.611Z",
@@ -68,7 +73,7 @@
   "permission_ref": "PA-PERM-ax2ah6xhpmx",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -239,6 +244,62 @@
    "title": "The Crossing",
    "w_cm": 105,
    "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "This painting was inspired by the winter landscape in my area. The quietness of the space is a huge factor in these large pieces",
+   "h_cm": 150,
+   "id": "wugadp7ysai",
+   "images": [
+    {
+     "alt": "blue painting, lake and snow",
+     "aspect": 1.06195,
+     "derivatives": [
+      {
+       "file": "winter-lake-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        565
+       ]
+      },
+      {
+       "file": "winter-lake-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1130
+       ]
+      },
+      {
+       "file": "winter-lake-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1883
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2160,
+      2034
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "oil paint on aluminium dibond",
+   "medium": "oil on dibond",
+   "price_eur": 7800,
+   "price_on_request": false,
+   "slug": "winter-lake",
+   "title": "Winter LAke",
+   "w_cm": 150,
+   "year": 2024
   }
  ]
 }

@@ -37725,6 +37725,99 @@
       "source_sha256": "52de778d0d844eec5bde4f8f5b867c62a94dd63709406ce35f7e13c6cfa873a3",
       "subject": "artwork",
       "work_slug": "the-crossing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/winter-lake-1-600.webp",
+      "bytes": 19718,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        565
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9d7429018e46aa2dbaaf75a9b7f0fa46d1a5bae82e3ef27e50fe0c446502f901",
+      "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
+      "subject": "artwork",
+      "work_slug": "winter-lake"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/winter-lake-1-1200.webp",
+      "bytes": 72670,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1130
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fcdc39ad59f191d370c8a7c59f1fef3731527ffca4db1ce26a816f643f6349e1",
+      "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
+      "subject": "artwork",
+      "work_slug": "winter-lake"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/winter-lake-1-2000.webp",
+      "bytes": 170288,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1883
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "575fbbe23544e11cb738945e4ddca54bd3d9f0c262c78a772cec0cffdd573f5a",
+      "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
+      "subject": "artwork",
+      "work_slug": "winter-lake"
     }
   ],
   "legacy_undeclared": [
