@@ -7,15 +7,6 @@
   "instagram": "rashermarkkavanagh",
   "medium": "painting",
   "open_for_commissions": true,
-  "open_to": [
-   "exhibitions",
-   "living_gallery",
-   "art_for_hire",
-   "mobile_gallery",
-   "venues",
-   "commissions",
-   "talks"
-  ],
   "portrait": {
    "alt": "The Artist in front of the painting  called The Muse",
    "aspect": 1.42942,
@@ -64,7 +55,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-11-30T20:38:06.983Z",
+  "approved_at": "2026-12-06T00:29:37.228Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-10T22:17:30.131Z",
   "licence_accepted_at": "2026-11-10T20:53:57.148Z",
@@ -72,7 +63,7 @@
   "permission_ref": "PA-PERM-avhiqiv1u1c",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
