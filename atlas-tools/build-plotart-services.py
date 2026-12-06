@@ -106,8 +106,7 @@ PROVIDERS = [
      "facts": [("Area", "Based in County Limerick, with nationwide delivery in Ireland and scheduled UK deliveries. Ask about other international destinations."),
                ("Shared transport", "Ask about scheduled shared deliveries if your dates are flexible."),
                ("Quotations", "Contact Irish Art Services directly for a quote based on the route and timing.")],
-     "links": [("https://www.irishartservices.com/", "Website", "services_irishartservices_web", True),
-               ("mailto:info@irishartservices.com", "Email info@irishartservices.com", "services_irishartservices_email", False)]},
+     "links": [("https://www.irishartservices.com/", "Website", "services_irishartservices_web", True)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
     # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
     # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
