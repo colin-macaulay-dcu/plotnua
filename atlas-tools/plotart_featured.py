@@ -8,9 +8,10 @@ Every artist appears ONCE. Artists in Focus is no longer a separate section (its
 Studio, never shown). Each artist is introduced by the same editorial card (the former Artists in Focus card): the
 representative artwork, its title and year, the photographic credit where the artist gave one, the artist's name, their
 practice and their public location line where they authorised one (plotart_gallery_pages.meta_line), a short
-introduction taken verbatim from the start of their own published biography (about 30-45 words, whole sentences), and
+introduction taken from the start of their own published biography (about 30-45 words, whole sentences), with only the
+exact public proofreading corrections defined in plotart_gallery_pages applied, and
 "View Gallery". No prices, dimensions, materials or availability: those stay in the artist's own gallery and Browse All
-Artworks. Nothing is written or invented here; anything missing is simply left out.
+Artworks. Nothing is invented here; anything missing is simply left out.
 
 What can be shown comes ONLY from the published galleries (plotart/artists/*/gallery.json):
   - opening row: the founder's chosen work must be shown AND available in the approved, published gallery, with a main
@@ -194,7 +195,7 @@ def _credit(w, im, page):
 
 def _text(pkg, gallery, cls=""):
     a = pkg["artist"]
-    meta, words = P.meta_line(a), intro(a.get("bio"))
+    meta, words = P.meta_line(a), intro(P.display_bio(a))
     return ('<div class="pa-fa-text%s"><h2 class="pa-fa-name">%s</h2>%s%s'
             '<p class="pa-fa-act"><a class="pa-fa-cta" href="%s" data-pa-track="gallery_card_artist">View Gallery <span aria-hidden="true">&rarr;</span>'
             '<span class="pa-vgc-sr"> of %s</span></a></p></div>') % (

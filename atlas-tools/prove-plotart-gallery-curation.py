@@ -35,15 +35,15 @@ opens = re.findall(r'<li class="pa-op-item" data-pa-opening="([a-z0-9-]+):([a-z0
 def complete(slug, body):
     a = by[slug]["artist"]
     return ('<h2 class="pa-fa-name">%s</h2>' % F.E(a["display_name"]) in body and "View Gallery" in body and 'href="../artists/%s/"' % slug in body
-            and (not P.meta_line(a) or F.E(P.meta_line(a)) in body) and (not F.intro(a.get("bio")) or F.E(F.intro(a.get("bio"))) in body))
-check("B3 every artist (opening three included) is introduced the same way: artwork with title and year, name, practice and public location, the introduction from their own biography, View Gallery",
+            and (not P.meta_line(a) or F.E(P.meta_line(a)) in body) and (not F.intro(P.display_bio(a)) or F.E(F.intro(P.display_bio(a))) in body))
+check("B3 every artist (opening three included) is introduced the same way: artwork with title and year, name, practice and public location, the proofread introduction from their own biography, View Gallery",
       all(complete(s, b) for s, _, b in cards + opens) and all("<i>" in b and "<img" in b for s, _, b in opens), [s for s, _, b in cards + opens if not complete(s, b)])
-intros = [F.intro(by[s]["artist"].get("bio")) for s in SL if F.intro(by[s]["artist"].get("bio"))]
+intros = [F.intro(P.display_bio(by[s]["artist"])) for s in SL if F.intro(P.display_bio(by[s]["artist"]))]
 check("B4 introductions are at most 45 words and end at a complete sentence (only a single over-long first sentence is shortened, with an ellipsis); never invented",
       all(len(t.split()) <= 45 and (re.search(r"[.!?…][\"'’”)]?$", t)) for t in intros), [t[-40:] for t in intros if not re.search(r"[.!?…][\"'’”)]?$", t)])
-check("B5 F.intro uses only the artist's own words (every introduction, ellipsis aside, is a prefix of their normalised biography's sentences)",
-      all(" ".join(by[s]["artist"]["bio"].split()).startswith(F.intro(by[s]["artist"]["bio"]).rstrip("…").strip()) or
-          F.intro(by[s]["artist"]["bio"]).rstrip("…").strip() in " ".join(by[s]["artist"]["bio"].split()) for s in SL if by[s]["artist"].get("bio")))
+check("B5 F.intro uses only the artist's biography, with the exact public proofreading rules applied",
+      all(" ".join(P.display_bio(by[s]["artist"]).split()).startswith(F.intro(P.display_bio(by[s]["artist"])).rstrip("…").strip()) or
+          F.intro(P.display_bio(by[s]["artist"])).rstrip("…").strip() in " ".join(P.display_bio(by[s]["artist"]).split()) for s in SL if by[s]["artist"].get("bio")))
 
 # ---- the rules, on copies of the real packages
 def arr(op, rest, held=()):

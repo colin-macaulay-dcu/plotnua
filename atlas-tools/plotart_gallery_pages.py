@@ -14,6 +14,47 @@ E = lambda s: html.escape(str(s), quote=True)
 ENQUIRY_ADDRESS = "hello@plotnua.ie"     # interim pilot route (founder decision 29 Oct 2026); the relay replaces it
 ENQUIRY_NOTICE = "PA-ENQ-2026-11"        # version of the enquiry notice shown under the form (privacy V11; the relay also accepts PA-ENQ-2026-10-29 on pages published earlier)
 
+# Display-only proofreading (6 Dec 2026): artist-supplied biography records stay byte-for-byte unchanged in gallery.json.
+# These narrowly targeted, exact replacements correct obvious grammar and punctuation on the public pages. If an artist
+# later updates the affected wording, the old fragment no longer matches and the correction retires automatically.
+BIO_PROOFREADING = {
+    "carmel-marrinan": (
+        ("Carmel Marrinan former Gallerist and Designer now a full time expressionist artist working in both in her studio in Dublin and West Cork where she spends much of her time .",
+         "Carmel Marrinan, a former gallerist and designer, is now a full-time expressionist artist working in Dublin and West Cork, where she spends much of her time."),
+        ("Recalling the pictorial tendencies of the Fauves and the Expressionists of the first half 20th century Carmel creates a new representation of perceived reality emphasising the expressive and symbolic function of colour .Carmel’s work is instantly recognisable with her bold brushstrokes and joyful depictions.Colour becoming the absolute protagonist of her work creating a joyous observation of this beautiful world we inhabit.",
+         "Recalling the pictorial tendencies of the Fauves and the Expressionists of the first half of the 20th century, Carmel creates a new representation of perceived reality, emphasising the expressive and symbolic function of colour. Carmel’s work is instantly recognisable, with bold brushstrokes and joyful depictions. Colour becomes the absolute protagonist of her work, creating a joyous observation of this beautiful world we inhabit."),
+        ("Inspiration comes from her travels particularly Italy and her time spent in West Cork .",
+         "Inspiration comes from her travels, particularly in Italy, and her time spent in West Cork."),
+        ("Carmel’s has her work is held in Private collections throughout Europe and the UK . She has completed notable corporate commissions such as the multi award winning Newmarket Yards in Dublin 8 through Reddy Architecture.",
+         "Carmel’s work is held in private collections throughout Europe and the UK. She has completed notable corporate commissions, including the multi-award-winning Newmarket Yards in Dublin 8 through Reddy Architecture."),
+        ("Co Antrim.", "Co. Antrim."),
+    ),
+    "daire-lynch": (
+        ("Dáíre Lynch is a representational figurative artist born in Dublin, Ireland though now resides in West Cork. .He trained",
+         "Dáíre Lynch is a representational figurative artist born in Dublin, Ireland, and now resides in West Cork. He trained"),
+    ),
+    "karen-ebbs": (
+        ("I am Dublin-born visual artist", "I am a Dublin-born visual artist"),
+    ),
+    "mark-kavanagh-rasher": (
+        ("Rasher, is a self-taught artist", "Rasher is a self-taught artist"),
+        ("His emotionally resonating oil paintings have been exhibited and collected from\nDublin London , San Francisco & Los Angeles exhibited at Chateau Marmont in 2006 .",
+         "His emotionally resonating oil paintings have been exhibited and collected in Dublin, London, San Francisco and Los Angeles, including at the Chateau Marmont in 2006."),
+        ("Royal Hibernian Academy Dublin \nand", "Royal Hibernian Academy, Dublin,\nand"),
+        ("dating back to 1996 .", "dating back to 1996."),
+        ("exhibited at The National Gallery of Ireland in 2006 , \npatrons", "exhibited at The National Gallery of Ireland in 2006. Patrons"),
+        ("a  new solo show", "a new solo show"),
+    ),
+}
+
+
+def display_bio(artist):
+    """Return the biography as proofread for display, without changing its artist-supplied source record."""
+    text = artist.get("bio") or ""
+    for old, new in BIO_PROOFREADING.get(artist.get("slug"), ()):
+        text = text.replace(old, new)
+    return text
+
 
 def enquiry_form(pkg, w, endpoint, commission=False):
     """The buyer-to-artist enquiry form (Phase 3). Rendered only when the relay is switched on (an endpoint is given);
@@ -453,7 +494,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="https://www.instagram.com/%s/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>' % E(a["instagram"]))
     for x in additional_links(a.get("slug")):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
-    bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(a["bio"]))
+    bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">

@@ -758,10 +758,13 @@ for _rel, _doc in _gx_built.items():
 _gx_sec = re.search(r'<section class="pa-gx[^"]*".*?</section>', home, re.S)
 _tiles = re.findall(r'<li class="pa-gxp[^"]*" data-pa-gallery="([a-z_]+)">(.*?)</li>', _gx_sec.group(0) if _gx_sec else "", re.S)
 need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery panels, in order")
-_stmt = '<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n  <p class="pa-gx-line">%s</p>\n  <ul class="pa-gx-panels' % html.escape(GX.STATEMENT_LINE, quote=True)
+_stmt = ('<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n'
+         '  <p class="pa-gx-line">%s</p>\n'
+         '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse all artworks <span aria-hidden="true">→</span></a></p>\n'
+         '  <ul class="pa-gx-panels') % html.escape(GX.STATEMENT_LINE, quote=True)
 need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland." and home.count("<h1") == 1
      and GX.STATEMENT_TEXT not in home and "Original work by artists in Ireland" not in home,
-     "L21 the homepage must open with the heading and the one line 'Independently curated. Artist-led. Rooted in Ireland.', and nothing else, above the galleries")
+     "L21 the homepage must open with its heading, approved line and one direct All Artworks link above the galleries")
 for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
     need(("<h2>%s.</h2>" % _g["title"]) in _t and ("<p>%s</p>" % html.escape(_g["text"], quote=True)) in _t,
