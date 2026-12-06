@@ -8,13 +8,19 @@
 (function () {
   'use strict';
   var forms = document.querySelectorAll('form.pa-enq[data-endpoint]');
-  if (!forms.length || !window.fetch) return;
   var artist = (location.pathname.match(/\/artists\/([a-z0-9-]+)\//) || [])[1] || '';
   function track(name, params) {
     try {
       if (typeof window.gtag === 'function' && ((window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.statistics) || (window.paConsent && window.paConsent.statistics === true))) window.gtag('event', name, params);
     } catch (err) { /* analytics never affects the enquiry */ }
   }
+  document.querySelectorAll('a[href^="mailto:"][data-pa-track="artwork_enquiry"]').forEach(function (link) {
+    if (window.fetch && link.hasAttribute('data-pa-enquire') && link.parentNode.querySelector('form.pa-enq[data-endpoint]')) return;
+    link.addEventListener('click', function () {
+      track('enquiry_open', { artist: artist, enquiry_kind: 'artwork', enquiry_channel: 'email' });
+    });
+  });
+  if (!window.fetch) return;
   Array.prototype.forEach.call(forms, function (form) {
     var btn = form.parentNode.querySelector('[data-pa-enquire]');
     var commission = form.getAttribute('data-kind') === 'commission', ref = form.getAttribute('data-ref') || '';
