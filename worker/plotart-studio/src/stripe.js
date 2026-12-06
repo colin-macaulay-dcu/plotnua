@@ -124,8 +124,10 @@ export const getAccount = (env, account) => call(env, 'GET', `/v1/accounts/${enc
 export async function createSession(env, { account, idem, order, title, artworkCents, deliveryCents, feeCents, expiresAt, buyerEmail, successUrl, cancelUrl, statement }) {
   const paymentMethods = ['card'];
   const mode = stripeMode(env);
-  const pilotAccount = mode.live ? env.CHECKOUT_KLARNA_LIVE_ACCOUNT : env.CHECKOUT_KLARNA_TEST_ACCOUNT;
-  if (mode.ok && account && account === pilotAccount) {
+  // The deploy workflow verifies the live capability using the Studio key.
+  // The public checkout key deliberately cannot read connected account details.
+  if (mode.live && account && account === env.CHECKOUT_KLARNA_LIVE_ACCOUNT) paymentMethods.push('klarna');
+  if (mode.mode === 'test' && account && account === env.CHECKOUT_KLARNA_TEST_ACCOUNT) {
     // A failed eligibility check must still allow the buyer to pay by card.
     const seller = await getAccount(env, account).catch(() => null);
     if (seller?.capabilities?.klarna_payments === 'active') paymentMethods.push('klarna');
