@@ -205,6 +205,7 @@ jobs:
         env:
           STUDIO_D1_DATABASE_ID: ${{ vars.STUDIO_D1_DATABASE_ID }}
           CHECKOUT_PRODUCTION_ORIGIN: ${{ vars.CHECKOUT_PRODUCTION_ORIGIN }}
+          CHECKOUT_KLARNA_LIVE_ACCOUNT: ${{ vars.CHECKOUT_KLARNA_LIVE_ACCOUNT }}
           CHECKOUT_LIVE_MAIL_FROM: ${{ vars.CHECKOUT_LIVE_MAIL_FROM }}
           CHECKOUT_LIVE_NOTIFY_EMAIL: ${{ vars.CHECKOUT_LIVE_NOTIFY_EMAIL }}
           ENABLE_TEST_PILOT: "false"
@@ -231,6 +232,39 @@ jobs:
           LIVE_BASKET_KEY: ${{ secrets.CHECKOUT_LIVE_STRIPE_BASKET_KEY }}
           LIVE_PLATFORM_WEBHOOK_SECRET: ${{ secrets.CHECKOUT_LIVE_STRIPE_PLATFORM_WEBHOOK_SECRET }}
         run: bash atlas-tools/release/studio/check-stripe-live-secrets.sh
+      - name: PRODUCTION · read-only Klarna eligibility and fee access
+        if: ${{ inputs.target == 'production' && inputs.enable_live_pilot && vars.CHECKOUT_KLARNA_LIVE_ACCOUNT != '' }}
+        env:
+          CHECKOUT_KLARNA_LIVE_ACCOUNT: ${{ vars.CHECKOUT_KLARNA_LIVE_ACCOUNT }}
+          STRIPE_RUNTIME_KEY: ${{ secrets.CHECKOUT_LIVE_STRIPE_RUNTIME_KEY }}
+          STRIPE_STUDIO_KEY: ${{ secrets.CHECKOUT_LIVE_STRIPE_STUDIO_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { getAccount, stripeMode, V1_API_VERSION } from './worker/plotart-studio/src/stripe.js';
+
+          const account = process.env.CHECKOUT_KLARNA_LIVE_ACCOUNT;
+          assert.match(account, /^acct_[A-Za-z0-9]+$/);
+          for (const [component, secret] of [['checkout', 'STRIPE_RUNTIME_KEY'], ['studio', 'STRIPE_STUDIO_KEY']]) {
+            const env = { ENVIRONMENT: 'production', CHECKOUT_LIVE: 'true', STRIPE_SECRET_KEY: process.env[secret]?.trim() };
+            assert.equal(stripeMode(env).mode, 'live', component + ' requires a live Stripe key');
+            try {
+              if (component === 'studio') {
+                const seller = await getAccount(env, account);
+                if (!seller.charges_enabled || seller.capabilities?.klarna_payments !== 'active') throw new Error('ineligible');
+              }
+              const fees = await fetch('https://api.stripe.com/v1/application_fees?limit=1', {
+                headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Stripe-Version': V1_API_VERSION },
+              });
+              if (!fees.ok) throw new Error('fee_lookup_http_' + fees.status);
+              await fees.body?.cancel();
+            } catch (error) {
+              console.error(component + ': Klarna eligibility or application fee read failed (' + (error.code ?? error.message) + ').');
+              process.exit(1);
+            }
+            console.log(component + ': Stripe live read checks passed.');
+          }
+          JS
       - name: PRODUCTION · build only (dry run)
         if: ${{ inputs.target == 'production' && inputs.dry_run }}
         working-directory: worker/plotart-studio

@@ -1632,8 +1632,14 @@ async function ensureCharge(env, o) {
   if (o.charge_id && o.application_fee_id) return o;
   const p = await S.getPaymentIntent(env, { account: o.provider_account, id: o.payment_intent });
   const ch = p.latest_charge && typeof p.latest_charge === 'object' ? p.latest_charge : null;
-  if (ch) await run(env, 'UPDATE checkout_orders SET charge_id = COALESCE(charge_id, ?), application_fee_id = COALESCE(application_fee_id, ?), updated_at = ? WHERE id = ?',
-    ch.id, typeof ch.application_fee === 'string' ? ch.application_fee : ch.application_fee && ch.application_fee.id || null, now(), o.id);
+  if (ch) {
+    const directFee = typeof ch.application_fee === 'string' ? ch.application_fee : ch.application_fee?.id;
+    const klarnaFee = !directFee && ch.payment_method_details?.type === 'klarna'
+      ? await S.findKlarnaFee(env, o.provider_account, ch.id)
+      : null;
+    await run(env, 'UPDATE checkout_orders SET charge_id = COALESCE(charge_id, ?), application_fee_id = COALESCE(application_fee_id, ?), updated_at = ? WHERE id = ?',
+      ch.id, directFee || klarnaFee || null, now(), o.id);
+  }
   return getOrder(env, o.id);
 }
 /* ---------------------------------------------------------------- processing reimbursement: the seven-day rule (PA-PAY §3.3(b), PROVISIONAL)
@@ -1951,13 +1957,8 @@ export function statement(o, ledger, owed = []) {
     not_included: notes.join(' ') };
 }
 async function feeRefund(env, founder, o, { fee, reason, refundId = null, providerRefund = null, owed = null, basis = null }) {
-  let feeId = o.application_fee_id;
-  if (!feeId) {
-    const p = await S.getPaymentIntent(env, { account: o.provider_account, id: o.payment_intent });
-    const ch = p.latest_charge && typeof p.latest_charge === 'object' ? p.latest_charge : null;
-    feeId = ch && (typeof ch.application_fee === 'string' ? ch.application_fee : ch.application_fee && ch.application_fee.id);
-    if (feeId) await run(env, 'UPDATE checkout_orders SET application_fee_id = ?, charge_id = COALESCE(charge_id, ?), updated_at = ? WHERE id = ?', feeId, ch.id, now(), o.id);
-  }
+  if (!o.application_fee_id) o = await ensureCharge(env, o);
+  const feeId = o.application_fee_id;
   if (!feeId) {
     await run(env, 'UPDATE checkout_orders SET needs_resolution = ?, updated_at = ? WHERE id = ?', `commission refund of ${fee} cents still due (application fee not yet available)`, now(), o.id);
     return orderDetail(env, await getOrder(env, o.id), 'founder');
