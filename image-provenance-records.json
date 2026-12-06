@@ -37818,6 +37818,99 @@
       "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
       "subject": "artwork",
       "work_slug": "winter-lake"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/auroras-dance-1-600.webp",
+      "bytes": 11920,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        524
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f12d76e94a13d5b2ac8f9ddf9adb6363f729e91f74c1b089cb8bdc3e493675e5",
+      "source_sha256": "95bebe6c7f2c1ffd6b5480caf800d7cc181666d61b65c1c11090177b1d9c50a1",
+      "subject": "artwork",
+      "work_slug": "auroras-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/auroras-dance-1-1200.webp",
+      "bytes": 51766,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1049
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0bb829e26f8c23e1f9d38d87b46be7cfcd792a1307b101fe9c40716569500512",
+      "source_sha256": "95bebe6c7f2c1ffd6b5480caf800d7cc181666d61b65c1c11090177b1d9c50a1",
+      "subject": "artwork",
+      "work_slug": "auroras-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "daniel-chester",
+      "asset": "plotart/artists/daniel-chester/img/auroras-dance-1-2000.webp",
+      "bytes": 156956,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ax2ah6xhpmx",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1748
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f2d66f18b554ba88a36e5f0f1cd813fb47adb612873c3a35ce2dd7baf9c6924c",
+      "source_sha256": "95bebe6c7f2c1ffd6b5480caf800d7cc181666d61b65c1c11090177b1d9c50a1",
+      "subject": "artwork",
+      "work_slug": "auroras-dance"
     }
   ],
   "legacy_undeclared": [

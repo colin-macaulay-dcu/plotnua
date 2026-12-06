@@ -62,10 +62,15 @@
    "dhash": "414124200988c8e0",
    "source_sha256": "abdb5b10400fed40e1869c7577a16f921b15d9210faf2d1e4633f6cea613f383",
    "stem": "winter-lake-1"
+  },
+  {
+   "dhash": "e0e0e04141212111",
+   "source_sha256": "95bebe6c7f2c1ffd6b5480caf800d7cc181666d61b65c1c11090177b1d9c50a1",
+   "stem": "auroras-dance-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-06T11:43:54.181Z",
+  "approved_at": "2026-12-06T12:44:19.928Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-11T19:54:16.639Z",
   "licence_accepted_at": "2026-11-10T21:22:55.611Z",
@@ -73,7 +78,7 @@
   "permission_ref": "PA-PERM-ax2ah6xhpmx",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -298,6 +303,62 @@
    "price_on_request": false,
    "slug": "winter-lake",
    "title": "Winter LAke",
+   "w_cm": 150,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "This painting is inspired by the mystical landscape of Lough gill,  The entrance to the river bonet. Lily pads and mist are some of my favourite things to paint.",
+   "h_cm": 130,
+   "id": "wjypk362d1p",
+   "images": [
+    {
+     "alt": "blue painting, lily pads and reeds",
+     "aspect": 1.14412,
+     "derivatives": [
+      {
+       "file": "auroras-dance-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        524
+       ]
+      },
+      {
+       "file": "auroras-dance-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1049
+       ]
+      },
+      {
+       "file": "auroras-dance-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1748
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2334,
+      2040
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "oil paint",
+   "medium": "Oil on dibond panel",
+   "price_eur": 6800,
+   "price_on_request": false,
+   "slug": "auroras-dance",
+   "title": "Auroras Dance",
    "w_cm": 150,
    "year": 2024
   }
