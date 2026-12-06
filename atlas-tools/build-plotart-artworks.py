@@ -82,6 +82,11 @@ BODY = '''
 <p class="pa-lede">Explore original artwork by artists based or working in Ireland. Every piece is shown whole, with the artist’s own description, dimensions and asking price. When a work stays with you, enquire directly with the artist about buying it.</p>
 <p class="pa-coll-how">Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, with delivery and returns shown before you pay; for any work, you can enquire with the artist.</p>
 <div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a></div>
+<nav class="pa-coll-actions" aria-label="Browse by style">
+<a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Abstract art →</a>
+<a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a>
+<a class="pa-btn pa-btn--ghost" href="../figurative-art-ireland/">Figurative art →</a>
+</nav>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
 <h2 id="collH" class="pa-sr">Available original artworks</h2>
