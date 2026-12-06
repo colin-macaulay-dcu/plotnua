@@ -100,6 +100,14 @@ PROVIDERS = [
                                       "packaging and handling requirements."),
                ("Watch this space", "An exciting new Irish delivery marketplace preparing for its official launch.")],
      "links": [("https://www.dropbycouriers.com/", "Discover DropBy", "services_dropby_web", True)]},
+    # Irish Art Services agreed to a directory listing by email on 22 Nov 2026.
+    {"key": "ias", "publish": True, "name": "Irish Art Services",
+     "what": "Specialist artwork transport and installation.",
+     "facts": [("Area", "Based in County Limerick, with nationwide delivery in Ireland and scheduled UK deliveries. Ask about other international destinations."),
+               ("Shared transport", "Ask about scheduled shared deliveries if your dates are flexible."),
+               ("Quotations", "Contact Irish Art Services directly for a quote based on the route and timing.")],
+     "links": [("https://www.irishartservices.com/", "Website", "services_irishartservices_web", True),
+               ("mailto:info@irishartservices.com", "Email info@irishartservices.com", "services_irishartservices_email", False)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
     # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
     # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
@@ -178,7 +186,7 @@ LISTED = [p for p in PROVIDERS if p["publish"]]
 # Design standard (founder approval 27 Nov 2026): the providers grouped by what they do, each a compact row: the provider's
 # own image where permission is held (otherwise its logo, otherwise nothing: no placeholder panels), the provider's approved
 # words unchanged, the facts in a two-column list and the contacts as quiet links. The independence note sits at the foot.
-GROUPS = [("transport", "Moving your art.", "Collection, delivery and specialist art handling.", ("mw", "fl", "ni", "db")),
+GROUPS = [("transport", "Moving your art.", "Collection, delivery and specialist art handling.", ("mw", "ias", "fl", "ni", "db")),
           ("hanging", "Hanging your art.", "Professional hanging and installation at home or at work.", ("hi",))]
 
 
