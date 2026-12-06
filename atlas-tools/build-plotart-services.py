@@ -232,10 +232,27 @@ def group(g):
 BODY = """
 <section class="pa-sv2-hero" aria-labelledby="svH"><div class="pa-wrap">
   <h1 id="svH">Art Services &amp; Providers</h1>
-  <p class="pa-lede">Independent specialists who can help once you’ve chosen a work: moving it safely, and hanging it well.</p>
+  <p class="pa-lede">Find independent providers to collect, deliver or hang your artwork.</p>
+  <nav class="pa-sv2-jump pa-sv2-contact" aria-label="On this page">
+    <a href="#sv-transport">Artwork transport</a>
+    <a href="#sv-hanging">Hanging and installation</a>
+    <a href="#sv-quote">Before you ask for a quote</a>
+  </nav>
 </div></section>
 
 %s
+
+<section class="pa-sv2-sec" aria-labelledby="sv-quote"><div class="pa-wrap">
+  <div class="pa-sv2-head">
+    <h2 id="sv-quote">Before you ask for a quote.</h2>
+    <p>Share these details so the provider can tell you what they can do and price the job.</p>
+  </div>
+  <dl class="pa-sv2-facts">
+    <div><dt>The artwork</dt><dd>Give the dimensions, weight if known, and whether the work is framed, glazed or already packed.</dd></div>
+    <div><dt>Transport</dt><dd>Give the collection and delivery locations, preferred dates and any access restrictions. Ask who will pack the work and how transit insurance is arranged.</dd></div>
+    <div><dt>Hanging</dt><dd>Share a photo of the wall, the wall type if known, and any fittings already on the artwork. Mention high walls or restricted access.</dd></div>
+  </dl>
+</div></section>
 
 <section class="pa-sv2-foot"><div class="pa-wrap">
   <p>These independent providers have agreed to be listed on PlotArt. Please contact them directly to discuss services, quotations and insurance. PlotArt does not arrange or guarantee their work.</p>
