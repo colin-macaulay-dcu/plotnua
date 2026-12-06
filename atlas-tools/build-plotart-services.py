@@ -100,6 +100,13 @@ PROVIDERS = [
                                       "packaging and handling requirements."),
                ("Watch this space", "An exciting new Irish delivery marketplace preparing for its official launch.")],
      "links": [("https://www.dropbycouriers.com/", "Discover DropBy", "services_dropby_web", True)]},
+    # Irish Art Services agreed to a directory listing by email on 22 Nov 2026.
+    {"key": "ias", "publish": True, "name": "Irish Art Services",
+     "what": "Specialist artwork transport and installation.",
+     "facts": [("Area", "Based in County Limerick, with nationwide delivery in Ireland and scheduled UK deliveries. Ask about other international destinations."),
+               ("Shared transport", "Ask about scheduled shared deliveries if your dates are flexible."),
+               ("Quotations", "Contact Irish Art Services directly for a quote based on the route and timing.")],
+     "links": [("https://www.irishartservices.com/", "Website", "services_irishartservices_web", True)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
     # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
     # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
@@ -175,16 +182,27 @@ def card(p):
 
 
 LISTED = [p for p in PROVIDERS if p["publish"]]
-# Design standard (founder approval 27 Nov 2026): the providers grouped by what they do, each a compact row: the provider's
-# own image where permission is held (otherwise its logo, otherwise nothing: no placeholder panels), the provider's approved
-# words unchanged, the facts in a two-column list and the contacts as quiet links. The independence note sits at the foot.
-GROUPS = [("transport", "Moving your art.", "Collection, delivery and specialist art handling.", ("mw", "fl", "ni", "db")),
-          ("hanging", "Hanging your art.", "Professional hanging and installation at home or at work.", ("hi",))]
+# Coverage groups describe the routes visitors can enquire about, rather than a provider's office address.
+GROUPS = [
+    ("transport", "Collection and delivery", "Find a courier or fine-art handler for an artwork moving within Ireland.", [
+        ("Ireland-wide", ("mw", "ias", "fl")),
+        ("Dublin", ("db",)),
+        ("Northern Ireland · County Antrim", ("ni",)),
+    ]),
+    ("shipping", "International shipping", "Ask about packing, customs and transit cover for an overseas shipment.", [
+        ("UK and international routes", ("mw", "ias")),
+    ]),
+    ("hanging", "Hanging and installation", "Find help hanging a single work or installing a collection.", [
+        ("Dublin and nearby areas by arrangement", ("hi",)),
+        ("Ireland-wide enquiries", ("mw", "ias")),
+    ]),
+    ("framing", "Framing", "Bespoke and conservation framing providers will appear here as listings are confirmed.", []),
+]
 
 
-def row(p):
+def row(p, prefix):
     e = lambda t: t.replace("&", "&amp;")
-    hid = "sv" + p["key"].upper()
+    hid = f"sv-{prefix}-{p['key']}"
     media = ""
     if "photo" in p:
         ph = p["photo"]; base = "assets/services/" + ph["stem"]
@@ -212,7 +230,7 @@ def row(p):
         links.append('<a href="%s"%s data-pa-track="%s">%s%s%s</a>' % (href, attrs, track, label, arrow, sr))
     status = '<p class="pa-sv2-status">%s</p>' % e(p["status"]) if p.get("status") else ""
     about = ' %s' % e(p["about"]) if p.get("about") else ""
-    name = '%s<h3 id="%s">%s</h3>' % (status, hid, e(p["name"]))
+    name = '%s<h4 id="%s">%s</h4>' % (status, hid, e(p["name"]))
     if not lead:   # no image or logo permission: the name stands in the left column (no placeholder panel)
         lead, name = '<div class="pa-sv2-name">%s</div>' % name, ""
     return ('  <article class="pa-sv2-row" aria-labelledby="%s">\n    %s\n    <div class="pa-sv2-body">%s%s\n'
@@ -221,28 +239,52 @@ def row(p):
 
 
 def group(g):
-    key, head, said, keys = g
-    rows = [row(p) for k in keys for p in LISTED if p["key"] == k]
-    if not rows:
-        return ""
-    return ('<section class="pa-sv2-sec" aria-labelledby="sv-%s"><div class="pa-wrap">\n  <div class="pa-sv2-head"><h2 id="sv-%s">%s</h2><p>%s</p></div>\n%s\n</div></section>'
-            % (key, key, head, said, "\n".join(rows)))
+    key, heading, description, areas = g
+    sections = []
+    for index, (area, keys) in enumerate(areas):
+        area_id = f"sv-{key}-area-{index}"
+        rows = [row(p, area_id) for k in keys for p in LISTED if p["key"] == k]
+        if rows:
+            sections.append(
+                f'<section class="pa-sv2-area" aria-labelledby="{area_id}">'
+                f'<h3 id="{area_id}">{area}</h3>' + "\n".join(rows) + '</section>'
+            )
+    return (f'<section class="pa-sv2-sec" aria-labelledby="sv-{key}"><div class="pa-wrap">'
+            f'<div class="pa-sv2-head"><h2 id="sv-{key}">{heading}</h2><p>{description}</p></div>'
+            + "\n".join(sections) + '</div></section>')
+
+
+SERVICE_LINKS = "".join(f'<a href="#sv-{key}">{heading}</a>' for key, heading, _, _ in GROUPS)
 
 
 BODY = """
 <section class="pa-sv2-hero" aria-labelledby="svH"><div class="pa-wrap">
   <h1 id="svH">Art Services &amp; Providers</h1>
-  <p class="pa-lede">Independent specialists who can help once you’ve chosen a work: moving it safely, and hanging it well.</p>
+  <p class="pa-lede">Find independent art services by county, region or shipping route.</p>
+  <nav class="pa-sv2-jump" aria-label="Browse art services">%s</nav>
+  <p class="pa-sv2-quote-link"><a href="#sv-quote">Before you ask for a quote</a></p>
 </div></section>
 
 %s
+
+<section class="pa-sv2-sec" aria-labelledby="sv-quote"><div class="pa-wrap">
+  <div class="pa-sv2-head">
+    <h2 id="sv-quote">Before you ask for a quote.</h2>
+    <p>Share these details so the provider can tell you what they can do and price the job.</p>
+  </div>
+  <dl class="pa-sv2-facts">
+    <div><dt>The artwork</dt><dd>Give the dimensions, weight if known, and whether the work is framed, glazed or already packed.</dd></div>
+    <div><dt>Transport</dt><dd>Give the collection and delivery Eircodes or postcodes, preferred dates and any access restrictions. Ask who will pack the work and how transit insurance is arranged.</dd></div>
+    <div><dt>Hanging</dt><dd>Share a photo of the wall, the wall type if known, and any fittings already on the artwork. Mention high walls or restricted access.</dd></div>
+  </dl>
+</div></section>
 
 <section class="pa-sv2-foot"><div class="pa-wrap">
   <p>These independent providers have agreed to be listed on PlotArt. Please contact them directly to discuss services, quotations and insurance. PlotArt does not arrange or guarantee their work.</p>
   <p>Details are as supplied by each provider and may change, so please confirm them directly. Listing a provider isn’t a recommendation for any particular job, and other providers may be listed in future.</p>
 </div></section>
-""" % "\n\n".join(group(g) for g in GROUPS)
-assert all(any(p["key"] in g[3] for g in GROUPS) for p in LISTED), "every listed provider belongs to a group"
+""" % (SERVICE_LINKS, "\n\n".join(group(g) for g in GROUPS))
+assert all(any(p["key"] in keys for _, _, _, areas in GROUPS for _, keys in areas) for p in LISTED)
 
 
 FINE = ("Artworks in PlotArt galleries are offered by their artists: PlotArt introduces buyers; the artist is the seller. "
