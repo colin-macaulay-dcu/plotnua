@@ -238,6 +238,16 @@ def row(p, prefix):
             % (hid, lead, media_logo, name, e(p["what"]), about, facts, "".join(links)))
 
 
+DIRECTORY_DESCRIPTIONS = {
+    "transport": "Local and nationwide artwork delivery",
+    "shipping": "Artwork moving across borders",
+    "hanging": "Professional hanging at home or at work",
+    "framing": "Bespoke and conservation framing",
+}
+
+DIRECTORY_BACK = '<a class="pa-sv2-back" href="#services">← All art services</a>'
+
+
 def group(g):
     key, heading, description, areas = g
     sections = []
@@ -249,16 +259,21 @@ def group(g):
                 f'<section class="pa-sv2-area" aria-labelledby="{area_id}">'
                 f'<h3 id="{area_id}">{area}</h3>' + "\n".join(rows) + '</section>'
             )
-    return (f'<section class="pa-sv2-sec" aria-labelledby="sv-{key}"><div class="pa-wrap">'
-            f'<div class="pa-sv2-head"><h2 id="sv-{key}">{heading}</h2><p>{description}</p></div>'
+    return (f'<section class="pa-sv2-sec pa-sv2-directory" id="sv-{key}" aria-labelledby="sv-{key}-title"><div class="pa-wrap">'
+            + DIRECTORY_BACK +
+            f'<div class="pa-sv2-head"><h2 id="sv-{key}-title">{heading}</h2><p>{description}</p></div>'
             + "\n".join(sections) + '</div></section>')
 
 
-SERVICE_LINKS = "".join(f'<a href="#sv-{key}">{heading}</a>' for key, heading, _, _ in GROUPS)
-
+SERVICE_LINKS = "".join(
+    f'<a href="#sv-{key}"><strong>{heading}</strong>'
+    f'<span>{DIRECTORY_DESCRIPTIONS[key]}</span><span class="pa-sv2-arrow" aria-hidden="true">↗</span></a>'
+    for key, heading, _, _ in GROUPS
+)
 
 BODY = """
-<section class="pa-sv2-hero" aria-labelledby="svH"><div class="pa-wrap">
+<div class="pa-services">
+<section class="pa-sv2-hero" id="services" aria-labelledby="svH"><div class="pa-wrap">
   <h1 id="svH">Art Services &amp; Providers</h1>
   <p class="pa-lede">Find independent art services by county, region or shipping route.</p>
   <nav class="pa-sv2-jump" aria-label="Browse art services">%s</nav>
@@ -267,9 +282,10 @@ BODY = """
 
 %s
 
-<section class="pa-sv2-sec" aria-labelledby="sv-quote"><div class="pa-wrap">
+<section class="pa-sv2-sec pa-sv2-directory" id="sv-quote" aria-labelledby="sv-quote-title"><div class="pa-wrap">
+  %s
   <div class="pa-sv2-head">
-    <h2 id="sv-quote">Before you ask for a quote.</h2>
+    <h2 id="sv-quote-title">Before you ask for a quote.</h2>
     <p>Share these details so the provider can tell you what they can do and price the job.</p>
   </div>
   <dl class="pa-sv2-facts">
@@ -283,7 +299,8 @@ BODY = """
   <p>These independent providers have agreed to be listed on PlotArt. Please contact them directly to discuss services, quotations and insurance. PlotArt does not arrange or guarantee their work.</p>
   <p>Details are as supplied by each provider and may change, so please confirm them directly. Listing a provider isn’t a recommendation for any particular job, and other providers may be listed in future.</p>
 </div></section>
-""" % (SERVICE_LINKS, "\n\n".join(group(g) for g in GROUPS))
+</div>
+""" % (SERVICE_LINKS, "\n\n".join(group(g) for g in GROUPS), DIRECTORY_BACK)
 assert all(any(p["key"] in keys for _, _, _, areas in GROUPS for _, keys in areas) for p in LISTED)
 
 

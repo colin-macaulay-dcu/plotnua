@@ -107,3 +107,37 @@ body.pa .pa-sv2-area > .pa-sv2-row:first-of-type{ border-top:0; }
 @media (max-width:820px){
   body.pa .pa-sv2-jump{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* A directory opens from its own link and stays separate from the chooser. */
+body.pa .pa-services .pa-sv2-directory{ display:none; scroll-margin-top:96px; }
+body.pa .pa-services .pa-sv2-directory:target{ display:block; border-top:0; }
+body.pa .pa-services:has(.pa-sv2-directory:target) .pa-sv2-hero{ display:none; }
+body.pa .pa-services .pa-sv2-hero{ scroll-margin-top:96px; padding-bottom:clamp(48px,7vw,100px); }
+body.pa .pa-services .pa-sv2-hero h1{ max-width:16ch; }
+body.pa .pa-services .pa-sv2-jump{
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px;
+  margin-top:clamp(32px,5vw,64px); padding:1px; background:#817b72;
+}
+body.pa .pa-services .pa-sv2-jump a{
+  position:relative; display:grid; align-content:center; gap:9px; min-height:152px;
+  padding:clamp(22px,3vw,40px); padding-right:58px; border:0;
+  background:#f4f0eb; color:#27282a; transition:background .16s ease;
+}
+body.pa .pa-services .pa-sv2-jump a:hover{ background:#e9dfd4; text-decoration:none; }
+body.pa .pa-services .pa-sv2-jump a:focus-visible{ outline:2px solid #27282a; outline-offset:-6px; }
+body.pa .pa-services .pa-sv2-jump strong{ font:inherit; font-size:clamp(22px,3vw,38px); line-height:1.04; letter-spacing:-.025em; }
+body.pa .pa-services .pa-sv2-jump span{ font-size:14px; line-height:1.5; }
+body.pa .pa-services .pa-sv2-jump .pa-sv2-arrow{ position:absolute; right:22px; top:20px; font-size:22px; }
+body.pa .pa-services .pa-sv2-back{ display:inline-block; margin-bottom:clamp(24px,4vw,48px); color:var(--stone); text-underline-offset:5px; }
+body.pa .pa-services .pa-sv2-directory .pa-sv2-head{ align-items:start; }
+body.pa .pa-services .pa-sv2-directory .pa-sv2-area > h3{
+  padding:0 0 12px; border:0; border-bottom:1px solid var(--line); background:none; color:var(--stone);
+}
+body.pa .pa-services .pa-sv2-directory .pa-sv2-row{
+  margin-top:12px; padding:clamp(18px,3vw,34px); border:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+}
+@media (max-width:560px){
+  body.pa .pa-services .pa-sv2-jump{ grid-template-columns:1fr; }
+  body.pa .pa-services .pa-sv2-jump a{ min-height:108px; }
+}
