@@ -412,7 +412,8 @@ def home_line(packages):
     if low is not None:
         text += ", from " + P.euro(low)
     return ('<p class="pa-gx-avail">%s <span aria-hidden="true">·</span> <a href="artworks/" data-pa-track="home_browse_artworks">'
-            'Browse available artworks<span aria-hidden="true"> →</span></a></p>') % E(text)
+            'Browse available artworks<span aria-hidden="true"> →</span></a> '
+            '<span aria-hidden="true">·</span> <a href="original-art-under-500/" data-pa-track="home_browse_under_500">Browse original art under €500<span aria-hidden="true"> →</span></a></p>') % E(text)
 
 
 # Price-band recommendations for the buying guides: one available, publicly priced work per band, in the artwork
