@@ -249,7 +249,7 @@ jobs:
             const env = { ENVIRONMENT: 'production', CHECKOUT_LIVE: 'true', STRIPE_SECRET_KEY: process.env[secret]?.trim() };
             assert.equal(stripeMode(env).mode, 'live', component + ' requires a live Stripe key');
             try {
-              if (component === 'checkout') {
+              if (component === 'studio') {
                 const seller = await getAccount(env, account);
                 if (!seller.charges_enabled || seller.capabilities?.klarna_payments !== 'active') throw new Error('ineligible');
               }
