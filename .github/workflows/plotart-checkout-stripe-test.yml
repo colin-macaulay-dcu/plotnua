@@ -110,7 +110,7 @@ jobs:
     if: github.ref_name == 'plotart/klarna-test-pilot'
     runs-on: ubuntu-latest
     environment: checkout-test
-    timeout-minutes: 5
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check connected-account capability and open Stripe test checkout
+      - name: Check connected-account capability and verify test payment and refund
         env:
           STRIPE_SECRET_KEY: ${{ secrets.CHECKOUT_TEST_STRIPE_SECRET_KEY }}
           CHECKOUT_KLARNA_TEST_ACCOUNT: ${{ vars.CHECKOUT_TEST_CONNECTED_ACCOUNT }}
@@ -126,7 +126,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { appendFileSync } from 'node:fs';
-          import { createSession, expireSession, getAccount, stripeMode } from './worker/plotart-studio/src/stripe.js';
+          import { createSession, expireSession, getAccount, getPaymentIntent, getRefund, getSession, refund, stripeMode } from './worker/plotart-studio/src/stripe.js';
 
           const env = { ...process.env, ENVIRONMENT: 'stripe-test-harness' };
           const account = env.CHECKOUT_KLARNA_TEST_ACCOUNT;
@@ -153,8 +153,38 @@ jobs:
             assert.equal(session.livemode, false);
             assert.equal(session.amount_total, 54000);
             assert.ok(session.url, 'Stripe must return a hosted checkout URL');
-            report('Stripe accepted the test checkout request for €540 with a €75 application fee. Payment and refund still require a buyer test.');
+            console.log('Open the synthetic, test-mode checkout within 11 minutes: ' + session.url);
+            report('Use only synthetic Irish buyer details and select Klarna. The link closes after the test.');
+            const waitFor = async (label, read, ready, attempts) => {
+              for (let attempt = 0; attempt < attempts; attempt++) {
+                const value = await read();
+                if (ready(value)) return value;
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+              throw new Error('Timed out waiting for ' + label);
+            };
+            const paid = await waitFor('a completed test checkout',
+              () => getSession(env, { account, id: session.id }),
+              value => value.payment_status === 'paid', 140);
+            const paymentIntent = paid.payment_intent;
+            const intent = await getPaymentIntent(env, { account, id: paymentIntent });
+            assert.equal(intent.status, 'succeeded');
+            assert.equal(intent.amount_received, 54000);
+            const charge = intent.latest_charge;
+            assert.equal(charge.payment_method_details.type, 'klarna');
+            assert.equal(charge.application_fee_amount ?? intent.application_fee_amount, 7500);
+            assert.ok(charge.application_fee, 'Stripe must create a platform application fee');
+            report('Stripe confirmed a €540 Klarna sandbox payment and a €75 application fee.');
+
+            const requested = await refund(env, { account, paymentIntent, amount: 54000, idem: id + '-refund', metadata: { plotart_test: id } });
+            const settled = await waitFor('a settled sandbox refund',
+              () => getRefund(env, { account, id: requested.id }),
+              value => value.status !== 'pending', 25);
+            assert.equal(settled.status, 'succeeded');
+            assert.equal(settled.amount, 54000);
+            report('Stripe confirmed the full €540 sandbox buyer refund.');
           } finally {
-            await expireSession(env, { account, id: session.id });
+            const current = await getSession(env, { account, id: session.id });
+            if (current.status === 'open') await expireSession(env, { account, id: session.id });
           }
           JS
