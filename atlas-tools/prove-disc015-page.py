@@ -21,6 +21,8 @@
   S13 no generator mark is served: no master PNG is referenced by the page or the Library card, and every DISC-015
       copy the page or card uses is a recorded edit of a declared master
   S14 the hero AI disclosure is never covered by the Back dock or pill (the page-local step-aside is present)
+  S15 search-focus batch 1 (6 Dec 2026): the declared title, description, JSON-LD and H1 and the fenced short answer
+      are present completely and verbatim (atlas-tools/seo_search_focus_exemption.py), and the H1 keeps the editorial name
 Prints "DISC-015 PAGE · OK" only when every check passes.
 """
 import html, json, os, re, sys
@@ -167,9 +169,19 @@ for u in sorted(used):
 # S14
 need("up-dock-away" in s and "DISC-015 · the hero AI disclosure is never hidden" in s, "S14 the dock step-aside is missing")
 
+# S15 search-focus batch 1: complete and verbatim, or refused
+sys.path.insert(0, os.path.join(ROOT, "atlas-tools"))
+from seo_search_focus_exemption import strip_search_focus, SearchFocusRefused, BEGIN   # noqa: E402
+try:
+    strip_search_focus(PAGE, s)
+    need(BEGIN in s, "S15 the short answer is missing")
+except SearchFocusRefused as e:
+    problems.append("S15 " + str(e))
+need(re.search(r"<h1>Can you build an underground swimming pool in Ireland\? <span class=\"d-h1-sub\">The Underground Swimming Pool</span></h1>", s), "S15 the H1 and its editorial name")
+
 if problems:
     print("DISC-015 PAGE · FAILED")
     for p in problems:
         print("  " + p)
     sys.exit(1)
-print("DISC-015 PAGE · OK (S1-S14)")
+print("DISC-015 PAGE · OK (S1-S15)")
