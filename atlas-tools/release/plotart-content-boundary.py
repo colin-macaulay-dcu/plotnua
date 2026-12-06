@@ -124,6 +124,23 @@ INSTANT_ARTIST = ("open_for_commissions", "open_to")
 WITHDRAW_ONLY = ("county", "county_public", "location")
 
 
+_UTC = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$")
+
+
+def first_approved_backfill(pa, pb):
+    """True only when the update ADDS first_approved_at to a live publication record that has none (6 Dec 2026).
+
+    Galleries last published before 17 Nov 2026 (A12) have no first_approved_at; the Studio adds it on their next
+    publish, so every automatic update for them was refused (the founder-recorded "Open to" withdrawal, 6 Dec 2026).
+    The added value must be a UTC timestamp no later than the live record's approval time (it is the date of the
+    gallery's first approval, which can only precede the latest one). Changing or removing an existing value, or any
+    other publication field, is still refused."""
+    if "first_approved_at" in pa or "first_approved_at" not in pb:
+        return False
+    v, live = pb.get("first_approved_at"), pa.get("approved_at")
+    return isinstance(v, str) and bool(_UTC.match(v)) and isinstance(live, str) and bool(_UTC.match(live)) and v[:19] <= live[:19]
+
+
 def instant_package_problems(path, a, b):
     """The data-level instant check on an artist's gallery.json (the authoritative content of the pages)."""
     out = []
@@ -131,7 +148,8 @@ def instant_package_problems(path, a, b):
             {k: v for k, v in b.items() if k not in ("artist", "works", "publication", "provenance_sources")}:
         out.append(path + ": package fields other than the artist, works and publication changed")
     pa, pb = a.get("publication", {}), b.get("publication", {})
-    if {k: v for k, v in pa.items() if k not in ("approved_at", "version")} != {k: v for k, v in pb.items() if k not in ("approved_at", "version")}:
+    keep = ("approved_at", "version") + (("first_approved_at",) if first_approved_backfill(pa, pb) else ())
+    if {k: v for k, v in pa.items() if k not in keep} != {k: v for k, v in pb.items() if k not in keep}:
         out.append(path + ": publication record changed beyond its version and time")
     if any(x not in a.get("provenance_sources", []) for x in b.get("provenance_sources", [])):
         out.append(path + ": new image provenance (a new or replaced photograph needs review)")

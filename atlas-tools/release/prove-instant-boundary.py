@@ -22,6 +22,8 @@ with the production renderer) in a throwaway worktree and checks, on real git co
   R8  a county newly shown (not a withdrawal)                                                           -> REFUSED
   R9  the I2 change made by the boundary as it was before this fix                                       -> REFUSED (the bug)
   R10 the artist's name changed in the word-kept profile heading (1 Dec 2026)                           -> REFUSED
+  F1-F9 first_approved_at: adding it to a record without it (no later than the live approval) is OK;
+        a later or malformed value, changing or removing an existing one, or any other publication change is REFUSED
 """
 import copy, importlib.util, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -169,6 +171,41 @@ sys.argv = _argv
 _h = lambda n: '<h1 style="--pa-name-ch:5"><span class="pa-ag-nw">%s</span></h1>' % n
 check("R10 a changed artist name in the profile heading -> REFUSED", hasattr(_b, "instant_ok") and _b.instant_ok(_h("Ronan").encode(), _h("Rowan").encode()) is False
       and _b.instant_ok(_h("Ronan").encode(), _h("Ronan").encode()) is True)
+
+# F1-F8: a gallery last published before 17 Nov 2026 has no first_approved_at; the Studio adds it on the next publish.
+# Only that addition (a UTC timestamp no later than the live approval) may pass; every other publication change is refused
+# (pigsy and daniel-chester, founder-recorded "Open to" withdrawal, 6 Dec 2026).
+_pub = {"approved_at": "2026-11-16T21:58:59.704Z", "approved_by": "founder", "licence_accepted_at": "2026-11-10T10:15:24.589Z",
+        "licence_version": "PA-GPIL-2026-11", "permission_ref": "PA-PERM-proof", "state": "approved", "test_note": None, "version": "v2"}
+
+
+def _pkg(**pub):
+    p = {"schema": 1, "artist": {"name": "Proof"}, "works": [], "publication": dict(_pub)}
+    p["publication"].update(version="v3", approved_at="2026-12-06T00:29:00.000Z")
+    for k, v in pub.items():
+        if v is ...:
+            p["publication"].pop(k, None)
+        else:
+            p["publication"][k] = v
+    return p
+
+
+_base = {"schema": 1, "artist": {"name": "Proof"}, "works": [], "publication": dict(_pub)}
+_based = copy.deepcopy(_base)
+_based["publication"]["first_approved_at"] = "2026-11-10T12:00:00.000Z"
+_ok = lambda a, b: hasattr(_b, "instant_package_problems") and _b.instant_package_problems("g.json", a, b) == []
+for name, a, b, want in [
+    ("F1 first_approved_at added (before the live approval) -> OK", _base, _pkg(first_approved_at="2026-11-10T12:00:00.000Z"), True),
+    ("F2 first_approved_at added, equal to the live approval -> OK", _base, _pkg(first_approved_at="2026-11-16T21:58:59.704Z"), True),
+    ("F3 first_approved_at added AFTER the live approval -> REFUSED", _base, _pkg(first_approved_at="2026-11-17T00:00:00.000Z"), False),
+    ("F4 first_approved_at added, not a UTC timestamp -> REFUSED", _base, _pkg(first_approved_at="16 Nov 2026"), False),
+    ("F5 an existing first_approved_at changed -> REFUSED", _based, dict(_pkg(first_approved_at="2026-11-01T00:00:00.000Z")), False),
+    ("F6 an existing first_approved_at removed -> REFUSED", _based, _pkg(), False),
+    ("F7 first_approved_at added with the licence version changed -> REFUSED", _base, _pkg(first_approved_at="2026-11-10T12:00:00.000Z", licence_version="PA-GPIL-2027-01"), False),
+    ("F8 first_approved_at added with the permission reference changed -> REFUSED", _base, _pkg(first_approved_at="2026-11-10T12:00:00.000Z", permission_ref="PA-PERM-other"), False),
+]:
+    check(name, _ok(a, b) is want, _b.instant_package_problems("g.json", a, b) if hasattr(_b, "instant_package_problems") else "")
+check("F9 an existing first_approved_at unchanged -> OK", _ok(_based, _pkg(first_approved_at="2026-11-10T12:00:00.000Z")))
 
 print("INSTANT BOUNDARY · %s — %d/%d" % ("OK" if all(results) else "FAIL", sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
