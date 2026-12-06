@@ -66,6 +66,10 @@ if TARGET == "production":
     if live:
         out = setkey(out, "CHECKOUT_PILOT_ENABLED", "true", "wrangler.checkout.toml")
         out = insert_var(out, "CHECKOUT_PILOT_ENABLED", "CHECKOUT_LIVE", "true", "wrangler.checkout.toml")
+        klarna_account = os.environ.get("CHECKOUT_KLARNA_LIVE_ACCOUNT", "")
+        if klarna_account:
+            account = need("CHECKOUT_KLARNA_LIVE_ACCOUNT", r"acct_[A-Za-z0-9]+")
+            out = insert_var(out, "CHECKOUT_LIVE", "CHECKOUT_KLARNA_LIVE_ACCOUNT", account, "wrangler.checkout.toml")
         mail_from = need("CHECKOUT_LIVE_MAIL_FROM", r"[^<>]{1,60} <[a-z0-9._-]+@plotnua\.ie>")
         notify = need("CHECKOUT_LIVE_NOTIFY_EMAIL", r"[a-z0-9._+-]+@plotnua\.ie")
         for k, v in (("CHECKOUT_MAIL", "resend"), ("CHECKOUT_MAIL_APPROVED", "true"), ("CHECKOUT_MAIL_FROM", mail_from), ("CHECKOUT_NOTIFY_EMAIL", notify)):
