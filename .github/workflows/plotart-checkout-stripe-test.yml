@@ -12,8 +12,8 @@ run-name: "Stripe test-mode checks (${{ github.ref_name }})"
 on:
   push:
     # plotart/multi-artist-basket: the multi-artist basket on the managed checkout (founder instruction 21 Nov 2026: test against the Stripe sandbox)
-    branches: [plotart/managed-checkout-pilot, plotart/multi-artist-basket]
-    paths: [worker/plotart-studio/test/stripe-test-run.json]
+    branches: [plotart/managed-checkout-pilot, plotart/multi-artist-basket, plotart/klarna-test-pilot]
+    paths: [worker/plotart-studio/test/stripe-test-run.json, .github/workflows/plotart-checkout-stripe-test.yml]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   stripe-test:
+    if: github.ref_name != 'plotart/klarna-test-pilot'
     runs-on: ubuntu-latest
     environment: checkout-test
     timeout-minutes: 75   # the coverage run waits for Stripe to expire a session (30+ min)
@@ -104,3 +105,56 @@ jobs:
           name: stripe-test-evidence
           path: worker/plotart-studio/stripe-test-evidence/
           retention-days: 30
+
+  klarna-probe:
+    if: github.ref_name == 'plotart/klarna-test-pilot'
+    runs-on: ubuntu-latest
+    environment: checkout-test
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check connected-account capability and open Stripe test checkout
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.CHECKOUT_TEST_STRIPE_SECRET_KEY }}
+          CHECKOUT_KLARNA_TEST_ACCOUNT: ${{ vars.CHECKOUT_TEST_CONNECTED_ACCOUNT }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { appendFileSync } from 'node:fs';
+          import { createSession, expireSession, getAccount, stripeMode } from './worker/plotart-studio/src/stripe.js';
+
+          const env = { ...process.env, ENVIRONMENT: 'stripe-test-harness' };
+          const account = env.CHECKOUT_KLARNA_TEST_ACCOUNT;
+          const report = message => {
+            console.log(message);
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
+          };
+          assert.equal(stripeMode(env).mode, 'test', 'A Stripe test key is required');
+          assert.match(account ?? '', /^acct_[A-Za-z0-9]+$/, 'The sandbox connected account must be configured');
+          const seller = await getAccount(env, account);
+          const capability = seller.capabilities?.klarna_payments ?? 'missing';
+          report('Connected-account Klarna capability: ' + capability);
+          assert.equal(capability, 'active', 'Enable Klarna on the sandbox connected account before testing checkout');
+          const id = 'klarna-probe-' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT;
+          const session = await createSession(env, {
+            account, idem: id, order: { id, reference: id, quote_version: 1 },
+            title: 'Sandbox artwork', artworkCents: 50000, deliveryCents: 4000,
+            feeCents: 7500, expiresAt: new Date(Date.now() + 40 * 60_000).toISOString(),
+            successUrl: 'https://example.com/stripe-test-success',
+            cancelUrl: 'https://example.com/stripe-test-cancel',
+            statement: 'PlotArt sandbox purchase',
+          });
+          try {
+            assert.equal(session.livemode, false);
+            assert.equal(session.amount_total, 54000);
+            assert.ok(session.url, 'Stripe must return a hosted checkout URL');
+            report('Stripe accepted the test checkout request for €540 with a €75 application fee. Payment and refund still require a buyer test.');
+          } finally {
+            await expireSession(env, { account, id: session.id });
+          }
+          JS
