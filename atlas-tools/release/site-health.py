@@ -15,6 +15,9 @@ Exit 0 = healthy. Prints one line per check and a summary; --json writes the res
 """
 import hashlib, json, pathlib, subprocess, sys, time, urllib.error, urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from live_pages import SITE, PAGES, h5_paths   # noqa: E402  (shared with cf-purge.py)
+
 # The repository to read from: the current directory (the workflow's checkout), so the script can run from a trusted copy.
 ROOT = pathlib.Path.cwd()
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
@@ -23,10 +26,6 @@ if _want:   # the switches of the commit being verified (a release may e.g. publ
     FLAGS = json.loads(subprocess.run(["git", "show", "%s:atlas-tools/release/flags.json" % _want], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 else:
     FLAGS = json.loads((ROOT / "atlas-tools" / "release" / "flags.json").read_text(encoding="utf-8"))
-SITE = "https://plotnua.ie"
-PAGES = {"": "PlotNua", "discoveries.html": "Discovery Library", "discovery-hidden-cars.html": "PlotNua",
-         "discovery-underground-swimming-pool.html": "PlotNua", "ideas.html": "What Could Your Property Do?",
-         "plotart/": "PlotArt", "privacy.html": "Privacy", "terms.html": "Terms", "contact.html": "PlotNua"}
 STUDIO = "https://plotart-studio.colin-a41.workers.dev"
 IDEAS = "https://plotnua-ideas.colin-a41.workers.dev/v1/ideas"
 results = []
@@ -101,9 +100,7 @@ else:
     check("H6 https://plotart.ie/ answers 200 with PlotArt", s == 200 and b"PlotArt" in body, "HTTP %s" % s)
 want = arg("--expect-commit")
 if want:
-    tree = subprocess.run(["git", "ls-tree", "--name-only", want], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    discoveries = sorted(p for p in tree if p.startswith("discovery-") and p.endswith(".html"))
-    for path in sorted(set([p for p in PAGES if p.endswith(".html")] + discoveries)):
+    for path in h5_paths(ROOT, want):
         src = subprocess.run(["git", "show", "%s:%s" % (want, path)], cwd=ROOT, capture_output=True).stdout
         live = b""
         for attempt in range(12):                           # GitHub Pages can take a few minutes to publish

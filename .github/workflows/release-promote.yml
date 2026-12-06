@@ -160,6 +160,9 @@ jobs:
         id: promote
         env:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           # approval follows the change (1 Dec 2026): promote.sh when main is unchanged; otherwise carried onto the newer
@@ -175,6 +178,9 @@ jobs:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
@@ -244,6 +250,9 @@ jobs:
         id: promote
         env:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
@@ -257,6 +266,9 @@ jobs:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
@@ -330,6 +342,9 @@ jobs:
         id: promote
         env:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
@@ -343,6 +358,9 @@ jobs:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
+          # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"

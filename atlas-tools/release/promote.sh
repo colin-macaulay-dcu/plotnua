@@ -2,7 +2,8 @@
 # PlotNua · promote a checked release commit to main, verify it live, and roll back automatically (automation v1).
 # Called by .github/workflows/release-promote.yml from a copy of the scripts taken from main (never from the release).
 #   bash promote.sh <40-char sha> <release branch>
-# Env (overridable for the local proof): HEALTH_CMD (gets the expected commit as its last argument), PAGES_CMD.
+# Env (overridable for the local proof): HEALTH_CMD (gets the expected commit as its last argument), PAGES_CMD,
+# PURGE_CMD (gets main-before and the released commit; cf-purge.py by default, CLOUDFLARE_PURGE_TOKEN from the caller).
 # Env (GitHub Actions): RELEASE_PUSH_TOKEN, the 1-hour "PlotNua Release" App token minted by the calling job from the
 # release-automation environment (main only); main and the prod/ tag are pushed with it. RELEASE_PUSH_REMOTE (proof only).
 # Exit 0 = released and verified (or nothing to do); 1 = refused (nothing changed) ; 2 = released, failed, rolled back.
@@ -11,6 +12,7 @@ SHA="$1"; BRANCH="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 HEALTH_CMD="${HEALTH_CMD:-python3 $HERE/site-health.py --expect-commit}"
 PAGES_CMD="${PAGES_CMD:-bash $HERE/pages-build.sh}"
+PURGE_CMD="${PURGE_CMD:-python3 $HERE/cf-purge.py}"
 # A revert is a new commit: it gets no exemption from main's required checks. It is pushed to its own release branch by
 # push-release-branch.sh (the "PlotNua Release" App token in GitHub Actions), so its gate starts on that PUSH, and it is
 # then promoted like any other release (Stage 1, 10 Nov 2026: nothing is dispatched any more).
@@ -70,7 +72,20 @@ else
   fi
   echo "- **the push reported an error but main is now \`${SHA:0:7}\`: continuing to the live check**" >> "$SUM"
 fi
+PAGES_OUT=$(mktemp); export PAGES_OUT
 $PAGES_CMD || true
+# Targeted Cloudflare purge (regression: run 47706855231, 6 Dec 2026, where Cloudflare served the previous pages after
+# Pages had built the release, so the live check failed and the release was rolled back). Only once Pages has confirmed
+# a build of this EXACT commit, and only the changed pages the live check compares (cf-purge.py). It never decides the
+# release: whatever its outcome, the unchanged live check below runs next and a failure still rolls back. A rollback
+# release comes through here too, so its pages are purged the same way.
+if grep -qx "pages_built=$SHA" "$PAGES_OUT" 2>/dev/null; then
+  set +e; $PURGE_CMD "$BEFORE" "$SHA"; prc=$?; set -e
+  [ "$prc" = 0 ] || echo "- Cloudflare purge did not complete (exit $prc); the live check decides" >> "$SUM"
+else
+  echo "- Cloudflare purge not attempted: Pages did not confirm a build of ${SHA:0:7}; the live check decides" >> "$SUM"
+fi
+rm -f "$PAGES_OUT"
 if $HEALTH_CMD "$SHA"; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
 # --- automatic rollback: a revert commit on top (never a reset), released through the same checked route ---
 echo "live check FAILED"

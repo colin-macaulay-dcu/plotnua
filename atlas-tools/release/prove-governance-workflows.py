@@ -58,6 +58,18 @@ ok("promote-routine runs only for a routine, push-started, non-offered candidate
 ok("promote-routine re-classifies with the trusted copy from main before promote.sh",
    '$RUNNER_TEMP/release-tools/risk-classify.py' in json.dumps(pr) and json.dumps(pr).index("risk-classify.py") < json.dumps(pr).index("promote.sh"))
 
+# Targeted Cloudflare purge (6 Dec 2026, regression run 47706855231): its token reaches only the promote and rollback steps
+# of the release-automation jobs (never the preview, the approval job or any other workflow), and is never echoed.
+_purge = [(f, j, st.get("name")) for f, (_, y) in WF.items() for j, job in (y.get("jobs") or {}).items()
+          for st in (job.get("steps") or []) if "PLOTNUA_CF_PURGE_TOKEN" in json.dumps(st)]
+ok("the Cloudflare purge token is used only by release-promote.yml's promote and rollback steps, in release-automation",
+   bool(_purge) and all(f == "release-promote.yml" and env_name(rp["jobs"][j]) == "release-automation"
+                        and n.startswith(("Promote, verify live", "Release the automatic rollback")) for f, j, n in _purge)
+   and all("PLOTNUA_CF_PURGE_TOKEN" not in json.dumps(rp["jobs"][j]) for j in ("preview", "approval")))
+ok("the purge token is passed only as CLOUDFLARE_PURGE_TOKEN, never echoed or written by a run step",
+   all("PLOTNUA_CF_PURGE_TOKEN" not in str(st.get("run", "")) and "CLOUDFLARE_PURGE_TOKEN" not in str(st.get("run", ""))
+       for _, (_, y) in WF.items() for job in (y.get("jobs") or {}).values() for st in (job.get("steps") or [])))
+
 oa_txt, oa = WF["studio-auto-release.yml"]
 ok("the orchestrator holds no secret and no environment", "secrets." not in oa_txt and all(not j.get("environment") for j in oa["jobs"].values()))
 ok("the orchestrator runs only on main and starts only the governed workflows on main",
