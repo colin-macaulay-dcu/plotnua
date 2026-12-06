@@ -121,9 +121,15 @@ export const getAccountV2 = (env, account) => call(env, 'GET', `/v2/core/account
    account.updated webhook delivers, so one mapping serves both. */
 export const getAccount = (env, account) => call(env, 'GET', `/v1/accounts/${encodeURIComponent(account)}`);
 
-export const createSession = (env, { account, idem, order, title, artworkCents, deliveryCents, feeCents, expiresAt, buyerEmail, successUrl, cancelUrl, statement }) =>
-  call(env, 'POST', '/v1/checkout/sessions', { account, idem, body: {
-    mode: 'payment', currency: 'eur', allowed_payment_method_types: ['card'], customer_email: buyerEmail || undefined,
+export async function createSession(env, { account, idem, order, title, artworkCents, deliveryCents, feeCents, expiresAt, buyerEmail, successUrl, cancelUrl, statement }) {
+  const paymentMethods = ['card'];
+  // Pilot one connected artist in test mode. Stripe determines which Klarna plans the buyer can use.
+  if (account && account === env.CHECKOUT_KLARNA_TEST_ACCOUNT && stripeMode(env).mode === 'test') {
+    const seller = await getAccount(env, account);
+    if (seller.capabilities?.klarna_payments === 'active') paymentMethods.push('klarna');
+  }
+  return call(env, 'POST', '/v1/checkout/sessions', { account, idem, body: {
+    mode: 'payment', currency: 'eur', allowed_payment_method_types: paymentMethods, customer_email: buyerEmail || undefined,
     // The quote is in euro. Adaptive Pricing would show and charge a converted local-currency price (seen in run 11: US$
     // prices and a currency chooser for a buyer outside the euro area), so the buyer would not pay the quoted figure.
     adaptive_pricing: { enabled: false },
@@ -136,6 +142,7 @@ export const createSession = (env, { account, idem, order, title, artworkCents, 
     payment_intent_data: { application_fee_amount: feeCents > 0 ? feeCents : undefined, description: statement,
       metadata: { plotart_order: order.id, plotart_reference: order.reference, quote_version: order.quote_version } },
     metadata: { plotart_order: order.id, plotart_reference: order.reference, quote_version: order.quote_version } } });
+}
 export const expireSession = (env, { account, id }) => call(env, 'POST', `/v1/checkout/sessions/${encodeURIComponent(id)}/expire`, { account });
 export const getSession = (env, { account, id }) => call(env, 'GET', `/v1/checkout/sessions/${encodeURIComponent(id)}`, { account });
 export const getPaymentIntent = (env, { account, id }) => call(env, 'GET', `/v1/payment_intents/${encodeURIComponent(id)}`, { account, query: '?expand[]=latest_charge' });
