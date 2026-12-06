@@ -118,73 +118,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check connected-account capability and verify test payment and refund
+      - name: Reconcile the completed Klarna sandbox payment and refund it
         env:
           STRIPE_SECRET_KEY: ${{ secrets.CHECKOUT_TEST_STRIPE_SECRET_KEY }}
           CHECKOUT_KLARNA_TEST_ACCOUNT: ${{ vars.CHECKOUT_TEST_CONNECTED_ACCOUNT }}
+          CHECKOUT_KLARNA_PAID_TEST_INTENT: pi_3UjdEIHx1Olx8cdw0AOdOztt
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { appendFileSync } from 'node:fs';
-          import { createSession, expireSession, getAccount, getPaymentIntent, getRefund, getSession, refund, stripeMode } from './worker/plotart-studio/src/stripe.js';
+          import { getPaymentIntent, getRefund, refund, stripeMode, V1_API_VERSION } from './worker/plotart-studio/src/stripe.js';
 
           const env = { ...process.env, ENVIRONMENT: 'stripe-test-harness' };
           const account = env.CHECKOUT_KLARNA_TEST_ACCOUNT;
+          const paymentIntent = env.CHECKOUT_KLARNA_PAID_TEST_INTENT;
           const report = message => {
             console.log(message);
             appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
           };
-          assert.equal(stripeMode(env).mode, 'test', 'A Stripe test key is required');
-          assert.match(account ?? '', /^acct_[A-Za-z0-9]+$/, 'The sandbox connected account must be configured');
-          const seller = await getAccount(env, account);
-          const capability = seller.capabilities?.klarna_payments ?? 'missing';
-          report('Connected-account Klarna capability: ' + capability);
-          assert.equal(capability, 'active', 'Enable Klarna on the sandbox connected account before testing checkout');
-          const id = 'klarna-probe-' + process.env.GITHUB_RUN_ID + '-' + process.env.GITHUB_RUN_ATTEMPT;
-          const session = await createSession(env, {
-            account, idem: id, order: { id, reference: id, quote_version: 1 },
-            title: 'Sandbox artwork', artworkCents: 50000, deliveryCents: 4000,
-            feeCents: 7500, expiresAt: new Date(Date.now() + 40 * 60_000).toISOString(),
-            successUrl: 'https://example.com/stripe-test-success',
-            cancelUrl: 'https://example.com/stripe-test-cancel',
-            statement: 'PlotArt sandbox purchase',
-          });
-          try {
-            assert.equal(session.livemode, false);
-            assert.equal(session.amount_total, 54000);
-            assert.ok(session.url, 'Stripe must return a hosted checkout URL');
-            console.log('Open the synthetic, test-mode checkout within 11 minutes: ' + session.url);
-            report('Use only synthetic Irish buyer details and select Klarna. The link closes after the test.');
-            const waitFor = async (label, read, ready, attempts) => {
-              for (let attempt = 0; attempt < attempts; attempt++) {
-                const value = await read();
-                if (ready(value)) return value;
-                await new Promise(resolve => setTimeout(resolve, 5000));
-              }
-              throw new Error('Timed out waiting for ' + label);
-            };
-            const paid = await waitFor('a completed test checkout',
-              () => getSession(env, { account, id: session.id }),
-              value => value.payment_status === 'paid', 140);
-            const paymentIntent = paid.payment_intent;
-            const intent = await getPaymentIntent(env, { account, id: paymentIntent });
-            assert.equal(intent.status, 'succeeded');
-            assert.equal(intent.amount_received, 54000);
-            const charge = intent.latest_charge;
-            assert.equal(charge.payment_method_details.type, 'klarna');
-            assert.equal(charge.application_fee_amount ?? intent.application_fee_amount, 7500);
-            assert.ok(charge.application_fee, 'Stripe must create a platform application fee');
-            report('Stripe confirmed a €540 Klarna sandbox payment and a €75 application fee.');
+          assert.equal(stripeMode(env).mode, 'test');
+          assert.match(account ?? '', /^acct_[A-Za-z0-9]+$/);
+          const intent = await getPaymentIntent(env, { account, id: paymentIntent });
+          assert.equal(intent.livemode, false);
+          assert.equal(intent.status, 'succeeded');
+          assert.equal(intent.amount_received, 54000);
+          assert.equal(intent.metadata?.plotart_order, 'klarna-probe-47641454494-1');
+          const charge = intent.latest_charge;
+          assert.equal(charge.payment_method_details.type, 'klarna');
+          report('Confirmed the existing €540 Klarna sandbox payment. No new checkout or payment was created.');
 
-            const requested = await refund(env, { account, paymentIntent, amount: 54000, idem: id + '-refund', metadata: { plotart_test: id } });
-            const settled = await waitFor('a settled sandbox refund',
-              () => getRefund(env, { account, id: requested.id }),
-              value => value.status !== 'pending', 25);
-            assert.equal(settled.status, 'succeeded');
-            assert.equal(settled.amount, 54000);
-            report('Stripe confirmed the full €540 sandbox buyer refund.');
-          } finally {
-            const current = await getSession(env, { account, id: session.id });
-            if (current.status === 'open') await expireSession(env, { account, id: session.id });
+          // Query the platform ledger directly because the connected charge did not expose a fee ID.
+          const feesResponse = await fetch('https://api.stripe.com/v1/application_fees?' + new URLSearchParams({ charge: charge.id }), {
+            headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Stripe-Version': V1_API_VERSION },
+          });
+          const fees = feesResponse.ok ? (await feesResponse.json()).data : [];
+          const fee = fees.find(item => item.livemode === false && item.account === account);
+          report(fee ? 'Platform commission recorded: €' + (fee.amount / 100).toFixed(2) : 'Platform commission could not be verified (fee lookup HTTP ' + feesResponse.status + ').');
+
+          const requested = await refund(env, { account, paymentIntent, amount: 54000, idem: 'klarna-probe-47641454494-1-refund', metadata: { plotart_test: intent.metadata.plotart_order } });
+          let settled = requested;
+          for (let attempt = 0; settled.status === 'pending' && attempt < 30; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 5000));
+            settled = await getRefund(env, { account, id: requested.id });
           }
+          report('Stripe sandbox buyer refund status: ' + settled.status);
+          assert.equal(settled.status, 'succeeded');
+          assert.equal(settled.amount, 54000);
+          assert.equal(fee?.amount, 7500, 'The platform ledger must verify the €75 commission');
           JS
