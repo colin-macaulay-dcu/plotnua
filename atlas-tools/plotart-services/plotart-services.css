@@ -67,6 +67,8 @@ body.pa .pa-sv-card--media .pa-sv-media--plain + .pa-sv-body > .pa-sv-logo:first
 body.pa .pa-sv2-hero{ padding:clamp(56px,6.4vw,96px) 0 clamp(28px,3vw,44px); }
 body.pa .pa-sv2-hero h1{ font-size:clamp(52px,6.4vw,104px); line-height:.95; letter-spacing:-.02em; margin:0; max-width:12ch; }
 body.pa .pa-sv2-hero .pa-lede{ margin:22px 0 0; max-width:44ch; color:var(--stone); font-size:clamp(18px,1.4vw,20px); line-height:1.5; }
+body.pa .pa-sv2-hero .pa-sv2-jump{ margin-top:22px; }
+body.pa .pa-sv2-head h2[id]{ scroll-margin-top:110px; }
 body.pa .pa-sv2-sec{ padding:clamp(44px,5vw,76px) 0; border-top:1px solid var(--line); }
 body.pa .pa-sv2-head{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:12px clamp(24px,5vw,96px); align-items:end; margin-bottom:clamp(24px,3vw,40px); }
 body.pa .pa-sv2-head h2{ font-size:clamp(40px,4.6vw,64px); line-height:1; letter-spacing:-.015em; margin:0; }
@@ -76,11 +78,10 @@ body.pa .pa-sv2-media{ margin:0; position:relative; border-radius:4px; overflow:
 body.pa .pa-sv2-media img{ display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; }
 body.pa .pa-sv2-media figcaption{ position:absolute; right:8px; bottom:8px; font-size:12px; color:#EDEBE7; background:rgba(27,28,30,.72); padding:3px 8px; border-radius:3px; }
 body.pa .pa-sv2-media--logo{ display:flex; align-items:center; justify-content:center; aspect-ratio:16 / 10; }
-body.pa .pa-sv2-logo{ display:inline-flex; align-items:center; padding:8px 12px; border-radius:4px; margin:0 0 14px; }
+body.pa .pa-sv2-logo{ display:inline-flex; align-items:center; padding:8px 12px; border-radius:4px; margin:0 0 14px; box-sizing:border-box; max-width:100%; }
 body.pa .pa-sv2-logo--white{ background:#fff; } body.pa .pa-sv2-logo--dark{ background:#1B1C1E; border:1px solid var(--line); }
-body.pa .pa-sv2-logo img{ display:block; height:34px; width:auto; }
+body.pa .pa-sv2-logo img{ display:block; width:auto; height:auto; max-width:100%; max-height:clamp(50px, 4vw, 54px); aspect-ratio:auto; object-fit:contain; }
 body.pa .pa-sv2-media--logo .pa-sv2-logo{ margin:0; }
-body.pa .pa-sv2-media--logo .pa-sv2-logo img{ height:48px; }
 body.pa .pa-sv2-status{ display:inline-block; margin:0 0 10px; padding:5px 11px; border:1px solid rgba(237,235,231,.34); border-radius:999px; font-size:13px; color:var(--ivory); }
 body.pa .pa-sv2-name h3{ margin:0; }
 body.pa .pa-sv2-body h3, body.pa .pa-sv2-name h3{ font-size:clamp(28px,2.4vw,36px); line-height:1.05; margin:0 0 8px; }
