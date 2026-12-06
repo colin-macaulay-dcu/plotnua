@@ -105,8 +105,15 @@ def title_block(key, hid):
     introduction where the gallery has one (Contemporary has none: 26 Nov 2026)."""
     g = GALLERY[key]
     intro = '\n  <p class="pa-gt-intro">%s</p>' % E(g["intro"]) if g["intro"] else ""
-    return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s</div>'
-            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro))
+    collection_links = {
+        "contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
+        "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
+        "being": ("../figurative-art-ireland/", "Browse figurative art"),
+    }
+    href, label = collection_links[key]
+    browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(href), E(label))
+    return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s%s</div>'
+            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro, browse))
 
 
 # The design standard (founder approval 29 Nov 2026): the homepage is the entrance to PlotArt, not another gallery. Each
@@ -182,7 +189,7 @@ def home_region(arts=None, avail=None, root=None):
     panel_class = " is-equal" if open_count == len(works) else (" has-two-open" if open_count == 2 else "")
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
-            '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse all artworks <span aria-hidden="true">→</span></a></p>\n'
+            '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>\n'
             '  <ul class="pa-gx-panels%s" aria-label="PlotArt galleries">\n' % panel_class +
             "".join(tile(k, arts, works[k]) for k, *_ in S.GALLERIES) + '  </ul>\n' + avail + '\n</div></section>\n' + HOME_END)
 
