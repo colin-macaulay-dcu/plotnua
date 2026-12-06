@@ -105,8 +105,15 @@ def title_block(key, hid):
     introduction where the gallery has one (Contemporary has none: 26 Nov 2026)."""
     g = GALLERY[key]
     intro = '\n  <p class="pa-gt-intro">%s</p>' % E(g["intro"]) if g["intro"] else ""
-    return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s</div>'
-            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro))
+    collection_links = {
+        "contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
+        "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
+        "being": ("../figurative-art-ireland/", "Browse figurative art"),
+    }
+    href, label = collection_links[key]
+    browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(href), E(label))
+    return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s%s</div>'
+            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro, browse))
 
 
 # The design standard (founder approval 29 Nov 2026): the homepage is the entrance to PlotArt, not another gallery. Each
