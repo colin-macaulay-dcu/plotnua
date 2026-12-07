@@ -1407,24 +1407,28 @@ if OAFE_ON:
     _ot = visible_text(_ob)
     need("<form" not in _op.lower() and "<input" not in _op.lower(), "L26 the teaser page carries a form or input")
     need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|sponsor|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
-         "L26 the teaser page mentions an entry mechanism, prize, date, sponsor or funding")
-    need(not re.search(r'href="[^"]*\.pdf', _op, re.I), "L26 the teaser page links a PDF")
-    _mails = re.findall(r'href="mailto:([^"?]+)', _ob)
-    need(_mails == ["hello@plotnua.ie"], "L26 the teaser page must offer exactly one partnership email, to hello@plotnua.ie (found %s)" % _mails)
-    need(all(x in _ot for x in ("We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists.",
-                                "A new initiative from PlotArt.", "More to come.", "Be part of something new.",
-                                "We welcome conversations with individuals, brands and organisations who share our ambition.", "Partner with us")),
-         "L26 the teaser page's approved wording has changed")
-    _imgs = re.findall(r'(?:src|srcset)="([^"]+)"', _ob)
-    need(sorted({u.split()[0] for x in _imgs for u in x.split(",")}) == ["../assets/campaign/original-art-for-everyone-1086.webp", "../assets/campaign/original-art-for-everyone-720.webp", "../assets/campaign/original-art-for-everyone.png"],
-         "L26 the teaser page shows an image other than the approved poster (%s)" % _imgs)
-    # PN-FDR-2026-12-03-OAFE-POSTER-CAPTION: no visible caption for this campaign graphic only; its alt text discloses it
-    need(all("AI-generated campaign graphic" in a for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', _ob)) and "<img" in _ob,
-         "L26 the poster's alt text must disclose the AI generation (PN-FDR-2026-12-03-OAFE-POSTER-CAPTION)")
-    need(re.search(r'<h1\b', _ob) is not None, "L26 the teaser page has no heading")
-if problems:
-    print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
-    for x in problems:
-        print("  " + x)
-    sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L26 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+         "L26 the teaser page mentio…46850 tokens truncated…t, PIGSY brings an understanding of structure, construction and deconstruction to a practice driven by spontaneity and intuition. Drawing on personal experience, including dyslexia, his work embraces fragmentation, layered imagery and handwritten language as ways of exploring the subconscious and the psychological forces that shape human behaviour.</p><p>His recent solo exhibitions include &quot;Wayward Tribe&quot; (AcentricSpace, Shanghai, 2026), &quot;Language as Wound, Silence as War&quot; (Fade Street Studios, Dublin, 2025), &quot;Níl Brón Orm&quot; (360XQMX, Ajijic, Mexico, 2025), &quot;Tá Brón Orm&quot; (Casa Lü Sur, Mexico City, 2024) and &quot;First Things Last&quot; (La Casa Amarilla, Málaga, Spain, 2024).</p><p>PIGSY has exhibited internationally across Ireland, Spain, Mexico, Brazil and China, and undertaken artist residencies in Ireland, Spain, Mexico and China. His work has featured in the Hunt Museum Open Submission exhibition in Ireland and is held in private collections internationally and in the collection of Fitzwilliam Lawn Tennis Club, Dublin.</p><p class="pa-ag-links"><a href="https://pigsy.art/" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/pigsyinspace/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a></p></div>
+</div></section>
+
+<section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
+  <p class="pa-ag-enq-t">Interested in <span class="pa-ag-nw">PIGSY</span>'s work?</p>
+  <p class="pa-ag-enq-l">Send an enquiry through PlotArt and we'll put you in touch with the artist.</p>
+  <a class="pa-btn pa-btn--solid" href="mailto:hello@plotnua.ie?subject=PlotArt%20enquiry%3A%20PIGSY%20%5BPA-pigsy%5D&amp;body=Hello%2C%0A%0AI%27d%20like%20to%20ask%20about%20work%20by%20PIGSY.%0A%0A" data-pa-track="artist_enquiry" data-pa-enquire>Enquire through PlotArt</a><form class="pa-enq" hidden data-endpoint="https://plotart-enquiry.colin-a41.workers.dev/v1/enquiry" data-ref="PA-pigsy" data-notice="PA-ENQ-2026-11" novalidate><p class="pa-enq-h">Enquire about PIGSY's work</p><label class="pa-enq-f">Your name<input name="name" required maxlength="80" autocomplete="name"></label><label class="pa-enq-f">Your email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label class="pa-enq-f">Your message<textarea name="message" required minlength="10" maxlength="1500" rows="5"></textarea></label><p class="pa-enq-notice">PlotArt passes your name, email address and message to PIGSY so they can reply to you directly. <a href="../../../privacy.html#plotart-enquiries">How we handle enquiries</a></p><label class="pa-hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label><button class="pa-btn pa-btn--solid" type="submit">Send enquiry</button><p class="pa-enq-status" role="status" aria-live="polite"></p></form>
+</div></section>
+
+</main>
+<footer class="pa-foot pa-foot--std">
+  <div class="pa-wrap">
+    <div class="pa-foot-brand"><img src="/assets/brand/plotart-logo-stacked.svg" width="44" height="43" alt=""><p>Independently curated. Artist-led. Rooted in Ireland.</p><p>Part of <a href="../../../index.html" data-pa-track="cross_plotnua_footer">PlotNua</a>, the Irish home-discovery platform.</p><p class="pa-foot-social"><a href="https://www.instagram.com/plotart.ie/" target="_blank" rel="noopener" data-pa-track="footer_instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg><span>Follow PlotArt on Instagram</span><span class="pa-sr"> (opens in a new tab)</span></a></p></div>
+    <div><h2>Galleries</h2><ul><li><a href="../../gallery/">Contemporary</a></li><li><a href="../../spaces/">Spaces</a></li><li><a href="../../being/">Being</a></li><li><a href="../../artworks/" data-pa-track="footer_all_artworks">All artworks</a></li></ul></div>
+    <div><h2>Buying art</h2><ul><li><a href="../../buy-original-art-ireland.html">Buying original art</a></li><li><a href="../../art-size-calculator.html">Art size calculator</a></li><li><a href="../../mobile-gallery/" data-pa-track="footer_view_at_home">View art at home</a></li><li><a href="../../large-artworks/">Large artworks</a></li><li><a href="../../abstract-contemporary-art-ireland.html">Abstract and contemporary art</a></li><li><a href="../../choose-art-for-living-room.html">Art for a living room</a></li></ul></div>
+    <div><h2>Services</h2><ul><li><a href="../../art-for-hire/">Art for Hire</a></li><li><a href="../../commissions/">Commissions</a></li><li><a href="../../art-for-offices/">Art for offices</a></li><li><a href="../../services.html">Art services</a></li></ul></div>
+    <div><h2>For artists</h2><ul><li><a href="../../join.html" data-pa-track="footer_join">Artist submissions</a></li><li><a href="../../for-artists.html" data-pa-track="footer_for_artists">How PlotArt works with artists</a></li><li><a href="https://plotart-studio.colin-a41.workers.dev/" data-pa-track="footer_artist_studio">Artist Studio</a></li><li><a href="../../about.html">About PlotArt</a></li></ul></div>
+    <div><h2>PlotNua</h2><ul><li><a href="../../../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art">A Home for Art</a></li><li><a href="../../../discoveries.html" data-pa-track="cross_discoveries">Discovery Library</a></li><li><a href="../../../contact.html">Contact</a></li><li><a href="../../../privacy.html">Privacy</a></li><li><a href="../../../terms.html#legal-information">Terms and legal information</a></li></ul></div>
+    <p class="fine">Artworks in this gallery are offered by the artist. PlotArt introduces buyers to artists. The artist is the seller and arranges delivery. Photographs of artworks are supplied by the artist and credited where taken by someone else.</p>
+  </div>
+</footer>
+<script src="../../assets/plotart.js" defer></script><script src="../../assets/pa-enquiry.js" defer></script>
+<script src="/assets/identity/pn-menu.js?v=1" defer></script>
+</body>
+</html>

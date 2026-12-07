@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Proof that PlotArt Studio publication status comes from the public pages, not the checkout on main."""
 import importlib.util
+import json
 import os
 import pathlib
 import sys
@@ -93,6 +94,45 @@ class PublicPublicationReport(unittest.TestCase):
         self.assertEqual("failed", report["status"])
         self.assertNotEqual(expected["contemporary"], report["live"]["contemporary"])
         self.assertIn("still shows the earlier arrangement", report["detail"])
+
+    def test_exact_public_artist_package_reconciles_the_release_without_credentials(self):
+        pkg = next(p for p in self.pub.published() if p.get("publication", {}).get("state") == "approved")
+        q = {"artist_id": "studio-id", "version": int(pkg["publication"]["version"][1:]),
+             "kind": "reviewed", "slug": pkg["artist"]["slug"]}
+        self.docs[self.base + "/artists/%s/gallery.json" % pkg["artist"]["slug"]] = json.dumps(pkg)
+        live, detail = self.pub.exact_public_item(q)
+        self.assertTrue(live)
+        self.assertIn("verified exactly", detail)
+        lower = {k.lower(): v for k, v in self.seen[-1].items()}
+        self.assertNotIn("authorization", lower)
+        self.assertNotIn("cf-access-client-id", lower)
+
+    def test_same_version_with_different_public_data_is_not_reconciled(self):
+        pkg = next(p for p in self.pub.published() if p.get("publication", {}).get("state") == "approved")
+        q = {"artist_id": "studio-id", "version": int(pkg["publication"]["version"][1:]),
+             "kind": "reviewed", "slug": pkg["artist"]["slug"]}
+        changed = json.loads(json.dumps(pkg))
+        changed["artist"]["display_name"] += " stale"
+        self.docs[self.base + "/artists/%s/gallery.json" % pkg["artist"]["slug"]] = json.dumps(changed)
+        live, detail = self.pub.exact_public_item(q)
+        self.assertFalse(live)
+        self.assertIn("does not exactly match", detail)
+
+    def test_retry_already_exact_is_recorded_without_building_or_releasing_again(self):
+        calls = []
+        old_exact, old_latest, old_push = self.pub.exact_public_item, self.pub.latest_main, self.pub.PUSH
+        try:
+            self.pub.PUSH = True
+            self.pub.latest_main = lambda: None
+            self.pub.exact_public_item = lambda q: (True, "public gallery artist v2 verified exactly")
+            self.pub.call = lambda method, path, body=None, raw=False: calls.append((method, path, body)) or {"ok": True}
+            result = self.pub.publish_item({"id": "qretry", "artist_id": "artist", "slug": "artist", "version": 2, "kind": "reviewed"})
+        finally:
+            self.pub.exact_public_item, self.pub.latest_main, self.pub.PUSH = old_exact, old_latest, old_push
+        self.assertEqual((0, False), result)
+        self.assertEqual(["/api/pipeline/export/qretry", "/api/pipeline/result/qretry"], [x[1] for x in calls])
+        self.assertEqual("published", calls[-1][2]["status"])
+        self.assertIn("without a duplicate release", calls[-1][2]["detail"])
 
 
 if __name__ == "__main__":
