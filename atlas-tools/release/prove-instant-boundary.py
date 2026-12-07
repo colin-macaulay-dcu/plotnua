@@ -59,8 +59,10 @@ try:
     live = json.load(open(d / "gallery.json", encoding="utf-8"))
     img = tmp / "img"
     shutil.copytree(d / "img", img)
-    run("git", "config", "user.email", "proof@example.test", cwd=wt)
-    run("git", "config", "user.name", "proof", cwd=wt)
+    # commits in the throw-away worktree take an identity from the environment, never from `git config`: a worktree
+    # shares its config with the main checkout, so `git config` here would write the shared repository config
+    os.environ.update(GIT_AUTHOR_NAME="proof", GIT_AUTHOR_EMAIL="proof@example.test",
+                      GIT_COMMITTER_NAME="proof", GIT_COMMITTER_EMAIL="proof@example.test")
     base = run("git", "rev-parse", "HEAD", cwd=wt).stdout.strip()
     boundary = str(ROOT / "atlas-tools" / "release" / "plotart-content-boundary.py")
 
