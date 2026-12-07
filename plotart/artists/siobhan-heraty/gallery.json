@@ -6,6 +6,7 @@
   "founding": false,
   "instagram": "siobhanheratyart",
   "medium": "painting",
+  "open_for_commissions": true,
   "portrait": {
    "alt": "The artist in her studio",
    "aspect": 1.0,
@@ -38,13 +39,28 @@
    "stem": "portrait"
   },
   {
+   "dhash": "868707078786868a",
+   "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
+   "stem": "forever-and-beyond-1"
+  },
+  {
+   "dhash": "272f2561458dcd87",
+   "source_sha256": "ad90c899ae0992abd579859f86ebc4ef418bdd87d6e49360c56b99be51db0173",
+   "stem": "forever-and-beyond-2"
+  },
+  {
+   "dhash": "272e2e764ecc4d64",
+   "source_sha256": "20f9acf4ebdd3777a20e2fcac5b8bb58ba096f5bbbd5c9be4c5ccdb5f0cfe189",
+   "stem": "forever-and-beyond-3"
+  },
+  {
    "dhash": "0505070403b19f07",
    "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
    "stem": "whisperlight-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-01T23:50:38.512Z",
+  "approved_at": "2026-12-07T14:22:52.633Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T23:50:38.512Z",
   "licence_accepted_at": "2026-11-30T00:59:56.350Z",
@@ -52,10 +68,122 @@
   "permission_ref": "PA-PERM-ae13tg3cqa5",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "Framed in a white wooden tray frame.\nFrame size 156x106cm",
+   "h_cm": 100,
+   "id": "wpu6e6qbpz8",
+   "images": [
+    {
+     "alt": "Abstract landscape or seascape with blues and browns",
+     "aspect": 1.5804,
+     "derivatives": [
+      {
+       "file": "forever-and-beyond-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        380
+       ]
+      },
+      {
+       "file": "forever-and-beyond-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        759
+       ]
+      },
+      {
+       "file": "forever-and-beyond-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1266
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      2531
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Abstract landscape or seascape with blues and browns in a living room",
+     "aspect": 1.45455,
+     "derivatives": [
+      {
+       "file": "forever-and-beyond-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        412
+       ]
+      },
+      {
+       "file": "forever-and-beyond-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1375
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2048,
+      1408
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Abstract landscape or seascape with blues and browns in a living room",
+     "aspect": 1.47493,
+     "derivatives": [
+      {
+       "file": "forever-and-beyond-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        407
+       ]
+      },
+      {
+       "file": "forever-and-beyond-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1356
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1356
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and marble dust on canvas",
+   "price_eur": 2500,
+   "price_on_request": false,
+   "slug": "forever-and-beyond",
+   "title": "Forever and Beyond",
+   "w_cm": 150,
+   "year": 2026
+  },
   {
    "ai_founder_decision": null,
    "ai_involvement": "none",
@@ -105,7 +233,7 @@
    ],
    "materials": null,
    "medium": "Acrylic and marble dust on canvas",
-   "price_eur": 1750,
+   "price_eur": 1850,
    "price_on_request": false,
    "slug": "whisperlight",
    "title": "Whisperlight",
