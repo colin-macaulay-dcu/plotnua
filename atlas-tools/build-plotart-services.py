@@ -68,17 +68,19 @@ PROVIDERS = [
     # logo and the branded-van photograph for this listing (image-rights-records.json ORG-FASTLANE / IPO-FASTLANE-20261122).
     # Independent provider: no partner wording, no insurance, qualifications, guarantees or prices.
     {"key": "fl", "publish": True, "name": "FastLane Couriers",
-     "what": "Same-day, express and scheduled collection and delivery.",
+     "what": "Same-day and priority express courier services in Dublin, with direct artwork delivery.",
      # supplied photograph 1077 px wide: copies are never enlarged, so the large size is 1077 (not 1600)
      "photo": {"dir": "fastlane", "stem": "fastlane-van", "big": 1077, "w": 1077, "h": 718, "credit": "Photo: FastLane Couriers",
                "alt": "A white FastLane Couriers van with orange and navy branding parked on a Dublin street"},
      "logo": {"dir": "fastlane", "file": "fastlane-logo.png", "w": 588, "h": 130, "alt": "FastLane Couriers",
               "plaque": "white"},
      "accent": "#E8772E",
-     "facts": [("Area", "Throughout Dublin. Nationwide deliveries by arrangement."),
-               ("Enquiries", "Welcomes enquiries from artists, galleries and art buyers seeking flexible transport."),
+     "facts": [("Area", "Dublin is the primary service area. Delivery elsewhere in the Republic of Ireland is arranged per booking."),
+               ("Artwork handling", "Direct collection and delivery with no depot transfers. Live tracking and electronic proof of delivery are available."),
+               ("Packaging", "Pack artwork securely before collection. Contact FastLane in advance about large, unusually shaped, high-value or fragile pieces."),
+               ("Transit cover", "FastLane reports goods in transit insurance, subject to policy terms and limits. Confirm cover for your artwork before booking."),
                ("Quotations", "Contact FastLane Couriers directly for a quotation.")],
-     # website button restored 23 Nov 2026 (founder): site operational again (withheld 22 Nov while it showed a holding page)
+    # website button restored 23 Nov 2026 (founder): site operational again (withheld 22 Nov while it showed a holding page)
      "links": [("https://www.fastlanecouriers.com", "Visit Website / Request a Quote", "services_fastlane_web", True),
                ("mailto:info@fastlanecouriers.com", "Email info@fastlanecouriers.com", "services_fastlane_email", False),
                ("tel:+35319081167", "Call 01 908 1167", "services_fastlane_phone", False),
