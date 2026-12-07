@@ -7,7 +7,8 @@ its release/auto/ branch with the "PlotNua Release" App token, and nothing may d
 
   A1  a releasing workflow job without environment release-automation (deployment: false)
   A2  a releasing job that does not mint the App token with the pinned official action, from vars.RELEASE_APP_ID /
-      secrets.RELEASE_APP_KEY, with Contents-only scope, BEFORE the step that uses it
+      secrets.RELEASE_APP_KEY, with Contents-only scope, BEFORE the step that uses it (in release-promote.yml the automatic
+      rollback step uses one fresh token, id app_rollback, minted the same way under its own condition; 7 Dec 2026)
   A3  a releasing step that does not receive RELEASE_PUSH_TOKEN from that token
   A4  "actions: write" in any releasing workflow (nothing dispatches any more)
   A5  any release tool or workflow that dispatches the Image rights gate
@@ -77,21 +78,34 @@ def check(workflows, texts, tools):
             app = [i for i, s in enumerate(st) if s.get("id") == "app"]
             if len(app) != 1:
                 errs.append("A2 %s/%s: exactly one token step with id app required" % (name, job)); continue
-            a = st[app[0]]; w_ = a.get("with") or {}
-            if a.get("uses") != PIN:
-                errs.append("A2 %s/%s: token step must use %s" % (name, job, PIN))
-            if w_.get("app-id") != "${{ vars.RELEASE_APP_ID }}" or w_.get("private-key") != "${{ secrets.RELEASE_APP_KEY }}":
-                errs.append("A2 %s/%s: token step must read vars.RELEASE_APP_ID and secrets.RELEASE_APP_KEY" % (name, job))
-            if w_.get("permission-contents") != "write" or any(k.startswith("permission-") and k != "permission-contents" for k in w_):
-                errs.append("A2 %s/%s: token must be scoped to permission-contents: write only" % (name, job))
+            # The automatic rollback of "Release to production" mints a FRESH token (7 Dec 2026: waiting for the Worker deploy
+            # can use most of the first token's hour): exactly one step with id app_rollback, the same pinned action and the
+            # same Contents-only scope, only in release-promote.yml, before the rollback step and under the same condition.
+            rbt = [i for i, s in enumerate(st) if s.get("id") == "app_rollback"]
+            tokens = [i for i, s in enumerate(st) if "create-github-app-token" in str(s.get("uses", ""))]
+            if sorted(tokens) != sorted(app + rbt) or len(rbt) > 1 or (rbt and name != "release-promote.yml"):
+                errs.append("A2 %s/%s: only the token step app (and, in release-promote.yml, one app_rollback) may mint the App token" % (name, job))
+            for t_ in app + rbt:
+                a = st[t_]; w_ = a.get("with") or {}
+                if a.get("uses") != PIN:
+                    errs.append("A2 %s/%s: token step must use %s" % (name, job, PIN))
+                if w_.get("app-id") != "${{ vars.RELEASE_APP_ID }}" or w_.get("private-key") != "${{ secrets.RELEASE_APP_KEY }}":
+                    errs.append("A2 %s/%s: token step must read vars.RELEASE_APP_ID and secrets.RELEASE_APP_KEY" % (name, job))
+                if w_.get("permission-contents") != "write" or any(k.startswith("permission-") and k != "permission-contents" for k in w_):
+                    errs.append("A2 %s/%s: token must be scoped to permission-contents: write only" % (name, job))
             for sn in steps:
                 if sn not in names:
                     errs.append("A3 %s/%s: step %r missing" % (name, job, sn)); continue
                 i = names.index(sn)
+                use = "app"
+                if rbt and sn.startswith("Release the automatic rollback"):
+                    use = "app_rollback"
+                    if rbt[0] > i or st[rbt[0]].get("if") != st[i].get("if"):
+                        errs.append("A2 %s/%s: the rollback token step must come before %r, under the same condition" % (name, job, sn))
                 if i < app[0]:
                     errs.append("A2 %s/%s: token step must come before %r" % (name, job, sn))
-                if (st[i].get("env") or {}).get("RELEASE_PUSH_TOKEN") != "${{ steps.app.outputs.token }}":
-                    errs.append("A3 %s/%s: %r must receive RELEASE_PUSH_TOKEN from steps.app" % (name, job, sn))
+                if (st[i].get("env") or {}).get("RELEASE_PUSH_TOKEN") != "${{ steps.%s.outputs.token }}" % use:
+                    errs.append("A3 %s/%s: %r must receive RELEASE_PUSH_TOKEN from steps.%s" % (name, job, sn, use))
     # A5 no dispatch of the gate anywhere
     for path, t in list(texts.items()) + list(tools.items()):
         if os.path.basename(path).startswith("prove-"):
@@ -254,6 +268,13 @@ def self_test():
     case("deployment record re-enabled", lambda w,t,tl: w["atlas-stats.yml"]["jobs"]["refresh"]["environment"].__setitem__("deployment", True), "A1")
     case("token action unpinned", lambda w,t,tl: next(s for s in w["release-promote.yml"]["jobs"]["promote"]["steps"] if s.get("id")=="app").__setitem__("uses","actions/create-github-app-token@v3"), "A2")
     case("token given extra permission", lambda w,t,tl: next(s for s in w["plotnua-ideas-publish.yml"]["jobs"]["publish"]["steps"] if s.get("id")=="app")["with"].__setitem__("permission-workflows","write"), "A2")
+    rbs = lambda w: next(s for s in w["release-promote.yml"]["jobs"]["promote"]["steps"] if s.get("id") == "app_rollback")
+    case("rollback token unpinned", lambda w,t,tl: rbs(w).__setitem__("uses","actions/create-github-app-token@v3"), "A2")
+    case("rollback token given extra permission", lambda w,t,tl: rbs(w)["with"].__setitem__("permission-workflows","write"), "A2")
+    case("rollback token minted unconditionally", lambda w,t,tl: rbs(w).pop("if"), "A2")
+    case("rollback step uses the first (older) token again", lambda w,t,tl: next(s for s in w["release-promote.yml"]["jobs"]["promote"]["steps"] if s.get("name","").startswith("Release the automatic rollback"))["env"].__setitem__("RELEASE_PUSH_TOKEN", "${{ steps.app.outputs.token }}"), "A3")
+    case("a third App token step added", lambda w,t,tl: w["release-promote.yml"]["jobs"]["promote"]["steps"].insert(0, {"id": "app_extra", "uses": PIN, "with": {}}), "A2")
+    case("a publisher mints a rollback token", lambda w,t,tl: w["plotnua-garden-publish.yml"]["jobs"]["promote"]["steps"].insert(0, dict(rbs(w))), "A2")
     case("token not passed to the releasing step", lambda w,t,tl: next(s for s in w["plotnua-garden-publish.yml"]["jobs"]["promote"]["steps"] if s.get("name","").startswith("Wait for the gate"))["env"].pop("RELEASE_PUSH_TOKEN"), "A3")
     case("actions: write restored", lambda w,t,tl: w["atlas-match-universe-refresh.yml"]["permissions"].__setitem__("actions","write"), "A4")
     case("gate dispatched again", lambda w,t,tl: tl.__setitem__(rel("request-release.sh"), tl[rel("request-release.sh")]+'\ngh workflow run image-rights-gate.yml --ref "$BR"\n'), "A5")

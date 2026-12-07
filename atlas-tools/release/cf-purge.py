@@ -3,10 +3,10 @@
 
     python3 atlas-tools/release/cf-purge.py <main before> <released commit> [--dry-run]
 
-Why (regression: "Release to production" run 47706855231, 6 Dec 2026): plotnua.ie is GitHub Pages behind Cloudflare,
-which caches HTML and ignores query strings. Pages had built the released commit 587e32f at 22:06:19, but Cloudflare
-kept answering with the previous files, so H5 (byte comparison) failed on the four changed Discovery pages and the
-release was rolled back at 22:22:29 although the deployment itself was correct.
+Why: plotnua.ie answers through Cloudflare, which caches HTML (max-age=600) and ignores query strings, so a page can
+be served from the cache after its host has the new file. (Corrected 7 Dec 2026: the failure of "Release to production"
+run 47706855231 first blamed on the cache was the plotnua-site Worker, which serves plotnua.ie since hosting migration A5,
+never deploying the release; promote.sh now waits for the active host first, see worker-release-wait.py.)
 
 What it purges, and nothing else: the PlotNua HTML pages that BOTH
   * changed between <main before> and <released commit> (git diff --name-only), AND

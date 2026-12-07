@@ -70,6 +70,25 @@ ok("the purge token is passed only as CLOUDFLARE_PURGE_TOKEN, never echoed or wr
    all("PLOTNUA_CF_PURGE_TOKEN" not in str(st.get("run", "")) and "CLOUDFLARE_PURGE_TOKEN" not in str(st.get("run", ""))
        for _, (_, y) in WF.items() for job in (y.get("jobs") or {}).values() for st in (job.get("steps") or [])))
 
+# plotnua.ie on the plotnua-site Worker (7 Dec 2026, regressions 47706855231 and 47714163602): "Release to production" waits
+# for the Worker's own production deploy of the exact commit (worker-release-wait.py) while it holds the production-site
+# lock. Nothing in plotnua-site-deploy.yml may need that lock or wait for "Release to production", or the two would block.
+_sd = WF["plotnua-site-deploy.yml"][1]["jobs"]
+_grp = lambda j: str((j.get("concurrency") or {}).get("group", "")) if isinstance(j.get("concurrency"), dict) else str(j.get("concurrency") or "")
+ok("the Worker deploy never takes the production-site lock that a waiting release holds (no deadlock)",
+   all(_grp(j) != "production-site" for j in _sd.values()) and "production-site" not in str(WF["plotnua-site-deploy.yml"][1].get("concurrency", "")))
+ok("the Worker approval job has no concurrency group (a waiting approval holds nothing up) and production needs only host and approval",
+   not _sd["approval"].get("concurrency") and sorted(_sd["production"]["needs"]) == ["approval", "host"]
+   and "workflow_run" not in str(WF["plotnua-site-deploy.yml"][1].get(True, WF["plotnua-site-deploy.yml"][1].get("on"))))
+_rel = [(j, st) for j in ("promote", "promote-atlas", "promote-routine") for st in rp["jobs"][j]["steps"]
+        if str(st.get("name", "")).startswith(("Promote, verify live", "Release the automatic rollback"))]
+ok("every release and rollback step bounds the Worker wait and starts the token clock (WORKER_WAIT_MINUTES, RELEASE_TOKEN_T0)",
+   len(_rel) == 6 and all(int((st.get("env") or {}).get("WORKER_WAIT_MINUTES", 0)) >= 15 and "export RELEASE_TOKEN_T0=$(date +%s)" in str(st.get("run", ""))
+                          for _, st in _rel))
+ok("each release job's timeout covers two Worker waits, the live checks and the rollback's gate",
+   all(int(rp["jobs"][j]["timeout-minutes"]) >= 2 * max(int((st.get("env") or {}).get("WORKER_WAIT_MINUTES", 0)) for jj, st in _rel if jj == j) + 70
+       for j in ("promote", "promote-atlas", "promote-routine")))
+
 oa_txt, oa = WF["studio-auto-release.yml"]
 ok("the orchestrator holds no secret and no environment", "secrets." not in oa_txt and all(not j.get("environment") for j in oa["jobs"].values()))
 ok("the orchestrator runs only on main and starts only the governed workflows on main",

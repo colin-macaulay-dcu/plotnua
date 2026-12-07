@@ -196,10 +196,54 @@ git fetch -q origin; RB="release/auto/rollback-p6e"; R=$(git rev-parse "origin/$
 ok "purge: a FAILED purge leaves the byte-for-byte live check in charge: it fails, and the automatic rollback is created" '[ $rc = 2 ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$B" "$S" "$S")" ] && [ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
 P6 bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
 ok "purge: the rollback release purges the same pages (bad release -> revert) before ITS live check, then restores main" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$S" "$R" "$R")" ] && [ -z "$(git diff "$B" "$(main)")" ]'
-ok "purge: promote.sh runs the purge only between the Pages build and the live check (static order in the script)" 'n=$(grep -vE "^\s*#" "$P"); [ $(printf "%s" "$n" | grep -n "^\$PAGES_CMD" | cut -d: -f1) -lt $(printf "%s" "$n" | grep -n "\$PURGE_CMD \"\$BEFORE\" \"\$SHA\"" | cut -d: -f1) ] && [ $(printf "%s" "$n" | grep -n "\$PURGE_CMD \"\$BEFORE\"" | cut -d: -f1) -lt $(printf "%s" "$n" | grep -n "^if \$HEALTH_CMD" | cut -d: -f1) ]'
+n=$(grep -vE "^\s*#" "$P"); ln() { printf "%s\n" "$n" | grep -nF -- "$1" | cut -d: -f1; }
+PU=($(ln '$PURGE_CMD "$BEFORE" "$SHA"')); LW=$(ln '$WORKER_CMD "${WARGS[@]}"'); LP=$(printf "%s\n" "$n" | grep -n '^$PAGES_CMD' | cut -d: -f1); LH=$(ln 'if [ -z "$NOT_LIVE" ] && $HEALTH_CMD "$SHA"')
+ok "purge: promote.sh purges only after the host confirmed the commit (Worker wait, or Pages build) and before the live check (static order)" '[ ${#PU[@]} = 2 ] && [ "$LW" -lt "${PU[0]}" ] && [ "${PU[0]}" -lt "$LP" ] && [ "$LP" -lt "${PU[1]}" ] && [ "${PU[1]}" -lt "$LH" ]'
 mkdir -p "$T/fakecurl"; printf '#!/bin/bash\ncase "$*" in *"-X POST"*) exit 0;; esac\nprintf "{\\"status\\":\\"built\\",\\"commit\\":\\"%%s\\"}" "$(git ls-remote origin refs/heads/main | cut -f1)"\n' > "$T/fakecurl/curl"; chmod +x "$T/fakecurl/curl"
 : > "$T/pout"; o=$(PATH="$T/fakecurl:$PATH" PAGES_OUT="$T/pout" GITHUB_REPOSITORY=x/y GH_TOKEN=dummy bash "$(dirname "$P")/pages-build.sh" 2>&1); rc=$?
 ok "pages-build.sh records the confirmation for the exact commit main points at (pages_built=<40-char sha>)" '[ $rc = 0 ] && [ "$(cat "$T/pout")" = "pages_built=$(main)" ]'
+# 7 plotnua.ie served by the plotnua-site Worker (flags.json "plotnua_host": "worker"; regression: runs 47706855231 and
+# 47714163602, 6 Dec 2026, where the live check compared the release with a Worker still serving the old files). The
+# Worker wait (WORKER_CMD) replaces the Pages build: purge and the byte-for-byte check only once the Worker serves the
+# exact commit; pending, rejected, failed and superseded deploys are reported as NOT LIVE, never as content failures.
+printf '#!/bin/bash\necho "worker $* w=${WORKER_WAIT_MINUTES:-}" >> "%s/order"\n[ -z "${MOVE_MAIN:-}" ] || { rm -rf "%s/mv"; git clone -q -b main "%s/origin.git" "%s/mv" 2>/dev/null; cd "%s/mv" && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved && git rev-parse HEAD >> "%s/checks-passed" && git push -q origin HEAD:main; }\nexit ${WRC:-0}\n' "$T" "$T" "$T" "$T" "$T" "$T" > "$T/wk"; chmod +x "$T/wk"
+P7() { : > "$T/order"; : > "$T/sum7"; GITHUB_STEP_SUMMARY="$T/sum7" PAGES_CMD="$T/pg" PURGE_CMD="$T/pu" HEALTH_CMD="$T/hp" WORKER_CMD="$T/wk" "$@"; }
+git fetch -q origin; git checkout -q -B tmp7 origin/main; mkdir -p atlas-tools/release
+echo '{"plotnua_host": "pages"}' > atlas-tools/release/flags.json; git add -A; git commit -qm pages-host; git checkout -q -B release/auto/w7p; git push -q -f origin release/auto/w7p; S=$(git rev-parse HEAD); gate release/auto/w7p
+B=$(main); P7 bash "$P" "$S" release/auto/w7p >/dev/null 2>&1; rc=$?
+ok "worker: with plotnua_host \"pages\" the GitHub Pages path is unchanged (Pages -> purge -> live check; no Worker wait)" '[ $rc = 0 ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$B" "$S" "$S")" ]'
+git fetch -q origin; git checkout -q -B release/auto/w7h origin/main; echo '{"plotnua_host": "worker"}' > atlas-tools/release/flags.json; git commit -qam worker-host; git push -q -f origin release/auto/w7h; S=$(git rev-parse HEAD); gate release/auto/w7h
+B=$(main); P7 bash "$P" "$S" release/auto/w7h >/dev/null 2>&1; rc=$?
+ok "worker: successful deployment: Worker confirms the exact commit -> purge -> live check, and no Pages build is awaited" '[ $rc = 0 ] && [ "$(main)" = "$S" ] && [ "$(cat "$T/order")" = "$(printf "worker %s w=30\npurge %s %s\nhealth %s" "$S" "$B" "$S" "$S")" ]'
+for c in "3 pending" "4 rejected" "5 failed"; do set -- $c; K=$2
+  git fetch -q origin; B=$(main); S=$(rel "w7$2" "v7$2"); gate "release/auto/w7$2"
+  O=$(mktemp); WRC=$1 PROMOTE_OUT="$O" P7 bash "$P" "$S" "release/auto/w7$2" > "$T/out7" 2>&1; rc=$?
+  git fetch -q origin; R=$(git rev-parse "origin/release/auto/rollback-w7$2" 2>/dev/null || echo none)
+  ok "worker: $2 deploy: no purge and NO live check, reported as not live (not a content failure), worker_not_live=$2" '[ $rc = 2 ] && [ "$(cat "$T/order")" = "worker $S w=30" ] && grep -q "not a live-content failure" "$T/sum7" && grep -q "NOT LIVE on the Worker: $K" "$T/out7" && ! grep -q "live check FAILED" "$T/out7" && grep -qx "worker_not_live=$K" "$O"'
+  ok "worker: $2 deploy: the release is still reverted (main must match what plotnua.ie serves), content as before" '[ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
+done
+git fetch -q origin; M0=$(main); S=$(rel w7s v7s); gate release/auto/w7s
+WRC=6 MOVE_MAIN=1 P7 bash "$P" "$S" release/auto/w7s >/dev/null 2>&1; rc=$?
+git fetch -q origin
+ok "worker: stale commit (main moved on, the Worker superseded it): reported, NOT reverted, no live check" '[ $rc = 2 ] && [ "$(main)" != "$S" ] && ! git ls-remote origin | grep -q "rollback-w7s" && grep -q "superseded" "$T/sum7" && grep -q "NOT reverted automatically" "$T/sum7" && ! grep -q "^health" "$T/order"'
+git fetch -q origin; B=$(main); S=$(rel w7r BROKEN7); gate release/auto/w7r
+BAD=$S P7 bash "$P" "$S" release/auto/w7r >/dev/null 2>&1; rc=$?
+git fetch -q origin; RB=release/auto/rollback-w7r; R=$(git rev-parse "origin/$RB" 2>/dev/null || echo none)
+ok "worker: Worker deployed but the byte-for-byte check failed -> live check FAILED -> automatic revert created" '[ $rc = 2 ] && [ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ] && grep -q "^health $S" "$T/order"'
+WRC=10 P7 bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
+ok "worker: rollback: the Worker wait is told the failed release (--rollback-of); not needed -> purge -> live check of the revert" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "worker %s --rollback-of %s w=30\npurge %s %s\nhealth %s" "$R" "$S" "$S" "$R" "$R")" ]'
+git fetch -q origin; S=$(rel w7q BROKEN7q); gate release/auto/w7q
+BAD=$S P7 bash "$P" "$S" release/auto/w7q >/dev/null 2>&1
+git fetch -q origin; RB=release/auto/rollback-w7q; R=$(git rev-parse "origin/$RB")
+WRC=3 P7 bash "$P" "$R" "$RB" > "$T/out7" 2>&1; rc=$?
+ok "worker: rollback whose Worker deploy still awaits approval: FOUNDER ATTENTION, no live check, no revert of the revert" '[ $rc = 2 ] && grep -q "FOUNDER ATTENTION" "$T/sum7" && ! grep -q "^health" "$T/order" && ! git ls-remote origin | grep -q "rollback-rollback-"'
+git fetch -q origin; S=$(rel w7t v7t); gate release/auto/w7t
+RELEASE_TOKEN_T0=$(( $(date +%s) - 3000 )) P7 bash "$P" "$S" release/auto/w7t >/dev/null 2>&1
+ok "worker: the wait ends in time for the App token (minted 50 min ago -> at most 5 more minutes)" 'grep -q "^worker $S w=5$" "$T/order"'
+git fetch -q origin; S=$(rel w7u v7u); gate release/auto/w7u
+RELEASE_TOKEN_T0=$(date +%s) WORKER_WAIT_MINUTES=20 P7 bash "$P" "$S" release/auto/w7u >/dev/null 2>&1
+ok "worker: a fresh token keeps the configured window (WORKER_WAIT_MINUTES)" 'grep -q "^worker $S w=20$" "$T/order"'
+echo; python3 "$(dirname "$P")/prove-worker-release-wait.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "Worker release wait proof passes (prove-worker-release-wait.py)" '[ $rc = 0 ]'
 echo; python3 "$(dirname "$P")/prove-cf-purge.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "targeted Cloudflare purge proof passes (prove-cf-purge.py)" '[ $rc = 0 ]'
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately
 echo; bash "$(dirname "$P")/prove-atlas-refresh.sh" 2>/dev/null; rc=$?; ok "routine Atlas refresh exception proof passes (prove-atlas-refresh.sh)" '[ $rc = 0 ]'

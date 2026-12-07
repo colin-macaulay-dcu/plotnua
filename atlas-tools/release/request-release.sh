@@ -22,6 +22,11 @@ fi
 bash "$(cd "$(dirname "$0")" && pwd)/push-release-branch.sh" "$SHA" "$BR" || { echo "REFUSED: $BR was not pushed: nothing released"; exit 1; }
 echo "requested: ${SHA:0:7} on $BR (gate starts on the push; if it passes, the release WAITS for the founder's approval, except a routine Atlas statistics refresh pushed by the Release App)"
 echo "approve or reject: https://github.com/colin-macaulay-dcu/plotnua/actions/workflows/release-promote.yml (the waiting run: Review deployments, website-production)"
+# plotnua.ie on the plotnua-site Worker (7 Dec 2026): the release goes live only when the Worker deploys it. That deploy may
+# need a SECOND approval (plotnua-site-production); the release run prints its direct link and waits for it.
+if [ "$(git show "$SHA:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null)" = worker ]; then
+  echo "plotnua.ie is served by the plotnua-site Worker: after that approval, its deploy of ${SHA:0:7} may also wait in plotnua-site-production (the release run shows the direct link): https://github.com/colin-macaulay-dcu/plotnua/actions/workflows/plotnua-site-deploy.yml"
+fi
 [ "$WAIT" = 1 ] || exit 0
 for i in $(seq 1 150); do
   sleep 10; git fetch -q origin main
