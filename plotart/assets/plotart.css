@@ -1168,6 +1168,8 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
   background: rgb(255 255 255 / 4%);
   text-align: left;
 }
+.pa-klarna-top { padding-block-start: clamp(14px, 2.5vw, 32px); }
+.pa-klarna-top .pa-klarna { border-color: #ffb3c7; margin-block-end: 0; }
 .pa-klarna--compact { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .pa-klarna-badge {
   display: inline-block;
