@@ -473,6 +473,25 @@ def additional_links(slug):
     return out
 
 
+PIGSY_KLARNA_WORKS = {
+    "w1s1ro4dw5a",
+    "w8kmsg8kcef",
+}
+
+
+def pigsy_klarna_note(artist, works):
+    if artist.get("slug") != "pigsy":
+        return ""
+    links = [
+        '<a href="%s.html">%s</a>' % (E(work["slug"]), E(work["title"]))
+        for work in works
+        if work["id"] in PIGSY_KLARNA_WORKS and work["availability"] == "available"
+    ]
+    if not links:
+        return ""
+    return '<p class="pa-aw-cta-note">Enquire about paying with Klarna for %s. We’ll confirm professional courier delivery and the total before payment. Klarna is subject to eligibility.</p>' % " and ".join(links)
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -496,6 +515,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
+    klarna_note = "" if preview else pigsy_klarna_note(a, works)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
@@ -507,7 +527,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 %s
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
   <div class="pa-ag-head"><h2 id="agWorksH">Works</h2><p>%s</p></div>
-  %s%s
+  %s%s%s
 </div></section>
 
 <section class="pa-ag-about" aria-labelledby="agAboutH"><div class="pa-wrap pa-ag-about-in">
@@ -529,6 +549,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        OPP.artist_line(pkg),
        commission_block(pkg, enquiry_endpoint),
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
+       (klarna_note + "\n  ") if klarna_note else "",
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
        E(artist_reference_name(a)), bio,
