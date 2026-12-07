@@ -125,6 +125,9 @@ def facts(html):
 def e_(html): return html.index("</main>") + len("</main>")
 
 
+from homeowner_answer_declarations import strip_homeowner_answer
+
+
 def main():
     if sys.argv[1:2] == ["--snapshot"]:
         html = subprocess.check_output(["git", "show", sys.argv[2] + ":" + PAGE], cwd=ROOT).decode("utf-8")
@@ -132,7 +135,7 @@ def main():
         for k in ("hidden_roots", "hidden_text", "main", "post_raw"): f.pop(k)
         f["ref"] = sys.argv[2]
         json.dump(f, open(BASE, "w"), indent=1, ensure_ascii=False); print("base written from", sys.argv[2]); return
-    base = json.load(open(BASE)); now = facts(strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read()))
+    base = json.load(open(BASE)); now = facts(strip_homeowner_answer(PAGE, strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read())))
     bad = []; ok = 0
     def check(name, cond, why=""):
         nonlocal ok

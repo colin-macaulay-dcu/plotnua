@@ -262,11 +262,14 @@ FAULTS = [
 ]
 
 
+from homeowner_answer_declarations import strip_homeowner_answer
+
+
 def main():
     if "--snapshot" in sys.argv:
         return snapshot(sys.argv[sys.argv.index("--snapshot") + 1])
     base = json.load(open(BASE, encoding="utf-8"))
-    src = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
+    src = strip_homeowner_answer(PAGE, open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
     if "--faults" in sys.argv:
         if check(src, base):
             print("FAULTS · the real page must pass first"); return 1

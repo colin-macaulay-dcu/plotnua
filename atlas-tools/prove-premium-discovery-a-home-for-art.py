@@ -316,6 +316,9 @@ def check(new, base):
     if untraced: die("P6 new text not traceable to BASE or declared:\n  " + "\n  ".join(untraced[:25]))
     return recorded, os_, ns_
 
+from homeowner_answer_declarations import strip_homeowner_answer
+
+
 def main():
     if "--snapshot" in sys.argv:
         old = subprocess.run(["git", "-C", str(TOOLS.parent), "show", "%s:%s" % (BASE, PAGE)], capture_output=True, text=True, check=True).stdout
@@ -324,7 +327,7 @@ def main():
         print("snapshot written; BASE_SNAPSHOT_SHA256 = %s" % snap_sha(s)); return 0
     try:
         base, how = load_base()
-        new = strip_journey_cta((ROOT / PAGE).read_text(encoding="utf-8"))
+        new = strip_homeowner_answer(PAGE, strip_journey_cta((ROOT / PAGE).read_text(encoding="utf-8")))
         recorded, os_, ns_ = check(new, base)
     except Refused as e:
         print("PREMIUM-HFA · REFUSED: %s" % e); return 2

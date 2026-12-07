@@ -141,12 +141,15 @@ def expected_blocks(base):
     return Counter(out), used
 
 
+from homeowner_answer_declarations import strip_homeowner_answer
+
+
 def main():
     if sys.argv[1:2] == ["--snapshot"]:
         page = subprocess.check_output(["git", "show", sys.argv[2] + ":" + PAGE], cwd=ROOT).decode("utf-8")
         f = facts(page); f.pop("main"); f["ref"] = sys.argv[2]
         json.dump(f, open(BASE, "w"), indent=1, ensure_ascii=False); print("base written from", sys.argv[2]); return
-    base = json.load(open(BASE)); page = strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
+    base = json.load(open(BASE)); page = strip_homeowner_answer(PAGE, strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read()))
     if sys.argv[1:2] == ["--diff"]:
         now = facts(page); want, used = expected_blocks(base); have = Counter(now["blocks"])
         print(json.dumps(list((have - want).elements()), ensure_ascii=False, indent=1))
