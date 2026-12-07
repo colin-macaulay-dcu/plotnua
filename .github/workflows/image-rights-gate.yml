@@ -71,6 +71,16 @@ jobs:
           python3 atlas-tools/price-expiry.py
           python3 atlas-tools/prove-price-expiry.py
 
+      # PlotArt Studio publishes only bounded artist and gallery content. Its launch guard deliberately refuses when
+      # the protected site files and their verified-build manifest differ. Catch that mismatch here, on the website
+      # change that caused it, instead of leaving the next routine Studio publication to discover it for the founder.
+      - name: PlotArt verified build matches its manifest
+        run: |
+          python3 atlas-tools/release/plotart-repin-manifest.py . --check
+          python3 atlas-tools/prove-plotart-launch.py . \
+            --switches atlas-tools/release/plotart-launch-switches.json \
+            --manifest atlas-tools/release/plotart-launch-manifest.json
+
       - name: Prove PlotArt public search settings and bounded sitemap updates
         run: |
           python3 atlas-tools/prove-plotart-search.py
