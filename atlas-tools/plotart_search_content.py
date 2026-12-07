@@ -556,10 +556,9 @@ def _subset(rows, keep, keep_pkg=None):
 
 
 def _home(f):
-    # SEO Phase 2 (founder approval 1 Dec 2026): the homepage targets the gallery itself; live counts and prices belong to
-    # All Artworks. The founder's approved wording, unchanged by inventory.
-    return ("An independently curated Irish art gallery showcasing original paintings, prints and mixed-media works by "
-            "established and emerging artists.")
+    # The homepage introduces PlotArt. Inventory figures and prices are generated for the catalogue.
+    return ("Explore Irish contemporary art at PlotArt, including original paintings, prints and "
+            "mixed-media works by artists based or working in Ireland.")
 
 
 def _artworks(f):
@@ -621,7 +620,7 @@ def _buy(f):
 
 
 HUB_META = {
-    "index.html": ("PlotArt | Contemporary Irish Art Gallery", _home),
+    "index.html": ("Original Irish Art | PlotArt Gallery", _home),
     "artworks/index.html": ("Original Irish Art for Sale | Paintings & Prints | PlotArt", _artworks),
     "large-artworks/index.html": ("Large Original Paintings for Sale in Ireland | PlotArt", _large),
     "original-art-under-500/index.html": ("Original Art Under €500 in Ireland | PlotArt", _under),
