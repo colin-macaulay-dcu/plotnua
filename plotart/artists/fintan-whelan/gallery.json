@@ -56,17 +56,38 @@
    "dhash": "d3de9af0d1d0c469",
    "source_sha256": "62e3b181417821e9313912f7366d1433028e57762f486adcb9bcd46a880b3786",
    "stem": "walk-of-life-4"
+  },
+  {
+   "dhash": "7cf0fc70e8b8bea6",
+   "source_sha256": "c3c03e0d580938578701e910ae55ba5c5b29cd8874fd2bccc76b448b80f9a274",
+   "stem": "network-of-the-new-1"
+  },
+  {
+   "dhash": "07ccf8f8f8fce47b",
+   "source_sha256": "fdf89b3f821b1d21e028ee1023406373e141ad1960eadc69216b53fed923e975",
+   "stem": "network-of-the-new-2"
+  },
+  {
+   "dhash": "19f1f0f0f0f91901",
+   "source_sha256": "eb3f2ae86cfd5ccaeeb84bf81bcb170351503a047bc7b9b4b8ad614ca31a12c0",
+   "stem": "network-of-the-new-3"
+  },
+  {
+   "dhash": "7fd3621c3183e098",
+   "source_sha256": "25189a90f1f90ceee50ee9487694cff49022ac531caa2f0db1b0940aa104d0e9",
+   "stem": "network-of-the-new-4"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-12T18:27:53.502Z",
+  "approved_at": "2026-12-07T19:16:01.556Z",
   "approved_by": "founder",
+  "first_approved_at": "2026-11-12T18:27:53.502Z",
   "licence_accepted_at": "2026-11-12T15:56:18.240Z",
   "licence_version": "PA-GPIL-2026-11",
   "permission_ref": "PA-PERM-a420f3op1jw",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -207,6 +228,146 @@
    "price_on_request": false,
    "slug": "walk-of-life",
    "title": "Walk of life",
+   "w_cm": 120,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "In Network of the New, Fintan Whelan explores the interplay between precision and spontaneity through a finely tuned process of creation. Fluid movement, layered colour and organic forms converge in an intricate composition that appears spontaneous yet is carefully orchestrated.\n\nWhelan's distinctive visual language emerges through a delicate balance of control and unpredictability. Each layer informs the next, as colour flows, intersects and transforms into unexpected configurations. The resulting imagery occupies a space between the recognisable and the abstract, where forms evolve and dissolve in a continuous process of discovery.\n\nA compelling expression of Whelan's signature practice, the work captures the meeting point of intention and emergence, revealing how a meticulously cultivated process can give rise to imagery that is entirely distinctive and unexpected.\n\nFeatured in Whelan's solo exhibitions at Parnell Gallery and Arise Art Space.",
+   "h_cm": 160,
+   "id": "w9awipy3qdz",
+   "images": [
+    {
+     "alt": "Full frontal view",
+     "aspect": 0.7449,
+     "derivatives": [
+      {
+       "file": "network-of-the-new-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        447,
+        600
+       ]
+      },
+      {
+       "file": "network-of-the-new-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        894,
+        1200
+       ]
+      },
+      {
+       "file": "network-of-the-new-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1490,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4415,
+      5927
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Artwork in my studio",
+     "aspect": 0.77208,
+     "derivatives": [
+      {
+       "file": "network-of-the-new-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        463,
+        600
+       ]
+      },
+      {
+       "file": "network-of-the-new-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1544,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4912,
+      6362
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Artwork from an angle",
+     "aspect": 0.66739,
+     "derivatives": [
+      {
+       "file": "network-of-the-new-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        400,
+        600
+       ]
+      },
+      {
+       "file": "network-of-the-new-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1335,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4912,
+      7360
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Detail of artwork",
+     "aspect": 0.66739,
+     "derivatives": [
+      {
+       "file": "network-of-the-new-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        400,
+        600
+       ]
+      },
+      {
+       "file": "network-of-the-new-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1335,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4912,
+      7360
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Mixed media, raw silk & oil on canvas",
+   "price_eur": 6400,
+   "price_on_request": false,
+   "slug": "network-of-the-new",
+   "title": "Network of the New",
    "w_cm": 120,
    "year": 2025
   }
