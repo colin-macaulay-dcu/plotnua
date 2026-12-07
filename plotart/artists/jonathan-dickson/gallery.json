@@ -52,10 +52,30 @@
    "dhash": "44442c0c0d150d1d",
    "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
    "stem": "we-never-knew-what-time-it-3"
+  },
+  {
+   "dhash": "6ded6d7909636793",
+   "source_sha256": "453a66604e038cdb9d00aeeca54521d30fd3d1849d42b77b111697d8de01616a",
+   "stem": "at-nightfall-they-arrive-everywhere-and-1"
+  },
+  {
+   "dhash": "19191f3f3b393f1f",
+   "source_sha256": "4b6798e3fad45c09fa56c6abbae78ad40827deb7f2c41b28922f54f26410e0f3",
+   "stem": "at-nightfall-they-arrive-everywhere-and-2"
+  },
+  {
+   "dhash": "3d9c3c3b13cd0dad",
+   "source_sha256": "9c11baea2145329a5cf3e8253848be979bd888b7ea665152074a952b9cccf72d",
+   "stem": "at-nightfall-they-arrive-everywhere-and-3"
+  },
+  {
+   "dhash": "393b393131316b66",
+   "source_sha256": "ddb5b4ac4dff1f1c69ed5cdf0a904ba0e526083c5521a1fb3ca854432653948c",
+   "stem": "at-nightfall-they-arrive-everywhere-and-4"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-01T20:10:45.504Z",
+  "approved_at": "2026-12-07T21:39:12.636Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T20:10:45.504Z",
   "licence_accepted_at": "2026-12-01T16:43:05.320Z",
@@ -63,7 +83,7 @@
   "permission_ref": "PA-PERM-a1zec0s3fxi",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -178,6 +198,146 @@
    "title": "We never knew what time it was",
    "w_cm": 125,
    "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": "This painting is part of an ongoing project using landscape as a metaphor for the human condition in the Northern Romantic tradition. I’ve been visiting 3 locations (that I have strong personal attachment to) during sundown at Winter solstice for the past number of years and the repeated visits and paintings are forming their own narrative for how I document and deal with the ever changing landscape of the experience and formation of memories.",
+   "h_cm": 85,
+   "id": "w7yvr991n86",
+   "images": [
+    {
+     "alt": "Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 0.78778,
+     "derivatives": [
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        473,
+        600
+       ]
+      },
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        945,
+        1200
+       ]
+      },
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1576,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5906,
+      7497
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.49837,
+     "derivatives": [
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        400
+       ]
+      },
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1335
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      7360,
+      4912
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.6175,
+     "derivatives": [
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        371
+       ]
+      },
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1236
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4123,
+      2549
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "at-nightfall-they-arrive-everywhere-and-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4704,
+      4704
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "at-nightfall-they-arrive-everywhere-and",
+   "title": "At nightfall, they arrive everywhere and all at once",
+   "w_cm": 65,
+   "year": 2019
   }
  ]
 }

@@ -26659,254 +26659,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/portrait-600.webp",
-      "bytes": 31972,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a9375ec38beef6bd063b60575a5cb4a0cc78f6eae08c798ed5a3c980820b5005",
-      "source_sha256": "6172bceff3d727e551c0d408fae31c95afb95ab0f3106bdfc8e6b02865d476bf",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-600.webp",
-      "bytes": 106668,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        447
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "92eb66f95fbd04b20642ae1344034160d35da5eb612d8dbaf5e29c4ce953ab07",
-      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-1200.webp",
-      "bytes": 427052,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        894
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "cae98a66becbd342659e243f4096f8d0e0a16326b503c9e66172c3ab76f25357",
-      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-2000.webp",
-      "bytes": 1118922,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1490
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "3a52fa1ef4589028c0025c23f2256b0183a959b0f340c61711117825903f2e2c",
-      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-2-600.webp",
-      "bytes": 154458,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "593752a61a7ad4d149398c5c34ae168630ea48d4bcdd4b0853b83e17bae6abda",
-      "source_sha256": "cd90016cced285d5469a6f752ea23c81738b032471aa0e30505486ed0f4f07b0",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-2-2000.webp",
-      "bytes": 1170694,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9d8b023b67f8ed889db32166a551bac93406f26f88b3315a6733ecf5e42a0b85",
-      "source_sha256": "cd90016cced285d5469a6f752ea23c81738b032471aa0e30505486ed0f4f07b0",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-3-600.webp",
-      "bytes": 175182,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "40f61a37d4192ea6b9f6b52a0e0efb58e1bb523f9223bd728dbcb341ea758e09",
-      "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jonathan-dickson",
-      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-3-2000.webp",
-      "bytes": 1719672,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a1zec0s3fxi",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "88b402ed7838c5d41c38eb9e85ce4f0432675f9eda46a0b7ed1a8dde4d558cce",
-      "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
-      "subject": "artwork",
-      "work_slug": "we-never-knew-what-time-it"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "ciara-tuite",
       "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-600.webp",
       "bytes": 64332,
@@ -38624,6 +38376,533 @@
       "source_sha256": "94fc1621bb86d3ffd20e6637a69b29a2ea2925e7b8d0c6c65b47d52b70ac0fb5",
       "subject": "artwork",
       "work_slug": "turquoise-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/portrait-600.webp",
+      "bytes": 31972,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a9375ec38beef6bd063b60575a5cb4a0cc78f6eae08c798ed5a3c980820b5005",
+      "source_sha256": "6172bceff3d727e551c0d408fae31c95afb95ab0f3106bdfc8e6b02865d476bf",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-600.webp",
+      "bytes": 106668,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        447
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "92eb66f95fbd04b20642ae1344034160d35da5eb612d8dbaf5e29c4ce953ab07",
+      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-1200.webp",
+      "bytes": 427052,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        894
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cae98a66becbd342659e243f4096f8d0e0a16326b503c9e66172c3ab76f25357",
+      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-1-2000.webp",
+      "bytes": 1118922,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1490
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3a52fa1ef4589028c0025c23f2256b0183a959b0f340c61711117825903f2e2c",
+      "source_sha256": "fe6eb48009c6d7f32c26deb02914cc075532d27504b7f4cc483755c2a077d785",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-2-600.webp",
+      "bytes": 154458,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "593752a61a7ad4d149398c5c34ae168630ea48d4bcdd4b0853b83e17bae6abda",
+      "source_sha256": "cd90016cced285d5469a6f752ea23c81738b032471aa0e30505486ed0f4f07b0",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-2-2000.webp",
+      "bytes": 1170694,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9d8b023b67f8ed889db32166a551bac93406f26f88b3315a6733ecf5e42a0b85",
+      "source_sha256": "cd90016cced285d5469a6f752ea23c81738b032471aa0e30505486ed0f4f07b0",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-3-600.webp",
+      "bytes": 175182,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "40f61a37d4192ea6b9f6b52a0e0efb58e1bb523f9223bd728dbcb341ea758e09",
+      "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/we-never-knew-what-time-it-3-2000.webp",
+      "bytes": 1719672,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "88b402ed7838c5d41c38eb9e85ce4f0432675f9eda46a0b7ed1a8dde4d558cce",
+      "source_sha256": "5be5163ff13594afd199a26398872d5e118c49dd1228f786ed418ca9614dcf93",
+      "subject": "artwork",
+      "work_slug": "we-never-knew-what-time-it"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-1-600.webp",
+      "bytes": 98472,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        473,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b87d77d4ae0264eb646cc037ec81a2e7387f06127b6bbaf34446bfe6a633e1b",
+      "source_sha256": "453a66604e038cdb9d00aeeca54521d30fd3d1849d42b77b111697d8de01616a",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-1-1200.webp",
+      "bytes": 393768,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        945,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eac5584008f9064b84fad631998629142eef56d641fb7c500653f2857d257acc",
+      "source_sha256": "453a66604e038cdb9d00aeeca54521d30fd3d1849d42b77b111697d8de01616a",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-1-2000.webp",
+      "bytes": 1091232,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1576,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2a67348bca08abdb464822b4e5a7489fc430fe060ba379c7b0e65d952492077e",
+      "source_sha256": "453a66604e038cdb9d00aeeca54521d30fd3d1849d42b77b111697d8de01616a",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-2-600.webp",
+      "bytes": 62378,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        400
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ea7bf4af70c31b569cbfefbef74e6cb86a3aebbb9de5c998e2e87ca087c42028",
+      "source_sha256": "4b6798e3fad45c09fa56c6abbae78ad40827deb7f2c41b28922f54f26410e0f3",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-2-2000.webp",
+      "bytes": 410376,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1335
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9331d0f45b9940315c2788d2a15693078b10410a418681d3d63ad927f481145d",
+      "source_sha256": "4b6798e3fad45c09fa56c6abbae78ad40827deb7f2c41b28922f54f26410e0f3",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-3-600.webp",
+      "bytes": 87720,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        371
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8635695f9e64ba64ae73c24864489c8a9e8b1ab462589c43526c5f095218ce26",
+      "source_sha256": "9c11baea2145329a5cf3e8253848be979bd888b7ea665152074a952b9cccf72d",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-3-2000.webp",
+      "bytes": 652278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1236
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "53ee6a36d7f11d0e8ac954409850df9103c05a4c219670ab7f5bd2bda322de5f",
+      "source_sha256": "9c11baea2145329a5cf3e8253848be979bd888b7ea665152074a952b9cccf72d",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-4-600.webp",
+      "bytes": 83356,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4053c1b2c0232b91755d9e47feb6377678356cad6697468ff3de1bdb1e170950",
+      "source_sha256": "ddb5b4ac4dff1f1c69ed5cdf0a904ba0e526083c5521a1fb3ca854432653948c",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-4-2000.webp",
+      "bytes": 882044,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a562faeb298ed09430ea8a42ea14575bf0e97f9821f52e3497f30121724c4891",
+      "source_sha256": "ddb5b4ac4dff1f1c69ed5cdf0a904ba0e526083c5521a1fb3ca854432653948c",
+      "subject": "artwork",
+      "work_slug": "at-nightfall-they-arrive-everywhere-and"
     }
   ],
   "legacy_undeclared": [
