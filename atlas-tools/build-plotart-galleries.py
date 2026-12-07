@@ -69,6 +69,13 @@ GALLERY = {
                          "figurative art, identity, relationships, emotion and interpretations of life, in any medium, photography included.",
               "icon": '<svg viewBox="0 0 100 124" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="98" height="122" rx="2"/><ellipse cx="50" cy="50" rx="17" ry="21"/><path d="M18 123 C20 96 34 84 50 84 S80 96 82 123"/></svg>'},
 }
+# The one compact navigation link approved beneath each gallery tagline. These are links, not curatorial introductions;
+# the launch guard independently pins the exact destinations and labels so content publishing cannot add arbitrary copy.
+COLLECTION_LINKS = {
+    "contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
+    "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
+    "being": ("../figurative-art-ireland/", "Browse figurative art"),
+}
 # Founder decision (26 Nov 2026, SEO release): the gallery headings keep the 25 Nov curatorial identity ("Contemporary.");
 # the search keyword is carried by the page title and description instead.
 PAGE_HEADING = {}
@@ -102,15 +109,10 @@ def prep_panel(key, where):
 
 def title_block(key, hid):
     """The heading block every gallery page opens with: heading (with the editorial full stop), tagline, and the
-    introduction where the gallery has one (Contemporary has none: 26 Nov 2026)."""
+    introduction where the gallery has one, followed by its approved collection link."""
     g = GALLERY[key]
     intro = '\n  <p class="pa-gt-intro">%s</p>' % E(g["intro"]) if g["intro"] else ""
-    collection_links = {
-        "contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
-        "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
-        "being": ("../figurative-art-ireland/", "Browse figurative art"),
-    }
-    href, label = collection_links[key]
+    href, label = COLLECTION_LINKS[key]
     browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(href), E(label))
     return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s%s</div>'
             % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro, browse))
