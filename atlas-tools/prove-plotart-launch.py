@@ -273,6 +273,12 @@ AP_FILE = '<input id="ap-images" type="file" accept="image/jpeg,image/png,image/
 # Design refinement (founder direction 14 Nov 2026): the 15% appears ONLY once, in plain type, in "The practical details" on
 # join.html. No figure, no emphasis, nothing on the homepage.
 APPROVED_15_MARKUP = []
+# Klarna credit disclosure is allowed on the homepage and the pilot pages only.
+KLARNA_APR_DISCLOSURE = '<p class="pa-klarna-risk"><strong>Caution! There is a financial cost to borrowing money.</strong> Credit subject to status (0% APR). 18+. Republic of Ireland residents only. Missed payments may affect future access to Klarna. <a href="https://www.klarna.com/ie/terms-and-conditions/">Klarna terms apply</a>.</p>'
+KLARNA_ARTIST_PAGES = {
+    "artists/pigsy/index.html", "artists/pigsy/disconnected-head.html", "artists/pigsy/void.html",
+}
+
 APPROVED_15_TEXT = ["PlotArt’s commission is 15% of the price of an original work or signed limited-edition print sold to a collector PlotArt introduced to you"]
 
 # demonstration names, from the prototype data when present (it is never published)
@@ -343,6 +349,8 @@ for name in PAGES:
             need(False, "L3 " + str(e))
     need(not re.search(r"example price|demonstration|fictional", vt, re.I), "L3 %s uses demonstration wording" % name)
     # L4
+    if name == "index.html":
+        vt = visible_text(s.replace(KLARNA_APR_DISCLOSURE, "", 1))
     vt4 = re.sub(r"\b100% (?:free\b|of your artwork sales\b)", " ", vt, flags=re.I)
     s4 = s
     if name == "join.html":   # the standard Gallery Artist terms, in the approved wording only (founder, 13-14 Nov 2026)
@@ -1021,7 +1029,10 @@ for slug in GALLERY_SLUGS:
         need("pa-ag-check" not in doc and "Private preview" not in doc and "pa-proto" not in doc, "L14 %s carries private-preview material" % f)
         need(all(m == "hello@plotnua.ie" for m in re.findall(r"mailto:([^?\"]+)", doc)) and
              not re.search(r"[A-Za-z0-9._%+-]+@(?!plotnua\.ie)[A-Za-z0-9-]+\.[A-Za-z]", vis), "L14 %s exposes an address other than hello@plotnua.ie" % f)
-        need("%" not in vis, "L14 %s quotes a percentage" % f)
+        rate_text = vis
+        if f in KLARNA_ARTIST_PAGES:
+            rate_text = visible_text(doc.replace(KLARNA_APR_DISCLOSURE, "", 1))
+        need("%" not in rate_text, "L14 %s quotes a percentage" % f)
         for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', main):
             need(src.startswith("img/") and (base + src) in ARTIST_FILES, "L14 %s shows an image outside its own gallery folder: %s" % (f, src))
         # (A gallery opens with at least one artwork, enforced by the publication safeguards; afterwards the artist may
