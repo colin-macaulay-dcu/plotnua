@@ -660,7 +660,7 @@ if vg:
     # search title changed by the founder for the three-gallery Phase A (24 Nov 2026), and again in the SEO and analytics
     # package (founder approval 26 Nov 2026, section 2.4), and once more (founder approval 1 Dec 2026: "Abstract" removed so the
     # page no longer competes with the abstract guide; wording from the gallery's own line); the address is unchanged
-    need("<title>Contemporary Irish Art: Expressive &amp; Experimental | PlotArt</title>" in vg and vg.count("Contemporary Irish Art: Expressive &amp; Experimental | PlotArt") == 3,
+    need("<title>Irish Contemporary Art | PlotArt Gallery</title>" in vg and vg.count("Irish Contemporary Art | PlotArt Gallery") == 3,
          "L11 the Contemporary Art gallery's search title (title, og:title, twitter:title) is not the approved one")
 smp = os.path.join(SITE, "sitemap.xml")
 if os.path.exists(smp):
@@ -854,11 +854,14 @@ for _d, _, _fs in os.walk(PA):
 _GX_WORDS = {"contemporary": ("Contemporary", "Abstraction, expression and experimentation.", None),   # no introduction (founder, 26 Nov 2026)
              "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.", None),
              "being": ("Being", "Life, identity, emotion and existence.", None)}
+_GX_TAGLINES = {"contemporary": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation."}
 _GX_LINKS = {"contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
              "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
              "being": ("../figurative-art-ireland/", "Browse figurative art")}
 need({k: (g["title"], g["text"], g["intro"]) for k, g in GX.GALLERY.items()} == _GX_WORDS,
      "L21 the gallery names and taglines must be exactly the founder's approved wording, with no introductions (1 Dec 2026)")
+need({k: g["tagline"] for k, g in GX.GALLERY.items() if "tagline" in g} == _GX_TAGLINES,
+     "L21 gallery-specific taglines must match the approved copy")
 need(GX.COLLECTION_LINKS == _GX_LINKS,
      "L21 the gallery collection links must be exactly the three approved destinations and labels")
 # each gallery page opens with the same compact heading block: heading with its full stop, tagline, then its one approved
@@ -870,7 +873,7 @@ for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces
     _href, _label = _GX_LINKS[_key]
     _browse = '<p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (html.escape(_href, quote=True), html.escape(_label, quote=True))
     _blk = ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>\n  %s</div>'
-            % (_hid, _w[0], html.escape(_w[1], quote=True), _browse))
+            % (_hid, _w[0], html.escape(_GX_TAGLINES.get(_key, _w[1]), quote=True), _browse))
     need(_s.count('class="pa-gt-intro"') == 1 and _browse in _s and "Exploring artistic expression" not in _s,
          "L21 %s must carry only its approved browse link, with no curatorial introduction" % _rel)
     need(_s.count('class="pa-gt"') == 1 and _blk in _s and _s.count("<h1") == 1,
