@@ -10,7 +10,8 @@ Checks the page and the founder's limits (Stage 2 refinements A-E; Phase 1 and P
   S1  one <title>, meta description, canonical, Open Graph / Twitter image; robots noindex, follow
       (release candidate) or index, follow (--launch)
   S2  JSON-LD parses; no Product, Offer, price, Event, LocalBusiness, FAQPage, Review or rating data
-  S3  exactly one H1, and it carries the hero question
+  S3  exactly one H1, and it is the hosting question (search focus, 6 Dec 2026); the search title; the
+      Discovery's hero question and editorial name stay in the hero
   S4  every local href/src/srcset on the page resolves to a file
   S5  the hero is the shared pn-compare component: 100% (BEFORE) start, both approved images, keyboard range
       with label and description, compact mobile title (aria-hidden), the mobile instruction
@@ -22,6 +23,8 @@ Checks the page and the founder's limits (Stage 2 refinements A-E; Phase 1 and P
   S9  the cautions the founder required are present verbatim
   S10 no real supper club is named before its permission is recorded
   S11 the three models, the homeowner-chef partnership (model 2) first and primary
+  S12 the short answer and first-steps checklist sit first in <main>, before the comparison's follow-up,
+      and link to the three models, the room, the roles and "Before the first ticket"
 Prints "DISC-032 PAGE · OK" only when every check passes.
 """
 import html, json, os, re, sys
@@ -31,6 +34,9 @@ PAGE = "discovery-supper-club-at-home.html"
 URL = "https://plotnua.ie/" + PAGE
 LAUNCH = "--launch" in sys.argv
 QUESTION = "What if your home could become someone else’s favourite restaurant?"
+H1 = "How to host a supper club at home in Ireland"
+TITLE = "How to Host a Supper Club at Home in Ireland | PlotNua"
+NAME = "The Supper Club at Home"
 PROHIBITED = ("exempt from", "no permission needed", "doesn’t need planning", "does not need planning",
               "our partner", "plotnua partner", "verified partner", "official partner", "you could earn",
               "earn up to", "guaranteed", "matching service", "we match", "we’ll introduce", "we will introduce",
@@ -84,7 +90,11 @@ def check(s, sitemap, library, index, others):
     # S3
     h1 = re.findall(r"<h1[\s>].*?</h1>", s, re.S)
     need(len(h1) == 1, "S3 exactly one H1")
-    need(h1 and QUESTION in visible(h1[0]), "S3 the H1 carries the hero question")
+    need(h1 and visible(h1[0]).strip().startswith(H1), "S3 the H1 is the hosting question")
+    need(h1 and NAME in visible(h1[0]), "S3 the H1 keeps the editorial name")
+    need("<title>%s</title>" % TITLE in s, "S3 the search title")
+    hero = re.search(r'<div class="d-hero-copy[^"]*" id="dHeroCopy">.*?</header>', s, re.S)
+    need(hero and QUESTION in visible(hero.group(0)), "S3 the Discovery question is no longer in the hero")
     # S4
     refs = set(re.findall(r'(?:href|src)="([^"#?]+)', s)) | {
         u.strip().split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', s) for u in ss.split(",")}
@@ -105,7 +115,9 @@ def check(s, sitemap, library, index, others):
         need(m and ('id="%s"' % m.group(1)) in f, "S5 the range description target is missing")
         need("Slide to discover what’s possible." in visible(f), "S5 the mobile instruction")
     need('<div class="sc-mob-title" aria-hidden="true">' in s, "S5 the compact mobile title (aria-hidden)")
-    need('href="assets/identity/pn-compare.css"' in s and 'src="assets/identity/pn-compare.js"' in s, "S5 component not linked")
+    # the shared component's URLs carry a cache-busting version since the 4 Dec 2026 release
+    need(re.search(r'href="assets/identity/pn-compare\.css(\?v=[\d.]+)?"', s) and
+         re.search(r'src="assets/identity/pn-compare\.js(\?v=[\d.]+)?"', s), "S5 component not linked")
     # S6
     v = visible(s)
     need(v.count("AI-generated illustration") >= 1, "S6 no AI-generated illustration label")
@@ -120,7 +132,9 @@ def check(s, sitemap, library, index, others):
     # S8
     need("<form" not in s.lower(), "S8 a form")
     need(len(re.findall(r"<input\b", s)) == 2, "S8 inputs other than the search field and the comparison range")
-    body = s[:s.find("<footer")]          # the shared footer's contact address is site-wide, not this page's
+    # the page body, from <body> to the shared footer (whose contact address is site-wide), scripts
+    # excluded: the site-wide analytics script names the mailto: protocol to classify clicks
+    body = re.sub(r"<script.*?</script>", " ", s[s.find("<body"):s.find("<footer")], flags=re.S)
     need("mailto:" not in body and "tel:" not in body, "S8 a contact or booking mechanism in the page body")
     need(not re.search(r"[€£]\s?\d|\d\s?(euro|EUR)\b", v), "S8 a euro or sterling figure appears")
     low = v.lower()
@@ -139,6 +153,19 @@ def check(s, sitemap, library, index, others):
         need(('id="%s"' % i) in s, "S11 model card " + i)
     need(s.find('id="scWay2"') < s.find('id="scWay1"') and 'is-primary pd-s-7" aria-labelledby="scWay2"' in s,
          "S11 model 2 (the homeowner-chef partnership) is not first and primary")
+    # S12
+    ans = re.search(r'<section class="pd-section" id="short-answer".*?</section>', s, re.S)
+    need(ans, "S12 no short-answer section")
+    if ans:
+        a = ans.group(0)
+        need(s.find('id="short-answer"') < s.find('aria-labelledby="scOpenH"') and
+             s.find('<main id="pn-main">') < s.find('id="short-answer"'), "S12 the short answer is not first in <main>")
+        need(len(re.findall(r"<li>", re.search(r"<ol class=\"sc-steps\">.*?</ol>", a, re.S).group(0)
+                            if re.search(r"<ol class=\"sc-steps\">.*?</ol>", a, re.S) else "")) >= 5,
+             "S12 the first-steps checklist")
+        for t in ("#three-ways", "#room-work", "#who-brings-what", "#before-the-first-ticket"):
+            need('href="%s"' % t in a, "S12 the short answer does not link to " + t)
+        need("not legal, tax or insurance advice" in visible(a), "S12 the advice qualification")
     return P
 
 
@@ -183,6 +210,12 @@ def prove():
         ("a named supper club", lambda a: (a[0].replace("</main>", "<p>Landlover</p></main>"),) + a[1:]),
         ("licensing caution removed", lambda a: (a[0].replace("doesn&rsquo;t settle every licensing question", "settles it"),) + a[1:]),
         ("Model 2 caution removed", lambda a: (a[0].replace("We haven&rsquo;t yet found a verified example", "We found an example"),) + a[1:]),
+        ("H1 reverted to the hero question", lambda a: (a[0].replace("<h1>How to host a supper club at home in Ireland", "<h1>What if your home could become someone else&rsquo;s favourite restaurant?"),) + a[1:]),
+        ("hero question removed", lambda a: (a[0].replace('<p class="intro">What if your home could become someone else&rsquo;s favourite restaurant? ', '<p class="intro">'),) + a[1:]),
+        ("search title reverted", lambda a: (a[0].replace("<title>How to Host a Supper Club at Home in Ireland | PlotNua</title>", "<title>Home Supper Clubs | PlotNua</title>"),) + a[1:]),
+        ("short answer removed", lambda a: (a[0].replace('id="short-answer"', 'id="x-answer"'),) + a[1:]),
+        ("checklist link to the practical guide removed", lambda a: (a[0].replace('(<a href="#before-the-first-ticket">what to confirm first</a>)', ''),) + a[1:]),
+        ("a body mailto outside scripts", lambda a: (a[0].replace('<main id="pn-main">', '<main id="pn-main"><a href="mailto:x@y.ie">Email</a>'),) + a[1:]),
         ("second H1", lambda a: (a[0].replace("</main>", "<h1>x</h1></main>"),) + a[1:]),
         ("Event structured data", lambda a: (a[0].replace('"@type": "WebPage"', '"@type": "Event"'),) + a[1:]),
         ("40% start", lambda a: (a[0].replace('data-start="100"', 'data-start="40"'),) + a[1:]),
@@ -211,4 +244,4 @@ if __name__ == "__main__":
         for p in problems:
             print("  " + p)
         sys.exit(1)
-    print("DISC-032 PAGE · OK (S1-S11) · %s" % ("launched: listed and indexable" if LAUNCH else "release candidate: noindex, unlisted, unlinked"))
+    print("DISC-032 PAGE · OK (S1-S12) · %s" % ("launched: listed and indexable" if LAUNCH else "release candidate: noindex, unlisted, unlinked"))
