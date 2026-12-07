@@ -715,7 +715,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
         E(a["display_name"]),
         ('<a href="%s.html" rel="prev"><span aria-hidden="true">←</span> %s</a>' % (E(prev_w["slug"]), E(prev_w["title"]))) if prev_w else "<span></span>",
         ('<a href="%s.html" rel="next">%s <span aria-hidden="true">→</span></a>' % (E(next_w["slug"]), E(next_w["title"]))) if next_w else "<span></span>")
-    return """
+    body = """
 <section class="pa-aw"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><a href="index.html">%s</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
   <div class="pa-aw-in">
@@ -740,6 +740,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
        E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
        ('<p class="pa-aw-desc">%s</p>' % E(w["description"])) if w.get("description") else "",
        ai, MORE_LINKS + (("\n      " + related_line(pkg, w)) if related_line(pkg, w) else ""), nav, more_by(pkg, w))
+    return re.sub(r"(?m)^[ \t]+$", "", body)
 
 
 # ---- The Virtual Gallery collection: Direction C2 "The Curated Collection" (founder approval 5 Nov 2026) ----

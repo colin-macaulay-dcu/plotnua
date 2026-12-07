@@ -120,6 +120,7 @@ ABSTRACT_WORKS = frozenset({
     "w88bqkks83j",  # Kevin Sharkey: Twilight (alt: "Abstract painting: a sweeping red and yellow form ...")
     "wdna120x100",  # Kevin Sharkey: DNA (artist-supplied abstract painting)
     "wcreation120x150",  # Kevin Sharkey: Creation (artist-supplied abstract painting)
+    "wturquoisedream",  # Kevin Sharkey: Turquoise Dream (artist-supplied abstract painting)
 })
 
 

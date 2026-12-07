@@ -331,6 +331,62 @@
    "title": "Creation",
    "w_cm": 150,
    "year": null
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": null,
+   "description": null,
+   "h_cm": 120,
+   "id": "wturquoisedream",
+   "images": [
+    {
+     "alt": "Wide framed abstract painting with a turquoise ground and a sweeping central form in white, pink, blue, green and black",
+     "aspect": 1.85172,
+     "derivatives": [
+      {
+       "file": "turquoise-dream-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        324
+       ]
+      },
+      {
+       "file": "turquoise-dream-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        648
+       ]
+      },
+      {
+       "file": "turquoise-dream-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1080
+       ]
+      }
+     ],
+     "photo_credit": "Sharkey Gallery",
+     "pixels": [
+      2048,
+      1106
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "TBC",
+   "price_eur": null,
+   "price_on_request": true,
+   "slug": "turquoise-dream",
+   "title": "Turquoise Dream",
+   "w_cm": 150,
+   "year": null
   }
  ]
 }

@@ -38531,6 +38531,99 @@
       "source_sha256": "e04c1c1284eeee8b6f8427959104c7b6751be861c29504fdcfa2194161dbc089",
       "subject": "artwork",
       "work_slug": "creation"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/turquoise-dream-1-600.webp",
+      "bytes": 28924,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        600,
+        324
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f54666d1223bc81c7fad4827f12c88f9b8b169907868a0b7d20d2308c10fa961",
+      "source_sha256": "94fc1621bb86d3ffd20e6637a69b29a2ea2925e7b8d0c6c65b47d52b70ac0fb5",
+      "subject": "artwork",
+      "work_slug": "turquoise-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/turquoise-dream-1-1200.webp",
+      "bytes": 84174,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1200,
+        648
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c8af02ff70d3142f2b8edd2ad542110b2878261a8337b97e09a4b18a076308bd",
+      "source_sha256": "94fc1621bb86d3ffd20e6637a69b29a2ea2925e7b8d0c6c65b47d52b70ac0fb5",
+      "subject": "artwork",
+      "work_slug": "turquoise-dream"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/turquoise-dream-1-2000.webp",
+      "bytes": 165506,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        2000,
+        1080
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf87e1344d40a71cf6a62573cff6d2ecc8d47ecbae17a46c1025a3c0882d77b9",
+      "source_sha256": "94fc1621bb86d3ffd20e6637a69b29a2ea2925e7b8d0c6c65b47d52b70ac0fb5",
+      "subject": "artwork",
+      "work_slug": "turquoise-dream"
     }
   ],
   "legacy_undeclared": [
