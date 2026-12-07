@@ -308,24 +308,39 @@ check('S4 a stalled job that is not live is sent again (same approved version) a
   s2a === 'ready' && s2b === 'ready' && s2c.status === 'failed' && /Stalled: no result/.test(s2c.detail), JSON.stringify([s2a, s2b, s2c]));
 x = await pipe('POST', `/api/pipeline/reconcile/${S3.q}`, { live: true });
 check('S5 a job still within its run cannot be reconciled', x.s === 409 && (await q1('SELECT status FROM publish_queue WHERE id=?', S3.q)).status === 'exporting');
+// a release that was marked failed only because its exact commit was superseded after the artist pages went live
+const SL = await artistWithFailedV1(75, 'Sam Live');
+await db.prepare("UPDATE publish_queue SET detail='not released (gate, main moved, live check or permission): exact release superseded' WHERE id=?").bind(SL.q).run();
+const SN = await artistWithFailedV1(76, 'Sian Not Live');
+await db.prepare("UPDATE publish_queue SET detail='not released (gate, main moved, live check or permission): exact release superseded' WHERE id=?").bind(SN.q).run();
+rc = await pipe('GET', '/api/pipeline/recovery');
+check('S6 recovery lists only release/live-check failures for an exact public comparison',
+  rc.j.failed_live_check.some(q => q.id === SL.q) && rc.j.failed_live_check.some(q => q.id === SN.q)
+  && !rc.j.failed_live_check.some(q => q.id === S2.q), JSON.stringify(rc.j.failed_live_check));
+x = await pipe('POST', `/api/pipeline/reconcile/${SL.q}`, { live: true, detail: 'public gallery sam-live v1 verified exactly' });
+check('S7 an exact live gallery corrects the false failure to published without a founder retry',
+  x.s === 200 && (await q1('SELECT status FROM publish_queue WHERE id=?', SL.q)).status === 'published');
+x = await pipe('POST', `/api/pipeline/reconcile/${SN.q}`, { live: false });
+check('S8 a failed release that is not proven live stays failed',
+  x.s === 409 && (await q1('SELECT status FROM publish_queue WHERE id=?', SN.q)).status === 'failed');
 // a refused automatic update (Naomi Taitz Duffy v7): sent once more after the boundary fix, never twice
 const NR = await instantAfterFail(74, 'Nell Refused');
 await db.batch([db.prepare("UPDATE publish_queue SET status='published' WHERE id=?").bind(NR.q),
   db.prepare("UPDATE publish_queue SET detail='content-only boundary refused: plotart/artists/x/y.html: artwork details changed; only availability, removal or order are instant' WHERE id=?").bind(NR.q2)]);
 rc = await pipe('GET', '/api/pipeline/recovery');
-check('S6 recovery lists an automatic update refused by the old instant check, only while it is the artist’s newest version',
+check('S9 recovery lists an automatic update refused by the old instant check, only while it is the artist’s newest version',
   rc.j.refused_instant.some(q => q.id === NR.q2) && !rc.j.refused_instant.some(q => q.id === NK.q2), JSON.stringify(rc.j.refused_instant));
 x = await pipe('POST', `/api/pipeline/requeue/${NR.q2}`, {});
 const nrRow = await q1('SELECT status, kind FROM publish_queue WHERE id=?', NR.q2);
-check('S7 it is sent once more unchanged (same job, still instant: the corrected instant-only boundary decides)', x.s === 200 && nrRow.status === 'ready' && nrRow.kind === 'instant', JSON.stringify([x.j, nrRow]));
+check('S10 it is sent once more unchanged (same job, still instant: the corrected instant-only boundary decides)', x.s === 200 && nrRow.status === 'ready' && nrRow.kind === 'instant', JSON.stringify([x.j, nrRow]));
 await pipe('POST', `/api/pipeline/export/${NR.q2}`);
 await pipe('POST', `/api/pipeline/result/${NR.q2}`, { status: 'failed', detail: 'content-only boundary refused: plotart/artists/x/gallery.json: y: title changed (needs review) artwork details changed' });
 x = await pipe('POST', `/api/pipeline/requeue/${NR.q2}`, {});
 rc = await pipe('GET', '/api/pipeline/recovery');
-check('S8 never twice: a second refusal stays failed for the founder, and it is no longer listed', x.s === 409 && !rc.j.refused_instant.some(q => q.id === NR.q2)
+check('S11 never twice: a second refusal stays failed for the founder, and it is no longer listed', x.s === 409 && !rc.j.refused_instant.some(q => q.id === NR.q2)
   && (await q1('SELECT status FROM publish_queue WHERE id=?', NR.q2)).status === 'failed', JSON.stringify(x.j));
 x = await pipe('POST', `/api/pipeline/requeue/${FF.q}`, {});
-check('S9 a founder-reviewed job is never re-sent this way', x.s === 409);
+check('S12 a founder-reviewed job is never re-sent this way', x.s === 409);
 fresh();
 
 console.log('— normal publishing and other artists');
