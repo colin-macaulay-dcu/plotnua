@@ -76,6 +76,7 @@ jobs:
       # change that caused it, instead of leaving the next routine Studio publication to discover it for the founder.
       - name: PlotArt verified build matches its manifest
         run: |
+          python3 atlas-tools/prove-plotart-repin-check.py
           python3 atlas-tools/release/plotart-repin-manifest.py . --check
           python3 atlas-tools/prove-plotart-launch.py . \
             --switches atlas-tools/release/plotart-launch-switches.json \
