@@ -335,15 +335,17 @@ export async function withdrawProcessingConsent(env, artist) {
   await run(env, `INSERT INTO payment_pilot_events (id, artist_id, kind, account_email, display_name, at) VALUES (?,?, 'processing_consent_withdrawn', ?,?,?)`, rid('pe'), artist.id, artist.email, artist.display_name, now());
   return { membership: await membership(env, artist.id), cancelled: open.map(o => o.reference) };
 }
-/* Fee Model B (founder decision, 17 Nov 2026): orders with no PlotArt commission — including every Founding Enquiry —
-   stay on direct payment. They are not taken through the managed checkout in this implementation. */
-function requireCommissionBearing(commissionBp) {
-  if (!(commissionBp > 0)) throw new Bad('Orders with no PlotArt commission (including every Founding Enquiry) stay on direct payment between the artist and the buyer; they are not taken through the payment pilot.', 409);
-}
-function requireProcessingConsent(mem, commissionBp) {
-  requireCommissionBearing(commissionBp);
-  if (commissionBp === 0 && !mem.processing_consent)
-    throw new Bad('PlotArt takes no commission on this order, so Stripe’s processing fees would be the artist’s only deduction. That needs the artist’s separate consent (Payment pilot page); otherwise the artist sells directly, with no deduction.', 409);
+// Zero-commission managed checkout is limited to the two works in the live PIGSY Klarna pilot.
+function requireProcessingConsent(env, mem, order) {
+  if (order.commission_bp > 0) return;
+  const approvedArtwork = order.artwork_id === 'w1s1ro4dw5a' || order.artwork_id === 'w8kmsg8kcef';
+  const approvedAccount = env.CHECKOUT_KLARNA_LIVE_ACCOUNT && mem.account?.id === env.CHECKOUT_KLARNA_LIVE_ACCOUNT;
+  if (order.commission_bp !== 0 || !approvedArtwork || !approvedAccount || !S.stripeMode(env).live) {
+    throw new Bad('Orders with no PlotArt commission (including every Founding Enquiry) stay on direct payment between the artist and the buyer; they are not taken through the payment pilot.', 409);
+  }
+  if (!mem.processing_consent) {
+    throw new Bad('The artist must confirm that they will cover the processing fee in the Payment Pilot before this quote can proceed.', 409);
+  }
 }
 
 export async function leave(env, artist) {
@@ -810,7 +812,7 @@ export async function approveQuote(env, artist, id, b) {
   if (missing.length) throw new Bad(`Please confirm: ${missing.join(', ').replace(/_/g, ' ')}`, 400);
   const memA = await membership(env, artist.id);
   if (!memA.opted_in) throw new Bad('You are no longer in the payment pilot', 409);
-  requireProcessingConsent(memA, o.commission_bp);
+  requireProcessingConsent(env, memA, o);
   await workAvailable(env, artist.id, o.artwork_id);
   const prof = await sellerProfile(env, artist.id), probs = sellerProblems(env, prof);
   if (prof && prof.trader_status !== 'trader') throw new Bad(`${TRADER_QUESTION.unavailable} This quote cannot be approved for managed checkout; you can still sell this work directly.`, 409);
@@ -858,7 +860,7 @@ export async function issueQuote(env, founder, id, b = {}) {
   const mem = await membership(env, o.artist_id);
   if (!mem.opted_in) throw new Bad('The artist is no longer in the payment pilot', 409);
   if (!mem.ready) throw new Bad('The artist’s Stripe account is not ready to take payments (onboarding incomplete)', 409);
-  requireProcessingConsent(mem, o.commission_bp);
+  requireProcessingConsent(env, mem, o);
   const add = await currentTerms(env, 'artist_payment_addendum'), bt = await currentTerms(env, 'buyer_purchase_terms');
   if (!bt) throw new Bad('The buyer purchase terms have not been issued yet', 409);
   if (!add || add.doc_id !== mem.addendum) throw new Bad('The artist’s accepted addendum is not the current one: ask them to review the current text', 409);
@@ -963,7 +965,7 @@ export async function startCheckout(env, token, b) {
   if (o.livemode !== (S.stripeMode(env).live ? 1 : 0)) throw new Bad('This quote was prepared in the other Stripe mode and cannot be paid here. Please contact hello@plotnua.ie.', 409);
   const add = await currentTerms(env, 'artist_payment_addendum');
   if (!mem.opted_in || !add || add.doc_id !== o.addendum_doc_id) throw new Bad('The seller cannot take payments at the moment. Please contact hello@plotnua.ie.', 409);
-  if (!(o.commission_bp > 0)) throw new Bad('The seller cannot take payments through PlotArt for this order. Please contact hello@plotnua.ie.', 409);
+  requireProcessingConsent(env, mem, o);
   await workAvailable(env, o.artist_id, o.artwork_id).catch(() => { throw new Bad('Sorry, this artwork is no longer available.', 409); });
   if (!(await linkedCheck(env, o)).ok) throw new Bad('This purchase cannot be completed through the pilot. Please contact hello@plotnua.ie.', 409);
   await AML.recheck(env, 'online_quote', o.id);   // before money moves: concurrent or split purchases, fail closed
