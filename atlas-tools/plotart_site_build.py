@@ -41,16 +41,14 @@ TRACKERS = re.compile(r"googletagmanager\.com|google-analytics\.com|consent\.coo
 # In pages, any gtag/fbq call is refused too; scripts may keep their guarded event calls (they run only when gtag exists
 # and the visitor gave statistics consent, so on plotart.ie, with no gtag, they never fire).
 PAGE_TRACKERS = re.compile(r"\bgtag\(|\bfbq\(|dataLayer", re.I)
-LEGACY_FAVICON = '<link rel="icon" href="/assets/brand/plotart-favicon-32.png" type="image/png" sizes="32x32">'
-PLOTART_FAVICON = '<link rel="icon" href="/assets/brand/plotart-favicon-96.png" type="image/png" sizes="96x96">'
-NOT_FOUND = f"""<!DOCTYPE html>
+NOT_FOUND = """<!DOCTYPE html>
 <html lang="en-IE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | PlotArt</title>
 <meta name="robots" content="noindex, follow">
-{PLOTART_FAVICON}
+<link rel="icon" href="/assets/brand/plotart-favicon-32.png" type="image/png" sizes="32x32">
 <link rel="stylesheet" href="/assets/plotart.css">
 </head>
 <body>
@@ -125,8 +123,6 @@ class Site:
             self.extra.add(m.group(1))
             return NEW + "/" + m.group(1)
         text = OG_OLD.sub(og, text)
-        if ext == ".html":
-            text = text.replace(LEGACY_FAVICON, PLOTART_FAVICON)
         if ext in (".html", ".svg"):
             text = ATTR.sub(lambda m: m["pre"] + m["q"] + self.resolve(src_rel, m["url"]) + m["q"], text)
             text = SRCSET.sub(lambda m: m["pre"] + m["q"] + ", ".join(
@@ -235,8 +231,7 @@ def build(root, out, mode):
     # plotart.ie's own "not found" page: PlotArt's stylesheet only, no third-party script, font or tracker
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
         f.write(NOT_FOUND)
-    site.extra.update({"assets/brand/plotart-favicon-32.png", "assets/brand/plotart-favicon-96.png",
-                       "assets/brand/plotart-logo-stacked.svg"})
+    site.extra.update({"assets/brand/plotart-favicon-32.png", "assets/brand/plotart-logo-stacked.svg"})
     if analytics == "consent":
         os.makedirs(os.path.join(out, "assets", "consent"), exist_ok=True)
         for n in CONSENT_FILES:
