@@ -760,11 +760,11 @@ _tiles = re.findall(r'<li class="pa-gxp[^"]*" data-pa-gallery="([a-z_]+)">(.*?)<
 need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery panels, in order")
 _stmt = ('<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n'
          '  <p class="pa-gx-line">%s</p>\n'
-         '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse all artworks <span aria-hidden="true">→</span></a></p>\n'
+         '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>\n'
          '  <ul class="pa-gx-panels') % html.escape(GX.STATEMENT_LINE, quote=True)
 need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland." and home.count("<h1") == 1
      and GX.STATEMENT_TEXT not in home and "Original work by artists in Ireland" not in home,
-     "L21 the homepage must open with its heading, approved line and one direct All Artworks link above the galleries")
+     "L21 the homepage must open with its heading, approved line and one direct Irish art for sale link above the galleries")
 for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
     need(("<h2>%s.</h2>" % _g["title"]) in _t and ("<p>%s</p>" % html.escape(_g["text"], quote=True)) in _t,
@@ -1276,8 +1276,8 @@ if os.path.exists(_gp):
 # L22 · the homepage availability line (Commercial Conversion Sprint 1, founder approval 26 Nov 2026). Recomputed here
 # INDEPENDENTLY of plotart_search_content: straight from every published gallery.json, without its helpers. Exactly one
 # generated region, directly under the one heading; the three figures must match; the wording may not claim more than
-# the data holds ("Irish", "for sale online", "buy online"); the link goes to the available-artworks page only; and with
-# nothing available there is no line at all.
+# the data holds ("Irish", "for sale online", "buy online"); the two links go only to All Artworks and the approved
+# under-€500 guide; and with nothing available there is no line at all.
 if os.path.exists(os.path.join(PA, "index.html")):
     _h = home
     _b, _e = "<!-- pa-guide-collection:begin -->", "<!-- pa-guide-collection:end -->"
@@ -1307,8 +1307,13 @@ if os.path.exists(os.path.join(PA, "index.html")):
                 _want += ", from €" + "{:,}".format(_low)
             need(_vt.startswith(_want + " · Browse available artworks"), "L22 the availability line must read '%s · Browse available artworks →', found '%s'" % (_want, _vt))
             _links = re.findall(r'<a\b[^>]*href="([^"]+)"', _reg)
-            need(_links == ["artworks/"] and os.path.exists(os.path.join(PA, "artworks", "index.html")),
-                 "L22 the availability line must link to the available-artworks page only, found %s" % _links)
+            need(_links == ["artworks/", "original-art-under-500/"]
+                 and os.path.exists(os.path.join(PA, "artworks", "index.html"))
+                 and os.path.exists(os.path.join(PA, "original-art-under-500", "index.html"))
+                 and _reg.count('data-pa-track="home_browse_artworks"') == 1
+                 and _reg.count('data-pa-track="home_browse_under_500"') == 1
+                 and "Browse original art under €500" in _vt,
+                 "L22 the availability line must link once to All Artworks and once to the under-€500 guide, found %s" % _links)
 
 # L23 · the approved consent and analytics block (SEO and analytics package, founder approval 26 Nov 2026, section 1.2).
 _L23_REDIRECTS = set(GX.LEGACY) | REDIRECT_FILES   # retired artist addresses (L25), 30 Nov 2026
