@@ -169,6 +169,28 @@ re-pinned.
   selected canonical.
 - **Search data:** Search Console history is limited to 30 days, and Irish search results were not observable.
 
+## Live verification (batch 1)
+
+**Live and verified: 7 December 2026, 13:37:35 UTC** (release check). Independent public check: 13:38:13 UTC.
+
+- **Released commit:** `bf9bbecb47ee7d8fa1c53d95ff530c1b1e48e3bc`, "Release to production" run 47825608651 (founder-approved in `website-production`).
+- **Host:** the `plotnua-site` Worker deployed it in run 47829855233. No second approval was needed: the deploy authority found the range approved. `plotnua-live-commit.py` reads LIVE = `bf9bbec`.
+- **Cloudflare purge:** 4 URLs purged at 13:37:29 UTC (the three pages below and The Resourceful Garden).
+- **Byte-for-byte live check (H5):** passed on all four pages; site health 56 checks, 0 failed.
+- **Earlier attempts:** runs 47706855231 (6 Dec) and 47714163602 (6 Dec) were rolled back because the Worker deploy was never made, not because of the content. Candidate `6bce327` (7 Dec) was superseded by this rebuild.
+
+Public check at 13:38:13 UTC (HTTP 200, live bytes identical to the commit, single H1, canonical as below, robots `index, follow`, no `X-Robots-Tag` header):
+
+| Page | Title | H1 | Short answer |
+|---|---|---|---|
+| `/discovery-underground-swimming-pool.html` | Can You Build an Underground Pool in Ireland? \| PlotNua | Can you build an underground swimming pool in Ireland? The Underground Swimming Pool | Present |
+| `/discovery-the-borrowed-garden.html` | Where to Grow Vegetables Without a Garden in Ireland \| PlotNua | Where can you grow vegetables if you don't have a garden? The Borrowed Garden | Present |
+| `/discovery-hidden-cars.html` | Car Stackers & Driveway Car Lifts in Ireland \| PlotNua | How can you fit two cars in a small driveway? Hidden Cars | Present |
+
+**The Resourceful Garden** (`/discovery-the-resourceful-garden.html`): the contextual link "where to grow vegetables without a garden" to The Borrowed Garden is live.
+
+Next (unchanged): Search Console URL inspection for the three pages, then the baseline comparison below once a comparable 28-day period exists.
+
 ## Post-release measurement (after approved merge and deployment)
 
 1. **Check each live page:** confirm the title, the single H1, the canonical and the robots directives (meta tag and
