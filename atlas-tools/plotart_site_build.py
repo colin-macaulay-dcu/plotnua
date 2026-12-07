@@ -199,8 +199,22 @@ def analytics_head(root):
     return plotart_shell.ANALYTICS_HEAD, ("" if setting == "off" else CONSENT_HEAD), setting
 
 
+def opening_image(site):
+    """The first published Contemporary work, also used on the homepage's Contemporary panel."""
+    source = os.path.join(site.root, "plotart", "gallery", "index.html")
+    if not os.path.isfile(source):
+        return None
+    with open(source, encoding="utf-8") as file:
+        document = file.read()
+    match = re.search(r'<a class="pa-op-art"[^>]*><img src="\.\./(artists/[a-z0-9-]+/img/[a-z0-9-]+\.webp)"', document)
+    if not match or not os.path.isfile(os.path.join(site.root, "plotart", match.group(1))):
+        return None
+    return NEW + "/" + match.group(1)
+
+
 def build(root, out, mode):
     site = Site(root)
+    preview_image = opening_image(site)
     head, replacement, analytics = analytics_head(site.root)
     stripped = 0
     src = os.path.join(site.root, "plotart")
@@ -227,6 +241,12 @@ def build(root, out, mode):
                 if ext == ".html" and head in text:
                     text = text.replace(head, replacement, 1)  # plotart.ie: nothing ("off") or its own consent head
                     stripped += 1
+                if preview_image and rel in ("plotart/index.html", "plotart/gallery/index.html"):
+                    page_url = NEW + ("/" if rel == "plotart/index.html" else "/gallery/")
+                    image_data = {"@context": "https://schema.org", "@type": "WebPage", "url": page_url,
+                                  "primaryImageOfPage": preview_image}
+                    markup = '<script type="application/ld+json">' + json.dumps(image_data) + '</script>\n'
+                    text = text.replace("</head>", markup + "</head>", 1)
                 with open(dest, "w", encoding="utf-8", newline="") as f:
                     f.write(site.rewrite_text(rel, text, ext))
             else:

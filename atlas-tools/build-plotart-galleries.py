@@ -53,7 +53,8 @@ FOUNDER_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt."
 GALLERY = {
     # Contemporary has no curatorial introduction (founder refinement 26 Nov 2026, Report 35): the heading and tagline only,
     # so the artwork begins closer to the tagline. Spaces and Being now do the same (founder refinement 1 Dec 2026).
-    "contemporary": {"title": "Contemporary", "text": "Abstraction, expression and experimentation.", "intro": None},
+    "contemporary": {"title": "Contemporary", "text": "Abstraction, expression and experimentation.",
+                     "tagline": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation.", "intro": None},
     "spaces": {"title": "Spaces", "text": "The spaces we inhabit, encounter and imagine.",
                "intro": None,
                "desc": "Spaces at PlotArt: original Irish art exploring the spaces we inhabit, encounter and imagine.",
@@ -115,7 +116,7 @@ def title_block(key, hid):
     href, label = COLLECTION_LINKS[key]
     browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(href), E(label))
     return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s%s</div>'
-            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g["text"]), intro, browse))
+            % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g.get("tagline", g["text"])), intro, browse))
 
 
 # The design standard (founder approval 29 Nov 2026): the homepage is the entrance to PlotArt, not another gallery. Each
