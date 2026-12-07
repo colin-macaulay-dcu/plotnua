@@ -473,31 +473,29 @@ def additional_links(slug):
     return out
 
 
-KLARNA_PIGSY_WORKS = {"w1s1ro4dw5a", "w8kmsg8kcef"}
-KLARNA_BADGE = '<span class="pa-klarna-badge">Klarna</span>'
-KLARNA_RISK = '<p class="pa-klarna-risk"><strong>Caution! There is a financial cost to borrowing money.</strong> Credit subject to status (0% APR). 18+. Republic of Ireland residents only. Missed payments may affect future access to Klarna. <a href="https://www.klarna.com/ie/terms-and-conditions/">Klarna terms apply</a>.</p>'
+PIGSY_KLARNA_WORKS = {
+    "w1s1ro4dw5a",
+    "w8kmsg8kcef",
+}
 
 
-def klarna_pilot_work(artist, work):
-    return (artist["slug"] == "pigsy" and work["id"] in KLARNA_PIGSY_WORKS
-            and work["availability"] == "available" and not work.get("price_on_request")
-            and 0 < (work.get("price_eur") or 0) <= 2100)
+def pigsy_klarna_note(artist, works):
+    if artist.get("slug") != "pigsy":
+        return ""
+    links = [
+        '<a href="%s.html">%s</a>' % (E(work["slug"]), E(work["title"]))
+        for work in works
+        if work["id"] in PIGSY_KLARNA_WORKS and work["availability"] == "available"
+    ]
+    if not links:
+        return ""
+    return '<p class="pa-aw-cta-note">Enquire about paying with Klarna for %s. We’ll confirm professional courier delivery and the total before payment. Klarna is subject to eligibility.</p>' % " and ".join(links)
 
 
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
     name = a["display_name"]
-    klarna_links = [] if preview else [
-        '<a href="%s.html">%s <span aria-hidden="true">→</span></a>' % (E(w["slug"]), E(w["title"]))
-        for w in works if klarna_pilot_work(a, w)
-    ]
-    klarna_banner = (
-        '<aside class="pa-klarna pa-klarna--feature" aria-label="Klarna Pay in 3">%s'
-        '<div><h3>Selected works with Klarna Pay in 3</h3><p class="pa-klarna-links">%s</p>%s'
-        '<a href="../../index.html#klarna">How Klarna works on PlotArt</a></div></aside>\n  '
-        % (KLARNA_BADGE, "".join(klarna_links), KLARNA_RISK)
-    ) if klarna_links else ""
     tiles = []
     # one or two works sit larger and centred (founder decision 1 Nov 2026): the size hint follows the layout
     sizes = {1: "(max-width:639px) 92vw, 720px", 2: "(max-width:639px) 92vw, 520px"}.get(len(works), "(max-width:639px) 92vw, (max-width:1023px) 46vw, 31vw")
@@ -517,6 +515,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
+    klarna_note = "" if preview else pigsy_klarna_note(a, works)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
@@ -550,7 +549,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        OPP.artist_line(pkg),
        commission_block(pkg, enquiry_endpoint),
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
-       klarna_banner,
+       (klarna_note + "\n  ") if klarna_note else "",
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
        E(artist_reference_name(a)), bio,
@@ -689,19 +688,11 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
                 E(pick(i, VIEW_SHOWN["full"])["file"]), E(pick(i, VIEW_SHOWN["thumb"])["file"]), E(display_alt(pkg, w, i))) for i in imgs[1:])
     credit = ' <span>Photo: %s</span>' % E(im["photo_credit"]) if im.get("photo_credit") else ""
     avail = w["availability"]
-    show_klarna = not preview and klarna_pilot_work(a, w)
-    klarna_notice = (
-        '<aside class="pa-klarna pa-klarna--artwork" aria-label="Klarna Pay in 3">%s'
-        '<p><strong>Pay in 3 with Klarna</strong></p>%s'
-        '<a href="../../index.html#klarna">How Klarna works on PlotArt</a></aside>'
-        % (KLARNA_BADGE, KLARNA_RISK)
-    ) if show_klarna else ""
     if avail in ("available", "reserved"):
         cta = ('<a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artwork_enquiry"%s>%s</a>'
                '<p class="pa-aw-cta-note">Buy directly from the artist: your enquiry is passed to %s through PlotArt, and you agree the price, delivery and payment together. Nothing is paid until you have both agreed.</p>%s') % (
             E(enquiry_href(pkg, w)), " data-pa-enquire" if enquiry_endpoint else "",
-            ("Enquire about paying with Klarna" if show_klarna else "Enquire to purchase")
-            if avail == "available" else "Ask to be told if it becomes available", E(a["display_name"]),
+            "Enquire to purchase" if avail == "available" else "Ask to be told if it becomes available", E(a["display_name"]),
             enquiry_form(pkg, w, enquiry_endpoint))
         if basket_origin and avail == "available":
             cta += basket_block(w, basket_origin)
@@ -725,7 +716,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
       <p class="pa-aw-artist"><a href="index.html">%s</a>%s</p>
       <h1>%s</h1>
       <p class="pa-aw-price is-%s">%s</p>
-      %s<div class="pa-aw-cta">%s</div>
+      <div class="pa-aw-cta">%s</div>
       <dl class="pa-aw-dl">%s</dl>
       %s
       %s
@@ -737,7 +728,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
 %s""" % (E(a["display_name"]), E(w["title"]), E(d["file"]), E(srcset(im, "img/")), d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)), views,
        E(a["display_name"]), E(w["title"]), credit,
        E(a["display_name"]), ' <span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
-       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
+       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), cta, dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
        ('<p class="pa-aw-desc">%s</p>' % E(w["description"])) if w.get("description") else "",
        ai, MORE_LINKS + (("\n      " + related_line(pkg, w)) if related_line(pkg, w) else ""), nav, more_by(pkg, w))
 
