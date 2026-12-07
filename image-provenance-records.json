@@ -38345,6 +38345,192 @@
       "source_sha256": "95bebe6c7f2c1ffd6b5480caf800d7cc181666d61b65c1c11090177b1d9c50a1",
       "subject": "artwork",
       "work_slug": "auroras-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/dna-1-600.webp",
+      "bytes": 76994,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        600,
+        594
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "07ef9bb71daf272c619c4389a17e5baeac03be56a9e1c3c6d1b4eb885c1d053e",
+      "source_sha256": "0f6aafcd46614041b1c7e5ff7cf316801f265ad2737ddb528c70ce358e624fd4",
+      "subject": "artwork",
+      "work_slug": "dna"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/dna-1-1200.webp",
+      "bytes": 367650,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1200,
+        1187
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5a6ca1c545f16db5f0ddd7b5851f15ecafbdbbf709bf005c816de293d44ada4d",
+      "source_sha256": "0f6aafcd46614041b1c7e5ff7cf316801f265ad2737ddb528c70ce358e624fd4",
+      "subject": "artwork",
+      "work_slug": "dna"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/dna-1-2000.webp",
+      "bytes": 787126,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        2000,
+        1979
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "136530ff6f1509bcfd8fa9d6d77ff27553a0ecd0de5af718b0fe649f88cf7172",
+      "source_sha256": "0f6aafcd46614041b1c7e5ff7cf316801f265ad2737ddb528c70ce358e624fd4",
+      "subject": "artwork",
+      "work_slug": "dna"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/creation-1-600.webp",
+      "bytes": 45910,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        594,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "492f9dce30d2dd9b971addda7a18b6bb9faeac90eca910148c24aae55ef74cd5",
+      "source_sha256": "e04c1c1284eeee8b6f8427959104c7b6751be861c29504fdcfa2194161dbc089",
+      "subject": "artwork",
+      "work_slug": "creation"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/creation-1-1200.webp",
+      "bytes": 289616,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1188,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "148968fefc97b698ef77c62637c818570c11070112469143dc35ae99a0e52f2b",
+      "source_sha256": "e04c1c1284eeee8b6f8427959104c7b6751be861c29504fdcfa2194161dbc089",
+      "subject": "artwork",
+      "work_slug": "creation"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kevin-sharkey",
+      "asset": "plotart/artists/kevin-sharkey/img/creation-1-2000.webp",
+      "bytes": 701122,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ac31knnmtg7",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Sharkey Gallery",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1980,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6d957223f6c52a8c11b55440e6fb4bef0d92279e64ffa5b2e9a5d6da3a2ede2d",
+      "source_sha256": "e04c1c1284eeee8b6f8427959104c7b6751be861c29504fdcfa2194161dbc089",
+      "subject": "artwork",
+      "work_slug": "creation"
     }
   ],
   "legacy_undeclared": [

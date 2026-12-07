@@ -27,10 +27,20 @@
    "dhash": "39b9363a39292925",
    "source_sha256": "5068eff8b9aea95bd906cb498a2da0aeeaee75a374e40b203a9d3e65e3e872f2",
    "stem": "happy-couple-1"
+  },
+  {
+   "dhash": "92d6a498f8baa484",
+   "source_sha256": "0f6aafcd46614041b1c7e5ff7cf316801f265ad2737ddb528c70ce358e624fd4",
+   "stem": "dna-1"
+  },
+  {
+   "dhash": "ecbca4a4ccc0e087",
+   "source_sha256": "e04c1c1284eeee8b6f8427959104c7b6751be861c29504fdcfa2194161dbc089",
+   "stem": "creation-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-03T13:04:09.198Z",
+  "approved_at": "2026-12-07T20:30:00Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-03T13:04:09.198Z",
   "licence_accepted_at": "2026-12-03T12:13:14.334Z",
@@ -38,7 +48,7 @@
   "permission_ref": "PA-PERM-ac31knnmtg7",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -208,6 +218,118 @@
    "slug": "happy-couple",
    "title": "Happy Couple",
    "w_cm": 100,
+   "year": null
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "not_for_sale",
+   "d_cm": null,
+   "description": null,
+   "h_cm": 120,
+   "id": "wdna120x100",
+   "images": [
+    {
+     "alt": "Abstract painting with a dark lattice of poured lines and vivid blue, red, pink, yellow and green colour on a white ground",
+     "aspect": 1.01086,
+     "derivatives": [
+      {
+       "file": "dna-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        594
+       ]
+      },
+      {
+       "file": "dna-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1187
+       ]
+      },
+      {
+       "file": "dna-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1979
+       ]
+      }
+     ],
+     "photo_credit": "Sharkey Gallery",
+     "pixels": [
+      2048,
+      2026
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "TBC",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "dna",
+   "title": "DNA",
+   "w_cm": 100,
+   "year": null
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "not_for_sale",
+   "d_cm": null,
+   "description": null,
+   "h_cm": 120,
+   "id": "wcreation120x150",
+   "images": [
+    {
+     "alt": "Abstract painting with flowing black, red, pink, orange and blue forms enclosed by pale poured lines on a white ground",
+     "aspect": 0.99023,
+     "derivatives": [
+      {
+       "file": "creation-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        594,
+        600
+       ]
+      },
+      {
+       "file": "creation-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1188,
+        1200
+       ]
+      },
+      {
+       "file": "creation-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1980,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": "Sharkey Gallery",
+     "pixels": [
+      2028,
+      2048
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "TBC",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "creation",
+   "title": "Creation",
+   "w_cm": 150,
    "year": null
   }
  ]
