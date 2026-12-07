@@ -118,6 +118,8 @@ ABSTRACT_WORKS = frozenset({
     "wdnw495vv27",  # Ciaran McCoy (PIGSY): One Two Three (iii) (alt: "Large portrait abstract painting with five red circular forms")
     "w63ypuwjmtn",  # Kevin Sharkey: Black Magic (alt: "Abstract painting: looping white poured lines ...")
     "w88bqkks83j",  # Kevin Sharkey: Twilight (alt: "Abstract painting: a sweeping red and yellow form ...")
+    "wdna120x100",  # Kevin Sharkey: DNA (artist-supplied abstract painting)
+    "wcreation120x150",  # Kevin Sharkey: Creation (artist-supplied abstract painting)
 })
 
 

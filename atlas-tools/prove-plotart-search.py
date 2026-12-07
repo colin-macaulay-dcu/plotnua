@@ -69,7 +69,7 @@ check("Kevin Sharkey has the approved specific search title and description",
           "Discover original abstract and figurative works by Irish artist Kevin Sharkey. See Black Magic, Twilight and Happy Couple, and enquire through PlotArt."))
 check("Kevin Sharkey's abstract works are included without misclassifying his figurative work",
       kevin is not None and {w["slug"]: C.is_abstract(w, kevin) for w in kevin["works"] if w["availability"] == "available"}
-      == {"black-magic": True, "twilight": True, "happy-couple": False})
+      == {"black-magic": True, "twilight": True, "happy-couple": False, "dna": True, "creation": True})
 check("Kevin Sharkey profile and abstract guide link to each other",
       kevin is not None
       and 'href="../../abstract-contemporary-art-ireland.html"' in (ROOT / "plotart/artists/kevin-sharkey/index.html").read_text()
