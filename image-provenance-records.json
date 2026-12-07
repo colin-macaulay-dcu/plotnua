@@ -37201,347 +37201,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/portrait-600.webp",
-      "bytes": 23806,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d6f9f7539ad9ae6b4d0d049f8e7bdae2802b83a9a3a2eee240f783a99ff5e7a4",
-      "source_sha256": "9f53e922bfbb71927f8072461280d737d6e0ea5c11ec9c07ae46c3d89bb67093",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-600.webp",
-      "bytes": 12022,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        380
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "54064c6c0d2680416e0f24fc9153b7501a5efa56249eef41bdfed0fa787d607c",
-      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-1200.webp",
-      "bytes": 41230,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        759
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "29b4190689b07b177a5cd102ad6683798b2a86e6d1f8807e458d7216e74b1261",
-      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-2000.webp",
-      "bytes": 98142,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1266
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "353c64cd52db05f78505ed64c72878626372488714cb9c5ca29c874a82d80621",
-      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-2-600.webp",
-      "bytes": 33898,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        412
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "291b1f004f8ff189dafecc892ea29d2ccb4da1751a4cfe5e581d92d3d08b8184",
-      "source_sha256": "ad90c899ae0992abd579859f86ebc4ef418bdd87d6e49360c56b99be51db0173",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-2-2000.webp",
-      "bytes": 369746,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1375
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "14e014bfcaa42fce86e0c75feac22236ffa32a4e50b2010ace7fc8d443b3d476",
-      "source_sha256": "ad90c899ae0992abd579859f86ebc4ef418bdd87d6e49360c56b99be51db0173",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-3-600.webp",
-      "bytes": 34474,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        407
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2e5b55ae46b27afc6a41b651ec07faacd683f8e036127d127167082b2ff6fb52",
-      "source_sha256": "20f9acf4ebdd3777a20e2fcac5b8bb58ba096f5bbbd5c9be4c5ccdb5f0cfe189",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-3-2000.webp",
-      "bytes": 303180,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1356
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0b75db3d4c0788724412010daa9e1e4c992a2292e7e166c067c9dee2ea4df196",
-      "source_sha256": "20f9acf4ebdd3777a20e2fcac5b8bb58ba096f5bbbd5c9be4c5ccdb5f0cfe189",
-      "subject": "artwork",
-      "work_slug": "forever-and-beyond"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-600.webp",
-      "bytes": 20138,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f4c7c46d113155e9c72532a2acad0bbb035a35a945dc69b350bcfc853086efe4",
-      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
-      "subject": "artwork",
-      "work_slug": "whisperlight"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-1200.webp",
-      "bytes": 78518,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "26d180c694b5ad5830c4db2f9ee9e0c7b3b87b07e876b0c374e9fa928ca93b32",
-      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
-      "subject": "artwork",
-      "work_slug": "whisperlight"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "siobhan-heraty",
-      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-2000.webp",
-      "bytes": 199968,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ae13tg3cqa5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f2a61e8136f741393c36651ebdcf9a24eceddc3a042e4418a3a64824bda5a8b2",
-      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
-      "subject": "artwork",
-      "work_slug": "whisperlight"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "daniel-chester",
       "asset": "plotart/artists/daniel-chester/img/portrait-600.webp",
       "bytes": 31526,
@@ -38903,6 +38562,564 @@
       "source_sha256": "25189a90f1f90ceee50ee9487694cff49022ac531caa2f0db1b0940aa104d0e9",
       "subject": "artwork",
       "work_slug": "network-of-the-new"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/portrait-600.webp",
+      "bytes": 23806,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d6f9f7539ad9ae6b4d0d049f8e7bdae2802b83a9a3a2eee240f783a99ff5e7a4",
+      "source_sha256": "9f53e922bfbb71927f8072461280d737d6e0ea5c11ec9c07ae46c3d89bb67093",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-600.webp",
+      "bytes": 12022,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        380
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "54064c6c0d2680416e0f24fc9153b7501a5efa56249eef41bdfed0fa787d607c",
+      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-1200.webp",
+      "bytes": 41230,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        759
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "29b4190689b07b177a5cd102ad6683798b2a86e6d1f8807e458d7216e74b1261",
+      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-1-2000.webp",
+      "bytes": 98142,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1266
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "353c64cd52db05f78505ed64c72878626372488714cb9c5ca29c874a82d80621",
+      "source_sha256": "8ca46802ae2233a7dbb5d3f3849b806d7e0cf3c49605e4e40b51320650d58037",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-2-600.webp",
+      "bytes": 33898,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        412
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "291b1f004f8ff189dafecc892ea29d2ccb4da1751a4cfe5e581d92d3d08b8184",
+      "source_sha256": "ad90c899ae0992abd579859f86ebc4ef418bdd87d6e49360c56b99be51db0173",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-2-2000.webp",
+      "bytes": 369746,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1375
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "14e014bfcaa42fce86e0c75feac22236ffa32a4e50b2010ace7fc8d443b3d476",
+      "source_sha256": "ad90c899ae0992abd579859f86ebc4ef418bdd87d6e49360c56b99be51db0173",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-3-600.webp",
+      "bytes": 34474,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        407
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2e5b55ae46b27afc6a41b651ec07faacd683f8e036127d127167082b2ff6fb52",
+      "source_sha256": "20f9acf4ebdd3777a20e2fcac5b8bb58ba096f5bbbd5c9be4c5ccdb5f0cfe189",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/forever-and-beyond-3-2000.webp",
+      "bytes": 303180,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1356
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0b75db3d4c0788724412010daa9e1e4c992a2292e7e166c067c9dee2ea4df196",
+      "source_sha256": "20f9acf4ebdd3777a20e2fcac5b8bb58ba096f5bbbd5c9be4c5ccdb5f0cfe189",
+      "subject": "artwork",
+      "work_slug": "forever-and-beyond"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-600.webp",
+      "bytes": 20138,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f4c7c46d113155e9c72532a2acad0bbb035a35a945dc69b350bcfc853086efe4",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-1200.webp",
+      "bytes": 78518,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "26d180c694b5ad5830c4db2f9ee9e0c7b3b87b07e876b0c374e9fa928ca93b32",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/whisperlight-1-2000.webp",
+      "bytes": 199968,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f2a61e8136f741393c36651ebdcf9a24eceddc3a042e4418a3a64824bda5a8b2",
+      "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
+      "subject": "artwork",
+      "work_slug": "whisperlight"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-1-600.webp",
+      "bytes": 19776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "134fda43c8eb50759a24088c124b380b52402202e209d286380d72dca045dc1c",
+      "source_sha256": "883a9b5d1c457e0f68cd838d172f9d4383e4206fd7ae1b8d7b0d855f7c0aff16",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-1-1200.webp",
+      "bytes": 55762,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e3e6b5aa2fd9d91aecc578f51350d3f3634b3f89078542169dffa26159eb7615",
+      "source_sha256": "883a9b5d1c457e0f68cd838d172f9d4383e4206fd7ae1b8d7b0d855f7c0aff16",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-1-2000.webp",
+      "bytes": 131108,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dcb1e7bd1a1175807615288bb6d080909db814b3439f03e3b62294b88a6d25c8",
+      "source_sha256": "883a9b5d1c457e0f68cd838d172f9d4383e4206fd7ae1b8d7b0d855f7c0aff16",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-2-600.webp",
+      "bytes": 27162,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9725564dd2fb93cc7aca9ea1b8bd5ca0284b52afc60655a7d8cc830497086084",
+      "source_sha256": "fab0639106c643e8ddfd81aa79d4f8d3b98f97e8fd080a53bc372a4192bb37bb",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-2-2000.webp",
+      "bytes": 264392,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6c212675bd174335e822afd940f28e235d2c2ded323e2559da7a7ed560484e27",
+      "source_sha256": "fab0639106c643e8ddfd81aa79d4f8d3b98f97e8fd080a53bc372a4192bb37bb",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-3-600.webp",
+      "bytes": 26180,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        447
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b28feef389324f6de76eed3c5ea929fad729d65ef66037986b35b5417b277004",
+      "source_sha256": "67bc8495546bcec9e4e4dd4484c61adb0cf1f41e204bcbf004958c9d7e9c7e26",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "siobhan-heraty",
+      "asset": "plotart/artists/siobhan-heraty/img/still-so-beautiful-3-2000.webp",
+      "bytes": 186836,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ae13tg3cqa5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1489
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "212464b99267eb64737f84c816a3d1f42bf6789b6265f3f62fd94c4343505599",
+      "source_sha256": "67bc8495546bcec9e4e4dd4484c61adb0cf1f41e204bcbf004958c9d7e9c7e26",
+      "subject": "artwork",
+      "work_slug": "still-so-beautiful"
     }
   ],
   "legacy_undeclared": [

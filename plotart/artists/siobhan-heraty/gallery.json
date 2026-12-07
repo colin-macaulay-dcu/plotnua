@@ -57,10 +57,25 @@
    "dhash": "0505070403b19f07",
    "source_sha256": "ab377118225bd355efaee06bca6c68a3b6aa3b6a21bdeed14a7c3470db12f03f",
    "stem": "whisperlight-1"
+  },
+  {
+   "dhash": "8e060786060f80a0",
+   "source_sha256": "883a9b5d1c457e0f68cd838d172f9d4383e4206fd7ae1b8d7b0d855f7c0aff16",
+   "stem": "still-so-beautiful-1"
+  },
+  {
+   "dhash": "3929212101cbb7f6",
+   "source_sha256": "fab0639106c643e8ddfd81aa79d4f8d3b98f97e8fd080a53bc372a4192bb37bb",
+   "stem": "still-so-beautiful-2"
+  },
+  {
+   "dhash": "2e202424264e7c20",
+   "source_sha256": "67bc8495546bcec9e4e4dd4484c61adb0cf1f41e204bcbf004958c9d7e9c7e26",
+   "stem": "still-so-beautiful-3"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-07T14:22:52.633Z",
+  "approved_at": "2026-12-07T21:39:00.980Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T23:50:38.512Z",
   "licence_accepted_at": "2026-11-30T00:59:56.350Z",
@@ -68,7 +83,7 @@
   "permission_ref": "PA-PERM-ae13tg3cqa5",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -237,6 +252,118 @@
    "price_on_request": false,
    "slug": "whisperlight",
    "title": "Whisperlight",
+   "w_cm": 100,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "Presented in a white wooden tray frame.\nFramed size 106x106cm",
+   "h_cm": 100,
+   "id": "wjnkz7rqc57",
+   "images": [
+    {
+     "alt": "Blue abstract painting with shaft of light",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "still-so-beautiful-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "still-so-beautiful-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "still-so-beautiful-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Blue abstract painting with shaft of light in living room",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "still-so-beautiful-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "still-so-beautiful-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2048,
+      1536
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Blue abstract painting with shaft of light at an angle",
+     "aspect": 1.34318,
+     "derivatives": [
+      {
+       "file": "still-so-beautiful-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        447
+       ]
+      },
+      {
+       "file": "still-so-beautiful-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1489
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1489
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and marble dust on canvas",
+   "price_eur": 1850,
+   "price_on_request": false,
+   "slug": "still-so-beautiful",
+   "title": "Still So Beautiful",
    "w_cm": 100,
    "year": 2026
   }
