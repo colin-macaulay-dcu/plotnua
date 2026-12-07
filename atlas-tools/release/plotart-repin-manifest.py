@@ -31,6 +31,36 @@ VG_BEGIN, VG_END = b"<!-- pa-vg-collection:begin -->", b"<!-- pa-vg-collection:e
 HIRE_BEGIN, HIRE_END = b"<!-- pa-hire-catalogue:begin -->", b"<!-- pa-hire-catalogue:end -->"
 HIRE_PAGE = "art-for-hire/index.html"
 sha = lambda b: hashlib.sha256(b).hexdigest()
+PIN_SECTIONS = ("files", "outside_grid", "outside_search_content", "outside_hire_catalogue", "outside_opportunity_lists")
+OUTSIDE_SECTIONS = PIN_SECTIONS[1:]
+
+
+def changed_pins(man, new, check=False):
+    """Return the paths whose protected pins are stale.
+
+    In write mode every full-file fingerprint difference is re-pinned.  Check mode is deliberately narrower: a page
+    whose full fingerprint changed only inside a generated region is valid when at least one of its existing outside-
+    the-region pins still matches.  prove-plotart-launch.py then rebuilds and checks the generated content itself.
+    Without this distinction, adding an approved artwork makes the preliminary manifest check reject the collection,
+    search and opportunity pages before the launch proof can verify their bounded regions.
+    """
+    paths = {rel for sec in PIN_SECTIONS for rel in set(man.get(sec, {})) | set(new.get(sec, {}))}
+    changed = []
+    for rel in paths:
+        full_changed = man.get("files", {}).get(rel) != new.get("files", {}).get(rel)
+        outside_changed = any(
+            man.get(sec, {}).get(rel) != new.get(sec, {}).get(rel)
+            for sec in OUTSIDE_SECTIONS if rel in man.get(sec, {}) or rel in new.get(sec, {})
+        )
+        matching_outside = any(
+            rel in man.get(sec, {}) and man.get(sec, {}).get(rel) == new.get(sec, {}).get(rel)
+            for sec in OUTSIDE_SECTIONS
+        )
+        # A page may contain two generated regions (Art for Hire has both its catalogue and opportunity list).  One
+        # outside pin can therefore move when the other region changes; the combined outside pin remains the proof.
+        if (full_changed or outside_changed) and not (check and full_changed and matching_outside):
+            changed.append(rel)
+    return sorted(changed)
 
 
 def outside_hire(raw):
@@ -69,8 +99,7 @@ def main(root, note=None, check=False):
         blank = OPP.outside(raw(rel).decode()).encode()
         oo[rel] = sha(outside_hire(blank) if rel == HIRE_PAGE else blank)
     new["outside_opportunity_lists"] = oo
-    changed = sorted({k for sec in ("files", "outside_grid", "outside_search_content", "outside_hire_catalogue", "outside_opportunity_lists")
-                      for k in set(man.get(sec, {})) | set(new[sec]) if man.get(sec, {}).get(k) != new[sec].get(k)})
+    changed = changed_pins(man, new, check=check)
     if check:
         print("%d pins would change: %s" % (len(changed), ", ".join(changed)))
         return 1 if changed else 0
