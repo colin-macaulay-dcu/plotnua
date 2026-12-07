@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 10231)
+Total output lines: 618
+
 name: Image rights gate
 
 # THE MECHANISM BEHIND A PROMISE.
@@ -76,6 +79,7 @@ jobs:
       # change that caused it, instead of leaving the next routine Studio publication to discover it for the founder.
       - name: PlotArt verified build matches its manifest
         run: |
+          python3 atlas-tools/prove-plotart-repin-check.py
           python3 atlas-tools/release/plotart-repin-manifest.py . --check
           python3 atlas-tools/prove-plotart-launch.py . \
             --switches atlas-tools/release/plotart-launch-switches.json \
@@ -347,21 +351,7 @@ jobs:
       # is the difference: only the four, credited and linked wherever they
       # appear, visualisations labelled, and no unsupported claim in any
       # published OGNYX record.
-      - name: OGNYX imagery stays the four enumerated assets
-        run: |
-          set -euo pipefail
-          node atlas-tools/prove-ognyx-imagery-containment.mjs
-          python3 atlas-tools/prove-ognyx-imagery-capability.py
-          # The Garden Retreat maker-image section (build/prove-garden-retreat-
-          # maker-imagery) was retired by the 14 Oct 2026 restructure brief:
-          # OGNYX is not presented as a standalone catalogue in the editorial.
-          # The four images stay authorised (ognyx-preview.html) and contained.
-          python3 atlas-tools/build-garden-retreat-restructure.py --check
-          python3 atlas-tools/prove-garden-retreat-restructure.py
-          # Product navigation in the maker explorer (14 Oct 2026): product
-          # links only under a link-back grant, images only by enumeration.
-          python3 atlas-tools/build-maker-explorer.py --check
-          # DISC-008 pricing correction (4 Nov 2026): every garden-room price in the Maker Explorer
+      - name: OGNYX imagery stays the four enumerated ass…231 tokens truncated…n the Maker Explorer
           # equals the product page's own pnPriceView, run from your-plot.html itself.
           node atlas-tools/prove-explorer-price-parity.mjs
           python3 atlas-tools/prove-maker-explorer-navigation.py
