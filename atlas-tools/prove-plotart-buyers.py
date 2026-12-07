@@ -166,7 +166,12 @@ for _pk in _sold:
 check('bands and homepage: nothing available, nothing shown (no row, no line)', C.band_row(_sold) == '' and C.home_line(_sold) == '')
 _w0, _a0, _l0 = C.home_figures(_real)
 check('homepage line: figures from available works only, worded without nationality or online-purchase claims',
-      ('%d original works by %d artists' % (_w0, _a0)) in C.home_line(_real) and not re.search(r'(?i)irish|online|basket', C.home_line(_real)) and 'href="artworks/"' in C.home_line(_real))
+      ('%d original works by %d artists' % (_w0, _a0)) in C.home_line(_real)
+      and not re.search(r'(?i)irish|online|basket', C.home_line(_real))
+      and C.home_line(_real).count('href="artworks/"') == 1
+      and C.home_line(_real).count('href="original-art-under-500/"') == 1
+      and C.home_line(_real).count('data-pa-track="home_browse_artworks"') == 1
+      and C.home_line(_real).count('data-pa-track="home_browse_under_500"') == 1)
 _one = copy.deepcopy(_real)
 _res = next(w for pk in _one for w in pk['works'] if w['availability'] == 'available')
 _res['availability'] = 'reserved'
