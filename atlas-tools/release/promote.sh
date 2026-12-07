@@ -3,16 +3,21 @@
 # Called by .github/workflows/release-promote.yml from a copy of the scripts taken from main (never from the release).
 #   bash promote.sh <40-char sha> <release branch>
 # Env (overridable for the local proof): HEALTH_CMD (gets the expected commit as its last argument), PAGES_CMD,
-# PURGE_CMD (gets main-before and the released commit; cf-purge.py by default, CLOUDFLARE_PURGE_TOKEN from the caller).
+# PURGE_CMD (gets main-before and the released commit; cf-purge.py by default, CLOUDFLARE_PURGE_TOKEN from the caller),
+# WORKER_CMD (see below; WORKER_WAIT_MINUTES from the caller).
 # Env (GitHub Actions): RELEASE_PUSH_TOKEN, the 1-hour "PlotNua Release" App token minted by the calling job from the
 # release-automation environment (main only); main and the prod/ tag are pushed with it. RELEASE_PUSH_REMOTE (proof only).
-# Exit 0 = released and verified (or nothing to do); 1 = refused (nothing changed) ; 2 = released, failed, rolled back.
+# Exit 0 = released and verified (or nothing to do); 1 = refused (nothing changed) ; 2 = released, then not verified live
+# (live check failed, or the Worker did not serve it: approval pending or rejected, deploy failed, superseded), rolled back.
 set -euo pipefail
 SHA="$1"; BRANCH="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 HEALTH_CMD="${HEALTH_CMD:-python3 $HERE/site-health.py --expect-commit}"
 PAGES_CMD="${PAGES_CMD:-bash $HERE/pages-build.sh}"
 PURGE_CMD="${PURGE_CMD:-python3 $HERE/cf-purge.py}"
+# WORKER_CMD (gets the released commit, and --rollback-of <failed release> for an automatic rollback): used instead of the
+# Pages build when the released commit's flags.json says "plotnua_host": "worker" (worker-release-wait.py by default).
+WORKER_CMD="${WORKER_CMD:-python3 $HERE/worker-release-wait.py}"
 # A revert is a new commit: it gets no exemption from main's required checks. It is pushed to its own release branch by
 # push-release-branch.sh (the "PlotNua Release" App token in GitHub Actions), so its gate starts on that PUSH, and it is
 # then promoted like any other release (Stage 1, 10 Nov 2026: nothing is dispatched any more).
@@ -72,6 +77,41 @@ else
   fi
   echo "- **the push reported an error but main is now \`${SHA:0:7}\`: continuing to the live check**" >> "$SUM"
 fi
+# Which host serves plotnua.ie for this commit (flags.json, read by plotnua-site-deploy.yml from the same commit).
+HOST=$(git show "$SHA:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null || echo pages)
+NOT_LIVE=""
+if [ "$HOST" = worker ]; then
+  # Hosting migration A5 (regression: runs 47706855231 and 47714163602, 6 Dec 2026): plotnua.ie is the plotnua-site Worker,
+  # which goes live only through its own production job (plotnua-site-deploy.yml, started by the push of main; a material
+  # range waits for the founder in plotnua-site-production). Wait for THAT deploy of this exact commit and for the
+  # existing live-commit verification, then purge and run the unchanged byte-for-byte check. Not deployed is not a
+  # content failure: it is reported as what it is, and the release is still reverted so that main matches the live site.
+  echo "- host: plotnua-site Worker (\`plotnua_host: worker\`); waiting for its production deploy of \`${SHA:0:7}\`" >> "$SUM"
+  # The App token (1 hour, minted at RELEASE_TOKEN_T0) must still push the revert if the live check fails: the wait ends
+  # at least 25 minutes before it expires (the byte-for-byte check retries for up to about 16 minutes).
+  W="${WORKER_WAIT_MINUTES:-30}"
+  if [[ "${RELEASE_TOKEN_T0:-}" =~ ^[0-9]+$ ]]; then
+    left=$(( (3600 - ($(date +%s) - RELEASE_TOKEN_T0)) / 60 - 25 )); [ "$left" -ge 5 ] || left=5
+    [ "$left" -ge "$W" ] || W=$left
+  fi
+  export WORKER_WAIT_MINUTES="$W"
+  echo "- waiting up to $W minutes for the Worker deploy (and, if needed, the founder's approval in plotnua-site-production)" >> "$SUM"
+  WARGS=("$SHA"); [[ "$BRANCH" != release/auto/rollback-* ]] || WARGS+=(--rollback-of "$BEFORE")
+  set +e; $WORKER_CMD "${WARGS[@]}"; wrc=$?; set -e
+  case "$wrc" in
+    0)  echo "- Worker: plotnua.ie serves \`${SHA:0:7}\` (plotnua-live-commit.py)" >> "$SUM" ;;
+    10) echo "- Worker: no deploy needed for this rollback (the Worker never served \`${BEFORE:0:7}\`)" >> "$SUM" ;;
+    3)  NOT_LIVE="pending: the founder's approval of the Worker deploy (plotnua-site-production) was still waiting" ;;
+    4)  NOT_LIVE="rejected: the Worker deploy was not approved in plotnua-site-production" ;;
+    5)  NOT_LIVE="failed: the Worker production job did not deploy (its own checks failed or it rolled itself back)" ;;
+    6)  NOT_LIVE="superseded: main moved on before the Worker deployed this commit" ;;
+    *)  NOT_LIVE="unknown: whether the Worker serves this commit could not be established (exit $wrc)" ;;
+  esac
+  if [ -z "$NOT_LIVE" ]; then
+    set +e; $PURGE_CMD "$BEFORE" "$SHA"; prc=$?; set -e
+    [ "$prc" = 0 ] || echo "- Cloudflare purge did not complete (exit $prc); the live check decides" >> "$SUM"
+  fi
+else
 PAGES_OUT=$(mktemp); export PAGES_OUT
 $PAGES_CMD || true
 # Targeted Cloudflare purge (regression: run 47706855231, 6 Dec 2026, where Cloudflare served the previous pages after
@@ -86,12 +126,26 @@ else
   echo "- Cloudflare purge not attempted: Pages did not confirm a build of ${SHA:0:7}; the live check decides" >> "$SUM"
 fi
 rm -f "$PAGES_OUT"
-if $HEALTH_CMD "$SHA"; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
+fi
+if [ -z "$NOT_LIVE" ] && $HEALTH_CMD "$SHA"; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
+if [ -n "$NOT_LIVE" ]; then
+  echo "NOT LIVE on the Worker: $NOT_LIVE (not a live-content failure: the live check was not run)"
+  echo "- **not live on the Worker: $NOT_LIVE.** This is not a live-content failure; the byte-for-byte check was not run." >> "$SUM"
+  printf 'worker_not_live=%s\n' "${NOT_LIVE%%:*}" >> "${PROMOTE_OUT:-${GITHUB_OUTPUT:-/dev/null}}"
+  if [[ "$BRANCH" == release/auto/rollback-* ]]; then
+    echo "- **the rollback \`${SHA:0:7}\` is not live on the Worker: FOUNDER ATTENTION** (approve or check its plotnua-site-deploy run)" >> "$SUM"; exit 2
+  fi
+else
+  echo "live check FAILED"
+fi
 # --- automatic rollback: a revert commit on top (never a reset), released through the same checked route ---
-echo "live check FAILED"
 if [[ "$BRANCH" == release/auto/rollback-* ]]; then echo "- **a rollback release failed its live check: no further automatic action**" >> "$SUM"; exit 2; fi
 git fetch -q origin main
-[ "$(git rev-parse origin/main)" = "$SHA" ] || { echo "- **live check failed and main moved after the release: NOT reverted automatically**" >> "$SUM"; exit 2; }
+if [ "$(git rev-parse origin/main)" != "$SHA" ]; then
+  if [ -n "$NOT_LIVE" ]; then echo "- **not live on the Worker ($NOT_LIVE) and main moved after the release: NOT reverted automatically**" >> "$SUM"
+  else echo "- **live check failed and main moved after the release: NOT reverted automatically**" >> "$SUM"; fi
+  exit 2
+fi
 # A release that changed workflow files cannot be reverted automatically: the release App has no Workflows permission
 # (by design), so GitHub would refuse the revert's push. Those releases come through the founder route and are rolled
 # back by the founder's rollback-<name>.sh.

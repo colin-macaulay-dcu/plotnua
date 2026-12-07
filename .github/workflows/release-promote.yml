@@ -129,7 +129,8 @@ jobs:
     environment:
       name: release-automation
       deployment: false
-    timeout-minutes: 90   # includes waiting for a carried release's gate (up to 3) and an automatic rollback's own gate
+    timeout-minutes: 180  # a carried release's gate (up to 3), the Worker deploy (up to 30 min each for the release and its
+                          # rollback, worker-release-wait.py), the live checks, and an automatic rollback's own gate
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -163,7 +164,11 @@ jobs:
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
+          # plotnua.ie on the Worker (flags.json plotnua_host): the longest wait for the founder's approval and the Worker deploy
+          # of this exact commit (worker-release-wait.py). promote.sh shortens it to fit the App token's hour (RELEASE_TOKEN_T0).
+          WORKER_WAIT_MINUTES: "30"
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the App token above was minted just before this step
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           # approval follows the change (1 Dec 2026): promote.sh when main is unchanged; otherwise carried onto the newer
           # main only if it moved by routine work in other files, byte-for-byte the same change, gate passed on it
@@ -172,16 +177,29 @@ jobs:
       # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
       # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
       # actually pushed a rollback; a failing rollback release is never reverted again.
+      # A FRESH 1-hour App token for the rollback (7 Dec 2026): the first was minted before the release, and waiting for the
+      # Worker deploy, the live check and the revert's own gate can use most of its hour. Same pinned action, same scope.
+      - name: Release push token for the automatic rollback (PlotNua Release App)
+        id: app_rollback
+        if: failure() && steps.promote.outputs.rollback_sha != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510   # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
       - name: Release the automatic rollback (its own gate must pass on its exact commit)
         if: failure() && steps.promote.outputs.rollback_sha != ''
         env:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
-          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          RELEASE_PUSH_TOKEN: ${{ steps.app_rollback.outputs.token }}
+          # plotnua.ie on the Worker: how long to wait for its deploy of the revert, when one is needed (worker-release-wait.py)
+          WORKER_WAIT_MINUTES: "30"
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the rollback token was minted just before: the Worker wait fits its hour
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
       - name: Alert on failure
@@ -216,7 +234,8 @@ jobs:
     environment:
       name: release-automation
       deployment: false
-    timeout-minutes: 60   # includes waiting for an automatic rollback's own gate
+    timeout-minutes: 150  # the Worker deploy (up to 30 min each for the release and its rollback), the live checks, and an
+                          # automatic rollback's own gate
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -253,23 +272,40 @@ jobs:
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
+          # plotnua.ie on the Worker (flags.json plotnua_host): the longest wait for the founder's approval and the Worker deploy
+          # of this exact commit (worker-release-wait.py). promote.sh shortens it to fit the App token's hour (RELEASE_TOKEN_T0).
+          WORKER_WAIT_MINUTES: "30"
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the App token above was minted just before this step
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
       # Releases the automatic rollback within this run: waits for the push-started gate on the revert's exact commit
       # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
       # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
       # actually pushed a rollback; a failing rollback release is never reverted again.
+      # A FRESH 1-hour App token for the rollback (7 Dec 2026): the first was minted before the release, and waiting for the
+      # Worker deploy, the live check and the revert's own gate can use most of its hour. Same pinned action, same scope.
+      - name: Release push token for the automatic rollback (PlotNua Release App)
+        id: app_rollback
+        if: failure() && steps.promote.outputs.rollback_sha != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510   # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
       - name: Release the automatic rollback (its own gate must pass on its exact commit)
         if: failure() && steps.promote.outputs.rollback_sha != ''
         env:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
-          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          RELEASE_PUSH_TOKEN: ${{ steps.app_rollback.outputs.token }}
+          # plotnua.ie on the Worker: how long to wait for its deploy of the revert, when one is needed (worker-release-wait.py)
+          WORKER_WAIT_MINUTES: "30"
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the rollback token was minted just before: the Worker wait fits its hour
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
       - name: Alert on failure
@@ -307,7 +343,8 @@ jobs:
     environment:
       name: release-automation
       deployment: false
-    timeout-minutes: 60   # includes waiting for an automatic rollback's own gate
+    timeout-minutes: 150  # the Worker deploy (up to 30 min each for the release and its rollback), the live checks, and an
+                          # automatic rollback's own gate
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -345,23 +382,40 @@ jobs:
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
+          # plotnua.ie on the Worker (flags.json plotnua_host): the longest wait for the founder's approval and the Worker deploy
+          # of this exact commit (worker-release-wait.py). promote.sh shortens it to fit the App token's hour (RELEASE_TOKEN_T0).
+          WORKER_WAIT_MINUTES: "30"
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the App token above was minted just before this step
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote.sh" "$SHA" "$BRANCH"
       # Releases the automatic rollback within this run: waits for the push-started gate on the revert's exact commit
       # and promotes it through the same promote.sh (a second run of this workflow, started by that gate, waits for
       # this one on the production-site lock and then finds nothing left to release). Runs only when promote.sh
       # actually pushed a rollback; a failing rollback release is never reverted again.
+      # A FRESH 1-hour App token for the rollback (7 Dec 2026): the first was minted before the release, and waiting for the
+      # Worker deploy, the live check and the revert's own gate can use most of its hour. Same pinned action, same scope.
+      - name: Release push token for the automatic rollback (PlotNua Release App)
+        id: app_rollback
+        if: failure() && steps.promote.outputs.rollback_sha != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510   # v3.3.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_KEY }}
+          permission-contents: write
       - name: Release the automatic rollback (its own gate must pass on its exact commit)
         if: failure() && steps.promote.outputs.rollback_sha != ''
         env:
           RSHA: ${{ steps.promote.outputs.rollback_sha }}
           RBRANCH: ${{ steps.promote.outputs.rollback_branch }}
-          RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          RELEASE_PUSH_TOKEN: ${{ steps.app_rollback.outputs.token }}
+          # plotnua.ie on the Worker: how long to wait for its deploy of the revert, when one is needed (worker-release-wait.py)
+          WORKER_WAIT_MINUTES: "30"
           # Targeted Cloudflare purge of the changed checked pages before the live check (cf-purge.py; Zone Cache Purge on
           # plotnua.ie only). Absent = the purge is skipped and the live check decides, as before.
           CLOUDFLARE_PURGE_TOKEN: ${{ secrets.PLOTNUA_CF_PURGE_TOKEN }}
         run: |
+          export RELEASE_TOKEN_T0=$(date +%s)   # the rollback token was minted just before: the Worker wait fits its hour
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$RSHA" "$RBRANCH"
       - name: Alert on failure
