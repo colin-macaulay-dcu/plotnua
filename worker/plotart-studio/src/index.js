@@ -1380,7 +1380,8 @@ async function route(req, env) {
   if (p.startsWith('/api/pipeline/') && SANDBOX) return json({ ok: false, error: 'No publishing in the sandbox' }, 404);
   if (p.startsWith('/api/pipeline/')) {
     if (!env.PIPELINE_TOKEN || req.headers.get('Authorization') !== `Bearer ${env.PIPELINE_TOKEN}`) return json({ ok: false }, 401);
-    if (p === '/api/pipeline/queue' && m === 'GET') return json({ ok: true, items: (await all(env, "SELECT * FROM publish_queue WHERE status='ready' ORDER BY created_at")).filter(q => !T.isTest(env, q.artist_id)) });   // never a test account
+    if (p === '/api/pipeline/queue' && m === 'GET') return json({ ok: true,
+      items: (await all(env, "SELECT q.*, a.slug FROM publish_queue q JOIN artists a ON a.id=q.artist_id WHERE q.status='ready' ORDER BY q.created_at")).filter(q => !T.isTest(env, q.artist_id)) });   // never a test account
     if (p === '/api/pipeline/gallery-order' && m === 'GET') return json({ ok: true, ...(await pipelineOrder(env)) });
     if (p === '/api/pipeline/featured-artists' && m === 'GET') return json({ ok: true, ...(await HP.pipeline(env, pubSql(env))) });
     // Report 36: the internal test accounts, by id and gallery address, so the publisher can check its own list agrees
@@ -1475,27 +1476,40 @@ async function route(req, env) {
       const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
       const stalled = (await all(env, `SELECT q.id, q.artist_id, q.version, q.kind, q.updated_at, a.slug FROM publish_queue q JOIN artists a ON a.id=q.artist_id
         WHERE q.status='exporting' AND q.updated_at < ? ORDER BY q.version`, cut)).filter(q => !T.isTest(env, q.artist_id));
+      // A protected release can report itself superseded after its artist pages have already reached PlotArt. Let the
+      // publisher compare the complete public gallery package and correct that false failure without asking the founder
+      // to publish the same version again. Other kinds of failure are never included here.
+      const failedLiveCheck = (await all(env, `SELECT q.id, q.artist_id, q.version, q.kind, q.updated_at, a.slug FROM publish_queue q JOIN artists a ON a.id=q.artist_id
+        WHERE q.status='failed' AND q.detail LIKE 'not released (gate, main moved, live check or permission):%'
+        AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id
+          AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))
+        ORDER BY q.version`)).filter(q => !T.isTest(env, q.artist_id));
       const refused = (await all(env, `SELECT q.id, q.artist_id, q.version FROM publish_queue q WHERE q.status='failed' AND q.kind='instant'
         AND q.detail LIKE '%content-only boundary refused%' AND q.detail LIKE '%artwork details changed%'
         AND NOT EXISTS (SELECT 1 FROM publish_queue n WHERE n.artist_id=q.artist_id AND n.id<>q.id AND (n.status IN ('ready','exporting') OR (n.version>q.version AND n.status<>'superseded')))
         ORDER BY q.version`)).filter(q => !T.isTest(env, q.artist_id));
       const done = new Set((await all(env, "SELECT detail FROM audit WHERE action='publish_auto_retry'")).map(r => { try { return JSON.parse(r.detail).queue; } catch { return null; } }));
-      return json({ ok: true, stall_minutes: STALL_MINUTES, stalled, refused_instant: refused.filter(q => !done.has(q.id)) });
+      return json({ ok: true, stall_minutes: STALL_MINUTES, stalled, failed_live_check: failedLiveCheck,
+        refused_instant: refused.filter(q => !done.has(q.id)) });
     }
     if ((mm = p.match(/^\/api\/pipeline\/reconcile\/(q[0-9a-z]+)$/)) && m === 'POST') {
       const b = await req.json();
       const cut = new Date(Date.now() - STALL_MINUTES * 60_000).toISOString();
-      const q = await one(env, "SELECT * FROM publish_queue WHERE id=? AND status='exporting' AND updated_at < ?", mm[1], cut);
-      if (!q) throw new Bad('Not a stalled publication', 409);
+      const q = await one(env, 'SELECT * FROM publish_queue WHERE id=?', mm[1]);
+      const stalled = q && q.status === 'exporting' && q.updated_at < cut;
+      const falseFailure = q && q.status === 'failed' && String(q.detail || '').startsWith('not released (gate, main moved, live check or permission):');
+      if (!stalled && !(falseFailure && b.live === true)) throw new Bad('Not a stalled publication or an exact live release awaiting reconciliation', 409);
       T.refuse(env, q.artist_id, 'its gallery is never published.');
       if (b.live === true) {
-        // the website already carries exactly this version (checked by the pipeline on main): record what happened
-        await env.DB.prepare("UPDATE publish_queue SET status='published', detail=?, updated_at=? WHERE id=? AND status='exporting'").bind(String(b.detail || 'live on the website; result recorded by recovery').slice(0, 2000), now(), q.id).run();
+        // the website already carries exactly this version (the pipeline compares every public gallery.json field):
+        // record what happened, whether the run was interrupted or its exact release was later superseded.
+        await env.DB.prepare("UPDATE publish_queue SET status='published', detail=?, updated_at=? WHERE id=? AND status IN ('exporting','failed')").bind(String(b.detail || 'live on the website; result recorded by recovery').slice(0, 2000), now(), q.id).run();
         await env.DB.prepare("UPDATE publish_queue SET status='superseded', updated_at=? WHERE artist_id=? AND status IN ('published','failed') AND version<?").bind(now(), q.artist_id, q.version).run();
         await env.DB.prepare('UPDATE artists SET first_published_at=COALESCE(first_published_at, ?), updated_at=? WHERE id=?').bind(now(), now(), q.artist_id).run();
         await audit(env, 'pipeline', 'pipeline', 'publish_reconciled', q.artist_id, { queue: q.id, version: q.version, live: true, detail: b.detail });
         return json({ ok: true, status: 'published' });
       }
+      if (falseFailure) throw new Bad('A failed release is changed only after the public gallery matches it exactly', 409);
       // not on the website: send it again (the same approved version; the founder already published it, or it is an automatic
       // update) at most STALL_REQUEUES times, and never over a newer version; after that it is a failure for the founder
       const n = (await one(env, "SELECT COUNT(*) AS n FROM audit WHERE action='publish_stall_requeued' AND artist_id=? AND detail LIKE ?", q.artist_id, `%"queue":"${q.id}"%`)).n;

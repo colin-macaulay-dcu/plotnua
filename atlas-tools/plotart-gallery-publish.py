@@ -57,6 +57,18 @@ REC = os.path.join(ROOT, "image-provenance-records.json")
 VG = os.path.join(ROOT, "plotart", "gallery", "index.html")
 PUBLICATION_WAIT_SECONDS = max(0, int(os.environ.get("PLOTART_PUBLICATION_WAIT_SECONDS", "900" if PUSH else "0")))
 PUBLICATION_POLL_SECONDS = max(1, int(os.environ.get("PLOTART_PUBLICATION_POLL_SECONDS", "30")))
+LOADED_HEAD = subprocess.run(("git", "rev-parse", "HEAD"), cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+
+# These files are imported or executed by this long-running process. If main changes one of them while a Studio
+# publication is waiting for its protected release, continuing with the already-loaded Python objects can regenerate a
+# page with the old rules. Reload the process from the new main before building anything else.
+RUNTIME_PATHS = (
+    "atlas-tools/plotart-gallery-publish.py", "atlas-tools/plotart_gallery.py",
+    "atlas-tools/plotart_gallery_pages.py", "atlas-tools/plotart_shell.py", "atlas-tools/plotart_seo.py",
+    "atlas-tools/plotart_search_content.py", "atlas-tools/plotart_opportunities.py", "atlas-tools/plotart_featured.py",
+    "atlas-tools/plotart_redirects.py", "atlas-tools/build-plotart-galleries.py",
+    "atlas-tools/build-plotart-artworks.py", "atlas-tools/plotart-standard-chrome.py",
+)
 
 
 # Cloudflare Access sits in front of the Studio's address: the pipeline passes it with an Access service token
@@ -94,6 +106,17 @@ def git(*a, check=True):
 def run(cmd):
     r = subprocess.run(cmd, cwd=ROOT, shell=True, capture_output=True, text=True)
     return r.returncode == 0, (r.stdout + r.stderr).strip()
+
+
+def latest_main():
+    """Reset to the newest main, reloading this process first if its page-building rules changed while it was running."""
+    git("fetch", "-q", "origin", "main")
+    current = git("rev-parse", "origin/main")
+    changed = set(git("diff", "--name-only", LOADED_HEAD, current, "--", *RUNTIME_PATHS).splitlines())
+    git("reset", "-q", "--hard", "origin/main")
+    if changed:
+        print("PLOTART CONTENT · main changed the publisher while this run was open · reloading from %s" % current[:12], flush=True)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
 
 
 def published():
@@ -446,17 +469,17 @@ def recover():
             return          # a Studio without recovery: nothing to do
         raise
     for q in r.get("stalled", []):
-        slug = RD.canon(q.get("slug") or "")
-        live = False
-        if G.SLUG.match(slug or ""):
-            f = os.path.join(ART, slug, "gallery.json")
-            if q.get("kind") == "remove":
-                live = not os.path.exists(f)
-            elif os.path.exists(f):
-                live = (json.load(open(f, encoding="utf-8")).get("publication") or {}).get("version") == "v%d" % q["version"]
+        live, evidence = exact_public_item(q)
         head = git("rev-parse", "--short=12", "HEAD")
-        res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": live, "detail": ("live on main %s; result recorded by recovery" % head) if live else "not on main %s" % head})
+        res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": live, "detail": (evidence + "; result recorded by recovery") if live else "not live as the exact approved gallery at main %s" % head})
         print("PLOTART CONTENT · %s v%d · stalled publication · %s" % (q["artist_id"], q["version"], res.get("status")), flush=True)
+    # A release can be superseded after its PlotArt pages are already live. That is not a failed artist publication.
+    # Reconcile only an exact public gallery-package match; every field must agree, not merely its version number.
+    for q in r.get("failed_live_check", []):
+        live, evidence = exact_public_item(q)
+        if live:
+            res = call("POST", "/api/pipeline/reconcile/" + q["id"], {"live": True, "detail": evidence + "; false failure corrected by recovery"})
+            print("PLOTART CONTENT · %s v%d · failed release already exact on the public site · %s" % (q["artist_id"], q["version"], res.get("status")), flush=True)
     if instant_boundary_corrected():
         for q in r.get("refused_instant", []):
             try:
@@ -526,6 +549,37 @@ def public_gallery_base():
         return override
     flags = json.loads(Path(HERE, "release", "flags.json").read_text(encoding="utf-8"))
     return "https://plotart.ie" if flags.get("plotart_address") == "plotart.ie" else "https://plotnua.ie/plotart"
+
+
+def exact_public_item(q):
+    """Whether the public artist package is byte-for-data identical to this approved Studio version.
+
+    This is deliberately stronger than checking a version number or a Git commit: every public field in gallery.json
+    must match what the current main contains for the same artist and version. No Studio or Access credential is sent.
+    """
+    slug = RD.canon(q.get("slug") or "")
+    expected = next((p for p in published()
+                     if p.get("artist", {}).get("slug") == slug
+                     and p.get("publication", {}).get("version") == "v%d" % q.get("version", -1)), None)
+    if not G.SLUG.match(slug or ""):
+        return False, "the approved gallery address is not available"
+    url = "%s/artists/%s/gallery.json" % (public_gallery_base().rstrip("/"), slug)
+    req = urllib.request.Request(url, headers={"User-Agent": "PlotArt-live-publication-check/1.0 (+https://plotnua.ie)",
+                                               "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            if r.getcode() != 200:
+                return False, "public gallery returned HTTP %s" % r.getcode()
+            live = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and q.get("kind") == "remove" and expected is None:
+            return True, "public gallery removal verified exactly"
+        return False, "public gallery returned HTTP %s" % e.code
+    except Exception as e:                           # noqa: BLE001 - a failed public read must never become published
+        return False, "public gallery could not be checked: %s" % str(e)[:120]
+    if expected is not None and live == expected:
+        return True, "public gallery %s v%d verified exactly" % (slug, q["version"])
+    return False, "public gallery does not exactly match approved %s v%d" % (slug, q.get("version", -1))
 
 
 def production_gallery_pages(base=None):
@@ -603,9 +657,14 @@ def publish_item(q, final=True):
     is not the final attempt, nothing is reported to the Studio yet: the item stays 'exporting' and is rebuilt."""
     moved = False
     if PUSH:              # build each update on the latest main, so another release moving main can't make it unpromotable
-        git("fetch", "-q", "origin", "main")
-        git("reset", "-q", "--hard", "origin/main")
+        latest_main()
     base = git("rev-parse", "HEAD")
+    already_live, live_evidence = exact_public_item(q) if PUSH else (False, "")
+    if already_live:
+        call("POST", "/api/pipeline/export/" + q["id"], {})   # ready -> exporting; no duplicate build or release follows
+        call("POST", "/api/pipeline/result/" + q["id"], {"status": "published", "detail": live_evidence + "; retry reconciled without a duplicate release"})
+        print("PLOTART CONTENT · %s v%d · public gallery already matches exactly · reconciled" % (q["artist_id"], q["version"]), flush=True)
+        return 0, False
     try:
         why = one(q)
         if why is None:
@@ -632,8 +691,12 @@ def publish_item(q, final=True):
         ok1, o1 = run("git push origin HEAD:refs/heads/%s" % branch)
         ok2, o2 = release("plotart-%s-v%d" % (q["artist_id"], q["version"])) if ok1 else (False, "")   # main only moves after the gate passes
         if not (ok1 and ok2):
-            why = "not released (gate, main moved, live check or permission): " + (o1 + " " + o2)[-300:]
-            moved = ok1 and main_advanced(o2, base)
+            already_live, live_evidence = exact_public_item(q)
+            if already_live:
+                why = None
+            else:
+                why = "not released (gate, main moved, live check or permission): " + (o1 + " " + o2)[-300:]
+                moved = ok1 and main_advanced(o2, base)
     if why:
         subprocess.run(["git", "reset", "-q", "--hard", base], cwd=ROOT)
         subprocess.run(["git", "clean", "-qfd", "plotart/artists"], cwd=ROOT)
@@ -644,8 +707,10 @@ def publish_item(q, final=True):
         print("PLOTART CONTENT · %s v%d · FAILED · %s" % (q["artist_id"], q["version"], why[:300]))
         return 1, moved
     sha = git("rev-parse", "HEAD")
-    call("POST", "/api/pipeline/result/" + q["id"], {"status": "published", "detail": "commit %s%s" % (sha[:12], " (simulated)" if SIMULATE else "")})
-    print("PLOTART CONTENT · %s v%d · %s · %s" % (q["artist_id"], q["version"], q["kind"], "published " + sha[:12] if PUSH else "verified (simulated) " + sha[:12]))
+    detail = (live_evidence + "; release result reconciled without a duplicate deployment") if already_live else "commit %s%s" % (sha[:12], " (simulated)" if SIMULATE else "")
+    call("POST", "/api/pipeline/result/" + q["id"], {"status": "published", "detail": detail})
+    outcome = "public gallery already exact · reconciled" if already_live else ("published " + sha[:12] if PUSH else "verified (simulated) " + sha[:12])
+    print("PLOTART CONTENT · %s v%d · %s · %s" % (q["artist_id"], q["version"], q["kind"], outcome))
     return 0, False
 
 
@@ -659,8 +724,7 @@ def curation_sync(final=True):
     if git("status", "--porcelain"):
         return 0, False
     if PUSH:
-        git("fetch", "-q", "origin", "main")
-        git("reset", "-q", "--hard", "origin/main")
+        latest_main()
     base = git("rev-parse", "HEAD")
     try:
         if ARRANGEMENT is None:
