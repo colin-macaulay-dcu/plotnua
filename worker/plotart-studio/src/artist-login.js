@@ -56,25 +56,34 @@ function redirect(location, cookie) {
   } });
 }
 
-export function loginForm(html, message = '') {
+export function loginForm(html, message = '', showCode = false) {
   return html(`<!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlotArt Studio sign-in</title><meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/assets/plotart.css"><link rel="stylesheet" href="/assets/studio.css"></head>
-<body class="pa st"><main class="st-refused st-artist-login">
-<img class="st-so-logo" src="/assets/brand/plotart-apple-touch-180.png" width="64" height="64" alt="PlotArt">
+<link rel="stylesheet" href="/assets/plotart.css"><link rel="stylesheet" href="/assets/studio.css?v=artist-login-2"></head>
+<body class="pa st"><main class="st-artist-login">
+<header>
+<img src="/assets/brand/plotart-apple-touch-180.png" width="56" height="56" alt="PlotArt">
 <h1>Log in to Studio</h1>
 <p>Use the email address from your Studio invitation.</p>
-${message ? `<p role="status">${message}</p>` : ''}
+</header>
+${message ? `<p class="st-artist-login-status" role="status">${message}</p>` : ''}
 <form method="post" action="/login/code">
-<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<button class="st-refused-out">Send login code</button>
+<label for="request-email">Email address</label>
+<input id="request-email" name="email" type="email" autocomplete="email" required maxlength="254">
+<button class="st-artist-login-button">Send login code <span aria-hidden="true">→</span></button>
 </form>
+<details${showCode ? ' open' : ''}>
+<summary>Enter a login code</summary>
 <form method="post" action="/login/verify">
-<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<label>Login code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
-<button class="st-refused-out">Log in</button>
-</form></main></body></html>`);
+<label for="verify-email">Email address</label>
+<input id="verify-email" name="email" type="email" autocomplete="email" required maxlength="254">
+<label for="login-code">Login code</label>
+<input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required>
+<button class="st-artist-login-button st-artist-login-secondary">Log in <span aria-hidden="true">→</span></button>
+</form>
+</details>
+</main></body></html>`);
 }
 
 export async function artistLogin(req, env, path, html) {
@@ -102,12 +111,12 @@ export async function artistLogin(req, env, path, html) {
         return loginForm(html, 'We could not request a login code just now. Please try again shortly.');
       }
     }
-    return loginForm(html, 'If this address has a Studio invitation, check your inbox for a login code.');
+    return loginForm(html, 'If this address has a Studio invitation, check your inbox for a login code.', true);
   }
   const token = String(form.get('code') || '');
-  if (!account || !/^\d{6,8}$/.test(token)) return loginForm(html, 'This code could not be verified. Request a fresh code.');
+  if (!account || !/^\d{6,8}$/.test(token)) return loginForm(html, 'This code could not be verified. Request a fresh code.', true);
   const response = await authRequest(env, 'verify', { body: { email, token, type: 'email' } });
-  if (!response.ok) return loginForm(html, 'This code could not be verified. Request a fresh code.');
+  if (!response.ok) return loginForm(html, 'This code could not be verified. Request a fresh code.', true);
   const session = await response.json();
   if (!/^[\w.-]+$/.test(session.access_token || '') || session.user?.email?.toLowerCase() !== email || !session.user?.email_confirmed_at) {
     throw new Bad('Studio sign-in could not be verified', 503);
