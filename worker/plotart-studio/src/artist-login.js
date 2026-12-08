@@ -16,7 +16,7 @@ async function authRequest(env, path, options = {}) {
   try {
     response = await fetch(project + '/auth/v1/' + path, {
       method: options.body ? 'POST' : 'GET',
-      redirect: 'error',
+      redirect: 'manual',
       headers: {
         apikey: env.ARTIST_AUTH_KEY,
         'Content-Type': 'application/json',
@@ -29,7 +29,7 @@ async function authRequest(env, path, options = {}) {
     console.warn('Artist sign-in: provider connection failed', { operation: path, kind: error?.name === 'TypeError' ? 'fetch' : 'other' });
     throw new Bad('Studio sign-in is temporarily unavailable', 503);
   }
-  if (response.status >= 500) {
+  if (response.status >= 500 || (response.status >= 300 && response.status < 400)) {
     console.warn('Artist sign-in: provider error', { operation: path, status: response.status });
     throw new Bad('Studio sign-in is temporarily unavailable', 503);
   }
