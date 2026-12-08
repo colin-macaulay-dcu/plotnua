@@ -56,10 +56,25 @@
    "dhash": "d4c6ce2ef6b6eccc",
    "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
    "stem": "slow-dance-1"
+  },
+  {
+   "dhash": "8f9ff2f0f48e8ed8",
+   "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
+   "stem": "golden-teacher-1"
+  },
+  {
+   "dhash": "5a5eee6e6faea9e3",
+   "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
+   "stem": "dream-repeater-1"
+  },
+  {
+   "dhash": "3c71f1b0c7c2c65c",
+   "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
+   "stem": "soft-landing-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-08T10:32:22.301Z",
+  "approved_at": "2026-12-08T12:53:05.795Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -67,7 +82,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -181,6 +196,174 @@
    "slug": "slow-dance",
    "title": "Slow Dance",
    "w_cm": 30,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "Golden Teacher emerged from a period of reflection as a return to embodied experience. Made through wet-on-wet printing with sparse, intentional brushwork, its physical marks recall dancing, celebration and the energy of a festival. The painting explores how reflection can become embodied knowledge; transformed through movement, colour and sensation.",
+   "h_cm": 70,
+   "id": "wumf97rghy1",
+   "images": [
+    {
+     "alt": "Yellow abstract painting with tones of deep red and blues imprinted",
+     "aspect": 0.65983,
+     "derivatives": [
+      {
+       "file": "golden-teacher-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        396,
+        600
+       ]
+      },
+      {
+       "file": "golden-teacher-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        792,
+        1200
+       ]
+      },
+      {
+       "file": "golden-teacher-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1320,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3088,
+      4680
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on unprimed canvas",
+   "price_eur": 1400,
+   "price_on_request": false,
+   "slug": "golden-teacher",
+   "title": "Golden Teacher",
+   "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Translating what I heard in a dream onto canvas",
+   "h_cm": 16,
+   "id": "wz23k451hef",
+   "images": [
+    {
+     "alt": "Colour field abstract painting; multicolour",
+     "aspect": 1.23734,
+     "derivatives": [
+      {
+       "file": "dream-repeater-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        485
+       ]
+      },
+      {
+       "file": "dream-repeater-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        970
+       ]
+      },
+      {
+       "file": "dream-repeater-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1616
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3764,
+      3042
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on unprimed canvas",
+   "price_eur": 444,
+   "price_on_request": false,
+   "slug": "dream-repeater",
+   "title": "Dream Repeater",
+   "w_cm": 20,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Soft Landing brings together floating forms, delicate gestures and organic, plant-like motifs. Playful marks drift across a softly layered surface, creating a sense of movement, lightness and gentle arrival. The work sits somewhere between an imagined landscape and an abstracted memory.",
+   "h_cm": 50,
+   "id": "wfk1o5kfl7e",
+   "images": [
+    {
+     "alt": "Abstract painting; reds, oranges, pinks",
+     "aspect": 0.79817,
+     "derivatives": [
+      {
+       "file": "soft-landing-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        479,
+        600
+       ]
+      },
+      {
+       "file": "soft-landing-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        958,
+        1200
+       ]
+      },
+      {
+       "file": "soft-landing-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1596,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2792,
+      3498
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, oil pastel and soft pastel on unprimed canvas",
+   "price_eur": 1100,
+   "price_on_request": false,
+   "slug": "soft-landing",
+   "title": "Soft Landing",
+   "w_cm": 40,
    "year": 2026
   }
  ]
