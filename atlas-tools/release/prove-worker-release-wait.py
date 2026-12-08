@@ -107,6 +107,18 @@ rc, o, gh = go([{"runs": [run(101, A)], "jobs": {101: WAITING}, "main": A},
                 {"runs": [run(101, A)], "jobs": {101: APPROVED_RUNNING}, "main": A},
                 {"runs": [run(101, A)], "jobs": {101: DONE}, "main": A, "live": (A, ["run 101 deployed"])}], minutes=10)
 ok("approved and deployed: exit 0 only once plotnua-live-commit reads LIVE = the exact commit", rc == 0 and "WORKER=live" in o)
+# GitHub's jobs endpoint may report a green production job a poll before its final step records settle.  That is not a
+# failed deploy: keep polling and still require the independent live-commit record before accepting it.
+rc, o, _ = go([{"runs": [run(104, A)], "jobs": {104: DONE}, "main": A,
+                "effect": ("none", "deploy step did not run: nothing deployed"), "live": (B, ["old live record"])},
+               {"runs": [run(104, A)], "jobs": {104: DONE}, "main": A,
+                "effect": ("deployed", "deploy step and live check succeeded"), "live": (A, ["run 104 deployed"])}], minutes=5)
+ok("green job with temporarily stale step records is retried, then confirmed by the exact live commit",
+   rc == 0 and "still settling" in o and "WORKER=live" in o)
+rc, o, _ = go([{"runs": [run(105, A)], "jobs": {105: DONE}, "main": A,
+                "effect": ("none", "deploy step did not run: nothing deployed"), "live": (A, ["run 105 deployed"])}])
+ok("green job with stale steps is accepted only when the independent live record already names the exact commit",
+   rc == 0 and "WORKER=live" in o)
 rc, o, _ = go([{"runs": [run(102, A)], "jobs": {102: ROUTINE}, "main": A, "live": (A, [])}])
 ok("routine or already-approved deploy (approval job skipped): live without waiting, no approval notice", rc == 0 and "APPROVAL NEEDED" not in o)
 # 3 the commit is matched exactly; the newest run for it counts

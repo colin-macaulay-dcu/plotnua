@@ -161,6 +161,34 @@ def wait(sha, gh, minutes, poll, clock=time.monotonic, sleep=time.sleep):
                             return finish("superseded", "the Worker now serves %s: main moved on" % live[:12])
                         return finish("unknown", "the Worker job deployed, but the live commit reads %s, not %s"
                                       % ((live or "unknown")[:12], sha[:12]))
+                    # GitHub can expose a successful job before its final step records have settled.  In that brief
+                    # window effect() sees no deploy step and used to declare a false failure, even though the same
+                    # job's deploy and live-check steps appeared moments later.  A green job is not enough to prove a
+                    # deployment, but it is enough to keep polling: accept only the independent live-commit record.
+                    if c == "success" and kind in ("none", "unknown"):
+                        head = gh.main_head()
+                        if "superseded" in why or (kind == "none" and head not in ("", sha)):
+                            return finish("superseded", "%s (main moved on): %s" % (why, link))
+                        live, lines = gh.live_commit()
+                        for line in lines:
+                            print("  " + line)
+                        if live == sha:
+                            summary("- Worker deploy [run %s](%s): plotnua.ie serves `%s` (live record settled before "
+                                    "the job-step record)" % (run["id"], link, sha[:12]))
+                            return finish("live", "the successful Worker job's step record was still settling, but "
+                                          "plotnua-live-commit.py reads LIVE=%s" % live[:12])
+                        say = "run %s: production succeeded; deployment step record is still settling (%s)" % \
+                              (run["id"], why)
+                        # Do not classify this as failed.  Re-read the job and live record on the next poll; if they
+                        # never become conclusive, the normal deadline below fails closed as unknown.
+                        if clock() >= deadline:
+                            return finish("unknown", "the Worker production job succeeded, but its deployment record "
+                                          "did not settle after %d minutes (%s)" % (minutes, why))
+                        if say != last:
+                            print("  waiting: " + say)
+                            last = say
+                        sleep(poll)
+                        continue
                     if "superseded" in why or (kind == "none" and gh.main_head() not in ("", sha)):
                         return finish("superseded", "%s (main moved on): %s" % (why, link))
                     if kind == "none":
