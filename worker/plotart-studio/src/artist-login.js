@@ -7,6 +7,18 @@ export function usesArtistLogin(req, env) {
   return Boolean(env.ARTIST_LOGIN_ORIGIN && new URL(req.url).origin === env.ARTIST_LOGIN_ORIGIN);
 }
 
+export function artistLoginAllowed(email, env) {
+  if (env.SANDBOX === 'true' || env.ARTIST_LOGIN_PUBLIC === 'true') return true;
+  return String(env.ARTIST_LOGIN_PILOT_EMAILS || '').split(',').some(entry => entry.trim().toLowerCase() === email);
+}
+
+export function artistInvitationOrigin(defaultOrigin, env) {
+  if (env.ARTIST_LOGIN_PUBLIC !== 'true') return defaultOrigin;
+  const origin = env.ARTIST_LOGIN_ORIGIN;
+  if (!origin || !/^https:\/\/[a-z0-9.-]+$/.test(origin)) return defaultOrigin;
+  return origin;
+}
+
 async function authRequest(env, path, options = {}) {
   const project = env.ARTIST_AUTH_URL;
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(project || '') || !env.ARTIST_AUTH_KEY) {
@@ -100,7 +112,7 @@ export async function artistLogin(req, env, path, html) {
   const form = await req.formData();
   const email = String(form.get('email') || '').trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) throw new Bad('Enter a valid email address', 400);
-  const account = await env.DB.prepare("SELECT id FROM artists WHERE email=? AND account_status IN ('invited','active')").bind(email).first();
+  const account = artistLoginAllowed(email, env) && await env.DB.prepare("SELECT id FROM artists WHERE email=? AND account_status IN ('invited','active')").bind(email).first();
   if (path === '/login/code') {
     if (account) {
       try {

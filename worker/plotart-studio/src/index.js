@@ -9,7 +9,7 @@
    reach rows WHERE artist_id = their own id, taken from the verified token. State changes need same-origin requests
    with the X-Studio header. Images are private (R2) and served only to their artist and the founder. */
 import { verifyAccess, who } from './auth.js';
-import { artistLogin, usesArtistLogin } from './artist-login.js';
+import { artistInvitationOrigin, artistLogin, usesArtistLogin } from './artist-login.js';
 import * as L from './lib.js';
 import * as AG from './agreement.js';
 import * as GAR from './gallery-application-review.js';
@@ -2108,7 +2108,7 @@ async function route(req, env) {
           { ref: b.application_ref, fields: prefill.fields, skipped: prefill.skipped, ...(prefill.reason ? { reason: prefill.reason } : {}) });
       }
       // Invitation email (sent only when email is switched on; otherwise the desk says to send it by hand).
-      const studio = url.origin, first = name.split(' ')[0];
+      const studio = artistInvitationOrigin(url.origin, env), first = name.split(' ')[0];
       const started = prefill.fields.map(k => PREFILL_LABEL[k]);
       const startedList = started.length > 1 ? `${started.slice(0, -1).join(', ')} and ${started[started.length - 1]}` : started[0];
       const prefillPara = started.length
