@@ -324,7 +324,13 @@ for name in PAGES:
     for n in demo_names:
         need(not re.search(r"\b%s\b" % re.escape(n), vt) and not re.search(r"\b%s\b" % re.escape(html.escape(n)), s),
              "L3 %s carries demonstration content (text or markup): %s" % (name, n))
-    if name == OPP.COMMISSIONS:
+    if name in ("gallery/index.html", "spaces/index.html", "being/index.html"):
+        # Gallery cards (founder brief 8 Dec 2026) show the selected work's public price or honest display status. Both
+        # gallery regions are independently re-derived and checked below; euro figures remain forbidden everywhere else.
+        _outside_gallery = outside_grid(s.encode()).decode()
+        need("€" not in visible_text(_outside_gallery) and "&euro;" not in _outside_gallery,
+             "L3 %s shows a euro price outside its generated gallery" % name)
+    elif name == OPP.COMMISSIONS:
         # Commissions price guide (growth round 2, 27 Nov 2026): euro figures only inside the generated artist list, which
         # L19 proves is exactly OPP.update() of the published galleries (each artist's available-work price range);
         # outside that region the page, like every other page, carries no euro figure.
@@ -589,8 +595,8 @@ if vg:
     need(bool(_region), "L11 the Virtual Gallery collection region (pa-vg-collection markers) is missing or duplicated")
     # One curated gallery (founder approval 26 Nov 2026): below the opening row, "Explore the Gallery" introduces every
     # other artist with the editorial card (artwork, title and year, photo credit, name, practice and public location,
-    # a short introduction from their own biography, View Gallery), in the founder's order, each artist ONCE across the
-    # opening row and the cards. No position numbers, no Founding positions index, no prices.
+    # a concise process introduction, selected-work price or display status, View Gallery), in the founder's order, each
+    # artist ONCE across the opening row and the cards. No position numbers or Founding positions index.
     _gl = re.search(r'\n  <ol class="pa-fa-list pa-gl n-([123])" aria-label="Artists in the gallery">(.*?)\n  </ol>', _region, re.S)
     _items = re.findall(r'\n    <li class="pa-fa-item( is-textonly)?" data-pa-curated="([a-z0-9-]+):([a-z0-9]+)">(.*?)</li>', _gl.group(2), re.S) if _gl else []
     need(not _gl or len(re.findall(r"<li\b", _gl.group(2))) == len(_items), "L11 the gallery holds something other than artist cards")
@@ -650,8 +656,11 @@ if vg:
     need('id="vgColH"' not in vg and "Explore the Gallery" not in vgv and "Explore More Artists" not in vgv and "Artists in Focus" not in vgv and "twenty-five galleries" not in vgv,
          "L11 the gallery carries a second heading after the opening row (removed 26 Nov 2026; Artists in Focus retired)")
     _vgall = vg.split("<main", 1)[-1].split("</main>")[0]
-    need(not re.search(r"€|\bEUR\b|Price on request|\bprice\b|\bsold\b|\bcm\b", re.sub(r"\s+", " ", visible_text(_vgall)), re.I),
-         "L11 the gallery overview shows prices or sale details (they stay in the artists' galleries and Browse All Artworks)")
+    _shown_items = re.findall(r'<li class="pa-(?:op|fa)-item[^>]*>(.*?)</li>', _vgall, re.S)
+    need(_shown_items and all(len(re.findall(r'class="pa-fa-price"', x)) == 1 for x in _shown_items),
+         "L11 every gallery artwork must show exactly one public price or honest display status")
+    need(not re.search(r"\bcm\b", re.sub(r"\s+", " ", visible_text(_vgall)), re.I),
+         "L11 the gallery overview shows artwork dimensions (they stay in the artist's gallery)")
     _vgimgs = re.findall(r"<img\b[^>]*>", _vgm)
     # A published gallery with no works on show keeps its place with the empty state and no picture (founder decision
     # 1 Nov 2026): one picture per open gallery, except those. Every picture is a published artist's own work image.
@@ -1433,10 +1442,10 @@ _l27_js = open(os.path.join(PA, "assets", "plotart.js"), encoding="utf-8").read(
 need(all(x in _l27_js for x in ('pa-lb-prev', 'pa-lb-next', "e.key === 'ArrowLeft'", "e.key === 'ArrowRight'", 'pa-lb-count'))
      and all(x in _l27_css for x in ('.pa-lb-step', '.pa-lb-prev', '.pa-lb-next', '.pa-lb-count')),
      "L27 the enlarged-image viewer must have visible previous/next controls, a position count and Left/Right keyboard navigation")
-need(all(x in _l27_js for x in ('pa-aw-near-nav', 'pa-aw-near--', "pageNav.querySelector('a[rel=\"' + rel + '\"]')"))
+need(all(x in _l27_js for x in ('pa-aw-stage', 'pa-aw-near-nav', 'pa-aw-near--', "pageNav.querySelector('a[rel=\"' + rel + '\"]')"))
      and 'pa-aw-near-t' not in _l27_js
-     and all(x in _l27_css for x in ('.pa-aw-near-nav', '.pa-aw-near--prev', '.pa-aw-near--next', 'width:44px', 'height:44px')),
-     "L27 artwork pages must copy their real previous/next links into compact arrow-only controls that do not cover the painting")
+     and all(x in _l27_css for x in ('.pa-aw-stage', '.pa-aw-near-nav', 'inset:50% 0 auto', 'width:44px', 'height:44px')),
+     "L27 artwork pages must copy their real previous/next links into compact arrow-only controls midway beside the painting")
 _l27_home = open(os.path.join(PA, "index.html"), encoding="utf-8").read()
 _l27_gallery = open(os.path.join(PA, "gallery", "index.html"), encoding="utf-8").read()
 need('class="pa-wrap pa-klarna-top"' in _l27_home and 'class="pa-wrap pa-klarna-top"' in _l27_gallery

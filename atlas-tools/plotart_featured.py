@@ -7,17 +7,16 @@ The page (plotart/gallery/index.html) shows ONE arrangement, chosen by the found
 Every artist appears ONCE. Artists in Focus is no longer a separate section (its historical selection is kept in the
 Studio, never shown). Each artist is introduced by the same editorial card (the former Artists in Focus card): the
 representative artwork, its title and year, the photographic credit where the artist gave one, the artist's name, their
-practice and their public location line where they authorised one (plotart_gallery_pages.meta_line), a short
-introduction taken from the start of their own published biography (about 30-45 words, whole sentences), with only the
-exact public proofreading corrections defined in plotart_gallery_pages applied, and
-"View Gallery". No prices, dimensions, materials or availability: those stay in the artist's own gallery and Browse All
-Artworks. Nothing is invented here; anything missing is simply left out.
+practice and their public location line where they authorised one (plotart_gallery_pages.meta_line), a concise
+process-led introduction drawn from their published statement or biography, the selected work's public price or
+display status, and "View Gallery". The descriptions use the same one-sentence editorial form so every artist receives
+equal space; full statements and biographies remain in the artist's own gallery.
 
 What can be shown comes ONLY from the published galleries (plotart/artists/*/gallery.json):
   - opening row: the founder's chosen work must be shown AND available in the approved, published gallery, with a main
     photograph; otherwise the place is LEFT EMPTY (no substitution; the Studio names the vacancy to the founder);
     (1 Dec 2026) places 4+ only: for an artist with NO available work, a display-only work (sold or not for sale) may be
-    chosen, and the first one is used automatically. Cards never show price or availability.
+    chosen, and the first one is used automatically. Cards show the honest display status instead of a price.
     (1 Dec 2026, 22:37) DELIBERATE founder curation: an item marked "display": true names a display-only work the founder
     chose on purpose; it is shown in any place, the opening row included, while it stays published for display. The page
     records these choices in a pa-display list. Automatic selection is unchanged (available work first).
@@ -55,7 +54,6 @@ CHOSEN_DISPLAY = re.compile(r"<!-- pa-display:([a-z0-9,:-]*) -->")     # publish
 PAGE = "gallery/index.html"           # under plotart/
 BASE = "../"                         # from plotart/gallery/ to plotart/
 OPEN_MAX = 3
-INTRO_WORDS = (30, 45)               # the short introduction: about 30-45 words of the artist's own published biography
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+){0,6}$")
 WORK_ID = re.compile(r"^w[0-9a-z]{4,30}$")
 E = lambda s: html.escape(str(s), quote=True)
@@ -63,8 +61,47 @@ _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-ɏ\"'‘“(])")
 # The opening row before the founder's first Curate publication (21 Nov 2026), kept only for the old proofs' fixtures.
 OPENING = [("carmel-marrinan", "wg1by72jg3b"), ("daniel-chester", "wfhtcyurvgf"), ("clare-o-connor", "w226r60hfsh")]
 
+# Contemporary gallery process lines (founder brief, 8 Dec 2026). Each is grounded in the artist's published statement
+# or biography; the four lines used in the PlotArt Dublin film are kept in that film's concise editorial style.
+PROCESS_INTRO = {
+    "anna-marie-savage": "Brings environmental research, fieldwork and microscopy into abstract paintings that make unseen ecological systems visible.",
+    "anna-matykiewicz": "Uses spontaneous acrylic and ink marks to transform faces and figures into layered studies of presence and identity.",
+    "carmel-marrinan": "Uses bold brushstrokes and expressive colour to transform observed places into joyful, symbolic landscapes.",
+    "carolyn-walsh": "Combines painting, photography, printmaking and collage to explore places, memory and belonging.",
+    "ciara-tuite": "Combines bright tones, gestural brushwork and poetic text to explore body memory, ritual and motherhood.",
+    "clare-o-connor": "Creates tactile abstract labyrinths through colour, flow and movement, exploring energy, consciousness and the subconscious mind.",
+    "daire-lynch": "Paints the human form and Atlantic landscapes to bring emotion, memory and the nuances of lived experience forward.",
+    "daniel-chester": "Paints Irish landscapes through a Romantic lens, using atmosphere and light to heighten their emotional presence.",
+    "david-king": "Uses painting and sculpture to investigate identity, memory, power and the individual’s place within wider structures.",
+    "derval-freeman": "Lets colour and intuition lead abstract paintings where memory, landscape and emotion meet.",
+    "fintan-whelan": "Layers pigments and unconventional materials with precision to evoke the forces of nature.",
+    "helen-o-connell": "Uses colour, shape and symbolism to explore contradictions, small joys and the complexity of being human.",
+    "jonathan-dickson": "Intensifies his visceral response to compelling places and objects through sustained, perceptive acts of painting.",
+    "karen-ebbs": "Works intuitively with colour and abstraction to explore perception, consciousness and the nature of reality.",
+    "kevin-sharkey": "Paints bold colour-driven abstractions and figurative works, using energetic gesture and contrast for immediate visual impact.",
+    "leah-hewson": "Paints in a flow state to explore the unconscious through evolving abstract forms, colour and movement.",
+    "leah-ward": "Builds intuitive abstract paintings through colour, movement and texture, guided by mountains, coastline and emotion.",
+    "lena-fawaz": "Layers bold colours, shapes and scratches in a playful flow state, using painting for reflection and healing.",
+    "liv-webster": "Moves between portraiture and abstraction, using colour and gesture to explore identity, emotion and memory.",
+    "louise-shearer": "Moves between abstraction and representation to explore nature, human experience and the unseen forces connecting them.",
+    "mark-kavanagh-rasher": "Uses psychologically charged oil painting and raw immediacy to explore relationships and the human experience.",
+    "martina-furlong": "Layers and works back into paint, mixing landscape, memory and intuition to create tactile, colour-rich surfaces.",
+    "naomi-taitz-duffy": "Uses acrylic, ink and raw pigment to turn fragmented forms into bold, textured geometric puzzles.",
+    "nessa-mccormack": "Uses vibrant colour, rhythm and movement to celebrate the energy connecting nature and human experience.",
+    "nick-munier": "Draws on music, fashion and everyday life to experiment with shape, texture and contrast.",
+    "olivia-jones": "Uses hard-edge geometry and linear perspective to construct passages, thresholds and otherworldly spaces.",
+    "paul-kerr": "Begins with mystery, building intricate, flowing colour into imaginative and otherworldly paintings.",
+    "pigsy": "Layers bold marks, imagery and fragmented language to explore the psyche, memory and identity.",
+    "ronan-bowes": "Constructs, deconstructs and reassembles paint, textiles and found materials to process memory, trauma and the lived environment.",
+    "sarah-fitzgibbon": "Layers translucent halftone colour and geometric forms in hand-pulled screenprints that shift, vibrate and fold.",
+    "siobhan-heraty": "Builds light-filled landscapes in intuitive acrylic and mixed-media layers shaped by sea, mountains and shifting skies.",
+    "sophia-vigne-welsh": "Builds colour-driven abstractions on unprimed canvas, exploring how landscape, sensation and memory remain within us.",
+    "steve-healy": "Paints ordinary moments, landscape and island history to hold the character and atmosphere of Inis Mór.",
+    "thomas-scerri": "Layers and subtracts paint and sculptural material to examine tension between human intervention and the natural world.",
+}
 
-def intro(bio, words=INTRO_WORDS):
+
+def intro(bio, words=(30, 45)):
     """The start of the artist's published biography, verbatim: whole sentences up to the word limit (at least the first
     sentence; later ones are added while the total stays within it, and the excerpt always ends at a complete sentence).
     Only a first sentence longer than the limit is shortened, at a comma or word, with an ellipsis. A leading one-to-three-word heading line without a full
@@ -111,7 +148,7 @@ DISPLAY = ("sold", "not_for_sale")   # display-only (founder, 1 Dec 2026): appro
 
 def _display(pkg, w):
     """A display-only work may represent its artist: shown in the approved, published gallery with a main photograph,
-    and sold or not for sale. Gallery cards never show price or availability, so nothing here offers it for sale."""
+    and sold or not for sale. The gallery card labels that status, so nothing here offers it for sale."""
     return (pkg.get("publication", {}).get("state") == "approved" and w in P.shown(pkg)
             and w.get("availability") in DISPLAY and _main(w) is not None)
 
@@ -190,12 +227,14 @@ def representative(pkg, choice, deliberate=False):
 def _credit(w, im, page):
     year = (", %s" % E(w["year"])) if w.get("year") else ""
     photo = (' · <span class="pa-fa-photo">Photo: %s</span>' % E(im["photo_credit"])) if im.get("photo_credit") else ""
-    return '<a href="%s" data-pa-track="gallery_card_work"><i>%s</i></a>%s%s' % (E(page), E(w["title"]), year, photo)
+    return ('<span class="pa-fa-work"><a href="%s" data-pa-track="gallery_card_work"><i>%s</i></a>%s%s</span>'
+            '<strong class="pa-fa-price">%s</strong>') % (E(page), E(w["title"]), year, photo, E(P.price_line(w)))
 
 
 def _text(pkg, gallery, cls=""):
     a = pkg["artist"]
-    meta, words = P.meta_line(a), intro(P.display_bio(a))
+    meta = P.meta_line(a)
+    words = PROCESS_INTRO.get(a["slug"]) or intro(a.get("statement") or P.display_bio(a), (12, 24))
     return ('<div class="pa-fa-text%s"><h2 class="pa-fa-name">%s</h2>%s%s'
             '<p class="pa-fa-act"><a class="pa-fa-cta" href="%s" data-pa-track="gallery_card_artist">View Gallery <span aria-hidden="true">&rarr;</span>'
             '<span class="pa-vgc-sr"> of %s</span></a></p></div>') % (

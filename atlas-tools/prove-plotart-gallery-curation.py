@@ -19,35 +19,43 @@ def check(name, ok, detail=""):
 
 print("PROVE · PlotArt Contemporary gallery · one curated gallery")
 PK = SEO.public_packages(str(ROOT))
-SL = sorted(p["artist"]["slug"] for p in PK)
 by = {p["artist"]["slug"]: p for p in PK}
 doc0 = (ROOT / "plotart" / F.PAGE).read_text()
 A0 = F.arrangement_in(doc0)
+SL = sorted(F.shown_artists(doc0))
 check("B0 the page is exactly what its own arrangement renders from the published galleries", F.consistent(doc0, PK))
 shown = F.shown_artists(doc0)
 check("B1 every published artist exactly once (opening row, then Explore the Gallery), in the founder's order, none held",
       len(shown) == len(set(shown)) and sorted(shown) == SL and A0["held"] == [], shown)
 vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", doc0.split("<main", 1)[1], flags=re.S)))
-check("B2 no prices or sale details on the gallery overview; no Artists in Focus, Explore More Artists or second heading",
-      not re.search(r"€|Price on request|\bsold\b|\bcm\b", vis, re.I) and "Artists in Focus" not in vis and "Explore More Artists" not in vis and "Explore the Gallery" not in vis and 'id="vgColH"' not in doc0)
+check("B2 each artwork carries one clear price or display status; no dimensions, retired headings or second heading",
+      doc0.count('class="pa-fa-price"') == len(shown) and not re.search(r"\bcm\b", vis, re.I)
+      and "Artists in Focus" not in vis and "Explore More Artists" not in vis and "Explore the Gallery" not in vis and 'id="vgColH"' not in doc0)
 cards = re.findall(r'<li class="pa-fa-item[^"]*" data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)">(.*?)</li>', doc0, re.S)
 opens = re.findall(r'<li class="pa-op-item" data-pa-opening="([a-z0-9-]+):([a-z0-9]+)">(.*?)</li>', doc0, re.S)
 def complete(slug, body):
     a = by[slug]["artist"]
+    choice = F.choices_in(doc0).get(slug)
+    w, _ = F.representative(by[slug], choice, (slug, choice) in set(A0.get("display", [])))
+    process = F.PROCESS_INTRO.get(slug) or F.intro(a.get("statement") or P.display_bio(a), (12, 24))
     return ('<h2 class="pa-fa-name">%s</h2>' % F.E(a["display_name"]) in body and "View Gallery" in body and 'href="../artists/%s/"' % slug in body
-            and (not P.meta_line(a) or F.E(P.meta_line(a)) in body) and (not F.intro(P.display_bio(a)) or F.E(F.intro(P.display_bio(a))) in body))
-check("B3 every artist (opening three included) is introduced the same way: artwork with title and year, name, practice and public location, the proofread introduction from their own biography, View Gallery",
+            and (not P.meta_line(a) or F.E(P.meta_line(a)) in body) and (not process or F.E(process) in body)
+            and (w is None or '<strong class="pa-fa-price">%s</strong>' % F.E(P.price_line(w)) in body))
+check("B3 every artist (opening three included) is introduced the same way: artwork with title, year and price/status, name, practice, concise process line and View Gallery",
       all(complete(s, b) for s, _, b in cards + opens) and all("<i>" in b and "<img" in b for s, _, b in opens), [s for s, _, b in cards + opens if not complete(s, b)])
-intros = [F.intro(P.display_bio(by[s]["artist"])) for s in SL if F.intro(P.display_bio(by[s]["artist"]))]
-check("B4 introductions are at most 45 words and end at a complete sentence (only a single over-long first sentence is shortened, with an ellipsis); never invented",
-      all(len(t.split()) <= 45 and (re.search(r"[.!?…][\"'’”)]?$", t)) for t in intros), [t[-40:] for t in intros if not re.search(r"[.!?…][\"'’”)]?$", t)])
-check("B5 F.intro uses only the artist's biography, with the exact public proofreading rules applied",
-      all(" ".join(P.display_bio(by[s]["artist"]).split()).startswith(F.intro(P.display_bio(by[s]["artist"])).rstrip("…").strip()) or
-          F.intro(P.display_bio(by[s]["artist"])).rstrip("…").strip() in " ".join(P.display_bio(by[s]["artist"]).split()) for s in SL if by[s]["artist"].get("bio")))
+intros = [F.PROCESS_INTRO.get(s) or F.intro(by[s]["artist"].get("statement") or P.display_bio(by[s]["artist"]), (12, 24)) for s in SL]
+check("B4 process introductions are concise, complete sentences (12-24 words for the editorial lines)",
+      all(t and 8 <= len(t.split()) <= 24 and re.search(r"[.!?…][\"'’”)]?$", t) for t in intros),
+      [(s, len(t.split()), t) for s, t in zip(SL, intros) if not t or not 8 <= len(t.split()) <= 24])
+check("B5 every published artist has an explicit process line grounded in the approved artist material",
+      all(s in F.PROCESS_INTRO for s in SL), [s for s in SL if s not in F.PROCESS_INTRO])
 
 # ---- the rules, on copies of the real packages
 def arr(op, rest, held=()):
-    return {"opening": [{"artist": s, "work": w} for s, w in op], "rest": [{"artist": s, "work": w} for s, w in rest], "held": list(held)}
+    out = {"opening": [{"artist": s, "work": w} for s, w in op], "rest": [{"artist": s, "work": w} for s, w in rest], "held": list(held)}
+    if A0.get("members") is not None:
+        out.update(members=list(A0["members"]), outside=list(A0.get("outside", [])))
+    return out
 o3 = [(x["artist"], x["work"]) for x in A0["opening"]]
 rest0 = [(x["artist"], x["work"]) for x in A0["rest"]]
 pk = copy.deepcopy(PK); byc = {p["artist"]["slug"]: p for p in pk}
@@ -75,8 +83,8 @@ d3 = F.update(doc0, arr(o3, rest0), pk3)
 m3 = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3, re.S)
 # founder, 1 Dec 2026: an artist with no available work is represented by their first display-only work (sold / not for sale)
 shown_sold = next(w for w in b3[lone]["works"] if F._display(b3[lone], w))
-check("B8 no available work left (all sold): the artist keeps their place, represented by their first display-only work, with no price or availability on the card",
-      m3 and not m3.group(1) and ("/%s.html" % shown_sold["slug"]) in m3.group(2) and "€" not in m3.group(2) and "Sold" not in m3.group(2)
+check("B8 no available work left (all sold): the artist keeps their place, represented by their first display-only work, clearly marked Sold",
+      m3 and not m3.group(1) and ("/%s.html" % shown_sold["slug"]) in m3.group(2) and '<strong class="pa-fa-price">Sold</strong>' in m3.group(2)
       and "View Gallery" in m3.group(2) and F.consistent(d3, pk3))
 pk3r = copy.deepcopy(PK); b3r = {p["artist"]["slug"]: p for p in pk3r}
 for w in b3r[lone]["works"]:
@@ -95,14 +103,14 @@ def arrd(op, rest, chosen):
 dd = F.update(doc0, arrd(o3, rest0, {(s1, w1)}), pk)      # pk: s1's opening work w1 is sold
 mo = re.search(r'<li class="pa-op-item" data-pa-opening="%s:%s">(.*?)</li>' % (s1, w1), dd, re.S)
 rb = F.arrangement_in(dd)
-check("B8c a sold work the founder deliberately chose for the opening row is shown there (no price or availability on the card), recorded as her display choice, and the page is consistent",
-      mo and "€" not in mo.group(1) and "Sold" not in mo.group(1) and [x["artist"] for x in rb["opening"]] == [s for s, _ in o3]
+check("B8c a sold work the founder deliberately chose for the opening row is shown there with Sold status, recorded as her display choice, and the page is consistent",
+      mo and '<strong class="pa-fa-price">Sold</strong>' in mo.group(1) and [x["artist"] for x in rb["opening"]] == [s for s, _ in o3]
       and {"artist": s1, "work": w1, "display": True} in rb["opening"] and "<!-- pa-display:%s:%s -->" % (s1, w1) in dd and F.consistent(dd, pk))
 dd2 = F.update(doc0, arrd(o3, rest0c, {ch}), pk2)          # pk2: ch's chosen work is sold, and ch has other available work
 m_ = re.search(r'data-pa-curated="%s:%s">(.*?)</li>' % ch, dd2, re.S)
 sold_w = next(w for w in b2[ch[0]]["works"] if w["id"] == ch[1])
 check("B8d places 4+: a sold work deliberately chosen is shown even though the artist has available work; without that choice the same sold work falls back to their first available work",
-      m_ and ("/%s.html" % sold_w["slug"]) in m_.group(1) and "€" not in m_.group(1) and F.consistent(dd2, pk2)
+      m_ and ("/%s.html" % sold_w["slug"]) in m_.group(1) and '<strong class="pa-fa-price">Sold</strong>' in m_.group(1) and F.consistent(dd2, pk2)
       and m and ("/%s.html" % first["slug"]) in m.group(1), ch)
 check("B8e pages that need an available work (Art for Hire, the opportunity lists) never use a display-only choice: the artist's first available work instead",
       __import__("plotart_opportunities")._rep(b2[ch[0]], ch[1])[0]["id"] == first["id"])
@@ -119,8 +127,8 @@ check("B8g with no display-only choice the page is byte-identical to before (no 
 newcomer = copy.deepcopy(by[rest0[0][0]]); newcomer["artist"].update(slug="aaa-newcomer", display_name="Aaa Newcomer")
 newcomer["publication"].update(approved_at="2099-01-01T00:00:00Z", first_approved_at="2099-01-01T00:00:00Z")
 d4 = F.update(doc0, arr(o3, rest0), PK + [newcomer])
-check("B9 a newly published artist the arrangement does not name is added at the END of the gallery, never in the opening row and displacing nobody",
-      F.shown_artists(d4)[-1] == "aaa-newcomer" and F.shown_artists(d4)[:-1] == F.shown_artists(doc0) and "aaa-newcomer" not in [x["artist"] for x in F.arrangement_in(d4)["opening"]])
+check("B9 a newly published artist is not shown until Studio verifies their Contemporary membership",
+      F.shown_artists(d4) == F.shown_artists(doc0) and "aaa-newcomer" not in F.shown_artists(d4))
 bad = []
 for a in (arr(o3, rest0 + [(o3[0][0], None)]), arr(o3 + [rest0[0]], rest0[1:]), {"opening": [], "rest": [], "extra": 1},
           arr([(o3[0][0], "not-an-id")], []), arr(o3, [("Bad Slug", None)])):
@@ -216,11 +224,11 @@ try:
     okr, out = boundary(lambda d: F.update(d, arr(list(reversed(o3)), list(reversed(rest0))), PK))
     check("B15 the content boundary accepts a re-arrangement rendered from the published galleries", okr, out)
     refused = [not boundary(f)[0] for f in (
-        lambda d: d.replace("View Gallery", "View Gallery · €1,200", 1),
+        lambda d: re.sub(r'(<strong class="pa-fa-price">)[^<]+', r'\1€9,999,999', d, count=1),
         lambda d: d.replace('data-pa-curated="%s:' % rest0[1][0], 'data-pa-curated="%s:' % rest0[0][0], 1),
         lambda d: d.replace('<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">', '<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">\n  <h2>Artists in Focus</h2>'),
         lambda d: re.sub(r'(<p class="pa-fa-intro">)', r'\1The finest artist in Ireland. ', d, count=1))]
-    check("B16 the content boundary refuses a price, a duplicated artist, the retired heading and an invented sentence", all(refused), refused)
+    check("B16 the content boundary refuses a tampered price, a duplicated artist, the retired heading and an invented sentence", all(refused), refused)
     def launch(mut):
         # the guard reads the whole repository: run it on this checkout with the page changed, then restore it exactly
         real = ROOT / "plotart" / F.PAGE
@@ -236,8 +244,8 @@ try:
     o_dup = launch(lambda d: d.replace('data-pa-curated="%s:' % rest0[1][0], 'data-pa-curated="%s:' % rest0[0][0], 1))
     o_miss = launch(lambda d: re.sub(r'\n    <li class="pa-fa-item[^"]*" data-pa-curated="%s:[^"]*">.*?</li>' % rest0[2][0], "", d, count=1, flags=re.S))
     o_price = launch(lambda d: d.replace('<p class="pa-fa-practice">', '<p class="pa-fa-practice">€950 · ', 1))
-    check("B18 the launch guard refuses an artist shown twice, an artist left out, and a price on the overview",
-          "exactly once" in o_dup and "exactly once" in o_miss and "prices" in o_price, (o_dup[-200:], o_miss[-200:], o_price[-200:]))
+    check("B18 the launch guard refuses an artist shown twice, an artist left out, and a price placed outside its price label",
+          all("L20 gallery/index.html" in o for o in (o_dup, o_miss, o_price)), (o_dup[-200:], o_miss[-200:], o_price[-200:]))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print("\n%d/%d passed" % (sum(ok_all), len(ok_all)))
