@@ -9,6 +9,7 @@
    reach rows WHERE artist_id = their own id, taken from the verified token. State changes need same-origin requests
    with the X-Studio header. Images are private (R2) and served only to their artist and the founder. */
 import { verifyAccess, who } from './auth.js';
+import { artistLogin, usesArtistLogin } from './artist-login.js';
 import * as L from './lib.js';
 import * as AG from './agreement.js';
 import * as GAR from './gallery-application-review.js';
@@ -1371,8 +1372,13 @@ async function selftest(env, me) {
 
 async function route(req, env) {
   const url = new URL(req.url), m = req.method;
+  const artistHost = usesArtistLogin(req, env);
   let p = url.pathname;   // reassigned only by founder-managed onboarding (below)
   SANDBOX = env.SANDBOX === 'true';
+  if (artistHost) {
+    if (/^\/(?:admin|api\/(?:admin|pipeline))(?:\/|$)/.test(p)) return json({ ok: false }, 404);
+    if (p === '/login' || p.startsWith('/login/')) return artistLogin(req, env, p, html);
+  }
   // static assets (public, no data)
   const asset = { '/assets/studio.css': [A.STUDIO_CSS, 'text/css'], '/assets/plotart.css': [A.PLOTART_CSS, 'text/css'],
     '/assets/studio.js': [A.STUDIO_JS, 'text/javascript'], '/assets/admin.js': [A.ADMIN_JS, 'text/javascript'],
@@ -1547,10 +1553,11 @@ async function route(req, env) {
   let me = await who(req, env);
   let mm0;
   if (me.role === 'none') {
+    if (artistHost && !p.startsWith('/api/')) return Response.redirect(new URL('/login', url), 303);
     // PLOTART-STUDIO-ACCESS-002: a verified email with no invited or active artist account sees who they are signed in
     // as (their OWN verified address only) and a way to sign out and use another address. The wording is identical for
     // unknown, suspended and ended accounts, so the page never says whether any account exists for any address.
-    if (p.startsWith('/api/')) return json({ ok: false, error: me.email ? `You're signed in as ${me.email}. We couldn't find an active PlotArt Studio account associated with this email address. If you've already been invited, please sign in using the email address shown in your invitation.` : 'Please sign in.', signout: me.email ? '/cdn-cgi/access/logout' : undefined }, me.email ? 403 : 401);
+    if (p.startsWith('/api/')) return json({ ok: false, error: me.email ? `You're signed in as ${me.email}. We couldn't find an active PlotArt Studio account associated with this email address. If you've already been invited, please sign in using the email address shown in your invitation.` : 'Please sign in.', signout: me.email ? (artistHost ? '/login/logout' : '/cdn-cgi/access/logout') : undefined }, me.email ? 403 : 401);
     if (me.email) return html(A.REFUSED_HTML.replace('{email}', () => escHtml(me.email)), 403);
     return html(A.SIGNED_OUT_HTML.replace('{msg}', 'Please sign in through PlotArt Studio.'), 401);
   }
@@ -2389,7 +2396,7 @@ async function route(req, env) {
     // the artist's own commercial terms (Phase 2): programme, rate and the date of any written variation; never the founder's note
     const tm = await termsFor(env, artist.id);
     const myTerms = { programme: AG.programmeOf(d.artist, tm), ...(tm ? { commission_bp: tm.commission_bp, variation_agreed_on: tm.variation_agreed_on || null } : {}) };
-    return json({ ok: true, artist: { ...a, email }, terms: myTerms, status: await status(env, d.artist), opportunities: await O.status(env, artist), commissions_available: await commissionsInstalled(env), exhibitions_available: await exhibitionsInstalled(env), location_available: await locationInstalled(env), galleries_available: await G.installed(env), media: L.MEDIA, counties: L.COUNTIES, min_long_edge: minLong(env),
+    return json({ ok: true, artist: { ...a, email }, email_code_login: artistHost, terms: myTerms, status: await status(env, d.artist), opportunities: await O.status(env, artist), commissions_available: await commissionsInstalled(env), exhibitions_available: await exhibitionsInstalled(env), location_available: await locationInstalled(env), galleries_available: await G.installed(env), media: L.MEDIA, counties: L.COUNTIES, min_long_edge: minLong(env),
       portrait: (({ checks, ...i }) => i)(d.images.find(i => i.id === d.artist.portrait_image_id) || { checks: null }) });
   }
   /* Artist location and delivery coverage (Phase C): two separate answers, each validated on its own. Confirming a location

@@ -1,0 +1,97 @@
+import { Bad } from './lib.js';
+
+const COOKIE = '__Host-plotart-artist';
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function usesArtistLogin(req, env) {
+  return Boolean(env.ARTIST_LOGIN_ORIGIN && new URL(req.url).origin === env.ARTIST_LOGIN_ORIGIN);
+}
+
+async function authRequest(env, path, options = {}) {
+  const project = env.ARTIST_AUTH_URL;
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(project || '') || !env.ARTIST_AUTH_KEY) {
+    throw new Bad('Studio sign-in is unavailable', 503);
+  }
+  try {
+    const response = await fetch(project + '/auth/v1/' + path, {
+      method: options.body ? 'POST' : 'GET',
+      redirect: 'error',
+      headers: {
+        apikey: env.ARTIST_AUTH_KEY,
+        'Content-Type': 'application/json',
+        ...(options.token ? { Authorization: 'Bearer ' + options.token } : {}),
+      },
+      body: options.body && JSON.stringify(options.body),
+    });
+    if (response.status < 500) return response;
+  } catch {
+    // Provider errors can contain private addresses or tokens.
+  }
+  throw new Bad('Studio sign-in is temporarily unavailable', 503);
+}
+
+export async function artistEmail(req, env) {
+  const token = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)__Host-plotart-artist=([\w.-]+)/)?.[1];
+  if (!token) return null;
+  const response = await authRequest(env, 'user', { token });
+  if (!response.ok) return null;
+  const user = await response.json();
+  return user.email_confirmed_at && typeof user.email === 'string' && EMAIL.test(user.email)
+    ? user.email.trim().toLowerCase() : null;
+}
+
+function sessionCookie(token, age) {
+  return COOKIE + '=' + token + '; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=' + age;
+}
+
+function redirect(location, cookie) {
+  return new Response(null, { status: 303, headers: {
+    Location: location, 'Cache-Control': 'no-store', ...(cookie ? { 'Set-Cookie': cookie } : {}),
+  } });
+}
+
+export function loginForm(html, message = '') {
+  return html(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlotArt Studio sign-in</title><link rel="stylesheet" href="/assets/studio.css"><main>
+<h1>Log in to PlotArt Studio</h1>
+<p>Use the email address from your Studio invitation.</p>
+<p role="status">${message}</p>
+<form method="post" action="/login/code">
+<label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<button>Send login code</button>
+</form>
+<form method="post" action="/login/verify">
+<label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Login code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
+<button>Log in</button>
+</form></main></html>`);
+}
+
+export async function artistLogin(req, env, path, html) {
+  if (req.method === 'GET' && path === '/login') return loginForm(html);
+  if (req.method === 'GET' && path === '/login/logout') {
+    return html('<!doctype html><html lang="en"><title>Sign out of PlotArt Studio</title><form method="post"><button>Sign out</button></form></html>');
+  }
+  if (req.method !== 'POST' || req.headers.get('Origin') !== env.ARTIST_LOGIN_ORIGIN) {
+    throw new Bad('Request refused', 403);
+  }
+  if (path === '/login/logout') return redirect('/login', sessionCookie('', 0));
+  if (!['/login/code', '/login/verify'].includes(path)) throw new Bad('Not found', 404);
+  if (req.headers.get('Content-Type') !== 'application/x-www-form-urlencoded') throw new Bad('Invalid sign-in request', 400);
+  const form = await req.formData();
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  if (email.length > 254 || !EMAIL.test(email)) throw new Bad('Enter a valid email address', 400);
+  const account = await env.DB.prepare("SELECT id FROM artists WHERE email=? AND account_status IN ('invited','active')").bind(email).first();
+  if (path === '/login/code') {
+    if (account) await authRequest(env, 'otp', { body: { email, create_user: true } });
+    return loginForm(html, 'If this address has a Studio invitation, check your inbox for a login code.');
+  }
+  const token = String(form.get('code') || '');
+  if (!account || !/^\d{6,8}$/.test(token)) return loginForm(html, 'This code could not be verified. Request a fresh code.');
+  const response = await authRequest(env, 'verify', { body: { email, token, type: 'email' } });
+  if (!response.ok) return loginForm(html, 'This code could not be verified. Request a fresh code.');
+  const session = await response.json();
+  if (!/^[\w.-]+$/.test(session.access_token || '') || session.user?.email?.toLowerCase() !== email || !session.user?.email_confirmed_at) {
+    throw new Bad('Studio sign-in could not be verified', 503);
+  }
+  return redirect('/', sessionCookie(session.access_token, 3600));
+}

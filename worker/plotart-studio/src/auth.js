@@ -4,6 +4,7 @@
    against Access's published keys, audience, issuer and expiry. The email in a verified token is the only identity
    used; nothing the browser sends can choose an artist. Fail closed on any doubt. */
 import { Bad } from './lib.js';
+import { artistEmail, usesArtistLogin } from './artist-login.js';
 
 let JWKS = { at: 0, keys: null };
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
@@ -46,10 +47,11 @@ export async function verifyAccess(req, env) {
 
 /* Role: the founder (by configured email) or an invited/active artist. Suspended or unknown: no access. */
 export async function who(req, env) {
-  const email = await verifyAccess(req, env);
+  const artistLogin = usesArtistLogin(req, env);
+  const email = await (artistLogin ? artistEmail(req, env) : verifyAccess(req, env));
   if (!email) return { role: 'none' };
   const founders = String(env.FOUNDER_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
-  if (founders.includes(email)) return { role: 'founder', email };
+  if (!artistLogin && founders.includes(email)) return { role: 'founder', email };
   const a = await env.DB.prepare('SELECT * FROM artists WHERE email = ?').bind(email).first();
   if (!a || !['invited', 'active'].includes(a.account_status)) return { role: 'none', email, reason: a ? a.account_status : 'unknown' };
   if (a.account_status === 'invited') {
