@@ -18,7 +18,7 @@ ARTIST_LOGIN_ORIGIN = ""
 ARTIST_AUTH_URL = ""
 ARTIST_AUTH_KEY = ""             # Supabase publishable key only
 # ARTIST_LOGIN_PILOT_EMAILS is a Worker secret holding invited pilot addresses.
-ARTIST_LOGIN_PUBLIC = "false"   # enable after the live pilot has passed
+ARTIST_LOGIN_PUBLIC = "true"
 ACCESS_TEAM_DOMAIN = ""          # e.g. https://plotnua.cloudflareaccess.com  (empty = every request refused)
 ACCESS_AUD = ""                  # the Access application's AUD tag            (empty = every request refused)
 # FOUNDER_EMAILS is set as a secret (wrangler secret put FOUNDER_EMAILS): the repository is public.
