@@ -26349,285 +26349,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-600.webp",
-      "bytes": 64332,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        592
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "11b1ab03057abe04c9ef3ab134f167cafad6e5aec555c59a1337c858b4e4c17d",
-      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
-      "subject": "artwork",
-      "work_slug": "mixed-tapes-dolly-mix-days"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-1200.webp",
-      "bytes": 194814,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1184
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2f72adbe6072ede5fb58b4f8b827556aed8d0b93fbc69ac014eb761a6a222da2",
-      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
-      "subject": "artwork",
-      "work_slug": "mixed-tapes-dolly-mix-days"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-2000.webp",
-      "bytes": 470194,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1973
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "299c6db529815d1025e070d3b2bf997598ac7d3b8d211b447a6d555716f5da2c",
-      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
-      "subject": "artwork",
-      "work_slug": "mixed-tapes-dolly-mix-days"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-600.webp",
-      "bytes": 71296,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        590
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5467ffb525820f1c8ee27fa25615f64eabed064a58957e9f8f20a2c0edc010ca",
-      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
-      "subject": "artwork",
-      "work_slug": "barefoot-poseidon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-1200.webp",
-      "bytes": 238584,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1180
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "aa324454eab9ce25108bd07fc8f93359d9e43e3ca0c2c642e027c24263049926",
-      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
-      "subject": "artwork",
-      "work_slug": "barefoot-poseidon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-2000.webp",
-      "bytes": 606556,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1966
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "b6cf4abd3c8a4b4bec8803350bb70acfa7a67f5f74d4088efda8ecab6b2bc386",
-      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
-      "subject": "artwork",
-      "work_slug": "barefoot-poseidon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-600.webp",
-      "bytes": 50306,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        594,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "598c79afd0ae53a3c0096899439c28f35fb50987617b4739ecec70005aeb85cc",
-      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
-      "subject": "artwork",
-      "work_slug": "monkey-donkey-do"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-1200.webp",
-      "bytes": 128976,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1187,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "8171030a54bcbec0e7b85a9a8aedde7ace0e6f42b84ab86ab2dba0c3f3397e7b",
-      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
-      "subject": "artwork",
-      "work_slug": "monkey-donkey-do"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "ciara-tuite",
-      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-2000.webp",
-      "bytes": 256558,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-a02b1ja2jx5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1978,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "318742472f109ca88a14a95b1f9eddc96361da5faec2157cc3a37bd280f5ea58",
-      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
-      "subject": "artwork",
-      "work_slug": "monkey-donkey-do"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "anna-matykiewicz",
       "asset": "plotart/artists/anna-matykiewicz/img/portrait-600.webp",
       "bytes": 44426,
@@ -40701,6 +40422,471 @@
       "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
       "subject": "artwork",
       "work_slug": "soft-landing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-600.webp",
+      "bytes": 64332,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        592
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "11b1ab03057abe04c9ef3ab134f167cafad6e5aec555c59a1337c858b4e4c17d",
+      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
+      "subject": "artwork",
+      "work_slug": "mixed-tapes-dolly-mix-days"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-1200.webp",
+      "bytes": 194814,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1184
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2f72adbe6072ede5fb58b4f8b827556aed8d0b93fbc69ac014eb761a6a222da2",
+      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
+      "subject": "artwork",
+      "work_slug": "mixed-tapes-dolly-mix-days"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-2000.webp",
+      "bytes": 470194,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1973
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "299c6db529815d1025e070d3b2bf997598ac7d3b8d211b447a6d555716f5da2c",
+      "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
+      "subject": "artwork",
+      "work_slug": "mixed-tapes-dolly-mix-days"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-600.webp",
+      "bytes": 71296,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        590
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5467ffb525820f1c8ee27fa25615f64eabed064a58957e9f8f20a2c0edc010ca",
+      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
+      "subject": "artwork",
+      "work_slug": "barefoot-poseidon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-1200.webp",
+      "bytes": 238584,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1180
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aa324454eab9ce25108bd07fc8f93359d9e43e3ca0c2c642e027c24263049926",
+      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
+      "subject": "artwork",
+      "work_slug": "barefoot-poseidon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/barefoot-poseidon-1-2000.webp",
+      "bytes": 606556,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1966
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b6cf4abd3c8a4b4bec8803350bb70acfa7a67f5f74d4088efda8ecab6b2bc386",
+      "source_sha256": "6e07c3873f3e0a0ecc7329d4999f6e3978fc9f9ac2182a27b7369407ed2fa2cd",
+      "subject": "artwork",
+      "work_slug": "barefoot-poseidon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-600.webp",
+      "bytes": 50306,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        594,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "598c79afd0ae53a3c0096899439c28f35fb50987617b4739ecec70005aeb85cc",
+      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
+      "subject": "artwork",
+      "work_slug": "monkey-donkey-do"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-1200.webp",
+      "bytes": 128976,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1187,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8171030a54bcbec0e7b85a9a8aedde7ace0e6f42b84ab86ab2dba0c3f3397e7b",
+      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
+      "subject": "artwork",
+      "work_slug": "monkey-donkey-do"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/monkey-donkey-do-1-2000.webp",
+      "bytes": 256558,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1978,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "318742472f109ca88a14a95b1f9eddc96361da5faec2157cc3a37bd280f5ea58",
+      "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
+      "subject": "artwork",
+      "work_slug": "monkey-donkey-do"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/figures-in-the-attic-1-600.webp",
+      "bytes": 53574,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        444,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "00bcb8d2f546b5d74342c3dd99ce6fff1ca565916fd589c389acff9eecd2d543",
+      "source_sha256": "00d450a39dec7c859d223263bc406c3428e00213bf7768f8b40d7295af5e247d",
+      "subject": "artwork",
+      "work_slug": "figures-in-the-attic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/figures-in-the-attic-1-1200.webp",
+      "bytes": 175854,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        887,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e8279d30bd78148e2c9870c251fb04c7251772d27b4f29be9ef24ca2b6608e79",
+      "source_sha256": "00d450a39dec7c859d223263bc406c3428e00213bf7768f8b40d7295af5e247d",
+      "subject": "artwork",
+      "work_slug": "figures-in-the-attic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/figures-in-the-attic-1-2000.webp",
+      "bytes": 394100,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1479,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7a6b4e5b74f8b35bdd1e00b16e800202c082029471d4420c4c6474ccd8ab9aa6",
+      "source_sha256": "00d450a39dec7c859d223263bc406c3428e00213bf7768f8b40d7295af5e247d",
+      "subject": "artwork",
+      "work_slug": "figures-in-the-attic"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/landfill-luckydip-1-600.webp",
+      "bytes": 80848,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        593,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e8ec2027346f96c4e0ceb9a5d853c038b8f56715a6034f0b9cc4dd6c1c2cf33",
+      "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
+      "subject": "artwork",
+      "work_slug": "landfill-luckydip"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/landfill-luckydip-1-1200.webp",
+      "bytes": 269410,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1186,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e2b10a2f76b8b8a2b99425050f3a138da2e15ebe336a199f0250b1eea5303929",
+      "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
+      "subject": "artwork",
+      "work_slug": "landfill-luckydip"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ciara-tuite",
+      "asset": "plotart/artists/ciara-tuite/img/landfill-luckydip-1-2000.webp",
+      "bytes": 566906,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a02b1ja2jx5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1976,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bf45cf717b19be590b794b148cd2e2cce90cc2b836632986d504cee848ebfd66",
+      "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
+      "subject": "artwork",
+      "work_slug": "landfill-luckydip"
     }
   ],
   "legacy_undeclared": [

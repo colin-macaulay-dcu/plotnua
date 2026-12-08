@@ -28,10 +28,20 @@
    "dhash": "6cae349dcb668988",
    "source_sha256": "d530c941eee2052c0a8c1ca73714c0df94c2acd85964016fd7eca926d27ed748",
    "stem": "monkey-donkey-do-1"
+  },
+  {
+   "dhash": "4a638a48036845c5",
+   "source_sha256": "00d450a39dec7c859d223263bc406c3428e00213bf7768f8b40d7295af5e247d",
+   "stem": "figures-in-the-attic-1"
+  },
+  {
+   "dhash": "cd57939b5c942b67",
+   "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
+   "stem": "landfill-luckydip-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-02T15:29:01.442Z",
+  "approved_at": "2026-12-08T13:45:32.114Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-02T15:29:01.442Z",
   "licence_accepted_at": "2026-12-02T15:02:54.180Z",
@@ -39,7 +49,7 @@
   "permission_ref": "PA-PERM-a02b1ja2jx5",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -209,6 +219,118 @@
    "slug": "monkey-donkey-do",
    "title": "Monkey, Donkey, Do",
    "w_cm": 150,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wzrigsa4obm",
+   "images": [
+    {
+     "alt": "Abstract painting",
+     "aspect": 0.73954,
+     "derivatives": [
+      {
+       "file": "figures-in-the-attic-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        444,
+        600
+       ]
+      },
+      {
+       "file": "figures-in-the-attic-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        887,
+        1200
+       ]
+      },
+      {
+       "file": "figures-in-the-attic-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1479,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2510,
+      3394
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic & Oil Bar on Canvas",
+   "price_eur": 1500,
+   "price_on_request": false,
+   "slug": "figures-in-the-attic",
+   "title": "Figures in the Attic",
+   "w_cm": 76,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 100,
+   "id": "w26rvt03wn5",
+   "images": [
+    {
+     "alt": "Abstract painting",
+     "aspect": 0.98804,
+     "derivatives": [
+      {
+       "file": "landfill-luckydip-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        593,
+        600
+       ]
+      },
+      {
+       "file": "landfill-luckydip-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1186,
+        1200
+       ]
+      },
+      {
+       "file": "landfill-luckydip-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1976,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2479,
+      2509
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Oil Bar & Graphite on Canvas",
+   "price_eur": 1950,
+   "price_on_request": false,
+   "slug": "landfill-luckydip",
+   "title": "Landfill Luckydip",
+   "w_cm": 100,
    "year": 2024
   }
  ]
