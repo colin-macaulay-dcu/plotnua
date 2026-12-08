@@ -21,4 +21,4 @@ database_name = "plotart-studio-sandbox"
 database_id = "f4f3b414-be24-4440-8d23-a631f0369eba"
 
 [observability]
-enabled = false
+enabled = true

@@ -12,8 +12,9 @@ async function authRequest(env, path, options = {}) {
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(project || '') || !env.ARTIST_AUTH_KEY) {
     throw new Bad('Studio sign-in is unavailable', 503);
   }
+  let response;
   try {
-    const response = await fetch(project + '/auth/v1/' + path, {
+    response = await fetch(project + '/auth/v1/' + path, {
       method: options.body ? 'POST' : 'GET',
       redirect: 'error',
       headers: {
@@ -23,11 +24,16 @@ async function authRequest(env, path, options = {}) {
       },
       body: options.body && JSON.stringify(options.body),
     });
-    if (response.status < 500) return response;
-  } catch {
-    // Provider errors can contain private addresses or tokens.
+  } catch (error) {
+    // Log the operation and class only. Exception messages may contain private data.
+    console.warn('Artist sign-in: provider connection failed', { operation: path, kind: error?.name === 'TypeError' ? 'fetch' : 'other' });
+    throw new Bad('Studio sign-in is temporarily unavailable', 503);
   }
-  throw new Bad('Studio sign-in is temporarily unavailable', 503);
+  if (response.status >= 500) {
+    console.warn('Artist sign-in: provider error', { operation: path, status: response.status });
+    throw new Bad('Studio sign-in is temporarily unavailable', 503);
+  }
+  return response;
 }
 
 export async function artistEmail(req, env) {
@@ -82,7 +88,15 @@ export async function artistLogin(req, env, path, html) {
   if (email.length > 254 || !EMAIL.test(email)) throw new Bad('Enter a valid email address', 400);
   const account = await env.DB.prepare("SELECT id FROM artists WHERE email=? AND account_status IN ('invited','active')").bind(email).first();
   if (path === '/login/code') {
-    if (account) await authRequest(env, 'otp', { body: { email, create_user: true } });
+    if (account) {
+      try {
+        const response = await authRequest(env, 'otp', { body: { email, create_user: true } });
+        if (!response.ok) console.warn('Artist sign-in: code request rejected', { operation: 'otp', status: response.status });
+      } catch (error) {
+        if (!(error instanceof Bad) || error.status !== 503) throw error;
+        return loginForm(html, 'We could not request a login code just now. Please try again shortly.');
+      }
+    }
     return loginForm(html, 'If this address has a Studio invitation, check your inbox for a login code.');
   }
   const token = String(form.get('code') || '');
