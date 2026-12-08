@@ -1373,6 +1373,8 @@ async function selftest(env, me) {
 async function route(req, env) {
   const url = new URL(req.url), m = req.method;
   const artistHost = usesArtistLogin(req, env);
+  // The artist hostname must never fall back to the founder's Access routes.
+  if (url.hostname === 'studio.plotart.ie' && !artistHost) return json({ ok: false }, 404);
   let p = url.pathname;   // reassigned only by founder-managed onboarding (below)
   SANDBOX = env.SANDBOX === 'true';
   if (artistHost) {
