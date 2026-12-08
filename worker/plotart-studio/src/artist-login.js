@@ -57,19 +57,24 @@ function redirect(location, cookie) {
 }
 
 export function loginForm(html, message = '') {
-  return html(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PlotArt Studio sign-in</title><link rel="stylesheet" href="/assets/studio.css"><main>
-<h1>Log in to PlotArt Studio</h1>
+  return html(`<!doctype html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlotArt Studio sign-in</title><meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/plotart.css"><link rel="stylesheet" href="/assets/studio.css"></head>
+<body class="pa st"><main class="st-refused st-artist-login">
+<img class="st-so-logo" src="/assets/brand/plotart-apple-touch-180.png" width="64" height="64" alt="PlotArt">
+<h1>Log in to Studio</h1>
 <p>Use the email address from your Studio invitation.</p>
-<p role="status">${message}</p>
+${message ? `<p role="status">${message}</p>` : ''}
 <form method="post" action="/login/code">
-<label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<button>Send login code</button>
+<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<button class="st-refused-out">Send login code</button>
 </form>
 <form method="post" action="/login/verify">
-<label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Email address <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Login code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
-<button>Log in</button>
-</form></main></html>`);
+<button class="st-refused-out">Log in</button>
+</form></main></body></html>`);
 }
 
 export async function artistLogin(req, env, path, html) {

@@ -677,3 +677,17 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-cu-disp{ display:block; font-size:11px; color:var(--mute); letter-spacing:.03em; }
 .st-cu-noimg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; color:var(--mute); text-align:center; }
 .st-cu-grid li.is-textonly{ align-self:end; }
+
+.st-artist-login { margin-top: clamp(32px, 10vh, 100px); }
+.st-artist-login form {
+  max-width: 380px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid rgba(242, 235, 224, .18);
+  border-radius: 12px;
+  background: rgba(242, 235, 224, .05);
+  text-align: left;
+}
+.st-artist-login label { display: block; margin-bottom: 12px; }
+.st-artist-login input { display: block; width: 100%; margin-top: 6px; min-height: 44px; }
+.st-artist-login .st-refused-out { margin: 0; cursor: pointer; }
