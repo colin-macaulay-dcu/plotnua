@@ -222,8 +222,8 @@
 
 /* ---- artwork navigation and image viewer (8 Dec 2026) --------------------
    The existing previous/next artwork links remain below the page as a no-script
-   fallback. With JavaScript, compact arrow-only links are placed immediately
-   beneath the painting, where they stay visible without covering the artwork. */
+   fallback. With JavaScript, compact arrow-only links sit midway beside the
+   painting in dedicated gutters, so they are obvious without covering it. */
 (function () {
   'use strict';
   var fig = document.querySelector('.pa-aw-fig');
@@ -231,6 +231,10 @@
   var frame = fig.querySelector('.pa-aw-frame');
   var pageNav = document.querySelector('.pa-aw-pn');
   if (frame && pageNav) {
+    var stage = document.createElement('div');
+    stage.className = 'pa-aw-stage';
+    frame.parentNode.insertBefore(stage, frame);
+    stage.appendChild(frame);
     var nearNav = document.createElement('nav');
     nearNav.className = 'pa-aw-near-nav';
     nearNav.setAttribute('aria-label', 'Browse this artist\'s artworks');
@@ -244,7 +248,7 @@
       link.innerHTML = '<span aria-hidden="true">' + (rel === 'prev' ? '←' : '→') + '</span>';
       nearNav.appendChild(link);
     });
-    if (nearNav.children.length) frame.insertAdjacentElement('afterend', nearNav);
+    if (nearNav.children.length) stage.appendChild(nearNav);
   }
 
   /* The main image and every "More views" thumbnail open as one carousel.
