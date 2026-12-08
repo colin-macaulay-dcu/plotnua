@@ -1433,9 +1433,10 @@ _l27_js = open(os.path.join(PA, "assets", "plotart.js"), encoding="utf-8").read(
 need(all(x in _l27_js for x in ('pa-lb-prev', 'pa-lb-next', "e.key === 'ArrowLeft'", "e.key === 'ArrowRight'", 'pa-lb-count'))
      and all(x in _l27_css for x in ('.pa-lb-step', '.pa-lb-prev', '.pa-lb-next', '.pa-lb-count')),
      "L27 the enlarged-image viewer must have visible previous/next controls, a position count and Left/Right keyboard navigation")
-need(all(x in _l27_js for x in ('pa-aw-near--', "pageNav.querySelector('a[rel=\"' + rel + '\"]')"))
-     and all(x in _l27_css for x in ('.pa-aw-near--prev', '.pa-aw-near--next', '.pa-aw-near-t')),
-     "L27 artwork pages must copy their real previous/next links into prominent controls beside the painting")
+need(all(x in _l27_js for x in ('pa-aw-near-nav', 'pa-aw-near--', "pageNav.querySelector('a[rel=\"' + rel + '\"]')"))
+     and 'pa-aw-near-t' not in _l27_js
+     and all(x in _l27_css for x in ('.pa-aw-near-nav', '.pa-aw-near--prev', '.pa-aw-near--next', 'width:44px', 'height:44px')),
+     "L27 artwork pages must copy their real previous/next links into compact arrow-only controls that do not cover the painting")
 _l27_home = open(os.path.join(PA, "index.html"), encoding="utf-8").read()
 _l27_gallery = open(os.path.join(PA, "gallery", "index.html"), encoding="utf-8").read()
 need('class="pa-wrap pa-klarna-top"' in _l27_home and 'class="pa-wrap pa-klarna-top"' in _l27_gallery

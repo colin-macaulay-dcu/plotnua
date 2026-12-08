@@ -1804,3 +1804,10 @@ CREATE TABLE IF NOT EXISTS managed_onboarding (
   enabled_at    TEXT NOT NULL CHECK (length(enabled_at) BETWEEN 20 AND 30),
   ended_at      TEXT CHECK (ended_at IS NULL OR length(ended_at) BETWEEN 20 AND 30)
 );
+
+-- PlotArt Studio · migration 0040 · Review Desk archive (8 Dec 2026). See migrations/0040_review_desk_archive.sql.
+CREATE TABLE IF NOT EXISTS review_desk_archives (
+  artist_id    TEXT PRIMARY KEY REFERENCES artists(id),
+  archived_by  TEXT NOT NULL,
+  archived_at  TEXT NOT NULL CHECK (length(archived_at) BETWEEN 20 AND 30)
+);

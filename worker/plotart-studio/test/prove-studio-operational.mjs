@@ -170,6 +170,28 @@ check('A5 a suspended artist who is still live has a visible “Remove from webs
   await remove.isVisible() && await remove.innerText() === 'Remove from website' && /account will stay suspended/i.test(await remove.getAttribute('data-confirm') || '')
   && await pg.locator(`tr[data-ar="${TEST}"] details.st-ar-more button[data-act="unpublish"]`).count() === 0
   && /Click a gallery name.*add or remove/i.test(await pg.locator('.st-ar-help').innerText()));
+const activeArchive = await call('POST', '/api/admin/artists/asue/archive', FOUNDER);
+await call('POST', '/api/admin/artists/asue/suspend', FOUNDER);
+await pg.reload({ waitUntil: 'networkidle' });
+const sueActions = pg.locator('tr[data-ar="asue"] details.st-ar-more');
+await sueActions.locator('summary').click();
+const archive = sueActions.locator('button[data-act="archive"]');
+const archiveSafe = await archive.isVisible() && /account, Studio, artworks, agreements and history will be kept/i.test(await archive.getAttribute('data-confirm') || '');
+await archive.click();
+await pg.waitForFunction(() => document.querySelector('tr[data-ar="asue"]')?.hidden === true);
+const archivedValue = (await db.prepare("SELECT COUNT(*) n FROM review_desk_archives WHERE artist_id='asue'").first()).n;
+const archivedKpi = pg.locator('[data-arset="archived"]');
+await archivedKpi.click();
+const archivedVisible = await pg.locator('tr[data-ar="asue"]').isVisible();
+await pg.locator('tr[data-ar="asue"] details.st-ar-more summary').click();
+const restore = pg.locator('tr[data-ar="asue"] button[data-act="restore"]');
+const restoreVisible = await restore.isVisible();
+await restore.click();
+await pg.waitForFunction(() => document.querySelector('tr[data-ar="asue"]')?.hidden === false);
+const restoredValue = (await db.prepare("SELECT COUNT(*) n FROM review_desk_archives WHERE artist_id='asue'").first()).n;
+check('A6 an active artist cannot be archived; an inactive, unpublished artist can be hidden from the Review Desk without deletion and restored from Archived artists',
+  activeArchive.s === 409 && /Suspend this artist/.test(activeArchive.t) && archiveSafe && archivedValue === 1 && archivedVisible && restoreVisible && restoredValue === 0,
+  JSON.stringify({ activeArchive: activeArchive.s, archiveSafe, archivedValue, archivedVisible, restoreVisible, restoredValue }));
 if (OUT) await pg.screenshot({ path: `${OUT}/desk.png`, fullPage: false });
 
 await pg.goto(url + '/admin/galleries', { waitUntil: 'networkidle' });
