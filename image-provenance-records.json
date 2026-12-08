@@ -39926,6 +39926,223 @@
       "source_sha256": "3bfa1b7ecf4786e34776a6b3fb92650af77903db8d7f21a1e43edf5bb34616d1",
       "subject": "artwork",
       "work_slug": "shared-terrain"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/portrait-600.webp",
+      "bytes": 76736,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        480,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7923dc69237bdf7a3dee1d3e4c4f63b0fb3605068c809996849a3f3b72855b29",
+      "source_sha256": "d93e3134ad178cc7358fb6632a7cd91ad97406ed4125ea9091de3d0654c93ebd",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-600.webp",
+      "bytes": 79784,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        501,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "38bbdc7e2b4c0691c64573bab758069ed869661befd2aef6fde8d8ac3981fec3",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-1200.webp",
+      "bytes": 301306,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1002,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "25c760499cc2b58d3ebc51f407469c02045ca3a7a675f2a47f9d3bf03af80eb7",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-2000.webp",
+      "bytes": 831956,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1670,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "846ec85f27a1019b1d2abb81de2630095b618c00b01f13412a4bf3294e7227e1",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-600.webp",
+      "bytes": 92266,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        398
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e9ada56079129c43e7d9542f1919dbe9dc9adeadecf2eb9eb8134fa9bb68f04",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-1200.webp",
+      "bytes": 431782,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        797
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "261f291f155923bfe474f48b6a1c446134a27bd0a18e6832d0496c3841bd3373",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-2000.webp",
+      "bytes": 1141188,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1328
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3d85a2b3224a8f32914631104aac39fda73c4090520ab2c1e6ea0e6355504840",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
     }
   ],
   "legacy_undeclared": [
