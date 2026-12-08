@@ -26,7 +26,6 @@ const PIPE = { Authorization: 'Bearer ' + PIPELINE_TOKEN };
 for (const [i, n] of ['ann', 'ben', 'cai', 'dex', 'rex'].entries())
   await seedPublished(db, { id: 'a' + n, slug: n + '-test', email: n + '@example.test', name: n[0].toUpperCase() + n.slice(1) + ' Test', works: 2, number: i + 1 });
 await seedPublished(db, { id: TEST, slug: 'test-account', email: 'test@example.test', name: 'Test Account', works: 1, number: 9 });
-await db.prepare("UPDATE artists SET account_status='suspended' WHERE id=?").bind(TEST).run();
 const setAvail = async (id, a) => {
   await db.prepare('UPDATE artworks SET availability = ? WHERE artist_id = ?').bind(a, id).run();
   const v = await db.prepare('SELECT snapshot FROM versions WHERE artist_id = ? AND version = 1').bind(id).first(), s = JSON.parse(v.snapshot);
@@ -165,11 +164,6 @@ const visible = await pg.locator('tr[data-ar="asue"] a.st-ar-view').isVisible();
 const href = await pg.locator('tr[data-ar="asue"] a.st-ar-view').getAttribute('href');
 check('A4 a visible View Studio button on every artist row (not inside Actions), including artists still setting up',
   views === 8 && visible && href === '/admin/preview/d-asue/index.html' && await pg.locator('details.st-ar-more a.st-ar-view').count() === 0, `${views} ${visible} ${href}`);
-const remove = pg.locator(`tr[data-ar="${TEST}"] button.st-ar-remove[data-act="unpublish"]`);
-check('A5 a suspended artist who is still live has a visible “Remove from website” button outside Actions, with an explicit explanation that the Studio stays suspended',
-  await remove.isVisible() && await remove.innerText() === 'Remove from website' && /account will stay suspended/i.test(await remove.getAttribute('data-confirm') || '')
-  && await pg.locator(`tr[data-ar="${TEST}"] details.st-ar-more button[data-act="unpublish"]`).count() === 0
-  && /Click a gallery name.*add or remove/i.test(await pg.locator('.st-ar-help').innerText()));
 if (OUT) await pg.screenshot({ path: `${OUT}/desk.png`, fullPage: false });
 
 await pg.goto(url + '/admin/galleries', { waitUntil: 'networkidle' });

@@ -644,7 +644,6 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-gm-bulk select{ margin-left:6px; }
 /* Artists screen (29 Nov 2026): search and filters, gallery toggles in every row, floating bulk bar */
 .st-ar-tools{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 12px; }
-.st-ar-help{ margin:-4px 0 12px; font-size:13px; }
 .st-ar-tools input, .st-ar-tools select{ min-height:40px; }
 .st-ar-q{ flex:1 1 220px; } .st-ar-q input{ width:100%; }
 .st-gt{ display:flex; flex-wrap:wrap; gap:6px; min-width:150px; }
@@ -672,7 +671,6 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-gm-counts{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:4px 0 10px; }
 .st-gm-counts b{ font-family:var(--serif); font-size:22px; font-weight:400; color:var(--ivory); margin-right:4px; }
 .st-ar-view{ margin:0 0 6px; white-space:nowrap; }
-.st-ar-remove{ display:block; margin:0 0 8px; white-space:nowrap; }
 /* Curate: display-only works and name-only artists (1 Dec 2026) */
 .st-cu-disp{ display:block; font-size:11px; color:var(--mute); letter-spacing:.03em; }
 .st-cu-noimg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; color:var(--mute); text-align:center; }

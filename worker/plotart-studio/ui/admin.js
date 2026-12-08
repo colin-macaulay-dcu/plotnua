@@ -198,7 +198,6 @@
       <section class="st-card"><h2>Enquiries</h2><p class="st-muted">Buyer enquiries go straight to the artist (Reply-To the buyer). This is the record of founding-period enquiries.</p>
         <div id="enq"><p class="st-muted">Loading…</p></div></section>
       <section class="st-card"><h2>Artists</h2>
-        <p class="st-muted st-ar-help">Click a gallery name in an artist’s row to add or remove that placement. If a suspended artist is still live, use <b>Remove from website</b> beside View Studio.</p>
         <div class="st-ar-tools" role="search"><label class="st-ar-q"><span class="st-sr">Find an artist</span><input type="search" id="ar-q" placeholder="Find an artist" autocomplete="off"></label>
           <label><span class="st-sr">Gallery</span><select id="ar-g"><option value="">All galleries</option><option value="contemporary">Contemporary</option><option value="spaces">Spaces</option><option value="being">Being</option><option value="none">No gallery</option><option value="pending">Earlier invitation pending</option></select></label>
           <label><span class="st-sr">Publication</span><select id="ar-p"><option value="">Published or not</option><option value="1">Published</option><option value="0">Not yet published</option><option value="x">Suspended, leaving or ended</option></select></label>
@@ -211,10 +210,9 @@
           <td>${a.account_status === 'suspended' ? '<span class="st-flag">Suspended</span>' : E(STATE[stateOf(a)])}${a.account_status === 'invited' ? '<br><span class="st-muted">Not signed in yet</span>' : ''}</td>
           <td>${agrCell(a)}</td><td>${a.works}</td><td>${a.problems ? `<button class="st-btn st-btn--small st-todo-btn" data-ck="${a.id}" aria-expanded="false" aria-controls="ck-${a.id}">${a.problems} item${a.problems > 1 ? 's' : ''}</button>` : '✓'}</td>
           <td><a class="st-btn st-btn--small st-ar-view" href="/admin/preview/d-${a.id}/index.html" target="_blank" rel="noopener" title="Open ${E(a.display_name)}’s Studio as saved now: profile, artworks, images, prices and progress. Read-only, founder only; nothing changes and nobody is told.">View Studio</a>
-          ${a.account_status === 'suspended' && a.live_version ? `<button type="button" class="st-btn st-btn--small st-btn--danger st-ar-remove" data-act="unpublish" data-id="${a.id}" data-confirm="Remove ${E(a.display_name)} from the public website? Their Studio account will stay suspended, and you can publish them again later." title="Remove this artist’s public gallery and artworks. Their Studio account stays suspended.">Remove from website</button>` : ''}
           <details class="st-ar-more"><summary>Actions</summary><div class="st-row">
           ${a.account_status === 'suspended' ? `<button class="st-btn st-btn--small" data-act="reactivate" data-id="${a.id}">Reactivate</button>` : `<button class="st-btn st-btn--small" data-act="suspend" data-id="${a.id}">Suspend</button>`}
-          ${a.live_version && a.account_status !== 'suspended' ? `<button class="st-btn st-btn--small st-btn--danger" data-act="unpublish" data-id="${a.id}" data-confirm="Remove ${E(a.display_name)} from the public website? Their Studio account and saved work will remain, so they can be published again later.">Remove from website</button>` : ''}
+          ${a.live_version ? `<button class="st-btn st-btn--small st-btn--danger" data-act="unpublish" data-id="${a.id}">Unpublish</button>` : ''}
           <button class="st-btn st-btn--small" data-email="${a.id}" aria-expanded="false" aria-controls="em-${a.id}">Change email</button>
           ${a.account_status !== 'ended' ? `<button class="st-btn st-btn--small" data-pf="${a.id}" aria-expanded="false" aria-controls="pf-${a.id}">Start profile from application</button>` : ''}</div></details></td></tr>
           <tr id="pf-${a.id}" class="st-em-row" hidden><td colspan="8"><form class="st-em" data-pfform="${a.id}" novalidate>
@@ -301,18 +299,8 @@
       }
     }));
     app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
-      if (b.dataset.confirm) { if (!confirm(b.dataset.confirm)) return; }
-      else if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = b.textContent + '?'; return; }
-      try {
-        b.disabled = true;
-        const d = await api('POST', `/api/admin/artists/${b.dataset.id}/${b.dataset.act}`);
-        if (b.dataset.act === 'unpublish') say(d.publish === 'requested'
-          ? 'Removal started. The public gallery will disappear once the safety checks pass (usually within 5–15 minutes).'
-          : d.publish === 'failed' ? 'Removal queued. Publishing could not be started just now, so it will run automatically later.'
-            : 'Removal queued. It will run with the next scheduled website update.', d.publish === 'failed');
-        else say('Done');
-        home();
-      } catch (e) { b.disabled = false; say(e.message, true); }
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = b.textContent + '?'; return; }
+      await api('POST', `/api/admin/artists/${b.dataset.id}/${b.dataset.act}`); say('Done'); home();
     }));
     // Submission checklist (PLOTART-STUDIO-SUBMISSION-002): read-only; exactly what the artist sees, nothing can be waived here
     const NEED = { title: 'title', medium: 'medium', size: 'size', ai: 'AI question', ai_note: 'AI note', main_photo: 'main photograph',
