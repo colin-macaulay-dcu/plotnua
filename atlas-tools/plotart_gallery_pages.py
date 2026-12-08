@@ -484,6 +484,21 @@ def klarna_pilot_work(artist, work):
             and 0 < (work.get("price_eur") or 0) <= 2100)
 
 
+# Curated Instagram post shortcodes survive Studio gallery republications.
+ARTIST_REELS = {"steve-healy": "Dgsrgb1x8a5"}
+
+
+def artist_reel(a):
+    shortcode = ARTIST_REELS.get(a["slug"])
+    if not shortcode:
+        return ""
+    url = "https://www.instagram.com/p/%s/" % shortcode
+    return ('<div class="pa-ag-reel"><iframe src="%sembed/" title="%s’s artist reel on Instagram" '
+            'width="360" height="640" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen></iframe>'
+            '<p class="pa-ag-links"><a href="%s" rel="noopener nofollow" data-pa-track="artist_link">'
+            'Open reel on Instagram <span aria-hidden="true">↗</span></a></p></div>') % (E(url), E(a["display_name"]), E(url))
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -533,7 +548,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 
 <section class="pa-ag-about" aria-labelledby="agAboutH"><div class="pa-wrap pa-ag-about-in">
   <h2 id="agAboutH">About %s</h2>
-  <div class="pa-ag-bio">%s%s</div>
+  <div class="pa-ag-bio">%s%s%s</div>
 </div></section>
 %s
 <section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
@@ -555,7 +570,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
        E(artist_reference_name(a)), bio,
        ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
-       cv,
+       artist_reel(a), cv,
        name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 
 
