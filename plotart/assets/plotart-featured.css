@@ -36,13 +36,15 @@ body.pa .pa-fa-art{ display:flex; align-items:center; justify-content:center; as
 body.pa .pa-fa-art img{ display:block; max-width:84%; max-height:84%; width:auto; height:auto; object-fit:contain; box-shadow:0 12px 32px rgba(0,0,0,.38); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
 body.pa .pa-fa-art:hover img{ transform:translateY(-3px); }
 body.pa .pa-fa-art:focus-visible{ outline:2px solid var(--ivory); outline-offset:4px; }
-body.pa .pa-fa-credit{ margin:12px 0 0; color:var(--mute); font-size:13.5px; line-height:1.45; }
+body.pa .pa-fa-credit{ display:flex; align-items:baseline; justify-content:space-between; gap:10px 16px; margin:12px 0 0; color:var(--mute); font-size:13.5px; line-height:1.45; }
+body.pa .pa-fa-work{ min-width:0; }
+body.pa .pa-fa-price{ flex:none; color:var(--ivory); font-size:14.5px; font-weight:600; white-space:nowrap; }
 body.pa .pa-fa-credit a{ color:var(--stone); text-decoration:none; }
 body.pa .pa-fa-credit a:hover, body.pa .pa-fa-credit a:focus-visible{ color:var(--ivory); text-decoration:underline; text-underline-offset:3px; }
 body.pa .pa-fa-text{ display:flex; flex-direction:column; flex:1 1 auto; padding-top:18px; border-top:1px solid var(--line); margin-top:16px; }
 body.pa .pa-fa-name{ margin:0; font-size:clamp(26px, 2.3vw, 32px); line-height:1.1; }
 body.pa .pa-fa-practice{ margin:6px 0 0; color:var(--stone); font-size:14.5px; }
-body.pa .pa-fa-intro{ margin:12px 0 0; color:var(--lime); font-size:16px; line-height:1.6; }
+body.pa .pa-fa-intro{ display:-webkit-box; min-height:3.2em; margin:12px 0 0; overflow:hidden; color:var(--lime); font-size:16px; line-height:1.6; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
 body.pa .pa-fa-act{ margin:auto 0 0; padding-top:18px; }
 body.pa .pa-fa-cta{ display:inline-flex; align-items:center; gap:8px; color:var(--ivory); font-weight:600; font-size:15px; letter-spacing:.01em; text-decoration:none; border-bottom:1px solid rgba(237,235,231,.35); padding-bottom:3px; }
 body.pa .pa-fa-cta:hover, body.pa .pa-fa-cta:focus-visible{ border-bottom-color:var(--ivory); }
@@ -96,7 +98,8 @@ body.pa .pa-vg2-browse{ align-self:flex-start; margin:clamp(0px, .45vw, 8px) 0 0
 
 /* One curated gallery (founder approval 26 Nov 2026). The opening row keeps its larger artwork presentation and now
    introduces each artist beneath it with the same editorial text as every card below. "Explore the Gallery" follows on
-   the same anthracite wall, without a band or rule between them, as one gallery. No prices or commercial details. */
+   the same anthracite wall, without a band or rule between them, as one gallery. The selected work's public price or
+   display status sits beside its title (founder brief, 8 Dec 2026). */
 body.pa .pa-op-item{ display:flex; flex-direction:column; position:relative; }   /* keeps the visually hidden "of <artist>" inside the swipe row */
 body.pa .pa-op-credit{ text-align:left; margin-top:16px; }
 body.pa .pa-op-text{ margin-top:14px; padding-top:16px; }
