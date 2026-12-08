@@ -222,8 +222,8 @@
 
 /* ---- artwork navigation and image viewer (8 Dec 2026) --------------------
    The existing previous/next artwork links remain below the page as a no-script
-   fallback. With JavaScript, the same links are also placed beside the painting,
-   where they are visible without scrolling. */
+   fallback. With JavaScript, compact arrow-only links are placed immediately
+   beneath the painting, where they stay visible without covering the artwork. */
 (function () {
   'use strict';
   var fig = document.querySelector('.pa-aw-fig');
@@ -231,6 +231,9 @@
   var frame = fig.querySelector('.pa-aw-frame');
   var pageNav = document.querySelector('.pa-aw-pn');
   if (frame && pageNav) {
+    var nearNav = document.createElement('nav');
+    nearNav.className = 'pa-aw-near-nav';
+    nearNav.setAttribute('aria-label', 'Browse this artist\'s artworks');
     ['prev', 'next'].forEach(function (rel) {
       var source = pageNav.querySelector('a[rel="' + rel + '"]');
       if (!source) return;
@@ -238,11 +241,10 @@
       var title = source.textContent.replace(/[←→]/g, '').trim();
       link.className = 'pa-aw-near pa-aw-near--' + rel;
       link.setAttribute('aria-label', (rel === 'prev' ? 'Previous artwork' : 'Next artwork') + (title ? ': ' + title : ''));
-      link.innerHTML = rel === 'prev'
-        ? '<span aria-hidden="true">←</span><span class="pa-aw-near-t">Previous artwork</span>'
-        : '<span class="pa-aw-near-t">Next artwork</span><span aria-hidden="true">→</span>';
-      frame.appendChild(link);
+      link.innerHTML = '<span aria-hidden="true">' + (rel === 'prev' ? '←' : '→') + '</span>';
+      nearNav.appendChild(link);
     });
+    if (nearNav.children.length) frame.insertAdjacentElement('afterend', nearNav);
   }
 
   /* The main image and every "More views" thumbnail open as one carousel.

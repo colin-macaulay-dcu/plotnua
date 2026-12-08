@@ -912,7 +912,10 @@ async function saveGalleryOrder(env, founder, body) {
 }
 
 async function overview(env) {
-  const artists = applyOpenFoundingNumbers(await all(env, 'SELECT id, slug, email, display_name, founding, founding_number, account_status, licence_version, licence_accepted_at, first_published_at, application_ref, created_at FROM artists ORDER BY created_at'), await openFoundingNumbers(env));
+  const reviewArchiveInstalled = !!(await one(env, "SELECT 1 ok FROM sqlite_master WHERE type='table' AND name='review_desk_archives'"));
+  const archived = reviewArchiveInstalled ? 'EXISTS (SELECT 1 FROM review_desk_archives r WHERE r.artist_id=a.id)' : '0';
+  const artists = applyOpenFoundingNumbers(await all(env, `SELECT a.id, a.slug, a.email, a.display_name, a.founding, a.founding_number, a.account_status,
+    ${archived} AS review_archived, a.licence_version, a.licence_accepted_at, a.first_published_at, a.application_ref, a.created_at FROM artists a ORDER BY a.created_at`), await openFoundingNumbers(env));
   // A closed Founding place may still have been reserved before the original incentive ended. These private reservation notes
   // are shown only in the founder desk. They are evidence for the one narrow grandfathered-invitation path below; they
   // never make the general Founding route available again and are never returned to artists or the public pipeline.
@@ -935,7 +938,8 @@ async function overview(env) {
   const flags = await all(env, `SELECT i.id, i.artist_id, a.display_name, i.sha256 FROM images i JOIN artists a ON a.id=i.artist_id WHERE i.deleted_at IS NULL AND i.checks LIKE '%DUPLICATE_OF_OTHER_ARTIST%'`);
   return { artists: out, submissions: subs, queue, flags, agreement_installed: !!(await agreementDocs(env)),
     founding_reservations: foundingReservations, open_founding_numbers_installed: await openFoundingNumbersInstalled(env),
-    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env) };
+    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env),
+    review_archive_installed: reviewArchiveInstalled };
 }
 async function decide(env, founder, id, body) {
   const s = await one(env, "SELECT * FROM submissions WHERE id = ? AND status = 'pending'", id);
@@ -2165,8 +2169,26 @@ async function route(req, env) {
     }
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/(suspend|reactivate)$/)) && m === 'POST') {
       await env.DB.prepare('UPDATE artists SET account_status=?, updated_at=? WHERE id=?').bind(mm[2] === 'suspend' ? 'suspended' : 'active', now(), mm[1]).run();
+      if (mm[2] === 'reactivate' && await one(env, "SELECT 1 ok FROM sqlite_master WHERE type='table' AND name='review_desk_archives'"))
+        await env.DB.prepare('DELETE FROM review_desk_archives WHERE artist_id=?').bind(mm[1]).run();
       await audit(env, me.email, 'founder', mm[2], mm[1]);
       return json({ ok: true });
+    }
+    if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/(archive|restore)$/)) && m === 'POST') {
+      if (!(await one(env, "SELECT 1 ok FROM sqlite_master WHERE type='table' AND name='review_desk_archives'"))) throw new Bad('Review Desk archiving is not installed yet', 503);
+      const a = await one(env, `SELECT a.id, a.account_status, EXISTS (SELECT 1 FROM review_desk_archives r WHERE r.artist_id=a.id) review_archived
+        FROM artists a WHERE a.id=?`, mm[1]);
+      if (!a) throw new Bad('Artist not found', 404);
+      const archive = mm[2] === 'archive';
+      if (archive) {
+        if (!['suspended', 'ended'].includes(a.account_status)) throw new Bad('Suspend this artist before archiving them from the Review Desk', 409);
+        if ((await all(env, VISIBLE_SQL)).some(r => r.artist_id === a.id)) throw new Bad('Remove this artist from the public website before archiving them from the Review Desk', 409);
+      }
+      if (archive) await env.DB.prepare(`INSERT INTO review_desk_archives (artist_id, archived_by, archived_at) VALUES (?,?,?)
+        ON CONFLICT(artist_id) DO UPDATE SET archived_by=excluded.archived_by, archived_at=excluded.archived_at`).bind(a.id, me.email, now()).run();
+      else await env.DB.prepare('DELETE FROM review_desk_archives WHERE artist_id=?').bind(a.id).run();
+      await audit(env, me.email, 'founder', archive ? 'review_desk_archived' : 'review_desk_restored', a.id, { from: !!a.review_archived, to: archive });
+      return json({ ok: true, review_archived: archive });
     }
     if ((mm = p.match(/^\/api\/admin\/artists\/(a[0-9a-z]+)\/unpublish$/)) && m === 'POST') {
       const lv = await latestVersion(env, mm[1]);

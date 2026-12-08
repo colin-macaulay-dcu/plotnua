@@ -146,10 +146,11 @@
     // are counted across all of these. Separate from the publication workflow counters above it.
     const popOf = a => ['suspended', 'ended'].includes(a.account_status) || a.leave_requested_at || a.ended_at ? 'inactive'
       : a.gallery_live ? 'pub' : a.account_status === 'invited' ? 'invited' : 'setup';
-    const real = o.artists.filter(a => !TEST.has(a.id));
-    const pop = { total: real.length, test: o.artists.length - real.length, published: real.filter(a => popOf(a) === 'pub').length,
+    const real = o.artists.filter(a => !TEST.has(a.id) && !a.review_archived);
+    const archived = o.artists.filter(a => !TEST.has(a.id) && a.review_archived);
+    const pop = { total: real.length, test: o.artists.filter(a => TEST.has(a.id)).length, published: real.filter(a => popOf(a) === 'pub').length,
       setting_up: real.filter(a => popOf(a) === 'setup').length, not_signed_in: real.filter(a => popOf(a) === 'invited').length,
-      inactive: real.filter(a => popOf(a) === 'inactive').length, founding: real.filter(a => a.founding).length };
+      inactive: real.filter(a => popOf(a) === 'inactive').length, founding: real.filter(a => a.founding).length, archived: archived.length };
     pop.unpublished = pop.setting_up + pop.not_signed_in;
     // Gallery Showcase (Report 37): any published position that is no longer shown is named here, prominently
     let scv = null; try { scv = await api('GET', '/api/admin/showcase'); } catch { scv = null; }
@@ -177,6 +178,7 @@
         <button type="button" class="st-kpi st-kpi--btn" data-arset="unpub" title="Show artists not yet published"><b>${pop.unpublished}</b><span>Not yet published</span><small class="st-muted">${pop.setting_up} setting up · ${pop.not_signed_in} not signed in yet</small></button>
         <button type="button" class="st-kpi st-kpi--btn" data-arset="founding" title="Show Founding Artists"><b>${pop.founding}</b><span>Founding Artists</span></button>
         ${pop.inactive ? `<button type="button" class="st-kpi st-kpi--btn" data-arset="inactive" title="Show suspended, leaving or ended accounts"><b>${pop.inactive}</b><span>Suspended, leaving or ended</span></button>` : ''}
+        ${pop.archived ? `<button type="button" class="st-kpi st-kpi--btn" data-arset="archived" title="Show artists hidden from the Review Desk"><b>${pop.archived}</b><span>Archived</span></button>` : ''}
       </div>
       <p class="st-muted" style="margin:-4px 0 1.5rem;font-size:.8rem">From Studio accounts now${pop.test ? `, excluding ${pop.test === 1 ? 'the internal test account' : pop.test + ' internal test accounts'}` : ''}. Published: the artist’s gallery is live on the website. Not yet published = setting up (signed in) + not signed in yet${pop.inactive ? '; suspended, leaving or ended accounts are counted separately' : ''}.</p>
       <section class="st-card"><h2>To review</h2>
@@ -198,14 +200,15 @@
       <section class="st-card"><h2>Enquiries</h2><p class="st-muted">Buyer enquiries go straight to the artist (Reply-To the buyer). This is the record of founding-period enquiries.</p>
         <div id="enq"><p class="st-muted">Loading…</p></div></section>
       <section class="st-card"><h2>Artists</h2>
-        <p class="st-muted st-ar-help">Click a gallery name in an artist’s row to add or remove that placement. If a suspended artist is still live, use <b>Remove from website</b> beside View Studio.</p>
+        <p class="st-muted st-ar-help">Click a gallery name in an artist’s row to add or remove that placement. If a suspended artist is still live, use <b>Remove from website</b> beside View Studio. Once an inactive artist is off the website, <b>Archive from Review Desk</b> hides their row without deleting any records.</p>
         <div class="st-ar-tools" role="search"><label class="st-ar-q"><span class="st-sr">Find an artist</span><input type="search" id="ar-q" placeholder="Find an artist" autocomplete="off"></label>
           <label><span class="st-sr">Gallery</span><select id="ar-g"><option value="">All galleries</option><option value="contemporary">Contemporary</option><option value="spaces">Spaces</option><option value="being">Being</option><option value="none">No gallery</option><option value="pending">Earlier invitation pending</option></select></label>
           <label><span class="st-sr">Publication</span><select id="ar-p"><option value="">Published or not</option><option value="1">Published</option><option value="0">Not yet published</option><option value="x">Suspended, leaving or ended</option></select></label>
           <label><span class="st-sr">Programme</span><select id="ar-f"><option value="">All programmes</option><option value="1">Founding Artists</option><option value="0">Gallery Artists</option></select></label>
+          <label><span class="st-sr">Review Desk</span><select id="ar-a"><option value="0">Current artists</option><option value="1">Archived artists</option></select></label>
           <span class="st-muted" id="ar-n" aria-live="polite"></span></div>
         <div class="st-scroll"><table class="st-table"><thead><tr><th><input type="checkbox" id="ar-all" aria-label="Select all shown artists"></th><th>Artist</th><th>Galleries</th><th>Status</th><th>Agreement</th><th>Works</th><th>To do</th><th></th></tr></thead><tbody>
-        ${o.artists.map(a => `<tr data-ar="${a.id}" data-name="${E(String(a.display_name + ' ' + a.email).toLowerCase())}" data-arpub="${TEST.has(a.id) ? 't' : ({ pub: 1, setup: 0, invited: 0, inactive: 'x' })[popOf(a)]}" data-arf="${TEST.has(a.id) ? 't' : a.founding ? 1 : 0}"><td><input type="checkbox" data-gmpick="${a.id}" aria-label="Select ${E(a.display_name)}"></td><td><b style="color:var(--ivory)">${E(a.display_name)}</b>${TB(a.id)}${a.founding ? ' <span class="pa-gcard-badge" style="display:inline-block">Founding</span>' : a.programme === 'gallery_artist' ? ' <span class="pa-gcard-badge" style="display:inline-block">Gallery Artist</span>' : ''}<br><span class="st-muted">${E(a.email)}${a.application_ref ? ' · ' + E(a.application_ref) : ''}</span>
+        ${o.artists.map(a => `<tr data-ar="${a.id}" data-name="${E(String(a.display_name + ' ' + a.email).toLowerCase())}" data-arpub="${TEST.has(a.id) ? 't' : ({ pub: 1, setup: 0, invited: 0, inactive: 'x' })[popOf(a)]}" data-arf="${TEST.has(a.id) ? 't' : a.founding ? 1 : 0}" data-ararch="${a.review_archived ? 1 : 0}"><td><input type="checkbox" data-gmpick="${a.id}" aria-label="Select ${E(a.display_name)}"></td><td><b style="color:var(--ivory)">${E(a.display_name)}</b>${TB(a.id)}${a.founding ? ' <span class="pa-gcard-badge" style="display:inline-block">Founding</span>' : a.programme === 'gallery_artist' ? ' <span class="pa-gcard-badge" style="display:inline-block">Gallery Artist</span>' : ''}${a.review_archived ? ' <span class="pa-gcard-badge" style="display:inline-block">Archived</span>' : ''}<br><span class="st-muted">${E(a.email)}${a.application_ref ? ' · ' + E(a.application_ref) : ''}</span>
           <details class="st-ids"><summary>Identifiers</summary><span class="st-muted">Studio ID</span> <code>${E(a.id)}</code> <button type="button" class="st-linkbtn" data-copy="${E(a.id)}">Copy</button><br><span class="st-muted">Gallery address</span> <code>${E(a.slug)}</code> <button type="button" class="st-linkbtn" data-copy="${E(a.slug)}">Copy</button></details>${TEST.has(a.id) && a.programme !== 'gallery_artist' ? `<button type="button" class="st-btn st-btn--small" data-testprog="${E(a.id)}" style="margin-top:6px">Correct to Gallery Artist (test account)</button>` : ''}</td>
           <td><div class="st-gt" data-gt="${a.id}" role="group" aria-label="Galleries for ${E(a.display_name)}"><span class="st-muted">…</span></div><p class="st-gt-msg" data-gtmsg="${a.id}" aria-live="polite"></p></td>
           <td>${a.account_status === 'suspended' ? '<span class="st-flag">Suspended</span>' : E(STATE[stateOf(a)])}${a.account_status === 'invited' ? '<br><span class="st-muted">Not signed in yet</span>' : ''}</td>
@@ -215,6 +218,8 @@
           <details class="st-ar-more"><summary>Actions</summary><div class="st-row">
           ${a.account_status === 'suspended' ? `<button class="st-btn st-btn--small" data-act="reactivate" data-id="${a.id}">Reactivate</button>` : `<button class="st-btn st-btn--small" data-act="suspend" data-id="${a.id}">Suspend</button>`}
           ${a.live_version && a.account_status !== 'suspended' ? `<button class="st-btn st-btn--small st-btn--danger" data-act="unpublish" data-id="${a.id}" data-confirm="Remove ${E(a.display_name)} from the public website? Their Studio account and saved work will remain, so they can be published again later.">Remove from website</button>` : ''}
+          ${a.review_archived ? `<button class="st-btn st-btn--small" data-act="restore" data-id="${a.id}" data-confirm="Restore ${E(a.display_name)} to the Review Desk?">Restore to Review Desk</button>`
+            : o.review_archive_installed && ['suspended', 'ended'].includes(a.account_status) && !a.gallery_live ? `<button class="st-btn st-btn--small" data-act="archive" data-id="${a.id}" data-confirm="Hide ${E(a.display_name)} from the Review Desk? Their account, Studio, artworks, agreements and history will be kept. You can restore them from the Archived artists filter.">Archive from Review Desk</button>` : ''}
           <button class="st-btn st-btn--small" data-email="${a.id}" aria-expanded="false" aria-controls="em-${a.id}">Change email</button>
           ${a.account_status !== 'ended' ? `<button class="st-btn st-btn--small" data-pf="${a.id}" aria-expanded="false" aria-controls="pf-${a.id}">Start profile from application</button>` : ''}</div></details></td></tr>
           <tr id="pf-${a.id}" class="st-em-row" hidden><td colspan="8"><form class="st-em" data-pfform="${a.id}" novalidate>
@@ -310,6 +315,8 @@
           ? 'Removal started. The public gallery will disappear once the safety checks pass (usually within 5–15 minutes).'
           : d.publish === 'failed' ? 'Removal queued. Publishing could not be started just now, so it will run automatically later.'
             : 'Removal queued. It will run with the next scheduled website update.', d.publish === 'failed');
+        else if (b.dataset.act === 'archive') say('Archived from the Review Desk. All records have been kept.');
+        else if (b.dataset.act === 'restore') say('Restored to the Review Desk.');
         else say('Done');
         home();
       } catch (e) { b.disabled = false; say(e.message, true); }
@@ -374,17 +381,18 @@
     }));
     // search and filters (in the browser: the list is already loaded)
     const arRows = () => [...app.querySelectorAll('tr[data-ar]')];
-    const arFilter = () => { const q = ($('#ar-q').value || '').trim().toLowerCase(), g = $('#ar-g').value, p = $('#ar-p').value, f = $('#ar-f').value; let n = 0;
+    const arFilter = () => { const q = ($('#ar-q').value || '').trim().toLowerCase(), g = $('#ar-g').value, p = $('#ar-p').value, f = $('#ar-f').value, a = $('#ar-a').value; let n = 0;
       for (const tr of arRows()) { const id = tr.dataset.ar, m = MEM[id] || {};
         const okG = !g || (g === 'none' ? !Object.values(m).includes('live') : g === 'pending' ? Object.values(m).some(x => x === 'pending' || x === 'request') : m[g] === 'live');
-        const show = (!q || tr.dataset.name.includes(q)) && okG && (!p || tr.dataset.arpub === p) && (!f || tr.dataset.arf === f);
+        const show = tr.dataset.ararch === a && (!q || tr.dataset.name.includes(q)) && okG && (!p || tr.dataset.arpub === p) && (!f || tr.dataset.arf === f);
         tr.hidden = !show; if (!show) ['pf', 'ck', 'em'].forEach(k => { const x = $(`#${k}-${id}`); if (x) x.hidden = true; }); if (show) n++; }
-      $('#ar-n').textContent = `${n} of ${arRows().length} artists`; };
-    ['#ar-q', '#ar-g', '#ar-p', '#ar-f'].forEach(s => $(s).addEventListener('input', arFilter));
+      const available = arRows().filter(tr => tr.dataset.ararch === a).length;
+      $('#ar-n').textContent = `${n} of ${available} ${a === '1' ? 'archived' : 'current'} artists`; };
+    ['#ar-q', '#ar-g', '#ar-p', '#ar-f', '#ar-a'].forEach(s => $(s).addEventListener('input', arFilter));
     // the artist counters filter the list below (founder, 1 Dec 2026): same filters, set in one click
     app.querySelectorAll('[data-arset]').forEach(b => b.addEventListener('click', () => {
-      const set = { all: ['', ''], pub: ['1', ''], unpub: ['0', ''], founding: ['', '1'], inactive: ['x', ''] }[b.dataset.arset];
-      $('#ar-q').value = ''; $('#ar-g').value = ''; $('#ar-p').value = set[0]; $('#ar-f').value = set[1]; arFilter();
+      const set = { all: ['', '', '0'], pub: ['1', '', '0'], unpub: ['0', '', '0'], founding: ['', '1', '0'], inactive: ['x', '', '0'], archived: ['', '', '1'] }[b.dataset.arset];
+      $('#ar-q').value = ''; $('#ar-g').value = ''; $('#ar-p').value = set[0]; $('#ar-f').value = set[1]; $('#ar-a').value = set[2]; arFilter();
       $('#ar-q').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     // selection and the floating bulk bar
     { const bar = $('#gm-bulk'), picks = () => [...app.querySelectorAll('input[data-gmpick]:checked')].map(i => i.dataset.gmpick);
