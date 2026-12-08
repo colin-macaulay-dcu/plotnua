@@ -96,6 +96,9 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
       form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
       hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
+  L27 Artwork browsing and header refinements (founder brief 8 Dec 2026): enlarged artwork views are one arrow-key and
+      on-screen-arrow carousel; previous/next artwork controls are copied beside the painting; the homepage and Contemporary
+      Klarna outlines fit their content; the standard-header Instagram control is visibly larger.
 """
 import html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
@@ -1422,9 +1425,30 @@ if OAFE_ON:
     need(all("AI-generated campaign graphic" in a for a in re.findall(r'<img\b[^>]*\balt="([^"]*)"', _ob)) and "<img" in _ob,
          "L26 the poster's alt text must disclose the AI generation (PN-FDR-2026-12-03-OAFE-POSTER-CAPTION)")
     need(re.search(r'<h1\b', _ob) is not None, "L26 the teaser page has no heading")
+
+# L27 · small public usability improvements (8 Dec 2026). These are shared-asset enhancements: existing static links remain
+# usable without JavaScript, while the shared script adds the prominent controls consistently to every artwork page.
+_l27_css = open(os.path.join(PA, "assets", "plotart.css"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart.css")) else ""
+_l27_js = open(os.path.join(PA, "assets", "plotart.js"), encoding="utf-8").read() if os.path.exists(os.path.join(PA, "assets", "plotart.js")) else ""
+need(all(x in _l27_js for x in ('pa-lb-prev', 'pa-lb-next', "e.key === 'ArrowLeft'", "e.key === 'ArrowRight'", 'pa-lb-count'))
+     and all(x in _l27_css for x in ('.pa-lb-step', '.pa-lb-prev', '.pa-lb-next', '.pa-lb-count')),
+     "L27 the enlarged-image viewer must have visible previous/next controls, a position count and Left/Right keyboard navigation")
+need(all(x in _l27_js for x in ('pa-aw-near--', "pageNav.querySelector('a[rel=\"' + rel + '\"]')"))
+     and all(x in _l27_css for x in ('.pa-aw-near--prev', '.pa-aw-near--next', '.pa-aw-near-t')),
+     "L27 artwork pages must copy their real previous/next links into prominent controls beside the painting")
+_l27_home = open(os.path.join(PA, "index.html"), encoding="utf-8").read()
+_l27_gallery = open(os.path.join(PA, "gallery", "index.html"), encoding="utf-8").read()
+need('class="pa-wrap pa-klarna-top"' in _l27_home and 'class="pa-wrap pa-klarna-top"' in _l27_gallery
+     and re.search(r"\.pa-klarna-top\s*\{[^}]*display:\s*flex", _l27_css)
+     and re.search(r"\.pa-klarna-top \.pa-klarna\s*\{[^}]*width:\s*fit-content", _l27_css),
+     "L27 the homepage and Contemporary Klarna outlines must fit their content instead of spanning the page")
+_l27_ig = re.findall(r"\.pa-head--std a\.pa-ig\s*\{([^}]*)", _l27_css)
+need(any('width:48px' in _r.replace(' ', '') and 'height:48px' in _r.replace(' ', '') for _r in _l27_ig)
+     and re.search(r"\.pa-head--std a\.pa-ig svg\s*\{[^}]*width:\s*26px;[^}]*height:\s*26px", _l27_css),
+     "L27 the standard-header Instagram control must be a prominent 48 px target with a 26 px icon")
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L26 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L27 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))

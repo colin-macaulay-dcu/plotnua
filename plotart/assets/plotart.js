@@ -220,22 +220,46 @@
     .catch(function () {});
 })();
 
-/* ---- artwork image viewer (17 Nov 2026) ---------------------------------
-   On an artwork page, the main image and the "More views" thumbnails open the
-   full-size photograph in a modal viewer instead of leaving the page for the bare
-   image file. Close: the × button, Escape, or a click/tap outside the image. The
-   page is never reloaded or scrolled; focus returns to what was clicked. Uses the
-   browser's own <dialog>; where that is missing the links work exactly as before. */
+/* ---- artwork navigation and image viewer (8 Dec 2026) --------------------
+   The existing previous/next artwork links remain below the page as a no-script
+   fallback. With JavaScript, the same links are also placed beside the painting,
+   where they are visible without scrolling. */
 (function () {
   'use strict';
   var fig = document.querySelector('.pa-aw-fig');
   if (!fig) return;
+  var frame = fig.querySelector('.pa-aw-frame');
+  var pageNav = document.querySelector('.pa-aw-pn');
+  if (frame && pageNav) {
+    ['prev', 'next'].forEach(function (rel) {
+      var source = pageNav.querySelector('a[rel="' + rel + '"]');
+      if (!source) return;
+      var link = source.cloneNode(false);
+      var title = source.textContent.replace(/[←→]/g, '').trim();
+      link.className = 'pa-aw-near pa-aw-near--' + rel;
+      link.setAttribute('aria-label', (rel === 'prev' ? 'Previous artwork' : 'Next artwork') + (title ? ': ' + title : ''));
+      link.innerHTML = rel === 'prev'
+        ? '<span aria-hidden="true">←</span><span class="pa-aw-near-t">Previous artwork</span>'
+        : '<span class="pa-aw-near-t">Next artwork</span><span aria-hidden="true">→</span>';
+      frame.appendChild(link);
+    });
+  }
+
+  /* The main image and every "More views" thumbnail open as one carousel.
+     Close with ×, Escape or the backdrop; move with the visible arrows or the
+     keyboard's Left/Right keys. Focus returns to the image that opened it. */
   var D = document.createElement('dialog');
   if (typeof D.showModal !== 'function') return;
   D.className = 'pa-lb';
-  D.innerHTML = '<button type="button" class="pa-lb-x" aria-label="Close enlarged image"><span aria-hidden="true">×</span></button><img class="pa-lb-img" alt="" decoding="async">';
+  D.innerHTML = '<button type="button" class="pa-lb-x" aria-label="Close enlarged image"><span aria-hidden="true">×</span></button>' +
+    '<button type="button" class="pa-lb-step pa-lb-prev" aria-label="Previous image"><span aria-hidden="true">←</span></button>' +
+    '<img class="pa-lb-img" alt="" decoding="async">' +
+    '<button type="button" class="pa-lb-step pa-lb-next" aria-label="Next image"><span aria-hidden="true">→</span></button>' +
+    '<p class="pa-lb-count" aria-live="polite"></p>';
   document.body.appendChild(D);
-  var img = D.querySelector('.pa-lb-img'), x = D.querySelector('.pa-lb-x'), opener = null;
+  var img = D.querySelector('.pa-lb-img'), x = D.querySelector('.pa-lb-x');
+  var prev = D.querySelector('.pa-lb-prev'), next = D.querySelector('.pa-lb-next'), count = D.querySelector('.pa-lb-count');
+  var opener = null, active = 0, items = [];
   function largest(el) {
     var best = el.currentSrc || el.src, w = 0;
     (el.getAttribute('srcset') || '').split(',').forEach(function (c) {
@@ -244,10 +268,24 @@
     });
     return best;
   }
-  function open(src, alt, from) {
+  function add(src, alt, from) {
+    var absolute = new URL(src, document.baseURI).href;
+    var found = items.findIndex(function (item) { return item.src === absolute; });
+    if (found >= 0) return found;
+    items.push({ src: absolute, alt: alt || '', from: from });
+    return items.length - 1;
+  }
+  function show(index) {
+    active = (index + items.length) % items.length;
+    var item = items[active];
+    img.src = item.src; img.alt = item.alt;
+    count.textContent = items.length > 1 ? 'Image ' + (active + 1) + ' of ' + items.length : '';
+    D.setAttribute('aria-label', item.alt ? 'Enlarged image: ' + item.alt : 'Enlarged artwork image');
+  }
+  function open(index, from) {
     opener = from;
-    img.src = src; img.alt = alt || '';
-    D.setAttribute('aria-label', alt ? 'Enlarged image: ' + alt : 'Enlarged artwork image');
+    show(index);
+    prev.hidden = next.hidden = items.length < 2;
     document.documentElement.classList.add('pa-lb-on');
     D.showModal();
     x.focus();
@@ -260,24 +298,33 @@
     opener = null;
   });
   x.addEventListener('click', close);
-  D.addEventListener('click', function (e) { if (e.target !== img) close(); });
+  prev.addEventListener('click', function () { show(active - 1); });
+  next.addEventListener('click', function () { show(active + 1); });
+  D.addEventListener('click', function (e) { if (e.target === D) close(); });
+  D.addEventListener('keydown', function (e) {
+    if (items.length < 2) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(active - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(active + 1); }
+  });
+  var main = fig.querySelector('.pa-aw-frame img');
+  var mainIndex = main ? add(largest(main), main.alt, main) : -1;
   fig.querySelectorAll('.pa-aw-views a[href]').forEach(function (a) {
+    var t = a.querySelector('img');
+    var index = add(a.href, t && t.alt, a);
     a.addEventListener('click', function (e) {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      var t = a.querySelector('img');
-      open(a.href, t && t.alt, a);
+      open(index, a);
     });
   });
-  var main = fig.querySelector('.pa-aw-frame img');
   if (main) {
     main.tabIndex = 0;
     main.setAttribute('role', 'button');
     main.setAttribute('aria-label', 'Enlarge image: ' + (main.alt || 'artwork'));
     main.classList.add('pa-lb-zoom');
-    main.addEventListener('click', function () { open(largest(main), main.alt, main); });
+    main.addEventListener('click', function () { open(mainIndex, main); });
     main.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(largest(main), main.alt, main); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(mainIndex, main); }
     });
   }
 })();
