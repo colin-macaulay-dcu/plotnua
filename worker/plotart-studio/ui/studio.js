@@ -1324,7 +1324,7 @@
     document.querySelector('.st-tabs a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     try {
       if (!ME || h === '#/submit' || h === '#/' || h === '') await refresh();   // the submit page and gallery page always show the latest saved state
-      $('#who').innerHTML = `${E(ME.artist.display_name)}<br><a href="/cdn-cgi/access/logout">Sign out</a>`;
+      $('#who').innerHTML = `${E(ME.artist.display_name)}<br><a href="${ME.email_code_login ? '/login/logout' : '/cdn-cgi/access/logout'}">Sign out</a>`;
       if (h === '#/') dashboard();
       else if (h === '#/profile') profile();
       else if (h === '#/works') works();

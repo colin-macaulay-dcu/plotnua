@@ -677,3 +677,67 @@ body.st{ background:var(--anth); min-height:100vh; }
 .st-cu-disp{ display:block; font-size:11px; color:var(--mute); letter-spacing:.03em; }
 .st-cu-noimg{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:10px; color:var(--mute); text-align:center; }
 .st-cu-grid li.is-textonly{ align-self:end; }
+
+.st-artist-login {
+  color: #f4f0eb;
+  background: #27282a;
+  border: 1px solid #49494b;
+  border-radius: 20px;
+  max-width: 440px;
+  margin: clamp(24px, 8vh, 88px) auto 40px;
+  padding: clamp(20px, 6vw, 36px);
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+}
+.st-artist-login header img { display: block; border-radius: 12px; }
+.st-artist-login h1 {
+  font: 400 clamp(30px, 6vw, 42px)/1.12 var(--serif, Georgia, serif);
+  margin: 20px 0 8px;
+}
+.st-artist-login p { margin: 0 0 24px; color: #d3ceca; line-height: 1.5; }
+.st-artist-login .st-artist-login-status {
+  background: #303134;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.st-artist-login form { display: grid; gap: 8px; }
+.st-artist-login label { font-size: .9rem; font-weight: 600; }
+.st-artist-login input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 6px;
+  padding: 10px 14px;
+  background: #1b1c1e;
+  color: #f4f0eb;
+  border: 1px solid #68676a;
+  border-radius: 10px;
+  font: inherit;
+  color-scheme: dark;
+}
+.st-artist-login-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid #f4f0eb;
+  border-radius: 10px;
+  background: #f4f0eb;
+  color: #27282a;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.st-artist-login-button:hover { background: #dfd6cc; border-color: #dfd6cc; }
+.st-artist-login-secondary { color: #f4f0eb; background: transparent; border-color: #807c79; }
+.st-artist-login-secondary:hover { color: #f4f0eb; background: #38393b; }
+.st-artist-login :is(input, button, summary):focus-visible {
+  outline: 2px solid #f4f0eb;
+  outline-offset: 3px;
+}
+.st-artist-login details { margin-top: 22px; border-top: 1px solid #535153; }
+.st-artist-login summary { padding: 16px 0 4px; cursor: pointer; font-size: .9rem; font-weight: 600; }
+.st-artist-login details form { margin-top: 14px; }

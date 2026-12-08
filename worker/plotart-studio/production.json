@@ -7,6 +7,9 @@
     "APPLICATION_REVIEW_PUBLIC_URL": "https://plotart-application-review.colin-a41.workers.dev",
     "TEST_ARTIST_IDS": "ahnn1xynrsr",
     "COMPLIANCE_NOTIFY_EMAIL": "colin@plotnua.ie",
+    "ARTIST_LOGIN_ORIGIN": "https://studio.plotart.ie",
+    "ARTIST_AUTH_URL": "https://btuslkdhsyitigzcztmm.supabase.co",
+    "ARTIST_AUTH_KEY": "sb_publishable_KAHuNUKPTd7hzSjramUhkg_gt_dZNm2",
     "STUDIO_PUBLIC_URL": "https://plotart-studio.colin-a41.workers.dev"
   },
   "checkout_live": {

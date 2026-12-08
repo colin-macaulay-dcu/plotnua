@@ -1,0 +1,24 @@
+# Email-code pilot. The only binding is the dedicated sandbox database.
+name = "plotart-studio-sandbox"
+main = "src/studio-entry.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ENVIRONMENT = "sandbox"
+SANDBOX = "true"
+ARTIST_LOGIN_ORIGIN = "https://plotart-studio-sandbox.colin-a41.workers.dev"
+ARTIST_AUTH_URL = "https://btuslkdhsyitigzcztmm.supabase.co"
+ARTIST_AUTH_KEY = "sb_publishable_KAHuNUKPTd7hzSjramUhkg_gt_dZNm2"
+INSTANT_AUTOPUBLISH = "false"
+INSTANT_PUBLISH_DISPATCH = "false"
+MAILER = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plotart-studio-sandbox"
+database_id = "f4f3b414-be24-4440-8d23-a631f0369eba"
+
+[observability]
+enabled = true
