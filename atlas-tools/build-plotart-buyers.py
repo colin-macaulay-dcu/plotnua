@@ -9,6 +9,8 @@ import plotart_seo as SEO
 import plotart_search_content as C
 
 ROOT = Path(__file__).resolve().parent.parent
+SORT_CSS = 'assets/plotart-sort.css'
+SORT_JS = 'assets/plotart-sort.js'
 CSS = '''/* PlotArt buyer pages: editorial reading and uncropped original work. */
 .pa-guide-hero{padding:76px 0 60px;border-bottom:1px solid var(--line,rgba(237,235,231,.14))}
 .pa-guide-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,82px);line-height:1.03;letter-spacing:-.025em;margin:16px 0 26px;max-width:920px}
@@ -140,12 +142,15 @@ def render(path, packages):
         head = head.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
         head = re.sub(r'<link rel="canonical" href="[^"]+">\n?', '', head)
     head += '<link rel="stylesheet" href="assets/plotart-guides.css">\n'
+    price_sort = path == 'abstract-contemporary-art-ireland.html'
+    if price_sort:
+        head += '<link rel="stylesheet" href="'+SORT_CSS+'">\n'
     if 'COLLECTION' in body:
         body = body.replace('COLLECTION', C.BEGIN+'\n'+C.content(path,packages)+'\n'+C.END)
     if path == LIVING.PATH:
         head += '<style>.pa-living-example{margin:34px 0}.pa-living-example img{display:block;width:100%;height:auto}.pa-living-example figcaption{font-size:14px;line-height:1.65;max-width:820px;margin-top:16px;opacity:.85}</style>\n'
     related = '<div class="pa-wrap pa-guide-related"><a class="pa-btn pa-btn--ghost" href="gallery/">Artist galleries →</a><a class="pa-btn pa-btn--ghost" href="'+('abstract-contemporary-art-ireland.html' if path.startswith('buy-') else 'buy-original-art-ireland.html')+'">'+('Abstract &amp; contemporary art →' if path.startswith('buy-') else 'Buying art &amp; prices →')+'</a></div>'
-    return '<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>'+head+'</head>\n<body class="pa">\n<a class="pa-skip" href="#main">Skip to content</a>\n'+header+'\n<main id="main" class="pa-guide">'+body+related+'</main>\n'+footer+'\n<script src="assets/plotart.js" defer></script>\n<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n'
+    return '<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>'+head+'</head>\n<body class="pa">\n<a class="pa-skip" href="#main">Skip to content</a>\n'+header+'\n<main id="main" class="pa-guide">'+body+related+'</main>\n'+footer+'\n<script src="assets/plotart.js" defer></script>\n'+('<script src="'+SORT_JS+'" defer></script>\n' if price_sort else '')+'<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n'
 
 
 def main():
