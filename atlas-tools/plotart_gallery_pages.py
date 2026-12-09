@@ -484,19 +484,12 @@ def klarna_pilot_work(artist, work):
             and 0 < (work.get("price_eur") or 0) <= 2100)
 
 
-# Curated Instagram post shortcodes survive Studio gallery republications.
-ARTIST_REELS = {"steve-healy": "Dgsrgb1x8a5"}
-
-
+# PlotArt's showcase export is kept outside the Studio gallery package.
 def artist_reel(a):
-    shortcode = ARTIST_REELS.get(a["slug"])
-    if not shortcode:
+    if a["slug"] != "steve-healy":
         return ""
-    url = "https://www.instagram.com/p/%s/" % shortcode
-    return ('<div class="pa-ag-reel"><button type="button" class="pa-btn" onclick="const player = this.nextElementSibling; player.src = player.dataset.src; player.hidden = false; this.hidden = true; player.focus();">Load Instagram reel</button><iframe hidden data-src="%sembed/" title="%s’s artist reel on Instagram" '
-            'width="360" height="640" style="display:revert" allow="encrypted-media; fullscreen" allowfullscreen></iframe>'
-            '<p class="pa-ag-links"><a href="%s" rel="noopener nofollow" data-pa-track="artist_link">'
-            'Open reel on Instagram <span aria-hidden="true">↗</span></a></p></div>') % (E(url), E(a["display_name"]), E(url))
+    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/portrait-600.webp" '
+            'aria-label="%s’s artist showcase"><source src="../../assets/steve-healy-showcase.mp4" type="video/mp4"></video>') % E(a["display_name"])
 
 
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
@@ -532,13 +525,14 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
+    reel = artist_reel(a)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
-  <div class="pa-ag-id">%s<div>
+  %s<div class="pa-ag-id">%s<div>
     %s%s
     %s%s%s%s
-  </div></div>
+  </div></div>%s
 </div></section>
 %s
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
@@ -548,7 +542,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 
 <section class="pa-ag-about" aria-labelledby="agAboutH"><div class="pa-wrap pa-ag-about-in">
   <h2 id="agAboutH">About %s</h2>
-  <div class="pa-ag-bio">%s%s%s</div>
+  <div class="pa-ag-bio">%s%s</div>
 </div></section>
 %s
 <section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
@@ -557,12 +551,12 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
   <a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_enquiry"%s>Enquire through PlotArt</a>%s
 </div></section>
 """ % (checks_panel(pkg, blocks) if preview else "",
-       " has-portrait" if portrait else "", E(name), portrait,
+       " has-portrait" if portrait else "", E(name), '<div class="pa-ag-intro has-reel">' if reel else "", portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
        name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
-       OPP.artist_line(pkg),
+       OPP.artist_line(pkg), reel + "</div>" if reel else "",
        commission_block(pkg, enquiry_endpoint),
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        klarna_banner,
@@ -570,7 +564,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
        E(artist_reference_name(a)), bio,
        ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
-       artist_reel(a), cv,
+       cv,
        name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 
 
