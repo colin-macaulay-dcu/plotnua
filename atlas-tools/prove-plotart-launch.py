@@ -867,7 +867,11 @@ for _d, _, _fs in os.walk(PA):
 _GX_WORDS = {"contemporary": ("Contemporary", "Abstraction, expression and experimentation.", None),   # no introduction (founder, 26 Nov 2026)
              "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.", None),
              "being": ("Being", "Life, identity, emotion and existence.", None)}
-_GX_TAGLINES = {"contemporary": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation."}
+_GX_TAGLINES = {"contemporary": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation.",
+                "spaces": "Original Irish landscape and seascape art, from woodland and coast to abstract views of place.",
+                "being": "Original Irish figurative art and portraiture exploring people, identity and emotion."}
+_GX_SEARCH_TITLES = {"spaces": "Irish Landscape & Seascape Art | Spaces | PlotArt",
+                     "being": "Irish Figurative Art & Portraiture | Being | PlotArt"}
 _GX_LINKS = {"contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
              "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
              "being": ("../figurative-art-ireland/", "Browse figurative art")}
@@ -892,8 +896,9 @@ for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces
     need(_s.count('class="pa-gt"') == 1 and _blk in _s and _s.count("<h1") == 1,
          "L21 %s must open with the shared compact heading block: '%s.' and its tagline" % (_rel, _w[0]))
     if _key != "contemporary":
-        _tt = ("<title>%s | Original Irish Art | PlotArt</title>" if _gstate(_key) == "open" else "<title>%s | In Preparation | PlotArt</title>") % _w[0]
-        need(_tt in _s, "L21 %s must carry the approved name in its title" % _rel)
+        _title = _GX_SEARCH_TITLES[_key] if _gstate(_key) == "open" else "%s | In Preparation | PlotArt" % _w[0]
+        need("<title>%s</title>" % html.escape(_title, quote=False) in _s,
+             "L21 %s must carry its approved search title" % _rel)
 # the shared heading block has one style for all three galleries
 need(re.search(r"\.pa-gt \.pa-gt-h\{", _gx_css) is not None and re.search(r"\.pa-gt \.pa-gt-tag\{", _gx_css) is not None
      and re.search(r"\.pa-gt \.pa-gt-intro\{", _gx_css) is not None, "L21 the gallery heading block (pa-gt) must be styled once, for all three galleries")

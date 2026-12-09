@@ -199,9 +199,9 @@ def analytics_head(root):
     return plotart_shell.ANALYTICS_HEAD, ("" if setting == "off" else CONSENT_HEAD), setting
 
 
-def opening_image(site):
-    """The first published Contemporary work, also used on the homepage's Contemporary panel."""
-    source = os.path.join(site.root, "plotart", "gallery", "index.html")
+def opening_image(site, gallery):
+    """The first published work in the gallery's curated opening."""
+    source = os.path.join(site.root, "plotart", gallery, "index.html")
     if not os.path.isfile(source):
         return None
     with open(source, encoding="utf-8") as file:
@@ -214,7 +214,9 @@ def opening_image(site):
 
 def build(root, out, mode):
     site = Site(root)
-    preview_image = opening_image(site)
+    gallery_images = {"plotart/%s/index.html" % gallery: opening_image(site, gallery)
+                      for gallery in ("gallery", "spaces", "being")}
+    gallery_images["plotart/index.html"] = gallery_images["plotart/gallery/index.html"]
     head, replacement, analytics = analytics_head(site.root)
     stripped = 0
     src = os.path.join(site.root, "plotart")
@@ -241,8 +243,9 @@ def build(root, out, mode):
                 if ext == ".html" and head in text:
                     text = text.replace(head, replacement, 1)  # plotart.ie: nothing ("off") or its own consent head
                     stripped += 1
-                if rel in ("plotart/index.html", "plotart/gallery/index.html"):
-                    page_url = NEW + ("/" if rel == "plotart/index.html" else "/gallery/")
+                if rel in gallery_images and '<meta name="robots" content="index, follow">' in text:
+                    page_url = NEW + "/" + rel[len("plotart/"):-len("index.html")]
+                    preview_image = gallery_images[rel]
                     structured_data = []
                     if rel == "plotart/index.html":
                         structured_data.append({"@context": "https://schema.org", "@type": "WebSite",

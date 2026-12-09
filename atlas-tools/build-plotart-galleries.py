@@ -56,6 +56,9 @@ GALLERY = {
     "contemporary": {"title": "Contemporary", "text": "Abstraction, expression and experimentation.",
                      "tagline": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation.", "intro": None},
     "spaces": {"title": "Spaces", "text": "The spaces we inhabit, encounter and imagine.",
+               "tagline": "Original Irish landscape and seascape art, from woodland and coast to abstract views of place.",
+               "search_title": "Irish Landscape & Seascape Art | Spaces | PlotArt",
+               "search_description": "Explore contemporary Irish landscape and seascape art, from woodland and rivers to coastal paintings and abstract landscapes.",
                "intro": None,
                "desc": "Spaces at PlotArt: original Irish art exploring the spaces we inhabit, encounter and imagine.",
                "artists": "PlotArt welcomes expressions of interest from artists whose work explores the world around us: natural landscapes and "
@@ -64,6 +67,9 @@ GALLERY = {
     # portraiture, figurative art and imaginative interpretations of being: deliberately not limited to conventional portraits,
     # and (founder direction) not promoting animal or wildlife art at this stage
     "being": {"title": "Being", "text": "Life, identity, emotion and existence.",
+              "tagline": "Original Irish figurative art and portraiture exploring people, identity and emotion.",
+              "search_title": "Irish Figurative Art & Portraiture | Being | PlotArt",
+              "search_description": "Explore Irish figurative paintings, expressive portraits and mixed-media work about people, identity and emotion.",
               "intro": None,
               "desc": "Being at PlotArt, in preparation: original Irish art exploring life, identity, emotion and existence.",
               "artists": "PlotArt welcomes expressions of interest from artists whose work explores what it means to exist: portraiture, "
@@ -223,9 +229,7 @@ def open_page(key, root):
             '  <p class="pa-vg2-act pa-vg2-browse"><a class="pa-textlink" href="../artworks/" data-pa-track="%s_browse_artworks">All artworks</a></p>\n'
             '</div></section>\n\n%s\n\n<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">\n  %s\n</div></section>\n'
             ) % (title_block(key, "ghH"), key, feat, vg)
-    title = "%s | Original Irish Art | PlotArt" % g["title"]
-    desc = g.get("desc") or "%s at PlotArt: original Irish art. %s" % (g["title"], g["text"])
-    _p, doc = S.artist_page(path, title, desc, body, current=key, fine=OPEN_FINE,
+    _p, doc = S.artist_page(path, g["search_title"], g["search_description"], body, current=key, fine=OPEN_FINE,
                             styles=("../assets/plotart-galleries.css", "../assets/plotart-featured.css"))
     return path, doc
 
