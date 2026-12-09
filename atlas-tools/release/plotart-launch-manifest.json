@@ -4,7 +4,7 @@
   "built_from": "Production b7cb4dd plus PlotArt search visibility release, 7 November 2026; artist opportunity lists (development branch founder/plotart-opportunity-listings, 16 November 2026); artwork frames level in each row (release d108b26, 18 November 2026); Art Services & Providers page and Services tab (development branch feat/art-services, 19 November 2026); Services page indexed (founder approval 19 November 2026); Services page paused (founder, 19 November 2026); Services page restored with Hang-It (founder approval 19 November 2026); Organic P identity (19 Nov 2026): header logo, plotart.css; Organic P: narrow-phone logo size; Colour refinement: warm ivory controls; Colour refinement; Colour refinement; Stacked Organic P header (19 Nov 2026); Header refinement: PlotNua link (19 Nov 2026); Header refinement: PlotNua link accessible name; PlotNua pill: one inline-flex word; PlotNua pill: one inline-flex word; Refine on All Artworks (founder approval 21 Nov 2026): plotart-refine.css/.js, All Artworks page; Refine mouse-choice fix, Browse All Artworks under Featured Artists and the \"Browse All Artworks\" wording (development branch plotart/refine-fix-and-browse, 21 November 2026); the public Founding positions index removed from the Artists' Gallery (development branch plotart/remove-founding-positions, 21 November 2026); Artists' Gallery artwork-first opening (development branch plotart/gallery-artwork-first, founder approval 21 November 2026, with the final refinements); Artists' Gallery visual refinements: larger logo, Browse beside the heading, Featured Artists band (preview, 21 November 2026); header logo with a taller P and Artists in Focus heading (founder approval 21 November 2026); Services: Maurice Ward Art Handling restored as a text-only listing (22 November 2026); Services: FastLane Couriers added as a third provider with owner-supplied logo and van photograph (development branch plotart/services-fastlane, 22 November 2026); Services: meta description adds artwork collection and delivery, FastLane Bookings row removed (founder, 22 November 2026); Services: FastLane website button withheld until fastlanecouriers.com is live (founder approval 22 November 2026); Services: FastLane website button restored, site operational (founder authorisation 23 November 2026); Services: DropBy added as a fourth, text-only provider with a Launching Soon label (development branch plotart/services-dropby, 24 November 2026); Services: DropBy listing simplified, Launching Soon label without dot (founder refinements 24 November 2026); Services: N.I. Couriers added as the fifth, text-only provider (development branch plotart/services-nicouriers, 25 November 2026); Services: DropBy's supplied image replaces its placeholder (development branch plotart/services-dropby-image, 25 November 2026); Services: N.I. Couriers logo added (founder-confirmed permission, development branch plotart/services-nicouriers-logo, 25 November 2026); Services: provider logo plaques enlarged to one responsive height standard (founder, 25 November 2026); Original Art. For Everyone. teaser (development branch preview/oafe-teaser, 3 December 2026)",
   "files": {
     "about.html": "2bf5483792d4f3f2997a0c732bd5cbde24de552d9772f0a8b65916a23b29c2ad",
-    "abstract-contemporary-art-ireland.html": "06925c64a8847c644b95b2834b32c191a37dbe51d02614b7a8971b6d76fd1fce",
+    "abstract-contemporary-art-ireland.html": "9f22f935269db41bb744fabf8e2f6418b9b195237dbec6e8af525202cb1d4406",
     "acrylic-paintings-ireland/index.html": "c624bf8d9a54dc35194a8b5a58b33fd7fb79bee24bf8573bcdccff9c6e971366",
     "art-for-hire/art-for-hire.css": "f41fdfe8166b92ddb824512982e8b1823defbe1afeb404faa663f96d9377f5a9",
     "art-for-hire/hire-live.js": "9f12054cbc7243cf7f6c067a565e23279a609c520863ce14b1bf7500ce5027b5",
@@ -88,8 +88,8 @@
     "figurative-art-ireland/index.html": "671637dfcc2bda4e5164c2339f025607a77d7700bd93339cccf62826d72f008c",
     "for-artists.html": "3f0a0f5e4e72f919dc0c97741b88b858eb01153fef333734f2fcf38b69928baa",
     "founding-25.html": "2069fb0c6ce6e46c6ae3037b0ccc1f38c973859a6d2f3f4d3c77b8bbd1c86cb0",
-    "gallery/index.html": "a9d5ab2c5d92ee2addc74134191ce85ee6b6351dd0fb94a3aa78ff75e6a699d8",
-    "index.html": "327caacbdd516c66bff934a902c78e942b4b44b1a358c9b0c17f7862e9c365a6",
+    "gallery/index.html": "2f8b9681b50308826621ab80f1eb068ea2866da2d2e097b0fb31bf4d313471d0",
+    "index.html": "0b0bc11008d81fdd27015b2c4e36a9c2729f009d2259390c388f64c3dd9ab194",
     "invitation.html": "8fffe340a719075dde9a5ffd682a227ce5970772d4865efdeaed7fa076044a0e",
     "join.html": "6be523c7fea3e48cea3d5c8322e9074c9f3eb601408f50c6f6e8a60f7b86af73",
     "landscape-paintings-ireland/index.html": "b81b8bad6828590a05c5e40277d70c5de47f945356ba717ed3d30b01f245a5ce",
@@ -119,16 +119,16 @@
     "spaces/index.html": "80fe0d9e7b9f962a8403ecc8fcde9916b2902fa791524d9c74e9503f0af5b881"
   },
   "outside_grid": {
-    "gallery/index.html": "69f237552f28a9cca7fcd6b46683cc1277395dd67b4f2e5117915493949867f9",
+    "gallery/index.html": "bcff0bfa2453ae2e30d2ed2623969db54df4e462ec3a9c51e6d1bb31769e4f80",
     "spaces/index.html": "a461e2ab8792e66141dd1645ec6b7675ac81ab1bc3495eaa8c04d431f1b48dec",
     "being/index.html": "48de5ed92f48cae892fb306a54db7dc4384be7c59fcbc0f7b646e3f5b7fcb161"
   },
   "outside_search_content": {
     "buy-original-art-ireland.html": "fdafbb28a9153ce97a9dc9cdbf27caa198b32b266e694a3cf92bd0b661f4e531",
-    "abstract-contemporary-art-ireland.html": "dbedd6fc5a677e8779df40a010c8f265140813966db5e922d577d5572a7743ff",
+    "abstract-contemporary-art-ireland.html": "b957cb129b2e08599240c1d14911aa3e67ae0bef51868d9a0ff4159213411316",
     "artworks/index.html": "8b819cca82311904b083cde90f898b603dc1e1e00a61c9f8a7a7531d257e2dfc",
     "large-artworks/index.html": "1fe80e5d66b97fd1720b971c061e388ac54aef83d0685ef02ef670e5a7a64f48",
-    "index.html": "ecb6be01cf9e2b9f86b07267c872a04c75508a1f4cf35218c286a23bea2642da",
+    "index.html": "82fb3618e0ffab2b46c5a37fb5dfda0a7ba307b06587df378e92f04d252692e9",
     "choose-art-for-living-room.html": "d66353a94832a044dec5db5203ba40115d8597ba06c8c61c15f8e83ba193f9a3",
     "original-art-under-500/index.html": "a377f830398491cc650496c9144a7af28dea1137094614126ee486ac2e13b33a",
     "landscape-paintings-ireland/index.html": "f6666fdbe743e95d0f01b3f526c689d63a49dad0725599da147dd01968dce31e",
