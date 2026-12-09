@@ -39495,533 +39495,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/portrait-600.webp",
-      "bytes": 44426,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        524,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4ccd8e4a4c5bcda7ccd0a4004e187990b1394d56afacfe13ed6a1c869c33d408",
-      "source_sha256": "1dec7091d4636584b841018b2d13f1e939e7cf021d972cb56a71f4dbfacff23c",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-600.webp",
-      "bytes": 24568,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        470,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "18655acee8bc959d96a94d1d2b8d93020646040958025c6c1a5b22b510a10bea",
-      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
-      "subject": "artwork",
-      "work_slug": "emergence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-1200.webp",
-      "bytes": 79754,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        941,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1085b40e6c9d308f95e128dbaa45ed67a86d02bd9ca1f0a2a6cbe473c8c4cf51",
-      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
-      "subject": "artwork",
-      "work_slug": "emergence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-2000.webp",
-      "bytes": 202592,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1568,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f6241f7569e78e5567a51ca1bb415a9a677cefe680b5d3a663ba177d35247752",
-      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
-      "subject": "artwork",
-      "work_slug": "emergence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/emergence-2-600.webp",
-      "bytes": 26296,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        435,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "82d192f65aa750b2cfb8311bdfbceb985c392e79120f1b2ddfe5dea972a71855",
-      "source_sha256": "f7a711e58cf98a8bd11adad995c1f4915dc35b240ab1c72354458687ac4b1a4e",
-      "subject": "artwork",
-      "work_slug": "emergence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/emergence-2-2000.webp",
-      "bytes": 210622,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1448,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "bd3bea4e6b1ed113526b15f8bef994e23ca9103b11da049f7901278c650eac39",
-      "source_sha256": "f7a711e58cf98a8bd11adad995c1f4915dc35b240ab1c72354458687ac4b1a4e",
-      "subject": "artwork",
-      "work_slug": "emergence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-600.webp",
-      "bytes": 20888,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        462,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e87813bc486663a18749e8935cb14e9fd823e0fb60dd0b7ffe17b2b639f6fe52",
-      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xii"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-1200.webp",
-      "bytes": 64424,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        923,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "33c7da6febe12f3645d5860c399351a9831a33e6d5202fb533c61756910c56fe",
-      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xii"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-2000.webp",
-      "bytes": 182336,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1539,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "18b2549ef0cd95a53677a876101435456f80943d281eb0dcd3e155dfb49b822d",
-      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xii"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/between-1-600.webp",
-      "bytes": 25924,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        448,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "7b456b49c6054196b2d9f45941f81fe444e782a59e4dc93cb8b8c0584cae09b7",
-      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
-      "subject": "artwork",
-      "work_slug": "between"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/between-1-1200.webp",
-      "bytes": 109748,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        895,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "59fdde348ef6198eef767cf657188f31ebc8c83203dacfc4f9bb87097fa34c12",
-      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
-      "subject": "artwork",
-      "work_slug": "between"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/between-1-2000.webp",
-      "bytes": 335420,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1492,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2376494fa948a283857b0d0986aa548856aa31a84e91adfcca7c47807ecb4311",
-      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
-      "subject": "artwork",
-      "work_slug": "between"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-600.webp",
-      "bytes": 29774,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        447,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "dc0b4e674cfb1a4446a14cd13305ed7634cd50fc7ab91512ab27462e5ad2c4d9",
-      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xi"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-1200.webp",
-      "bytes": 92468,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        893,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "8d2bd994b48e4f4f9cc6f3206c6aefc4a0ebff57156e079c9aae2c6b00aa2270",
-      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xi"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-2000.webp",
-      "bytes": 231814,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1489,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ef93f242bbbe1d051431da2f51cd5f3bc9c26e0a9bba78be2d74b21654abe96d",
-      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xi"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-2-600.webp",
-      "bytes": 23434,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "94170519d2106e093a719cb69b9cafc557ba54e17ce31af263f452f9b3c94bfe",
-      "source_sha256": "dd5347a3dd7441db0d6c7c65e9bea4b3874653303496a67894490ebe7e291c5a",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xi"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "anna-matykiewicz",
-      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-2-2000.webp",
-      "bytes": 174004,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-amu23pod8tt",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a4b1148ed4d712dee62a6ae78851b0448ad31eba00b8f25267e9c88ac089d9d1",
-      "source_sha256": "dd5347a3dd7441db0d6c7c65e9bea4b3874653303496a67894490ebe7e291c5a",
-      "subject": "artwork",
-      "work_slug": "nocturnal-body-xi"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "martina-furlong",
       "asset": "plotart/artists/martina-furlong/img/portrait-600.webp",
       "bytes": 54334,
@@ -41600,6 +41073,843 @@
       "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
       "subject": "artwork",
       "work_slug": "boards-of-paradise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/portrait-600.webp",
+      "bytes": 44426,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        524,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4ccd8e4a4c5bcda7ccd0a4004e187990b1394d56afacfe13ed6a1c869c33d408",
+      "source_sha256": "1dec7091d4636584b841018b2d13f1e939e7cf021d972cb56a71f4dbfacff23c",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-600.webp",
+      "bytes": 24568,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        470,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "18655acee8bc959d96a94d1d2b8d93020646040958025c6c1a5b22b510a10bea",
+      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
+      "subject": "artwork",
+      "work_slug": "emergence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-1200.webp",
+      "bytes": 79754,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        941,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1085b40e6c9d308f95e128dbaa45ed67a86d02bd9ca1f0a2a6cbe473c8c4cf51",
+      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
+      "subject": "artwork",
+      "work_slug": "emergence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/emergence-1-2000.webp",
+      "bytes": 202592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1568,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f6241f7569e78e5567a51ca1bb415a9a677cefe680b5d3a663ba177d35247752",
+      "source_sha256": "30f6d2940e77e2396fa7266f4d734ea0c4eb9221fbab483354f695e9d0389efb",
+      "subject": "artwork",
+      "work_slug": "emergence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/emergence-2-600.webp",
+      "bytes": 26296,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        435,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "82d192f65aa750b2cfb8311bdfbceb985c392e79120f1b2ddfe5dea972a71855",
+      "source_sha256": "f7a711e58cf98a8bd11adad995c1f4915dc35b240ab1c72354458687ac4b1a4e",
+      "subject": "artwork",
+      "work_slug": "emergence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/emergence-2-2000.webp",
+      "bytes": 210622,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1448,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bd3bea4e6b1ed113526b15f8bef994e23ca9103b11da049f7901278c650eac39",
+      "source_sha256": "f7a711e58cf98a8bd11adad995c1f4915dc35b240ab1c72354458687ac4b1a4e",
+      "subject": "artwork",
+      "work_slug": "emergence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-600.webp",
+      "bytes": 20888,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        462,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e87813bc486663a18749e8935cb14e9fd823e0fb60dd0b7ffe17b2b639f6fe52",
+      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xii"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-1200.webp",
+      "bytes": 64424,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        923,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "33c7da6febe12f3645d5860c399351a9831a33e6d5202fb533c61756910c56fe",
+      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xii"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xii-1-2000.webp",
+      "bytes": 182336,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1539,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "18b2549ef0cd95a53677a876101435456f80943d281eb0dcd3e155dfb49b822d",
+      "source_sha256": "c615acbd677485ea5927e09e4b01963558572b95c65ebae129c911b0f767e756",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xii"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/between-1-600.webp",
+      "bytes": 25924,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        448,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7b456b49c6054196b2d9f45941f81fe444e782a59e4dc93cb8b8c0584cae09b7",
+      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
+      "subject": "artwork",
+      "work_slug": "between"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/between-1-1200.webp",
+      "bytes": 109748,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        895,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "59fdde348ef6198eef767cf657188f31ebc8c83203dacfc4f9bb87097fa34c12",
+      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
+      "subject": "artwork",
+      "work_slug": "between"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/between-1-2000.webp",
+      "bytes": 335420,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1492,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2376494fa948a283857b0d0986aa548856aa31a84e91adfcca7c47807ecb4311",
+      "source_sha256": "77a40a4d05cce1afa09ff162dbc297a252fc38f8f928ff741c2e4113f72fbeef",
+      "subject": "artwork",
+      "work_slug": "between"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-600.webp",
+      "bytes": 29774,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        447,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dc0b4e674cfb1a4446a14cd13305ed7634cd50fc7ab91512ab27462e5ad2c4d9",
+      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xi"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-1200.webp",
+      "bytes": 92468,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        893,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8d2bd994b48e4f4f9cc6f3206c6aefc4a0ebff57156e079c9aae2c6b00aa2270",
+      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xi"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-1-2000.webp",
+      "bytes": 231814,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1489,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ef93f242bbbe1d051431da2f51cd5f3bc9c26e0a9bba78be2d74b21654abe96d",
+      "source_sha256": "0da2df46191ae66a6eb23408a7a77fe2bb5e34e4fc027f82cbe2bdadebafdd69",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xi"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-2-600.webp",
+      "bytes": 23434,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "94170519d2106e093a719cb69b9cafc557ba54e17ce31af263f452f9b3c94bfe",
+      "source_sha256": "dd5347a3dd7441db0d6c7c65e9bea4b3874653303496a67894490ebe7e291c5a",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xi"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/nocturnal-body-xi-2-2000.webp",
+      "bytes": 174004,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a4b1148ed4d712dee62a6ae78851b0448ad31eba00b8f25267e9c88ac089d9d1",
+      "source_sha256": "dd5347a3dd7441db0d6c7c65e9bea4b3874653303496a67894490ebe7e291c5a",
+      "subject": "artwork",
+      "work_slug": "nocturnal-body-xi"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/elsewhere-1-600.webp",
+      "bytes": 25814,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        463,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "213ecd4e62211cab1792abed78da9492f0212aaffc5d3332eb8883a2f4adfb93",
+      "source_sha256": "763689bedc11f0526d1715abc65cf613b079f957404a574c194560af3e3e3db8",
+      "subject": "artwork",
+      "work_slug": "elsewhere"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/elsewhere-1-1200.webp",
+      "bytes": 79172,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        926,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "667a58a92c94d610edd47a8550802559af285c4a4747b29f482d445d0867b102",
+      "source_sha256": "763689bedc11f0526d1715abc65cf613b079f957404a574c194560af3e3e3db8",
+      "subject": "artwork",
+      "work_slug": "elsewhere"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/elsewhere-1-2000.webp",
+      "bytes": 186962,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1543,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e4e712342ae9daba5794668482c9785cb64d57a6319f46159f9cfc83c043f305",
+      "source_sha256": "763689bedc11f0526d1715abc65cf613b079f957404a574c194560af3e3e3db8",
+      "subject": "artwork",
+      "work_slug": "elsewhere"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/elsewhere-2-600.webp",
+      "bytes": 26772,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b703ad0f31085a1f8a13ebbcbda05dd75f7c515d7ac52f2ab50514382a4151db",
+      "source_sha256": "4d20fcbe75cc74c2d1390996d1a8fec0785354f9caaace46e8b889e72b71fcb8",
+      "subject": "artwork",
+      "work_slug": "elsewhere"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/elsewhere-2-2000.webp",
+      "bytes": 191788,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c1c711eb7313dd003ce165d0fa8886af5d3d340db5fa5676a07cd3b1f373fd75",
+      "source_sha256": "4d20fcbe75cc74c2d1390996d1a8fec0785354f9caaace46e8b889e72b71fcb8",
+      "subject": "artwork",
+      "work_slug": "elsewhere"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/dissolving-almost-one-1-600.webp",
+      "bytes": 32802,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        463,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fce85916cbf080960f304d7a12e8ed8259a64cb79ebad6648ca06cb3669e3d04",
+      "source_sha256": "a44c417e8f47bd6a4da5c546d84c379658d8c663353f2a5a241f932781f45e3c",
+      "subject": "artwork",
+      "work_slug": "dissolving-almost-one"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/dissolving-almost-one-1-1200.webp",
+      "bytes": 114736,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        926,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c458ce4f768a09bbac82e49a5224d349cdd68128fcab4d6f2171534612665339",
+      "source_sha256": "a44c417e8f47bd6a4da5c546d84c379658d8c663353f2a5a241f932781f45e3c",
+      "subject": "artwork",
+      "work_slug": "dissolving-almost-one"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/dissolving-almost-one-1-2000.webp",
+      "bytes": 276182,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1544,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dc0e9cc3ba1e0396407dda9fbfbc018166e6bc681b43f6d8216c2b576df33dde",
+      "source_sha256": "a44c417e8f47bd6a4da5c546d84c379658d8c663353f2a5a241f932781f45e3c",
+      "subject": "artwork",
+      "work_slug": "dissolving-almost-one"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/dissolving-almost-one-2-600.webp",
+      "bytes": 29728,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "814399cb257c1327efb330281eb0fc5dc315eb5f4200128d1b4175534fbe5f22",
+      "source_sha256": "8a3a2e5eb63e77b76bd2e0f286596669f27ee5639993c8c1a17ec4ffedbb9c3c",
+      "subject": "artwork",
+      "work_slug": "dissolving-almost-one"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "anna-matykiewicz",
+      "asset": "plotart/artists/anna-matykiewicz/img/dissolving-almost-one-2-2000.webp",
+      "bytes": 245290,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-amu23pod8tt",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0cd157cedb35a39ff2473a99d62a15c21f7d4b5be22c354f845f50545f7b7f96",
+      "source_sha256": "8a3a2e5eb63e77b76bd2e0f286596669f27ee5639993c8c1a17ec4ffedbb9c3c",
+      "subject": "artwork",
+      "work_slug": "dissolving-almost-one"
     }
   ],
   "legacy_undeclared": [
