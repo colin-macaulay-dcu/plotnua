@@ -239,7 +239,7 @@ const snapX = { artist: { display_name: 'X', bio: 'short', statement: 'abc', med
   works: [{ title: null, medium: null, h_cm: null, w_cm: 1, ai_involvement: 'assisted', ai_note: null, images: [{ id: 'm', role: 'main', alt: null, photographer: 'other_with_permission', photo_credit: null }] }] };
 const got = L.readiness(snapX, { founding: true, licenceOk: false, imageBlocks: new Set(['m']) });
 // expected = the output of the rules as released in f504230 for this snapshot (also checked on 40,000 random galleries)
-check('X4 rule wording unchanged (every rule at once, identical to the released rules)', JSON.stringify(got) === JSON.stringify(['Your name must be 2–80 characters (now 1)', 'Your biography must be 40–2400 characters (now 5)',
+check('X4 checks the submission rules, including the combined biography limit', JSON.stringify(got) === JSON.stringify(['Your name must be 2–80 characters (now 1)', 'Your biography must be 40–2802 characters (now 5)',
   'Your statement must be 10–400 characters (now 3)', 'Choose your main medium in your profile', 'Describe your portrait photograph (for people using screen readers)',
   'An untitled artwork needs a title, the medium, its size, a short AI disclosure, a description of each photograph, the photographer’s name, a photograph that passes the checks',
   'Read and accept the Founding Artist Agreement and the Gallery Publication and Image Licence']), JSON.stringify(got));

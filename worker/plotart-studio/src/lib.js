@@ -281,7 +281,7 @@ export function checklist(snap, { founding, programme = null, firstPublication =
   const a = snap.artist;
   const t = (v, lo, hi, w, field) => { try { text(v, lo, hi, w); } catch (e) { p.push({ area: 'profile', field, text: e.message }); } };
   t(a.display_name, 2, 80, 'Your name', 'display_name');
-  t(a.bio, 40, 2400, 'Your biography', 'bio');
+  t(a.bio, 40, 2802, 'Your biography', 'bio');
   if (a.statement) t(a.statement, 10, 400, 'Your statement', 'statement');
   if (a.exhibitions) { try { exhibitionsText(a.exhibitions, { optional: false }); } catch (e) { p.push({ area: 'profile', field: 'exhibitions', text: e.message }); } }
   if (!MEDIA.includes(a.medium)) p.push({ area: 'profile', field: 'medium', text: 'Choose your main medium in your profile' });
