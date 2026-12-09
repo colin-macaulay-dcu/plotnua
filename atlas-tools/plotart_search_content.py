@@ -179,7 +179,7 @@ COLLECTIONS = {
     "artworks/index.html": {"keep": lambda w: True, "name": "Original Irish art for sale",
                             "crumbs": [("Artworks", "artworks/index.html")], "label": "Available artworks",
                             "count": "original %s", "empty": "No artworks are available just now.",
-                            "refine": True},   # the Refine line (founder approval 21 Nov 2026): All Artworks only
+                            "refine": True, "price_sort": True},
     "large-artworks/index.html": {"keep": is_large, "name": "Large original artworks for sale in Ireland",
                                   "crumbs": [("Artworks", "artworks/index.html"), ("Large artworks", "large-artworks/index.html")],
                                   "label": "Available large artworks", "count": "original %s of 100 cm or more",
@@ -193,7 +193,8 @@ COLLECTIONS = {
     "landscape-paintings-ireland/index.html": {"keep": is_landscape, "name": "Landscape paintings for sale in Ireland",
                                                "crumbs": [("Artworks", "artworks/index.html"), ("Landscape paintings", "landscape-paintings-ireland/index.html")],
                                                "label": "Available landscape, coastal and place-based works", "count": "landscape, coastal and place-based %s",
-                                               "empty": "No landscape works are available just now.", "note": size_note},
+                                               "empty": "No landscape works are available just now.", "note": size_note,
+                                               "price_sort": True},
 }
 
 
@@ -272,14 +273,21 @@ def refine_attrs(pkg, w):
     the longest side and the artist are already printed on the card, and the county already shows on the artist's
     gallery. data-work is the artwork's id, matched against the live Art for Hire check only in the browser."""
     a = pkg["artist"]
-    price = "request" if w.get("price_on_request") or w.get("price_eur") is None else "%d" % int(w["price_eur"])
+    # Match the price the card actually shows (P.price_line): a numeric asking price sorts and filters as numeric;
+    # only a card with no published price is treated as "Price on request".
+    price = "request" if w.get("price_eur") is None else "%d" % int(w["price_eur"])
     longest = max(float(w.get("h_cm") or 0), float(w.get("w_cm") or 0))   # as is_large: the picture plane only
     county = public_county(a)
     return ' data-price="%s" data-long="%s" data-artist="%s" data-work="%s"%s' % (
         price, E("%g" % longest), E(a["slug"]), E(w["id"]), ' data-county="%s"' % E(county) if county else "")
 
 
-def collection_card(pkg, w, n, refine=False):
+def sort_price_attr(w):
+    """The public asking price used by the browser's optional price ordering."""
+    return ' data-price="%s"' % ("request" if w.get("price_eur") is None else E("%d" % int(w["price_eur"])))
+
+
+def collection_card(pkg, w, n, refine=False, price_sort=False):
     """One work in the collection: the artist-approved image, uncropped, linking to its canonical artwork page."""
     a = pkg["artist"]
     im = P.main_image(w)
@@ -288,7 +296,8 @@ def collection_card(pkg, w, n, refine=False):
     url = "../" + work_url(pkg, w)
     eager = n <= 3
     credit = '<p class="pa-coll-credit">Photograph: %s</p>' % E(im["photo_credit"]) if im.get("photo_credit") else ""
-    return ('\n    <li class="pa-coll-work"' + (refine_attrs(pkg, w) if refine else "") + '><a class="pa-coll-art" href="%s">'
+    attrs = refine_attrs(pkg, w) if refine else (sort_price_attr(w) if price_sort else "")
+    return ('\n    <li class="pa-coll-work"' + attrs + '><a class="pa-coll-art" href="%s">'
             '<img src="%s" srcset="%s" sizes="(max-width:639px) 92vw, (max-width:1099px) 46vw, 31vw" width="%d" height="%d" alt="%s"%s decoding="async"></a>'
             '<div class="pa-coll-label"><h3 class="pa-coll-title"><a href="%s">%s</a></h3>'
             '<p class="pa-coll-artist"><a href="../artists/%s/">%s</a></p>'
@@ -332,13 +341,16 @@ def collection(packages, path="artworks/index.html"):
                 % spec["empty"] + collection_data(rows, path))
     artists = len({pkg["artist"]["slug"] for pkg, _ in rows})
     refine = spec.get("refine") is True
+    price_sort = spec.get("price_sort") is True
+    controls = refine_bar(rows, price_sort=price_sort) if refine else (price_sort_control() if price_sort else "")
     return ('<p class="pa-coll-count"%s>%d %s by %d %s</p>%s%s'
-            '\n  <ol class="pa-coll-grid" aria-label="%s">%s\n  </ol>%s\n  %s') % (
+            '\n  <ol class="pa-coll-grid"%s aria-label="%s">%s\n  </ol>%s\n  %s') % (
         ' data-rf-count aria-live="polite"' if refine else "",
         len(rows), spec["count"] % ("work" if len(rows) == 1 else "works"), artists, "artist" if artists == 1 else "artists",
         (spec["note"](rows, full) if spec.get("select") else spec["note"](rows)) if spec.get("note") else "",
-        refine_bar(rows) if refine else "",
-        spec["label"], "".join(collection_card(pkg, w, n, refine) for n, (pkg, w) in enumerate(rows, 1)),
+        controls,
+        ' id="pa-collection-grid"' if price_sort else "", spec["label"],
+        "".join(collection_card(pkg, w, n, refine, price_sort) for n, (pkg, w) in enumerate(rows, 1)),
         '\n  <p class="pa-rf-none" data-rf-none hidden>No works match these choices. '
         '<button type="button" class="pa-rf-clear" data-rf-clear>Clear the filters</button></p>' if refine else "",
         collection_data(rows, path))
@@ -362,7 +374,18 @@ def _refine_group(key, name, options, note=""):
         key, key, E(name), CHEVRON, key, E(name), items, '<p class="pa-rf-note">%s</p>' % E(note) if note else "")
 
 
-def refine_bar(rows):
+def price_sort_control(target="pa-collection-grid", in_refine=False):
+    """Progressively enhanced price ordering. With JavaScript unavailable it stays hidden and the curated order remains."""
+    sid = "pa-sort-" + re.sub(r"[^a-z0-9]+", "-", target.lower()).strip("-")
+    return ('<div class="pa-sort%s" data-pa-sort data-pa-sort-target="%s" hidden>'
+            '<label for="%s">Sort by</label><select id="%s">'
+            '<option value="">Curated order</option><option value="price-asc">Price: low to high</option>'
+            '<option value="price-desc">Price: high to low</option></select>'
+            '<span class="pa-sr" aria-live="polite" data-pa-sort-status></span></div>') % (
+                " pa-sort--in-refine" if in_refine else " pa-sort--standalone", E(target), E(sid), E(sid))
+
+
+def refine_bar(rows, price_sort=False):
     """The Refine line. It ships HIDDEN: only plotart-refine.js shows it, so without the script (or if it fails) the
     page is exactly the full collection. "Available to hire" ships hidden too and is shown only while the live,
     fail-closed Art for Hire check names works on this page; it is never decided from this static page."""
@@ -388,6 +411,7 @@ def refine_bar(rows):
             '<button type="button" class="pa-btn pa-btn--solid pa-rf-show" data-rf-close><span>Show <span data-rf-n>%d</span> <span data-rf-word>%s</span></span></button></div>'
             '</div>'
             '<button type="button" class="pa-rf-clear pa-rf-clear--line" data-rf-clear hidden>Clear</button>'
+            + (price_sort_control(in_refine=True) if price_sort else "") +
             '</div></div>') % (len(rows), "work" if len(rows) == 1 else "works")
 
 
@@ -499,10 +523,10 @@ def content(path, packages):
         d = P.pick(im, 1200)
         prefix = "artists/%s/img/" % pkg["artist"]["slug"]
         credit = " · Photograph: " + E(im["photo_credit"]) if im.get("photo_credit") else ""
-        cards.append('<li><a class="pa-guide-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 90vw, 380px" '
+        cards.append('<li%s><a class="pa-guide-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 90vw, 380px" '
                      'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
                      '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s</p></li>' % (
-                         E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
+                         sort_price_attr(w), E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
                          E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w))))
     n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
@@ -510,9 +534,10 @@ def content(path, packages):
             '<p>Every available abstract work published on PlotArt, by artists based or working in Ireland, one artist at a time. '
             'Each link opens the artist-supplied details, dimensions, price and enquiry route. The selection updates whenever '
             'artists publish or sell work.</p>%s'
-            '<ul class="pa-guide-works">%s</ul>%s<p><a class="pa-btn pa-btn--ghost" href="gallery/">Explore all artist galleries →</a></p>%s') % (
+            '%s<ul class="pa-guide-works" id="pa-abstract-grid">%s</ul>%s<p><a class="pa-btn pa-btn--ghost" href="gallery/">Explore all artist galleries →</a></p>%s') % (
                 E(plural(len(rows), "abstract work", "abstract works")), E(plural(n_art, "artist", "artists")),
-                under_note(rows).replace('class="pa-coll-note"', 'class="pa-guide-note"'), "".join(cards), further, every)
+                under_note(rows).replace('class="pa-coll-note"', 'class="pa-guide-note"'),
+                price_sort_control("pa-abstract-grid"), "".join(cards), further, every)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -922,16 +947,16 @@ LANDING = {
                                            "sort": lambda r: -float(r[1]["price_eur"]), "note": note_u1000},
     "original-prints-ireland/index.html": {"keep": is_print, "name": "Original prints and limited editions", "crumb": "Original prints",
                                            "label": "Available original prints", "count": "original printed %s",
-                                           "empty": "No original prints are available just now.", "note": note_prints},
+                                           "empty": "No original prints are available just now.", "note": note_prints, "price_sort": True},
     "oil-paintings-ireland/index.html": {"keep": is_oil, "name": "Original oil paintings for sale in Ireland", "crumb": "Oil paintings",
                                          "label": "Available original oil paintings", "count": "original %s in oil",
-                                         "empty": "No oil paintings are available just now.", "note": note_oil},
+                                         "empty": "No oil paintings are available just now.", "note": note_oil, "price_sort": True},
     "acrylic-paintings-ireland/index.html": {"keep": is_acrylic, "name": "Original acrylic paintings for sale in Ireland", "crumb": "Acrylic paintings",
                                              "label": "Available original acrylic paintings", "count": "original %s in acrylic",
-                                             "empty": "No acrylic paintings are available just now.", "note": note_acrylic},
+                                             "empty": "No acrylic paintings are available just now.", "note": note_acrylic, "price_sort": True},
     "mixed-media-art-ireland/index.html": {"keep": is_mixed, "name": "Mixed media and collage art", "crumb": "Mixed media and collage",
                                            "label": "Available mixed-media and collage works", "count": "original mixed-media and collage %s",
-                                           "empty": "No mixed-media works are available just now.", "note": note_mixed},
+                                           "empty": "No mixed-media works are available just now.", "note": note_mixed, "price_sort": True},
     "art-for-offices/index.html": {"keep": is_office, "name": "Art for offices and workspaces", "crumb": "Art for offices",
                                    "label": "Available original artworks of 80 cm or more", "count": "original %s of 80 cm or more",
                                    "empty": "No works of this size are available just now.",
@@ -948,10 +973,10 @@ LANDING = {
                                      "empty": "No gift-sized works are available just now.", "note": note_gifts},
     "figurative-art-ireland/index.html": {"keep": is_figurative, "name": "Figurative and portrait art", "crumb": "Figurative art",
                                           "label": "Available figurative works", "count": "figurative %s",
-                                          "empty": "No figurative works are available just now.", "note": note_plain},
+                                          "empty": "No figurative works are available just now.", "note": note_plain, "price_sort": True},
     "coastal-art-ireland/index.html": {"keep": is_coastal, "name": "Coastal and seascape art", "crumb": "Coastal art",
                                        "label": "Available coastal works", "count": "coastal %s",
-                                       "empty": "No coastal works are available just now.", "note": note_plain},
+                                       "empty": "No coastal works are available just now.", "note": note_plain, "price_sort": True},
 }
 for _path, _spec in LANDING.items():
     COLLECTIONS[_path] = dict({k: v for k, v in _spec.items() if k != "crumb"},
