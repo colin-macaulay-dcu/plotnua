@@ -484,14 +484,6 @@ def klarna_pilot_work(artist, work):
             and 0 < (work.get("price_eur") or 0) <= 2100)
 
 
-# PlotArt's showcase export is kept outside the Studio gallery package.
-def artist_reel(a):
-    if a["slug"] != "steve-healy":
-        return ""
-    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/portrait-600.webp" '
-            'aria-label="%s’s artist showcase"><source src="../../assets/steve-healy-showcase.mp4" type="video/mp4"></video>') % E(a["display_name"])
-
-
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -525,14 +517,13 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
-    reel = artist_reel(a)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
-  %s<div class="pa-ag-id">%s<div>
+  <div class="pa-ag-id">%s<div>
     %s%s
     %s%s%s%s
-  </div></div>%s
+  </div></div>
 </div></section>
 %s
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
@@ -551,12 +542,12 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
   <a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_enquiry"%s>Enquire through PlotArt</a>%s
 </div></section>
 """ % (checks_panel(pkg, blocks) if preview else "",
-       " has-portrait" if portrait else "", E(name), '<div class="pa-ag-intro has-reel">' if reel else "", portrait,
+       " has-portrait" if portrait else "", E(name), portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
        name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
-       OPP.artist_line(pkg), reel + "</div>" if reel else "",
+       OPP.artist_line(pkg),
        commission_block(pkg, enquiry_endpoint),
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        klarna_banner,
