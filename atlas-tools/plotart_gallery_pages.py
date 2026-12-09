@@ -493,8 +493,8 @@ def artist_reel(a):
     if not shortcode:
         return ""
     url = "https://www.instagram.com/p/%s/" % shortcode
-    return ('<div class="pa-ag-reel"><button type="button" class="pa-btn" onclick="const player = this.nextElementSibling; player.src = player.dataset.src; player.hidden = false; this.hidden = true; player.focus();">Load Instagram reel</button><iframe hidden data-src="%sembed/" title="%s’s artist reel on Instagram" '
-            'width="360" height="640" style="display:revert" allow="encrypted-media; fullscreen" allowfullscreen></iframe>'
+    return ('<div class="pa-ag-reel"><iframe src="%sembed/" title="%s’s artist reel on Instagram" '
+            'width="360" height="640" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen></iframe>'
             '<p class="pa-ag-links"><a href="%s" rel="noopener nofollow" data-pa-track="artist_link">'
             'Open reel on Instagram <span aria-hidden="true">↗</span></a></p></div>') % (E(url), E(a["display_name"]), E(url))
 
