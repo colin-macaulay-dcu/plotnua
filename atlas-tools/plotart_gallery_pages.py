@@ -542,27 +542,31 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="https://www.instagram.com/%s/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>' % E(a["instagram"]))
     for x in additional_links(a.get("slug")):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
-    bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
+    bio_paragraphs = paragraphs(display_bio(a))
+    statement = " ".join((a.get("statement") or "").split())
+    if statement and statement not in bio_paragraphs:
+        bio_paragraphs.append(statement)
+    bio = "".join("<p>%s</p>" % E(p) for p in bio_paragraphs)
     cv = exhibitions_section(a)
     reel = artist_reel(a)
+    links_html = '<p class="pa-ag-links">%s</p>' % "".join(links) if links else ""
+    commission = commission_block(pkg, enquiry_endpoint)
+    top_bio = '<div class="pa-ag-bio">%s%s</div>' % (bio, links_html)
+    intro_tail = top_bio + ("</div>" + reel + "</div>" if reel else "")
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
   %s<div class="pa-ag-id">%s<div>
     %s%s
-    %s%s%s%s
+    %s%s%s
   </div></div>%s
 </div></section>
-%s
+
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
   <div class="pa-ag-head"><h2 id="agWorksH">Works</h2><p>%s</p></div>
   %s%s%s
 </div></section>
-
-<section class="pa-ag-about" aria-labelledby="agAboutH"><div class="pa-wrap pa-ag-about-in">
-  <h2 id="agAboutH">About %s</h2>
-  <div class="pa-ag-bio">%s%s</div>
-</div></section>
+%s
 %s
 <section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
   <p class="pa-ag-enq-t">Interested in %s's work?</p>
@@ -570,19 +574,16 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
   <a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_enquiry"%s>Enquire through PlotArt</a>%s
 </div></section>
 """ % (checks_panel(pkg, blocks) if preview else "",
-       " has-portrait" if portrait else "", E(name), '<div class="pa-ag-intro has-reel">' if reel else "", portrait,
+       " has-portrait" if portrait else "", E(name), '<div class="pa-ag-intro has-reel"><div class="pa-ag-intro-copy">' if reel else "", portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
        name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
-       ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
-       OPP.artist_line(pkg), reel + "</div>" if reel else "",
-       commission_block(pkg, enquiry_endpoint),
+       OPP.artist_line(pkg), intro_tail,
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        klarna_banner,
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
-       E(artist_reference_name(a)), bio,
-       ('<p class="pa-ag-links">%s</p>' % "".join(links)) if links else "",
+       commission,
        cv,
        name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 

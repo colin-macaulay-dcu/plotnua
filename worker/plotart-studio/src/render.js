@@ -79,7 +79,10 @@ export function artistBody(p) {
   const links = [];
   if (a.website) links.push(`<a href="${E(a.website)}" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span></a>`);
   if (a.instagram) links.push(`<a href="https://www.instagram.com/${E(a.instagram)}/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>`);
-  const bio = paragraphs(a.bio).map(x => `<p>${E(x)}</p>`).join('');
+  const bioParagraphs = paragraphs(a.bio);
+  const statement = (a.statement || '').trim().replace(/\s+/g, ' ');
+  if (statement && !bioParagraphs.includes(statement)) bioParagraphs.push(statement);
+  const bio = bioParagraphs.map(x => `<p>${E(x)}</p>`).join('');
   const meta = metaLine(a);
   const cv = exhibitionsSection(a);
   return `
@@ -87,8 +90,9 @@ export function artistBody(p) {
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Virtual Gallery</a><span aria-hidden="true">/</span><span aria-current="page">${E(name)}</span></nav>
   <div class="pa-ag-id">${portrait}<div>
     ${a.founding ? '<span class="pa-gcard-badge">Founding Artist</span>' : ''}${nameHeading(name)}
-    ${meta ? `<p class="pa-ag-meta">${E(meta)}</p>` : ''}${a.statement ? `<p class="pa-ag-statement">${E(a.statement)}</p>` : ''}${cv ? EXHIBITIONS_JUMP : ''}
+    ${meta ? `<p class="pa-ag-meta">${E(meta)}</p>` : ''}${cv ? EXHIBITIONS_JUMP : ''}
   </div></div>
+  <div class="pa-ag-bio">${bio}${links.length ? `<p class="pa-ag-links">${links.join('')}</p>` : ''}</div>
 </div></section>
 
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
@@ -97,10 +101,6 @@ export function artistBody(p) {
   </ol>` : emptyWorks(a)}
 </div></section>
 
-<section class="pa-ag-about" aria-labelledby="agAboutH"><div class="pa-wrap pa-ag-about-in">
-  <h2 id="agAboutH">About ${E(name.includes(' ') ? name.split(' ')[0] : name)}</h2>
-  <div class="pa-ag-bio">${bio}${links.length ? `<p class="pa-ag-links">${links.join('')}</p>` : ''}</div>
-</div></section>
 ${cv}
 <section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
   <p class="pa-ag-enq-t">Interested in ${nameWords(name)}'s work?</p>
