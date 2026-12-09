@@ -557,7 +557,7 @@ const PROFILE = {
   county: v => { if (v && !L.COUNTIES.includes(v)) throw new Bad('Choose a county from the list'); return v || null; },
   county_public: v => (v ? 1 : 0),
   statement: v => L.text(v, 10, 400, 'Your statement', { optional: true }),
-  bio: v => L.text(v, 40, 2400, 'Your biography', { optional: true }),
+  bio: v => L.text(v, 40, 2802, 'Your biography', { optional: true }),
   exhibitions: v => L.exhibitionsText(v),   // optional; full review, like the biography
   website: v => { if (!v) return null; if (!/^https:\/\/[^\s<>"']{4,200}$/.test(v)) throw new Bad('Your website must be a full https:// link'); return v; },
   instagram: v => { if (!v) return null; const h = String(v).replace(/^@/, ''); if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) throw new Bad('Your Instagram name can use letters, numbers, dots and underscores'); return h; },

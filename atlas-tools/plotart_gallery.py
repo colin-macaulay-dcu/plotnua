@@ -153,7 +153,7 @@ def validate_export(g):
     if is_test_package(g):
         raise Refused("internal test artist %r: a test gallery is never published (atlas-tools/release/plotart-test-artists.json)" % a.get("slug"))
     _text(a.get("display_name"), 2, 80, "artist name")
-    _text(a.get("bio"), 40, 2400, "biography")
+    _text(a.get("bio"), 40, 2802, "biography")
     if a.get("statement") is not None:
         _text(a["statement"], 10, 400, "statement")
     if "exhibitions" in a:
