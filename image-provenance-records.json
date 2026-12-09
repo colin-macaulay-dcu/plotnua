@@ -39030,502 +39030,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/portrait-600.webp",
-      "bytes": 76736,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        480,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "7923dc69237bdf7a3dee1d3e4c4f63b0fb3605068c809996849a3f3b72855b29",
-      "source_sha256": "d93e3134ad178cc7358fb6632a7cd91ad97406ed4125ea9091de3d0654c93ebd",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-600.webp",
-      "bytes": 79784,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        501,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "38bbdc7e2b4c0691c64573bab758069ed869661befd2aef6fde8d8ac3981fec3",
-      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
-      "subject": "artwork",
-      "work_slug": "arrangement"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-1200.webp",
-      "bytes": 301306,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1002,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "25c760499cc2b58d3ebc51f407469c02045ca3a7a675f2a47f9d3bf03af80eb7",
-      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
-      "subject": "artwork",
-      "work_slug": "arrangement"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-2000.webp",
-      "bytes": 831956,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1670,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "846ec85f27a1019b1d2abb81de2630095b618c00b01f13412a4bf3294e7227e1",
-      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
-      "subject": "artwork",
-      "work_slug": "arrangement"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-600.webp",
-      "bytes": 92266,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        398
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4e9ada56079129c43e7d9542f1919dbe9dc9adeadecf2eb9eb8134fa9bb68f04",
-      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
-      "subject": "artwork",
-      "work_slug": "slow-dance"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-1200.webp",
-      "bytes": 431782,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        797
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "261f291f155923bfe474f48b6a1c446134a27bd0a18e6832d0496c3841bd3373",
-      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
-      "subject": "artwork",
-      "work_slug": "slow-dance"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-2000.webp",
-      "bytes": 1141188,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1328
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "3d85a2b3224a8f32914631104aac39fda73c4090520ab2c1e6ea0e6355504840",
-      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
-      "subject": "artwork",
-      "work_slug": "slow-dance"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-600.webp",
-      "bytes": 45740,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        396,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "84d88dec72ee6cd401240806d27654353276c579eabaef2f2190fea38a127454",
-      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
-      "subject": "artwork",
-      "work_slug": "golden-teacher"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-1200.webp",
-      "bytes": 321652,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        792,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9ebe217c15870be359ee94e44791c0c95b6dbb4113fad26e89bf1b5e82ad0b68",
-      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
-      "subject": "artwork",
-      "work_slug": "golden-teacher"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-2000.webp",
-      "bytes": 1116180,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1320,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "810d43ff3bf87a144d0f72bc2e6a9799e3eda15bb49f21bcffda43f4477f2dab",
-      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
-      "subject": "artwork",
-      "work_slug": "golden-teacher"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-600.webp",
-      "bytes": 133754,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        485
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "32ba8748ceae0eb03b68185dc526699b17bef1b72e5adf4afeac68b11aedfe1d",
-      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
-      "subject": "artwork",
-      "work_slug": "dream-repeater"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-1200.webp",
-      "bytes": 567012,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        970
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "bb25e2a421ceedbfb85d2f6fcdcf2473ed66e02ef6e4b0d90b4fbbd664b0e881",
-      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
-      "subject": "artwork",
-      "work_slug": "dream-repeater"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-2000.webp",
-      "bytes": 1346574,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1616
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c5a7d9d8acd6e63a9952aef6d4bb8a46991c78e1947cd393b038aa97ba2b83fc",
-      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
-      "subject": "artwork",
-      "work_slug": "dream-repeater"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-600.webp",
-      "bytes": 75464,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        479,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2c86c46bb14864ff8884bd7cc539a930db10945daf3a82c1447171a7c2680763",
-      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
-      "subject": "artwork",
-      "work_slug": "soft-landing"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-1200.webp",
-      "bytes": 441604,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        958,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "17ec99dc881ec664b61883d02809ce98a44df897e3c1354999f86e62802459a1",
-      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
-      "subject": "artwork",
-      "work_slug": "soft-landing"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "sophia-vigne-welsh",
-      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-2000.webp",
-      "bytes": 1177398,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11",
-      "permission_ref": "PA-PERM-ajzakfnqfp5",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1596,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "3373305b627f355768cf17e14a8c7b5975e8d1032d6c88da0c0537329b9aa3bf",
-      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
-      "subject": "artwork",
-      "work_slug": "soft-landing"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "ciara-tuite",
       "asset": "plotart/artists/ciara-tuite/img/mixed-tapes-dolly-mix-days-1-600.webp",
       "bytes": 64332,
@@ -41228,6 +40732,595 @@
       "source_sha256": "001ebcf4852536b7e0c6de2fa3a52de50e5f66358446436d358a8a016e9740dd",
       "subject": "artwork",
       "work_slug": "now-and-for-always"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/portrait-600.webp",
+      "bytes": 76736,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        480,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7923dc69237bdf7a3dee1d3e4c4f63b0fb3605068c809996849a3f3b72855b29",
+      "source_sha256": "d93e3134ad178cc7358fb6632a7cd91ad97406ed4125ea9091de3d0654c93ebd",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-600.webp",
+      "bytes": 79784,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        501,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "38bbdc7e2b4c0691c64573bab758069ed869661befd2aef6fde8d8ac3981fec3",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-1200.webp",
+      "bytes": 301306,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1002,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "25c760499cc2b58d3ebc51f407469c02045ca3a7a675f2a47f9d3bf03af80eb7",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/arrangement-1-2000.webp",
+      "bytes": 831956,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1670,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "846ec85f27a1019b1d2abb81de2630095b618c00b01f13412a4bf3294e7227e1",
+      "source_sha256": "97608d60761748cc881c6a2b9a3aa5b7e50eab98e789a9866ff56863b1c4ebb4",
+      "subject": "artwork",
+      "work_slug": "arrangement"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-600.webp",
+      "bytes": 92266,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        398
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e9ada56079129c43e7d9542f1919dbe9dc9adeadecf2eb9eb8134fa9bb68f04",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-1200.webp",
+      "bytes": 431782,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        797
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "261f291f155923bfe474f48b6a1c446134a27bd0a18e6832d0496c3841bd3373",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/slow-dance-1-2000.webp",
+      "bytes": 1141188,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1328
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3d85a2b3224a8f32914631104aac39fda73c4090520ab2c1e6ea0e6355504840",
+      "source_sha256": "3db580ef198802bedc0e87bf9a2d552a59fb924af211d112373c6c6a85910fc5",
+      "subject": "artwork",
+      "work_slug": "slow-dance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-600.webp",
+      "bytes": 45740,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        396,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "84d88dec72ee6cd401240806d27654353276c579eabaef2f2190fea38a127454",
+      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
+      "subject": "artwork",
+      "work_slug": "golden-teacher"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-1200.webp",
+      "bytes": 321652,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        792,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9ebe217c15870be359ee94e44791c0c95b6dbb4113fad26e89bf1b5e82ad0b68",
+      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
+      "subject": "artwork",
+      "work_slug": "golden-teacher"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/golden-teacher-1-2000.webp",
+      "bytes": 1116180,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1320,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "810d43ff3bf87a144d0f72bc2e6a9799e3eda15bb49f21bcffda43f4477f2dab",
+      "source_sha256": "0fce0b94685671976effabcdd5f96e5b82045959b23ba1d80e33b4678db4d4bc",
+      "subject": "artwork",
+      "work_slug": "golden-teacher"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-600.webp",
+      "bytes": 133754,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        485
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "32ba8748ceae0eb03b68185dc526699b17bef1b72e5adf4afeac68b11aedfe1d",
+      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
+      "subject": "artwork",
+      "work_slug": "dream-repeater"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-1200.webp",
+      "bytes": 567012,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        970
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bb25e2a421ceedbfb85d2f6fcdcf2473ed66e02ef6e4b0d90b4fbbd664b0e881",
+      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
+      "subject": "artwork",
+      "work_slug": "dream-repeater"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/dream-repeater-1-2000.webp",
+      "bytes": 1346574,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1616
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c5a7d9d8acd6e63a9952aef6d4bb8a46991c78e1947cd393b038aa97ba2b83fc",
+      "source_sha256": "3254f8ac5ff4bbf84fe496c2880d2f583363c1f179d17aba104037f2c4bf1614",
+      "subject": "artwork",
+      "work_slug": "dream-repeater"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-600.webp",
+      "bytes": 75464,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        479,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2c86c46bb14864ff8884bd7cc539a930db10945daf3a82c1447171a7c2680763",
+      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
+      "subject": "artwork",
+      "work_slug": "soft-landing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-1200.webp",
+      "bytes": 441604,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        958,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "17ec99dc881ec664b61883d02809ce98a44df897e3c1354999f86e62802459a1",
+      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
+      "subject": "artwork",
+      "work_slug": "soft-landing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/soft-landing-1-2000.webp",
+      "bytes": 1177398,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1596,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3373305b627f355768cf17e14a8c7b5975e8d1032d6c88da0c0537329b9aa3bf",
+      "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
+      "subject": "artwork",
+      "work_slug": "soft-landing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/until-the-colours-come-dreamscape-1-600.webp",
+      "bytes": 137744,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        482,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7212597eeff18a66ec22698a9806ba32a6fb8d54cab8db37243bd1ea30961401",
+      "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
+      "subject": "artwork",
+      "work_slug": "until-the-colours-come-dreamscape"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/until-the-colours-come-dreamscape-1-1200.webp",
+      "bytes": 577740,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        965,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ce2f11e24bff4abb15002c55615e99be520b3ee18ab3833de6f1369d2ee00a41",
+      "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
+      "subject": "artwork",
+      "work_slug": "until-the-colours-come-dreamscape"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/until-the-colours-come-dreamscape-1-2000.webp",
+      "bytes": 1493420,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1608,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "99ab242f9fdfcdc361d765727a7b29e07c84a1f8adc03f605ab7cbbc83716037",
+      "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
+      "subject": "artwork",
+      "work_slug": "until-the-colours-come-dreamscape"
     }
   ],
   "legacy_undeclared": [
