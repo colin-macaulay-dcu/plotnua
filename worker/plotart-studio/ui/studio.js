@@ -56,7 +56,7 @@
   function focusFix(fix, img) {
     const sel = { photo_alt: `#alt-${img}`, photographer: `[name="photographer-${img}"]`, photo_credit: `#cr-${img}`, photo_blocked: '#mdrop input',
       main_photo: '#mdrop input', title: '#f-title', medium: '#f-medium', size: '#f-h_cm', ai: '[name=ai_involvement]', ai_note: '#f-ai_note',
-      display_name: '#f-display_name', bio: '#f-bio', statement: '#f-statement', portrait_alt: '#f-palt', add: '[data-act=add]' }[fix];
+      display_name: '#f-display_name', bio: '#f-bio', statement: '#f-bio', portrait_alt: '#f-palt', add: '[data-act=add]' }[fix];
     const el = sel && app.querySelector(sel);
     if (!el) return;
     const d = el.closest('details'); if (d) d.open = true;
@@ -276,6 +276,11 @@
 
   function profile() {
     const a = ME.artist, p = ME.portrait && ME.portrait.id ? ME.portrait : null;
+    const biography = (a.bio || '').trim();
+    const statement = (a.statement || '').trim();
+    const normalize = value => value.trim().replace(/\s+/g, ' ');
+    const hasStatement = biography.split(/\r?\n/).some(line => normalize(line) === normalize(statement));
+    const profileBio = [biography, hasStatement ? '' : statement].filter(Boolean).join('\n\n');
     app.innerHTML = `
       <h1 class="st-h1">Your profile</h1><p class="st-sub">This is how visitors meet you. Changes save automatically as you type; the bar at the foot of the page shows when they’re saved and what happens next.</p>
       <div class="st-two"><div>
@@ -283,8 +288,7 @@
         ${f('display_name', 'The name you work under', a.display_name, { req: 1 })}
         ${f('practice', 'Your practice', a.practice, { hint: 'For example: Painter, Ceramicist, Printmaker' })}
         <div class="st-f"><label for="f-medium">Main medium</label><select id="f-medium" name="medium">${['', ...ME.media].map(m => `<option value="${m}"${a.medium === m ? ' selected' : ''}>${m ? E(MEDIUM[m]) : 'Choose…'}</option>`).join('')}</select></div>
-        ${f('statement', 'A one-line statement (optional)', a.statement, { area: 1, hint: 'Shown large under your name. Up to 400 characters.' })}
-        ${f('bio', 'Your biography', a.bio, { area: 1, hint: 'In your own words: who you are and how you work. 40–2,400 characters. Press Enter at the end of a paragraph to start a new one; your paragraphs appear as you write them.' })}
+        ${f('bio', 'Your biography', profileBio, { area: 1, hint: 'In your own words: who you are and how you work. 40–2,802 characters. Press Enter at the end of a paragraph to start a new one; your paragraphs appear as you write them.' })}
       </section>
       ${ME.exhibitions_available ? cvCard(a) : ''}</div><div>
       <section class="st-card"><h3>Portrait (optional)</h3>
@@ -307,7 +311,12 @@
       ${saveBar('<a class="st-btn" href="/preview/" target="_blank" rel="noopener">Preview</a>')}`;
     for (const el of app.querySelectorAll('[name]')) {
       if (el.name === 'palt') continue;
-      track(el, async el => { await api('PUT', '/api/me/profile', { [el.name]: valOf(el) }); await refresh(); });
+      track(el, async el => {
+        const profile = { [el.name]: valOf(el) };
+        if (el.name === 'bio') profile.statement = null;
+        await api('PUT', '/api/me/profile', profile);
+        await refresh();
+      });
     }
     bindBar();
     bindCv();
