@@ -79,13 +79,20 @@ BODY = '''
 <section class="pa-coll-hero"><div class="pa-wrap">
 <p class="pa-eyebrow">PlotArt · Available artworks</p>
 <h1>Discover original Irish art for sale.</h1>
-<p class="pa-lede">Explore original artwork by artists based or working in Ireland. Every piece is shown whole, with the artist’s own description, dimensions and asking price. When a work stays with you, enquire directly with the artist about buying it.</p>
+<p class="pa-lede">Browse original Irish paintings, prints and mixed-media work by artists based or working in Ireland. Every piece is shown whole, with the artist’s own description, dimensions and asking price. When a work stays with you, enquire directly with the artist about buying it.</p>
 <p class="pa-coll-how">Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, with delivery and returns shown before you pay; for any work, you can enquire with the artist.</p>
 <div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a></div>
 <nav class="pa-coll-actions" aria-label="Browse by style">
 <a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Abstract art →</a>
 <a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a>
-<a class="pa-btn pa-btn--ghost" href="../figurative-art-ireland/">Figurative art →</a>
+<a class="pa-btn pa-btn--ghost" href="../coastal-art-ireland/">Coastal &amp; seascape art →</a>
+<a class="pa-btn pa-btn--ghost" href="../figurative-art-ireland/">Figurative art &amp; portraits →</a>
+</nav>
+<nav class="pa-coll-actions" aria-label="Browse by medium">
+<a class="pa-btn pa-btn--ghost" href="../oil-paintings-ireland/">Oil paintings →</a>
+<a class="pa-btn pa-btn--ghost" href="../acrylic-paintings-ireland/">Acrylic paintings →</a>
+<a class="pa-btn pa-btn--ghost" href="../mixed-media-art-ireland/">Mixed media →</a>
+<a class="pa-btn pa-btn--ghost" href="../original-prints-ireland/">Original prints →</a>
 </nav>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
@@ -140,7 +147,7 @@ UNDER_BODY = '''
 <p class="pa-lede">A first original, a gift, or a smaller piece for a particular wall. These are the available works on PlotArt with a published asking price under €500, by artists based or working in Ireland. The list updates whenever artists publish, sell or reprice their work, and starts from the lowest price.</p>
 <p class="pa-coll-how">“Original” here means work made by the artist: a one-off painting, drawing or mixed-media piece, or an original print made through a printmaking process. A monoprint is one of a kind; a screen print or etching may be one of a small edition. The medium is shown under each work, and the artwork page carries the artist’s own description, so you can see exactly what you would receive.</p>
 <p class="pa-coll-how">Smaller works suit a shelf, a hallway, a desk or a group of pictures. Check a size against your wall or furniture with the free <a href="../art-size-calculator.html">art size calculator</a>. Each artist is the seller of their own work: when a piece appeals, enquire directly with the artist.</p>
-<div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../artworks/">Browse All Artworks →</a></div>
+<div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../art-gifts-ireland/">Original art gifts →</a><a class="pa-btn pa-btn--ghost" href="../artworks/">Browse All Artworks →</a></div>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
 <h2 id="collH" class="pa-sr">Available original artworks under €500</h2>
@@ -167,7 +174,7 @@ LANDSCAPE_BODY = '''
 <p class="pa-lede">Paintings and mixed-media works of landscape, coast and place, by artists based or working in Ireland: from closely observed woodland and riverbanks to coastal scenes and abstracted views of the land. Every work is shown whole, with the artist’s own dimensions and asking price.</p>
 <p class="pa-coll-how">This is a curated selection. PlotArt chooses each work from its title, the artist’s own description and the image, and the page changes as works are sold or published. Some works stay close to a place the artist knows; others move towards abstraction, holding on to its light, colour and structure.</p>
 <p class="pa-coll-how">Sizes vary from small framed works on paper to larger paintings. Check a work against your wall with the free <a href="../art-size-calculator.html">art size calculator</a>, or see <a href="../large-artworks/">large artworks of 100 cm or more</a>. When a work stays with you, enquire directly with the artist.SPACES_NOTE</p>
-<div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../artworks/">Browse All Artworks →</a></div>
+<div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a><a class="pa-btn pa-btn--ghost" href="../coastal-art-ireland/">Coastal &amp; seascape art →</a><a class="pa-btn pa-btn--ghost" href="../artworks/">Browse All Artworks →</a></div>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
 <h2 id="collH" class="pa-sr">Available landscape, coastal and place-based works</h2>
@@ -346,7 +353,8 @@ COLLECTING_BODY = _hero("Starting a collection", "How to start an art collection
 
 GIFTS_BODY = _hero("Art as a gift", "Original art as a gift.", [
     '<p class="pa-lede">An original artwork is a personal gift: made by hand, chosen for one person and kept for years. This guide covers how to choose art for someone else, at Christmas or at any time of year, and shows small, publicly priced works by artists based or working in Ireland, one from each artist.</p>'],
-    '<a class="pa-btn pa-btn--ghost" href="#collH">See gift-sized works →</a><a class="pa-btn pa-btn--ghost" href="../small-artworks/">Small original artworks →</a>') + '''
+    '<a class="pa-btn pa-btn--ghost" href="#collH">See gift-sized works →</a><a class="pa-btn pa-btn--ghost" href="../small-artworks/">Small original artworks →</a>'
+    '<a class="pa-btn pa-btn--ghost" href="../original-art-under-500/">Original art for smaller budgets →</a>') + '''
 <section class="pa-coll-more"><div class="pa-wrap">
 <h2>Choosing for someone else.</h2>
 <ul class="pa-coll-list">
@@ -369,9 +377,12 @@ GIFTS_BODY = _hero("Art as a gift", "Original art as a gift.", [
         "<p>Enquire directly with the artist. Tell them it is a gift: they confirm availability, the total price, packing and how the work reaches you.</p>"],
     [("../original-art-under-500/", "Original art for smaller budgets"), ("../small-artworks/", "Small original artworks"), ("../buy-original-art-ireland.html", "Buying art &amp; prices")])
 
-FIGURATIVE_BODY = _hero("Figurative art", "Figurative art.", [
-    '<p class="pa-lede">Contemporary figurative painting and mixed media by artists based or working in Ireland: figures, faces and heads that sit between the recognisable and the abstract. Some works hold a single figure or a face in profile; others set two or three figures in a charged, invented space.</p>',
-    '<p class="pa-coll-how">This is a curated selection. PlotArt chooses each work from the artist’s own description and image text: a work is here when the artist presents figures, faces or people in it. The page changes as works are sold or published.BEING_NOTE</p>']) + _wall(
+FIGURATIVE_BODY = _hero("Figurative art", "Figurative art and portraits for sale.", [
+    '<p class="pa-lede">Original Irish figurative paintings, portraits and mixed-media works by artists based or working in Ireland: figures, faces and heads that sit between the recognisable and the abstract. Some works hold a single figure or a face in profile; others set two or three figures in a charged, invented space.</p>',
+    '<p class="pa-coll-how">This is a curated selection. PlotArt chooses each work from the artist’s own description and image text: a work is here when the artist presents figures, faces or people in it. The page changes as works are sold or published.BEING_NOTE</p>'],
+    '<a class="pa-btn pa-btn--ghost" href="../art-size-calculator.html">What size art fits your wall? →</a>'
+    '<a class="pa-btn pa-btn--ghost" href="../commissions/">Commission an original work →</a>'
+    '<a class="pa-btn pa-btn--ghost" href="../artworks/">Browse All Artworks →</a>') + _wall(
     "Available figurative works") + _more([
         "<h2>Looking at figurative work.</h2>",
         "<p>Contemporary figurative art rarely aims at a likeness. Gestural marks, fragments of handwritten text and strong colour carry mood and psychology; a figure may stand for a feeling, a relationship or an idea. Read the artist’s description on each artwork page: several works here come with the artist’s own account of what the figures stand for.</p>",
@@ -384,7 +395,7 @@ FIGURATIVE_BODY = _hero("Figurative art", "Figurative art.", [
     [("../commissions/", "Commissions"), ("../mixed-media-art-ireland/", "Mixed media &amp; collage"), ("../artworks/", "All artworks")])
 
 COASTAL_BODY = _hero("Coastal art", "Coastal and seascape art.", [
-    '<p class="pa-lede">Coastal works by artists based or working in Ireland, layered in paint, print, ink, pen and pencil. Each is shown whole, with the artist’s own dimensions and asking price.</p>',
+    '<p class="pa-lede">Original Irish coastal and seascape art by artists based or working in Ireland, with work in paint, print, ink, pen and pencil. Each is shown whole, with the artist’s own dimensions and asking price.</p>',
     '<p class="pa-coll-how">This is a small, curated collection, and it is growing. PlotArt chooses each work from its title, the artist’s own description and image text, and adds coastal and seascape work as artists publish it. For more work about place, see <a href="../landscape-paintings-ireland/">landscape paintings</a>.SPACES_NOTE</p>']) + _wall(
     "Available coastal works") + _more([
         "<h2>Coast, light and layers.</h2>",
@@ -404,7 +415,7 @@ def being_note():
     """Being is PlotArt's curated gallery for figurative work. While it is in preparation the page says so and links
     nothing; it links to Being only once the founder's switch opens it (as spaces_note)."""
     if SEO.switches().get("being_gallery_state") == "open":
-        return ' For a curated gallery of figurative work, visit <a href="../being/">Being</a>.'
+        return ' For a curated gallery of figurative art and portraiture, visit <a href="../being/">Being</a>.'
     return " PlotArt’s Being gallery, a curated home for figurative work, is in preparation."
 
 
