@@ -42220,6 +42220,285 @@
       "source_sha256": "8a3a2e5eb63e77b76bd2e0f286596669f27ee5639993c8c1a17ec4ffedbb9c3c",
       "subject": "artwork",
       "work_slug": "dissolving-almost-one"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-600.webp",
+      "bytes": 35752,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        579,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "72f7259a32d63c85c7396bb1f3a8f866b54e7130d7305c026161593310a1bdaf",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-1200.webp",
+      "bytes": 122826,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1158,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9c5041fc079473791901e7f7b960e280b50c7927ab475b1028b54bd83a5e435f",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-2000.webp",
+      "bytes": 322878,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1929,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eb95069aa17a9a0764f409c50412b470323a8b35ab9a176e2170eaf5c7aa5416",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-2-600.webp",
+      "bytes": 12468,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2d3fb5beaed27cb9d188489be71ce5b83adfd15b7e7a75ffc73316f6bbd03017",
+      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-2-2000.webp",
+      "bytes": 89952,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "990b9a7d4a65e55cc36eefbf3bf087a91493e2b927dd85eb37a5edac8fb4e4f0",
+      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-3-600.webp",
+      "bytes": 38916,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        598
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "88f16794431038717edb12d372603da7b7e54c6dc24620dfce20e4b44c2f21ec",
+      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-3-2000.webp",
+      "bytes": 294058,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1993
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "af5dc8d231fa226b5ba38e9b76b50c1bf14471ddf3d3c8d6c1198430a44cdb5a",
+      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-4-600.webp",
+      "bytes": 16488,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "afef343a85e80ba061074ee071d5ae1be7deedb96e37204ff1bc0685b42c6669",
+      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-4-2000.webp",
+      "bytes": 120640,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6d1b0e12124e9dc11219ac014d1a7aad378026c57ee37738157f498f8ccf6832",
+      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
     }
   ],
   "legacy_undeclared": [

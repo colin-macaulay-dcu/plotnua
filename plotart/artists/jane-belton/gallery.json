@@ -1,0 +1,191 @@
+{
+ "artist": {
+  "bio": "Jane Belton is a self-taught contemporary Irish artist, born in Dublin in 1975. She works mainly in large-scale acrylic on canvas. Her paintings are rooted in abstraction, with figurative forms increasingly coming through.\n\nHer work brings past and present together: memories, emotions and experiences layered onto the canvas, often with a double meaning. She finds beauty in imperfection and in broken things.\n\nNothing is planned. Each painting develops instinctively over four or five weeks, led by colour and form.\n\nJane picked up a brush at different times throughout her life, usually at times of stress, and has painted seriously since 2015.\n\nHer inspiration comes from the simplest things: light through a shutter, a shape on a wall, a conversation.\n\nWhen I'm painting, I understand why.",
+  "county": "Dublin",
+  "display_name": "Jane Belton",
+  "founding": false,
+  "instagram": "janebeltonart",
+  "medium": "painting",
+  "portrait": null,
+  "practice": "Painter",
+  "slug": "jane-belton",
+  "statement": "When I am painting, I understand why.",
+  "website": "https://www.janebeltonart.ie"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "d9d9d9d9afb3f5f5",
+   "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+   "stem": "tender-remains-1"
+  },
+  {
+   "dhash": "787161717878787c",
+   "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
+   "stem": "tender-remains-2"
+  },
+  {
+   "dhash": "d9d9d9d8ac33b434",
+   "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
+   "stem": "tender-remains-3"
+  },
+  {
+   "dhash": "c3607474666c6861",
+   "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
+   "stem": "tender-remains-4"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-09T20:50:43.068Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-09T20:50:43.068Z",
+  "licence_accepted_at": "2026-12-09T20:02:09.860Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-a098t1q52ef",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "There is a certain peace that comes with becoming unreachable. Tender Remains is about the masks we wear and the difference between what we show the world and who we really are. Sometimes the greatest disappointment is not what changes, but what is finally revealed. Perhaps what we protect most carefully is the truest part of ourselves",
+   "h_cm": 120,
+   "id": "wf1x477ricn",
+   "images": [
+    {
+     "alt": "dusty pink, slate navy, pale grey-blue Cups",
+     "aspect": 0.96465,
+     "derivatives": [
+      {
+       "file": "tender-remains-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        579,
+        600
+       ]
+      },
+      {
+       "file": "tender-remains-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1158,
+        1200
+       ]
+      },
+      {
+       "file": "tender-remains-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1929,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      4441
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Side angle right",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "tender-remains-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "tender-remains-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Tender Remains, full view",
+     "aspect": 1.00365,
+     "derivatives": [
+      {
+       "file": "tender-remains-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        598
+       ]
+      },
+      {
+       "file": "tender-remains-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1993
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      3013
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Side angle left",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "tender-remains-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "tender-remains-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic paint on stretched canvas",
+   "medium": "Acrylic on Canvas",
+   "price_eur": 10000,
+   "price_on_request": false,
+   "slug": "tender-remains",
+   "title": "Tender remains",
+   "w_cm": 120,
+   "year": 2026
+  }
+ ]
+}
