@@ -1,0 +1,239 @@
+{
+ "artist": {
+  "bio": "Diane Magee is a mid career painter based in Cork with a Masters in Education from UL, a H.dip.Art&Design Teaching from LSAD and a BA Fine Art from LSAD.\n\n In 2024 she was the recipient of The Evans Award at the Art Riddler Exhibition, an invited artist in the Ar Seiz Avel exhibition in the government buildings in Renne. Also in 2024 she was selected as one of 10 artists from Backwater Artists Network for the\nexhibition Field Trip at Lavit Gallery, curated by the Kevin Kavanagh Gallery.\n\nHer paintings evolve through experiment and many stages. To achieve this, she needs time and space to research, explore and resolve. The climate, biodiversity, environment and the animals that inhabit those spaces are direct sources of\ninspiration.\n\nHer work has been included in several exhibitions including the RHA annual exhibition 2019/2021, Art Riddler ‘23’24’25’26, Lavit Gallery Cork, LHQ gallery Cork, Sirius Arts Centre, Cobh, West Cork Arts Centre, Cnoc Buí Arts Centre West Cork, Artform-Dunmoreast, Courthouse Gallery Ennistymon Clare,\nSignal Arts Centre Bray Co.Wicklow, Boyle Arts Festival Roscommon, Birr Arts Festival Offaly, Artlinks Donegal, 123 Gallery Galway, Dunamaise Arts Centre Portlaoise, The Holy Art Gallery London, Artnetdlr Dunlaoghaire, The Parliament Buildings, Rennes, The United Arts Club Dublin, Ranelagh Arts, Centre Dublin, The City Assembly House, Dublin",
+  "county": "Cork",
+  "display_name": "Diane Magee",
+  "founding": false,
+  "instagram": "diane_magee_art",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "Photo credit Beatrice O' Connell, artist at her most recent solo in Cnoc Buí Arts Centre.",
+   "aspect": 0.77295,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      464,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    960,
+    1242
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "diane-magee",
+  "statement": "In my work I explore biodiversity, climate and the natural world.",
+  "website": "https://www.dianemagee.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "c12195858bcbcece",
+   "source_sha256": "312664100181bd374d131221b54e7e0d9980e9b6e99a86c033909efedcb44f4e",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "7b7b7e7f77f6fefd",
+   "source_sha256": "37326c3fc9e9a3fba2d0907293d23dd2c28ca8a807a4b64c3e8d0eb9927897b3",
+   "stem": "sun-setter-1"
+  },
+  {
+   "dhash": "906060d010a09191",
+   "source_sha256": "4a0bd94fc4f54271de505a498ec1172780b13b440b85fdbcf0db2549dbd14d78",
+   "stem": "corvids-1"
+  },
+  {
+   "dhash": "030080c64e486261",
+   "source_sha256": "40705c6f3af7bf9707f3b7934bcebd7917af52c69a558401904102f414e770e7",
+   "stem": "warble-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-09T16:31:13.267Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-09T16:31:13.267Z",
+  "licence_accepted_at": "2026-12-09T16:01:19.500Z",
+  "licence_version": "PA-GPIL-2026-11",
+  "permission_ref": "PA-PERM-avmiagpwc6g",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "My work explores biodiversity, climate and  the natural world. Working between representation and abstraction, I draw inspiration from landscapes and wildlife.\n\nThis painting is part of a series I made about animals that can predict inclement weather.\n\nIt is said that dogs will pace pant tremble or hide or want to be close to their owners if they sense a storm is brewing.",
+   "h_cm": 40,
+   "id": "wjr6a4twh97",
+   "images": [
+    {
+     "alt": "Mainly shades of dark pinks with a red setter slightly right of centre",
+     "aspect": 1.26938,
+     "derivatives": [
+      {
+       "file": "sun-setter-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        473
+       ]
+      },
+      {
+       "file": "sun-setter-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        945
+       ]
+      },
+      {
+       "file": "sun-setter-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1576
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5386,
+      4243
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "on a gessoed panel",
+   "medium": "oil",
+   "price_eur": 1045,
+   "price_on_request": false,
+   "slug": "sun-setter",
+   "title": "Sun Setter",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "My work explores biodiversity, climate and the natural world. I draw inspiration from landscape and wildlife.\n\nThis painting is part of a body of work based on animals that  can predict inclement weather.\n\nIt is said if crows fly south a severe winter may be expected. if they fly north, the reverse.",
+   "h_cm": 30,
+   "id": "wrkad6doq8l",
+   "images": [
+    {
+     "alt": "Pinks greens and blues with crows at it's centre",
+     "aspect": 1.4138,
+     "derivatives": [
+      {
+       "file": "corvids-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        424
+       ]
+      },
+      {
+       "file": "corvids-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        849
+       ]
+      },
+      {
+       "file": "corvids-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1415
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      8504,
+      6015
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "on a gessoed panel",
+   "medium": "oil",
+   "price_eur": 845,
+   "price_on_request": false,
+   "slug": "corvids",
+   "title": "Corvids",
+   "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2.8,
+   "description": "My work explores biodiversity, climate and the natural world. Working between representation and abstraction, I draw inspiration from landscapes and wildlife.\n\nThis painting is part of a body of work I made based on animals that can predict inclement weather.\n\nIt is said that when foxes bark at night storms and heavy rain are on the way.",
+   "h_cm": 30,
+   "id": "w2fqn106zbp",
+   "images": [
+    {
+     "alt": "Mainly pinks, some greens, with a fox right of centre",
+     "aspect": 1.31168,
+     "derivatives": [
+      {
+       "file": "warble-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        457
+       ]
+      },
+      {
+       "file": "warble-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        915
+       ]
+      },
+      {
+       "file": "warble-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1525
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      7087,
+      5403
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "on a gessoed panel",
+   "medium": "oil",
+   "price_eur": 845,
+   "price_on_request": false,
+   "slug": "warble",
+   "title": "Warble",
+   "w_cm": 40,
+   "year": 2026
+  }
+ ]
+}

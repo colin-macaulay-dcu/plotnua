@@ -41600,6 +41600,316 @@
       "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
       "subject": "artwork",
       "work_slug": "boards-of-paradise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/portrait-600.webp",
+      "bytes": 17734,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        464,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b803ff2d2d0ed97a8803a710993a850b25c61b35a41370ae38f8d1ba72e6c72",
+      "source_sha256": "312664100181bd374d131221b54e7e0d9980e9b6e99a86c033909efedcb44f4e",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/sun-setter-1-600.webp",
+      "bytes": 31006,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        473
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f1b5d1200b423ca6d8ead61ffb3a3688b5e9ee2e5f9dd8711bb1211895d2283f",
+      "source_sha256": "37326c3fc9e9a3fba2d0907293d23dd2c28ca8a807a4b64c3e8d0eb9927897b3",
+      "subject": "artwork",
+      "work_slug": "sun-setter"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/sun-setter-1-1200.webp",
+      "bytes": 126956,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        945
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "47bc89a2e79bc91c4c507ba31d44c8d6912a5e05c24de4482f3818bb97ae7f74",
+      "source_sha256": "37326c3fc9e9a3fba2d0907293d23dd2c28ca8a807a4b64c3e8d0eb9927897b3",
+      "subject": "artwork",
+      "work_slug": "sun-setter"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/sun-setter-1-2000.webp",
+      "bytes": 323704,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1576
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "75dac08e1fe10819ec8cf93600b5cd689147eda7a149d6ba3a83893248de36d6",
+      "source_sha256": "37326c3fc9e9a3fba2d0907293d23dd2c28ca8a807a4b64c3e8d0eb9927897b3",
+      "subject": "artwork",
+      "work_slug": "sun-setter"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/corvids-1-600.webp",
+      "bytes": 15616,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        424
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8868eae10874b5128c4a55c3e485d186e4c536d1168c5971a5a13967736bfe00",
+      "source_sha256": "4a0bd94fc4f54271de505a498ec1172780b13b440b85fdbcf0db2549dbd14d78",
+      "subject": "artwork",
+      "work_slug": "corvids"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/corvids-1-1200.webp",
+      "bytes": 41922,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        849
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "211e7bb4a245f72c8dd794d064e8359bc11873fbafcded8290ce9ff4505976ad",
+      "source_sha256": "4a0bd94fc4f54271de505a498ec1172780b13b440b85fdbcf0db2549dbd14d78",
+      "subject": "artwork",
+      "work_slug": "corvids"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/corvids-1-2000.webp",
+      "bytes": 84282,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1415
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fe8e4543089a15d5d83f898270661c8e0a3600b9a8fb9c806d72005d6cf6f407",
+      "source_sha256": "4a0bd94fc4f54271de505a498ec1172780b13b440b85fdbcf0db2549dbd14d78",
+      "subject": "artwork",
+      "work_slug": "corvids"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/warble-1-600.webp",
+      "bytes": 46414,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        457
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0559f2f3834983ce5d1a7c811d44d5378272725330b615b15117e4373acef006",
+      "source_sha256": "40705c6f3af7bf9707f3b7934bcebd7917af52c69a558401904102f414e770e7",
+      "subject": "artwork",
+      "work_slug": "warble"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/warble-1-1200.webp",
+      "bytes": 179350,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        915
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6c4d0e3a69913029c3da2a29882c48044c6a656ed49e6a18a482d33d88e10a8a",
+      "source_sha256": "40705c6f3af7bf9707f3b7934bcebd7917af52c69a558401904102f414e770e7",
+      "subject": "artwork",
+      "work_slug": "warble"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "diane-magee",
+      "asset": "plotart/artists/diane-magee/img/warble-1-2000.webp",
+      "bytes": 400788,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-avmiagpwc6g",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1525
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b1462c070fb4fb65b71cfc84220dff344442982d59b5aacf91027b91a16d1728",
+      "source_sha256": "40705c6f3af7bf9707f3b7934bcebd7917af52c69a558401904102f414e770e7",
+      "subject": "artwork",
+      "work_slug": "warble"
     }
   ],
   "legacy_undeclared": [
