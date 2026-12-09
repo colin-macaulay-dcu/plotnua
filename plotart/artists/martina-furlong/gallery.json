@@ -67,10 +67,20 @@
    "dhash": "33222662494b172c",
    "source_sha256": "123913c3506fdae6b9207a47b1498cf81c96dbf65bc1276b7285bc3578e57457",
    "stem": "a-dream-within-a-dream-1"
+  },
+  {
+   "dhash": "17172733f0e0eaca",
+   "source_sha256": "afe604116a02e5228542bb4180408b5620674c61ebec477f88b8cadb59657f8e",
+   "stem": "the-present-moment-in-pink-and-1"
+  },
+  {
+   "dhash": "2a0d030e26191d1f",
+   "source_sha256": "001ebcf4852536b7e0c6de2fa3a52de50e5f66358446436d358a8a016e9740dd",
+   "stem": "now-and-for-always-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-29T19:01:14.591Z",
+  "approved_at": "2026-12-09T08:48:37.507Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-29T09:59:02.247Z",
   "licence_accepted_at": "2026-11-29T09:18:39.975Z",
@@ -78,7 +88,7 @@
   "permission_ref": "PA-PERM-a01dpqtlq1x",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -361,6 +371,118 @@
    "title": "A Dream Within a Dream",
    "w_cm": 70,
    "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 76,
+   "id": "ww6acq0x7zv",
+   "images": [
+    {
+     "alt": "Pink and grey abstract painting with various lines and shapes",
+     "aspect": 1.32987,
+     "derivatives": [
+      {
+       "file": "the-present-moment-in-pink-and-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        451
+       ]
+      },
+      {
+       "file": "the-present-moment-in-pink-and-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        902
+       ]
+      },
+      {
+       "file": "the-present-moment-in-pink-and-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1504
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2048,
+      1540
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "the-present-moment-in-pink-and",
+   "title": "The Present Moment In Pink And Grey",
+   "w_cm": 101,
+   "year": 2016
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1.5,
+   "description": null,
+   "h_cm": 100,
+   "id": "wg7ewy9ia2f",
+   "images": [
+    {
+     "alt": "Multicoloured abstract painting with impressions of trees fields and sky",
+     "aspect": 0.99756,
+     "derivatives": [
+      {
+       "file": "now-and-for-always-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        599,
+        600
+       ]
+      },
+      {
+       "file": "now-and-for-always-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1197,
+        1200
+       ]
+      },
+      {
+       "file": "now-and-for-always-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1995,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2863,
+      2870
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 2200,
+   "price_on_request": false,
+   "slug": "now-and-for-always",
+   "title": "Now And For Always",
+   "w_cm": 100,
+   "year": 2023
   }
  ]
 }
