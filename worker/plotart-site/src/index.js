@@ -51,10 +51,9 @@ const CSP_PARTS = [
 // ANALYTICS = "consent" (together with site.json, only after founder approval): the Google Analytics hosts are added so
 // the self-hosted consent module can load GA4 AFTER a visitor accepts analytics. Nothing else is opened.
 const GA = ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com'];
-const STEVE_REEL_CSP = "frame-src https://www.instagram.com/p/Dgsrgb1x8a5/embed/";
-const csp = (env, steveReel) => (env.ANALYTICS === 'consent'
+const csp = env => (env.ANALYTICS === 'consent'
   ? CSP_PARTS.map(p => p.startsWith('script-src') ? `${p} ${GA[0]}` : p.startsWith('connect-src') ? `${p} ${GA.join(' ')}` : p)
-  : CSP_PARTS).map(part => steveReel && part.startsWith('frame-src') ? STEVE_REEL_CSP : part).join('; ');
+  : CSP_PARTS).join('; ');
 
 const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
@@ -74,10 +73,10 @@ async function asset(env, url, path) {
   return r.status === 200 ? r : null;
 }
 
-function finish(env, response, extra = {}, steveReel = false) {
+function finish(env, response, extra = {}) {
   const r = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY)) r.headers.set(k, v);
-  r.headers.set('Content-Security-Policy', csp(env, steveReel));
+  r.headers.set('Content-Security-Policy', csp(env));
   for (const [k, v] of Object.entries(extra)) r.headers.set(k, v);
   // only https://plotart.ie itself may ever be indexed: the workers.dev test address is always noindex
   if ((env.INDEXING || 'noindex') !== 'index' || (env.HOST && env.HOST !== APEX)) r.headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -116,8 +115,7 @@ export async function handle(request, env0) {
   }
   if (!found) return notFound(env, request.url);
   const body = request.method === 'HEAD' ? null : found.body;
-  return finish(env, new Response(body, found), {},
-    path === '/artists/steve-healy/' || path === '/artists/steve-healy/index.html');
+  return finish(env, new Response(body, found));
 }
 
 async function notFound(env, url) {
