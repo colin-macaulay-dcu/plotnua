@@ -1073,9 +1073,9 @@ def _d_gifts(packages):
 def _d_fig(packages):
     s = _stats(packages, "figurative-art-ireland/index.html")
     if not s["n"]:
-        return "Contemporary figurative art by artists based or working in Ireland: figures, faces and heads in paint and mixed media."
-    return _fit("Contemporary figurative art: %s, with figures, faces and heads in paint and mixed media%s. Enquire with the artist." % (_works(s), _from(s)),
-                "Contemporary figurative art: %s%s. Enquire with the artist." % (_works(s), _from(s)))
+        return "Irish figurative art and portraits by artists based or working in Ireland, in paint and mixed media."
+    return _fit("Irish figurative art and portraits for sale: %s in paint and mixed media%s. Enquire with the artist." % (_works(s), _from(s)),
+                "Irish figurative art and portraits for sale: %s%s. Enquire with the artist." % (_works(s), _from(s)))
 
 
 def _d_coastal(packages):
@@ -1095,8 +1095,8 @@ LANDING_META = {
     "art-for-offices/index.html": ("Art for Offices & Workspaces in Ireland | PlotArt", _d_office),
     "small-artworks/index.html": ("Small Original Artworks for Small Spaces | PlotArt", _d_small),
     "collecting-art-ireland/index.html": ("How to Start an Art Collection in Ireland | PlotArt", _d_collecting),
-    "art-gifts-ireland/index.html": ("Original Art as a Gift in Ireland | PlotArt", _d_gifts),
-    "figurative-art-ireland/index.html": ("Figurative Art for Sale in Ireland | PlotArt", _d_fig),
+    "art-gifts-ireland/index.html": ("Original Art Gifts in Ireland | PlotArt", _d_gifts),
+    "figurative-art-ireland/index.html": ("Irish Figurative Art & Portrait Paintings for Sale | PlotArt", _d_fig),
     "coastal-art-ireland/index.html": ("Coastal & Seascape Art for Sale in Ireland | PlotArt", _d_coastal),
 }
 # update() sets the generated title and description on every HUB_META page; hub_meta() reads LANDING_META for these
