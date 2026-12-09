@@ -67,10 +67,30 @@
    "dhash": "22613150c8e98100",
    "source_sha256": "dd5347a3dd7441db0d6c7c65e9bea4b3874653303496a67894490ebe7e291c5a",
    "stem": "nocturnal-body-xi-2"
+  },
+  {
+   "dhash": "3623303f3fcfcbeb",
+   "source_sha256": "763689bedc11f0526d1715abc65cf613b079f957404a574c194560af3e3e3db8",
+   "stem": "elsewhere-1"
+  },
+  {
+   "dhash": "b6b6b29e9ececbbe",
+   "source_sha256": "4d20fcbe75cc74c2d1390996d1a8fec0785354f9caaace46e8b889e72b71fcb8",
+   "stem": "elsewhere-2"
+  },
+  {
+   "dhash": "c3c14c2cc7474199",
+   "source_sha256": "a44c417e8f47bd6a4da5c546d84c379658d8c663353f2a5a241f932781f45e3c",
+   "stem": "dissolving-almost-one-1"
+  },
+  {
+   "dhash": "f1e2c989c6868ac8",
+   "source_sha256": "8a3a2e5eb63e77b76bd2e0f286596669f27ee5639993c8c1a17ec4ffedbb9c3c",
+   "stem": "dissolving-almost-one-2"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-08T13:34:29.783Z",
+  "approved_at": "2026-12-09T15:47:24.142Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-02T17:08:48.251Z",
   "licence_accepted_at": "2026-12-02T13:35:20.967Z",
@@ -78,7 +98,7 @@
   "permission_ref": "PA-PERM-amu23pod8tt",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -360,6 +380,174 @@
    "slug": "nocturnal-body-xi",
    "title": "Nocturnal Body XI",
    "w_cm": 90,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1,
+   "description": "This painting revisits an image from an earlier period of the artist’s practice, transforming a familiar face through a new language of layering, erasure and abstraction. Rather than recreating the past, the work allows it to return altered — as memory, fragment and trace.\nPresence without resolution.",
+   "h_cm": 90,
+   "id": "wjgrdgwggg0",
+   "images": [
+    {
+     "alt": "Semi abstract, portrait painting",
+     "aspect": 0.77128,
+     "derivatives": [
+      {
+       "file": "elsewhere-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        463,
+        600
+       ]
+      },
+      {
+       "file": "elsewhere-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        926,
+        1200
+       ]
+      },
+      {
+       "file": "elsewhere-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1543,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4883,
+      6331
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Studio image",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "elsewhere-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "elsewhere-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3456,
+      4608
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Ink on Canvas",
+   "price_eur": 1300,
+   "price_on_request": false,
+   "slug": "elsewhere",
+   "title": "Elsewhere",
+   "w_cm": 69.6,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 1,
+   "description": "Body emerge and recede within a field of deep crimson and muted flesh tones. Boundaries blur, suggesting a moment of intimacy in which individual form begin to dissolve. The work explores the fragile space between separation and union—where touch, memory, and presence become almost indistinguishable.\nPresence without resolution.",
+   "h_cm": 90,
+   "id": "wrqzw5t71va",
+   "images": [
+    {
+     "alt": "Semi abstract, portrait painting",
+     "aspect": 0.77178,
+     "derivatives": [
+      {
+       "file": "dissolving-almost-one-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        463,
+        600
+       ]
+      },
+      {
+       "file": "dissolving-almost-one-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        926,
+        1200
+       ]
+      },
+      {
+       "file": "dissolving-almost-one-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1544,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2773,
+      3593
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Studio image",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "dissolving-almost-one-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "dissolving-almost-one-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3456,
+      4608
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, Ink on Canvas",
+   "price_eur": 1350,
+   "price_on_request": false,
+   "slug": "dissolving-almost-one",
+   "title": "Dissolving—Almost One",
+   "w_cm": 70,
    "year": 2026
   }
  ]
