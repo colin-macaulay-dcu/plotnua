@@ -780,6 +780,12 @@ body.pa .pa-vgc-pos > a:focus-visible{ outline-offset:-3px; border-radius:0; }
 .pa-ag-about-in{ display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:clamp(24px, 5vw, 80px); align-items:start; }
 @media (max-width:860px){ .pa-ag-about-in{ grid-template-columns:1fr; } }
 .pa-ag-about h2{ font-size:clamp(34px, 4vw, 52px); }
+.pa-ag-intro.has-reel{ display:grid; grid-template-columns:minmax(0, 1fr) clamp(290px, 30vw, 390px); gap:clamp(24px, 5vw, 76px); align-items:start; }
+.pa-ag-reel{ display:block; width:100%; height:auto; aspect-ratio:480 / 854; border-radius:12px; background:#191a1b; }
+@media (max-width:760px){
+  .pa-ag-intro.has-reel{ grid-template-columns:1fr; }
+  .pa-ag-reel{ width:min(100%, 390px); justify-self:center; }
+}
 .pa-ag-bio p{ margin:0 0 16px; max-width:62ch; color:var(--lime); font-size:18px; line-height:1.7; }
 .pa-ag-links{ display:flex; gap:22px; margin-top:22px !important; }
 /* Exhibitions & Achievements (Phase C, 25 Nov 2026): the artist's professional record, after "About", in the About layout.

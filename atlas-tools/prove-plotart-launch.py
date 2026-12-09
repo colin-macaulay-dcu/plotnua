@@ -173,7 +173,7 @@ for _d, _, _fs in os.walk(os.path.join(PA, "artists")):
         elif ART_FILE.match(_r):
             ARTIST_FILES.add(_r)
 GALLERY_SLUGS = sorted({ART_FILE.match(f).group(1) for f in ARTIST_FILES if f.endswith("/index.html")})
-ALLOWED |= ARTIST_FILES | REDIRECT_FILES
+ALLOWED |= ARTIST_FILES | REDIRECT_FILES | {"assets/steve-healy-showcase.mp4"}
 # Artist opportunity lists (16 Nov 2026): the opportunities page and the lists' stylesheet (plotart_opportunities)
 OPP_FILES = {"opportunities/index.html", "commissions/index.html", "assets/plotart-opportunities.css"}
 ALLOWED |= OPP_FILES
