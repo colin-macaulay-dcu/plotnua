@@ -71,10 +71,15 @@
    "dhash": "3c71f1b0c7c2c65c",
    "source_sha256": "186888641c2f7be62936878339bb37526575ba65f2753593fe501b0b21d4c9fa",
    "stem": "soft-landing-1"
+  },
+  {
+   "dhash": "c83c3436184c5c12",
+   "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
+   "stem": "until-the-colours-come-dreamscape-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-08T12:53:05.795Z",
+  "approved_at": "2026-12-09T09:39:20.343Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -82,7 +87,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -364,6 +369,62 @@
    "slug": "soft-landing",
    "title": "Soft Landing",
    "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "A flurry of marks and colour moves across a shifting, atmospheric field. Flecks, fragments and forms emerge from the surface creating a continuous cycle of movement, depth and transformation. Layers of oil and soft pastel build a vibrant interplay of texture, rhythm and colour.",
+   "h_cm": 32,
+   "id": "w9hg4z0zc10",
+   "images": [
+    {
+     "alt": "Multi coloured abstract painting",
+     "aspect": 0.80387,
+     "derivatives": [
+      {
+       "file": "until-the-colours-come-dreamscape-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        482,
+        600
+       ]
+      },
+      {
+       "file": "until-the-colours-come-dreamscape-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        965,
+        1200
+       ]
+      },
+      {
+       "file": "until-the-colours-come-dreamscape-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1608,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3738,
+      4650
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, oil pastel, soft pastel on unprimed canvas",
+   "price_eur": 500,
+   "price_on_request": false,
+   "slug": "until-the-colours-come-dreamscape",
+   "title": "Until the Colours Come (dreamscape)",
+   "w_cm": 25,
    "year": 2026
   }
  ]
