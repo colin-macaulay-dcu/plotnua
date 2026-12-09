@@ -484,12 +484,31 @@ def klarna_pilot_work(artist, work):
             and 0 < (work.get("price_eur") or 0) <= 2100)
 
 
-# PlotArt's showcase export is kept outside the Studio gallery package.
+# Showcase exports are kept outside Studio gallery packages so a republish retains the player.
+ARTIST_SHOWCASE_POSTERS = {
+    "anna-marie-savage": "portrait-600.webp",
+    "anna-matykiewicz": "portrait-600.webp",
+    "carmel-marrinan": "over-the-river-1-600.webp",
+    "karen-ebbs": "portrait-600.webp",
+    "lena-fawaz": "portrait-600.webp",
+    "louise-shearer": "portrait-600.webp",
+    "mark-kavanagh-rasher": "portrait-600.webp",
+    "naomi-taitz-duffy": "portrait-600.webp",
+    "nessa-mccormack": "portrait-600.webp",
+    "olivia-jones": "portrait-600.webp",
+    "pigsy": "portrait-600.webp",
+    "steve-healy": "portrait-600.webp",
+}
+
+
 def artist_reel(a):
-    if a["slug"] != "steve-healy":
+    slug = a["slug"]
+    poster = ARTIST_SHOWCASE_POSTERS.get(slug)
+    if not poster:
         return ""
-    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/portrait-600.webp" '
-            'aria-label="%s’s artist showcase"><source src="../../assets/steve-healy-showcase.mp4" type="video/mp4"></video>') % E(a["display_name"])
+    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/%s" '
+            'aria-label="%s’s artist showcase"><source src="../../assets/%s-showcase.mp4" type="video/mp4"></video>') % (
+                E(poster), E(a["display_name"]), E(slug))
 
 
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):

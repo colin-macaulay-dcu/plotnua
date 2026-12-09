@@ -107,7 +107,7 @@ export async function handle(request, env0) {
     found = await asset(env, request.url, url.pathname + 'index.html');
   } else if (hasExt(path)) {
     found = await asset(env, request.url, url.pathname,
-      path === '/assets/steve-healy-showcase.mp4' && request.method === 'GET' ? request.headers.get('Range') : null);
+      /^\/assets\/[a-z0-9]+(?:-[a-z0-9]+)*-showcase\.mp4$/.test(path) && request.method === 'GET' ? request.headers.get('Range') : null);
   } else {
     if (await asset(env, request.url, url.pathname + '/index.html')) {
       return redirect(env, `${url.origin}${url.pathname}/${url.search}`);
