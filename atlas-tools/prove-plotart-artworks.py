@@ -223,8 +223,7 @@ git(tmp, "reset", "-q", "--hard", "HEAD~1")
 
 doc = dest.read_text()
 fake = '<li class="pa-coll-work"><a class="pa-coll-art" href="../artists/x/y.html"><img src="../artists/x/img/y-600.webp" alt=""></a></li>'
-grid_open = '<ol class="pa-coll-grid" id="pa-collection-grid" aria-label="Available artworks">'
-dest.write_text(doc.replace(grid_open, grid_open + fake))
+dest.write_text(doc.replace('<ol class="pa-coll-grid" aria-label="Available artworks">', '<ol class="pa-coll-grid" aria-label="Available artworks">' + fake))
 ok, out = boundary()
 check("A9 the boundary refuses a work injected into the region", not ok, out)
 git(tmp, "reset", "-q", "--hard", "HEAD~1")
@@ -449,29 +448,6 @@ check("R7 the script fails safe and keeps hire live and fail-closed (catalogue A
       and "sendBeacon" not in _js and "gtag" not in _js)
 check("R8 filtering never reorders: the script only marks cards (data-rf-out), it never moves or sorts them",
       "data-rf-out" in _js and not re.search(r"\.(sort|appendChild|insertBefore|prepend|append)\(", _js.replace("document.body.style", "")))
-
-# Price ordering (founder 9 Dec 2026): All Artworks and the eight browse categories shown on that page.
-_sort_paths = ("artworks/index.html", "abstract-contemporary-art-ireland.html", "landscape-paintings-ireland/index.html",
-               "coastal-art-ireland/index.html", "figurative-art-ireland/index.html", "oil-paintings-ireland/index.html",
-               "acrylic-paintings-ireland/index.html", "mixed-media-art-ireland/index.html", "original-prints-ireland/index.html")
-_sort_docs = {p: (ROOT / "plotart" / p).read_text(encoding="utf-8") for p in _sort_paths}
-check("R9 price ordering is offered exactly once on All Artworks and each of its eight browse categories",
-      all(len(re.findall(r"\sdata-pa-sort(?:\s|>)", d)) == 1 and d.count("plotart-sort.css") == 1 and d.count("plotart-sort.js") == 1
-          for d in _sort_docs.values()))
-check("R10 every sortable card carries either its visible numeric price or the request marker",
-      all(all('data-price="' in tag for tag in re.findall(r'<li class="pa-coll-work"[^>]*>', d))
-          for p, d in _sort_docs.items() if p != "abstract-contemporary-art-ireland.html")
-      and _sort_docs["abstract-contemporary-art-ireland.html"].count('data-price="') ==
-          _sort_docs["abstract-contemporary-art-ireland.html"].count('<a class="pa-guide-art"')
-      and all(x == "request" or re.fullmatch(r"\d+", x) for d in _sort_docs.values() for x in re.findall(r'data-price="([^"]+)"', d)))
-_sort_js = (ROOT / "plotart/assets/plotart-sort.js").read_text(encoding="utf-8")
-check("R11 price ordering is progressive, stable, shareable and keeps Price on request last in either direction",
-      "control.hidden = false" in _sort_js and "original.slice()" in _sort_js and "original.indexOf(a) - original.indexOf(b)" in _sort_js
-      and "if (ap === null) return 1" in _sort_js and "if (bp === null) return -1" in _sort_js
-      and "query.set('sort', value)" in _sort_js and "query.delete('sort')" in _sort_js
-      and "price-asc" in _sort_js and "price-desc" in _sort_js)
-check("R12 changing or clearing the existing refinements preserves a valid price order in the address",
-      "q.set('sort', sort)" in _js and "sort === 'price-asc' || sort === 'price-desc'" in _js)
 
 # ---- Growth 3 landing pages (28 Nov 2026): each page's rule, its live figures, its limits and its empty state ----------
 _ids = {w["id"]: w for p in packages for w in p["works"]}

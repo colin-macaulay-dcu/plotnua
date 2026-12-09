@@ -73,8 +73,6 @@
       var q = new URLSearchParams();
       [['price', price], ['size', size], ['artist', artist], ['county', county]].forEach(function (p) { if (p[1].length) q.set(p[0], p[1].join(',')); });
       if (hire) q.set('hire', '1');
-      var sort = new URLSearchParams(location.search).get('sort');
-      if (sort === 'price-asc' || sort === 'price-desc') q.set('sort', sort);
       var s = q.toString();
       history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
     }
