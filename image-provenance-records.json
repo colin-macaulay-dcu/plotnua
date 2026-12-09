@@ -41321,6 +41321,285 @@
       "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
       "subject": "artwork",
       "work_slug": "until-the-colours-come-dreamscape"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/hover-close-1-600.webp",
+      "bytes": 103568,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        473,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cdb41a8194e61107bebbc39a38ed7e9ceee1862d4ad660da800711a777128789",
+      "source_sha256": "68944fd87a5346d56bc74ec2e2c1557aaa3c60e1af3d1608d6c739984c29072b",
+      "subject": "artwork",
+      "work_slug": "hover-close"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/hover-close-1-1200.webp",
+      "bytes": 495122,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        947,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7b660985f33c0b20559376ed1d28c5cc05e4dd123e739bc23669fd3fcde02a3b",
+      "source_sha256": "68944fd87a5346d56bc74ec2e2c1557aaa3c60e1af3d1608d6c739984c29072b",
+      "subject": "artwork",
+      "work_slug": "hover-close"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/hover-close-1-2000.webp",
+      "bytes": 1308718,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1578,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "be6dd73f5b437fed0ef9bab3d807946a2580f173c4a40dccedcf756557af2968",
+      "source_sha256": "68944fd87a5346d56bc74ec2e2c1557aaa3c60e1af3d1608d6c739984c29072b",
+      "subject": "artwork",
+      "work_slug": "hover-close"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/comfortable-silence-i-m-thinking-about-1-600.webp",
+      "bytes": 95462,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        447,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "39950e55f899907854f7912d5431aeee9b3e03b038a5ae2f4296342f0178b161",
+      "source_sha256": "24b7d88291c9aba8bdef762239faf0c4faa3d38aa96b475712c6849ce9535156",
+      "subject": "artwork",
+      "work_slug": "comfortable-silence-i-m-thinking-about"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/comfortable-silence-i-m-thinking-about-1-1200.webp",
+      "bytes": 419622,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        895,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3f8a0506e16682519ed9474eb76ae03a66eb3ba4ab35b34d85594d0eb296ccef",
+      "source_sha256": "24b7d88291c9aba8bdef762239faf0c4faa3d38aa96b475712c6849ce9535156",
+      "subject": "artwork",
+      "work_slug": "comfortable-silence-i-m-thinking-about"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/comfortable-silence-i-m-thinking-about-1-2000.webp",
+      "bytes": 1271592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1491,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "807bb3b576aca9269b5abfa6fb66b61ff8b87732535db6ae4649e65e481f7382",
+      "source_sha256": "24b7d88291c9aba8bdef762239faf0c4faa3d38aa96b475712c6849ce9535156",
+      "subject": "artwork",
+      "work_slug": "comfortable-silence-i-m-thinking-about"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/boards-of-paradise-1-600.webp",
+      "bytes": 57008,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        440,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4096d3696b556a6c73d3b954acab54f991e1428ae5f097ff3306084cfd888f4a",
+      "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
+      "subject": "artwork",
+      "work_slug": "boards-of-paradise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/boards-of-paradise-1-1200.webp",
+      "bytes": 172670,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        880,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "721006a111f686ae4bbe143ed194bf830806995b1af23b8c9d6d4d4bd274cad4",
+      "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
+      "subject": "artwork",
+      "work_slug": "boards-of-paradise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/boards-of-paradise-1-2000.webp",
+      "bytes": 382374,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1467,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1551e05777c11006e3cc92a056e2e604e98531d1fdd0109410712c65dbd79536",
+      "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
+      "subject": "artwork",
+      "work_slug": "boards-of-paradise"
     }
   ],
   "legacy_undeclared": [

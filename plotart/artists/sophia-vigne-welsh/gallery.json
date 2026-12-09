@@ -76,10 +76,25 @@
    "dhash": "c83c3436184c5c12",
    "source_sha256": "29b278d876c6b47a1fe7d52b4695a37548ec9c8e34f63d8201227f1b39be8e56",
    "stem": "until-the-colours-come-dreamscape-1"
+  },
+  {
+   "dhash": "8f4eda9466844491",
+   "source_sha256": "68944fd87a5346d56bc74ec2e2c1557aaa3c60e1af3d1608d6c739984c29072b",
+   "stem": "hover-close-1"
+  },
+  {
+   "dhash": "b9cdec600cc98e4f",
+   "source_sha256": "24b7d88291c9aba8bdef762239faf0c4faa3d38aa96b475712c6849ce9535156",
+   "stem": "comfortable-silence-i-m-thinking-about-1"
+  },
+  {
+   "dhash": "fee6e6e6a6948ad6",
+   "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
+   "stem": "boards-of-paradise-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-09T09:39:20.343Z",
+  "approved_at": "2026-12-09T09:50:56.833Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -87,7 +102,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -426,6 +441,174 @@
    "title": "Until the Colours Come (dreamscape)",
    "w_cm": 25,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Hover Close was inspired by the dragonflies around my studio and the sense of transformation and adaptability that they symbolise. I used oil pastel and frantic mark making techniques to convey the fleeting energy of these jewel-like insects.",
+   "h_cm": 50,
+   "id": "wfyt0baj0lj",
+   "images": [
+    {
+     "alt": "Multi coloured abstract painting",
+     "aspect": 0.78884,
+     "derivatives": [
+      {
+       "file": "hover-close-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        473,
+        600
+       ]
+      },
+      {
+       "file": "hover-close-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        947,
+        1200
+       ]
+      },
+      {
+       "file": "hover-close-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1578,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3392,
+      4300
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, oil pastel, soft pastel, pencil on unprimed canvas",
+   "price_eur": 1100,
+   "price_on_request": false,
+   "slug": "hover-close",
+   "title": "Hover Close",
+   "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "An emotional exploration of space, movement and stillness, informed by the quiet atmosphere of Matisse’s chapel. Loose, confident brush marks and fragments of colour move across the surface, creating shifting forms and a sense of openness. A space for contemplation, where gesture and colour hold a quiet, comfortable silence.",
+   "h_cm": 80,
+   "id": "w9q5tqs04af",
+   "images": [
+    {
+     "alt": "Abstract painting with blues and earthy tones",
+     "aspect": 0.7456,
+     "derivatives": [
+      {
+       "file": "comfortable-silence-i-m-thinking-about-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        447,
+        600
+       ]
+      },
+      {
+       "file": "comfortable-silence-i-m-thinking-about-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        895,
+        1200
+       ]
+      },
+      {
+       "file": "comfortable-silence-i-m-thinking-about-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1491,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3816,
+      5118
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and spray paint on unprimed canvas",
+   "price_eur": 1400,
+   "price_on_request": false,
+   "slug": "comfortable-silence-i-m-thinking-about",
+   "title": "Comfortable Silence (I’m thinking about the Matisse chapel)",
+   "w_cm": 60,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Made whilst studying for my MA in painting at the Royal College of Art between 2023-24. During this period I was trying to make paintings that served as a sort of visual playground for the eye to move around. I wanted there to be this balance of space and roadblocks that would keep the viewer engaged and moving around the surface whilst causing enough disruption to keep it interesting.",
+   "h_cm": 250,
+   "id": "w7w1xmbackh",
+   "images": [
+    {
+     "alt": "Large scale abstract painting on studio wall",
+     "aspect": 0.73333,
+     "derivatives": [
+      {
+       "file": "boards-of-paradise-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        440,
+        600
+       ]
+      },
+      {
+       "file": "boards-of-paradise-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        880,
+        1200
+       ]
+      },
+      {
+       "file": "boards-of-paradise-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1467,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1892,
+      2580
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, flashe, oil pastel, pigment, pencil, canvas on unprimed canvas",
+   "price_eur": 7000,
+   "price_on_request": true,
+   "slug": "boards-of-paradise",
+   "title": "Boards of Paradise",
+   "w_cm": 200,
+   "year": 2024
   }
  ]
 }
