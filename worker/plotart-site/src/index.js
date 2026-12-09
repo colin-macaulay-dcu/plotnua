@@ -65,12 +65,12 @@ const SECURITY = {
 
 const hasExt = path => /\.[a-z0-9]+$/i.test(path.split('/').pop());
 
-async function asset(env, url, path) {
+async function asset(env, url, path, range) {
   const u = new URL(url);
   u.pathname = path;
   u.search = '';
-  const r = await env.ASSETS.fetch(new Request(u.toString(), { method: 'GET' }));
-  return r.status === 200 ? r : null;
+  const r = await env.ASSETS.fetch(new Request(u.toString(), { method: 'GET', headers: range ? { Range: range } : undefined }));
+  return r.status === 200 || (range && (r.status === 206 || r.status === 416)) ? r : null;
 }
 
 function finish(env, response, extra = {}) {
@@ -106,7 +106,8 @@ export async function handle(request, env0) {
   if (path.endsWith('/')) {
     found = await asset(env, request.url, url.pathname + 'index.html');
   } else if (hasExt(path)) {
-    found = await asset(env, request.url, url.pathname);
+    found = await asset(env, request.url, url.pathname,
+      /^\/assets\/[a-z0-9]+(?:-[a-z0-9]+)*-showcase\.mp4$/.test(path) && request.method === 'GET' ? request.headers.get('Range') : null);
   } else {
     if (await asset(env, request.url, url.pathname + '/index.html')) {
       return redirect(env, `${url.origin}${url.pathname}/${url.search}`);

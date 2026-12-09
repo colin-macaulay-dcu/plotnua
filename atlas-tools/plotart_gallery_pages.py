@@ -484,6 +484,33 @@ def klarna_pilot_work(artist, work):
             and 0 < (work.get("price_eur") or 0) <= 2100)
 
 
+# Showcase exports are kept outside Studio gallery packages so a republish retains the player.
+ARTIST_SHOWCASE_POSTERS = {
+    "anna-marie-savage": "portrait-600.webp",
+    "anna-matykiewicz": "portrait-600.webp",
+    "carmel-marrinan": "over-the-river-1-600.webp",
+    "karen-ebbs": "portrait-600.webp",
+    "lena-fawaz": "portrait-600.webp",
+    "louise-shearer": "portrait-600.webp",
+    "mark-kavanagh-rasher": "portrait-600.webp",
+    "naomi-taitz-duffy": "portrait-600.webp",
+    "nessa-mccormack": "portrait-600.webp",
+    "olivia-jones": "portrait-600.webp",
+    "pigsy": "portrait-600.webp",
+    "steve-healy": "portrait-600.webp",
+}
+
+
+def artist_reel(a):
+    slug = a["slug"]
+    poster = ARTIST_SHOWCASE_POSTERS.get(slug)
+    if not poster:
+        return ""
+    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/%s" '
+            'aria-label="%s’s artist showcase"><source src="../../assets/%s-showcase.mp4" type="video/mp4"></video>') % (
+                E(poster), E(a["display_name"]), E(slug))
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -517,13 +544,14 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
         links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_link">%s <span aria-hidden="true">↗</span></a>' % (E(x["url"]), E(x["label"])))
     bio = "".join("<p>%s</p>" % E(p) for p in paragraphs(display_bio(a)))
     cv = exhibitions_section(a)
+    reel = artist_reel(a)
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
-  <div class="pa-ag-id">%s<div>
+  %s<div class="pa-ag-id">%s<div>
     %s%s
     %s%s%s%s
-  </div></div>
+  </div></div>%s
 </div></section>
 %s
 <section class="pa-ag-works" aria-labelledby="agWorksH"><div class="pa-wrap">
@@ -542,12 +570,12 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
   <a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_enquiry"%s>Enquire through PlotArt</a>%s
 </div></section>
 """ % (checks_panel(pkg, blocks) if preview else "",
-       " has-portrait" if portrait else "", E(name), portrait,
+       " has-portrait" if portrait else "", E(name), '<div class="pa-ag-intro has-reel">' if reel else "", portrait,
        '<span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
        name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        ('<p class="pa-ag-statement">%s</p>' % E(a["statement"])) if a.get("statement") else "",
        EXHIBITIONS_JUMP if cv else "",
-       OPP.artist_line(pkg),
+       OPP.artist_line(pkg), reel + "</div>" if reel else "",
        commission_block(pkg, enquiry_endpoint),
        ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
        klarna_banner,
