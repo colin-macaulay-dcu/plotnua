@@ -84449,8 +84449,8 @@
     "hardBlockers": [],
     "evidenceSignals": {
      "irishAvailability": "confirmed",
-     "irishAvailabilityBasis": "AVAILABLE IN REPUBLIC OF IRELAND. Irish retailer, Co. Wicklow; Irish-manufactured ModPod range. Nothing inferred. LIMITATION: coverage not published. HOMEOWNER IMPLICATION: confirm delivery and instal",
-     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityBasis": "AVAILABLE IN REPUBLIC OF IRELAND. Sold by an Irish retailer, Outdoor Living, Glen of the Downs, Co. Wicklow. Read from the product's own page on 10 Dec 2026: large items in Co. Dublin, Meath, Kildare ",
+     "irishAvailabilityScope": "Product-Specific",
      "irishAvailabilityClassified": true,
      "noPublishedIrishRoute": false,
      "price": "verified",
@@ -84480,13 +84480,13 @@
    },
    "features": {
     "warranty": {
-     "text": "WARRANTY UNKNOWN. DURATION: none published. A domain-restricted search of outdoorliving.ie located no warranty or guarantee terms for the ModPod pavilion range, the GardenDreams range or the Tarasola range. The only warranty published anywhere on the site is a 20-year warranty on outdoor DECKING BOARDS — a different product line entirely, and it has NOT been carried across to the garden buildings. Nothing inferred. WHY THE DECKING WARRANTY IS RECORDED AND THEN SET ASIDE: it is the kind of adjacent evidence that invites a wrong classification. A supplier warranting its decking for twenty years says nothing about what it warrants on a pavilion. HOMEOWNER IMPLICATION: the ModPod range is delivered with a free hardcore base and full assembly, so the supplier has real skin in the building. Ask what that build is guaranteed for, and for how long, before ordering.",
+     "text": "WARRANTY UNKNOWN. DURATION: none published. A domain-restricted search of outdoorliving.ie located no warranty or guarantee terms for the ModPod pavilion range, the GardenDreams range or the Tarasola range. The only warranty published anywhere on the site is a 20-year warranty on outdoor DECKING BOARDS — a different product line entirely, and it has NOT been carried across to the garden buildings. Nothing inferred. RECHECK 10 Dec 2026: the product's own page now shows '5 Year Warranty' with no terms; not adopted here pending review. This product is not a ModPod and is not delivered with the ModPod base or assembly. HOMEOWNER IMPLICATION: ask Outdoor Living for the written warranty terms, what they cover and for how long, before ordering.",
      "number": null,
      "unit": null,
      "evidenceScope": "Range-Level"
     },
     "installationModel": {
-     "text": "INSTALLATION AVAILABLE (OPTIONAL). Read from the product's own page (Assembly Information) on 19 and 20 Oct 2026: \"Assembly is available for this product on request. Cost for assembly is €1600 within 100km of our Glen of the Downs Showroom and €1.50 per km thereafter. Please note assembly must be arranged with our logistics team ... and can not be ordered online. Ground must be levelled and prepared by customer before assembly. The wood on this structure is untreated and must be treated by customer after assembly.\" The price covers supply and delivery; assembly is an optional paid extra and the customer prepares the ground. Listed by the supplier under Gazebos and Canopies, 18 mm walls. This product is not a ModPod, so the ModPod range terms previously recorded here do not apply to it. Corrected 20 Oct 2026 (founder-approved).",
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). Read from the product's own page (Assembly Information) on 19 and 20 Oct 2026: \"Assembly is available for this product on request. Cost for assembly is €1600 within 100km of our Glen of the Downs Showroom and €1.50 per km thereafter. Please note assembly must be arranged with our logistics team ... and can not be ordered online. Ground must be levelled and prepared by customer before assembly. The wood on this structure is untreated and must be treated by customer after assembly.\" The listed price is for supply; assembly is an optional paid extra and the customer prepares the ground. DELIVERY (rechecked 10 Dec 2026): the product page says delivery is charged per item and calculated at checkout, while the site header advertises free delivery, so whether delivery is included is not confirmed. Listed by the supplier under Gazebos and Canopies, 18 mm walls. This product is not a ModPod, so the ModPod range terms previously recorded here do not apply to it. Corrected 20 Oct 2026 (founder-approved); delivery wording corrected 10 Dec 2026 (founder-directed).",
      "number": null,
      "unit": null,
      "evidenceScope": "Product-Specific"
@@ -84516,16 +84516,16 @@
      ]
     },
     "irishAvailability": {
-     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Irish retailer, Co. Wicklow; Irish-manufactured ModPod range. Nothing inferred. HOMEOWNER IMPLICATION: confirm delivery and installation to your county.",
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Sold by an Irish retailer, Outdoor Living, Glen of the Downs, Co. Wicklow. Read from the product's own page on 10 Dec 2026: large items in Co. Dublin, Meath, Kildare and Wicklow are mostly delivered by the retailer's own drivers, and elsewhere in Ireland and Northern Ireland by independent courier, to the door only; delivery is charged per item and calculated at checkout. Manufacturer: Palmako; not part of the ModPod range. Corrected 10 Dec 2026 (founder-directed). HOMEOWNER IMPLICATION: confirm the delivery charge and access to your site before ordering.",
      "number": null,
      "unit": null,
-     "evidenceScope": "Organisation-Wide"
+     "evidenceScope": "Product-Specific"
     },
     "insulationRating": {
-     "text": "YEAR-ROUND INSULATED. ModPod Nova at 17.8 m2, on the published ModPod specification: C24 spruce, 70 mm rock wool to floor and ceiling, fully insulated roof, walls and floor, walls to timber-frame house specification, 5 mm laminated glass. Nothing inferred. Site access limitation: indexed evidence only — Tier B. LIMITATIONS: wall insulation thickness not published; no double or triple glazing stated. NOTE: the supplier's own name for this product is SUN ROOM, which is a seasonal designation, and it sits in tension with the fully-insulated claim. The two are not necessarily contradictory — an insulated building can be marketed as a sun room — but a buyer should establish which the specification actually supports. HOMEOWNER IMPLICATION: confirm both the glazing and the intended use with the supplier before relying on it through an Irish winter.",
+     "text": "YEAR-ROUND USABILITY NOT ESTABLISHED. Read from the product's own page on 10 Dec 2026: 18 mm solid timber walls, untreated wood, large windows; no insulation layer, U-value or glazing specification is published. The page describes the walls as promising 'durability and insulation' and calls the building 'a perfect year-round retreat', which are marketing statements, not a specification. Manufacturer: Palmako. This product is not a ModPod, so the ModPod range specification previously recorded here (70 mm rock wool, insulated roof, walls and floor) does not apply to it. Corrected 10 Dec 2026 (founder-directed). HOMEOWNER IMPLICATION: treat it as a sun room for the milder months unless the supplier confirms insulation and glazing in writing.",
      "number": null,
      "unit": null,
-     "evidenceScope": "Range-Level"
+     "evidenceScope": "Product-Specific"
     }
    },
    "price": 8799,
