@@ -15077,6 +15077,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
              ? raw.price : undefined,
       priceFreshUntil: (typeof raw.priceFreshUntil === 'string') ? raw.priceFreshUntil : undefined,
       priceState: pnPriceGoverned(raw) ? pnPriceStateOf(raw) : undefined,
+      /* 10 DEC 2026 — CARRIED, BECAUSE budgetFit() REQUIRES IT. budgetFit()
+         returns 1 ("price unknown") unless priceSafeForMatching === true, and
+         this normaliser never copied the field. Measured in the page on
+         10 Dec: 0 of 580 pool products carried it, so every product scored 1
+         for every band and the homeowner's budget answer never moved the
+         ranking. The proofs did not see it: they run budgetFit() on raw
+         universe records, which do carry the field. Only a strict boolean is
+         carried; anything else stays undefined, which pnPriceIsCurrent()
+         already treats as "no verdict". */
+      priceSafeForMatching: (typeof raw.priceSafeForMatching === 'boolean') ? raw.priceSafeForMatching : undefined,
       /* ATLAS 487 BATCH 2 PIECE 2H-2 — was `raw.currency || 'EUR'`, which
          MANUFACTURED euro for every product Atlas holds no currency for. On
          the current 487 that is 266 products; none of them carries a usable
