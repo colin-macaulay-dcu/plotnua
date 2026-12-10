@@ -15266,7 +15266,21 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   // dataset. The legacy 47-product Artist Studio export is retained only as a
   // last resort so an older working copy still opens, and whichever file wins
   // is RECORDED rather than assumed — the runtime panel reads it.
-  const ATLAS_POOL_SOURCES = ['garden-room-recommendation-universe-v1.json', 'recommendation-universe-v1.json', 'atlas-match-pool.json'];
+  /* 10 DEC 2026 — THE LEGACY FALLBACKS ARE RETIRED FROM THIS JOURNEY.
+     They were "a last resort so an older working copy still opens". In
+     production they were a silent substitution: if the governed universe
+     failed to load, a homeowner was ranked against recommendation-universe-v1
+     (25 Aug 2026) or atlas-match-pool.json instead. Measured against Atlas on
+     10 Dec: those two files carry 15 products Atlas no longer files as garden
+     rooms (All In One Cabins' bedroom cabins, Concept Modular, MyCabin.ie, the
+     Booths annexes) and 11 price figures the governed universe keeps out of
+     matching, with none of its holds, gates or price governance.
+     The governed file is now the only source, asked for twice (a transient
+     failure is retried once), and adoptAtlasPool() refuses anything that does
+     not declare the governed schema. A failure reaches the existing honest
+     state (showAtlasLoadFailure), never a stale ranking. */
+  const ATLAS_POOL_SCHEMA = 'plotnua.garden-room-recommendation-universe';
+  const ATLAS_POOL_SOURCES = ['garden-room-recommendation-universe-v1.json', 'garden-room-recommendation-universe-v1.json'];
   let atlasMatchPoolSource = null;
   let atlasMatchPoolGenerated = null;
   /* EVID-004A — organisation-keyed supplier evidence, shipped alongside the
@@ -15320,6 +15334,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // Accept either a bare array (legacy) or { generated, products } (v1).
     const products = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : null);
     if (!products) throw new Error('Unexpected JSON shape');
+    if (Array.isArray(data) || data.schema !== ATLAS_POOL_SCHEMA) {
+      throw new Error(file + ': not the governed garden-room universe (schema '
+        + (Array.isArray(data) ? 'none' : String(data.schema)) + ')');
+    }
     /* Assigned only if validation returns. If it throws, atlasMatchPool keeps
        whatever it held and no partial pool is ever adopted. */
     atlasMatchPool = validateAtlasPool(products.map(normalizePoolProduct), file);
@@ -15339,7 +15357,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       return Promise.reject(new Error('no Atlas export could be loaded'));
     }
     const file = ATLAS_POOL_SOURCES[index];
-    return fetch(file)
+    /* The retry bypasses the HTTP cache, so a truncated first response cannot
+       be served back to it. */
+    return fetch(file, index > 0 ? { cache: 'reload' } : undefined)
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(data => adoptAtlasPool(data, file))
       .catch(() => loadAtlasPool(index + 1));
