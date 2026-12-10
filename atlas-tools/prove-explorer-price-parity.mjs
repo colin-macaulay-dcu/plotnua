@@ -14,6 +14,8 @@
          every other priced record reads "Indicative price: ..." (GBP/USD keep their
          region note); no figure is ever shown in a currency the record does not carry
      P5  fault test: each planted mismatch is caught
+     P8  10 Dec 2026: Atlas's explicit 'Out of Stock' state is stated beside the price
+         (" · Out of stock"), and only for those products;
      P7  Stage 3D-D2 (R-MATCH): a price the page reads as not currently verified
          (Partially Verified, undated, range-level, expired) reads
          "Price not currently verified" in the explorer -- never a figure
@@ -51,9 +53,19 @@ function check(cfg) {
   if (out.size !== U.length) bad.push(`P1 listed ${out.size}, universe ${U.length}`);
   const tally = {};
   for (const r of U) {
-    const line = out.get(r.id);
+    let line = out.get(r.id);
     if (line === undefined) { bad.push('P1 not listed: ' + r.id); continue; }
     if (!line) { bad.push('P1 no price label: ' + r.id); continue; }
+    /* P8 (founder instruction, 10 Dec 2026): STOCK BESIDE THE PRICE. Atlas's explicit
+       'Out of Stock' state is stated after the price line, and nowhere else; a
+       withheld-figure hold already leads with its own "Out of stock" label. The suffix is
+       removed here so P2-P7 still compare the price wording exactly. */
+    const STOCK = ' \u00b7 Out of stock';
+    const oos = r.availabilityStatus === 'Out of Stock' && !line.startsWith('Out of stock');
+    if (oos) {
+      if (!line.endsWith(STOCK)) { bad.push(`P8 ${r.id}: out of stock in Atlas, but the row does not say so: "${line}"`); continue; }
+      line = line.slice(0, -STOCK.length);
+    } else if (line.endsWith(STOCK)) { bad.push(`P8 ${r.id}: "Out of stock" shown for a product Atlas does not record as out of stock`); continue; }
     /* Mirrors normalizePoolProduct(): Stage 3D-D2 carries priceState and
        priceFreshUntil, and only an eligible, current price arrives as a number.
        A HELD price keeps its number here (as before) so P6 can rebuild the
@@ -134,6 +146,8 @@ const faults = [
   /* Stage 3D-D2: no Partially Verified EUR figure is published any more, so the
      wording fault is planted the other way round -- a verified figure relabelled. */
   ['a verified price relabelled as indicative', c => { const p = find(c, p => /^(From )?\u20ac[\d,]+ /.test(p[4] || '')); p[4] = 'Indicative price: ' + p[4]; }, 'P4'],
+  ['an out-of-stock product shown without its stock', c => { const p = find(c, p => (p[4] || '').endsWith(' \u00b7 Out of stock')); p[4] = p[4].slice(0, -15); }, 'P8'],
+  ['"Out of stock" added to an in-stock product', c => { const p = find(c, p => (p[4] || '').endsWith(' excl. VAT')); p[4] = p[4] + ' \u00b7 Out of stock'; }, 'P8'],
   ['the VAT position dropped', c => { const p = find(c, p => (p[4] || '').endsWith(' · VAT not stated')); p[4] = p[4].replace(' · VAT not stated', ''); }, 'P4'],
   ['the supplier-terms VAT basis dropped', c => { const p = find(c, p => (p[4] || '').endsWith(' incl. VAT (supplier\u2019s terms)')); p[4] = p[4].replace(' (supplier\u2019s terms)', ''); }, 'P4'],
   ['a supplier-terms VAT basis claimed for a price-level position', c => { const p = find(c, p => /€[\d,]+ incl\. VAT$/.test(p[4] || '')); p[4] = p[4] + ' (supplier\u2019s terms)'; }, 'P4'],

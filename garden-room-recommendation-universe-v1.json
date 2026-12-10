@@ -61600,7 +61600,18 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": null
    },
-   "priceState": "held"
+   "priceState": "held",
+   "imagery": {
+    "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-10-installed-spain-1600.jpg",
+    "alt": "A finished NOOK 10 in timber cladding with a full-height sliding glass front, installed in a sunny walled garden in Spain, with outdoor sofas on the lawn.",
+    "credit": "Image: NOOK Prefab",
+    "supplier": "NOOK Prefab (espacio NOOK)",
+    "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+    "assetRecord": "PN-ASSET-NOOK-NOOK-10-INSTALLED-SPAIN",
+    "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+    "linkBack": "https://www.nookprefab.com/",
+    "presentationTier": "A"
+   }
   },
   {
    "id": "rectQX4XpBbD6H3LU",
@@ -61824,7 +61835,75 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": null
    },
-   "priceState": "held"
+   "priceState": "held",
+   "imagery": {
+    "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-oak-garden-room-1600.jpg",
+    "alt": "Visualisation: A NOOK 20 garden room clad in oak-toned timber, with a full-height sliding glass front and a covered porch opening onto a timber deck, set on a lawn among mature trees and flowering borders.",
+    "credit": "Image: NOOK Prefab",
+    "supplier": "NOOK Prefab (espacio NOOK)",
+    "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+    "assetRecord": "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM",
+    "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+    "linkBack": "https://www.nookprefab.com/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-oak-garden-room-1600.jpg",
+     "alt": "Visualisation: A NOOK 20 garden room clad in oak-toned timber, with a full-height sliding glass front and a covered porch opening onto a timber deck, set on a lawn among mature trees and flowering borders.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-black-home-office-1600.jpg",
+     "alt": "Visualisation: A NOOK 20 clad in black timber at the end of a garden, its glass front showing a home office with a desk, shelving and track lighting, beside an olive tree in a planter.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-BLACK-HOME-OFFICE",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-kitchen-bathroom-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: a pale oak-lined room with a sofa and rug, a fitted kitchen under a garden-facing window, a bathroom behind an oak partition, and glass doors to the garden.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-KITCHEN-BATHROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-window-seat-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: an oak-lined room with a cushioned window seat set into the joinery under a garden window, a sofa, a rug and floor cushions.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-WINDOW-SEAT",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-bedroom-bathroom-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: a double bed against a pale wall with artwork, an oak-clad bathroom partition, a sofa and coffee table, and sliding glass doors onto the garden.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-BEDROOM-BATHROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "recP919wrvdMWbonl",
@@ -67135,7 +67214,64 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagery": {
+    "url": "https://www.thepodfactory.ie/wp-content/uploads/2023/05/Showroom-Pod-17-scaled.jpg",
+    "alt": "A single-storey garden pod with cedar cladding, a dark grey render frame and full-height anthracite glazing, beside a paved yard.",
+    "credit": "Image: The Pod Factory",
+    "supplier": "The Pod Factory",
+    "rightsRecord": "IPO-050",
+    "assetRecord": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
+    "permittedPrefix": "https://www.thepodfactory.ie/",
+    "linkBack": "https://www.thepodfactory.ie/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2023/05/Showroom-Pod-17-scaled.jpg",
+     "alt": "A single-storey garden pod with cedar cladding, a dark grey render frame and full-height anthracite glazing, beside a paved yard.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Showroom-Ireland.jpg",
+     "alt": "A cedar-clad garden pod with its folding glass doors open onto a paved yard, showing a desk and chairs inside.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-02-POD17-DOORS-OPEN",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Pod-Factory-Ireland.jpg",
+     "alt": "A garden pod lit at night, its glazed front showing a furnished interior, with downlights under the roof edge.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-03-POD17-NIGHT",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Office-Pod-17-Pod-Factory-Ireland.jpg",
+     "alt": "Inside a garden pod: a grey corner sofa, a striped rug and a small desk with a yellow chair, under white walls.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-04-POD17-INTERIOR",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "recwB65msRX01JISW",
@@ -67307,7 +67443,53 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagery": {
+    "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-22-Ireland.jpg",
+    "alt": "A long cedar-clad garden pod with white render corners and two glazed openings, on a lawn in a suburban back garden.",
+    "credit": "Image: The Pod Factory",
+    "supplier": "The Pod Factory",
+    "rightsRecord": "IPO-050",
+    "assetRecord": "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN",
+    "permittedPrefix": "https://www.thepodfactory.ie/",
+    "linkBack": "https://www.thepodfactory.ie/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-22-Ireland.jpg",
+     "alt": "A long cedar-clad garden pod with white render corners and two glazed openings, on a lawn in a suburban back garden.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Ireland-Pod-22.jpg",
+     "alt": "A cedar and white-render garden pod at the end of a long, planted back garden with a curving path.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-06-POD22-WIDE",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Granny-Flat-Garden-Room-22-Ireland.jpg",
+     "alt": "A cedar-clad pod front with a sliding glass door, a cast-iron bench and potted flowers on gravel.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-07-POD22-GRAVEL",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "rec45XRwQ4qqGCQbv",
@@ -84449,8 +84631,8 @@
     "hardBlockers": [],
     "evidenceSignals": {
      "irishAvailability": "confirmed",
-     "irishAvailabilityBasis": "AVAILABLE IN REPUBLIC OF IRELAND. Irish retailer, Co. Wicklow; Irish-manufactured ModPod range. Nothing inferred. LIMITATION: coverage not published. HOMEOWNER IMPLICATION: confirm delivery and instal",
-     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityBasis": "AVAILABLE IN REPUBLIC OF IRELAND. Sold by an Irish retailer, Outdoor Living, Glen of the Downs, Co. Wicklow. Read from the product's own page on 10 Dec 2026: large items in Co. Dublin, Meath, Kildare ",
+     "irishAvailabilityScope": "Product-Specific",
      "irishAvailabilityClassified": true,
      "noPublishedIrishRoute": false,
      "price": "verified",
@@ -84480,13 +84662,13 @@
    },
    "features": {
     "warranty": {
-     "text": "WARRANTY UNKNOWN. DURATION: none published. A domain-restricted search of outdoorliving.ie located no warranty or guarantee terms for the ModPod pavilion range, the GardenDreams range or the Tarasola range. The only warranty published anywhere on the site is a 20-year warranty on outdoor DECKING BOARDS — a different product line entirely, and it has NOT been carried across to the garden buildings. Nothing inferred. WHY THE DECKING WARRANTY IS RECORDED AND THEN SET ASIDE: it is the kind of adjacent evidence that invites a wrong classification. A supplier warranting its decking for twenty years says nothing about what it warrants on a pavilion. HOMEOWNER IMPLICATION: the ModPod range is delivered with a free hardcore base and full assembly, so the supplier has real skin in the building. Ask what that build is guaranteed for, and for how long, before ordering.",
+     "text": "WARRANTY UNKNOWN. DURATION: none published. A domain-restricted search of outdoorliving.ie located no warranty or guarantee terms for the ModPod pavilion range, the GardenDreams range or the Tarasola range. The only warranty published anywhere on the site is a 20-year warranty on outdoor DECKING BOARDS — a different product line entirely, and it has NOT been carried across to the garden buildings. Nothing inferred. RECHECK 10 Dec 2026: the product's own page now shows '5 Year Warranty' with no terms; not adopted here pending review. This product is not a ModPod and is not delivered with the ModPod base or assembly. HOMEOWNER IMPLICATION: ask Outdoor Living for the written warranty terms, what they cover and for how long, before ordering.",
      "number": null,
      "unit": null,
      "evidenceScope": "Range-Level"
     },
     "installationModel": {
-     "text": "INSTALLATION AVAILABLE (OPTIONAL). Read from the product's own page (Assembly Information) on 19 and 20 Oct 2026: \"Assembly is available for this product on request. Cost for assembly is €1600 within 100km of our Glen of the Downs Showroom and €1.50 per km thereafter. Please note assembly must be arranged with our logistics team ... and can not be ordered online. Ground must be levelled and prepared by customer before assembly. The wood on this structure is untreated and must be treated by customer after assembly.\" The price covers supply and delivery; assembly is an optional paid extra and the customer prepares the ground. Listed by the supplier under Gazebos and Canopies, 18 mm walls. This product is not a ModPod, so the ModPod range terms previously recorded here do not apply to it. Corrected 20 Oct 2026 (founder-approved).",
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). Read from the product's own page (Assembly Information) on 19 and 20 Oct 2026: \"Assembly is available for this product on request. Cost for assembly is €1600 within 100km of our Glen of the Downs Showroom and €1.50 per km thereafter. Please note assembly must be arranged with our logistics team ... and can not be ordered online. Ground must be levelled and prepared by customer before assembly. The wood on this structure is untreated and must be treated by customer after assembly.\" DELIVERY (read from the same product page on 10 Dec 2026): delivery is charged on a per item basis and calculated at checkout; the site-wide header advertises free delivery, but the model's own page states the per-item charge. The listed price is therefore a supply price, with delivery and assembly charged separately. Listed by the supplier under Gazebos and Canopies, 18 mm walls. This product is not a ModPod, so the ModPod range terms previously recorded here do not apply to it. Corrected 20 Oct 2026 (founder-approved); delivery wording corrected 10 Dec 2026 (founder-directed). HOMEOWNER IMPLICATION: the listed price is for supply only; delivery is charged separately at checkout, and assembly is an optional extra at €1,600 within 100 km of the Glen of the Downs showroom plus €1.50 per km beyond, with the ground prepared by you.",
      "number": null,
      "unit": null,
      "evidenceScope": "Product-Specific"
@@ -84516,16 +84698,16 @@
      ]
     },
     "irishAvailability": {
-     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Irish retailer, Co. Wicklow; Irish-manufactured ModPod range. Nothing inferred. HOMEOWNER IMPLICATION: confirm delivery and installation to your county.",
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Sold by an Irish retailer, Outdoor Living, Glen of the Downs, Co. Wicklow. Read from the product's own page on 10 Dec 2026: large items in Co. Dublin, Meath, Kildare and Wicklow are mostly delivered by the retailer's own drivers, and elsewhere in Ireland and Northern Ireland by independent courier, to the door only; delivery is charged per item and calculated at checkout. Manufacturer: Palmako; not part of the ModPod range. Corrected 10 Dec 2026 (founder-directed). HOMEOWNER IMPLICATION: confirm the delivery charge and access to your site before ordering.",
      "number": null,
      "unit": null,
-     "evidenceScope": "Organisation-Wide"
+     "evidenceScope": "Product-Specific"
     },
     "insulationRating": {
-     "text": "YEAR-ROUND INSULATED. ModPod Nova at 17.8 m2, on the published ModPod specification: C24 spruce, 70 mm rock wool to floor and ceiling, fully insulated roof, walls and floor, walls to timber-frame house specification, 5 mm laminated glass. Nothing inferred. Site access limitation: indexed evidence only — Tier B. LIMITATIONS: wall insulation thickness not published; no double or triple glazing stated. NOTE: the supplier's own name for this product is SUN ROOM, which is a seasonal designation, and it sits in tension with the fully-insulated claim. The two are not necessarily contradictory — an insulated building can be marketed as a sun room — but a buyer should establish which the specification actually supports. HOMEOWNER IMPLICATION: confirm both the glazing and the intended use with the supplier before relying on it through an Irish winter.",
+     "text": "YEAR-ROUND USABILITY NOT ESTABLISHED. Read from the product's own page on 10 Dec 2026: 18 mm solid timber walls, untreated wood, large windows; no insulation layer, U-value or glazing specification is published. The page describes the walls as promising 'durability and insulation' and calls the building 'a perfect year-round retreat', which are marketing statements, not a specification. Manufacturer: Palmako. This product is not a ModPod, so the ModPod range specification previously recorded here (70 mm rock wool, insulated roof, walls and floor) does not apply to it. Corrected 10 Dec 2026 (founder-directed). HOMEOWNER IMPLICATION: treat it as a sun room for the milder months unless the supplier confirms insulation and glazing in writing.",
      "number": null,
      "unit": null,
-     "evidenceScope": "Range-Level"
+     "evidenceScope": "Product-Specific"
     }
    },
    "price": 8799,

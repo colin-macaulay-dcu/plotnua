@@ -57,6 +57,33 @@ def candidates(root):
     return sorted(f for f in files if f and jekyll_publishes(f, ex) and os.path.isfile(os.path.join(root, f)))
 
 
+def stranded_partitions(root, files):
+    """Every file a published JSON index names in `partitions[].file` must itself be published.
+
+    The garden-room detail reader resolves partition filenames through garden-room-detail-index-v1.json and never names
+    them in page source. The 27 Nov 2026 root-JSON review verified "no page loads them" by searching for the filenames,
+    found none, and excluded four partitions the page requests -- they returned 404 once plotnua.ie moved to the Worker.
+    This makes the dependency checkable from data rather than from a text search."""
+    published = set(files)
+    out = []
+    for f in files:
+        if not f.endswith(".json") or "/" in f:
+            continue
+        try:
+            with open(os.path.join(root, f), encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (ValueError, OSError):
+            continue
+        parts = d.get("partitions") if isinstance(d, dict) else None
+        if not isinstance(parts, list):
+            continue
+        for p in parts:
+            name = p.get("file") if isinstance(p, dict) else None
+            if isinstance(name, str) and name not in published:
+                out.append(f"{f} -> {name}")
+    return out
+
+
 def build(root, out, mode):
     allow = allowlist(root)
     files = candidates(root)
@@ -70,6 +97,11 @@ def build(root, out, mode):
     if refused:
         sys.exit("REFUSED: not on the publication allowlist (add a reviewed line to worker/plotnua-site/publish-allowlist.txt):\n  "
                  + "\n  ".join(refused[:50]))
+    stranded = stranded_partitions(root, files)
+    if stranded:
+        sys.exit("REFUSED: a published index names a file that would not be published (the page reads its filenames from "
+                 "the index, so a search for the filename finds no caller -- 10 Dec 2026, four garden-room partitions "
+                 "404'd in production this way):\n  " + "\n  ".join(stranded))
     if os.path.exists(out):
         shutil.rmtree(out)
     total = 0
