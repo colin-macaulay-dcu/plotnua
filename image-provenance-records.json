@@ -41944,6 +41944,285 @@
     },
     {
       "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-600.webp",
+      "bytes": 35752,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        579,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "72f7259a32d63c85c7396bb1f3a8f866b54e7130d7305c026161593310a1bdaf",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-1200.webp",
+      "bytes": 122826,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1158,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9c5041fc079473791901e7f7b960e280b50c7927ab475b1028b54bd83a5e435f",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-1-2000.webp",
+      "bytes": 322878,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1929,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eb95069aa17a9a0764f409c50412b470323a8b35ab9a176e2170eaf5c7aa5416",
+      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-2-600.webp",
+      "bytes": 12468,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2d3fb5beaed27cb9d188489be71ce5b83adfd15b7e7a75ffc73316f6bbd03017",
+      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-2-2000.webp",
+      "bytes": 89952,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "990b9a7d4a65e55cc36eefbf3bf087a91493e2b927dd85eb37a5edac8fb4e4f0",
+      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-3-600.webp",
+      "bytes": 38916,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        598
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "88f16794431038717edb12d372603da7b7e54c6dc24620dfce20e4b44c2f21ec",
+      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-3-2000.webp",
+      "bytes": 294058,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1993
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "af5dc8d231fa226b5ba38e9b76b50c1bf14471ddf3d3c8d6c1198430a44cdb5a",
+      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-4-600.webp",
+      "bytes": 16488,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "afef343a85e80ba061074ee071d5ae1be7deedb96e37204ff1bc0685b42c6669",
+      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/tender-remains-4-2000.webp",
+      "bytes": 120640,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6d1b0e12124e9dc11219ac014d1a7aad378026c57ee37738157f498f8ccf6832",
+      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
+      "subject": "artwork",
+      "work_slug": "tender-remains"
+    },
+    {
+      "ai_involvement": "none",
       "artist_slug": "thomas-scerri",
       "asset": "plotart/artists/thomas-scerri/img/portrait-600.webp",
       "bytes": 11266,
@@ -42592,1463 +42871,6 @@
       "source_sha256": "23a31787204af893506bf1b874ac3e1a870600f43d7d4a3982a6c0bd57f107f6",
       "subject": "artwork",
       "work_slug": "skiet"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-1-600.webp",
-      "bytes": 35752,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        579,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "72f7259a32d63c85c7396bb1f3a8f866b54e7130d7305c026161593310a1bdaf",
-      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-1-1200.webp",
-      "bytes": 122826,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1158,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9c5041fc079473791901e7f7b960e280b50c7927ab475b1028b54bd83a5e435f",
-      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-1-2000.webp",
-      "bytes": 322878,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1929,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "eb95069aa17a9a0764f409c50412b470323a8b35ab9a176e2170eaf5c7aa5416",
-      "source_sha256": "edc312ecc63e1884a4e24c8759e86bd277856d8b12e28203cccc5a5252b69fd9",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-2-600.webp",
-      "bytes": 12468,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2d3fb5beaed27cb9d188489be71ce5b83adfd15b7e7a75ffc73316f6bbd03017",
-      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-2-2000.webp",
-      "bytes": 89952,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "990b9a7d4a65e55cc36eefbf3bf087a91493e2b927dd85eb37a5edac8fb4e4f0",
-      "source_sha256": "cc663ab50224f02af664ab39578cf4922b2f5171476957419350e32b420ddc9f",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-3-600.webp",
-      "bytes": 38916,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        598
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "88f16794431038717edb12d372603da7b7e54c6dc24620dfce20e4b44c2f21ec",
-      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-3-2000.webp",
-      "bytes": 294058,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1993
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "af5dc8d231fa226b5ba38e9b76b50c1bf14471ddf3d3c8d6c1198430a44cdb5a",
-      "source_sha256": "367f4dde54548273b04885db46dfe70b481eb63f7313c218ddf33b983f4cf84e",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-4-600.webp",
-      "bytes": 16488,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "afef343a85e80ba061074ee071d5ae1be7deedb96e37204ff1bc0685b42c6669",
-      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/tender-remains-4-2000.webp",
-      "bytes": 120640,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6d1b0e12124e9dc11219ac014d1a7aad378026c57ee37738157f498f8ccf6832",
-      "source_sha256": "3efed54e4ed7df5d4d0e60455a4249efac35a75e32cef0fbb117b21cf06557e7",
-      "subject": "artwork",
-      "work_slug": "tender-remains"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-raspy-puma-1-600.webp",
-      "bytes": 24124,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        580,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1ea297d2463ef6659096aa25a9a7c53f7672854cc40a5052a923fc3a2ff2adee",
-      "source_sha256": "86c37654298b418373ccc2cf38b8a933e17d1020a7bf51ca036b9ece988a3d32",
-      "subject": "artwork",
-      "work_slug": "the-raspy-puma"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-raspy-puma-1-1200.webp",
-      "bytes": 75434,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1161,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "30efdafaaae2972d8d8d5caa534213075d7ffb86dcb371220416ffd1f64bc280",
-      "source_sha256": "86c37654298b418373ccc2cf38b8a933e17d1020a7bf51ca036b9ece988a3d32",
-      "subject": "artwork",
-      "work_slug": "the-raspy-puma"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-raspy-puma-1-2000.webp",
-      "bytes": 191602,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1935,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a6fe8d851d7388db762864769aeae8782c1b16baad489efbd5df9217a82ad96f",
-      "source_sha256": "86c37654298b418373ccc2cf38b8a933e17d1020a7bf51ca036b9ece988a3d32",
-      "subject": "artwork",
-      "work_slug": "the-raspy-puma"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-raspy-puma-2-600.webp",
-      "bytes": 15356,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "62018e6790adfa487c3e40afe0564e0501318527ee383a803525fe233e90c283",
-      "source_sha256": "0629340d5131801cd4f7a634a2e4999d3a3e8917d773eafa1d42527211bb7d14",
-      "subject": "artwork",
-      "work_slug": "the-raspy-puma"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-raspy-puma-2-2000.webp",
-      "bytes": 117792,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1290293942dcebe72bf6428491d19cb5bafe601aafc79558e0be32fe1479e813",
-      "source_sha256": "0629340d5131801cd4f7a634a2e4999d3a3e8917d773eafa1d42527211bb7d14",
-      "subject": "artwork",
-      "work_slug": "the-raspy-puma"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-1-600.webp",
-      "bytes": 39444,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "fb251621e848974b58f538688681793e9002ea20d184abb63395feaacffea638",
-      "source_sha256": "dccc04b5ea486b56ee54b453f602bac248919e0c3600993e8e2a83608f9f14fe",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-1-1200.webp",
-      "bytes": 124010,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        900,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9bc6b9d7e71cba0611d4da4a3539c1d9a348a6a76afc512d70fd15c1605deef9",
-      "source_sha256": "dccc04b5ea486b56ee54b453f602bac248919e0c3600993e8e2a83608f9f14fe",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-1-2000.webp",
-      "bytes": 318162,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4fc7c5797ffda90d0821eac3c26733400bce11e127bbd9117a5e70bb19e11e83",
-      "source_sha256": "dccc04b5ea486b56ee54b453f602bac248919e0c3600993e8e2a83608f9f14fe",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-2-600.webp",
-      "bytes": 21650,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        337,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f0e5a47bb49e35ade9fbb3872a68edee349375f8387d7f84ff249fc2acd7d9f2",
-      "source_sha256": "b88fb20de60c5da4fe439d20ae432120f7826e7c131ee2bf73b49d649d2aa5d5",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-2-2000.webp",
-      "bytes": 149892,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1125,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "79470697dd877f8dc9ccb0545f0d4a82eeba7a55b78788103961ffe64e6f1c84",
-      "source_sha256": "b88fb20de60c5da4fe439d20ae432120f7826e7c131ee2bf73b49d649d2aa5d5",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-3-600.webp",
-      "bytes": 19712,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        337,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "82b55aed2fbaf5a6fb42e7ca21c487bec4eb23231d262d6d684e56a8e1d9906f",
-      "source_sha256": "ef923835beb868ccfdeefc7310995615119c40ab6a66e585c385bc0e85172321",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/3-x-hail-mary-s-3-2000.webp",
-      "bytes": 146752,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1125,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4b4795db16753a5a98d9aaefcad8a8bca0e734eb8c7b6293c7d731d7b75d5f1a",
-      "source_sha256": "ef923835beb868ccfdeefc7310995615119c40ab6a66e585c385bc0e85172321",
-      "subject": "artwork",
-      "work_slug": "3-x-hail-mary-s"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-600.webp",
-      "bytes": 39588,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        478,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "438318cddd34538bce9f1691a15dc04ffc47ef7bbbaaa75eaf84dc992ef07727",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-1200.webp",
-      "bytes": 117580,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        957,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d5ce89dae2dafdf15ae851df90a6974ae57e470e01b09f21e3129a72fdefad2f",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-2000.webp",
-      "bytes": 225714,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1595,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f9673d43ed4588e89d5a8dd2f6b68f1170e4dc28e5641f61065cc16321ae38f6",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-600.webp",
-      "bytes": 27650,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d613de9fed40132081b842875ebc4963d1a90e4d9b551da349add854a013fdd7",
-      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-2000.webp",
-      "bytes": 182002,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "13e97baca2780ee8597887ad71b3001685eaaa4684a39937b8e7934e435ba3c0",
-      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-600.webp",
-      "bytes": 21092,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0d3cc869302c75be19fdf3ee1b2364880161db3b464a63a7077fec107e549652",
-      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-2000.webp",
-      "bytes": 145996,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5a998d635f5815d94e9b445e028739308cf41550c7aa660c6309d8ca22bc4c83",
-      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-600.webp",
-      "bytes": 56228,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "935b9a81e189dfa66ff1885448ff5b98692a2be4c4cca96bd8f549e03af52d93",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-1200.webp",
-      "bytes": 167500,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        900,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "7b779ea67577bf4e7b72e4d6adb14e1cb0296155916d02065ced6e830dbc5a53",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-2000.webp",
-      "bytes": 313268,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "38ae46df7ef1b065450f848f4a0c2180ae6feecfc4f7021bec6efa26dbbd326b",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-2-600.webp",
-      "bytes": 104776,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "31bb755aedb86b000213b527eef3970cd18bc648443f69bd7b4b203f49492c09",
-      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-2-2000.webp",
-      "bytes": 937830,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "60cc4a38f69d3e08063cf5b80bcb8785e69d48cf1dc3e09520f2ba4961f4d9b8",
-      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-600.webp",
-      "bytes": 68616,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        591,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d7acc413a5fe9a28a2398751a4277cdd0465e4761e041e40e64fb15fd8a1fc14",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-1200.webp",
-      "bytes": 213278,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1182,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "90bfd2f6e6215d249d1c1eb1a7462a4b4feccf3e9650e2a382a8866e04a8ca4c",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-2000.webp",
-      "bytes": 480112,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1970,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "898f53588d1a481a4bfc68b49fb2815e7a29df0e2b02b6d55068bfb42eb439ff",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-600.webp",
-      "bytes": 28264,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "712cb5bcd8f117e80d135579388924d33100d93ae3d7c68421732efadb663a15",
-      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-2000.webp",
-      "bytes": 188662,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f73484fd29fc265eea6e7e67326e2c36cb0c1639838a06d389dd15f71b235e33",
-      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-600.webp",
-      "bytes": 28024,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1e72f60b4e23b45692dfdcea94f6f0744238dc9b99fb3b1ffd4a23676d397715",
-      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-2000.webp",
-      "bytes": 230424,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d904351e060bb2681c2d905f1be3219817e382888d50169c9ccafd2d47888b9c",
-      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-1-600.webp",
-      "bytes": 23302,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        520,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d7ae5d8e8dad0a453cd19740df6a918f0de2aea1e7b90be55fa3204bac52d44e",
-      "source_sha256": "e96e2186b05e79218ecddcfa9806afc120d88db7ad42d796d1028c9f4ea3fe6e",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-1-1200.webp",
-      "bytes": 81272,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1041,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e25f85163289d888140b17f7e49a952bd0cf5922f8feefbc5a9c50e0fae84076",
-      "source_sha256": "e96e2186b05e79218ecddcfa9806afc120d88db7ad42d796d1028c9f4ea3fe6e",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-1-2000.webp",
-      "bytes": 221450,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1734,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "8b4fec9dcaeb79ef2663a4cfb3e31ef2ab985a1e77aa46328b361e0f2d7f5e7d",
-      "source_sha256": "e96e2186b05e79218ecddcfa9806afc120d88db7ad42d796d1028c9f4ea3fe6e",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-2-600.webp",
-      "bytes": 30170,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2c096562c4825c43c462b0971e832e894ad2adcd6aac7fedf884302cc40b2223",
-      "source_sha256": "2e48d1a3ddb01bf80fc86bf51375df57c89cad3406ffdda18a46246810c0005e",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-2-2000.webp",
-      "bytes": 266240,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "fb8c01f2c568b1704bdcd20a05121d509e18a86ff8efc95032157a820ba476f1",
-      "source_sha256": "2e48d1a3ddb01bf80fc86bf51375df57c89cad3406ffdda18a46246810c0005e",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-3-600.webp",
-      "bytes": 29242,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d105fb1fd2aca577a5b4478369283e00b2ddd69b267e60fb165fad71bbcf5782",
-      "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
-      "subject": "artwork",
-      "work_slug": "fable"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/fable-3-2000.webp",
-      "bytes": 232618,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "73608657a01ae5aa75ebc704cbbc114677b8bafbb5489672687aef8d8a31910e",
-      "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
-      "subject": "artwork",
-      "work_slug": "fable"
     }
   ],
   "legacy_undeclared": [
