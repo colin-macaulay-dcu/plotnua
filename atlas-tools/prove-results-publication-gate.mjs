@@ -32,7 +32,7 @@ function slice(startNeedle, endNeedle, label) {
 const rights = slice('  function pnAuthorisedImage(product){',
                      '  function normalizePoolProduct(raw){', 'rights block');
 const gate   = slice('  function pnResultPublishable(product){',
-                     '  function rankGardenRoomCandidates(decisionProfile){', 'gate');
+                     '  function rankGardenRoomCandidates(decisionProfile, pnOpts){', 'gate');
 /* Everything scoreCandidate needs, in one contiguous region. */
 const engine = slice('  const AS_BUDGET_BANDS = {',
                      '  function rankCandidates(decisionProfile){', 'engine block');
@@ -261,8 +261,22 @@ console.log('-'.repeat(78));
   const has = (n) => src.split(n).length - 1;
   check('the publishable pool is derived from the gate, exactly once',
         has('const publishableCandidates = allCandidates.filter(pnResultPublishable);') === 1);
-  check('the scored pool is the PUBLISHABLE pool, exactly once',
-        has('const pool = publishableCandidates.slice();') === 1);
+  /* 10 DEC 2026 — ONE OPT-IN, AND ONLY THE PREVIEW HOLDS IT. The founder
+     asked the review-only shortlist preview (?preview=shortlist) to score
+     every eligible product, cleared imagery or not. The default pool is
+     still the PUBLISHABLE pool for every caller that passes no options --
+     the behavioural tests above call it exactly that way -- and the opt-in
+     may appear once in the page, inside the preview block, nowhere else. */
+  check('the scored pool is the PUBLISHABLE pool unless the preview opts in, exactly once',
+        has('const pool = (pnOpts && pnOpts.includeUncleared === true ? allCandidates : publishableCandidates).slice();') === 1);
+  check('the opt-in is used exactly once in the page',
+        has('includeUncleared: true') === 1);
+  {
+    const at = src.indexOf('includeUncleared: true');
+    const block = src.indexOf('const PN_SHORTLIST_PREVIEW = ');
+    check('that one use sits inside the review-only shortlist preview',
+          block > 0 && at > block && at < src.indexOf('LOCAL DEVELOPMENT REVIEW MODE — START (RESULTS R1.2)', block));
+  }
   check('the old ungated pool line is GONE',
         has('const pool = allCandidates.slice();') === 0);
   check('scoring still reads that pool',
