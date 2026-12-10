@@ -21,9 +21,12 @@ maker-explorer.css
 maker-explorer.js
 provider-explorer.js
 # Public data files read by the site's own pages (each reviewed 27 Nov 2026). Excluded after review (also in _config.yml):
-# image-provenance-records, image-adaptation-licences, wellness-universe-v1 and the four unrequested garden-room-detail
-# partitions (alternatives, bestfor, strengths, typicalhomeowner), and (founder decision 27 Nov 2026) parking-platform-evidence
-# and supplier-export-evidence.
+# image-provenance-records, image-adaptation-licences, wellness-universe-v1, and (founder decision 27 Nov 2026)
+# parking-platform-evidence and supplier-export-evidence.
+# 10 Dec 2026 — the four garden-room-detail partitions (alternatives, bestfor, strengths, typicalhomeowner) are RESTORED.
+# The 27 Nov review excluded them as "never loaded by a public page", but your-plot.html requests all four (ISSUE 006,
+# PN_DETAIL_LAUNCH) through garden-room-detail-index-v1.json, so a filename search found no caller and production
+# returned 404. plotnua_site_build.py now refuses any published index that names an unpublished partition.
 additional-home-universe-v1.json
 atlas-match-pool.json
 atlas-recognition-pool.json
@@ -32,6 +35,10 @@ borrowed-garden-provider-universe-v1.json
 disc026-evidence.json
 driveway-evidence.json
 garden-room-detail-index-v1.json
+garden-room-detail-alternatives-v1.json
+garden-room-detail-bestfor-v1.json
+garden-room-detail-strengths-v1.json
+garden-room-detail-typicalhomeowner-v1.json
 garden-room-detail-evidence-v1.json
 garden-room-detail-considerations-v1.json
 garden-room-detail-planningconsiderations-v1.json
