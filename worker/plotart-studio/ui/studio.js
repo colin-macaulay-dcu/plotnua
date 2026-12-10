@@ -56,7 +56,7 @@
   function focusFix(fix, img) {
     const sel = { photo_alt: `#alt-${img}`, photographer: `[name="photographer-${img}"]`, photo_credit: `#cr-${img}`, photo_blocked: '#mdrop input',
       main_photo: '#mdrop input', title: '#f-title', medium: '#f-medium', size: '#f-h_cm', ai: '[name=ai_involvement]', ai_note: '#f-ai_note',
-      display_name: '#f-display_name', bio: '#f-bio', statement: '#f-bio', portrait_alt: '#f-palt', add: '[data-act=add]' }[fix];
+      display_name: '#f-display_name', bio: '#f-bio', statement: '#f-bio', portrait_alt: '#f-palt', location: '#loc-country', add: '[data-act=add]' }[fix];
     const el = sel && app.querySelector(sel);
     if (!el) return;
     const d = el.closest('details'); if (d) d.open = true;
@@ -99,6 +99,10 @@
         <a class="st-btn" href="/preview/" target="_blank" rel="noopener">Preview with saved changes</a>
         ${notSubmitted(s) ? `<a class="st-btn st-btn--solid" href="#/submit">${s.state === 'in_review' ? 'Submit again' : 'Review and submit'} (${notSubmitted(s)})</a>` : ''}
       </div></section>
+
+      <section class="st-card"><h3>Help people discover local artists</h3>
+        <p class="st-muted" style="margin:0">Add or check where you’re based. Your county can help collectors find artists near them and helps PlotArt create county features for local audiences and media. You choose whether it is shown publicly; PlotArt never shows your address.</p>
+        <div class="st-actions"><a class="st-btn" href="#/profile?fix=location">Add or check your county</a></div></section>
 
       <section class="st-card"><h3>Your works</h3>
         <p class="st-muted" style="margin:0">${n ? `${n} ${n === 1 ? 'work' : 'works'} in your gallery` : 'No works yet'}. Start with one artwork and add more whenever you wish${a.founding ? ': as a Founding Artist you have space for at least 10 at a time' : ''}.</p>
@@ -461,6 +465,7 @@
       $('#del-withdraw', dc)?.addEventListener('click', () => { if (!dState().choice) { $('#del-msg', dc).textContent = 'Choose your delivery answer first, then withdraw.'; return; } save({ show_delivery: false }); });
     };
     paintLoc(L0); paintDel(S0);
+    if (new URLSearchParams((location.hash.split('?')[1] || '')).get('fix') === 'location') requestAnimationFrame(() => focusFix('location'));
   }
   function f(name, label, val, o = {}) {
     const id = 'f-' + name;

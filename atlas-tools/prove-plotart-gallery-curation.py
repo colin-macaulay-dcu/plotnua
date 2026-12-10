@@ -31,8 +31,8 @@ vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<
 check("B2 each artwork carries one clear price or display status; no dimensions, retired headings or second heading",
       doc0.count('class="pa-fa-price"') == len(shown) and not re.search(r"\bcm\b", vis, re.I)
       and "Artists in Focus" not in vis and "Explore More Artists" not in vis and "Explore the Gallery" not in vis and 'id="vgColH"' not in doc0)
-cards = re.findall(r'<li class="pa-fa-item[^"]*" data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)">(.*?)</li>', doc0, re.S)
-opens = re.findall(r'<li class="pa-op-item" data-pa-opening="([a-z0-9-]+):([a-z0-9]+)">(.*?)</li>', doc0, re.S)
+cards = re.findall(r'<li class="pa-fa-item[^"]*" data-pa-curated="([a-z0-9-]+):([a-z0-9]+|auto)"[^>]*>(.*?)</li>', doc0, re.S)
+opens = re.findall(r'<li class="pa-op-item" data-pa-opening="([a-z0-9-]+):([a-z0-9]+)"[^>]*>(.*?)</li>', doc0, re.S)
 def complete(slug, body):
     a = by[slug]["artist"]
     choice = F.choices_in(doc0).get(slug)
@@ -49,6 +49,14 @@ check("B4 process introductions are concise, complete sentences (12-24 words for
       [(s, len(t.split()), t) for s, t in zip(SL, intros) if not t or not 8 <= len(t.split()) <= 24])
 check("B5 every published artist has an explicit process line grounded in the approved artist material",
       all(s in F.PROCESS_INTRO for s in SL), [s for s in SL if s not in F.PROCESS_INTRO])
+county_tags = re.findall(r'<li class="pa-(?:op|fa)-item[^"]*"[^>]*data-pa-(?:opening|curated)="([a-z0-9-]+):[^"]+"([^>]*)>', doc0)
+county_options = re.findall(r'<option value="([^"]+)">Co\. [^<]+</option>', doc0)
+check("B5a the artist directory offers only consented public counties and each artist carries their own county or stays unclassified",
+      len(county_tags) == len(shown)
+      and all((re.search(r'data-county="([^"]+)"', attrs).group(1) if 'data-county="' in attrs else "") ==
+              F.E((by[slug]["artist"].get("county") or "").strip()) for slug, attrs in county_tags)
+      and county_options == sorted({(by[s]["artist"].get("county") or "").strip() for s in shown} - {""}, key=str.casefold)
+      and doc0.count("data-pa-county-filter") == 1 and doc0.count("plotart-county.css") == 1 and doc0.count("plotart-county.js") == 1)
 
 # ---- the rules, on copies of the real packages
 def arr(op, rest, held=()):
@@ -71,7 +79,7 @@ rest0c = [(s, ch[1] if s == ch[0] else w) for s, w in rest0]
 pk2 = copy.deepcopy(PK); b2 = {p["artist"]["slug"]: p for p in pk2}
 next(w for w in b2[ch[0]]["works"] if w["id"] == ch[1])["availability"] = "sold"
 d2 = F.update(doc0, arr(o3, rest0c), pk2)
-m = re.search(r'data-pa-curated="%s:%s">(.*?)</li>' % (ch[0], ch[1]), d2, re.S)
+m = re.search(r'data-pa-curated="%s:%s"[^>]*>(.*?)</li>' % (ch[0], ch[1]), d2, re.S)
 first = next(w for w in b2[ch[0]]["works"] if F._eligible(b2[ch[0]], w))
 check("B7 a chosen work sold in place 4+: the artist keeps their place, showing their first available work instead; the choice stays on record",
       m and ("/%s.html" % first["slug"]) in m.group(1) and [x["artist"] for x in F.arrangement_in(d2)["rest"]] == [s for s, _ in rest0] + [s for s in F.shown_artists(doc0) if s not in {x for x, _ in o3} | {x for x, _ in rest0}], ch)
@@ -80,7 +88,7 @@ lone = rest0[-1][0]
 for w in b3[lone]["works"]:
     w["availability"] = "sold"
 d3 = F.update(doc0, arr(o3, rest0), pk3)
-m3 = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3, re.S)
+m3 = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+"[^>]*>(.*?)</li>' % lone, d3, re.S)
 # founder, 1 Dec 2026: an artist with no available work is represented by their first display-only work (sold / not for sale)
 shown_sold = next(w for w in b3[lone]["works"] if F._display(b3[lone], w))
 check("B8 no available work left (all sold): the artist keeps their place, represented by their first display-only work, clearly marked Sold",
@@ -90,7 +98,7 @@ pk3r = copy.deepcopy(PK); b3r = {p["artist"]["slug"]: p for p in pk3r}
 for w in b3r[lone]["works"]:
     w["availability"] = "reserved"
 d3r = F.update(doc0, arr(o3, rest0), pk3r)
-m3r = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+">(.*?)</li>' % lone, d3r, re.S)
+m3r = re.search(r'<li class="pa-fa-item( is-textonly)?" data-pa-curated="%s:[a-z0-9]+"[^>]*>(.*?)</li>' % lone, d3r, re.S)
 check("B8b nothing available or display-only (all reserved): introduced by name only, without an artwork image (never an empty or broken one), and keeps their place",
       m3r and m3r.group(1) and "<img" not in m3r.group(2) and "View Gallery" in m3r.group(2) and F.consistent(d3r, pk3r))
 # ---- deliberate founder curation (1 Dec 2026, 22:37): a display-only work chosen ON PURPOSE stands in any place
@@ -101,13 +109,13 @@ def arrd(op, rest, chosen):
             it["display"] = True
     return a_
 dd = F.update(doc0, arrd(o3, rest0, {(s1, w1)}), pk)      # pk: s1's opening work w1 is sold
-mo = re.search(r'<li class="pa-op-item" data-pa-opening="%s:%s">(.*?)</li>' % (s1, w1), dd, re.S)
+mo = re.search(r'<li class="pa-op-item" data-pa-opening="%s:%s"[^>]*>(.*?)</li>' % (s1, w1), dd, re.S)
 rb = F.arrangement_in(dd)
 check("B8c a sold work the founder deliberately chose for the opening row is shown there with Sold status, recorded as her display choice, and the page is consistent",
       mo and '<strong class="pa-fa-price">Sold</strong>' in mo.group(1) and [x["artist"] for x in rb["opening"]] == [s for s, _ in o3]
       and {"artist": s1, "work": w1, "display": True} in rb["opening"] and "<!-- pa-display:%s:%s -->" % (s1, w1) in dd and F.consistent(dd, pk))
 dd2 = F.update(doc0, arrd(o3, rest0c, {ch}), pk2)          # pk2: ch's chosen work is sold, and ch has other available work
-m_ = re.search(r'data-pa-curated="%s:%s">(.*?)</li>' % ch, dd2, re.S)
+m_ = re.search(r'data-pa-curated="%s:%s"[^>]*>(.*?)</li>' % ch, dd2, re.S)
 sold_w = next(w for w in b2[ch[0]]["works"] if w["id"] == ch[1])
 check("B8d places 4+: a sold work deliberately chosen is shown even though the artist has available work; without that choice the same sold work falls back to their first available work",
       m_ and ("/%s.html" % sold_w["slug"]) in m_.group(1) and '<strong class="pa-fa-price">Sold</strong>' in m_.group(1) and F.consistent(dd2, pk2)
@@ -242,7 +250,7 @@ try:
     out0 = launch(lambda d: d)
     check("B17 the launch guard passes the unified page", "PLOTART LAUNCH · OK" in out0, out0[-400:])
     o_dup = launch(lambda d: d.replace('data-pa-curated="%s:' % rest0[1][0], 'data-pa-curated="%s:' % rest0[0][0], 1))
-    o_miss = launch(lambda d: re.sub(r'\n    <li class="pa-fa-item[^"]*" data-pa-curated="%s:[^"]*">.*?</li>' % rest0[2][0], "", d, count=1, flags=re.S))
+    o_miss = launch(lambda d: re.sub(r'\n    <li class="pa-fa-item[^"]*" data-pa-curated="%s:[^"]*"[^>]*>.*?</li>' % rest0[2][0], "", d, count=1, flags=re.S))
     o_price = launch(lambda d: d.replace('<p class="pa-fa-practice">', '<p class="pa-fa-practice">€950 · ', 1))
     check("B18 the launch guard refuses an artist shown twice, an artist left out, and a price placed outside its price label",
           all("L20 gallery/index.html" in o for o in (o_dup, o_miss, o_price)), (o_dup[-200:], o_miss[-200:], o_price[-200:]))
