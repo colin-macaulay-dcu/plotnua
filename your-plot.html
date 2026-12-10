@@ -40361,7 +40361,26 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     showScreen(els.matchResultsScreen);
     return pool.map(p => p.id);
   }
+  /* PRODUCT DETAIL WITHOUT A STAND-IN (preview only). The frozen detail page
+     paints PlotNua's mark when a product has no cleared image, or when a
+     cleared image fails or is a hotlink placeholder -- and its credit stays.
+     In the preview the whole image area (image and credit) is hidden while
+     #pdImage shows the fallback, and returns as soon as a real cleared image
+     is painted for the next product. */
+  function pnSlWatchDetailImage(){
+    const img = document.getElementById('pdImage');
+    const wrap = img && img.closest('.pd-image-wrap');
+    if (!img || !wrap) return;
+    const sync = () => {
+      const fb = img.classList.contains('pn-image-fallback') || img.dataset.pnFallback === '1' || !img.getAttribute('src');
+      wrap.hidden = fb; wrap.style.display = fb ? 'none' : '';
+    };
+    new MutationObserver(sync).observe(img, { attributes: true, attributeFilter: ['class', 'src', 'data-pn-fallback'] });
+    img.addEventListener('load', sync); img.addEventListener('error', () => setTimeout(sync, 0));
+    sync();
+  }
   if (PN_SHORTLIST_PREVIEW) {
+    pnSlWatchDetailImage();
     if (urlParams.get('review') === 'imagery') window.__PN_SL_IMAGERY_REVIEW__ = () => pnSlImageryReview();
     /* Review aid, preview only: what the last shortlist was built from. */
     window.__PN_SL_LAST__ = () => pnSlLast && { dp: decisionProfile && decisionProfile.searchConstraints,
