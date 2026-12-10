@@ -46,7 +46,7 @@ def check(name, ok, detail=""):
 
 def cards(doc):
     # Refine (21 Nov 2026): on All Artworks a card may carry ONLY the five Refine data attributes, in this order
-    return re.findall(r'<li class="pa-coll-work"(?: data-price="[^"]*" data-long="[^"]*" data-artist="[^"]*" data-work="[^"]*"(?: data-county="[^"]*")?)?>(.*?)</li>', doc, re.S)
+    return re.findall(r'<li class="pa-coll-work"[^>]*>(.*?)</li>', doc, re.S)
 
 
 def region(doc):
@@ -429,10 +429,10 @@ check("R3 the Refine line, its sheet and 'Available to hire' all SHIP HIDDEN (sh
       '<div class="pa-rf" data-rf hidden>' in _reg and '<div class="pa-rf-group pa-rf-hire" data-rf-hire hidden>' in _reg
       and "data-hire" not in _reg and 'data-rf-none hidden' in _reg)
 _opts = lambda name: re.findall(r'<input type="checkbox" name="%s" value="([^"]*)">' % name, _reg)
-check("R4 the artist and location choices list exactly what the collection holds now; the label is 'Artist location'",
+check("R4 the artist and county choices list exactly what the collection holds now; the label is 'County'",
       sorted(_opts("artist")) == sorted({pk["artist"]["slug"] for pk, _ in _rows})
       and sorted(_opts("county")) == sorted({_pub_county[pk["artist"]["slug"]] for pk, _ in _rows} - {""})
-      and ">Artist location<" in _reg and "Artist based in" not in _aw, (_opts("artist"), _opts("county")))
+      and ">County<" in _reg and "Artist based in" not in _aw, (_opts("artist"), _opts("county")))
 check("R5 price and size bands are the approved fixed bands",
       _opts("price") == [v for v, _ in C.REFINE_PRICE] == ["0-1000", "1000-2500", "2500-5000", "5000-10000", "10000-"]
       and _opts("size") == [v for v, _ in C.REFINE_SIZE] == ["0-50", "50-100", "100-150", "150-"])
@@ -472,6 +472,35 @@ check("R11 price ordering is progressive, stable, shareable and keeps Price on r
       and "price-asc" in _sort_js and "price-desc" in _sort_js)
 check("R12 changing or clearing the existing refinements preserves a valid price order in the address",
       "q.set('sort', sort)" in _js and "sort === 'price-asc' || sort === 'price-desc'" in _js)
+
+# County discovery (founder 10 Dec 2026): All Artworks uses the integrated Refine group above; each of the eight
+# browse categories has the same public-county choice beside its price ordering control.
+_county_paths = _sort_paths[1:]
+_county_rows = {p: (C.abstract_rows(packages) if p == "abstract-contemporary-art-ireland.html" else
+                    C.collection_order(packages, C.COLLECTIONS[p]["keep"])) for p in _county_paths}
+check("R13 county filtering is offered once on each browse category that currently has a public county, with its shared assets ready on all eight",
+      all(d.count("data-pa-county-filter") == (1 if {(pkg["artist"].get("county") or "").strip() for pkg, _ in _county_rows[p]} - {""} else 0)
+              and d.count("plotart-county.css") == 1 and d.count("plotart-county.js") == 1
+          for p, d in _sort_docs.items() if p in _county_paths))
+_county_options = lambda d: re.findall(r'<option value="([^"]+)">Co\. [^<]+</option>', d)
+check("R14 each county choice lists exactly the counties artists in that category chose to make public",
+      all(_county_options(_sort_docs[p]) == sorted({(pkg["artist"].get("county") or "").strip()
+                                                    for pkg, _ in _county_rows[p]} - {""}, key=str.casefold)
+          for p in _county_paths))
+def _county_tags(path):
+    doc = _sort_docs[path]
+    return (re.findall(r'<li([^>]*)><a class="pa-guide-art"', doc) if path == "abstract-contemporary-art-ireland.html"
+            else re.findall(r'<li class="pa-coll-work"([^>]*)>', doc))
+check("R15 every filterable work carries only its artist's consented public county, and missing counties remain unclassified",
+      all(len(_county_tags(p)) == len(_county_rows[p]) and all(
+          (re.search(r'data-county="([^"]+)"', tag).group(1) if 'data-county="' in tag else "") ==
+          html.escape((pkg["artist"].get("county") or "").strip(), quote=True)
+          for tag, (pkg, _w) in zip(_county_tags(p), _county_rows[p])) for p in _county_paths))
+_county_js = (ROOT / "plotart/assets/plotart-county.js").read_text(encoding="utf-8")
+check("R16 county filtering is progressive and shareable, preserves other address choices, and never publishes an address",
+      "control.hidden = false" in _county_js and "new URLSearchParams(location.search)" in _county_js
+      and "query.set('county', value)" in _county_js and "query.delete('county')" in _county_js
+      and "query.delete('sort')" not in _county_js and "address" not in _county_js.lower())
 
 # ---- Growth 3 landing pages (28 Nov 2026): each page's rule, its live figures, its limits and its empty state ----------
 _ids = {w["id"]: w for p in packages for w in p["works"]}

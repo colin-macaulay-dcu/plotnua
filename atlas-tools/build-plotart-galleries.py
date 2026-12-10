@@ -132,7 +132,7 @@ def title_block(key, hid):
 # (Spaces and Being, in preparation) is a quiet text panel: no placeholder artwork, no date, nothing saying it is open.
 # Once every gallery has an opening, the three panels are equal (is-equal). While exactly two are open, a separate
 # has-two-open layout keeps both Studio-selected works balanced and the remaining preparation panel compact.
-_OPENING = re.compile(r'<li class="pa-op-item" data-pa-opening="[^"]*"><figure class="pa-op-fig"><a class="pa-op-art" href="([^"]+)"[^>]*>'
+_OPENING = re.compile(r'<li class="pa-op-item" data-pa-opening="[^"]*"[^>]*><figure class="pa-op-fig"><a class="pa-op-art" href="([^"]+)"[^>]*>'
                       r'<img src="([^"]+)"[^>]*?width="(\d+)" height="(\d+)" alt="([^"]*)"[^>]*></a><figcaption[^>]*>.*?<i>(.*?)</i>.*?'
                       r'<h[23] class="pa-fa-name">(.*?)</h[23]>', re.S)
 
@@ -230,7 +230,8 @@ def open_page(key, root):
             '</div></section>\n\n%s\n\n<section class="pa-vg2-collection pa-vgc" aria-label="The gallery"><div class="pa-wrap">\n  %s\n</div></section>\n'
             ) % (title_block(key, "ghH"), key, feat, vg)
     _p, doc = S.artist_page(path, g["search_title"], g["search_description"], body, current=key, fine=OPEN_FINE,
-                            styles=("../assets/plotart-galleries.css", "../assets/plotart-featured.css"))
+                            styles=("../assets/plotart-galleries.css", "../assets/plotart-featured.css", "../assets/plotart-county.css"))
+    doc = doc.replace('</body>', '<script src="../assets/plotart-county.js" defer></script>\n</body>')
     return path, doc
 
 

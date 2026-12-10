@@ -33,6 +33,8 @@ REFINE_CSS = "assets/plotart-refine.css"
 REFINE_JS = "assets/plotart-refine.js"
 SORT_CSS = "assets/plotart-sort.css"
 SORT_JS = "assets/plotart-sort.js"
+COUNTY_CSS = "assets/plotart-county.css"
+COUNTY_JS = "assets/plotart-county.js"
 
 CSS = '''/* PlotArt artwork collection (plotart/artworks/, 13 Nov 2026): a gallery wall, not a catalogue.
    Every work hangs uncropped on a shared line; the label sits beneath it. The art carries the colour. */
@@ -462,16 +464,20 @@ def render(packages, path=PATH):
     head = relink(head) + '<link rel="stylesheet" href="../' + CSS_PATH + '">\n'
     refine = C.COLLECTIONS[path].get("refine") is True
     price_sort = C.COLLECTIONS[path].get("price_sort") is True
+    county_filter = C.COLLECTIONS[path].get("county_filter") is True
     if refine:
         head += '<link rel="stylesheet" href="../' + REFINE_CSS + '">\n'
     if price_sort:
         head += '<link rel="stylesheet" href="../' + SORT_CSS + '">\n'
+    if county_filter:
+        head += '<link rel="stylesheet" href="../' + COUNTY_CSS + '">\n'
     body = body_copy.replace("SPACES_NOTE", spaces_note()).replace("BEING_NOTE", being_note()).replace("COLLECTION", C.BEGIN + "\n" + C.content(path, packages) + "\n" + C.END)
     return ('<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>' + head + '</head>\n<body class="pa">\n'
             '<a class="pa-skip" href="#main">Skip to content</a>\n' + relink(header) + '\n<main id="main" class="pa-coll">' + body + '</main>\n'
             + relink(footer) + '\n<script src="../assets/plotart.js" defer></script>\n'
             + ('<script src="../' + REFINE_JS + '" defer></script>\n' if refine else '')
             + ('<script src="../' + SORT_JS + '" defer></script>\n' if price_sort else '')
+            + ('<script src="../' + COUNTY_JS + '" defer></script>\n' if county_filter else '')
             + '<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n')
 
 

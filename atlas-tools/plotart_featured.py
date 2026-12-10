@@ -249,14 +249,20 @@ def _img(im, gallery, sizes, lazy=True):
         ' loading="lazy"' if lazy else "")
 
 
+def _county_attr(pkg):
+    """The public county only; Studio exports it solely when the artist chose to show their location."""
+    county = (pkg["artist"].get("county") or "").strip()
+    return ' data-county="%s"' % E(county) if county else ""
+
+
 def _opening_item(pkg, w, im, base):
     slug = pkg["artist"]["slug"]
     gallery = "%sartists/%s/" % (base, slug)
     page = "%s%s.html" % (gallery, w["slug"])
-    return ('\n    <li class="pa-op-item" data-pa-opening="%s:%s"><figure class="pa-op-fig">'
+    return ('\n    <li class="pa-op-item" data-pa-opening="%s:%s" data-pa-artist-county%s><figure class="pa-op-fig">'
             '<a class="pa-op-art" href="%s" data-pa-track="gallery_opening_artwork" tabindex="-1" aria-hidden="true">%s</a>'
             '<figcaption class="pa-fa-credit pa-op-credit">%s</figcaption></figure>%s</li>') % (
-        slug, w["id"], E(page), _img(im, gallery, "(max-width:639px) 78vw, 31vw", lazy=False), _credit(w, im, page),
+        slug, w["id"], _county_attr(pkg), E(page), _img(im, gallery, "(max-width:639px) 78vw, 31vw", lazy=False), _credit(w, im, page),
         _text(pkg, gallery, " pa-op-text"))
 
 
@@ -270,8 +276,8 @@ def _card(pkg, w, im, base, choice):
         fig = ('<figure class="pa-fa-fig"><a class="pa-fa-art" href="%s" data-pa-track="gallery_card_artwork">%s</a>'
                '<figcaption class="pa-fa-credit">%s</figcaption></figure>') % (
             E(gallery), _img(im, gallery, "(max-width:639px) 92vw, (max-width:1099px) 46vw, 31vw"), _credit(w, im, page))
-    return '\n    <li class="pa-fa-item%s" data-pa-curated="%s:%s">%s%s</li>' % (
-        "" if fig else " is-textonly", slug, choice or "auto", fig, _text(pkg, gallery))
+    return '\n    <li class="pa-fa-item%s" data-pa-curated="%s:%s" data-pa-artist-county%s>%s%s</li>' % (
+        "" if fig else " is-textonly", slug, choice or "auto", _county_attr(pkg), fig, _text(pkg, gallery))
 
 
 def resolve(arr, packages):
@@ -303,21 +309,28 @@ def opening(arr, packages, base=BASE):
     # on phones and tablets the row scrolls sideways; as a focusable region keyboard users can move it with the arrow keys
     row = '\n  <ol class="pa-op-row n-%d" aria-label="Selected artists" tabindex="0">%s\n  </ol>' % (
         len(items), "".join(_opening_item(p, w, im, base) for p, w, im in items))
-    return '<section class="pa-op" aria-label="Selected artists"><div class="pa-wrap">%s\n</div></section>' % row
+    return '<section class="pa-op" aria-label="Selected artists" data-pa-county-auto-hide><div class="pa-wrap">%s\n</div></section>' % row
 
 
 def collection(arr, packages, base=BASE):
     """Everything between VG_BEGIN and VG_END: the held list, the gallery's artist cards in the founder's order, then
     the Artists A-Z list (every published artist)."""
     a = check_arrangement(arr)
-    rest = resolve(a, packages)[1]
+    first, rest = resolve(a, packages)
     cards = "".join(_card(p, w, im, base, c) for p, w, im, c in rest)
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
+    shown = [p for p, _w, _im in first] + [p for p, _w, _im, _c in rest]
+    counties = sorted({(p["artist"].get("county") or "").strip() for p in shown} - {""}, key=str.casefold)
+    opts = "".join('<option value="%s">Co. %s</option>' % (E(c), E(c)) for c in counties)
+    county = ('\n  <div class="pa-county" data-pa-county-filter data-pa-county-items="[data-pa-artist-county]" '
+              'data-pa-county-noun="artist" hidden><label for="pa-artist-county">County</label>'
+              '<select id="pa-artist-county"><option value="">All counties</option>%s</select>'
+              '<span class="pa-county-status" data-pa-county-status aria-live="polite"></span></div>' % opts) if counties else ""
     pkgs = [p for p in packages if p.get("publication", {}).get("state") == "approved"]
     # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
     nm = ("\n  <!-- pa-members:%s -->\n  <!-- pa-outside:%s -->" % (",".join(a["members"]), ",".join(a["outside"]))) if a["members"] is not None else ""
     dm = ("\n  <!-- pa-display:%s -->" % ",".join("%s:%s" % p for p in a["display"])) if a.get("display") else ""
-    return "%s\n  <!-- pa-held:%s -->%s%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, dm, ol, P.VG_END)
+    return "%s\n  <!-- pa-held:%s -->%s%s%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, dm, county, ol, P.VG_END)
 
 
 def region(doc):
