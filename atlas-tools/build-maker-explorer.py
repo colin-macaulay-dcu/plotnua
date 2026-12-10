@@ -160,7 +160,7 @@ def _gr(U):
         if r.get("noPublishedIrishRoute"): return "r"
         return "u"
     eligible = [(r["organisation"], r["id"], r["productName"], r.get("productType") or "", st(r),
-                 {"kinds": [], "price": garden_price_label(r), "nav": universe_nav(r),
+                 {"kinds": [], "price": garden_stock_line(r, garden_price_label(r)), "nav": universe_nav(r),
                   "fu": r.get("priceFreshUntil") if (price_current(r) and not (r.get("priceEvidence") or {}).get("presentationHold")) else None,
                   "region": ((r.get("priceEvidence") or {}).get("presentationHold") or {}).get("region")}) for r in rows]
     # "confirmed" is cross-checked against the qualification signal each
@@ -697,6 +697,16 @@ def page_price_view(r):
     fig = (_page_money(fr, cur) + "\u00a0\u2013\u00a0" + _page_money(to, cur)) if kind == "range" else _page_money(amount, cur)
     disp = {"from": "From ", "estimated": "Estimated ", "quoted": "Quoted "}.get(kind, "") + fig
     return kind, disp, cur
+
+
+def garden_stock_line(r, label):
+    """STOCK BESIDE THE PRICE, NEVER IN PLACE OF DELIVERY (founder instruction, 10 Dec
+    2026). Atlas's explicit 'Out of Stock' availability state is stated on the row so a
+    browsable out-of-stock product says so. A withheld-figure hold already leads with
+    its own 'Out of stock' label (11 Nov 2026), so it is left exactly as it was."""
+    if r.get("availabilityStatus") != "Out of Stock" or label.startswith("Out of stock"):
+        return label
+    return label + " \u00b7 Out of stock"
 
 
 def garden_price_label(r):

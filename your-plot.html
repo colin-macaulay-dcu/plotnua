@@ -22063,6 +22063,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     { label: 'Design', keys: ['designLanguage'], flat: null },
   ];
 
+  const PN_STOCK_LABEL = {
+    'Out of Stock': ['Out of stock', 'The retailer lists this model as out of stock. Ask when it will be available before planning around it.'],
+    'In Stock': ['In stock', null],
+  };
+
   function pnReconcile(product){
     const knows = [], checks = [];
     PN_KNOWS_ROWS.forEach(function(row){
@@ -22152,6 +22157,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       if (k.label !== 'Irish availability') return;
       k.label = 'Availability'; k.statement = regionOnly; k.conflict = null;
     });
+    /* STOCK — its own row, never folded into Irish availability: a product can
+       deliver to Ireland and still be out of stock. Shown only for Atlas's two
+       explicit stock states; 'Available to Order' and unknown say nothing about
+       stock and add no row. */
+    const stock = PN_STOCK_LABEL[product.availabilityStatus];
+    if (stock){
+      const at = knows.findIndex(function(k){ return k.label === 'Irish availability' || k.label === 'Availability'; });
+      const row = { label: 'Stock', statement: stock[0], conflict: null, scope: null, meaning: stock[1], state: 'flat' };
+      if (at >= 0) knows.splice(at + 1, 0, row); else knows.push(row);
+    }
     return { knows: knows, checks: checks };
   }
 
