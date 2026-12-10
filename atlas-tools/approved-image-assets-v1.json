@@ -4,17 +4,17 @@
  "organisations": {
   "rec2URqKyVwlhHSBw": {
    "name": "ÖÖD House",
-   "read": "2026-10-14",
+   "read": "2026-12-10",
    "filter": "Assets.Organisations contains ÖÖD House"
   },
   "recUrpkOqKbynjQP0": {
    "name": "Garden Room Ireland",
-   "read": "2026-10-16",
+   "read": "2026-12-10",
    "filter": "Assets.Organisations contains Garden Room Ireland"
   },
   "recOLYgRSUdzU8zwI": {
    "name": "Don Modular Homes",
-   "read": "2026-10-16",
+   "read": "2026-12-10",
    "filter": "Assets.Organisations contains Don Modular Homes"
   }
  },
@@ -3063,6 +3063,344 @@
     "Publication Status": "Approved",
     "Display Order": 4,
     "Notes": "ASSOCIATION: Published by Garden Room Ireland on first-party page: https://www.gardenroomireland.ie/grey-windows . Context: Grey Windows gallery. RIGHTS: IPO-049 (recQV5mDeIFBj9CZM), supplier YES 2 October 2026. Credit required: © Garden Room Ireland. Scoped delivery host/path: static.wixstatic.com/media/ limited to supplier account prefixes fef4b6_ and 083d1a_. Supplier retains ownership; change or remove if requested."
+   }
+  },
+  {
+   "id": "rec1UORzK1f5WaEoY",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Mini Sauna — photograph 2 (#02)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recrlrzI2MEua3pKy",
+      "name": "ÖÖD Mini Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Mini Sauna on a rocky islet at the edge of a lake, its mirrored walls reflecting the pines",
+    "Source URL": "https://lh3.googleusercontent.com/d/13LQRYro5iXvFPzQIjDpgb-NVIW2u7M1t=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 3,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 13LQRYro5iXvFPzQIjDpgb-NVIW2u7M1t), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Mini Sauna. Required credit: ÖÖD House. Inventory number #02 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Mini Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "rec5Flg9LtuoxoOce",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Medium Sauna — photograph 1 (#05)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recFWjS287GIyYpDP",
+      "name": "ÖÖD Medium Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Medium Sauna on a lawn beside a gravel path, timber-clad with a mirrored glass end",
+    "Source URL": "https://lh3.googleusercontent.com/d/1exBx3pdtmh0AhYacPVMkK5kllB9qGnh5=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 1,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1exBx3pdtmh0AhYacPVMkK5kllB9qGnh5), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Medium Sauna. Required credit: ÖÖD House; photographer: Ammon Cluff. Inventory number #05 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Medium Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recar4UjrS8ONG2Wf",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Mini Sauna — photograph 4 (#04)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recrlrzI2MEua3pKy",
+      "name": "ÖÖD Mini Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Inside a Mini Sauna: a wood-burning heater with a flue beside timber benches and glass walls",
+    "Source URL": "https://lh3.googleusercontent.com/d/19OP1mGKnvn1tKqN59chG5qdtooPwUPCd=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 4,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 19OP1mGKnvn1tKqN59chG5qdtooPwUPCd), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Mini Sauna. Required credit: ÖÖD House; photographer: Alec Brown. Location: Arbikie. Presentation note: the heater carries a third-party brand name. Inventory number #04 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Mini Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recbjVou3Tx4m4NfE",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Mini Sauna — photograph 3 (#03)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recrlrzI2MEua3pKy",
+      "name": "ÖÖD Mini Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Mini Sauna with dark shingle cladding among long grass, a towel and birch whisk hanging by the door",
+    "Source URL": "https://lh3.googleusercontent.com/d/1xBI9pc3gS_Kg1t0ArfDuHCR_CyYhKaI6=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 2,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1xBI9pc3gS_Kg1t0ArfDuHCR_CyYhKaI6), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Mini Sauna. Required credit: ÖÖD House. The filename names \"Nanohouse\"; its role is unclear, so it is not treated as a photographer credit. Inventory number #03 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Mini Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "receUByl2xahECAay",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Mini Sauna — photograph 1 (#01)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recrlrzI2MEua3pKy",
+      "name": "ÖÖD Mini Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Mini Sauna in a pine forest with a timber walkway to its open door, smoke rising from the chimney",
+    "Source URL": "https://lh3.googleusercontent.com/d/19wfqQGI8YTnaGoKndiJc-F_m1Xv-GgRB=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 1,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 19wfqQGI8YTnaGoKndiJc-F_m1Xv-GgRB), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Mini Sauna. Required credit: ÖÖD House; photographer: Oliver Soostar. Location: Rooslepa, Estonia. Inventory number #01 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Mini Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recfrs4iSEpsgkHXQ",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Medium Sauna — photograph 2 (#06)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recFWjS287GIyYpDP",
+      "name": "ÖÖD Medium Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Medium Sauna on a grassy slope among pines, its mirrored side reflecting trees and sky",
+    "Source URL": "https://lh3.googleusercontent.com/d/1F_dlp1gDk_VNkwox2d-gFPJiuERFkkrw=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 2,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1F_dlp1gDk_VNkwox2d-gFPJiuERFkkrw), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Medium Sauna. Required credit: ÖÖD House; photographer: Emily B. Photo Co. Location: Tu Tu Tun Lodge, Oregon, USA. Inventory number #06 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Medium Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recsfCJs6CmLLN5IX",
+   "createdTime": "2026-10-19T14:03:23.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Medium Sauna — photograph 3 (#07)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recFWjS287GIyYpDP",
+      "name": "ÖÖD Medium Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Medium Sauna seen through flowering shrubs, timber-clad with steps up to the door",
+    "Source URL": "https://lh3.googleusercontent.com/d/1HsNaEV6JCPFI75NY7dTdrsJfCoB_jwbO=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 3,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1HsNaEV6JCPFI75NY7dTdrsJfCoB_jwbO), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Medium Sauna. Required credit: ÖÖD House; photographer: Ammon Cluff. Inventory number #07 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Medium Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recFQlQ9CpwUQbwiV",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Large Sauna — photograph 1 (#09)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recggVkkNpiZxICan",
+      "name": "ÖÖD Large Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Large Sauna with mirrored walls on a concrete pier over open water",
+    "Source URL": "https://lh3.googleusercontent.com/d/1cOZjC0XjnmPlAGcAp_2fTpfhISOMncB7=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 1,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1cOZjC0XjnmPlAGcAp_2fTpfhISOMncB7), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Large Sauna. Required credit: ÖÖD House. Inventory number #09 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Large Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recHMIkNJtgn0ZaWw",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Medium Sauna — photograph 4 (#08)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recFWjS287GIyYpDP",
+      "name": "ÖÖD Medium Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Inside a Medium Sauna: a wood-burning heater beside a glass wall over a timber-tiled floor",
+    "Source URL": "https://lh3.googleusercontent.com/d/1tbnj-t7LsbW24elGe-_0ogFY6yPY5LZA=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 4,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1tbnj-t7LsbW24elGe-_0ogFY6yPY5LZA), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Medium Sauna. Required credit: ÖÖD House; photographer: Emily B. Photo Co. Location: Tu Tu Tun Lodge, Oregon, USA. Presentation note: the heater carries a third-party brand name. Inventory number #08 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Medium Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recOdNomkgAnS82My",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Large Sauna — photograph 3 (#11)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recggVkkNpiZxICan",
+      "name": "ÖÖD Large Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Large Sauna at sunset with a glass door and wall lights, a wakeboard leaning by the entrance",
+    "Source URL": "https://lh3.googleusercontent.com/d/1zMx9M9ETIpLWCSjSSLW7DbhFCNbRVoHN=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 3,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1zMx9M9ETIpLWCSjSSLW7DbhFCNbRVoHN), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Large Sauna. Required credit: ÖÖD House. Presentation note: the wakeboard carries a third-party brand. Inventory number #11 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Large Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recWdVIRRtGq2LrIp",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Large Sauna — photograph 2 (#10)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recggVkkNpiZxICan",
+      "name": "ÖÖD Large Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Large Sauna on a timber deck by the sea, with chairs and a table beside its timber-clad side",
+    "Source URL": "https://lh3.googleusercontent.com/d/1vLMgSlzawfO0_Lj5fP3Ic_JszE1BLJWd=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 2,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 1vLMgSlzawfO0_Lj5fP3Ic_JszE1BLJWd), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Large Sauna. Required credit: ÖÖD House. Inventory number #10 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Large Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recdpBseHqgFngvxx",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Large Sauna — photograph 4 (#12)",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recggVkkNpiZxICan",
+      "name": "ÖÖD Large Sauna"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Inside a Large Sauna lounge: chairs, a small orange tree and floor-to-ceiling glass onto the water",
+    "Source URL": "https://lh3.googleusercontent.com/d/17Y9bVWCk_97IKZ6aZR2eHrgtxVdMqPM7=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Approved",
+    "Display Order": 4,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 17Y9bVWCk_97IKZ6aZR2eHrgtxVdMqPM7), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Large Sauna. Required credit: ÖÖD House. Presentation note: a branded blanket is visible. Inventory number #12 (wellbeing image inventory, 19 Oct 2026). Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only; link to the Large Sauna page on oodhouse.com. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest. The linked product is HELD for founder review, so no public surface shows it."
+   }
+  },
+  {
+   "id": "recuPuMDyZELPUBhs",
+   "createdTime": "2026-10-19T14:04:16.000Z",
+   "fields": {
+    "Asset Name": "ÖÖD Extended House — photograph 5",
+    "Asset Type": "Product Image",
+    "Products": [
+     {
+      "id": "recGGCVFmV7lY1zkj",
+      "name": "ÖÖD Extended House"
+     }
+    ],
+    "Organisations": [
+     {
+      "id": "rec2URqKyVwlhHSBw",
+      "name": "ÖÖD House"
+     }
+    ],
+    "Alt Text": "Extended House on snow at dusk, its mirrored front reflecting a mountain",
+    "Source URL": "https://lh3.googleusercontent.com/d/126bHQPCLpLoZE2C7qddQ-v__3gR85Hmg=w1600",
+    "Rights Status": "Supplier Provided",
+    "Publication Status": "Reference Only — Not Published",
+    "Display Order": 5,
+    "Notes": "ÖÖD-supplied photograph, hot-linked unmodified from ÖÖD's Drive library (Drive file 126bHQPCLpLoZE2C7qddQ-v__3gR85Hmg, 'Extended House.jpg'), scoped per file in image-rights-records.json (ÖÖD House grant, IPO-007, 14 Oct 2026). Model per ÖÖD's own folder: Extended House. Required credit: ÖÖD House. Created 19 Oct 2026 to reconcile Atlas with the live rights manifest (it was the one house file in the manifest with no Atlas asset). RIGHTS: cleared by the live grant. PUBLICATION STATUS is 'Reference Only' deliberately: Extended House is already in the published universe, so an Approved asset would reach the public page at the next imagery regeneration, and the founder directive of 19 Oct 2026 holds new ÖÖD public content for review. Set to Approved on founder decision. Conditions preserved: display unmodified, no cropping, rehosting or compositing; this model only."
    }
   }
  ]

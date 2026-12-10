@@ -1453,7 +1453,13 @@
       "permission_outcome": "Granted with Conditions — Founder Confirmed",
       "permitted_domain": "nookprefab.com",
       "required_credit": "Image: NOOK Prefab",
-      "permitted_delivery_hosts": null,
+      "permitted_delivery_hosts": [
+        {
+          "host": "plotnua.ie",
+          "path_prefix": "/assets/suppliers/nook-prefab/",
+          "why": "PlotNua's own hosted copies, which this grant expressly permits ('You're welcome to host the photographs and visualisations we sent on PlotNua'). The prefix is NOOK's folder alone, and every file in it is bound by image-provenance-records.json (P2 bytes, P4 live grant). Declared 10 Dec 2026 so Your Plot can show the same six images for the two models NOOK named in its filenames; no new image and no new use."
+        }
+      ],
       "evidence": "Written permission from NOOK Prefab's co-founder by email, 11 November 2026: PlotNua may host on PlotNua the photographs and visualisations NOOK sent, once the page goes live. The images are the six NOOK selected and sent to PlotNua by email on 6 November 2026. Recorded in Atlas Image Permission Outreach OUTREACH-NOOK-PREFAB-20261002 (receUDY5Nh2GXZOwh) as Granted with Conditions — Founder Confirmed. Correspondence held privately (evidence reference PN-EVID-RIGHTS-ORG-000209-20261111).",
       "conditions": [
         "Only the six images NOOK supplied on 6 November 2026 (1 photograph, 5 architectural visualisations), hosted on plotnua.ie as optimised copies (resize and recompress only, metadata stripped).",
