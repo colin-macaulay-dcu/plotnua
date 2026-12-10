@@ -766,8 +766,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .entry-discovery-back i{ font-style:normal; display:inline-block; transition:transform .22s ease; }
   .entry-discovery-back:hover i{ transform:translateX(-4px); }
   .entry-discovery-back:focus-visible{ outline:2px solid var(--brand-sage); outline-offset:4px; border-radius:2px; }
-  .entry-browse-makers{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-  .entry-browse-makers:hover i{ transform:translateX(4px); }
   .entry-hook[hidden]{ display:none; }
   .entry-subhead[hidden]{ display:none; }
 
@@ -10049,20 +10047,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
 
     <button type="submit" class="btn-primary" id="findPlotBtn">Find My Plot →</button>
   </form>
-
-  <!-- LOOKUP-UNAVAILABLE CONTINUATION (incident 10 Dec 2026, geocode 502).
-       Contract §8: no new stage, screen or route. This links to the EXISTING
-       Maker Explorer (discovery-living-in-the-garden.html#explore-makers,
-       built by atlas-tools/build-maker-explorer.py; its first tab is garden
-       rooms), which needs no Eircode. Hidden by default; revealed only by
-       handleFindMyPlot() when the lookup fails as 'unavailable' (a fault on
-       PlotNua's side, never an invalid Eircode) AND intendedUse is
-       garden-room. Garden-home arrivals keep the existing rule unchanged:
-       the context-aware "Back to the Discovery" link below (ISSUE 004 2.3).
-       A real link: works without JavaScript once shown, opens in a new tab,
-       carries no Eircode and no query string. -->
-  <a class="entry-discovery-back entry-browse-makers" id="entryBrowseMakers"
-     href="discovery-living-in-the-garden.html#explore-makers" hidden>Browse garden rooms without an Eircode <i aria-hidden="true">&rarr;</i></a>
 
   <!-- ISSUE 004 PIECE 2.3 — context-aware return. Hidden by default and
        revealed only for discovery=garden-room, so a direct visit to
@@ -39652,22 +39636,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   async function handleFindMyPlot(event){
     if (event) event.preventDefault();
 
-    /* CANONICAL FORM BEFORE THE LOOKUP (incident 10 Dec 2026). The same
-       grammar the Discovery hand-off already applies: a value that IS an
-       Eircode however it was typed ("d01f5p2", "D01 f5p2", extra spaces) is
-       sent as "D01 F5P2". Anything that does not match the grammar is sent
-       exactly as before, so the proxy's own 400 still decides what is
-       invalid. The field is not rewritten: the homeowner's text stays theirs. */
-    const typed = els.eircodeInput.value.trim();
-    let eircode = typed;
-    {
-      const v = typed.toUpperCase().replace(/\s+/g, ' ');
-      if (/^(D6W|[AC-FHKNPRTV-Y][0-9]{2}) ?[0-9AC-FHKNPRTV-Y]{4}$/.test(v)) {
-        eircode = (v.indexOf(' ') === -1) ? v.slice(0, 3) + ' ' + v.slice(3) : v;
-      }
-    }
-    const browseMakers = document.getElementById('entryBrowseMakers');
-    if (browseMakers) browseMakers.hidden = true;
+    const eircode = els.eircodeInput.value.trim();
     if (!eircode) {
       els.eircodeStatus.textContent = 'Please enter your Eircode.';
       return;
@@ -39699,12 +39668,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       els.eircodeStatus.textContent = (lastGeocodeFailure === 'invalid')
         ? "We couldn't locate that Eircode — please check it and try again."
         : "We can't complete that lookup right now — please try again in a moment.";
-      /* A next step that does not depend on the lookup. Garden-room only;
-         garden-home arrivals already have "Back to the Discovery". */
-      if (browseMakers && lastGeocodeFailure === 'unavailable'
-          && intendedUse === 'garden-room') {
-        browseMakers.hidden = false;
-      }
       return;
     }
     geocodedResult = geocoded;
