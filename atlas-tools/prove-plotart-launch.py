@@ -215,6 +215,7 @@ if OAFE_ON:
 ALLOWED |= {"assets/fonts/" + f for f in os.listdir(os.path.join(SITE, "plotart", "assets", "fonts"))} if os.path.isdir(os.path.join(SITE, "plotart", "assets", "fonts")) else set()   # self-hosted fonts (founder approval 27 Nov 2026)
 ALLOWED |= {"assets/plotart-refine.css", "assets/plotart-refine.js"}   # Refine on All Artworks (founder approval 21 Nov 2026)
 ALLOWED |= {"assets/plotart-sort.css", "assets/plotart-sort.js"}       # Price ordering on All Artworks and its eight browse categories (founder 9 Dec 2026)
+ALLOWED |= {"assets/plotart-county.css", "assets/plotart-county.js"}   # Consented artist county filters on artist and artwork galleries (founder 10 Dec 2026)
 # Three galleries, Phase A (founder approval 24 Nov 2026): the holding pages of the two galleries in preparation and the
 # galleries stylesheet (L21). They are launch pages, so every L2-L10 rule applies to them as well.
 GX_PAGES = ["spaces/index.html", "being/index.html"]
@@ -600,7 +601,7 @@ if vg:
     # a concise process introduction, selected-work price or display status, View Gallery), in the founder's order, each
     # artist ONCE across the opening row and the cards. No position numbers or Founding positions index.
     _gl = re.search(r'\n  <ol class="pa-fa-list pa-gl n-([123])" aria-label="Artists in the gallery">(.*?)\n  </ol>', _region, re.S)
-    _items = re.findall(r'\n    <li class="pa-fa-item( is-textonly)?" data-pa-curated="([a-z0-9-]+):([a-z0-9]+)">(.*?)</li>', _gl.group(2), re.S) if _gl else []
+    _items = re.findall(r'\n    <li class="pa-fa-item( is-textonly)?" data-pa-curated="([a-z0-9-]+):([a-z0-9]+)"[^>]*>(.*?)</li>', _gl.group(2), re.S) if _gl else []
     need(not _gl or len(re.findall(r"<li\b", _gl.group(2))) == len(_items), "L11 the gallery holds something other than artist cards")
     need(not re.search(r'pa-vgc-n\b|<span class="pa-vgc-sr">Position|data-pa-position', _region),
          "L11 the gallery shows or carries position numbers again (removed 23 Nov 2026; the founder's arrangement orders it)")
