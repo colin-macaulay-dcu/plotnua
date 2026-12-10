@@ -159,8 +159,22 @@ def wait(sha, gh, minutes, poll, clock=time.monotonic, sleep=time.sleep):
                                           % (sha[:12], live[:12]))
                         if live and gh.main_head() not in ("", sha):
                             return finish("superseded", "the Worker now serves %s: main moved on" % live[:12])
-                        return finish("unknown", "the Worker job deployed, but the live commit reads %s, not %s"
-                                      % ((live or "unknown")[:12], sha[:12]))
+                        # The production job and its live check can be recorded a few seconds before the deployments
+                        # API used by plotnua-live-commit.py exposes that same job as the newest live deployment.  A
+                        # different live commit while main still names this candidate is therefore inconclusive, not
+                        # an immediate failure: keep polling until the independent live record catches up or the
+                        # normal deadline fails closed.
+                        say = "run %s: deployed; live record still reads %s, waiting for %s" % \
+                              (run["id"], (live or "unknown")[:12], sha[:12])
+                        if clock() >= deadline:
+                            return finish("unknown", "the Worker job deployed, but the live commit still reads %s, "
+                                          "not %s, after %d minutes"
+                                          % ((live or "unknown")[:12], sha[:12], minutes))
+                        if say != last:
+                            print("  waiting: " + say)
+                            last = say
+                        sleep(poll)
+                        continue
                     # GitHub can expose a successful job before its final step records have settled.  In that brief
                     # window effect() sees no deploy step and used to declare a false failure, even though the same
                     # job's deploy and live-check steps appeared moments later.  A green job is not enough to prove a

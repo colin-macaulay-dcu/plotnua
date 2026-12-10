@@ -107,6 +107,16 @@ rc, o, gh = go([{"runs": [run(101, A)], "jobs": {101: WAITING}, "main": A},
                 {"runs": [run(101, A)], "jobs": {101: APPROVED_RUNNING}, "main": A},
                 {"runs": [run(101, A)], "jobs": {101: DONE}, "main": A, "live": (A, ["run 101 deployed"])}], minutes=10)
 ok("approved and deployed: exit 0 only once plotnua-live-commit reads LIVE = the exact commit", rc == 0 and "WORKER=live" in o)
+# GitHub can record the deploy and live-check steps before its deployments API exposes that same run as the newest
+# live deployment.  This is the production race from run 48427066671: the old live commit must be retried, not treated
+# as an immediate release failure.
+rc, o, _ = go([{"runs": [run(106, A)], "jobs": {106: DONE}, "main": A,
+                "effect": ("deployed", "deploy step and live check succeeded"), "live": (B, ["old live record"])},
+               {"runs": [run(106, A)], "jobs": {106: DONE}, "main": A,
+                "effect": ("deployed", "deploy step and live check succeeded"), "live": (A, ["run 106 deployed"])}],
+              minutes=5)
+ok("deployed job with a briefly stale live record is retried until the exact commit is visible",
+   rc == 0 and "live record still reads" in o and "WORKER=live" in o)
 # GitHub's jobs endpoint may report a green production job a poll before its final step records settle.  That is not a
 # failed deploy: keep polling and still require the independent live-commit record before accepting it.
 rc, o, _ = go([{"runs": [run(104, A)], "jobs": {104: DONE}, "main": A,
