@@ -10035,8 +10035,49 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-method{ max-width:1180px; margin:28px auto 0; font:400 12.5px/1.65 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-meta,#ABA59C); }
   .pn-sl-back{ display:inline-flex; min-height:44px; align-items:center; margin:0 0 10px; background:none; border:0; cursor:pointer;
     font:500 14px var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-ivory,#F2EBE0); text-decoration:underline; text-underline-offset:3px; }
+  /* Revised cards (10 Dec 2026): image, maker, name, price + what it buys,
+     installation, delivery, county check, details. A card with no cleared
+     image -- or whose image fails to load -- is the same card without media,
+     so no credit is ever shown without its photograph. */
+  .pn-sl-card figure.pn-sl-media{ margin:0; aspect-ratio:3/2; }
+  .pn-sl-credit{ position:absolute; right:0; bottom:0; max-width:100%; margin:0; padding:4px 8px;
+    font:400 10.5px/1.3 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-ivory,#F2EBE0);
+    background:rgba(27,28,30,.72); border-top-left-radius:3px; }
+  .pn-sl-credit .pn-image-credit{ margin:0; padding:0; font:inherit; color:inherit; background:none; position:static; }
+  .pn-sl-credit a{ color:inherit; }
+  .pn-sl-kind{ position:absolute; top:12px; right:12px; padding:3px 8px; border-radius:999px;
+    background:rgba(27,28,30,.8); color:var(--pj-ivory,#F2EBE0); font:600 10px/1.4 var(--pj-sans,'Hanken Grotesk',sans-serif);
+    letter-spacing:.1em; text-transform:uppercase; }
+  .pn-sl-body{ gap:8px; padding:16px 18px 16px; }
+  .pn-sl-name{ margin:2px 0 6px; font-size:23px; }
+  .pn-sl-line{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; font:500 14.5px/1.4 var(--pj-sans,'Hanken Grotesk',sans-serif);
+    color:var(--pj-ivory,#F2EBE0); }
+  .pn-sl-line .pn-sl-mark{ width:auto; height:auto; background:none; font:700 13px/1.4 var(--pj-sans,'Hanken Grotesk',sans-serif);
+    margin:0; grid-row:auto; min-width:14px; }
+  .pn-sl-line-n{ flex-basis:100%; font:400 12.5px/1.45 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
+  .pn-sl-line.is-price .pn-sl-line-t{ font:600 17px/1.3 var(--pj-sans,'Hanken Grotesk',sans-serif); }
+  .pn-sl-line.is-price.is-muted .pn-sl-line-t{ font-weight:500; font-size:14.5px; color:var(--pj-stone,#C2BDB5); }
+  .pn-sl-line.is-install .pn-sl-line-t{ color:var(--pj-stone,#C2BDB5); }
+  .pn-sl-line.is-yes .pn-sl-mark{ color:var(--pj-bronze-text,#B39272); }
+  .pn-sl-line.is-open, .pn-sl-line.is-open .pn-sl-mark{ color:var(--pj-terra-text,#CF8566); }
+  .pn-sl-line.is-check{ color:var(--pj-lime,#E7DED0); font-size:13.5px; }
+  .pn-sl-tag{ display:inline-block; padding:2px 8px; border-radius:999px; font:600 10.5px/1.5 var(--pj-sans,'Hanken Grotesk',sans-serif);
+    letter-spacing:.08em; text-transform:uppercase; border:1px solid rgba(194,189,181,.34); color:var(--pj-stone,#C2BDB5); }
+  .pn-sl-tag.is-installed{ border-color:rgba(179,146,114,.6); color:var(--pj-lime,#E7DED0); }
+  .pn-sl-actions{ padding-top:10px; margin-top:6px; }
+  .pn-sl-card.is-text{ background:var(--pj-band,#27282A); }
+  .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
   @media (max-width:600px){
-    .pn-sl-grid{ grid-template-columns:1fr; gap:16px; }
+    .pn-sl-grid{ grid-template-columns:1fr; gap:12px; }
+    .pn-sl-card figure.pn-sl-media{ aspect-ratio:16/9; }
+    .pn-sl-body{ padding:12px 14px 12px; gap:6px; }
+    .pn-sl-name{ font-size:21px; margin:0 0 4px; }
+    .pn-sl-line{ font-size:14px; }
+    .pn-sl-line.is-price .pn-sl-line-t{ font-size:16px; }
+    .pn-sl-line-n{ display:none; }
+    .pn-sl-actions{ padding-top:8px; margin-top:4px; }
+    .pn-sl-head{ margin-bottom:18px; }
+    .pn-sl-h{ font-size:30px; }
     .pn-sl-controls{ gap:6px; }
     .pn-sl-ctl{ padding:8px 13px; font-size:13px; }
     .pn-sl-panel{ padding-top:72px; }
@@ -18741,7 +18782,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return !!pnAuthorisedImage(product);
   }
 
-  function rankGardenRoomCandidates(decisionProfile){
+  function rankGardenRoomCandidates(decisionProfile, pnOpts){
     /* MATCH-ELIGIBILITY-001 — the gate sits HERE, before the budget band and
        before any scoring. Everything downstream (bands, diversity, carousel,
        views, refinement) operates on an already-eligible pool, so no later
@@ -18777,7 +18818,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        affected. Only what may be SHOWN is narrowed. */
     const publishableCandidates = allCandidates.filter(pnResultPublishable);
     const frozenForImageRights = allCandidates.length - publishableCandidates.length;
-    const pool = publishableCandidates.slice();
+    /* SHORTLIST PREVIEW ONLY (review branch, 10 Dec 2026): with
+       the includeUncleared option set, the preview scores EVERY eligible product,
+       with or without cleared imagery, and draws a compact text card where
+       there is no photograph. Every other caller passes nothing and gets the
+       publishable pool exactly as before. */
+    const pool = (pnOpts && pnOpts.includeUncleared === true ? allCandidates : publishableCandidates).slice();
 
     // Reported, not enforced: how many candidates are KNOWN to fit the stated
     // band. Nothing reads this to exclude anything.
@@ -40045,20 +40091,86 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   let pnSlLast = null;
   const pnSl = (id) => document.getElementById(id);
 
-  function pnSlTier(entry){
-    const p = entry.product;
-    const state = entry.availability && entry.availability.state;
-    let priced = false;
-    try { priced = !!(pnPriceView(p).known && pnPriceComparableToBudget(p)); } catch (e) { priced = false; }
-    if (state === 'confirmed' && priced) return 0;
-    if (state === 'confirmed') return 1;
-    if (state === 'no-published-irish-route') return 3;
-    return 2;
+  /* ---- EVIDENCE, NOT PRESENCE OF A PHOTOGRAPH (revised 10 Dec 2026) ----
+     The first preview drew only from the 15 products with cleared imagery,
+     and its tier rule put "has a governed euro price" first -- which, among
+     those 15, only Powersheds' self-assembly cabin and ÖÖD's hospitality
+     unit had. That is why they ranked first and second. Now every eligible
+     product is scored (rankGardenRoomCandidates(..., { includeUncleared }))
+     and the shortlist is ordered by the homeowner's own constraints first
+     (budget fit, style band: tuple slots 0 and 1, untouched), then by an
+     evidence score whose every point is something Atlas holds:
+       delivery to Ireland  confirmed +3 · confirmed for a region only +2 ·
+                            not established 0 · no published Irish route -3
+       product-exact evidence (no supplier- or range-level caveat)     +1
+       installation scope stated                                       +1
+       governed price published                                        +1
+       domestic type (garden room / office / studio)                   +1
+       installation included in the price                              +1
+       Atlas: year-round insulated +1 · uninsulated or three-season -1
+       Atlas records hospitality use "rather than domestic":
+                            for this model -4 · as the maker's positioning -2
+     Ties keep Atlas's own order. A photograph is NEVER a ranking signal: a
+     product without cleared imagery is a compact text card, not a lower
+     rank. Kit, supply-only and installed prices are labelled, never
+     compared as if alike. */
+  const PN_SL_NONDOMESTIC_MODEL = /(this model|model) is published for[^.]{0,80}rather than domestic/i;
+  const PN_SL_NONDOMESTIC_MAKER = /(published positioning|stated market)[^.]{0,200}rather than domestic/i;
+  const PN_SL_DOMESTIC_TYPE = /garden (room|office|studio|house)|home office|studio|office|summerhouse|log cabin|cabin/i;
+  const PN_SL_COUNTY = /confirm delivery and installation to your county|\bcount(y|ies)\b[^.]{0,80}(surcharge|extra|outside|only|excluded|quote|check|confirm|vary|varies|depend)|(surcharge|extra charge|quote)[^.]{0,60}\bcount(y|ies)\b|within \d+ ?(km|miles)|outside (of )?(dublin|leinster|munster|connacht|ulster|that area|these counties)|charged at [^.]{0,30}per kilomet/i;
+  let pnSlMakerHosp = null;
+  function pnSlFeatureText(p, keys){
+    const f = (p && p.features) || {};
+    return (keys || Object.keys(f)).map(k => ((f[k] || {}).text) || '').join(' \n ');
+  }
+  function pnSlHospitalityMakers(){
+    if (pnSlMakerHosp) return pnSlMakerHosp;
+    const s = new Set();
+    (getEligibleAtlasPool() || []).forEach(p => { if (PN_SL_NONDOMESTIC_MAKER.test(pnSlFeatureText(p))) s.add(p.organisation); });
+    return (pnSlMakerHosp = s);
+  }
+  function pnSlScope(p){
+    let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
+    const a = (r && r.answer) || '';
+    const note = pnSlFirstSentence((r && r.caption) || '', 110);
+    if (!a) return { kind: null, tag: '', answer: 'Installation scope not stated', note: '' };
+    if (/turnkey|supply and fit|installation included/i.test(a)) return { kind: 'installed', tag: 'Installed price', answer: a, note };
+    if (/supply-only|supply only|installation available/i.test(a)) return { kind: 'supply', tag: 'Supply only', answer: a, note };
+    if (/diy|kit/i.test(a)) return { kind: 'kit', tag: 'Kit price', answer: a, note };
+    return { kind: 'other', tag: '', answer: a, note };
+  }
+  function pnSlEvidence(entry){
+    const p = entry.product, st = entry.availability && entry.availability.state;
+    const region = pnRegionOnly(p);
+    const caveats = (p.qualificationCaveats || []).join(' ');
+    const all = pnSlFeatureText(p);
+    const scope = pnSlScope(p);
+    let priced = false; try { priced = !!pnPriceView(p).known; } catch (e) {}
+    const hospModel = PN_SL_NONDOMESTIC_MODEL.test(all);
+    const hospMaker = !hospModel && pnSlHospitalityMakers().has(p.organisation);
+    const ev = { st, region, scope, priced, hospModel, hospMaker,
+      exact: !/supplier-level|range-level/i.test(caveats),
+      domesticType: PN_SL_DOMESTIC_TYPE.test(String(p.productType || '') + ' ' + String(p.name || '')),
+      county: st !== 'no-published-irish-route' && (!!region || PN_SL_COUNTY.test(pnSlFeatureText(p, ['irishAvailability', 'deliveryBasis', 'installationModel']))) };
+    const ins = pnSlFeatureText(p, ['insulationRating']).trim();
+    ev.yearRound = /^(YEAR-ROUND INSULATED|YEAR-ROUND USE SUPPORTED|YEAR-ROUND INSULATION EVIDENCE)/.test(ins);
+    ev.seasonal = /^(UNINSULATED|THREE-SEASON)/.test(ins);
+    let s = 0;
+    s += st === 'confirmed' ? (region ? 2 : 3) : (st === 'no-published-irish-route' ? -3 : 0);
+    if (ev.exact) s += 1;
+    if (scope.kind) s += 1;
+    if (scope.kind === 'installed') s += 1;
+    if (ev.yearRound) s += 1; else if (ev.seasonal) s -= 1;
+    if (priced) s += 1;
+    if (ev.domesticType) s += 1;
+    if (hospModel) s -= 4; else if (hospMaker) s -= 2;
+    ev.score = s;
+    return ev;
   }
   function pnSlSelect(rows){
     const ordered = (rows && rows.__ordered) || [];
-    const keyed = ordered.map((e, i) => ({ e, i,
-      k: [-(e.tuple ? e.tuple[0] : 0), -(e.tuple ? e.tuple[1] : 0), pnSlTier(e), i] }));
+    const keyed = ordered.map((e, i) => { const ev = pnSlEvidence(e); e.pnSl = ev;
+      return { e, k: [-(e.tuple ? e.tuple[0] : 0), -(e.tuple ? e.tuple[1] : 0), -ev.score, i] }; });
     keyed.sort((a, b) => { for (let j = 0; j < 4; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; });
     const seen = new Set(), out = [];
     for (const x of keyed) {
@@ -40067,76 +40179,81 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       seen.add(org); out.push(x.e);
       if (out.length >= PN_SL_MAX) break;
     }
-    return { picked: out, pool: ordered.length, makers: new Set(ordered.map(e => e.product.organisation)).size };
+    return { picked: out, pool: ordered.length, makers: new Set(ordered.map(e => e.product.organisation)).size,
+             cleared: ordered.filter(e => pnResultPublishable(e.product)).length };
   }
-
-  function pnSlDelivery(entry){
-    const p = entry.product, st = entry.availability && entry.availability.state;
-    if (st === 'confirmed') {
-      const region = pnRegionOnly(p);
-      let r = null; try { r = pnAssessRead(p, 'irishAvailability', 'Irish availability'); } catch (e) {}
-      return { mark: 'is-yes', sym: '✓', text: region || (r && r.answer) || 'Confirmed',
-               note: region ? '' : ((r && r.caption) || '') };
-    }
-    if (st === 'no-published-irish-route')
-      return { mark: 'is-open', sym: '!', text: 'Not confirmed',
-               note: 'The maker’s published delivery covers the UK only.' };
-    return { mark: 'is-open', sym: '?', text: 'Not confirmed yet', note: 'Atlas has not established delivery to Ireland.' };
+  /* The strongest cleared image for the card: a photograph before a
+     visualisation, in the product's own governed order. The others stay in
+     Product Detail's gallery, which reads the same set. */
+  function pnSlCardImage(p){
+    const set = pnAuthorisedImages(p).filter(pnImageRightsOk);
+    if (!set.length) return null;
+    return set.find(im => !/^visualisation/i.test(im.alt || '')) || set[0];
   }
-  function pnSlPrice(p){
-    let v = null; try { v = pnPriceView(p); } catch (e) {}
-    const text = (v && v.display) || 'Price not published';
-    return { mark: v && v.known ? 'is-yes' : 'is-info', sym: '€', text,
-             note: (v && v.known && v.scopeNote) ? v.scopeNote : '' };
-  }
-  function pnSlInstall(p){
-    let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
-    if (!r || !r.answer) return { mark: 'is-info', sym: 'i', text: 'Not stated by the maker', note: '' };
-    return { mark: 'is-info', sym: 'i', text: r.answer, note: pnSlFirstSentence(r.caption || '', 150) };
-  }
-  /* A card carries the first sentence of a governed caption, never a rewrite.
-     The whole caption is in Product Detail, one tap away. */
+  /* A sentence-cut, never a rewrite: the full governed text is in Product Detail. */
   function pnSlFirstSentence(t, max){
     t = String(t || '').trim(); if (!t) return '';
     const m = t.match(/^.*?[.!?](?=\s|$)/);
     let one = m ? m[0] : t;
-    if (one.length > max) one = one.slice(0, max).replace(/\s+\S*$/, '') + '\u2026';
+    if (one.length > max) one = one.slice(0, max).replace(/\s+\S*$/, '') + '…';
     return one;
   }
-  function pnSlFact(label, f){
-    const wrap = document.createElement('div'); wrap.className = 'pn-sl-fact' + (f.mark === 'is-open' ? ' is-open' : '');
-    const m = document.createElement('span'); m.className = 'pn-sl-mark ' + f.mark; m.setAttribute('aria-hidden', 'true'); m.textContent = f.sym;
-    const dt = document.createElement('dt'); dt.textContent = label;
-    const dd = document.createElement('dd'); dd.textContent = f.text;
-    if (f.note) { const s = document.createElement('small'); s.textContent = f.note; dd.appendChild(s); }
-    wrap.append(m, dt, dd); return wrap;
+  function pnSlLine(cls, mark, main, note){
+    const d = document.createElement('div'); d.className = 'pn-sl-line ' + cls;
+    if (mark) { const m = document.createElement('span'); m.className = 'pn-sl-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = mark; d.appendChild(m); }
+    const t = document.createElement('span'); t.className = 'pn-sl-line-t'; t.textContent = main; d.appendChild(t);
+    if (note) { const n = document.createElement('span'); n.className = 'pn-sl-line-n'; n.textContent = note; d.appendChild(n); }
+    return d;
+  }
+  function pnSlToText(li){
+    const media = li.querySelector('.pn-sl-media');
+    if (media) media.remove();                       /* the credit goes with it */
+    li.classList.add('is-text');
+    li.removeAttribute('data-image');
   }
   function pnSlCard(entry, idx){
-    const p = entry.product;
+    const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
     li.setAttribute('data-product-id', p.id); li.setAttribute('data-role', 'shortlist');
-    const media = document.createElement('div'); media.className = 'pn-sl-media';
-    try { media.appendChild(buildProductFigure(p)); } catch (e) {}
-    const rank = document.createElement('span'); rank.className = 'pn-sl-rank'; rank.textContent = String(idx + 1);
-    rank.setAttribute('aria-hidden', 'true'); media.appendChild(rank);
+    const im = pnSlCardImage(p);
+    if (im) {
+      const media = document.createElement('figure'); media.className = 'pn-sl-media';
+      const img = document.createElement('img'); img.loading = idx < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
+      img.referrerPolicy = 'strict-origin-when-cross-origin';
+      const cap = document.createElement('figcaption'); cap.className = 'pn-sl-credit';
+      img.addEventListener('error', () => pnSlToText(li));
+      img.addEventListener('load', () => { if (img.naturalWidth < 120 || img.naturalHeight < 90) pnSlToText(li); else li.setAttribute('data-image', 'loaded'); });
+      if (pnPaintGoverned(img, im, cap)) {
+        if (/^visualisation/i.test(im.alt || '')) { const v = document.createElement('span'); v.className = 'pn-sl-kind'; v.textContent = 'Visualisation'; media.appendChild(v); }
+        media.append(img, cap); li.appendChild(media); li.setAttribute('data-image', 'pending');
+      }
+    }
+    if (!li.querySelector('.pn-sl-media')) li.classList.add('is-text');
     const body = document.createElement('div'); body.className = 'pn-sl-body';
-    const head = document.createElement('div');
     const maker = document.createElement('div'); maker.className = 'pn-sl-maker'; maker.textContent = p.organisation || '';
     const name = document.createElement('h3'); name.className = 'pn-sl-name'; name.textContent = p.name;
-    head.append(maker, name);
-    const dl = document.createElement('dl'); dl.className = 'pn-sl-facts';
-    dl.append(pnSlFact('Delivery to Ireland', pnSlDelivery(entry)),
-              pnSlFact('Published price', pnSlPrice(p)),
-              pnSlFact('Installation', pnSlInstall(p)));
+    body.append(maker, name);
+    /* PRICE + WHAT IT BUYS, on one line. */
+    let pv = null; try { pv = pnPriceView(p); } catch (e) {}
+    const priceText = (pv && pv.display) || 'Price not published';
+    const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
+    if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
+    body.appendChild(price);
+    body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
+    if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
+    else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
+    else body.appendChild(pnSlLine('is-open', '?', 'Delivery to Ireland not yet confirmed', ''));
+    if (ev.county) body.appendChild(pnSlLine('is-check', '→', 'Check delivery and installation for your county', ''));
+    if (ev.hospModel || ev.hospMaker) body.appendChild(pnSlLine('is-open', '!', ev.hospModel ? 'Published for hospitality use, not as a domestic garden room' : 'Maker positions its range for hospitality use', ''));
     const actions = document.createElement('div'); actions.className = 'pn-sl-actions';
     const det = document.createElement('button'); det.type = 'button'; det.className = 'pn-sl-detail';
-    det.textContent = 'Details and evidence →';
+    det.textContent = 'Details →';
     det.setAttribute('aria-label', 'Details and evidence for ' + p.name);
     det.addEventListener('click', () => openProductDetail(p.id, els.matchResultsScreen));
     actions.appendChild(det);
     try { const s = buildSaveActions(p); actions.appendChild(s.actions); actions.appendChild(s.openMyPlotLink); } catch (e) {}
-    body.append(head, dl, actions);
-    li.append(media, body);
+    body.appendChild(actions);
+    li.appendChild(body);
     return li;
   }
 
@@ -40164,7 +40281,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     decisionProfile = buildDecisionProfile(matchState);
     await atlasMatchPoolReady;
     if (!atlasPoolIsUsable()) { showAtlasLoadFailure(); return; }
-    const rows = rankGardenRoomCandidates(decisionProfile);
+    const rows = rankGardenRoomCandidates(decisionProfile, { includeUncleared: true });
     const sel = pnSlSelect(rows);
     pnSlLast = sel;
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
@@ -40172,20 +40289,20 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const n = sel.picked.length;
     const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
-    pnSl('pnSlKicker').textContent = 'Your shortlist' + (place ? ' · ' + place : '');
+    pnSl('pnSlKicker').textContent = 'Your shortlist' + (place ? ' \u00B7 ' + place : '');
     pnSl('pnSlHeadline').textContent = n
       ? (n === 1 ? 'One garden room to look at first.' : n + ' garden rooms, each from a different maker.')
-      : 'Nothing PlotNua can show you yet.';
+      : 'No eligible garden rooms for these answers.';
     pnSl('pnSlSub').textContent = n
       ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '. '
-         + 'Open any one for the full evidence, or save it to come back to.')
-      : 'Atlas holds eligible garden rooms, but none PlotNua has permission to show with images yet.';
-    const universe = (getEligibleAtlasPool() || []).length;
+         + 'Prices say what they buy: an installed price, a kit or supply only.')
+      : 'Try a different budget or style.';
     pnSl('pnSlMethod').textContent =
-      'How this is ordered: your budget and style first. Then options with delivery to Ireland confirmed and a published euro price, '
-      + 'then confirmed without a price, then unconfirmed. Within that, Atlas’s own ranking. One option per maker. '
-      + 'Only products PlotNua has permission to show with images appear here: ' + sel.pool + ' of ' + universe
-      + ' eligible garden rooms, from ' + sel.makers + ' makers, today. Preview — not yet the default journey.';
+      'How this is ordered: your budget and style first. Then the evidence Atlas holds: delivery to Ireland confirmed, '
+      + 'evidence for this exact model, a stated installation scope, installation included, a published price, year-round insulation and a domestic garden-room type; '
+      + 'models Atlas records as built for hospitality use come lower. One option per maker. Photographs never affect the order. '
+      + 'Considered: all ' + sel.pool + ' eligible garden rooms from ' + sel.makers + ' makers; '
+      + sel.cleared + ' have a photograph PlotNua is cleared to show, the rest appear as text. Preview \u2014 not yet the default journey.';
     pnSl('pnSl3DNote').hidden = true;
     els.matchResultsPanel.hidden = true;
     pnSl('pnShortlistPanel').hidden = false;
@@ -40229,7 +40346,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     /* Review aid, preview only: what the last shortlist was built from. */
     window.__PN_SL_LAST__ = () => pnSlLast && { dp: decisionProfile && decisionProfile.searchConstraints,
       appearance: decisionProfile && decisionProfile.appearancePreference,
-      picked: pnSlLast.picked.map(e => ({ id: e.product.id, org: e.product.organisation, tuple: e.tuple, tier: pnSlTier(e) })) };
+      picked: pnSlLast.picked.map(e => ({ id: e.product.id, org: e.product.organisation, name: e.product.name, tuple: e.tuple,
+        score: e.pnSl && e.pnSl.score, delivery: e.pnSl && e.pnSl.st, region: e.pnSl && e.pnSl.region, scope: e.pnSl && e.pnSl.scope.kind,
+        priced: e.pnSl && e.pnSl.priced, exact: e.pnSl && e.pnSl.exact, domesticType: e.pnSl && e.pnSl.domesticType,
+        yearRound: e.pnSl && e.pnSl.yearRound, seasonal: e.pnSl && e.pnSl.seasonal, hospModel: e.pnSl && e.pnSl.hospModel, hospMaker: e.pnSl && e.pnSl.hospMaker, county: e.pnSl && e.pnSl.county,
+        cleared: pnResultPublishable(e.product) })), pool: pnSlLast.pool, makers: pnSlLast.makers, clearedInPool: pnSlLast.cleared };
     document.querySelectorAll('#pnShortlistIntake .pn-sl-chip').forEach(b => {
       b.addEventListener('click', () => {
         matchState[b.dataset.field] = b.dataset.value;
