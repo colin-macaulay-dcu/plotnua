@@ -61600,7 +61600,18 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": null
    },
-   "priceState": "held"
+   "priceState": "held",
+   "imagery": {
+    "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-10-installed-spain-1600.jpg",
+    "alt": "A finished NOOK 10 in timber cladding with a full-height sliding glass front, installed in a sunny walled garden in Spain, with outdoor sofas on the lawn.",
+    "credit": "Image: NOOK Prefab",
+    "supplier": "NOOK Prefab (espacio NOOK)",
+    "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+    "assetRecord": "PN-ASSET-NOOK-NOOK-10-INSTALLED-SPAIN",
+    "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+    "linkBack": "https://www.nookprefab.com/",
+    "presentationTier": "A"
+   }
   },
   {
    "id": "rectQX4XpBbD6H3LU",
@@ -61824,7 +61835,75 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": null
    },
-   "priceState": "held"
+   "priceState": "held",
+   "imagery": {
+    "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-oak-garden-room-1600.jpg",
+    "alt": "Visualisation: A NOOK 20 garden room clad in oak-toned timber, with a full-height sliding glass front and a covered porch opening onto a timber deck, set on a lawn among mature trees and flowering borders.",
+    "credit": "Image: NOOK Prefab",
+    "supplier": "NOOK Prefab (espacio NOOK)",
+    "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+    "assetRecord": "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM",
+    "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+    "linkBack": "https://www.nookprefab.com/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-oak-garden-room-1600.jpg",
+     "alt": "Visualisation: A NOOK 20 garden room clad in oak-toned timber, with a full-height sliding glass front and a covered porch opening onto a timber deck, set on a lawn among mature trees and flowering borders.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-black-home-office-1600.jpg",
+     "alt": "Visualisation: A NOOK 20 clad in black timber at the end of a garden, its glass front showing a home office with a desk, shelving and track lighting, beside an olive tree in a planter.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-BLACK-HOME-OFFICE",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-kitchen-bathroom-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: a pale oak-lined room with a sofa and rug, a fitted kitchen under a garden-facing window, a bathroom behind an oak partition, and glass doors to the garden.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-KITCHEN-BATHROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-window-seat-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: an oak-lined room with a cushioned window seat set into the joinery under a garden window, a sofa, a rug and floor cushions.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-WINDOW-SEAT",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-bedroom-bathroom-1600.jpg",
+     "alt": "Visualisation: Inside a NOOK 20: a double bed against a pale wall with artwork, an oak-clad bathroom partition, a sofa and coffee table, and sliding glass doors onto the garden.",
+     "credit": "Image: NOOK Prefab",
+     "supplier": "NOOK Prefab (espacio NOOK)",
+     "rightsRecord": "OUTREACH-NOOK-PREFAB-20261002",
+     "assetRecord": "PN-ASSET-NOOK-NOOK-20-INTERIOR-BEDROOM-BATHROOM",
+     "permittedPrefix": "https://plotnua.ie/assets/suppliers/nook-prefab/",
+     "linkBack": "https://www.nookprefab.com/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "recP919wrvdMWbonl",
@@ -67135,7 +67214,64 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagery": {
+    "url": "https://www.thepodfactory.ie/wp-content/uploads/2023/05/Showroom-Pod-17-scaled.jpg",
+    "alt": "A single-storey garden pod with cedar cladding, a dark grey render frame and full-height anthracite glazing, beside a paved yard.",
+    "credit": "Image: The Pod Factory",
+    "supplier": "The Pod Factory",
+    "rightsRecord": "IPO-050",
+    "assetRecord": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
+    "permittedPrefix": "https://www.thepodfactory.ie/",
+    "linkBack": "https://www.thepodfactory.ie/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2023/05/Showroom-Pod-17-scaled.jpg",
+     "alt": "A single-storey garden pod with cedar cladding, a dark grey render frame and full-height anthracite glazing, beside a paved yard.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Showroom-Ireland.jpg",
+     "alt": "A cedar-clad garden pod with its folding glass doors open onto a paved yard, showing a desk and chairs inside.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-02-POD17-DOORS-OPEN",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Pod-Factory-Ireland.jpg",
+     "alt": "A garden pod lit at night, its glazed front showing a furnished interior, with downlights under the roof edge.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-03-POD17-NIGHT",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Office-Pod-17-Pod-Factory-Ireland.jpg",
+     "alt": "Inside a garden pod: a grey corner sofa, a striped rug and a small desk with a yellow chair, under white walls.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-04-POD17-INTERIOR",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "recwB65msRX01JISW",
@@ -67307,7 +67443,53 @@
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagery": {
+    "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-22-Ireland.jpg",
+    "alt": "A long cedar-clad garden pod with white render corners and two glazed openings, on a lawn in a suburban back garden.",
+    "credit": "Image: The Pod Factory",
+    "supplier": "The Pod Factory",
+    "rightsRecord": "IPO-050",
+    "assetRecord": "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN",
+    "permittedPrefix": "https://www.thepodfactory.ie/",
+    "linkBack": "https://www.thepodfactory.ie/",
+    "presentationTier": "A"
+   },
+   "imagerySet": [
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-22-Ireland.jpg",
+     "alt": "A long cedar-clad garden pod with white render corners and two glazed openings, on a lawn in a suburban back garden.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Ireland-Pod-22.jpg",
+     "alt": "A cedar and white-render garden pod at the end of a long, planted back garden with a curving path.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-06-POD22-WIDE",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Granny-Flat-Garden-Room-22-Ireland.jpg",
+     "alt": "A cedar-clad pod front with a sliding glass door, a cast-iron bench and potted flowers on gravel.",
+     "credit": "Image: The Pod Factory",
+     "supplier": "The Pod Factory",
+     "rightsRecord": "IPO-050",
+     "assetRecord": "PN-ASSET-PODFACTORY-PF-07-POD22-GRAVEL",
+     "permittedPrefix": "https://www.thepodfactory.ie/",
+     "linkBack": "https://www.thepodfactory.ie/",
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "rec45XRwQ4qqGCQbv",
