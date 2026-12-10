@@ -303,6 +303,25 @@ IMG_DIMS.update({
     "recvHKzv3ojOozJCG": (1600, 1200),
     "recyz2arjsX1KE6dq": (1600, 2000)
 })
+# SHORTLIST PREVIEW IMAGERY (review branch, 10 Dec 2026). The Pod Factory's sizes are the
+# natural sizes recorded with each photograph's sha256 in supplier-preview-system/showcases/
+# the-pod-factory/showcase.json when it was published; NOOK's are PlotNua's hosted 1600 px
+# copies as built by supplier-preview-system/build-nook-prefab-showcase.py.
+IMG_DIMS.update({
+    "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM": (2560, 1182),
+    "PN-ASSET-PODFACTORY-PF-02-POD17-DOORS-OPEN": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-03-POD17-NIGHT": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-04-POD17-INTERIOR": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-06-POD22-WIDE": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-07-POD22-GRAVEL": (900, 600),
+    "PN-ASSET-NOOK-NOOK-10-INSTALLED-SPAIN": (1600, 1066),
+    "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM": (1600, 1600),
+    "PN-ASSET-NOOK-NOOK-20-BLACK-HOME-OFFICE": (1600, 1600),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-KITCHEN-BATHROOM": (1600, 900),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-WINDOW-SEAT": (1600, 900),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-BEDROOM-BATHROOM": (1600, 900),
+})
 # IRISH SAUNA COMPANY ISLAND COLLECTION (founder approval 27 Oct 2026): natural
 # sizes of the eight enumerated product visualisations at ?width=1024, fetched
 # 27 Oct 2026 from irishsaunacompany.com/cdn/shop/files/.
