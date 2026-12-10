@@ -699,6 +699,9 @@ def page_price_view(r):
     return kind, disp, cur
 
 
+OOS_SUFFIX = " \u00b7 Out of stock"
+
+
 def garden_stock_line(r, label):
     """STOCK BESIDE THE PRICE, NEVER IN PLACE OF DELIVERY (founder instruction, 10 Dec
     2026). Atlas's explicit 'Out of Stock' availability state is stated on the row so a
@@ -706,7 +709,7 @@ def garden_stock_line(r, label):
     its own 'Out of stock' label (11 Nov 2026), so it is left exactly as it was."""
     if r.get("availabilityStatus") != "Out of Stock" or label.startswith("Out of stock"):
         return label
-    return label + " \u00b7 Out of stock"
+    return label + OOS_SUFFIX
 
 
 def garden_price_label(r):
@@ -1490,21 +1493,23 @@ def build(fname, P, src):
         for m in c["makers"]:
             shown = [p for p in m["p"] if len(p) > 4 and p[4]]
             for p in shown:
-                if p[4] in (PRICE_UNAVAILABLE, PRICE_ENQUIRY):
+                # 10 Dec 2026: the stock suffix (garden_stock_line) is not part of the price wording.
+                pl = p[4][:-len(OOS_SUFFIX)] if p[4].endswith(OOS_SUFFIX) else p[4]
+                if pl in (PRICE_UNAVAILABLE, PRICE_ENQUIRY):
                     continue   # garden-room labels with no figure (DISC-008 pricing correction)
-                if p[4] == PRICE_UNVERIFIED:
+                if pl == PRICE_UNVERIFIED:
                     # Stage 3D-D2: an ineligible price shows no figure at all.
-                    if re.search(r"[\d€£$]", p[4]) or (len(p) > 5 and p[5].get("fu")):
+                    if re.search(r"[\d€£$]", pl) or (len(p) > 5 and p[5].get("fu")):
                         die("G14 an unverified price shows a figure or an expiry: %s" % p[0])
                     continue
                 if p[0] in WITHHELD:
-                    if re.search(r"[\d€£$]", p[4]): die("G14 a withheld figure is shown: %s" % p[0])
+                    if re.search(r"[\d€£$]", pl): die("G14 a withheld figure is shown: %s" % p[0])
                     continue   # Stage 3C: a withheld figure (price-presentation hold) shows no figure at all
-                cur = "GBP" if "£" in p[4] else "EUR" if "€" in p[4] else "USD" if "$" in p[4] else None
+                cur = "GBP" if "£" in pl else "EUR" if "€" in pl else "USD" if "$" in pl else None
                 if cur is None: die("G14 a price with no recognised currency: %s" % p[0])
                 # the record's own governed currency (garden rooms), else the register's, else EUR
                 want = CORR[p[0]]["publishedCurrency"] if p[0] in CORR else GOV_CUR.get(p[0], "EUR")
-                if cur != "EUR" and p[0] not in CORR and not p[4].endswith(REGION_NOTE.get(cur, "\0")):
+                if cur != "EUR" and p[0] not in CORR and not pl.endswith(REGION_NOTE.get(cur, "\0")):
                     die("G14 %s shows a %s figure without its region note" % (p[0], cur))
                 if cur != want: die("G14 %s is shown in %s, its published currency is %s" % (p[0], cur, want))
                 if p[0] in CORR and "{:,.0f}".format(CORR[p[0]]["amount"]) not in p[4]:
