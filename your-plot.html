@@ -40342,7 +40342,27 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     back.hidden = false;
     await computeAndShowResults(true);
   }
+  /* REVIEW AID, preview only (?preview=shortlist&review=imagery): every
+     product with cleared imagery as a shortlist card, in Atlas order, so the
+     founder can check each photograph and credit in one place. Not a
+     homeowner surface; not linked from anywhere. */
+  function pnSlImageryReview(){
+    const pool = (getEligibleAtlasPool() || []).filter(pnResultPublishable);
+    const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
+    pool.forEach((p, i) => grid.appendChild(pnSlCard({ product: p, availability: scoreAvailabilityConfidence(p) }, i)));
+    pnSl('pnSlKicker').textContent = 'Review only \u00B7 cleared imagery';
+    pnSl('pnSlHeadline').textContent = pool.length + ' garden rooms with cleared imagery, from '
+      + new Set(pool.map(p => p.organisation)).size + ' makers.';
+    pnSl('pnSlSub').textContent = 'Each card shows the strongest cleared image and its required credit. Details opens the full gallery.';
+    pnSl('pnSlMethod').textContent = 'Not a homeowner view. A card that loses its image here is a cleared asset that does not display.';
+    els.matchResultsPanel.hidden = true;
+    pnSl('pnShortlistPanel').hidden = false;
+    els.matchResultsScreen.classList.add('pn-sl-showing');
+    showScreen(els.matchResultsScreen);
+    return pool.map(p => p.id);
+  }
   if (PN_SHORTLIST_PREVIEW) {
+    if (urlParams.get('review') === 'imagery') window.__PN_SL_IMAGERY_REVIEW__ = () => pnSlImageryReview();
     /* Review aid, preview only: what the last shortlist was built from. */
     window.__PN_SL_LAST__ = () => pnSlLast && { dp: decisionProfile && decisionProfile.searchConstraints,
       appearance: decisionProfile && decisionProfile.appearancePreference,
