@@ -354,6 +354,22 @@ console.log('='.repeat(78));
         ordered.every(e => L.pnResultPublishable(e.product)));
 }
 
+/* 10 DEC 2026 — THE WILDCARD IS A RESULTS SURFACE TOO.
+   selectPlotTwist() puts one product on the Results page as the Wildcard.
+   It read getEligibleAtlasPool() directly, so on an open budget it featured
+   a product with no governed imagery (Waltons' Thoresby). Nothing above
+   could see that: this proof exercised the ranked set only. The selector's
+   own source must now narrow its candidates with pnResultPublishable. */
+console.log('\n' + '='.repeat(78) + '\n  WILDCARD SELECTOR\n' + '='.repeat(78));
+{
+  const body = slice('  function selectPlotTwist(primaryResult, shownIds){',
+                     '\n  }\n', 'selectPlotTwist');
+  check('the Wildcard draws its candidates from the publishable pool',
+        /const pool = eligible\.filter\(pnResultPublishable\)/.test(body));
+  check('the Wildcard does not rank the raw eligible pool',
+        !/pool = getEligibleAtlasPool\(\)/.test(body));
+}
+
 try { unlinkSync(tmp); } catch (e) { /* best effort */ }
 console.log('\n' + '='.repeat(78));
 console.log(ok ? 'PROOF COMPLETE — only publishable products reach Results, and Atlas still ranks them'

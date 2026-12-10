@@ -24297,12 +24297,22 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (!primaryResult || !primaryResult.product) return null;
     /* MATCH-ELIGIBILITY-001 — the Plot Twist SELECTS a product to put in
        front of a homeowner, so it draws from the eligible pool too. */
-    let pool = [];
-    try { pool = getEligibleAtlasPool() || []; } catch (e) { return null; }
+    /* 10 DEC 2026 — THE WILDCARD OBEYS THE PUBLICATION GATE.
+       rankGardenRoomCandidates() narrows what may be SHOWN to
+       pnResultPublishable() and says "No later rule can resurrect a frozen
+       product". This selector read getEligibleAtlasPool() directly, so it
+       did: on an open budget it featured Waltons' Thoresby (no governed
+       imagery, sterling price, UK-only delivery published) as the Wildcard.
+       Candidates now come from the publishable pool only. Maker counts still
+       read the whole eligible pool, because "only N buildings in Atlas" is a
+       statement about Atlas, not about what this page may show. */
+    let eligible = [];
+    try { eligible = getEligibleAtlasPool() || []; } catch (e) { return null; }
+    const pool = eligible.filter(pnResultPublishable);
     if (!pool.length) return null;
 
     const makerCounts = {};
-    pool.forEach(function(x){
+    eligible.forEach(function(x){
       if (x && x.organisation) makerCounts[x.organisation] = (makerCounts[x.organisation] || 0) + 1;
     });
 
