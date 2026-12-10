@@ -99,6 +99,8 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L27 Artwork browsing and header refinements (founder brief 8 Dec 2026): enlarged artwork views are one arrow-key and
       on-screen-arrow carousel; previous/next artwork controls are copied beside the painting; the homepage and Contemporary
       Klarna outlines fit their content; the standard-header Instagram control is visibly larger.
+  L28 Klarna artwork marks and external artist websites (founder brief 10 Dec 2026): every artwork-card renderer uses the
+      payment pilot's eligibility rule for one compact pink Klarna badge, and artist website links open in a new tab.
 """
 import html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
@@ -107,6 +109,7 @@ import plotart_search_content as C
 import plotart_opportunities as OPP
 import plotart_featured as FEAT
 import plotart_shell as SHELL
+import plotart_gallery_pages as P
 from plotart_gallery_pages import ARTIST_SHOWCASE_POSTERS
 import importlib.util as _ilu
 _ch_spec = _ilu.spec_from_file_location("plotart_standard_chrome", os.path.join(os.path.dirname(os.path.abspath(__file__)), "plotart-standard-chrome.py"))
@@ -1467,9 +1470,38 @@ _l27_ig = re.findall(r"\.pa-head--std a\.pa-ig\s*\{([^}]*)", _l27_css)
 need(any('width:48px' in _r.replace(' ', '') and 'height:48px' in _r.replace(' ', '') for _r in _l27_ig)
      and re.search(r"\.pa-head--std a\.pa-ig svg\s*\{[^}]*width:\s*26px;[^}]*height:\s*26px", _l27_css),
      "L27 the standard-header Instagram control must be a prominent 48 px target with a 26 px icon")
+
+# L28 · the small badge is derived from the same narrow eligibility rule as the full Klarna artwork notice. Test all
+# artwork-card renderers directly so a later publication cannot add a badge to a merely priced or available work. Public
+# artist website links preserve PlotArt by opening in a new tab; internal links remain unchanged.
+_l28_pkgs = SEO.public_packages(SITE)
+_l28_pigsy = next((p for p in _l28_pkgs if p["artist"]["slug"] == "pigsy"), None)
+_l28_eligible = [w for w in (_l28_pigsy or {}).get("works", []) if P.klarna_pilot_work(_l28_pigsy["artist"], w)]
+need(_l28_pigsy is not None and {w["id"] for w in _l28_eligible} == P.KLARNA_PIGSY_WORKS,
+     "L28 the public Klarna works must match the payment pilot's exact eligible works")
+if _l28_eligible:
+    _l28_w = _l28_eligible[0]
+    _l28_im = P.main_image(_l28_w)
+    need(all('class="pa-klarna-badge pa-klarna-badge--card"' in rendered for rendered in (
+            P.work_tile(_l28_pigsy, _l28_w, "100vw"), C.collection_card(_l28_pigsy, _l28_w, 1),
+            FEAT._credit(_l28_pigsy, _l28_w, _l28_im, "../artists/pigsy/%s.html" % _l28_w["slug"]))),
+         "L28 every artwork-card renderer must mark an eligible work with the compact Klarna badge")
+    _l28_other = next((w for w in _l28_pigsy["works"] if not P.klarna_pilot_work(_l28_pigsy["artist"], w)), None)
+    need(_l28_other is not None and 'pa-klarna-badge--card' not in P.work_tile(_l28_pigsy, _l28_other, "100vw"),
+         "L28 an artwork outside the payment pilot must not receive a Klarna badge")
+need(re.search(r"\.pa-klarna-badge--card\s*\{[^}]*padding:\s*\.08rem \.4rem;[^}]*font-size:\s*\.72rem", _l27_css, re.S) is not None,
+     "L28 the artwork Klarna badge must remain compact")
+for _l28_pkg in _l28_pkgs:
+    if not _l28_pkg["artist"].get("website"):
+        continue
+    _l28_page = open(os.path.join(PA, "artists", _l28_pkg["artist"]["slug"], "index.html"), encoding="utf-8").read()
+    _l28_link = re.search(r'<a\b([^>]*data-pa-track="artist_website"[^>]*)>', _l28_page)
+    need(_l28_link is not None and 'target="_blank"' in _l28_link.group(1) and 'rel="noopener nofollow"' in _l28_link.group(1)
+         and "opens in a new tab" in _l28_page,
+         "L28 %s artist website must open in a new tab" % _l28_pkg["artist"]["slug"])
 if problems:
     print("PLOTART LAUNCH · FAILED (%d)" % len(problems))
     for x in problems:
         print("  " + x)
     sys.exit(1)
-print("PLOTART LAUNCH · OK — L1-L27 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))
+print("PLOTART LAUNCH · OK — L1-L28 on %d pages · applications %s · artist applications %s · Art for Hire %s (%d demonstration names checked absent)" % (len(PAGES), STATE, GA_STATE, ("ON" + (", enquiry form on" if HIRE_FORM else "")) if HIRE_ON else "off", len(demo_names)))

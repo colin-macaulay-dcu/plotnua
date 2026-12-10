@@ -104,7 +104,7 @@ for p in packages:
             continue
         exp = [">%s</a></h3>" % html.escape(w["title"], quote=True), ">%s</a></p>" % html.escape(p["artist"]["display_name"], quote=True),
                '<p class="pa-coll-meta">%s<' % html.escape(w["medium"], quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
-               '<p class="pa-coll-price">%s</p>' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, P.main_image(w)), quote=True)]   # C6
+               '<p class="pa-coll-price">%s' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, P.main_image(w)), quote=True)]   # C6
         miss = [e for e in exp if e not in c]
         if miss:
             mism.append((w["slug"], miss))
@@ -203,7 +203,7 @@ check("B8 ... and the content-only boundary accepts the regenerated regions", ok
 w2 = next(x for x in pk["works"] if x["availability"] == "available" and big(x) and x.get("price_eur"))
 w2["price_eur"] += 300
 doc = refresh(pk)
-check("B8 a price change is reflected exactly", '<p class="pa-coll-price">%s</p>' % P.euro(w2["price_eur"]) in region(doc))
+check("B8 a price change is reflected exactly", '<p class="pa-coll-price">%s' % P.euro(w2["price_eur"]) in region(doc))
 ok, out = boundary()
 check("B8 ... and the boundary accepts it", ok, out)
 w2["h_cm"], w2["w_cm"] = 60, 80

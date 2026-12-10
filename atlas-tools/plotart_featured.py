@@ -224,11 +224,12 @@ def representative(pkg, choice, deliberate=False):
     return (w, _main(w)) if w else (None, None)
 
 
-def _credit(w, im, page):
+def _credit(pkg, w, im, page):
     year = (", %s" % E(w["year"])) if w.get("year") else ""
     photo = (' · <span class="pa-fa-photo">Photo: %s</span>' % E(im["photo_credit"])) if im.get("photo_credit") else ""
     return ('<span class="pa-fa-work"><a href="%s" data-pa-track="gallery_card_work"><i>%s</i></a>%s%s</span>'
-            '<strong class="pa-fa-price">%s</strong>') % (E(page), E(w["title"]), year, photo, E(P.price_line(w)))
+            '<strong class="pa-fa-price">%s%s</strong>') % (
+                E(page), E(w["title"]), year, photo, E(P.price_line(w)), P.klarna_card_badge(pkg["artist"], w))
 
 
 def _text(pkg, gallery, cls=""):
@@ -262,7 +263,7 @@ def _opening_item(pkg, w, im, base):
     return ('\n    <li class="pa-op-item" data-pa-opening="%s:%s" data-pa-artist-county%s><figure class="pa-op-fig">'
             '<a class="pa-op-art" href="%s" data-pa-track="gallery_opening_artwork" tabindex="-1" aria-hidden="true">%s</a>'
             '<figcaption class="pa-fa-credit pa-op-credit">%s</figcaption></figure>%s</li>') % (
-        slug, w["id"], _county_attr(pkg), E(page), _img(im, gallery, "(max-width:639px) 78vw, 31vw", lazy=False), _credit(w, im, page),
+        slug, w["id"], _county_attr(pkg), E(page), _img(im, gallery, "(max-width:639px) 78vw, 31vw", lazy=False), _credit(pkg, w, im, page),
         _text(pkg, gallery, " pa-op-text"))
 
 
@@ -275,7 +276,7 @@ def _card(pkg, w, im, base, choice):
         page = "%s%s.html" % (gallery, w["slug"])
         fig = ('<figure class="pa-fa-fig"><a class="pa-fa-art" href="%s" data-pa-track="gallery_card_artwork">%s</a>'
                '<figcaption class="pa-fa-credit">%s</figcaption></figure>') % (
-            E(gallery), _img(im, gallery, "(max-width:639px) 92vw, (max-width:1099px) 46vw, 31vw"), _credit(w, im, page))
+            E(gallery), _img(im, gallery, "(max-width:639px) 92vw, (max-width:1099px) 46vw, 31vw"), _credit(pkg, w, im, page))
     return '\n    <li class="pa-fa-item%s" data-pa-curated="%s:%s" data-pa-artist-county%s>%s%s</li>' % (
         "" if fig else " is-textonly", slug, choice or "auto", _county_attr(pkg), fig, _text(pkg, gallery))
 

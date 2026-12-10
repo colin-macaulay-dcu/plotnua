@@ -319,10 +319,11 @@ def collection_card(pkg, w, n, refine=False, price_sort=False, county_filter=Fal
             '<div class="pa-coll-label"><h3 class="pa-coll-title"><a href="%s">%s</a></h3>'
             '<p class="pa-coll-artist"><a href="../artists/%s/">%s</a></p>'
             '<p class="pa-coll-meta">%s<span aria-hidden="true"> · </span><span class="pa-coll-size">%s</span></p>'
-            '<p class="pa-coll-price">%s</p>%s</div></li>') % (
+            '<p class="pa-coll-price">%s%s</p>%s</div></li>') % (
         E(url), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
         ' fetchpriority="high"' if n == 1 else ("" if eager else ' loading="lazy"'),
-        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)), credit)
+        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)),
+        P.klarna_card_badge(a, w), credit)
 
 
 def collection_data(rows, path="artworks/index.html"):
@@ -497,9 +498,10 @@ def band_row(packages, prefix=""):
         url = prefix + work_url(pkg, w)
         cards.append('<li><a class="pa-band-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 44vw, 240px" width="%d" height="%d" '
                      'alt="%s" loading="lazy" decoding="async"></a><p class="pa-band-label">%s</p><p class="pa-band-t"><a href="%s">%s</a></p>'
-                     '<p class="pa-band-m">%s · %s</p></li>' % (
+                     '<p class="pa-band-m">%s · %s%s</p></li>' % (
                          E(url), E(img + d["file"]), E(P.srcset(im, img)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)), E(label),
-                         E(url), E(w["title"]), E(pkg["artist"]["display_name"]), E(P.price_line(w))))
+                         E(url), E(w["title"]), E(pkg["artist"]["display_name"]), E(P.price_line(w)),
+                         P.klarna_card_badge(pkg["artist"], w)))
     return ('<div class="pa-band" aria-labelledby="bandH"><h2 class="pa-band-h" id="bandH">Available now, by price</h2>'
             '<ul class="pa-band-list">%s</ul><p class="pa-band-more"><a href="%sartworks/">See all available artworks<span aria-hidden="true"> →</span></a></p></div>') % (
                 "".join(cards), E(prefix))
@@ -548,10 +550,10 @@ def content(path, packages):
         credit = " · Photograph: " + E(im["photo_credit"]) if im.get("photo_credit") else ""
         cards.append('<li%s%s><a class="pa-guide-art" href="%s"><img src="%s" srcset="%s" sizes="(max-width:700px) 90vw, 380px" '
                      'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></a>'
-                     '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s</p></li>' % (
+                     '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s%s</p></li>' % (
                          sort_price_attr(w), county_attr(pkg), E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
-                         E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w))))
+                         E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)), P.klarna_card_badge(pkg["artist"], w)))
     n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
     return ('<p><strong>%s by %s</strong>, available on PlotArt.</p>'
             '<p>Every available abstract work published on PlotArt, by artists based or working in Ireland, one artist at a time. '

@@ -330,10 +330,10 @@ def work_tile(pkg, w, sizes, track="artist_artwork"):
             '<span class="pa-ag-art"><img src="img/%s" srcset="%s" sizes="%s" '
             'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></span>'
             '<span class="pa-ag-cap"><span class="pa-ag-title">%s</span><span class="pa-ag-sub">%s</span>'
-            '<span class="pa-ag-status">%s</span></span></a></li>' % (
+            '<span class="pa-ag-status">%s%s</span></span></a></li>' % (
                 cls, E(w["slug"]), track, E(d["file"]), E(srcset(im, "img/")), sizes, d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)),
                 E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_line(w)[0]) if x)),
-                E(price_line(w))))
+                E(price_line(w)), klarna_card_badge(pkg["artist"], w)))
 
 
 # Related collections (page fixes, 27 Nov 2026, fixes 5 and 9): a quiet line linking a work, or an artist's gallery, to the
@@ -476,12 +476,18 @@ def additional_links(slug):
 KLARNA_PIGSY_WORKS = {"w1s1ro4dw5a", "w8kmsg8kcef"}
 KLARNA_BADGE = '<span class="pa-klarna-badge">Klarna</span>'
 KLARNA_RISK = '<p class="pa-klarna-risk"><strong>Caution! There is a financial cost to borrowing money.</strong> Credit subject to status (0% APR). 18+. Republic of Ireland residents only. Missed payments may affect future access to Klarna. <a href="https://www.klarna.com/ie/terms-and-conditions/">Klarna terms apply</a>.</p>'
+KLARNA_CARD_BADGE = '<span class="pa-klarna-badge pa-klarna-badge--card" aria-label="Available with Klarna">Klarna</span>'
 
 
 def klarna_pilot_work(artist, work):
     return (artist["slug"] == "pigsy" and work["id"] in KLARNA_PIGSY_WORKS
             and work["availability"] == "available" and not work.get("price_on_request")
             and 0 < (work.get("price_eur") or 0) <= 2100)
+
+
+def klarna_card_badge(artist, work):
+    """The small artwork-card mark. The payment pilot's eligibility rule remains the single source of truth."""
+    return KLARNA_CARD_BADGE if klarna_pilot_work(artist, work) else ""
 
 
 # Showcase exports are kept outside Studio gallery packages so a republish retains the player.
@@ -538,7 +544,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
             E(d["file"]), d["pixels"][0], d["pixels"][1], E(p["alt"]))
     links = []
     if a.get("website"):
-        links.append('<a href="%s" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span></a>' % E(a["website"]))
+        links.append('<a href="%s" target="_blank" rel="noopener nofollow" data-pa-track="artist_website">Website <span aria-hidden="true">↗</span><span class="pa-sr"> (opens in a new tab)</span></a>' % E(a["website"]))
     if a.get("instagram"):
         links.append('<a href="https://www.instagram.com/%s/" rel="noopener nofollow" data-pa-track="artist_instagram">Instagram <span aria-hidden="true">↗</span></a>' % E(a["instagram"]))
     for x in additional_links(a.get("slug")):

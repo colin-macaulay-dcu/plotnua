@@ -97,13 +97,13 @@ for p, w in available:
     im = P.main_image(w)
     exp = [">%s</a></h3>" % html.escape(w["title"], quote=True), ">%s</a></p>" % html.escape(p["artist"]["display_name"], quote=True),
            '<p class="pa-coll-meta">%s<' % html.escape(w["medium"], quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
-           '<p class="pa-coll-price">%s</p>' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, im), quote=True)]   # C6: the artist's alt, composed when weak
+           '<p class="pa-coll-price">%s' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, im), quote=True)]   # C6: the artist's alt, composed when weak
     miss = [e for e in exp if e not in c]
     if miss:
         mism.append((w["slug"], miss))
 check("A3 title, artist, medium (verbatim), size, price and alt text match each export", not mism, mism[:3])
 check("A3 prices shown are the exports' prices or 'Price on request' (no other amount)",
-      sorted(re.findall(r'<p class="pa-coll-price">([^<]+)</p>', page)) == sorted(P.price_line(w) for _, w in available))
+      sorted(re.findall(r'<p class="pa-coll-price">([^<]+)', page)) == sorted(P.price_line(w) for _, w in available))
 
 # A4
 missing = [h for h in hrefs if not (ROOT / "plotart/artworks" / h).resolve().exists()]
@@ -203,7 +203,7 @@ check("A9 the content-only boundary accepts that regenerated region", ok, out)
 rep = next(w for w in work[1]["works"] if w["availability"] == "available" and w.get("price_eur"))
 rep["price_eur"] += 250
 doc = pipeline_refresh([work[1]])
-check("A8 a price change is reflected exactly", '<p class="pa-coll-price">%s</p>' % P.euro(rep["price_eur"]) in region(doc))
+check("A8 a price change is reflected exactly", '<p class="pa-coll-price">%s' % P.euro(rep["price_eur"]) in region(doc))
 ok, out = boundary()
 check("A9 ... and the boundary accepts it", ok, out)
 
@@ -230,8 +230,8 @@ check("A9 the boundary refuses a work injected into the region", not ok, out)
 git(tmp, "reset", "-q", "--hard", "HEAD~1")
 
 doc = dest.read_text()
-first = re.search(r'<p class="pa-coll-price">(€[\d,]+)</p>', doc).group(1)
-dest.write_text(doc.replace('<p class="pa-coll-price">%s</p>' % first, '<p class="pa-coll-price">€1</p>', 1))
+first = re.search(r'<p class="pa-coll-price">(€[\d,]+)', doc).group(1)
+dest.write_text(doc.replace('<p class="pa-coll-price">%s' % first, '<p class="pa-coll-price">€1', 1))
 ok, out = boundary()
 check("A9 the boundary refuses a price that differs from the export", not ok, out)
 subprocess.run(["rm", "-rf", tmp])
