@@ -72,10 +72,20 @@
    "dhash": "2e202424264e7c20",
    "source_sha256": "67bc8495546bcec9e4e4dd4484c61adb0cf1f41e204bcbf004958c9d7e9c7e26",
    "stem": "still-so-beautiful-3"
+  },
+  {
+   "dhash": "2101212307062727",
+   "source_sha256": "9db0232905fc9358598bad993ebae4d64209d8d53e106e71d76f186750404f33",
+   "stem": "breakthrough-1"
+  },
+  {
+   "dhash": "0707070f0f8fc080",
+   "source_sha256": "d6277877795ec7f92fa075568d04aeb348fa029390aa7eed89c0cffee4db1214",
+   "stem": "lingering-summer-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-07T21:39:00.980Z",
+  "approved_at": "2026-12-11T14:10:00.164Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T23:50:38.512Z",
   "licence_accepted_at": "2026-11-30T00:59:56.350Z",
@@ -83,7 +93,7 @@
   "permission_ref": "PA-PERM-ae13tg3cqa5",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -366,6 +376,118 @@
    "title": "Still So Beautiful",
    "w_cm": 100,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "Unframed, ready to hang",
+   "h_cm": 100,
+   "id": "w63y6nc8ody",
+   "images": [
+    {
+     "alt": "Abstract landscape painting with blues, browns and reds",
+     "aspect": 1.7762,
+     "derivatives": [
+      {
+       "file": "breakthrough-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        338
+       ]
+      },
+      {
+       "file": "breakthrough-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        676
+       ]
+      },
+      {
+       "file": "breakthrough-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1126
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      2252
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and oil pastel on canvas",
+   "price_eur": 2250,
+   "price_on_request": false,
+   "slug": "breakthrough",
+   "title": "Breakthrough",
+   "w_cm": 150,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": null,
+   "h_cm": 80,
+   "id": "wb6iw46sizs",
+   "images": [
+    {
+     "alt": "Abstract landscape with blues, greens and pinks",
+     "aspect": 0.99973,
+     "derivatives": [
+      {
+       "file": "lingering-summer-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "lingering-summer-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "lingering-summer-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1999,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3734,
+      3735
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and marble dust on canvas",
+   "price_eur": 1400,
+   "price_on_request": false,
+   "slug": "lingering-summer",
+   "title": "Lingering Summer",
+   "w_cm": 80,
+   "year": 2025
   }
  ]
 }
