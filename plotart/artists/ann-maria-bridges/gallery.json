@@ -1,0 +1,117 @@
+{
+ "artist": {
+  "bio": "Colour has always been at the heart of my work, but my interest lies in what can be created through it.  Much like the composition of a piece of music, it is the relationship between the individual elements that gives rise to something greater than the parts themselves.\n\nThrough colour, form and mark-making and my love of the medium itself,  I search for a sense of order and harmony, perhaps reflecting our human desire to make sense of things. Suggestions of landscape, traces of memory and the movement of paint become part of this exploration, without defining it.\n\nI paint to give form to something for which there are no words.  A painting that offers more than what is immediately visible; something to look into and beyond, a space in which the mind can wander, contemplate and find rest.",
+  "county": null,
+  "display_name": "Ann Maria Bridges",
+  "founding": false,
+  "instagram": "ambridges",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "The artist in studio",
+   "aspect": 1.0266,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      584
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1158,
+    1128
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "ann-maria-bridges",
+  "statement": null,
+  "website": "https://www.ambridgesart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "614d0426e4c4cbcb",
+   "source_sha256": "eff8b87d1e7db980fe2e3213152e4b9f71e9072bff07db5f74fd67131d3e180a",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "00d4c8d0c4cccc00",
+   "source_sha256": "2dba9125900c0dd8a03adaaf4c54244df3b2e56bcb7e27e2db562b9a8f03b27d",
+   "stem": "behind-the-veil-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-11T15:51:38.321Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-11T15:51:38.321Z",
+  "licence_accepted_at": "2026-12-10T13:32:24.473Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-ay5kdq205hr",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "‘Behind the Veil’ is about whats beneath the surface, what we hide behind,   glimpses into and glimpsing out from.",
+   "h_cm": 100,
+   "id": "w51hh3cqvg1",
+   "images": [
+    {
+     "alt": "Taken with iPhone",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "behind-the-veil-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "behind-the-veil-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "behind-the-veil-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1500,
+      2000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "On canvas",
+   "medium": "Oil paint",
+   "price_eur": 2600,
+   "price_on_request": false,
+   "slug": "behind-the-veil",
+   "title": "Behind The Veil",
+   "w_cm": 100,
+   "year": 2026
+  }
+ ]
+}

@@ -44390,6 +44390,130 @@
       "source_sha256": "d6277877795ec7f92fa075568d04aeb348fa029390aa7eed89c0cffee4db1214",
       "subject": "artwork",
       "work_slug": "lingering-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ann-maria-bridges",
+      "asset": "plotart/artists/ann-maria-bridges/img/portrait-600.webp",
+      "bytes": 52612,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ay5kdq205hr",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        584
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c543ce768dd7ce581c112f103450fca3c847edf19d7becd24be1e3ca91b01db9",
+      "source_sha256": "eff8b87d1e7db980fe2e3213152e4b9f71e9072bff07db5f74fd67131d3e180a",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ann-maria-bridges",
+      "asset": "plotart/artists/ann-maria-bridges/img/behind-the-veil-1-600.webp",
+      "bytes": 11162,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ay5kdq205hr",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d2082a751ba3c84d98e525ead3a43504f934cac72284fa62a77ad990ddd38755",
+      "source_sha256": "2dba9125900c0dd8a03adaaf4c54244df3b2e56bcb7e27e2db562b9a8f03b27d",
+      "subject": "artwork",
+      "work_slug": "behind-the-veil"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ann-maria-bridges",
+      "asset": "plotart/artists/ann-maria-bridges/img/behind-the-veil-1-1200.webp",
+      "bytes": 28598,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ay5kdq205hr",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8156b19e023f915085a4891a4fee7a9bf3e8763e12e12e684251d8ea9f1b015c",
+      "source_sha256": "2dba9125900c0dd8a03adaaf4c54244df3b2e56bcb7e27e2db562b9a8f03b27d",
+      "subject": "artwork",
+      "work_slug": "behind-the-veil"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "ann-maria-bridges",
+      "asset": "plotart/artists/ann-maria-bridges/img/behind-the-veil-1-2000.webp",
+      "bytes": 58242,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ay5kdq205hr",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b8c9da4c76e209408f6fe22fdb8cb0f33827c4f90237998ee6f550c3a3c0a48",
+      "source_sha256": "2dba9125900c0dd8a03adaaf4c54244df3b2e56bcb7e27e2db562b9a8f03b27d",
+      "subject": "artwork",
+      "work_slug": "behind-the-veil"
     }
   ],
   "legacy_undeclared": [
