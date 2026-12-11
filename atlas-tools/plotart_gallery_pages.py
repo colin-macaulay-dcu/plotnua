@@ -33,6 +33,7 @@ BIO_PROOFREADING = {
         ("Dáíre Lynch is a representational figurative artist born in Dublin, Ireland though now resides in West Cork. .He trained",
          "Dáíre Lynch is a representational figurative artist born in Dublin, Ireland, and now resides in West Cork. He trained"),
     ),
+    "jane-belton": "fable-1-600.webp",
     "karen-ebbs": (
         ("I am Dublin-born visual artist", "I am a Dublin-born visual artist"),
     ),
