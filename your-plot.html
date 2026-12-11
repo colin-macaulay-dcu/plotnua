@@ -15077,6 +15077,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
              ? raw.price : undefined,
       priceFreshUntil: (typeof raw.priceFreshUntil === 'string') ? raw.priceFreshUntil : undefined,
       priceState: pnPriceGoverned(raw) ? pnPriceStateOf(raw) : undefined,
+      /* 10 DEC 2026 — CARRIED, BECAUSE budgetFit() REQUIRES IT. budgetFit()
+         returns 1 ("price unknown") unless priceSafeForMatching === true, and
+         this normaliser never copied the field. Measured in the page on
+         10 Dec: 0 of 580 pool products carried it, so every product scored 1
+         for every band and the homeowner's budget answer never moved the
+         ranking. The proofs did not see it: they run budgetFit() on raw
+         universe records, which do carry the field. Only a strict boolean is
+         carried; anything else stays undefined, which pnPriceIsCurrent()
+         already treats as "no verdict". */
+      priceSafeForMatching: (typeof raw.priceSafeForMatching === 'boolean') ? raw.priceSafeForMatching : undefined,
       /* ATLAS 487 BATCH 2 PIECE 2H-2 — was `raw.currency || 'EUR'`, which
          MANUFACTURED euro for every product Atlas holds no currency for. On
          the current 487 that is 266 products; none of them carries a usable
@@ -15266,7 +15276,21 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   // dataset. The legacy 47-product Artist Studio export is retained only as a
   // last resort so an older working copy still opens, and whichever file wins
   // is RECORDED rather than assumed — the runtime panel reads it.
-  const ATLAS_POOL_SOURCES = ['garden-room-recommendation-universe-v1.json', 'recommendation-universe-v1.json', 'atlas-match-pool.json'];
+  /* 10 DEC 2026 — THE LEGACY FALLBACKS ARE RETIRED FROM THIS JOURNEY.
+     They were "a last resort so an older working copy still opens". In
+     production they were a silent substitution: if the governed universe
+     failed to load, a homeowner was ranked against recommendation-universe-v1
+     (25 Aug 2026) or atlas-match-pool.json instead. Measured against Atlas on
+     10 Dec: those two files carry 15 products Atlas no longer files as garden
+     rooms (All In One Cabins' bedroom cabins, Concept Modular, MyCabin.ie, the
+     Booths annexes) and 11 price figures the governed universe keeps out of
+     matching, with none of its holds, gates or price governance.
+     The governed file is now the only source, asked for twice (a transient
+     failure is retried once), and adoptAtlasPool() refuses anything that does
+     not declare the governed schema. A failure reaches the existing honest
+     state (showAtlasLoadFailure), never a stale ranking. */
+  const ATLAS_POOL_SCHEMA = 'plotnua.garden-room-recommendation-universe';
+  const ATLAS_POOL_SOURCES = ['garden-room-recommendation-universe-v1.json', 'garden-room-recommendation-universe-v1.json'];
   let atlasMatchPoolSource = null;
   let atlasMatchPoolGenerated = null;
   /* EVID-004A — organisation-keyed supplier evidence, shipped alongside the
@@ -15320,6 +15344,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // Accept either a bare array (legacy) or { generated, products } (v1).
     const products = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : null);
     if (!products) throw new Error('Unexpected JSON shape');
+    if (Array.isArray(data) || data.schema !== ATLAS_POOL_SCHEMA) {
+      throw new Error(file + ': not the governed garden-room universe (schema '
+        + (Array.isArray(data) ? 'none' : String(data.schema)) + ')');
+    }
     /* Assigned only if validation returns. If it throws, atlasMatchPool keeps
        whatever it held and no partial pool is ever adopted. */
     atlasMatchPool = validateAtlasPool(products.map(normalizePoolProduct), file);
@@ -15339,7 +15367,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       return Promise.reject(new Error('no Atlas export could be loaded'));
     }
     const file = ATLAS_POOL_SOURCES[index];
-    return fetch(file)
+    /* The retry bypasses the HTTP cache, so a truncated first response cannot
+       be served back to it. */
+    return fetch(file, index > 0 ? { cache: 'reload' } : undefined)
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(data => adoptAtlasPool(data, file))
       .catch(() => loadAtlasPool(index + 1));
@@ -22033,6 +22063,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     { label: 'Design', keys: ['designLanguage'], flat: null },
   ];
 
+  const PN_STOCK_LABEL = {
+    'Out of Stock': ['Out of stock', 'The retailer lists this model as out of stock. Ask when it will be available before planning around it.'],
+    'In Stock': ['In stock', null],
+  };
+
   function pnReconcile(product){
     const knows = [], checks = [];
     PN_KNOWS_ROWS.forEach(function(row){
@@ -22122,6 +22157,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       if (k.label !== 'Irish availability') return;
       k.label = 'Availability'; k.statement = regionOnly; k.conflict = null;
     });
+    /* STOCK — its own row, never folded into Irish availability: a product can
+       deliver to Ireland and still be out of stock. Shown only for Atlas's two
+       explicit stock states; 'Available to Order' and unknown say nothing about
+       stock and add no row. */
+    const stock = PN_STOCK_LABEL[product.availabilityStatus];
+    if (stock){
+      const at = knows.findIndex(function(k){ return k.label === 'Irish availability' || k.label === 'Availability'; });
+      const row = { label: 'Stock', statement: stock[0], conflict: null, scope: null, meaning: stock[1], state: 'flat' };
+      if (at >= 0) knows.splice(at + 1, 0, row); else knows.push(row);
+    }
     return { knows: knows, checks: checks };
   }
 
@@ -24277,12 +24322,22 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (!primaryResult || !primaryResult.product) return null;
     /* MATCH-ELIGIBILITY-001 — the Plot Twist SELECTS a product to put in
        front of a homeowner, so it draws from the eligible pool too. */
-    let pool = [];
-    try { pool = getEligibleAtlasPool() || []; } catch (e) { return null; }
+    /* 10 DEC 2026 — THE WILDCARD OBEYS THE PUBLICATION GATE.
+       rankGardenRoomCandidates() narrows what may be SHOWN to
+       pnResultPublishable() and says "No later rule can resurrect a frozen
+       product". This selector read getEligibleAtlasPool() directly, so it
+       did: on an open budget it featured Waltons' Thoresby (no governed
+       imagery, sterling price, UK-only delivery published) as the Wildcard.
+       Candidates now come from the publishable pool only. Maker counts still
+       read the whole eligible pool, because "only N buildings in Atlas" is a
+       statement about Atlas, not about what this page may show. */
+    let eligible = [];
+    try { eligible = getEligibleAtlasPool() || []; } catch (e) { return null; }
+    const pool = eligible.filter(pnResultPublishable);
     if (!pool.length) return null;
 
     const makerCounts = {};
-    pool.forEach(function(x){
+    eligible.forEach(function(x){
       if (x && x.organisation) makerCounts[x.organisation] = (makerCounts[x.organisation] || 0) + 1;
     });
 
