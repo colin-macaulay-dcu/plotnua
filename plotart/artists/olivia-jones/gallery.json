@@ -131,10 +131,20 @@
    "dhash": "1c1c1c1c1cbcf080",
    "source_sha256": "5cd5099e302e88844780ae084cfd95f7760eda29b107b70be25d288b15270198",
    "stem": "streaming-pink-3"
+  },
+  {
+   "dhash": "090e1733170e4c0b",
+   "source_sha256": "63016ccfd6ab6318d197476e14a35f76dcd56c7d93b541736a52ab25716724ed",
+   "stem": "modern-love-2-1"
+  },
+  {
+   "dhash": "0b0f8fc70f0f8f83",
+   "source_sha256": "645940ce0cb72f0745c8614d4da9da358f6768e28a3ef57079e67a2d09efb3e3",
+   "stem": "modern-love-2-2"
   }
  ],
  "publication": {
-  "approved_at": "2026-11-19T16:04:34.687Z",
+  "approved_at": "2026-12-10T20:24:44.956Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-17T22:09:36.034Z",
   "licence_accepted_at": "2026-11-17T19:20:21.556Z",
@@ -142,7 +152,7 @@
   "permission_ref": "PA-PERM-aaxjweseh6t",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -817,6 +827,90 @@
    "title": "'Streaming Pink'",
    "w_cm": 50,
    "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "reserved",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 50,
+   "id": "wh2nctqly4k",
+   "images": [
+    {
+     "alt": "Blue abstract architectural painting",
+     "aspect": 1.00972,
+     "derivatives": [
+      {
+       "file": "modern-love-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        594
+       ]
+      },
+      {
+       "file": "modern-love-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1188
+       ]
+      },
+      {
+       "file": "modern-love-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1981
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3013,
+      2984
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Blue abstract architectural painting",
+     "aspect": 1.5,
+     "derivatives": [
+      {
+       "file": "modern-love-2-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        400
+       ]
+      },
+      {
+       "file": "modern-love-2-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1333
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5760,
+      3840
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "modern-love-2",
+   "title": "Modern Love 2",
+   "w_cm": 50,
+   "year": 2025
   }
  ]
 }
