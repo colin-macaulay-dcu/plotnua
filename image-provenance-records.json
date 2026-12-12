@@ -26661,285 +26661,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/portrait-600.webp",
-      "bytes": 46352,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        400,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "de83d9154fcd8c346c52edeab252d7049477dc242740dc4d04053b4b5abd988b",
-      "source_sha256": "24da772b16914bcfcf2f0be77421e8e3f0398cd94884afc43e893c7cf57ab6fb",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-600.webp",
-      "bytes": 94354,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        499
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "63c2bf5f95d685d16f536fde25d3fe79f1fed24c2515ef1b25e9bc248edd8ec0",
-      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
-      "subject": "artwork",
-      "work_slug": "after-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-1200.webp",
-      "bytes": 316072,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        999
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "092077708787c50e0fc231f509411b113cc56b5a415fc3ecd0fb66827cb77c43",
-      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
-      "subject": "artwork",
-      "work_slug": "after-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-2000.webp",
-      "bytes": 630858,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1665
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "895729c445f29740a2a9c2eec344da34bc8b015480766d9de67bbc7732e04de6",
-      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
-      "subject": "artwork",
-      "work_slug": "after-the-tide"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/everything-moves-1-600.webp",
-      "bytes": 90360,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        402
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6e7136687867fe9115430ff89d89ba4735edec64981e0fe6a689dcd9d053f06e",
-      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
-      "subject": "artwork",
-      "work_slug": "everything-moves"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/everything-moves-1-1200.webp",
-      "bytes": 332664,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        805
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ef9ab16771014d2b81227be1f4ff5a30c5f4128360de6ec31a8427151c23ed9a",
-      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
-      "subject": "artwork",
-      "work_slug": "everything-moves"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/everything-moves-1-2000.webp",
-      "bytes": 792162,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1342
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "87bee545484d16812da9f3b0896ac49a28a6743279b3857fe9505a22bca693fa",
-      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
-      "subject": "artwork",
-      "work_slug": "everything-moves"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/everything-moves-2-600.webp",
-      "bytes": 34718,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "08f0cf9c44c2955c0fa0e3ee1c5950d7159264b5e4daa336bf479b9af9089f97",
-      "source_sha256": "6ca3cdefc60c6d60c660263d4519fe413dc246e6b31ca695af9bd77ccd9bdc76",
-      "subject": "artwork",
-      "work_slug": "everything-moves"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "leah-ward",
-      "asset": "plotart/artists/leah-ward/img/everything-moves-2-2000.webp",
-      "bytes": 312412,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-arnuddz6wbe",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5db83075216ce9c75006517a37b6c449870f613bb371961557136092eebf103a",
-      "source_sha256": "6ca3cdefc60c6d60c660263d4519fe413dc246e6b31ca695af9bd77ccd9bdc76",
-      "subject": "artwork",
-      "work_slug": "everything-moves"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "daire-lynch",
       "asset": "plotart/artists/daire-lynch/img/portrait-600.webp",
       "bytes": 9836,
@@ -44514,6 +44235,471 @@
       "source_sha256": "2dba9125900c0dd8a03adaaf4c54244df3b2e56bcb7e27e2db562b9a8f03b27d",
       "subject": "artwork",
       "work_slug": "behind-the-veil"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/portrait-600.webp",
+      "bytes": 46352,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        400,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "de83d9154fcd8c346c52edeab252d7049477dc242740dc4d04053b4b5abd988b",
+      "source_sha256": "24da772b16914bcfcf2f0be77421e8e3f0398cd94884afc43e893c7cf57ab6fb",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-600.webp",
+      "bytes": 94354,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        499
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "63c2bf5f95d685d16f536fde25d3fe79f1fed24c2515ef1b25e9bc248edd8ec0",
+      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
+      "subject": "artwork",
+      "work_slug": "after-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-1200.webp",
+      "bytes": 316072,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        999
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "092077708787c50e0fc231f509411b113cc56b5a415fc3ecd0fb66827cb77c43",
+      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
+      "subject": "artwork",
+      "work_slug": "after-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/after-the-tide-1-2000.webp",
+      "bytes": 630858,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1665
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "895729c445f29740a2a9c2eec344da34bc8b015480766d9de67bbc7732e04de6",
+      "source_sha256": "57c4d16c71ed6e336c3f8c53cfa0c9078a961c8310e5fe73be356c48dfa2d22b",
+      "subject": "artwork",
+      "work_slug": "after-the-tide"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/everything-moves-1-600.webp",
+      "bytes": 90360,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        402
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6e7136687867fe9115430ff89d89ba4735edec64981e0fe6a689dcd9d053f06e",
+      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
+      "subject": "artwork",
+      "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/everything-moves-1-1200.webp",
+      "bytes": 332664,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        805
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ef9ab16771014d2b81227be1f4ff5a30c5f4128360de6ec31a8427151c23ed9a",
+      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
+      "subject": "artwork",
+      "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/everything-moves-1-2000.webp",
+      "bytes": 792162,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1342
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "87bee545484d16812da9f3b0896ac49a28a6743279b3857fe9505a22bca693fa",
+      "source_sha256": "12cde8ac5a46ea6590e69fc9d0fce62cbd3472d2c1523ef7c7889f1e45e2e467",
+      "subject": "artwork",
+      "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/everything-moves-2-600.webp",
+      "bytes": 34718,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "08f0cf9c44c2955c0fa0e3ee1c5950d7159264b5e4daa336bf479b9af9089f97",
+      "source_sha256": "6ca3cdefc60c6d60c660263d4519fe413dc246e6b31ca695af9bd77ccd9bdc76",
+      "subject": "artwork",
+      "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/everything-moves-2-2000.webp",
+      "bytes": 312412,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5db83075216ce9c75006517a37b6c449870f613bb371961557136092eebf103a",
+      "source_sha256": "6ca3cdefc60c6d60c660263d4519fe413dc246e6b31ca695af9bd77ccd9bdc76",
+      "subject": "artwork",
+      "work_slug": "everything-moves"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/breath-of-fresh-air-1-600.webp",
+      "bytes": 52274,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        446
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "76c60c2a30c757b4c3cfb0c7c2dfee41274b49582361b0d4e03a540c11f27299",
+      "source_sha256": "76bf23fec426295b2f0000cb21d7b8213db226c376e1423066e36f06622ab161",
+      "subject": "artwork",
+      "work_slug": "breath-of-fresh-air"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/breath-of-fresh-air-1-1200.webp",
+      "bytes": 201546,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        892
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a8139f69fb2b36020a0b307a27a6a551c7596b72acd501ea69095e8be112007b",
+      "source_sha256": "76bf23fec426295b2f0000cb21d7b8213db226c376e1423066e36f06622ab161",
+      "subject": "artwork",
+      "work_slug": "breath-of-fresh-air"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/breath-of-fresh-air-1-2000.webp",
+      "bytes": 502310,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1487
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "652a45775368b4df888cc0f03c12b1b4f280067763d63437b61e535042295965",
+      "source_sha256": "76bf23fec426295b2f0000cb21d7b8213db226c376e1423066e36f06622ab161",
+      "subject": "artwork",
+      "work_slug": "breath-of-fresh-air"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/unicorn-1-600.webp",
+      "bytes": 45194,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        315
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae6827709fba02141f7dd2a44e3d1cf4673248fd52afc942665318c5224221ba",
+      "source_sha256": "2b0b95bb9ca0bef928b81d9168dd4ba58ce9dcb3ae1cef95ff56a8555ba59d06",
+      "subject": "artwork",
+      "work_slug": "unicorn"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/unicorn-1-1200.webp",
+      "bytes": 133690,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        630
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8557d908e03a992df88707838fe81690dd1839d68068ed1dc20b1725ed4b5842",
+      "source_sha256": "2b0b95bb9ca0bef928b81d9168dd4ba58ce9dcb3ae1cef95ff56a8555ba59d06",
+      "subject": "artwork",
+      "work_slug": "unicorn"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "leah-ward",
+      "asset": "plotart/artists/leah-ward/img/unicorn-1-2000.webp",
+      "bytes": 246080,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-arnuddz6wbe",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1050
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5bffd6c8a2aa0212fb686ce8f8d6b9776b4936e521d4a172bbd565ffa4f0108a",
+      "source_sha256": "2b0b95bb9ca0bef928b81d9168dd4ba58ce9dcb3ae1cef95ff56a8555ba59d06",
+      "subject": "artwork",
+      "work_slug": "unicorn"
     }
   ],
   "legacy_undeclared": [
