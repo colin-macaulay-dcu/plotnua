@@ -44700,6 +44700,99 @@
       "source_sha256": "2b0b95bb9ca0bef928b81d9168dd4ba58ce9dcb3ae1cef95ff56a8555ba59d06",
       "subject": "artwork",
       "work_slug": "unicorn"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-600.webp",
+      "bytes": 67660,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        447,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf4f213b4c175f9ce50f1dcd86f57145e6c3bf777e461ed66af6466f242eb51d",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-1200.webp",
+      "bytes": 274296,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        895,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "77b8aa0746a858d269544fab115648a66de667e094ddbdff37098e30b9a1067f",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-2000.webp",
+      "bytes": 717696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1491,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eb5d33fbeeb115c824857e27e1b01876c6bf663699caba68fd07ea958d0f31bf",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
     }
   ],
   "legacy_undeclared": [
