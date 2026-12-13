@@ -1,7 +1,7 @@
 {
  "artist": {
   "bio": "Inspired from a young age by his grandfather, a Polish landscape painter, Remy Szutran began painting in childhood, earning recognition and winning several youth art competitions early on. Now based in Carlow, Ireland, he is a visual artist and muralist whose paintings are held in private collections alongside a multidisciplinary practice spanning computer graphics, children’s book illustration, large-scale murals, and occasional tattooing for friends. Working predominantly in large formats, he pairs bold, high-contrast color with expressive palette-knife texture and sharp compositional structure. His background in graphic design and illustration shapes clear focal points and visual storytelling, while mural work informs his confidence on a grand scale. Each canvas is created to command presence within a space while inviting a closer look at its layered surfaces and subtle narratives.",
-  "county": null,
+  "county": "Carlow",
   "display_name": "Remy Szutran",
   "founding": false,
   "instagram": "remy_szutran",
@@ -26,7 +26,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-13T14:11:54.523Z",
+  "approved_at": "2026-12-13T19:07:24.968Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-13T14:11:54.523Z",
   "licence_accepted_at": "2026-12-06T21:51:43.167Z",
@@ -34,7 +34,7 @@
   "permission_ref": "PA-PERM-ayd3bb5jh1d",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -87,7 +87,7 @@
    ],
    "materials": "Acrylic paint, palette knife, stretched canvas",
    "medium": "Acrylic on canvas",
-   "price_eur": 1500,
+   "price_eur": 1650,
    "price_on_request": false,
    "slug": "the-pink-that-knows-no-silence",
    "title": "The Pink That Knows No Silence",
