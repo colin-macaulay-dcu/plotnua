@@ -1,5 +1,5 @@
 /* PlotArt county filtering: compact, native and progressively enhanced. */
-.pa-county[hidden]{display:none!important}
+[hidden]{display:none!important}
 .pa-county{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:14px;color:var(--stone);flex-wrap:wrap}
 .pa-county label{white-space:nowrap}
 .pa-county select{box-sizing:border-box;min-height:40px;max-width:100%;margin:0;padding:8px 34px 8px 12px;border:1px solid var(--line-2);border-radius:999px;background-color:var(--anth);color:var(--ivory);font:inherit;cursor:pointer}

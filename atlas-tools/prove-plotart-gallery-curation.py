@@ -57,6 +57,9 @@ check("B5a the artist directory offers only consented public counties and each a
               F.E((by[slug]["artist"].get("county") or "").strip()) for slug, attrs in county_tags)
       and county_options == sorted({(by[s]["artist"].get("county") or "").strip() for s in shown} - {""}, key=str.casefold)
       and doc0.count("data-pa-county-filter") == 1 and doc0.count("plotart-county.css") == 1 and doc0.count("plotart-county.js") == 1)
+county_css = (ROOT / "plotart" / "assets" / "plotart-county.css").read_text(encoding="utf-8").replace(" ", "")
+check("B5b a selected county actually hides non-matching and unclassified artist cards even though their gallery layout uses display:flex",
+      "[hidden]{display:none!important}" in county_css)
 
 # ---- the rules, on copies of the real packages
 def arr(op, rest, held=()):
