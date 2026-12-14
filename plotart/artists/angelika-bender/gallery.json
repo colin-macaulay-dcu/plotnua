@@ -1,0 +1,159 @@
+{
+ "artist": {
+  "bio": "I describe my work as \"controlled chaos\"—like waves crashing onto land, a steady, calming rhythm that follows no strict rules yet always tells a story. Working primarily on large-scale pieces, I layer natural pigments with materials gathered from the beaches of County Wicklow, including sand, dried seaweed, and reclaimed fishing rope, so there is always a new detail to discover up close or from afar.\n\nBefore moving to Ireland just after my 30th birthday, I spent many years working in the fashion industry. Surrounded by the wild Irish Sea and rugged coastal landscapes, I finally made the leap into full-time painting. Today, my studio practice is deeply rooted in daily coastal rituals—cold sea swims, sunrise walks with my two dogs, and writing cosy fantasy novels—with every piece capturing the raw energy of the Irish coast.",
+  "county": "Wicklow",
+  "display_name": "Angelika Bender",
+  "founding": false,
+  "instagram": "a.k.bender_art",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": null,
+  "practice": "Abstract Painter",
+  "slug": "angelika-bender",
+  "statement": null,
+  "website": "https://www.ak-bender-art.ie/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "64e09038ccc0c0e2",
+   "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+   "stem": "summes-tales-from-the-coastline-1"
+  },
+  {
+   "dhash": "6331dbccc47022f0",
+   "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
+   "stem": "summes-tales-from-the-coastline-2"
+  },
+  {
+   "dhash": "9fb1b0b0c1e0d05f",
+   "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
+   "stem": "summes-tales-from-the-coastline-3"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-14T18:48:51.835Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-14T18:48:51.835Z",
+  "licence_accepted_at": "2026-12-14T18:38:33.019Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-av9nhqsreuk",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "No place on earth as perfect to be\nas summer's splendour by the sea!\n\nPrice is unframed; please contact me for framing options",
+   "h_cm": 76,
+   "id": "wzmlsy2wuyg",
+   "images": [
+    {
+     "alt": "abstract seascape with lavender and yellow highlights",
+     "aspect": 0.79523,
+     "derivatives": [
+      {
+       "file": "summes-tales-from-the-coastline-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        477,
+        600
+       ]
+      },
+      {
+       "file": "summes-tales-from-the-coastline-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        954,
+        1200
+       ]
+      },
+      {
+       "file": "summes-tales-from-the-coastline-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1590,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3666,
+      4610
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "detail shot of abstract painting including lavender and yellow highlights",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "summes-tales-from-the-coastline-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "summes-tales-from-the-coastline-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "example installation of artwork",
+     "aspect": 0.8,
+     "derivatives": [
+      {
+       "file": "summes-tales-from-the-coastline-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        480,
+        600
+       ]
+      },
+      {
+       "file": "summes-tales-from-the-coastline-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1600,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2400,
+      3000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "reclaimed netting, sand",
+   "medium": "Mixed Media",
+   "price_eur": 775,
+   "price_on_request": false,
+   "slug": "summes-tales-from-the-coastline",
+   "title": "Summes Tales from the Coastline",
+   "w_cm": 60,
+   "year": 2026
+  }
+ ]
+}

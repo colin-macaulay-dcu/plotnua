@@ -46498,6 +46498,223 @@
       "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
       "subject": "artwork",
       "work_slug": "fable"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-600.webp",
+      "bytes": 88856,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        477,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d02e5bdf7514b8e15c151e5b48f764b2e3bf6d4add5f14faec6e751e8d64645a",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-1200.webp",
+      "bytes": 396894,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        954,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "94b6b88e635c58419da2908943f365bd00cf12499826ae9af90ae59fde898e7c",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-2000.webp",
+      "bytes": 1105322,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1590,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1bd5255d8b679a928eea19c4311a57ec15dbbaf5c7d3e5403733217eb6c93bb3",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-600.webp",
+      "bytes": 100696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "895feeedb156cd970e32a5dcd7f42aa5c6cd11780433133000a4c81186274ffb",
+      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-2000.webp",
+      "bytes": 604818,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4dd9b8ff109bef37c27e1b7ead4475d5f01809ed2a247ba215a5595b4eb7a785",
+      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-600.webp",
+      "bytes": 30974,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        480,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae3a7e0a9c92d4b8cd8190d8f64e10249ea6e26a567cbb11d0f86537acfb5f5a",
+      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-2000.webp",
+      "bytes": 379254,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1600,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5747fb2797edc8029c3dc4980c040103306add1a9411bee63010f834808a8b0d",
+      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
     }
   ],
   "legacy_undeclared": [
