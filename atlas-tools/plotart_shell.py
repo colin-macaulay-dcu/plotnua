@@ -64,7 +64,7 @@ SERVICES_NAV = SEO.switches().get("services_page") is True
 
 # The existing PlotArt Studio (Cloudflare Access one-time code sign-in). Linked from the footer and the For artists page
 # (founder decision 17 Nov 2026); the address itself is public, the Studio stays behind its sign-in.
-STUDIO = "https://plotart-studio.colin-a41.workers.dev/"
+STUDIO = "https://studio.plotart.ie/login"
 # Artist Login (founder brief 17 Nov 2026): one off-white pill at the right-hand end of every PlotArt header, outside the
 # gallery pills and outside the phone Menu (so it stays visible on phones and is never listed twice). It only links to the
 # existing Studio; signing in stays with the Studio's Cloudflare Access one-time code.
