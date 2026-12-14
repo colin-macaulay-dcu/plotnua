@@ -56,6 +56,8 @@ def apply_v6(text: str) -> str:
 
 
 def without_v6(text: str) -> str:
+    from privacy_v7_layer import without_v7          # V7 and every later layer sit on top of V6: take them off first
+    text = without_v7(text)
     if MARKER not in text:
         return text
     for block in (H7_NEW, GROWER_SUB, S2_NEW, S10_NEW, S12_NEW):

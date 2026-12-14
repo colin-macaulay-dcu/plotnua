@@ -12,7 +12,7 @@ principle of the wording, 28 Nov 2026). V21 is an EXACT, REVERSIBLE edit on V20:
   (Amended 29 Nov 2026, before forwarding was switched on: no re-copying after deletion; encrypted backups and recovery
   history up to 90 days.)
 The "Last updated" label is governed by the V4/V5 verifiers. without_v21() returns the exact page beneath V21
-(privacy_v20_layer.without_v20 takes V21 off first).
+(privacy_v20_layer.without_v20 takes V21 off first; without_v21 takes V22 off first).
 
     python3 atlas-tools/privacy_v21_layer.py --apply     write V21 into privacy.html (with the founder's release approval)
 """
@@ -60,6 +60,8 @@ def apply_v21(text: str) -> str:
 def without_v21(text: str) -> str:
     """The exact page beneath V21. A page without V21 passes through untouched; a page that carries the V21 marker but
     not exactly the governed V21 text raises."""
+    from privacy_v22_layer import without_v22       # V22 (business contacts and outreach, Dec 2026) sits on top of V21: take it off first
+    text = without_v22(text)
     if MARKER not in text:
         return text
     for _, new in PAIRS:
