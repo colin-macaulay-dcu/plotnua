@@ -44793,6 +44793,1060 @@
       "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
       "subject": "artwork",
       "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/portrait-600.webp",
+      "bytes": 97582,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        596
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1708ebade9139787863e1e95d67f1fcc4c012a1b2614707c9910fbb38f78bfa2",
+      "source_sha256": "a22df52fa19101e2d5a8e6faafa2552be647f09d71d6900299eeb7fc875fd09a",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-1-1-600.webp",
+      "bytes": 84218,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        479,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "36f0e796e26ed3e561b313da029d84f5771d3ed678310bdd75e90853b5bf729e",
+      "source_sha256": "a5ab106ec6d9bc249aba558e1a23c1e2427d97a018d6302bdf5f786625148422",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-1"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-1-1-1200.webp",
+      "bytes": 335240,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        959,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e78e7756938167eb7b2ed691f68949b12f35685246881ab5c5a2af2d6fb6324b",
+      "source_sha256": "a5ab106ec6d9bc249aba558e1a23c1e2427d97a018d6302bdf5f786625148422",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-1"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-1-1-2000.webp",
+      "bytes": 949178,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1598,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6d2c79bc229c21afe6cfe19c7cdf2e5c1b69c47bbdedc0aa626d3fbc23ca3be1",
+      "source_sha256": "a5ab106ec6d9bc249aba558e1a23c1e2427d97a018d6302bdf5f786625148422",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-1"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-14-1-600.webp",
+      "bytes": 73222,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        429,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "30bc9f609dce87b92167aa59438ff422d84cec11630d887c1f40edb4737cfd1d",
+      "source_sha256": "d12c31dee9a904a984a532ebd4ec82dcbd14b95a28c47820aedea3471917654f",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-14"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-14-1-1200.webp",
+      "bytes": 368170,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        857,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "59150216071a6899e8400f987fade9c0d01357780c311e08127085db9c7e8bad",
+      "source_sha256": "d12c31dee9a904a984a532ebd4ec82dcbd14b95a28c47820aedea3471917654f",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-14"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-14-1-2000.webp",
+      "bytes": 1120278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1429,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ff5a57c42bb092cfbbd3d57a3f2ac2c34e2b750167042c5f83e0b8baddc95154",
+      "source_sha256": "d12c31dee9a904a984a532ebd4ec82dcbd14b95a28c47820aedea3471917654f",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-14"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-2-1-600.webp",
+      "bytes": 83542,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        479,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7d940b08fe2f3909af9790573b211d2d34ba2e7cd0104a7c2785ed0c9a952c57",
+      "source_sha256": "4a8a2126ba8dc3e6e062e5bda375f46f0a1f5cdeace0913de4b09f8851ddd894",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-2-1-1200.webp",
+      "bytes": 331930,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        957,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e133d26d1f1d7ffa6bc957c34d3d2c64b3c16cdf9ce3a7833e77844b21eb15e0",
+      "source_sha256": "4a8a2126ba8dc3e6e062e5bda375f46f0a1f5cdeace0913de4b09f8851ddd894",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-2-1-2000.webp",
+      "bytes": 931600,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1595,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "62b476b638821bdc22dfd4e4e54567bc613d53f8a8d77651df95cb8b5760cf68",
+      "source_sha256": "4a8a2126ba8dc3e6e062e5bda375f46f0a1f5cdeace0913de4b09f8851ddd894",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-15-1-600.webp",
+      "bytes": 78682,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        431,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f62a3f2fe1c084fd29939b6be1ff68111d5066c3ac3bb674d23badadb7327068",
+      "source_sha256": "81e91a9e3094d1a903bf89ced3eb50a4fd9496ea32d9474a4e94e39bcbc2751a",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-15"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-15-1-1200.webp",
+      "bytes": 360552,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        862,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f94c8b75c64f953e0432be8a49fdb7b192aecd29886a5b829d87a79cbb15e85b",
+      "source_sha256": "81e91a9e3094d1a903bf89ced3eb50a4fd9496ea32d9474a4e94e39bcbc2751a",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-15"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-15-1-2000.webp",
+      "bytes": 1050240,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1437,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e4c30cd191ce67297cc4dd93a9d8d4dba3fc8eb05c845e95d1ee5f672a3efa19",
+      "source_sha256": "81e91a9e3094d1a903bf89ced3eb50a4fd9496ea32d9474a4e94e39bcbc2751a",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-15"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-3-1-600.webp",
+      "bytes": 97356,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        596
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1cd462bfb15dfb2ab46d2bf80e9dad70c0b48341a645e7452dd7498fc4297785",
+      "source_sha256": "c41a920f28ed87999f4cf3b9b83c80e7c019e1055aa297247f7894276841925d",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-3-1-1200.webp",
+      "bytes": 418726,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1192
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d2aae811fd46929f37197b20021b66103fea25f120d97b44ad40d3cfb6375c5d",
+      "source_sha256": "c41a920f28ed87999f4cf3b9b83c80e7c019e1055aa297247f7894276841925d",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-3-1-2000.webp",
+      "bytes": 1188722,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1987
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9233e1fda6b1e24efd4f1448dab09feff38b880282a7d4fd60f438a9004f64ec",
+      "source_sha256": "c41a920f28ed87999f4cf3b9b83c80e7c019e1055aa297247f7894276841925d",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-8-1-600.webp",
+      "bytes": 86770,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        596,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7e1163b05601351e53d562514052b7ca61768c9b57f08bb97e88adfa2a5082bd",
+      "source_sha256": "757f15d90ded8ee07a4fc43d25c39f0d8d77c1b045f58322014fa4fa00b03276",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-8"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-8-1-1200.webp",
+      "bytes": 387098,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1193,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "50798fcea508bd34a28dbe5710aa80899891e12cb03eedc113d256bd5fe2717a",
+      "source_sha256": "757f15d90ded8ee07a4fc43d25c39f0d8d77c1b045f58322014fa4fa00b03276",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-8"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-8-1-2000.webp",
+      "bytes": 1281592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1988,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ffc4908b75b5894ccd7a068c982c2441c9ac514de803e6f428dfc780c419bc40",
+      "source_sha256": "757f15d90ded8ee07a4fc43d25c39f0d8d77c1b045f58322014fa4fa00b03276",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-8"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-9-1-600.webp",
+      "bytes": 61494,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        425,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c694fed59f968ec7840426eea21db57c53bf2649e1bf7a6812c22fc02be399c9",
+      "source_sha256": "4e292fc68176af76d03395f15e5d6e56bf9d07cc42a83ff00415982a3d83490c",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-9-1-1200.webp",
+      "bytes": 287280,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        849,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ab324245b36effbcebb0807b2cb862751b5e066085bb426ba587c6e4b7359625",
+      "source_sha256": "4e292fc68176af76d03395f15e5d6e56bf9d07cc42a83ff00415982a3d83490c",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-9-1-2000.webp",
+      "bytes": 902826,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1416,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "91dc04adedc2e2cafbb8a574b57f1a684d6eb60730da0923cf5e46f5c92b8936",
+      "source_sha256": "4e292fc68176af76d03395f15e5d6e56bf9d07cc42a83ff00415982a3d83490c",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-10-1-600.webp",
+      "bytes": 61752,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        422,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "950ad11a04f94f5277a593ebcd07c20d352dc3e044a969f770a7c09d207729f6",
+      "source_sha256": "746d7c06591ba8316a2e2fda9890dc22359bd2b2df2732dee2a20f9b0540ed68",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-10"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-10-1-1200.webp",
+      "bytes": 268346,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        844,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "305d21b96719b667aba08cfd2f2b2de250a777828af968941d75d5907d39960d",
+      "source_sha256": "746d7c06591ba8316a2e2fda9890dc22359bd2b2df2732dee2a20f9b0540ed68",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-10"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/blissful-decay-10-1-2000.webp",
+      "bytes": 875372,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1407,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f54b0ee0bed6f50163f4f736259bd6d5402aaa7a31eb881b1b80f62e0e012a6c",
+      "source_sha256": "746d7c06591ba8316a2e2fda9890dc22359bd2b2df2732dee2a20f9b0540ed68",
+      "subject": "artwork",
+      "work_slug": "blissful-decay-10"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/we-have-you-right-where-we-1-600.webp",
+      "bytes": 74044,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        399,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4c36bc8138af7d81554edb907bbd2a9eea46e487f4fca66ced3f169111262d6d",
+      "source_sha256": "13163142033dffbfdc3a68d4d095d434437f144a252e4fdb2a75bf593b9f8430",
+      "subject": "artwork",
+      "work_slug": "we-have-you-right-where-we"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/we-have-you-right-where-we-1-1200.webp",
+      "bytes": 278552,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        798,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dac84908d0634f742b440e37578670b3e157ba11dde46834b18371c2e634b989",
+      "source_sha256": "13163142033dffbfdc3a68d4d095d434437f144a252e4fdb2a75bf593b9f8430",
+      "subject": "artwork",
+      "work_slug": "we-have-you-right-where-we"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/we-have-you-right-where-we-1-2000.webp",
+      "bytes": 703484,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1331,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6ec27783b6fbafb43341904a28f7356dc2511595a1f3b7dfbc6bcee901c867f6",
+      "source_sha256": "13163142033dffbfdc3a68d4d095d434437f144a252e4fdb2a75bf593b9f8430",
+      "subject": "artwork",
+      "work_slug": "we-have-you-right-where-we"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/i-promise-the-sky-is-not-1-600.webp",
+      "bytes": 83966,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        396
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c5d9dbc023a64eface80e4f6b0c6d47e994ebe48508e532949ef17da215aef0c",
+      "source_sha256": "bcd8dda334ece673f99ad8ad8777049c8a8d4e9b4e3d1bb730b3bc1a02becd89",
+      "subject": "artwork",
+      "work_slug": "i-promise-the-sky-is-not"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/i-promise-the-sky-is-not-1-1200.webp",
+      "bytes": 256644,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        791
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "33695bab838a85e7c6e9b682702df4fb2c2083008a64f5717ad41a06da997c24",
+      "source_sha256": "bcd8dda334ece673f99ad8ad8777049c8a8d4e9b4e3d1bb730b3bc1a02becd89",
+      "subject": "artwork",
+      "work_slug": "i-promise-the-sky-is-not"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/i-promise-the-sky-is-not-1-2000.webp",
+      "bytes": 559756,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1319
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "595b7f74681cc42e39185d8ea8662e62129bce33337cd18656ee20b5a4a377a1",
+      "source_sha256": "bcd8dda334ece673f99ad8ad8777049c8a8d4e9b4e3d1bb730b3bc1a02becd89",
+      "subject": "artwork",
+      "work_slug": "i-promise-the-sky-is-not"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/throwing-the-baby-out-with-the-1-600.webp",
+      "bytes": 88538,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        401
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "549ae629e078572750412e65dafd63cce63142b9b5346828f2a793585a7bdc5b",
+      "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
+      "subject": "artwork",
+      "work_slug": "throwing-the-baby-out-with-the"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/throwing-the-baby-out-with-the-1-1200.webp",
+      "bytes": 284590,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        802
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eb44d92a90e17ddfc4474f06434521ec79cdbd56f2dfb042ae6b2898986a5a62",
+      "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
+      "subject": "artwork",
+      "work_slug": "throwing-the-baby-out-with-the"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/throwing-the-baby-out-with-the-1-2000.webp",
+      "bytes": 608524,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1336
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9978b06abf6e91d2d32ed1b872def03de90c1f966b50cbbb81deb3ba9e1cc7f7",
+      "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
+      "subject": "artwork",
+      "work_slug": "throwing-the-baby-out-with-the"
     }
   ],
   "legacy_undeclared": [

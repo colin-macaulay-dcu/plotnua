@@ -1,0 +1,727 @@
+{
+ "artist": {
+  "bio": "Louise Cherry is a multi-disciplinary artist with an extensive art practice that includes painting, photography, film, sculpture, performance and writing.  Cherry has exhibited nationally and internationally through both conceptual photography and her abstract paintings and her art is held in both private and public collections home and abroad. \n\n“I feel my job as a creator is to challenge the aesthetic and I believe a painting or any piece of art should give you so much more than just visual pleasure, it should challenge and intrigue the observer on every viewing.  Every time you look at an abstract painting you should see something different, your eye should be led to a colour, texture or detail that you hadn't noticed before or I haven't done my job properly.\n\nAs an abstract painter,  everyday in my studio, I feel a sense of excitement and fear when I look at a new canvas, as I strive to create that intrigue for my viewer. It is not a simple process of looking and recreating what one  sees, in fact it’s the opposite, I have to create what cannot be seen.  I intentionally do not to plan the image in advance, I work instinctively and allow the process to guide the development of my canvas, I like to discover a visual by accident, and coming to that point where I can look at the canvas and say, “that’s it, I’m getting there, I’m on to something”.  \n\nI work with a mixture of materials, a wide range of tools and I combine painting layers and layers of deconstructing on the canvas.  Often it’s more about what I take off the canvas than what I add. The process can be very physical and my studio is a happy energy filled space.  All going well, the emerging process leaves me with a painting rich in colour, thick with layers and texture, and full of intrigue and excitement, visually beautiful, full of joy, highly textured, rich and tactile, and full of depth and colour. \n\nI live in an old Coastguard Station within walking distance from my studio with it’s own dedicated gallery space in the heart of Wicklow Town.”",
+  "county": "Wicklow",
+  "display_name": "Louise Cherry",
+  "founding": false,
+  "instagram": "louisecherrystudio",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "The artist in her studio",
+   "aspect": 1.00672,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      596
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1199,
+    1191
+   ],
+   "role": "portrait"
+  },
+  "practice": "Visual Artist, painter",
+  "slug": "louise-cherry",
+  "statement": null,
+  "website": "https://www.louisecherry.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "0e0c2676ece0f071",
+   "source_sha256": "a22df52fa19101e2d5a8e6faafa2552be647f09d71d6900299eeb7fc875fd09a",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "2727c1f17b7b3378",
+   "source_sha256": "a5ab106ec6d9bc249aba558e1a23c1e2427d97a018d6302bdf5f786625148422",
+   "stem": "blissful-decay-1-1"
+  },
+  {
+   "dhash": "e1d99cc3632a2729",
+   "source_sha256": "d12c31dee9a904a984a532ebd4ec82dcbd14b95a28c47820aedea3471917654f",
+   "stem": "blissful-decay-14-1"
+  },
+  {
+   "dhash": "3a06a62166646220",
+   "source_sha256": "4a8a2126ba8dc3e6e062e5bda375f46f0a1f5cdeace0913de4b09f8851ddd894",
+   "stem": "blissful-decay-2-1"
+  },
+  {
+   "dhash": "bcff77696dec6d4a",
+   "source_sha256": "81e91a9e3094d1a903bf89ced3eb50a4fd9496ea32d9474a4e94e39bcbc2751a",
+   "stem": "blissful-decay-15-1"
+  },
+  {
+   "dhash": "0b466e787a7a339b",
+   "source_sha256": "c41a920f28ed87999f4cf3b9b83c80e7c019e1055aa297247f7894276841925d",
+   "stem": "blissful-decay-3-1"
+  },
+  {
+   "dhash": "3d91a1f1f1f85874",
+   "source_sha256": "757f15d90ded8ee07a4fc43d25c39f0d8d77c1b045f58322014fa4fa00b03276",
+   "stem": "blissful-decay-8-1"
+  },
+  {
+   "dhash": "218519198b0d070d",
+   "source_sha256": "4e292fc68176af76d03395f15e5d6e56bf9d07cc42a83ff00415982a3d83490c",
+   "stem": "blissful-decay-9-1"
+  },
+  {
+   "dhash": "0b1d2d7c38191383",
+   "source_sha256": "746d7c06591ba8316a2e2fda9890dc22359bd2b2df2732dee2a20f9b0540ed68",
+   "stem": "blissful-decay-10-1"
+  },
+  {
+   "dhash": "c647963e795bd3c5",
+   "source_sha256": "13163142033dffbfdc3a68d4d095d434437f144a252e4fdb2a75bf593b9f8430",
+   "stem": "we-have-you-right-where-we-1"
+  },
+  {
+   "dhash": "331213131b93131b",
+   "source_sha256": "bcd8dda334ece673f99ad8ad8777049c8a8d4e9b4e3d1bb730b3bc1a02becd89",
+   "stem": "i-promise-the-sky-is-not-1"
+  },
+  {
+   "dhash": "517279315d4b4f9b",
+   "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
+   "stem": "throwing-the-baby-out-with-the-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-14T12:19:03.161Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-14T11:52:25.898Z",
+  "licence_accepted_at": "2026-12-10T14:07:16.072Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-aezgrsug9qp",
+  "state": "approved",
+  "test_note": null,
+  "version": "v2"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "reserved",
+   "d_cm": 4,
+   "description": "Cherry works instinctively with a mixture of materials and a wide range of tools,  combining painting layers with layers of deconstructing on the canvas.  Cherry allows the process to guide a discourse between herself and her canvas resulting in a painting that will continue to intrigue the viewer every time they look at the work.     \nIt is often more about what is removed than what is added to the canvas and with this physical process within an energy filled studio, Cherry's unique painting process produces elaborate abstract canvases, bursting with colour, detail and energy.",
+   "h_cm": 150,
+   "id": "wqflowqld3g",
+   "images": [
+    {
+     "alt": "Colourful abstract original oil, acrylic and ink on canvas",
+     "aspect": 0.79915,
+     "derivatives": [
+      {
+       "file": "blissful-decay-1-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        479,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-1-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        959,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-1-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1598,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      3754
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, ink and acrylic on canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "blissful-decay-1",
+   "title": "Blissful Decay 1",
+   "w_cm": 120,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 70,
+   "id": "ww8qr39j7rn",
+   "images": [
+    {
+     "alt": "Colourful abstract painting",
+     "aspect": 0.71429,
+     "derivatives": [
+      {
+       "file": "blissful-decay-14-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        429,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-14-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        857,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-14-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1429,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4200,
+      5880
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "blissful-decay-14",
+   "title": "Blissful Decay 14",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 150,
+   "id": "wuertnw24li",
+   "images": [
+    {
+     "alt": "Colourful abstract painting",
+     "aspect": 0.79766,
+     "derivatives": [
+      {
+       "file": "blissful-decay-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        479,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        957,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1595,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      3761
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 7500,
+   "price_on_request": false,
+   "slug": "blissful-decay-2",
+   "title": "Blissful Decay 2",
+   "w_cm": 120,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 70,
+   "id": "wmki2yqjcl7",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 0.71843,
+     "derivatives": [
+      {
+       "file": "blissful-decay-15-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        431,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-15-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        862,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-15-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1437,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3960,
+      5512
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, Acrylic and ink on canvas",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "blissful-decay-15",
+   "title": "Blissful Decay 15",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 120,
+   "id": "wdyj9k1a98e",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.00671,
+     "derivatives": [
+      {
+       "file": "blissful-decay-3-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        596
+       ]
+      },
+      {
+       "file": "blissful-decay-3-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1192
+       ]
+      },
+      {
+       "file": "blissful-decay-3-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1987
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      2980
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 6500,
+   "price_on_request": false,
+   "slug": "blissful-decay-3",
+   "title": "Blissful Decay 3",
+   "w_cm": 120,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wf15cr1u240",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 0.99386,
+     "derivatives": [
+      {
+       "file": "blissful-decay-8-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        596,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-8-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1193,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-8-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1988,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3400,
+      3421
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 3500,
+   "price_on_request": false,
+   "slug": "blissful-decay-8",
+   "title": "Blissful Decay 8",
+   "w_cm": 100,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wg3ipe1xccq",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 0.70777,
+     "derivatives": [
+      {
+       "file": "blissful-decay-9-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        425,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-9-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        849,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-9-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1416,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2640,
+      3730
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "blissful-decay-9",
+   "title": "Blissful Decay 9",
+   "w_cm": 70,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wixv0r01ith",
+   "images": [
+    {
+     "alt": "Contemporary Abstract Painting",
+     "aspect": 0.70344,
+     "derivatives": [
+      {
+       "file": "blissful-decay-10-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        422,
+        600
+       ]
+      },
+      {
+       "file": "blissful-decay-10-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        844,
+        1200
+       ]
+      },
+      {
+       "file": "blissful-decay-10-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1407,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2640,
+      3753
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil, acrylic and ink on canvas",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "blissful-decay-10",
+   "title": "Blissful Decay 10",
+   "w_cm": 70,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 70,
+   "id": "wavc6fuev7h",
+   "images": [
+    {
+     "alt": "Contemporary figurative / abstract painting",
+     "aspect": 0.6654,
+     "derivatives": [
+      {
+       "file": "we-have-you-right-where-we-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        399,
+        600
+       ]
+      },
+      {
+       "file": "we-have-you-right-where-we-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        798,
+        1200
+       ]
+      },
+      {
+       "file": "we-have-you-right-where-we-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1331,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2452,
+      3685
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1500,
+   "price_on_request": false,
+   "slug": "we-have-you-right-where-we",
+   "title": "We have you right where we want you",
+   "w_cm": 50,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wgant3h1mmx",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.51676,
+     "derivatives": [
+      {
+       "file": "i-promise-the-sky-is-not-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        396
+       ]
+      },
+      {
+       "file": "i-promise-the-sky-is-not-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        791
+       ]
+      },
+      {
+       "file": "i-promise-the-sky-is-not-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1319
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3619,
+      2386
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "i-promise-the-sky-is-not",
+   "title": "I promise the sky is not falling down",
+   "w_cm": 150,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wflf3boav7n",
+   "images": [
+    {
+     "alt": "Contemporary figurative/ abstract painting",
+     "aspect": 1.49695,
+     "derivatives": [
+      {
+       "file": "throwing-the-baby-out-with-the-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        401
+       ]
+      },
+      {
+       "file": "throwing-the-baby-out-with-the-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        802
+       ]
+      },
+      {
+       "file": "throwing-the-baby-out-with-the-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1336
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3431,
+      2292
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "throwing-the-baby-out-with-the",
+   "title": "Throwing the baby out with the bathwater",
+   "w_cm": 150,
+   "year": 2025
+  }
+ ]
+}
