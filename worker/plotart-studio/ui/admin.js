@@ -157,7 +157,10 @@
     let cuv = null; try { cuv = await api('GET', '/api/admin/curation'); } catch { cuv = null; }
     const vac = cuv && cuv.installed ? cuv.galleries.flatMap(gx => gx.notices.filter(n => n.opening).map(n => ({ side: `opening place ${n.position}`, title: n.title || '', display_name: n.display_name, reason: n.notice, gallery: gx.title })))
       : scv && scv.installed ? scv.galleries.flatMap(gx => gx.vacant.map(v => ({ ...v, gallery: gx.title }))) : [];
-    const cun = cuv && cuv.installed ? cuv.galleries.flatMap(gx => gx.notices.filter(n => !n.opening).map(n => ({ ...n, gallery: gx.title }))) : [];
+    // A newly published gallery member is already appended in Galleries → Curate, where the founder can move them
+    // whenever they choose. That is not an outstanding job and must not keep returning as a Review Desk reminder.
+    // Keep genuine public-display fallbacks here (for example, a chosen work that has since sold).
+    const cun = cuv && cuv.installed ? cuv.galleries.flatMap(gx => gx.notices.filter(n => !n.opening && !n.new).map(n => ({ ...n, gallery: gx.title }))) : [];
     app.innerHTML = `
       <h1 class="st-h1" style="margin-bottom:1.75rem">Review desk</h1>
       ${vac.length ? `<section class="st-card st-sc-alert" role="alert"><h2>Gallery Showcase: ${vac.length === 1 ? 'a position is' : vac.length + ' positions are'} empty on the public page</h2>

@@ -177,7 +177,7 @@ export async function view(env, published) {
     const draft = await arrangement(env, g, 'draft', mem, published), pub = await arrangement(env, g, 'published', mem, published);
     const key = a => JSON.stringify(a.filter(x => !x.new).map(x => [x.artist_id, x.artwork_id, x.opening, !!x.display_choice]));
     out.push({ gallery_id: g, title: G.TITLES[g], status: s[g].status, draft, published: pub, unpublished_changes: key(draft) !== key(pub), publication: pubState[g],
-      notices: s[g].status === 'open' ? pub.filter(x => x.notice && !x.hidden).map(x => ({ position: x.position, opening: x.opening, display_name: x.display_name, title: x.title, notice: x.notice })) : [],
+      notices: s[g].status === 'open' ? pub.filter(x => x.notice && !x.hidden).map(x => ({ position: x.position, opening: x.opening, new: !!x.new, display_name: x.display_name, title: x.title, notice: x.notice })) : [],
       artists: [...mem.values()].sort((a, b) => a.display_name.localeCompare(b.display_name, 'en-IE')) });
   }
   return { installed: true, opening: OPEN, galleries: out };

@@ -124,10 +124,13 @@ const b = await chromium.launch({ executablePath: process.env.CHROME || undefine
 const ctx = await b.newContext({ viewport: { width: 1400, height: 1100 }, extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': token(FOUNDER) } });
 const pg = await ctx.newPage(); pg.on('dialog', d => d.accept()); const errs = []; pg.on('pageerror', e => errs.push(String(e)));
 await pg.goto(url + '/admin', { waitUntil: 'networkidle' }); await pg.waitForTimeout(600);
-const alert = await pg.locator('.st-sc-alert').first().innerText().catch(() => ''), notes = await pg.locator('main').innerText();
+const alert = await pg.locator('.st-sc-alert').first().innerText().catch(() => '');
+const arrangement = await pg.locator('.st-card').filter({ hasText: 'Gallery arrangement:' }).first().innerText().catch(() => '');
 const tabs = await pg.$$eval('.st-tabs a', a => a.map(x => x.textContent));
-check('U1 the Review desk names the empty opening place prominently and lists the other arrangement notes; the Featured Artists and Gallery order tabs are gone',
-  /Contemporary, opening place 2/.test(alert) && /sold/.test(alert) && /Gallery arrangement/.test(notes) && /Gil Test/.test(notes) && !tabs.includes('Featured Artists') && !tabs.includes('Gallery order') && tabs.includes('Galleries'), alert + ' | ' + tabs.join());
+check('U1 the Review desk names genuine display problems but does not turn a newly appended artist into a recurring task; the Featured Artists and Gallery order tabs are gone',
+  /Contemporary, opening place 2/.test(alert) && /sold/.test(alert) && /Gallery arrangement/.test(arrangement) && /Eve Test/.test(arrangement)
+  && !/Gil Test/.test(arrangement) && !/newly published: added at the end/.test(arrangement)
+  && !tabs.includes('Featured Artists') && !tabs.includes('Gallery order') && tabs.includes('Galleries'), JSON.stringify({ alert, arrangement, tabs }));
 await pg.goto(url + '/admin/galleries', { waitUntil: 'networkidle' }); await pg.waitForTimeout(700);
 await pg.locator('.st-gm-tabs button[data-g="contemporary"]').click(); await pg.waitForTimeout(500);
 const card = await pg.locator('.st-cu').innerText();
