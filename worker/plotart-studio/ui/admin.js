@@ -1350,9 +1350,14 @@
     function draw() {
       if (!d.installed) { app.innerHTML = `<h1 class="st-h1">Galleries</h1><section class="st-card"><h2>Not available yet</h2><p class="st-muted">Contemporary, Spaces and Being are managed here once the three-gallery records are installed (migrations 0023 and 0024). Until then everything works exactly as today.</p></section>`; return; }
       const x = G();
+      // The tab badge must describe something the founder can act on in the Artists card below. Artwork invitations are
+      // legacy records now that a member's published works are included directly, and can survive as stale rows after an
+      // artist leaves; counting them produced a misleading "1 waiting" with no visible task. Test accounts are never counted.
+      const waiting = gallery => d.memberships.filter(m => m.gallery_id === gallery
+        && ['artist_accepted', 'proposed'].includes(m.state) && !TEST.has(m.artist_id)).length;
       app.innerHTML = `<h1 class="st-h1">Galleries</h1>
         <p class="st-sub">Contemporary, Spaces and Being. You place artists and works directly; artists aren’t asked or emailed. Nothing here changes an artist’s own gallery, prices, agreements or Contemporary positions 01–25.</p>
-        <nav class="st-gm-tabs" aria-label="Gallery">${Object.entries(TITLE).map(([k, v]) => { const y = d.galleries.find(z => z.gallery_id === k), n = d.memberships.filter(m => m.gallery_id === k && ['artist_accepted', 'proposed'].includes(m.state)).length + d.placements.filter(p => p.gallery_id === k && ['artist_accepted', 'proposed'].includes(p.state)).length;
+        <nav class="st-gm-tabs" aria-label="Gallery">${Object.entries(TITLE).map(([k, v]) => { const y = d.galleries.find(z => z.gallery_id === k), n = waiting(k);
           return `<button type="button" data-g="${k}"${k === g ? ' aria-current="true"' : ''}><b>${v}</b><span>${STATUS[y.status]}${n ? ` · <em>${n} waiting</em>` : ''}</span></button>`; }).join('')}</nav>
         ${msg ? `<p class="st-gm-msg st-err" role="alert">${E(msg)}</p>` : ''}
         ${CUG() ? `${statusCard(x)}${curateCard()}<div class="st-gm-cols"><div>${membersCard()}</div><div>${worksCard()}</div></div>${useCard()}`
