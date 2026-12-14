@@ -693,7 +693,8 @@ if os.path.exists(smp):
         need(not _sm, "L11 PlotNua's sitemap still lists a PlotArt address after the domain cutover")
         _pa_xml, _ = PSB.plotart_sitemap(SITE, "live")
         _pa_sm = re.findall(r"<loc>([^<]*)</loc>", _pa_xml)
-        _pa_want = [PSB.ABS_OLD.sub(PSB.NEW, u) for u in _want_sm]
+        _pa_want = [PSB.ABS_OLD.sub(PSB.NEW, u).replace(PSB.NEW + "/gallery/", PSB.NEW + "/contemporary/")
+                    for u in _want_sm]
         need(len(_pa_sm) == len(set(_pa_sm)) and sorted(_pa_sm) == sorted(_pa_want),
              "L11 plotart.ie's sitemap must list exactly the approved indexable PlotArt pages, no drafts or withdrawn works")
     else:

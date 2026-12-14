@@ -65,7 +65,7 @@ WORKERS = ["https://plotart-studio.colin-a41.workers.dev/", "https://plotart-enq
            "https://plotnua-garden-register.colin-a41.workers.dev/v1", "https://plotnua-permission.colin-a41.workers.dev/v1",
            "https://plotnua-ideas.colin-a41.workers.dev/v1/ideas", "https://plotnua-garden-lead.colin-a41.workers.dev/v1",
            "https://plotnua-garden-board.colin-a41.workers.dev/v1"]
-PLOTART = ["", "gallery/", "artworks/", "art-for-hire/", "mobile-gallery/", "services.html", "robots.txt", "sitemap.xml"]
+PLOTART = ["", "contemporary/", "artworks/", "art-for-hire/", "mobile-gallery/", "services.html", "robots.txt", "sitemap.xml"]
 CANONICAL_PAGES = ["", "discoveries.html", "garden-room-prices-ireland.html", "discovery-living-in-the-garden.html",
                    "your-plot.html", "plotart/", "privacy.html"]
 

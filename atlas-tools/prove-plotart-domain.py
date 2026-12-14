@@ -150,8 +150,8 @@ def redirects(root):
     ps = paths(root) + sorted(gone)
     fails = run([job(p) for p in ps])
     s, h, _ = fetch("https://plotnua.ie/plotart/gallery/?utm_source=check", "HEAD")
-    if {k.lower(): v for k, v in h.items()}.get("location") != "https://plotart.ie/gallery/?utm_source=check":
-        fails.append("query string not kept by the redirect")
+    if {k.lower(): v for k, v in h.items()}.get("location") != "https://plotart.ie/contemporary/?utm_source=check":
+        fails.append("former gallery address does not move to Contemporary in one hop with its query string")
     s, h, _ = fetch("https://plotnua.ie/plotart", "HEAD")
     if s != 301 or {k.lower(): v for k, v in h.items()}.get("location") not in ("https://plotart.ie/", "https://plotart.ie"):
         fails.append(f"{s} https://plotnua.ie/plotart (no slash)")

@@ -56,7 +56,7 @@ for (const h of ['x-content-type-options', 'referrer-policy', 'strict-transport-
 ok((await get('https://plotnua.ie/plotart/gallery/')).status === 200, 'before cutover: /plotart/ served here');
 const cut = env({ PLOTART_ADDRESS: 'plotart.ie' });
 for (const [from, to] of [['/plotart', 'https://plotart.ie/'], ['/plotart/', 'https://plotart.ie/'],
-  ['/plotart/gallery/?utm_source=x', 'https://plotart.ie/gallery/?utm_source=x'],
+  ['/plotart/gallery/?utm_source=x', 'https://plotart.ie/contemporary/?utm_source=x'],
   ['/plotart/artists/clare-o-connor/navigating-the-labyrinth-series.html', 'https://plotart.ie/artists/clare-o-connor/navigating-the-labyrinth-series.html']]) {
   const r = await get('https://plotnua.ie' + from, cut);
   ok(r.status === 301 && r.headers.get('location') === to, `cutover: ${from} -> ${to} (${r.status} ${r.headers.get('location')})`);

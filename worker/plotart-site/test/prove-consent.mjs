@@ -9,7 +9,7 @@ async function page(vp){ const ctx=await b.newContext({viewport:vp, deviceScaleF
   await ctx.route(/fonts\.(googleapis|gstatic)|googletagmanager|google-analytics/, r=>r.abort()); return {ctx,p,ga}; }
 // 1 first visit: banner, no GA
 let {ctx,p,ga}=await page({width:1440,height:900});
-await p.goto(B+'/gallery/'); await p.waitForTimeout(800);
+await p.goto(B+'/contemporary/'); await p.waitForTimeout(800);
 ok(await p.isVisible('.pa-ck'), 'banner shown on first visit');
 ok(ga.length===0, 'no Google request before a choice');
 ok((await ctx.cookies()).length===0, 'no cookie before a choice');
@@ -36,15 +36,15 @@ ok(await p.evaluate(()=>window.paConsent.statistics===false), 'withdraw remember
 await ctx.close();
 // 4b cross-domain: a _gl linker parameter is dropped without consent here, kept (and readable) with it
 ({ctx,p,ga}=await page({width:1440,height:900}));
-await p.goto(B+'/gallery/?utm_source=plotnua&_gl=1*abc*_ga*MTIz'); await p.waitForTimeout(400);
+await p.goto(B+'/contemporary/?utm_source=plotnua&_gl=1*abc*_ga*MTIz'); await p.waitForTimeout(400);
 ok(!p.url().includes('_gl=') && p.url().includes('utm_source=plotnua'), 'no consent: _gl removed from the address, other parameters kept');
 ok(ga.length===0, 'no consent: nothing sent although arriving from plotnua.ie');
-await p.click('text=Accept analytics'); await p.goto(B+'/gallery/?_gl=1*abc*_ga*MTIz'); await p.waitForTimeout(300);
+await p.click('text=Accept analytics'); await p.goto(B+'/contemporary/?_gl=1*abc*_ga*MTIz'); await p.waitForTimeout(300);
 ok(p.url().includes('_gl='), 'with consent here: _gl left for GA4 to read');
 await ctx.close();
 // 4c an expired choice: leftover analytics cookies are removed and the visitor is asked again
 ({ctx,p,ga}=await page({width:1440,height:900}));
-await p.goto(B+'/gallery/'); await p.evaluate(()=>{localStorage.setItem('pa-consent', JSON.stringify({v:'PA-CK-2026-11',statistics:true,ts:Date.now()-200*864e5})); document.cookie='_ga=GA1.1.9.9; path=/'});
+await p.goto(B+'/contemporary/'); await p.evaluate(()=>{localStorage.setItem('pa-consent', JSON.stringify({v:'PA-CK-2026-11',statistics:true,ts:Date.now()-200*864e5})); document.cookie='_ga=GA1.1.9.9; path=/'});
 await p.reload(); await p.waitForTimeout(400);
 ok(await p.isVisible('.pa-ck') && !(await p.evaluate(()=>document.cookie)).includes('_ga') && ga.length===0, 'expired choice: asked again, _ga removed, nothing sent');
 await ctx.close();
