@@ -7,7 +7,7 @@
   "instagram": "janebeltonart",
   "medium": "painting",
   "portrait": null,
-  "practice": "Painter",
+  "practice": "Artist",
   "slug": "jane-belton",
   "statement": "When I am painting, I understand why.",
   "website": "https://www.janebeltonart.ie"
@@ -115,7 +115,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-10T20:37:06.857Z",
+  "approved_at": "2026-12-14T15:41:09.232Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-09T20:50:43.068Z",
   "licence_accepted_at": "2026-12-09T20:02:09.860Z",
@@ -123,7 +123,7 @@
   "permission_ref": "PA-PERM-a098t1q52ef",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
