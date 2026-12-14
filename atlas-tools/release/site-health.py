@@ -88,7 +88,7 @@ if addr == "plotnua.ie":
     check("H6 plotnua.ie/plotart/ is served here, not redirected (plotart_address: plotnua.ie)", s == 200, "HTTP %s %s" % (s, loc))
 else:
     cases = {"/plotart/": "https://plotart.ie/", "/plotart": "https://plotart.ie",
-             "/plotart/gallery/?utm_source=health": "https://plotart.ie/gallery/?utm_source=health",
+             "/plotart/gallery/?utm_source=health": "https://plotart.ie/contemporary/?utm_source=health",
              "/plotart/artworks/": "https://plotart.ie/artworks/"}
     for path, target in cases.items():
         s, _, h = fetch(SITE + path, method="HEAD", follow=False)

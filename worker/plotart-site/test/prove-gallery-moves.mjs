@@ -11,7 +11,9 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 // redirect, is seen as it would be on plotart.ie.
 const SRC = path.join(ROOT, 'plotart');
 const ASSETS = { fetch: async (r) => {
-  const p = path.join(SRC, decodeURIComponent(new URL(r.url).pathname));
+  let pathname = decodeURIComponent(new URL(r.url).pathname);
+  if (pathname === '/contemporary/index.html') pathname = '/gallery/index.html';
+  const p = path.join(SRC, pathname);
   return p.startsWith(SRC + path.sep) && fs.existsSync(p) && fs.statSync(p).isFile()
     ? new Response(fs.readFileSync(p), { status: 200 }) : new Response('not found', { status: 404 });
 } };
@@ -53,13 +55,21 @@ ok(open && open.status === 301 && open.to === '/being/', 'Being open -> /portrai
 const prep = retiredGallery('/portraiture/', { being_gallery_state: 'in_preparation' });
 ok(prep && prep.status === 302 && prep.to === '/figurative-art-ireland/', 'Being in preparation (fallback) -> /portraiture/ 302 figurative, never a permanent 301');
 
-for (const u of ['/environmental/', '/spaces/', '/gallery/', '/being/', '/environment/x.html', '/artists/environment/', '/portraiture/x.html', '/portraits/'])
+// Gallery was the former generic name for Contemporary. It now behaves exactly like every other retired public gallery
+// address, while the governed source filename remains gallery/index.html for Studio publishing.
+for (const form of ['/gallery', '/gallery/', '/gallery/index.html', '/gallery/?utm=x'])
+  await oneHop(form, 'https://plotart.ie/contemporary/' + (form.includes('?') ? '?utm=x' : ''));
+const contemporaryMove = retiredGallery('/gallery/');
+ok(contemporaryMove && contemporaryMove.status === 301 && contemporaryMove.to === '/contemporary/', 'shipped route -> /gallery/ is 301 /contemporary/');
+
+for (const u of ['/environmental/', '/spaces/', '/contemporary/', '/being/', '/gallery-extra/', '/gallery/x.html', '/environment/x.html', '/artists/environment/', '/portraiture/x.html', '/portraits/'])
   ok(retiredGallery(u) === null, `${u} untouched`);
 r = await get('https://plotart.ie/being/');
 ok(r.status === 200 && !r.headers.get('location'), `/being/ itself is served (200), not redirected (got ${r.status})`);
 
 const mv = (p, launch) => plotartMove(new URL('https://plotnua.ie' + p), { PLOTART_ADDRESS: 'plotart.ie' }, launch);
 ok(mv('/plotart/environment/') === 'https://plotart.ie/spaces/', 'plotnua.ie/plotart/environment/ -> plotart.ie/spaces/ in ONE hop');
+ok(mv('/plotart/gallery/?utm=x') === 'https://plotart.ie/contemporary/?utm=x', 'plotnua.ie/plotart/gallery/ -> plotart.ie/contemporary/ in ONE hop, query kept');
 for (const form of ['/plotart/portraiture', '/plotart/portraiture/', '/plotart/portraiture/index.html'])
   ok(mv(form) === 'https://plotart.ie/being/', `plotnua.ie${form} -> plotart.ie/being/ in ONE hop (got ${mv(form)})`);
 ok(mv('/plotart/portraiture/?utm=x') === 'https://plotart.ie/being/?utm=x', 'plotnua.ie/plotart/portraiture/?utm=x keeps its query');

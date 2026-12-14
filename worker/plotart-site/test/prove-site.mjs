@@ -30,7 +30,7 @@ const RETIRED = JSON.parse(readFileSync(join(root, 'worker/plotart-site/redirect
 // retired GALLERY addresses (SEO Phase 2, 1 Dec 2026): their redirect pages stay for plotnua.ie until the cutover; on
 // plotart.ie they answer 301 (or Portraiture's temporary 302): proven in test/prove-gallery-moves.mjs
 const GALLERIES = JSON.parse(readFileSync(join(root, 'worker/plotart-site/redirects.json'), 'utf8')).galleries || [];
-const isRetired = rel => RETIRED.some(e => rel.startsWith(`artists/${e.from}/`)) || GALLERIES.some(e => rel === `${e.from}/index.html`);
+const isRetired = rel => rel === 'gallery/index.html' || RETIRED.some(e => rel.startsWith(`artists/${e.from}/`)) || GALLERIES.some(e => rel === `${e.from}/index.html`);
 for (const f of walk(src)) {
   const rel = relative(src, f).split('\\').join('/');
   if (isRetired(rel)) continue;
@@ -49,6 +49,18 @@ for (const f of walk(src)) {
     pages++;
   } else if (rel.endsWith('.html')) pages++;
 }
+// Contemporary keeps the governed publishing source gallery/index.html, but its sole public/indexable address follows
+// the same naming pattern as Spaces and Being. The former address is a query-preserving permanent redirect.
+const contemporary = await get('https://plotart.ie/contemporary/');
+ok(contemporary.status === 200 && Buffer.from(await contemporary.arrayBuffer()).equals(readFileSync(join(dist, 'contemporary/index.html'))),
+  '/contemporary/ serves the Contemporary gallery');
+for (const form of ['/gallery', '/gallery/', '/gallery/index.html', '/gallery/?utm_source=old']) {
+  const old = await get('https://plotart.ie' + form);
+  const q = form.includes('?') ? '?utm_source=old' : '';
+  ok(old.status === 301 && old.headers.get('location') === `https://plotart.ie/contemporary/${q}`,
+    `${form} -> /contemporary/ in one permanent hop`);
+}
+ok((await get('https://plotart.ie/gallery-extra/')).status === 404, 'near-match /gallery-extra/ is not redirected');
 // 2. extensionless page (GitHub Pages serves about.html at /about)
 const a = await get('https://plotart.ie/about');
 ok(a.status === 200, '/about served');
@@ -58,13 +70,13 @@ ok(nf.status === 404 && (await nf.text()).includes('<html'), '404 page');
 ok((await get('https://plotart.ie/%2e%2e/secret')).status === 404, 'traversal refused');
 // 4. www and other hosts -> apex, path and query kept
 const w = await get('https://www.plotart.ie/gallery/?utm_source=x');
-ok(w.status === 301 && w.headers.get('location') === 'https://plotart.ie/gallery/?utm_source=x', 'www -> apex');
+ok(w.status === 301 && w.headers.get('location') === 'https://plotart.ie/contemporary/?utm_source=x', 'www former gallery -> apex Contemporary in one hop');
 // 5. indexing switch
 ok((await get('https://plotart.ie/')).headers.get('x-robots-tag') === 'noindex, nofollow', 'noindex while testing');
 ok((await get('https://plotart.ie/', { ASSETS, INDEXING: 'index' })).headers.get('x-robots-tag') === null, 'indexable after cutover');
 ok((await get('https://plotart-site.colin-a41.workers.dev/', { ASSETS, INDEXING: 'index' })).headers.get('x-robots-tag') === 'noindex, nofollow', 'workers.dev address never indexable, even after cutover');
 ok((await get('https://plotart.ie/')).headers.get('x-content-type-options') === 'nosniff', 'security headers');
-const csp = (await get('https://plotart.ie/gallery/')).headers.get('content-security-policy') || '';
+const csp = (await get('https://plotart.ie/contemporary/')).headers.get('content-security-policy') || '';
 ok(/script-src 'self' 'unsafe-inline'(;|$)/.test(csp) && !/googletagmanager|cookiebot/.test(csp), 'CSP: scripts only from plotart.ie (no tracker can load)');
 ok(report.tracking_or_consent_scripts.length === 0, 'build: no tracking or consent script on any page');
 // 6. methods
@@ -74,6 +86,8 @@ ok(h.status === 200 && (await h.text()) === '', 'HEAD');
 // 7. build: no old address, sitemap and robots
 const sm = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 ok(!/plotnua\.ie\/plotart/.test(sm) && sm.includes('<loc>https://plotart.ie/</loc>'), 'sitemap re-addressed');
+ok(sm.includes('<loc>https://plotart.ie/contemporary/</loc>') && !sm.includes('<loc>https://plotart.ie/gallery/</loc>'),
+  'sitemap has the one Contemporary canonical address');
 ok(report.missing_links.length === 0 && report.old_address_left_in.length === 0, 'build report clean');
 // R. retired artist addresses: a genuine 301 to the new address (one hop, path and query kept), before any file lookup;
 // the new address serves the gallery; nothing that merely begins with the same letters is redirected

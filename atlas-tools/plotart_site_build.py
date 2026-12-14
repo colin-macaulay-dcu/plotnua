@@ -6,6 +6,8 @@ content pipeline and website releases keep working unchanged. This builder turns
 static site for the plotart-site Worker:
 
   * https://plotnua.ie/plotart/<path>  ->  https://plotart.ie/<path>   (canonical, og:url, JSON-LD, links, sitemap)
+  * the publishing source remains plotart/gallery/index.html, while its public address is /contemporary/;
+    every generated link and search signal uses the public name, and /gallery/ is handled as a permanent redirect
   * relative links that leave plotart/ ->  https://plotnua.ie/<path>   (privacy, terms, Discoveries, PlotNua home)
   * root-absolute /plotart/<path>      ->  /<path>
   * root-absolute /assets/... files that PlotArt pages use (brand, identity menu, founder portrait) are copied in;
@@ -58,7 +60,7 @@ NOT_FOUND = f"""<!DOCTYPE html>
 <p><a href="/"><img src="/assets/brand/plotart-logo-stacked.svg" alt="PlotArt" width="120"></a></p>
 <h1>We couldn\u2019t find that page</h1>
 <p>It may have moved, or the address may be mistyped.</p>
-<p><a href="/gallery/">Visit the gallery</a> &middot; <a href="/">PlotArt home</a> &middot; <a href="https://plotnua.ie/">PlotNua</a></p>
+<p><a href="/contemporary/">Visit Contemporary</a> &middot; <a href="/">PlotArt home</a> &middot; <a href="https://plotnua.ie/">PlotNua</a></p>
 </main>
 </body>
 </html>
@@ -78,6 +80,13 @@ class Site:
 
     def resolve(self, src_rel, url):
         """Returns the rewritten url for a link found in repo file src_rel."""
+        # Contemporary is still stored at plotart/gallery/index.html because the Studio publisher writes that governed
+        # file. The public route follows the same naming scheme as /spaces/ and /being/. Deal with absolute URLs before
+        # the general external-URL early return, and with relative/root links after they have been resolved below.
+        old_public = NEW + "/gallery"
+        if url.startswith(old_public) and (len(url) == len(old_public) or url[len(old_public)] in "/?#"):
+            suffix = url[len(old_public):]
+            return NEW + "/contemporary/" + suffix.lstrip("/")
         if not url or url.startswith(SKIP_SCHEMES):
             return url
         parts = urlsplit(url)
@@ -89,6 +98,8 @@ class Site:
             if parts.path.endswith("/") and target not in ("", "."):
                 target += "/"
             if target == "plotart" or target.startswith("plotart/"):
+                if target.rstrip("/") in ("plotart/gallery", "plotart/gallery/index.html"):
+                    return "/contemporary/" + tail
                 return "/" + target[len("plotart/"):] + tail if target != "plotart" else "/" + tail
             if target.startswith("assets/") and os.path.isfile(os.path.join(self.root, target)):
                 self.extra.add(target)
@@ -103,6 +114,8 @@ class Site:
             target += "/"
         if target.startswith("plotart/"):
             self.check(src_rel, target, url)
+            if target.rstrip("/") in ("plotart/gallery", "plotart/gallery/index.html"):
+                return "/contemporary/" + tail
             return url                                       # same tree on both addresses
         if target.startswith("assets/") and os.path.isfile(os.path.join(self.root, target)):
             self.extra.add(target)                           # keep a relative link working: make it root-absolute
@@ -119,6 +132,10 @@ class Site:
 
     def rewrite_text(self, src_rel, text, ext):
         text = ABS_OLD.sub(NEW, text)
+        # JSON-LD and other plain-text URLs do not pass through ATTR. Keep all search and sharing signals on the one
+        # canonical public address as well as rewriting clickable links in resolve().
+        text = text.replace(NEW + "/gallery/index.html", NEW + "/contemporary/")
+        text = text.replace(NEW + "/gallery/", NEW + "/contemporary/")
         def og(m):
             if not os.path.isfile(os.path.join(self.root, m.group(1))):
                 return m.group(0)
@@ -157,6 +174,8 @@ def plotart_sitemap(root, mode):
     seen, out = set(), []
     for block in rows:
         block = ABS_OLD.sub(NEW, block)
+        block = block.replace(NEW + "/gallery/index.html", NEW + "/contemporary/")
+        block = block.replace(NEW + "/gallery/", NEW + "/contemporary/")
         loc = re.search(r"<loc>(.*?)</loc>", block).group(1).strip()
         if loc in seen:
             continue
@@ -234,7 +253,10 @@ def build(root, out, mode):
             rel = os.path.relpath(p, site.root).replace(os.sep, "/")
             if rel in retired_pages:
                 continue
-            dest = os.path.join(out, os.path.relpath(p, src))
+            out_rel = os.path.relpath(p, src)
+            if out_rel.replace(os.sep, "/") == "gallery/index.html":
+                out_rel = os.path.join("contemporary", "index.html")
+            dest = os.path.join(out, out_rel)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             ext = os.path.splitext(n)[1].lower()
             if ext in TEXT:
@@ -244,7 +266,10 @@ def build(root, out, mode):
                     text = text.replace(head, replacement, 1)  # plotart.ie: nothing ("off") or its own consent head
                     stripped += 1
                 if rel in gallery_images and '<meta name="robots" content="index, follow">' in text:
-                    page_url = NEW + "/" + rel[len("plotart/"):-len("index.html")]
+                    page_path = rel[len("plotart/"):-len("index.html")]
+                    if page_path == "gallery/":
+                        page_path = "contemporary/"
+                    page_url = NEW + "/" + page_path
                     preview_image = gallery_images[rel]
                     structured_data = []
                     if rel == "plotart/index.html":

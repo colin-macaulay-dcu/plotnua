@@ -3,7 +3,8 @@ import LAUNCH from '../../../atlas-tools/release/plotart-launch-switches.json' w
 // PlotArt public site on plotart.ie (domain migration R1, prepared 26 Nov 2026).
 // Serves the static build of plotart/ (atlas-tools/plotart_site_build.py) from Workers Static Assets.
 // It reproduces the GitHub Pages URL behaviour exactly, so every existing PlotArt address maps one-to-one:
-//   /gallery/        -> gallery/index.html            /gallery   -> 301 /gallery/   (directories)
+//   /contemporary/   -> contemporary/index.html       /contemporary -> 301 /contemporary/ (directories)
+//   /gallery forms   -> 301 /contemporary/            (former public name; query kept)
 //   /about.html      -> about.html                    /about     -> about.html      (Pages serves it, no redirect)
 //   anything else    -> 404.html with status 404
 // www.plotart.ie and any other host 301 to https://plotart.ie (path and query kept).
@@ -24,7 +25,11 @@ const RETIRED = new Map((REDIRECTS.artists || []).map(e => [e.from, e.to]));
 const GALLERY_MOVES = new Map((REDIRECTS.galleries || []).map(e => [e.from, e]));
 export function retiredGallery(pathname, launch = LAUNCH) {
   const m = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/(?:index\.html)?)?$/.exec(pathname);
-  if (!m || !GALLERY_MOVES.has(m[1])) return null;
+  if (!m) return null;
+  // Founder instruction 14 Dec 2026: the first gallery follows the public naming pattern of Spaces and Being.
+  // The source/publisher keeps its governed gallery/index.html filename; only the public address changes.
+  if (m[1] === 'gallery') return { to: '/contemporary/', status: 301 };
+  if (!GALLERY_MOVES.has(m[1])) return null;
   const e = GALLERY_MOVES.get(m[1]);
   if (e.while_in_preparation && launch[e.to + '_gallery_state'] !== 'open') return { to: `/${e.while_in_preparation}/`, status: 302 };
   return { to: `/${e.to}/`, status: 301 };
@@ -89,7 +94,13 @@ export async function handle(request, env0) {
   const url = new URL(request.url);
   const env = { ...env0, HOST: url.hostname };
   const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname.endsWith('.workers.dev');
-  if (!local && url.hostname !== APEX) return redirect(env, `https://${APEX}${url.pathname}${url.search}`);
+  if (!local && url.hostname !== APEX) {
+    const formerGallery = retiredGallery(url.pathname);
+    if (formerGallery?.to === '/contemporary/') {
+      return redirect(env, `https://${APEX}${formerGallery.to}${url.search}`, formerGallery.status);
+    }
+    return redirect(env, `https://${APEX}${url.pathname}${url.search}`);
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return finish(env, new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } }));
   }
