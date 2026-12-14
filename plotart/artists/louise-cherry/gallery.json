@@ -95,7 +95,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-14T12:32:47.338Z",
+  "approved_at": "2026-12-14T12:33:05.765Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-14T11:52:25.898Z",
   "licence_accepted_at": "2026-12-10T14:07:16.072Z",
@@ -103,7 +103,7 @@
   "permission_ref": "PA-PERM-aezgrsug9qp",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -391,7 +391,7 @@
    "ai_founder_decision": null,
    "ai_involvement": "none",
    "ai_note": null,
-   "availability": "available",
+   "availability": "reserved",
    "d_cm": 4,
    "description": null,
    "h_cm": 100,
