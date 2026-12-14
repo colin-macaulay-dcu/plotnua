@@ -45847,6 +45847,657 @@
       "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
       "subject": "artwork",
       "work_slug": "throwing-the-baby-out-with-the"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/perfecting-the-art-of-catfishing-1-600.webp",
+      "bytes": 68338,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        400
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "02b61b9a66024593558169a1729aaaae14a3f6502b4d904c642ac0f10ed8cdad",
+      "source_sha256": "890becc43bfaa6266d17c562bfe3b4d88b82c780797c5550bf644378dcb96156",
+      "subject": "artwork",
+      "work_slug": "perfecting-the-art-of-catfishing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/perfecting-the-art-of-catfishing-1-1200.webp",
+      "bytes": 223946,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        799
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "340ba8c97eafdb79107181c7aa264b5f3fd3e453bb4bfe83583468cb63b3382b",
+      "source_sha256": "890becc43bfaa6266d17c562bfe3b4d88b82c780797c5550bf644378dcb96156",
+      "subject": "artwork",
+      "work_slug": "perfecting-the-art-of-catfishing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/perfecting-the-art-of-catfishing-1-2000.webp",
+      "bytes": 512348,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1332
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "17fe255e845a27f63077005bfe95a90b604e740c08038148f758a4ef763b35ca",
+      "source_sha256": "890becc43bfaa6266d17c562bfe3b4d88b82c780797c5550bf644378dcb96156",
+      "subject": "artwork",
+      "work_slug": "perfecting-the-art-of-catfishing"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/the-snakes-won-t-catch-you-1-600.webp",
+      "bytes": 118924,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        595
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c55d5086ae3333dd6d5fbc8bb1db523fba4ecf56b1da62f5c59cd5832456436e",
+      "source_sha256": "ccc5c84f7ccd69e1d71455b74f07161791ca9df113c1aa3e7a99dd2975ee221b",
+      "subject": "artwork",
+      "work_slug": "the-snakes-won-t-catch-you"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/the-snakes-won-t-catch-you-1-1200.webp",
+      "bytes": 415008,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1191
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8b0b486751730a8547c111d71d955f6bb8919b4d04650a2090f863ee050fb0a1",
+      "source_sha256": "ccc5c84f7ccd69e1d71455b74f07161791ca9df113c1aa3e7a99dd2975ee221b",
+      "subject": "artwork",
+      "work_slug": "the-snakes-won-t-catch-you"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/the-snakes-won-t-catch-you-1-2000.webp",
+      "bytes": 939776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1984
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c5dd5ede05625ecf8e4b17f5c8871a05c22ccacb7689e3a9c114be3f916c0f2d",
+      "source_sha256": "ccc5c84f7ccd69e1d71455b74f07161791ca9df113c1aa3e7a99dd2975ee221b",
+      "subject": "artwork",
+      "work_slug": "the-snakes-won-t-catch-you"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-3-1-600.webp",
+      "bytes": 62108,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        598
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a1db204b0c7ed8c5392ef469f822b57875b08ebe61ca31079e09ad5f0de97808",
+      "source_sha256": "e16058d2bf828bc2c7ec7df4f37354af0dbc5936bed3833b8a5d219e92794f7d",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-3-1-1200.webp",
+      "bytes": 250696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1196
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "55838ed69b54ca7be40692a67b6dc748ff4e7dbb0a74e679aee5e6fe56e123c2",
+      "source_sha256": "e16058d2bf828bc2c7ec7df4f37354af0dbc5936bed3833b8a5d219e92794f7d",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-3-1-2000.webp",
+      "bytes": 832202,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1993
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c1c63dab9fee47c46af84947802c56f20e54cf14a4a735eb671a1cefe2ce0ed4",
+      "source_sha256": "e16058d2bf828bc2c7ec7df4f37354af0dbc5936bed3833b8a5d219e92794f7d",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-3"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-6-1-600.webp",
+      "bytes": 154920,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        599
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3e8ddc5a026abd30cd98ede0a7cd211fb509af1b470c024d34dfd23970c8c428",
+      "source_sha256": "4e347ffb1227670b61dd9ec64c8728a4d8a9834e688da1379e93c4233e9c4348",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-6"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-6-1-1200.webp",
+      "bytes": 543194,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1199
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2c877c21b41acf7c940495d8459a5fa84520a1f7fc890d51cc4f95f624975031",
+      "source_sha256": "4e347ffb1227670b61dd9ec64c8728a4d8a9834e688da1379e93c4233e9c4348",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-6"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/sea-sanity-6-1-2000.webp",
+      "bytes": 1238802,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1998
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bc1537fc66b5a8b6c8f0d87800b9ca2f280c7ed9655e99c52d383566ae6364fe",
+      "source_sha256": "4e347ffb1227670b61dd9ec64c8728a4d8a9834e688da1379e93c4233e9c4348",
+      "subject": "artwork",
+      "work_slug": "sea-sanity-6"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-9-1-600.webp",
+      "bytes": 83936,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b5a325569120d9bc5221b36c1b9b7930bfa1cfd6eaf8183e7e59d10a1110b8a0",
+      "source_sha256": "28c93fcbde19810f2370784815bbdb40527d5d09caea381bf6940d9497c48f19",
+      "subject": "artwork",
+      "work_slug": "subversion-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-9-1-1200.webp",
+      "bytes": 411858,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "84f71293c7553d52ce6c07a6888e53112ba65948b6c26795646a7ef5d1ca5703",
+      "source_sha256": "28c93fcbde19810f2370784815bbdb40527d5d09caea381bf6940d9497c48f19",
+      "subject": "artwork",
+      "work_slug": "subversion-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-9-1-2000.webp",
+      "bytes": 1313228,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "47b22ba3f7765b9d6b40e7e2d8fe40e143800037a6eb28667d41f6b6397679c9",
+      "source_sha256": "28c93fcbde19810f2370784815bbdb40527d5d09caea381bf6940d9497c48f19",
+      "subject": "artwork",
+      "work_slug": "subversion-9"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-13-1-600.webp",
+      "bytes": 46576,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        400,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f979bbe677e1da5b3ab3dfbfe50a205ddca74f750382c1cf3f6447d457ce18ce",
+      "source_sha256": "28abebe4f70b20ee02067998f46218426de8d5beb8c9c8b24a044864a5ed01d4",
+      "subject": "artwork",
+      "work_slug": "subversion-13"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-13-1-1200.webp",
+      "bytes": 176524,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        800,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1968c27512d3b04423f0b60022b76a3ba4ce29f1a1b50c66c76be035dd94026e",
+      "source_sha256": "28abebe4f70b20ee02067998f46218426de8d5beb8c9c8b24a044864a5ed01d4",
+      "subject": "artwork",
+      "work_slug": "subversion-13"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-13-1-2000.webp",
+      "bytes": 493820,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1333,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ff7668315d4294c9b77411f320fc62cdc4549316e0bafe6fb686314804d9411e",
+      "source_sha256": "28abebe4f70b20ee02067998f46218426de8d5beb8c9c8b24a044864a5ed01d4",
+      "subject": "artwork",
+      "work_slug": "subversion-13"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-7-1-600.webp",
+      "bytes": 69008,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        448,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "54b70fe4c09d7344acfc9d38a62601661da731dd6c1a4271bfb5025129c5875d",
+      "source_sha256": "3df11e0ac35960050d18f8086d59d13271191bf1b949fb502a100415f78f1853",
+      "subject": "artwork",
+      "work_slug": "subversion-7"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-7-1-1200.webp",
+      "bytes": 237528,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        896,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2a7a99e6940e9424475bc0833918e2fd8b6607d1b60ad5fc314e6f3d8882a7a9",
+      "source_sha256": "3df11e0ac35960050d18f8086d59d13271191bf1b949fb502a100415f78f1853",
+      "subject": "artwork",
+      "work_slug": "subversion-7"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "louise-cherry",
+      "asset": "plotart/artists/louise-cherry/img/subversion-7-1-2000.webp",
+      "bytes": 583948,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aezgrsug9qp",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1494,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "044c99f480fddee389f222902b854a3c7fb38e9d630d7c30fd04b578924ced7a",
+      "source_sha256": "3df11e0ac35960050d18f8086d59d13271191bf1b949fb502a100415f78f1853",
+      "subject": "artwork",
+      "work_slug": "subversion-7"
     }
   ],
   "legacy_undeclared": [

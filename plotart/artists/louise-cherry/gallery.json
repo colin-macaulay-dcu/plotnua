@@ -92,10 +92,45 @@
    "dhash": "517279315d4b4f9b",
    "source_sha256": "31ce6738e1d1eac17aad66f1ae82179b1e789c401bbf772fddf54008bdcf5ed1",
    "stem": "throwing-the-baby-out-with-the-1"
+  },
+  {
+   "dhash": "981d0d0f4b2d6fcc",
+   "source_sha256": "890becc43bfaa6266d17c562bfe3b4d88b82c780797c5550bf644378dcb96156",
+   "stem": "perfecting-the-art-of-catfishing-1"
+  },
+  {
+   "dhash": "650d3333754d4d0d",
+   "source_sha256": "ccc5c84f7ccd69e1d71455b74f07161791ca9df113c1aa3e7a99dd2975ee221b",
+   "stem": "the-snakes-won-t-catch-you-1"
+  },
+  {
+   "dhash": "7276ee68767c7e78",
+   "source_sha256": "e16058d2bf828bc2c7ec7df4f37354af0dbc5936bed3833b8a5d219e92794f7d",
+   "stem": "sea-sanity-3-1"
+  },
+  {
+   "dhash": "19094d6733318084",
+   "source_sha256": "4e347ffb1227670b61dd9ec64c8728a4d8a9834e688da1379e93c4233e9c4348",
+   "stem": "sea-sanity-6-1"
+  },
+  {
+   "dhash": "56306349184e6646",
+   "source_sha256": "28c93fcbde19810f2370784815bbdb40527d5d09caea381bf6940d9497c48f19",
+   "stem": "subversion-9-1"
+  },
+  {
+   "dhash": "31dcd6de6e76755d",
+   "source_sha256": "28abebe4f70b20ee02067998f46218426de8d5beb8c9c8b24a044864a5ed01d4",
+   "stem": "subversion-13-1"
+  },
+  {
+   "dhash": "15110513364e4d4f",
+   "source_sha256": "3df11e0ac35960050d18f8086d59d13271191bf1b949fb502a100415f78f1853",
+   "stem": "subversion-7-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-14T12:33:05.765Z",
+  "approved_at": "2026-12-14T13:04:01.900Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-14T11:52:25.898Z",
   "licence_accepted_at": "2026-12-10T14:07:16.072Z",
@@ -103,7 +138,7 @@
   "permission_ref": "PA-PERM-aezgrsug9qp",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -722,6 +757,398 @@
    "title": "Throwing the baby out with the bathwater",
    "w_cm": 150,
    "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wb30z45o3vr",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.50102,
+     "derivatives": [
+      {
+       "file": "perfecting-the-art-of-catfishing-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        400
+       ]
+      },
+      {
+       "file": "perfecting-the-art-of-catfishing-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        799
+       ]
+      },
+      {
+       "file": "perfecting-the-art-of-catfishing-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1332
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3697,
+      2463
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 5500,
+   "price_on_request": false,
+   "slug": "perfecting-the-art-of-catfishing",
+   "title": "Perfecting the art of catfishing",
+   "w_cm": 150,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "w79ulhlbkna",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.00782,
+     "derivatives": [
+      {
+       "file": "the-snakes-won-t-catch-you-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        595
+       ]
+      },
+      {
+       "file": "the-snakes-won-t-catch-you-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1191
+       ]
+      },
+      {
+       "file": "the-snakes-won-t-catch-you-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1984
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2706,
+      2685
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 3500,
+   "price_on_request": false,
+   "slug": "the-snakes-won-t-catch-you",
+   "title": "The snakes won't catch you on the way down",
+   "w_cm": 100,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wwg7p3l5qqa",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.00328,
+     "derivatives": [
+      {
+       "file": "sea-sanity-3-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        598
+       ]
+      },
+      {
+       "file": "sea-sanity-3-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1196
+       ]
+      },
+      {
+       "file": "sea-sanity-3-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1993
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2450,
+      2442
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 3500,
+   "price_on_request": false,
+   "slug": "sea-sanity-3",
+   "title": "Sea Sanity 3",
+   "w_cm": 100,
+   "year": 2022
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 60,
+   "id": "wq4rzd0yer5",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.00107,
+     "derivatives": [
+      {
+       "file": "sea-sanity-6-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        599
+       ]
+      },
+      {
+       "file": "sea-sanity-6-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1199
+       ]
+      },
+      {
+       "file": "sea-sanity-6-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1998
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2802,
+      2799
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "sea-sanity-6",
+   "title": "Sea Sanity 6",
+   "w_cm": 60,
+   "year": 2022
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wr72pu34eru",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "subversion-9-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "subversion-9-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "subversion-9-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2100,
+      2100
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 3500,
+   "price_on_request": false,
+   "slug": "subversion-9",
+   "title": "Subversion 9",
+   "w_cm": 100,
+   "year": 2021
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wi6csdys0ks",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 0.66667,
+     "derivatives": [
+      {
+       "file": "subversion-13-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        400,
+        600
+       ]
+      },
+      {
+       "file": "subversion-13-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        800,
+        1200
+       ]
+      },
+      {
+       "file": "subversion-13-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1333,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      3000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on cavas",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "subversion-13",
+   "title": "Subversion 13",
+   "w_cm": 70,
+   "year": 2021
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": null,
+   "h_cm": 100,
+   "id": "wrn9bsljh99",
+   "images": [
+    {
+     "alt": "Contemporary abstract painting",
+     "aspect": 0.74689,
+     "derivatives": [
+      {
+       "file": "subversion-7-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        448,
+        600
+       ]
+      },
+      {
+       "file": "subversion-7-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        896,
+        1200
+       ]
+      },
+      {
+       "file": "subversion-7-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1494,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1800,
+      2410
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 2800,
+   "price_on_request": false,
+   "slug": "subversion-7",
+   "title": "Subversion 7",
+   "w_cm": 70,
+   "year": 2021
   }
  ]
 }
