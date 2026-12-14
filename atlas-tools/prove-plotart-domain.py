@@ -73,6 +73,9 @@ def retired_galleries(root):
     with open(os.path.join(root, "atlas-tools", "release", "plotart-launch-switches.json"), encoding="utf-8") as f:
         launch = json.load(f)
     out = {}
+    # Contemporary keeps gallery/index.html as its governed publishing source, but that former public address now
+    # answers with the same permanent redirect as the retired gallery names below.
+    out["gallery/"] = ("contemporary/", 301)
     for e in galleries:
         if e.get("while_in_preparation") and launch.get(e["to"] + "_gallery_state") != "open":
             out[e["from"] + "/"] = (e["while_in_preparation"] + "/", 302)
