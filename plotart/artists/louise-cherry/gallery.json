@@ -95,7 +95,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-14T12:19:03.161Z",
+  "approved_at": "2026-12-14T12:32:47.338Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-14T11:52:25.898Z",
   "licence_accepted_at": "2026-12-10T14:07:16.072Z",
@@ -103,7 +103,7 @@
   "permission_ref": "PA-PERM-aezgrsug9qp",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -111,7 +111,7 @@
    "ai_founder_decision": null,
    "ai_involvement": "none",
    "ai_note": null,
-   "availability": "reserved",
+   "availability": "sold",
    "d_cm": 4,
    "description": "Cherry works instinctively with a mixture of materials and a wide range of tools,  combining painting layers with layers of deconstructing on the canvas.  Cherry allows the process to guide a discourse between herself and her canvas resulting in a painting that will continue to intrigue the viewer every time they look at the work.     \nIt is often more about what is removed than what is added to the canvas and with this physical process within an energy filled studio, Cherry's unique painting process produces elaborate abstract canvases, bursting with colour, detail and energy.",
    "h_cm": 150,
