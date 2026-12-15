@@ -334,7 +334,7 @@ def business_art(packages, choices=None, base="../"):
     <p class="afb-kicker">Art for Business</p>
     <h1 id="afb-h">Original Irish art for your business</h1>
     <p class="afb-sub">Original work by Irish artists for hotels, workplaces and interiors projects.</p>
-    <p class="afb-acts"><a class="afb-btn" href="#enquire" data-pa-track="business_project_brief" data-afb-enquire>Tell us about your project</a></p>
+    <p class="afb-acts"><a class="afb-btn" href="#enquire" data-pa-track="business_project_brief" data-afb-enquire>Tell us about your project</a><a class="afb-tax-link" href="#vat" data-pa-track="business_vat_link">VAT and tax for businesses</a></p>
   </div>
   <div class="afb-hero2-art" aria-label="Work by PlotArt artists">%s</div>
 </div></section>

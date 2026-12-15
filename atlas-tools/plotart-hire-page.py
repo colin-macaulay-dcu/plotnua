@@ -200,30 +200,55 @@ HERO_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt. Not for s
 ENQUIRY_NOTICE = "PA-ENQ-BUSINESS-2026-12"   # worker/plotart-studio/src/commercial-inbound.js BUSINESS_NOTICE; privacy notice V20 (#plotart-business)
 
 
+# VAT and tax for businesses (founder, 15 Dec 2026). The VAT wording approved in PR #221 is published as it stands. The new
+# hire-expense and hospitality-purchase wording (founder brief, 15 Dec 2026, from the PlotArt corporate art tax research) is
+# held for adviser review: it appears only once the launch switch business_tax_wording_confirmed is true. Until then the
+# section shows the approved VAT content alone. No rates, savings, guarantees or eligibility claims either way (guard L17).
+VAT_CHARGED = ("VAT depends on who supplies the artwork or service and on whether you buy, commission or hire. When requesting a quote, ask "
+               "who will invoice you, whether VAT applies to each charge and what the total will be, including any separately quoted delivery or installation.")
+VAT_RECLAIM = ("If VAT is charged, whether you can reclaim it depends on your business’s VAT position and how the purchase is used. VAT on costs "
+               "used for exempt activities generally cannot be reclaimed. Businesses with mixed activities may be able to reclaim a proportion.")
+VAT_KEEP = "Keep a valid VAT invoice and ask your accountant to confirm what applies to your project."
+HIRE_INVOICES = "Under the proposed Art for Hire model, the artist invoices their share of the hire and PlotArt invoices its fee separately."
+# PENDING ADVISER REVIEW (not published until business_tax_wording_confirmed):
+PENDING_HIRE_EXPENSE = ("Genuine artwork hire may qualify as a trading expense where it is incurred wholly and exclusively for the purposes of the trade.",
+                        "Under PlotArt’s proposed hire model the artist invoices their share and PlotArt invoices its fee separately, so both invoices go to your accountant. Hire bookings are not open yet.")
+PENDING_HOSPITALITY = ("For hotels, restaurants and bars, artwork chosen to contribute to the guest experience may raise a capital-allowances question under Section 284 of the Taxes Consolidation Act 1997.",
+                       "Eligibility is case-specific, and the treatment of artwork bought through PlotArt has not been confirmed.")
+PENDING_SOURCES = "; Taxes Consolidation Act 1997, sections 81 (trading deductions) and 284 (wear and tear allowances)"
+
+
 def tax_section():
-    """What buying or hiring art could mean for your business (founder brief, 15 Dec 2026). General information drawn from the
-    PlotArt corporate art tax research. WORDING AWAITING PROFESSIONAL CONFIRMATION before release (see the PR): no rates,
-    savings or eligibility claims; the general plant-and-machinery rate is deliberately left out. Carries #vat (the earlier
-    VAT and invoices anchor) and keeps the founder-approved VAT detail and Revenue links in an expander."""
+    """#vat, straight after the selected work: VAT and tax for businesses."""
+    confirmed = SHELL.SEO.switches().get("business_tax_wording_confirmed") is True
     ext = lambda href, label, track: ('<a href="%s" target="_blank" rel="noopener" data-pa-track="%s">%s<span class="pa-sr"> (opens in a new tab)</span></a>' % (href, track, label))
-    return """<section class="afb-tax" id="vat" aria-labelledby="afb-tax-h"><div class="pa-wrap">
-  <h2 class="afb-h2" id="afb-tax-h">What buying or hiring art could mean for your business</h2>
-  <div class="afb-tax-grid">
-    <article class="afb-tax-panel afb-panel--citrus" id="vat-reclaim"><h3>Reclaiming VAT</h3><p>If VAT is charged, an eligible business may be able to reclaim some or all of it, depending on how the purchase is used in the business.</p><p class="afb-tax-why">The invoice matters: a VAT claim needs a valid VAT invoice from whoever supplies the work.</p></article>
-    <article class="afb-tax-panel afb-panel--cobalt" id="hire-expense"><h3>Hiring as a business expense</h3><p>Genuine artwork hire may qualify as a trading expense where it is incurred wholly and exclusively for the purposes of the trade.</p><p class="afb-tax-why">Under PlotArt’s proposed hire model the artist invoices their share and PlotArt invoices its fee separately, so both invoices go to your accountant. Hire bookings are not open yet.</p></article>
-    <article class="afb-tax-panel afb-panel--pink" id="hospitality"><h3>Buying art for hospitality</h3><p>For hotels, restaurants and bars, artwork chosen to contribute to the guest experience may raise a capital-allowances question under Section 284 of the Taxes Consolidation Act 1997.</p><p class="afb-tax-why">Eligibility is case-specific, and the treatment of artwork bought through PlotArt has not been confirmed.</p></article>
-  </div>
+    panel = lambda pid, colour, h, p1, p2: ('<article class="afb-tax-panel afb-panel--%s" id="%s"><h3>%s</h3><p>%s</p><p class="afb-tax-why">%s</p></article>' % (colour, pid, h, p1, p2))
+    if confirmed:
+        head = "What buying or hiring art could mean for your business"
+        panels = (panel("vat-reclaim", "citrus", "Reclaiming VAT", VAT_RECLAIM, VAT_KEEP)
+                  + panel("hire-expense", "cobalt", "Hiring as a business expense", *PENDING_HIRE_EXPENSE)
+                  + panel("hospitality", "pink", "Buying art for hospitality", *PENDING_HOSPITALITY))
+        detail = ('<details class="afb-more" id="vat-detail"><summary>VAT and invoices: more detail</summary><div>'
+                  '<h3>Will I be charged VAT?</h3><p>%s</p><p>%s</p>%s</div></details>' % (VAT_CHARGED, HIRE_INVOICES, "%(req)s"))
+        sources = PENDING_SOURCES
+    else:
+        head = "VAT and invoices for business customers"
+        panels = (panel("vat-charged", "citrus", "Will I be charged VAT?", VAT_CHARGED, HIRE_INVOICES)
+                  + panel("vat-reclaim", "cobalt", "Can my business reclaim VAT?", VAT_RECLAIM, VAT_KEEP))
+        detail, sources = "%(req)s", ""
+    req = ('<p class="afb-acts"><a class="afx-link" href="#enquire" data-afb-enquire data-brief="Please send a VAT breakdown: for each charge (the artwork, commission or hire charge, '
+           'any separate PlotArt fee, and delivery or installation), who will invoice us, whether VAT applies, the VAT amount and the total payable." '
+           'data-pa-track="business_vat_breakdown">Request a VAT breakdown</a></p>')
+    return ("""<section class="afb-tax afb-tax--%(state)s" id="vat" aria-labelledby="afb-tax-h"><div class="pa-wrap">
+  <h2 class="afb-h2" id="afb-tax-h">%(head)s</h2>
+  <div class="afb-tax-grid">%(panels)s</div>
   <div class="afb-tax-take"><p>Tell us what you’re considering and we can outline the costs and invoices for your accountant to review.</p>
     <p class="afb-acts"><a class="afb-btn afb-btn--light" href="#enquire" data-afb-enquire data-brief="Please outline the costs and invoices for what we are considering, for our accountant to review." data-pa-track="business_tax_outline">Outline the costs and invoices</a></p></div>
-  <details class="afb-more" id="vat-detail"><summary>VAT and invoices: more detail</summary><div>
-    <h3>Will I be charged VAT?</h3><p>VAT depends on who supplies the artwork or service and on whether you buy, commission or hire. When requesting a quote, ask who will invoice you, whether VAT applies to each charge and what the total will be, including any separately quoted delivery or installation.</p>
-    <p>Under the proposed Art for Hire model, the artist invoices their share of the hire and PlotArt invoices its fee separately.</p>
-    <h3>Can my business reclaim VAT?</h3><p>If VAT is charged, whether you can reclaim it depends on your business’s VAT position and how the purchase is used. VAT on costs used for exempt activities generally cannot be reclaimed. Businesses with mixed activities may be able to reclaim a proportion. Keep a valid VAT invoice and ask your accountant to confirm what applies to your project.</p>
-    <p class="afb-acts"><a class="afx-link" href="#enquire" data-afb-enquire data-brief="Please send a VAT breakdown: for each charge (the artwork, commission or hire charge, any separate PlotArt fee, and delivery or installation), who will invoice us, whether VAT applies, the VAT amount and the total payable." data-pa-track="business_vat_breakdown">Request a VAT breakdown</a></p>
-  </div></details>
-  <p class="afb-tax-note">General information, not tax or accounting advice; your accountant can confirm what applies to your business. Sources: Revenue, %(r1)s and %(r2)s; Taxes Consolidation Act 1997, sections 81 (trading deductions) and 284 (wear and tear allowances).</p>
-</div></section>""" % {"r1": ext(REVENUE_RECLAIM, "Who can reclaim VAT", "business_vat_revenue_reclaim"),
-                        "r2": ext(REVENUE_WORKS_OF_ART, "VAT on works of art", "business_vat_revenue_works_of_art")}
+  %(detail)s
+  <p class="afb-tax-note">General information, not tax or accounting advice; your accountant can confirm what applies to your business. Sources: Revenue, %(r1)s and %(r2)s%(sources)s.</p>
+</div></section>""" % {"state": "full" if confirmed else "vat", "head": head, "panels": panels, "detail": detail, "sources": sources,
+                       "r1": ext(REVENUE_RECLAIM, "Who can reclaim VAT", "business_vat_revenue_reclaim"),
+                       "r2": ext(REVENUE_WORKS_OF_ART, "VAT on works of art", "business_vat_revenue_works_of_art")}).replace("%(req)s", req)
 
 
 def routes(hire_open):

@@ -586,3 +586,9 @@ body.pa main .afb-enquire h2{ color:#fff; }
 }
 @media (max-width:640px){ .afb-hero2{ padding-top:22px; } .afb-acts .afb-btn{ width:100%; } .afb-hero2 .afb-acts{ margin-top:20px; } }
 body.pa main .afb-tax-note a, body.pa main .afb-more a, body.pa main .afb-privacy a, body.pa main .afb-tax .afx-link{ color:var(--afb-dark) !important; text-decoration:underline; text-underline-offset:3px; }
+/* VAT and tax for businesses (15 Dec 2026): the hero link beside the project button (directly below it on phones) */
+body.pa main .afb-tax-link{ color:var(--ivory); font-weight:600; font-size:16.5px; text-decoration:underline; text-decoration-color:var(--afb-citrus); text-decoration-thickness:2px; text-underline-offset:6px; padding:8px 2px; }
+body.pa main .afb-tax-link:hover{ color:var(--afb-citrus); }
+.afb-tax--vat .afb-tax-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:900px){ .afb-tax--vat .afb-tax-grid{ grid-template-columns:1fr; } }
+@media (max-width:640px){ .afb-hero2 .afb-acts{ flex-direction:column; align-items:stretch; gap:14px; } body.pa main .afb-tax-link{ text-align:center; } }

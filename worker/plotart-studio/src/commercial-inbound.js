@@ -74,9 +74,8 @@ export async function businessEnquiry(req, env, origin, { allowed, cors }) {
   if (!b.email) return reply(400, { ok: false, error: 'Please give your email address.' });
   try {
     const c = await CM.websiteEnquiry(env, b);
-    // Art for Business (15 Dec 2026): the page's project form uses this route; the notice says which page it came from.
-    await send(env, { to: env.REPLY_TO || 'hello@plotnua.ie', subject: `Art for Business enquiry: ${String(b.business).slice(0, 80)} (${c.reference})`,
-      text: `A new enquiry from the Art for Business page is in Studio → Commercial (${c.reference}).`, idempotencyKey: c.reference }).catch(() => null);
+    await send(env, { to: env.REPLY_TO || 'hello@plotnua.ie', subject: `Art for Hire request: ${String(b.business).slice(0, 80)} (${c.reference})`,
+      text: `A new request from the Art for Hire page is in Studio → Commercial (${c.reference}).`, idempotencyKey: c.reference }).catch(() => null);
     return reply(200, { ok: true, reference: c.reference });
   } catch (e) { return reply(e instanceof Bad ? 400 : 500, { ok: false, error: e instanceof Bad ? e.message : 'Something went wrong. Please email hello@plotnua.ie.' }); }
 }

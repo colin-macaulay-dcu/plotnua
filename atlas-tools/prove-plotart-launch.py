@@ -1142,17 +1142,27 @@ if HIRE_ON:
          and 'href="/privacy.html#plotart-business"' in _fm.group(3),
          "L17 the Art for Business page must carry exactly one project form, posting to the approved business-enquiry route")
     need(not re.search(r"mailto:[^\"]*\?subject", _hp), "L17 the Art for Business page still sends visitors to an email app for an enquiry")
-    # What buying or hiring art could mean (#vat): general information only. No rates, savings, guarantees or blanket eligibility;
-    # Section 284 always with its case-specific and not-confirmed qualifiers. Wording awaits professional confirmation (PR).
+    # VAT and tax for businesses (#vat, founder 15 Dec 2026): the hero link beside the project button; the VAT wording approved
+    # in PR #221 always; the new hire-expense and hospitality wording ONLY while business_tax_wording_confirmed is true (adviser
+    # review). Never a rate, saving, guarantee or eligibility claim; Section 284 always with its qualifiers.
     _tx = _hp[_hp.find('id="vat"'):_hp.find("</section>", _hp.find('id="vat"'))]
     _tv = re.sub(r"\s+", " ", visible_text(_tx))
-    need("What buying or hiring art could mean for your business" in _tv and "Reclaiming VAT" in _tv and "Hiring as a business expense" in _tv
-         and "Buying art for hospitality" in _tv and "wholly and exclusively" in _tv and "case-specific" in _tv and "has not been confirmed" in _tv
+    _conf = launch.get("business_tax_wording_confirmed") is True
+    _approved = ("VAT depends on who supplies the artwork or service and on whether you buy, commission or hire.",
+                 "If VAT is charged, whether you can reclaim it depends on your business’s VAT position and how the purchase is used.",
+                 "VAT on costs used for exempt activities generally cannot be reclaimed.", "Businesses with mixed activities may be able to reclaim a proportion.",
+                 "Keep a valid VAT invoice and ask your accountant to confirm what applies to your project.",
+                 "Under the proposed Art for Hire model, the artist invoices their share of the hire and PlotArt invoices its fee separately.")
+    _pending = re.search(r"(?i)wholly and exclusively|trading expense|section 284|capital[- ]allowance|sections? 81|guest experience", _tv)
+    need(re.search(r'<a class="afb-tax-link" href="#vat" data-pa-track="business_vat_link">VAT and tax for businesses</a>', _bz) is not None
+         and all(a in _tv for a in _approved)
          and "Tell us what you’re considering and we can outline the costs and invoices for your accountant to review." in _tv
          and "https://www.revenue.ie/en/vat/reclaiming-vat/who-can-reclaim-vat.aspx" in _tx
          and "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/W/works-of-art-works-of-art-.aspx" in _tx
+         and (("Hiring as a business expense" in _tv and "Buying art for hospitality" in _tv and "wholly and exclusively" in _tv
+               and "case-specific" in _tv and "has not been confirmed" in _tv) if _conf else _pending is None)
          and not re.search(r"(?i)\d+(?:\.\d+)? ?(?:%|per ?cent)|12\.5|13\.5|eight years|guarantee|you will save|will qualify|tax[- ]free|tax[- ]deductible|write[- ]off", _tv),
-         "L17 the business tax section is incomplete, or makes a rate, saving, guarantee or eligibility claim")
+         "L17 the VAT and tax section, its hero link or the approved VAT wording is missing, it shows wording still awaiting adviser review, or it makes a rate, saving, guarantee or eligibility claim")
     # The approved Art for Hire statements (design standard, 27 Nov 2026): PlotArt coordinates; the artist approves; the hire
     # agreement is between the business and the artist; screen use is excluded. Without business information, the headline alone.
     for _st in (("PlotArt selects the work, agrees the terms with the artist and coordinates the placement.", "PlotArt coordinates the placement with the artist.",
