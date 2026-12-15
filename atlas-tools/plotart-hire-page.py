@@ -34,7 +34,7 @@ import plotart_gallery as G  # noqa: E402  (the 32 counties)
 
 E = lambda s: html.escape(str(s), quote=True)
 PUBLIC_HIRE = os.path.join(HERE, "..", "worker", "plotart-studio", "public-hire")
-GALLERY_TITLES = {"contemporary": "Contemporary", "spaces": "Spaces", "being": "Being"}
+GALLERY_TITLES = {"contemporary": "Contemporary", "spaces": "Spaces", "being": "Being", "everyday": "Everyday"}
 PROVINCES = (("Connacht", ("Galway", "Leitrim", "Mayo", "Roscommon", "Sligo")),
              ("Leinster", ("Carlow", "Dublin", "Kildare", "Kilkenny", "Laois", "Longford", "Louth", "Meath", "Offaly", "Westmeath", "Wexford", "Wicklow")),
              ("Munster", ("Clare", "Cork", "Kerry", "Limerick", "Tipperary", "Waterford")),

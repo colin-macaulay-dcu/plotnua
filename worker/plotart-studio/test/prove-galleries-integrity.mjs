@@ -318,7 +318,7 @@ for (const old of ['environment', 'landscape', 'places_and_spaces', 'portraiture
 check('I9.1 no earlier identifier (environment, landscape, places_and_spaces, portraiture) is a gallery: the Studio answers 404 and the database refuses it',
   Object.values(olds).every(v => v === '404/refused'), JSON.stringify(olds));
 const gv = (await call('GET', '/api/admin/galleries', FOUNDER)).j.galleries.map(g => [g.gallery_id, g.title]);
-check('I9.2 the Studio names the three galleries Contemporary, Spaces and Being (no full stops in functional labels)', JSON.stringify(gv) === JSON.stringify([['contemporary', 'Contemporary'], ['spaces', 'Spaces'], ['being', 'Being']]), JSON.stringify(gv));
+check('I9.2 the Studio names the four galleries Contemporary, Spaces, Being and Everyday (no full stops in functional labels)', JSON.stringify(gv) === JSON.stringify([['contemporary', 'Contemporary'], ['spaces', 'Spaces'], ['being', 'Being'], ['everyday', 'Everyday']]), JSON.stringify(gv));
 await mf.dispose();
 const fail = results.filter(x => !x).length;
 console.log(`\nTHREE GALLERIES · INTEGRITY · ${results.length} checks, ${results.length - fail} passed, ${fail} failed`);

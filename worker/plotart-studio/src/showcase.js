@@ -133,6 +133,7 @@ function items(body) {
 /* Save the draft (never publishes). Every chosen work must be eligible for that gallery now, and belong to that artist. */
 export async function saveDraft(env, founder, g, body, published) {
   await need(env); gallery(g);
+  if (g === 'everyday' && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
   const list = items(body);
   const elig = await eligible(env, g, published);
   for (const it of list) {
@@ -152,6 +153,7 @@ export async function saveDraft(env, founder, g, body, published) {
    showcase in one batch. The caller then starts the protected publishing workflow. */
 export async function publish(env, founder, g, published) {
   await need(env); gallery(g);
+  if (g === 'everyday' && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
   if ((await G.settings(env))[g].status !== 'open') throw new Bad(`${G.TITLES[g]} is ${(await G.settings(env))[g].status.replace('_', ' ')}: its showcase can be prepared, but it is published only once the gallery is open`, 409);
   const elig = await eligible(env, g, published);
   const draft = await all(env, "SELECT position, artist_id, artwork_id FROM gallery_showcase WHERE gallery_id = ? AND stage = 'draft' ORDER BY position", g);

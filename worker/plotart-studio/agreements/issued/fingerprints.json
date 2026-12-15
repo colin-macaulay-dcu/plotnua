@@ -25,6 +25,11 @@
       "title": "PlotArt Gallery Publication and Image Licence",
       "html_sha256": "0732b2d78e04482f3be9e50ee85153891f6c98a39b0692a25bec6cc66fa3be88",
       "pdf_sha256": "52710066590bac8d2f27ef87bd3f7f213765b6249dceca2ee7ebc85a36857833"
+    },
+    "PA-GAA-2026-12-R3": {
+      "title": "PlotArt Artist Agreement",
+      "html_sha256": "4af4c2e9fe9fd5a081a3e57d64db07e5b5aa6f3b29fd65e977f070b718bbc488",
+      "pdf_sha256": "05b425149d596327411309a751cf17a40915c31a037fdaa07b0019a7cd611bc1"
     }
   }
 }

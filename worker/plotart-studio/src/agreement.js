@@ -10,9 +10,16 @@ export const FAA = 'PA-FAA-2026-11', GPIL = 'PA-GPIL-2026-11';
 export const GAA = 'PA-GAA-2026-11';
 export const GAA_R2 = 'PA-GAA-2026-11-R2', GPIL_R2 = 'PA-GPIL-2026-11-R2';
 export const GALLERY_R2 = [GAA_R2, GPIL_R2];
+/* R3 (migration 0042, development 15 Dec 2026): R2 with one change, clause 2.1 naming the four galleries (Everyday added).
+   Offered to NEW Gallery Artist invitations once 0042 installs its fixed text; every artist fixed on R2 keeps R2. The
+   licence is unchanged (PA-GPIL-2026-11-R2), and every other R2 rule (checkout note, required pair) applies to R3 too. */
+export const GAA_R3 = 'PA-GAA-2026-12-R3';
+export const GALLERY_R3 = [GAA_R3, GPIL_R2];
+export const REVISED = [GAA_R2, GAA_R3];   // the agreement versions artist_agreement_versions can fix (0030, 0042)
 /* Managed checkout needs payment terms compatible with R2 (not yet issued): R2 artists cannot opt in, and are told why. */
 export const R2_CHECKOUT_NOTE = 'Managed checkout isn’t available under your Artist Agreement until compatible payment terms are issued. You can still take enquiries and sell directly.';
 const R2_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R2}, including the Gallery Publication and Image Licence ${GPIL_R2}.`;
+const R3_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R3}, including the Gallery Publication and Image Licence ${GPIL_R2}.`;
 export const LEGACY_GPIL = 'PA-GPIL-2026-10-29';          // label only: no fixed full text existed; never re-attributed
 /* Licence versions the publishing pipeline may carry (must match atlas-tools LICENCE_VERSIONS and
    validate-image-provenance.js ARTIST_LICENCE_VERSIONS: the website release adds PA-GPIL-2026-11 first). */
@@ -32,8 +39,9 @@ export const PROGRAMME_NAME = { founding: 'Founding Artist Agreement', gallery_a
 export const acceptanceTable = id => (id.startsWith('PA-GAA-') ? 'gallery_agreement_acceptances' : 'agreement_acceptances');
 /* The documents an artist must hold for a full submission: a Founding Artist the agreement and the licence it includes;
    any other artist the licence alone. */
-const usesR2 = (artist, terms) => programmeOf(artist, terms) === 'gallery_artist' && terms.agreement_version === GAA_R2;
-export const required = (artist, terms = null) => usesR2(artist, terms) ? GALLERY_R2 : ({ founding: [FAA, GPIL], gallery_artist: [GAA, GPIL], licence_only: [GPIL] })[programmeOf(artist, terms)];
-export const statementFor = (artist, terms = null) => usesR2(artist, terms) ? R2_STATEMENT : STATEMENT[programmeOf(artist, terms)];
+const revision = (artist, terms) => programmeOf(artist, terms) === 'gallery_artist' && REVISED.includes(terms.agreement_version) ? terms.agreement_version : null;
+export const required = (artist, terms = null) => ({ [GAA_R2]: GALLERY_R2, [GAA_R3]: GALLERY_R3 })[revision(artist, terms)]
+  || ({ founding: [FAA, GPIL], gallery_artist: [GAA, GPIL], licence_only: [GPIL] })[programmeOf(artist, terms)];
+export const statementFor = (artist, terms = null) => ({ [GAA_R2]: R2_STATEMENT, [GAA_R3]: R3_STATEMENT })[revision(artist, terms)] || STATEMENT[programmeOf(artist, terms)];
 export const doc = id => AGREEMENTS[id] || null;
 export { dublinDate, dublinToday, dublinMidnightUtc, addDays, foundingYear, foundingAt } from './founding.js';

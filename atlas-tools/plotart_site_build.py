@@ -81,7 +81,7 @@ class Site:
     def resolve(self, src_rel, url):
         """Returns the rewritten url for a link found in repo file src_rel."""
         # Contemporary is still stored at plotart/gallery/index.html because the Studio publisher writes that governed
-        # file. The public route follows the same naming scheme as /spaces/ and /being/. Deal with absolute URLs before
+        # file. The public route follows the same naming scheme as /spaces/, /being/ and /everyday/. Deal with absolute URLs before
         # the general external-URL early return, and with relative/root links after they have been resolved below.
         old_public = NEW + "/gallery"
         if url.startswith(old_public) and (len(url) == len(old_public) or url[len(old_public)] in "/?#"):
@@ -234,7 +234,7 @@ def opening_image(site, gallery):
 def build(root, out, mode):
     site = Site(root)
     gallery_images = {"plotart/%s/index.html" % gallery: opening_image(site, gallery)
-                      for gallery in ("gallery", "spaces", "being")}
+                      for gallery in ("gallery", "spaces", "being", "everyday")}
     gallery_images["plotart/index.html"] = gallery_images["plotart/gallery/index.html"]
     head, replacement, analytics = analytics_head(site.root)
     stripped = 0

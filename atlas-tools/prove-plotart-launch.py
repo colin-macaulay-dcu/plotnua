@@ -221,7 +221,7 @@ ALLOWED |= {"assets/plotart-sort.css", "assets/plotart-sort.js"}       # Price o
 ALLOWED |= {"assets/plotart-county.css", "assets/plotart-county.js"}   # Consented artist county filters on artist and artwork galleries (founder 10 Dec 2026)
 # Three galleries, Phase A (founder approval 24 Nov 2026): the holding pages of the two galleries in preparation and the
 # galleries stylesheet (L21). They are launch pages, so every L2-L10 rule applies to them as well.
-GX_PAGES = ["spaces/index.html", "being/index.html"]
+GX_PAGES = ["spaces/index.html", "being/index.html", "everyday/index.html"]   # Everyday (15 Dec 2026): always open
 GX_LEGACY = ["environment/index.html", "landscape/index.html", "places-and-spaces/index.html", "portraiture/index.html"]   # former addresses: generated redirects only
 PAGES += GX_PAGES
 ALLOWED |= set(GX_PAGES) | {"assets/plotart-galleries.css"} | set(GX_LEGACY)
@@ -330,7 +330,7 @@ for name in PAGES:
     for n in demo_names:
         need(not re.search(r"\b%s\b" % re.escape(n), vt) and not re.search(r"\b%s\b" % re.escape(html.escape(n)), s),
              "L3 %s carries demonstration content (text or markup): %s" % (name, n))
-    if name in ("gallery/index.html", "spaces/index.html", "being/index.html"):
+    if name in ("gallery/index.html", "spaces/index.html", "being/index.html", "everyday/index.html"):
         # Gallery cards (founder brief 8 Dec 2026) show the selected work's public price or honest display status. Both
         # gallery regions are independently re-derived and checked below; euro figures remain forbidden everywhere else.
         _outside_gallery = outside_grid(s.encode()).decode()
@@ -411,7 +411,7 @@ home = open(os.path.join(PA, "index.html"), encoding="utf-8").read() if os.path.
 _open_w = GX.opening_work(SITE, "contemporary")
 _home_imgs = [i for i in re.findall(r"<img\b[^>]*>", home) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
 # Phase E (29 Nov 2026): an OPEN Spaces or Being panel adds exactly one image, the first work of its own curated opening (L21)
-_open_more = [GX.opening_work(SITE, _k) for _k in ("spaces", "being") if SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k)]
+_open_more = [GX.opening_work(SITE, _k) for _k in ("spaces", "being", "everyday") if SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k)]
 need(_open_w is not None and len(_home_imgs) == 1 + GX_ART_COUNT + len(_open_more) and ('src="%s"' % _open_w[0]) in _home_imgs[0]
      and all(any(('src="%s"' % _w[0]) in _i for _i in _home_imgs[1:]) for _w in _open_more)
      and not any(x in home for x in HERO_IMAGES | CAMPAIGN_IMAGES | {LG_IMAGE, "mg-hero-colin-macaulay", "dfb125ba9dd7cd87"}),
@@ -720,15 +720,15 @@ if HIRE_ON:
 if SERVICES_ON:
     NAV_WANT.insert(len(NAV_WANT) - 1, "Services")                                        # Art Services & Providers (19 Nov 2026)
 NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "living-gallery.html": None, "founding-25.html": None, "invitation.html": None, "about.html": None,
-               "mobile-gallery/index.html": "Mobile Gallery", "mobile-gallery/gallery.html": "Mobile Gallery", "spaces/index.html": None, "being/index.html": None}
+               "mobile-gallery/index.html": "Mobile Gallery", "mobile-gallery/gallery.html": "Mobile Gallery", "spaces/index.html": None, "being/index.html": None, "everyday/index.html": None}
 # the page each Galleries menu link is current on (the menu itself is then marked as the current section)
-DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being"}
+DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being", "everyday/index.html": "everyday"}
 NAV_CURRENT.update({p: None for p in SEO.GENERATED_PATHS + SEO.EDITORIAL_PATHS + SEO.TOOL_PATHS if p not in SEO.HOME_PATHS})   # the homepage stays 'Discover PlotArt' (Sprint 1)
 NAV_CURRENT.update({"join.html": None, "curatorial-policy.html": None})
 NAV_CURRENT[HIRE_PAGE] = SHELL.BUSINESS_LABEL
 NAV_CURRENT[SERVICES_PAGE] = "Services"
 # Design standard (founder approval 29 Nov 2026): every page carries the ONE standard header (plotart_shell.std_header):
-# logo (home) · Contemporary · Spaces · Being · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
+# logo (home) · Contemporary · Spaces · Being · Everyday · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
 # (Host Art retired from navigation and footer, founder 3 Dec 2026 17:43.)
 for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
     p = os.path.join(PA, name)
@@ -743,7 +743,7 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
             need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
-        need(_labels == ["Contemporary", "Spaces", "Being"] + ([SHELL.BUSINESS_LABEL] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        need(_labels == ["Contemporary", "Spaces", "Being", "Everyday"] + ([SHELL.BUSINESS_LABEL] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
         hv = visible_text(head.group(0)) if head else ""
         need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
              "L11 %s header offers a destination that belongs in the footer" % name)
@@ -757,13 +757,15 @@ if not SERVICES_ON:
                      "L11 %s links to the paused Services page or carries its tab" % os.path.relpath(os.path.join(_d, _f), PA))
 
 # L21 · three galleries, Phase A (founder approval 24 Nov 2026)
-_gx_states = {k: launch.get(k + "_gallery_state") for k in ("spaces", "being")}
+_gx_states = {k: launch.get(k + "_gallery_state") for k in ("spaces", "being", "everyday")}
 try:
     PROV_RECORDS = json.load(open(os.path.join(SITE, "image-provenance-records.json"), encoding="utf-8")).get("records", [])
 except (OSError, ValueError):
     PROV_RECORDS = []
 need(all(v in SHELL.GALLERY_STATES for v in _gx_states.values()),
      "L21 Spaces and Being must stay in_preparation until Phase E (switches: %s)" % _gx_states)
+# Everyday (founder brief 15 Dec 2026) is always open: never held in preparation, whatever its number of artists
+need(_gx_states.get("everyday") == "open", "L21 Everyday is always open: everyday_gallery_state must be 'open' (it is never in preparation)")
 _retired = [k for k in ("environment_gallery_state", "landscape_gallery_state", "places_and_spaces_gallery_state", "portraiture_gallery_state") if k in launch]
 need(not _retired, "L21 retired gallery switches must not come back (%s); the switches are spaces_gallery_state and being_gallery_state" % _retired)
 try:
@@ -784,7 +786,7 @@ for _rel, _doc in _gx_built.items():
 # Studio-curated opening and links to its page; a gallery in preparation is a quiet text panel saying so
 _gx_sec = re.search(r'<section class="pa-gx[^"]*".*?</section>', home, re.S)
 _tiles = re.findall(r'<li class="pa-gxp[^"]*" data-pa-gallery="([a-z_]+)">(.*?)</li>', _gx_sec.group(0) if _gx_sec else "", re.S)
-need([k for k, _ in _tiles] == ["contemporary", "spaces", "being"], "L21 the homepage must carry exactly the three gallery panels, in order")
+need([k for k, _ in _tiles] == ["contemporary", "spaces", "being", "everyday"], "L21 the homepage must carry exactly the four gallery panels, in order")
 _stmt = ('<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n'
          '  <p class="pa-gx-line">%s</p>\n'
          '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>\n'
@@ -803,14 +805,20 @@ def _gstate(_k):
         return None                        # refused above (L21 Spaces and Being must stay in_preparation)
 _open_panels = sum(bool(_gstate(_k) == "open" and GX.opening_work(SITE, _k)) for _k in GX.HREF)
 _equal = _open_panels == len(GX.HREF)
-need((' class="pa-gx-panels is-equal"' in home) == _equal, "L21 the three gallery panels must be equal exactly when every gallery is open with its opening")
-need((' class="pa-gx-panels has-two-open"' in home) == (_open_panels == 2),
-     "L21 the homepage must use the balanced two-open layout exactly when two galleries are open with their openings")
+# panels with an opening work share a row (all four: a 2 x 2 grid); the rest are compact text panels (Everyday, 15 Dec 2026)
+_want_cls = ((" is-equal" if _equal else " has-two-open" if _open_panels == 2 else " has-three-open" if _open_panels == 3 else "")
+             + (" n-%d" % len(GX.HREF) if len(GX.HREF) > 3 else ""))
+need((' class="pa-gx-panels%s"' % _want_cls) in home,
+     "L21 the gallery panels must use the layout for %d of %d galleries open with their openings (class%s)" % (_open_panels, len(GX.HREF), _want_cls))
 for _k, _t in _tiles:
     _imgs = re.findall(r"<img\b[^>]*>", _t)
     _tv = visible_text(_t)
     _links = re.findall(r'href="([^"]+)"', _t)
-    if _gstate(_k) == "open":
+    if _gstate(_k) == "open" and GX.GALLERY[_k].get("always_open") and not GX.opening_work(SITE, _k):
+        # Everyday before its first opening work: a quiet text panel that says it is inviting artists, never "In preparation"
+        need(not _imgs and _links == [GX.HREF[_k]] and "In preparation" not in _tv and "Now inviting artists" in _tv,
+             "L21 the %s panel (always open, no opening work yet) must say it is inviting artists, show no image and enter %s" % (_k, GX.HREF[_k]))
+    elif _gstate(_k) == "open":
         _w = GX.opening_work(SITE, _k)
         need(_w is not None and len(_imgs) == 1 and ('src="%s"' % _w[0]) in _imgs[0] and _links == [GX.HREF[_k]] and "In preparation" not in _tv,
              "L21 the %s panel must show the first work of its curated opening and enter %s" % (_k, GX.HREF[_k]))
@@ -852,6 +860,17 @@ for _rel in GX_PAGES:
         need(bool(_s) and _ok and _rec["members"] is not None and "In preparation" not in _mv and "pa-gh-status" not in _s,
              "L21 %s is open: its gallery must be exactly what its arrangement renders from the published galleries, with a verified "
              "membership record, and nothing saying it is in preparation" % _rel)
+        _gk = _rel.split("/")[0]
+        if GX.GALLERY[_gk].get("always_open"):
+            # Everyday (15 Dec 2026): the growing-gallery note exactly when no artist is shown, with its one route for artists;
+            # never placeholder artwork or an invented artist (only published artists' cards and images are allowed above)
+            _shown = (_rec.get("opening") or []) + (_rec.get("rest") or [])
+            _note = FEAT.empty_note(_gk) in _s
+            need(("<!-- pa-empty:%s -->" % _gk) in _s and _note == (not _shown) and ("data-pa-gallery-empty" in _s) == (not _shown),
+                 "L21 %s must show its growing-gallery note exactly when it has no artist to show" % _rel)
+            need(not _note or (visible_text(FEAT.empty_note(_gk)).strip().startswith("Everyday is growing.")
+                 and re.search(r'href="\.\./(?:join\.html|for-artists\.html)"', FEAT.empty_note(_gk)) is not None),
+                 "L21 %s: the growing-gallery note must say it is growing and link artists to apply" % _rel)
         for _sl, _f in re.findall(r'src="\.\./artists/([a-z0-9-]+)/img/([a-z0-9-]+\.webp)"', _s):
             need(os.path.exists(os.path.join(PA, "artists", _sl, "img", _f)), "L21 %s: an image is not a published file: %s/%s" % (_rel, _sl, _f))
         for _h in re.findall(r'href="\.\./(artists/[^"#]+)"', _s):
@@ -872,33 +891,43 @@ for _d, _, _fs in os.walk(PA):
 # final curatorial identity: the approved headings and taglines, with no introduction beneath any of them (1 Dec 2026)
 _GX_WORDS = {"contemporary": ("Contemporary", "Abstraction, expression and experimentation.", None),   # no introduction (founder, 26 Nov 2026)
              "spaces": ("Spaces", "The spaces we inhabit, encounter and imagine.", None),
-             "being": ("Being", "Life, identity, emotion and existence.", None)}
+             "being": ("Being", "Life, identity, emotion and existence.", None),
+             # Everyday (founder brief 15 Dec 2026): its one-sentence introduction is the required buyer-facing description
+             "everyday": ("Everyday", "Animals, objects and the character of ordinary life.",
+                          "Everyday is PlotArt’s gallery for original art of animals and wildlife, still life and flowers, domestic objects, "
+                          "boats and working harbours, and recognisable scenes of daily life.")}
 _GX_TAGLINES = {"contemporary": "Original Irish contemporary art, with a focus on abstraction, expression and experimentation.",
                 "spaces": "Original Irish landscape and seascape art, from woodland and coast to abstract views of place.",
-                "being": "Original Irish figurative art and portraiture exploring people, identity and emotion."}
+                "being": "Original Irish figurative art and portraiture exploring people, identity and emotion.",
+                "everyday": "Original Irish art celebrating animals, objects and the character of ordinary life."}
 _GX_SEARCH_TITLES = {"spaces": "Irish Landscape & Seascape Art | Spaces | PlotArt",
-                     "being": "Irish Figurative Art & Portraiture | Being | PlotArt"}
+                     "being": "Irish Figurative Art & Portraiture | Being | PlotArt",
+                     "everyday": "Everyday | Animal, Still Life & Boat Art | PlotArt"}
 _GX_LINKS = {"contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
              "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
-             "being": ("../figurative-art-ireland/", "Browse figurative art")}
+             "being": ("../figurative-art-ireland/", "Browse figurative art"),
+             "everyday": None}
 need({k: (g["title"], g["text"], g["intro"]) for k, g in GX.GALLERY.items()} == _GX_WORDS,
-     "L21 the gallery names and taglines must be exactly the founder's approved wording, with no introductions (1 Dec 2026)")
+     "L21 the gallery names and taglines must be exactly the founder's approved wording, with no introductions except Everyday's approved one (1 Dec 2026; 15 Dec 2026)")
 need({k: g["tagline"] for k, g in GX.GALLERY.items() if "tagline" in g} == _GX_TAGLINES,
      "L21 gallery-specific taglines must match the approved copy")
 need(GX.COLLECTION_LINKS == _GX_LINKS,
-     "L21 the gallery collection links must be exactly the three approved destinations and labels")
+     "L21 the gallery collection links must be exactly the approved destinations and labels (Everyday has none)")
 # each gallery page opens with the same compact heading block: heading with its full stop, tagline, then its one approved
 # collection link. The link is navigation, not a curatorial introduction; arbitrary copy remains refused.
-for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces/index.html", "spaces", "ghH"), ("being/index.html", "being", "ghH")):
+for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces/index.html", "spaces", "ghH"), ("being/index.html", "being", "ghH"), ("everyday/index.html", "everyday", "ghH")):
     _fp = os.path.join(PA, _rel)
     _s = open(_fp, encoding="utf-8").read() if os.path.exists(_fp) else ""
     _w = _GX_WORDS[_key]
-    _href, _label = _GX_LINKS[_key]
-    _browse = '<p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (html.escape(_href, quote=True), html.escape(_label, quote=True))
+    if _GX_LINKS[_key]:
+        _href, _label = _GX_LINKS[_key]
+        _browse = '<p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (html.escape(_href, quote=True), html.escape(_label, quote=True))
+    else:                                   # Everyday: its approved introduction in place of a collection link
+        _browse = '<p class="pa-gt-intro">%s</p>' % html.escape(_w[2], quote=True)
     _blk = ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>\n  %s</div>'
             % (_hid, _w[0], html.escape(_GX_TAGLINES.get(_key, _w[1]), quote=True), _browse))
     need(_s.count('class="pa-gt-intro"') == 1 and _browse in _s and "Exploring artistic expression" not in _s,
-         "L21 %s must carry only its approved browse link, with no curatorial introduction" % _rel)
+         "L21 %s must carry only its approved browse link (Everyday: its approved introduction), with no other curatorial introduction" % _rel)
     need(_s.count('class="pa-gt"') == 1 and _blk in _s and _s.count("<h1") == 1,
          "L21 %s must open with the shared compact heading block: '%s.' and its tagline" % (_rel, _w[0]))
     if _key != "contemporary":
@@ -909,9 +938,9 @@ for _rel, _key, _hid in (("gallery/index.html", "contemporary", "vgH"), ("spaces
 need(re.search(r"\.pa-gt \.pa-gt-h\{", _gx_css) is not None and re.search(r"\.pa-gt \.pa-gt-tag\{", _gx_css) is not None
      and re.search(r"\.pa-gt \.pa-gt-intro\{", _gx_css) is not None, "L21 the gallery heading block (pa-gt) must be styled once, for all three galleries")
 # no full stop in functional navigation: the Galleries menu, phone Menu, gallery tabs and footer use the plain names on every page
-need(all(re.search(r'data-pa-track="nav_gallery_%s(?:_menu)?">%s<' % (k, S_), home) for k, S_ in (("contemporary", "Contemporary"), ("spaces", "Spaces"), ("being", "Being"))),
-     "L21 the navigation must name the galleries Contemporary, Spaces and Being, without full stops")
-_STOP = re.compile(r'data-pa-track="(?:nav_gallery_|gallery_tab_)[a-z_]+(?:_menu)?">(?:Contemporary|Spaces|Being)\.|<li><a href="[^"]*(?:gallery|spaces|being)/">(?:Contemporary|Spaces|Being)\.</a>')
+need(all(re.search(r'data-pa-track="nav_gallery_%s(?:_menu)?">%s<' % (k, S_), home) for k, S_ in (("contemporary", "Contemporary"), ("spaces", "Spaces"), ("being", "Being"), ("everyday", "Everyday"))),
+     "L21 the navigation must name the galleries Contemporary, Spaces, Being and Everyday, without full stops")
+_STOP = re.compile(r'data-pa-track="(?:nav_gallery_|gallery_tab_)[a-z_]+(?:_menu)?">(?:Contemporary|Spaces|Being|Everyday)\.|<li><a href="[^"]*(?:gallery|spaces|being|everyday)/">(?:Contemporary|Spaces|Being|Everyday)\.</a>')
 for _d, _, _fs in os.walk(PA):
     for _f in _fs:
         if _f.endswith(".html"):

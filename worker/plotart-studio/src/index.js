@@ -939,7 +939,8 @@ async function overview(env) {
   const flags = await all(env, `SELECT i.id, i.artist_id, a.display_name, i.sha256 FROM images i JOIN artists a ON a.id=i.artist_id WHERE i.deleted_at IS NULL AND i.checks LIKE '%DUPLICATE_OF_OTHER_ARTIST%'`);
   return { artists: out, submissions: subs, queue, flags, agreement_installed: !!(await agreementDocs(env)),
     founding_reservations: foundingReservations, open_founding_numbers_installed: await openFoundingNumbersInstalled(env),
-    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env),
+    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env), everyday_installed: (await G.installed(env)) && await G.everydayInstalled(env),
+    agreement_r3_installed: !!(await agreementDocs(env))?.some(d => d.doc_id === AG.GAA_R3),
     review_archive_installed: reviewArchiveInstalled };
 }
 async function decide(env, founder, id, body) {
@@ -1434,8 +1435,8 @@ async function route(req, env) {
       if (b && b.live && typeof b.live === 'object') {
         // what each gallery page on the live site shows (gallery addresses and artwork ids only), for the publication status
         const ok = x => x === null || (x && Array.isArray(x.opening) && Array.isArray(x.rest) && [...x.opening, ...x.rest].every(i => Array.isArray(i) && /^[a-z0-9-]{1,80}$/.test(i[0]) && (i[1] === null || /^w[0-9a-z]{4,30}$/.test(i[1]))));
-        if (Object.keys(b.live).some(g => !['contemporary', 'spaces', 'being'].includes(g) || !ok(b.live[g]))) return json({ ok: false, error: 'Refused' }, 400);
-        const live = Object.fromEntries(['contemporary', 'spaces', 'being'].filter(g => g in b.live).map(g => [g, b.live[g]]));
+        if (Object.keys(b.live).some(g => !G.GALLERIES.includes(g) || !ok(b.live[g]))) return json({ ok: false, error: 'Refused' }, 400);
+        const live = Object.fromEntries(G.GALLERIES.filter(g => g in b.live).map(g => [g, b.live[g]]));
         const rec = { status: b.status === 'failed' ? 'failed' : 'live', detail: String(b.detail || '').slice(0, 400), live };
         if (JSON.stringify(rec).length <= 3900) await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, rec);
         else await audit(env, 'pipeline', 'pipeline', 'gallery_publication_report', null, { status: rec.status, detail: 'report too large to record', live: {} });
@@ -1588,7 +1589,7 @@ async function route(req, env) {
   }
 
   /* ---- agreement texts: the exact fingerprinted files, to any signed-in artist or the founder (read and download) */
-  if ((mm0 = p.match(/^\/agreements\/(PA-(?:FAA|GPIL|GAA)-\d{4}-\d{2}(?:-\d{2}|-R2)?)\.(html|pdf)$/)) && m === 'GET') {
+  if ((mm0 = p.match(/^\/agreements\/(PA-(?:FAA|GPIL|GAA)-\d{4}-\d{2}(?:-\d{2}|-R[23])?)\.(html|pdf)$/)) && m === 'GET') {
     const d = AG.doc(mm0[1]);
     if (!d) return html('Not found', 404);
     // the Gallery Artist Agreement is served to artists only once its approved text is installed (0013); the founder can
@@ -2066,12 +2067,16 @@ async function route(req, env) {
         throw new Bad('A PlotArt application (PA-AP-…) leads to a Gallery Artist invitation. Choose Gallery Artist, or leave the reference out.', 409);
       if (programme === 'gallery_artist' && !(await termsInstalled(env))) throw new Bad('Gallery Artist invitations become available once the Gallery Artist records are installed (migration 0012).', 503);
       const documents = programme === 'gallery_artist' ? await agreementDocs(env) : null;
-      const useR2 = !!documents?.some(d => AG.GALLERY_R2.includes(d.doc_id));
-      if (useR2 && !agreementPairInstalled(documents, AG.GALLERY_R2))
+      // R3 (migration 0042) once its fixed text is installed, else R2 (0030): the newest issued Artist Agreement is fixed for
+      // a NEW invitation only; nobody already invited is moved between versions.
+      const revised = documents?.some(d => d.doc_id === AG.GAA_R3) ? AG.GALLERY_R3 : documents?.some(d => AG.GALLERY_R2.includes(d.doc_id)) ? AG.GALLERY_R2 : null;
+      const useR2 = !!revised;
+      if (useR2 && !agreementPairInstalled(documents, revised))
         throw new Bad('The new Artist Agreement documents are temporarily unavailable.', 503);
       // Three galleries (Phase B): an optional choice of galleries at invitation. Absent: Contemporary by default, as today.
       if (b.galleries !== undefined && !G.validInviteGalleries(b.galleries)) throw new Bad('Choose one or more galleries');
       if (b.galleries !== undefined && !(await G.installed(env))) throw new Bad('Gallery choice at invitation needs the three-gallery records (migration 0023)', 503);
+      if (b.galleries !== undefined && b.galleries.includes('everyday') && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
       if (b.galleries !== undefined) await G.hasProv(env);   // founder placement provenance (0033), read once before the batch
       const id = rid('a'), at = now();
       const writes = [
@@ -2090,11 +2095,12 @@ async function route(req, env) {
           WHERE position=? AND reserved=1 AND artist_id IS NULL`).bind(id, at, foundingReservation.position)] : []),
         ...(programme === 'gallery_artist' ? [env.DB.prepare(`INSERT INTO artist_terms (artist_id, track, commission_bp, variation_agreed_on, variation_note, set_by, created_at, updated_at)
           VALUES (?,'gallery_artist',1500,NULL,NULL,?,?,?)`).bind(id, me.email, at, at)] : []),
-        // R2 (migration 0030): the version is fixed in the same batch as the invitation, at the artist's creation time
+        // R2 (migration 0030) or R3 (0042): the version is fixed in the same batch as the invitation, at the artist's creation time
         ...(useR2 ? [env.DB.prepare(`INSERT INTO artist_agreement_versions (artist_id, agreement_version, licence_version, assigned_by, assigned_at)
-          VALUES (?,?,?,?,?)`).bind(id, AG.GAA_R2, AG.GPIL_R2, me.email, at)] : []),
+          VALUES (?,?,?,?,?)`).bind(id, revised[0], revised[1], me.email, at)] : []),
         // the chosen galleries go in the SAME batch: the artist and their gallery invitations are created together or not at all
-        ...G.inviteStatements(env, me.email, id, b.galleries, b.application_ref || null, at)];
+        // Everyday is placed at once only for an artist fixed on R3, the agreement that names it; otherwise it is an invitation
+        ...G.inviteStatements(env, me.email, id, b.galleries, b.application_ref || null, at, revised === AG.GALLERY_R3)];
       const written = await env.DB.batch(writes);
       const reservationWrite = foundingReservation ? (foundingNumber > 25 ? 2 : 1) : -1;
       if (foundingReservation && (written[0]?.meta?.changes !== 1 || written[reservationWrite]?.meta?.changes !== 1))
@@ -2300,12 +2306,12 @@ async function route(req, env) {
   if (p.startsWith('/api/checkout')) {
     if (p === '/api/checkout' && m === 'GET') {
       const view = await CO.artistView(env, artist), terms = await termsFor(env, artist.id);
-      return json({ ok: true, ...view, ...(terms?.agreement_version === AG.GAA_R2 ? { agreement_unavailable: AG.R2_CHECKOUT_NOTE, checkout_available: false } : {}) });
+      return json({ ok: true, ...view, ...(AG.REVISED.includes(terms?.agreement_version) ? { agreement_unavailable: AG.R2_CHECKOUT_NOTE, checkout_available: false } : {}) });
     }
     if (!(await CO.installed(env))) return json({ ok: false, error: 'The payment pilot is not available' }, 404);
     if (m === 'POST' && (p === '/api/checkout/opt-in' || p === '/api/checkout/basket/opt-in')) {
       const terms = await termsFor(env, artist.id);
-      if (terms?.agreement_version === AG.GAA_R2)
+      if (AG.REVISED.includes(terms?.agreement_version))
         throw new Bad(AG.R2_CHECKOUT_NOTE, 409);
     }
     const b = m === 'GET' ? null : await req.json().catch(() => ({}));

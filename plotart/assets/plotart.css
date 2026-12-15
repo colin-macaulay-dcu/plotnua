@@ -1072,10 +1072,16 @@ html.pa-lb-on{ overflow:hidden; }
 :where(body.pa) .pa-util a.pa-pill--out:hover{ background:#244536; color:#fff; }
 :where(body.pa) a.pa-ulogin{ color:var(--stone); font-size:14.5px; text-decoration:none; white-space:nowrap; }
 :where(body.pa) a.pa-ulogin:hover{ color:var(--ivory); text-decoration:underline; }
-@media (max-width:1100px) and (min-width:721px){
+/* two rows up to 1290px since the fourth gallery (Everyday, 15 Dec 2026): one row needs about 1,260px with four gallery links and
+   Art for Business; at the narrowest widths the second row may wrap rather than scroll */
+@media (max-width:1290px) and (min-width:721px){
   .pa-head--std .pa-wrap{ flex-wrap:wrap; row-gap:0; }
-  .pa-head--std .pa-nav{ order:3; flex-basis:100%; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
+  .pa-head--std .pa-nav{ order:3; flex-basis:100%; flex-wrap:wrap; row-gap:0; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
   .pa-head--std .pa-logo{ height:60px; }
+}
+@media (max-width:800px) and (min-width:721px){
+  .pa-head--std .pa-nav{ gap:14px; }
+  :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ margin-left:10px; }
 }
 @media (max-width:720px){
   .pa-head--std .pa-nav, .pa-head--std .pa-util{ display:none; }
@@ -1135,6 +1141,21 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 .pa-gx-panels.has-two-open .pa-gxp:not(.pa-gxp--art){ grid-column:1 / -1; }
 .pa-gx-panels.has-two-open .pa-gxp-art{ padding:clamp(18px, 2vw, 28px); }
 .pa-gx-panels.has-two-open .pa-gxp-art img{ max-height:300px; }
+/* Four galleries (Everyday, 15 Dec 2026). has-three-open: the three galleries with an opening work share one row, the fourth
+   (Everyday before its first artist) is a compact full-width text panel beneath. n-4 with all four open: a 2 x 2 grid. */
+.pa-gx-panels.has-three-open{ grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:auto; }
+.pa-gx-panels.has-three-open .pa-gxp--art{ grid-row:auto; }
+.pa-gx-panels.has-three-open .pa-gxp--art > a{ flex-direction:column; }
+.pa-gx-panels.has-three-open .pa-gxp--art .pa-gxp-t{ border-left:0; border-top:1px solid var(--line); }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art){ grid-column:1 / -1; }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art) > a{ flex-direction:row; align-items:baseline; flex-wrap:wrap; gap:6px 22px; }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art) .pa-gxp-t{ flex-direction:row; align-items:baseline; justify-content:flex-start; flex-wrap:wrap; gap:6px 22px; }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art) small{ margin:0; flex-basis:100%; }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art) h2{ font-size:clamp(30px, 2.8vw, 40px); }
+.pa-gx-panels.has-three-open .pa-gxp:not(.pa-gxp--art) p{ margin:0; }
+.pa-gx-panels.has-two-open.n-4 .pa-gxp:not(.pa-gxp--art) + .pa-gxp:not(.pa-gxp--art){ margin-top:0; }
+.pa-gx-panels.is-equal.n-4{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.pa-gx-panels.n-4:not(.is-equal):not(.has-two-open):not(.has-three-open) .pa-gxp--art{ grid-row:1 / span 3; }
 .pa-gx--std .pa-gx-avail{ margin:22px 0 0; font-size:15px; color:var(--mute); }
 .pa-hsv{ padding:clamp(56px, 7vw, 88px) 0 0; }
 .pa-hsv-grid{ display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
@@ -1154,11 +1175,13 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
   .pa-gxp--art .pa-gxp-t{ border-left:0; border-top:1px solid var(--line); }
   .pa-gxp-art img{ max-height:380px; }
   .pa-gx-panels.has-two-open .pa-gxp-art img{ max-height:240px; }
+  .pa-gx-panels.has-three-open{ grid-template-columns:1fr 1fr; }
+  .pa-gx-panels.has-three-open .pa-gxp--art:first-child{ grid-column:1 / -1; }
   .pa-hsv-grid{ grid-template-columns:1fr; }
   .pa-hsv-grid a + a{ border-left:0; border-top:1px solid var(--line); padding-left:0; }
 }
 @media (max-width:520px){
-  .pa-gx-panels, .pa-gx-panels.is-equal, .pa-gx-panels.has-two-open{ grid-template-columns:1fr; }
+  .pa-gx-panels, .pa-gx-panels.is-equal, .pa-gx-panels.has-two-open, .pa-gx-panels.has-three-open, .pa-gx-panels.is-equal.n-4{ grid-template-columns:1fr; }
   .pa-gx-panels.has-two-open .pa-gxp--art > a{ flex-direction:row; }
   .pa-gx-panels.has-two-open .pa-gxp--art .pa-gxp-t{ border-top:0; border-left:1px solid var(--line); padding:18px; }
   .pa-gx-panels.has-two-open .pa-gxp-art{ flex:0 0 42%; padding:14px; }

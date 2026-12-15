@@ -33,6 +33,8 @@ def current_for(rel, root=None):
         return "spaces"
     if rel.startswith("being/"):
         return "being"
+    if rel.startswith("everyday/"):
+        return "everyday"
     if rel == "living-gallery.html":
         return "lg"
     if rel.startswith("art-for-hire/"):

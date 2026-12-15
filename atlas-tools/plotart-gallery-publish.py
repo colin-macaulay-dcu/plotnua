@@ -188,7 +188,7 @@ def home_from_opening():
         open(home, "w", encoding="utf-8").write(doc)
 
 
-NEW_PAGES = {"spaces": "spaces/index.html", "being": "being/index.html"}
+NEW_PAGES = {"spaces": "spaces/index.html", "being": "being/index.html", "everyday": "everyday/index.html"}
 SWITCHES_FILE, MANIFEST_FILE = "atlas-tools/release/plotart-launch-switches.json", "atlas-tools/release/plotart-launch-manifest.json"
 
 
@@ -210,6 +210,8 @@ def gallery_state_sync():
     text = open(path, encoding="utf-8").read()
     sw, done = json.loads(text), []
     for g in NEW_PAGES:
+        if g in S.ALWAYS_OPEN:
+            continue                                 # Everyday is always open: an empty Everyday shows its growing note
         a = next((x for x in cur.get("galleries", []) if x.get("gallery") == g), None)
         if a is None:
             continue
@@ -232,7 +234,7 @@ def gallery_state_sync():
     man = json.load(open(mp, encoding="utf-8"))
     sw = json.loads(text)
     for g, rel in NEW_PAGES.items():
-        if sw.get("%s_gallery_state" % g) == "open":
+        if g in S.ALWAYS_OPEN or sw.get("%s_gallery_state" % g) == "open":
             man.setdefault("outside_grid", {}).setdefault(rel, "")
         else:
             man.get("outside_grid", {}).pop(rel, None)
@@ -242,7 +244,7 @@ def gallery_state_sync():
 
 
 def regrid_open_galleries():
-    """Spaces and Being, once open (Phase E, founder decision 29 Nov 2026): each open gallery page is re-rendered from the
+    """Spaces, Being and Everyday, once open (Phase E, founder decision 29 Nov 2026; Everyday always): each open gallery page is re-rendered from the
     founder's published arrangement for it in Studio (GET /api/pipeline/gallery-curation) and its verified live members
     (GET /api/pipeline/galleries), exactly as the Contemporary page. Only open pages (switch open, and the Studio says open)
     that already carry both generated regions are touched; when the Studio cannot answer, the page is kept unchanged.
@@ -531,8 +533,7 @@ def _reported_arrangement(doc):
 
 
 def _gallery_pages(read):
-    return {g: _reported_arrangement(read(rel)) for g, rel in
-            (("contemporary", FEAT.PAGE), ("spaces", NEW_PAGES["spaces"]), ("being", NEW_PAGES["being"]))}
+    return {g: _reported_arrangement(read(rel)) for g, rel in (("contemporary", FEAT.PAGE), *NEW_PAGES.items())}
 
 
 def expected_gallery_pages():
@@ -631,7 +632,14 @@ def report_live(arr_failed):
     status = "live" if verified and not arr_failed else "failed"
     print("PLOTART CONTENT · public gallery check · %s · %s" % (status, detail), flush=True)
     try:
-        r = call("POST", "/api/pipeline/gallery-order/result", {"status": status, "live": live, "detail": detail})
+        try:
+            r = call("POST", "/api/pipeline/gallery-order/result", {"status": status, "live": live, "detail": detail})
+        except urllib.error.HTTPError as e:
+            # a Studio deployed before Everyday (migration 0041 release) refuses a report naming a gallery it does not know:
+            # report the galleries it knows, so their publication status is never left waiting by this release order
+            if e.code != 400 or "everyday" not in live:
+                raise
+            r = call("POST", "/api/pipeline/gallery-order/result", {"status": status, "live": {g: v for g, v in live.items() if g != "everyday"}, "detail": detail})
         # persistent failure: the Studio asks for ONE notification per published arrangement; the workflow raises it
         al = (r or {}).get("alert") if isinstance(r, dict) else None
         if al and os.environ.get("RUNNER_TEMP"):

@@ -67,7 +67,9 @@ def _mod(name, file):
 
 SWITCHES = "atlas-tools/release/plotart-launch-switches.json"
 MANIFEST = "atlas-tools/release/plotart-launch-manifest.json"
-STATE_KEYS = {"spaces_gallery_state", "being_gallery_state"}
+STATE_KEYS = {"spaces_gallery_state", "being_gallery_state"}   # Everyday is always open: its switch never changes in a content publication
+# the gallery pages whose two generated regions a content publication may change (Everyday from 15 Dec 2026)
+OPEN_GALLERY_PAGES = ("plotart/spaces/index.html", "plotart/being/index.html", "plotart/everyday/index.html")
 
 
 def on_disk(rel):
@@ -287,7 +289,7 @@ def main(base, rel, instant):
             try:
                 a_doc, b_doc = show(base, path).decode(), show(rel, path).decode()
                 if path in built or path in {"plotart/" + p for p in SEO.GENERATED_PATHS} or b_doc == CHROME.standard(path.removeprefix("plotart/"), a_doc):
-                    if path in ("plotart/spaces/index.html", "plotart/being/index.html") and FEAT.REGION.search(b_doc):
+                    if path in OPEN_GALLERY_PAGES and FEAT.REGION.search(b_doc):
                         names = git("ls-tree", "-r", "--name-only", rel, "plotart/artists").splitlines()
                         packages = [json.loads(show(rel, n)) for n in names if re.fullmatch(r"plotart/artists/[a-z0-9-]+/gallery.json", n)]
                         if not FEAT.consistent(b_doc, packages):
@@ -349,8 +351,9 @@ def main(base, rel, instant):
             except (ValueError, TypeError) as e:
                 refused.append(path + ": " + str(e))
             continue
-        if path in ("plotart/spaces/index.html", "plotart/being/index.html") and st == "M":
-            # An open Spaces or Being page (Phase E, founder decision 29 Nov 2026): exactly like the Contemporary page, only its
+        if path in OPEN_GALLERY_PAGES and st == "M":
+            # An open Spaces, Being or Everyday page (Phase E, founder decision 29 Nov 2026; Everyday, always open, 15 Dec 2026):
+            # exactly like the Contemporary page, only its
             # two generated regions may change, and only to exactly what its arrangement renders from the published galleries.
             # A holding page (no regions) can never change here: opening a gallery is a code release.
             try:

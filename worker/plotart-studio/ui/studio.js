@@ -167,7 +167,7 @@
     if (!box || !ME.galleries_available) return;
     let d; try { d = await api('GET', '/api/galleries'); } catch { return; }
     if (!box.isConnected) return;
-    const T = { contemporary: 'Contemporary', spaces: 'Spaces', being: 'Being' };
+    const T = { contemporary: 'Contemporary', spaces: 'Spaces', being: 'Being', everyday: 'Everyday' };
     const SC = { homepage_feature: 'a homepage feature', promotional_campaign: 'a promotional campaign', social_media: 'social media', editorial_feature: 'an editorial feature', video_feature: 'a video feature' };
     const shown = WORKS.filter(w => !w.archived), title = id => (WORKS.find(w => w.id === id) || {}).title || 'An artwork';
     const pl = (g, id) => d.placements.find(p => p.gallery_id === g && p.artwork_id === id);
@@ -187,7 +187,9 @@
       let line = '', acts = '';
       if (g === 'contemporary') line = m.state === 'live' ? 'Your gallery is part of Contemporary.' : 'Not part of Contemporary at the moment. Please get in touch if you’d like to discuss it.';
       else if (m.state === 'live') { line = `You’re a member of ${T[g]}.${open ? '' : ' It hasn’t opened to visitors yet.'}`; acts = btn('Leave…', `data-ga="withdraw" data-g="${g}"`); }
-      else if (m.state === 'founder_approved') { line = `PlotArt has invited you to join ${T[g]}. Joining is optional and you can leave at any time; your own gallery doesn’t change.`; acts = btn('Accept', `data-ga="accept" data-g="${g}"`, 1) + btn('Decline', `data-ga="decline" data-g="${g}"`); }
+      else if (m.state === 'founder_approved') { line = g === 'everyday'
+        ? 'PlotArt would like to show your work in Everyday, its gallery for animals, still life, familiar objects, boats and scenes of ordinary life. Joining is your choice and you can leave at any time; your agreement, your terms and your own gallery don’t change.'
+        : `PlotArt has invited you to join ${T[g]}. Joining is optional and you can leave at any time; your own gallery doesn’t change.`; acts = btn('Accept', `data-ga="accept" data-g="${g}"`, 1) + btn('Decline', `data-ga="decline" data-g="${g}"`); }
       else if (m.state === 'artist_accepted' || m.state === 'proposed') { line = 'You’ve asked to join. PlotArt will look at it.'; acts = btn('Withdraw request', `data-ga="withdraw" data-g="${g}"`); }
       else if (m.state === 'refused') line = 'PlotArt hasn’t included your work in this gallery for now. Please get in touch if your work has changed.';
       else if (open) { line = `You can ask to join ${T[g]}.`; acts = btn('Ask to join', `data-ga="request" data-g="${g}"`); }
@@ -201,7 +203,7 @@
       const items = d.galleries.map(gallery).filter(Boolean);
       if (!items.length && !reqs.length && !yes.length) { box.hidden = true; return; }
       box.hidden = false;
-      box.innerHTML = `<h3 id="yg-h">Your galleries</h3><p class="st-muted" style="margin:0">PlotArt has three galleries: Contemporary, Spaces and Being. Your own gallery page stays the same whichever you belong to.</p>
+      box.innerHTML = `<h3 id="yg-h">Your galleries</h3><p class="st-muted" style="margin:0">PlotArt has ${d.status.everyday ? 'four galleries: Contemporary, Spaces, Being and Everyday' : 'three galleries: Contemporary, Spaces and Being'}. Your own gallery page stays the same whichever you belong to.</p>
         <ul class="st-yg-list">${items.join('')}</ul>
         ${reqs.map(r => `<div class="st-yg-req"><p><b>May PlotArt use ${plural(JSON.parse(r.artwork_ids).length, 'image', 'images')} for ${SC[r.scope] || 'a feature'}?</b></p>
           <p class="st-muted">${JSON.parse(r.artwork_ids).map(id => E(title(id))).join(', ')} · ${E(r.purpose)} · ${E(r.channels)}${r.valid_until ? ' · until ' + E(r.valid_until) : ''}</p>
@@ -1001,7 +1003,7 @@
   /* ------------------------------------------------------------- Founding Artist Agreement (development 6 Nov 2026)
      One page with both documents in full, a PDF of each, an optional legal name and ONE tick for both. The page sends
      the fingerprint of the exact text it displayed; the server refuses anything that is not the current text. */
-  const DOCNAME = { 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
+  const DOCNAME = { 'PA-GAA-2026-12-R3': 'Artist Agreement', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
   const agreementTitle = g => DOCNAME[g.required?.[0]] || 'Artist agreement';
   const day = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Dublin' }) : '';
   const irish = t => t ? new Date(t).toLocaleString('en-IE', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Dublin' }) : '';
@@ -1034,7 +1036,7 @@
         ${g.founding ? `<dt>Founding year</dt><dd>${fy ? `${E(day(fy.start))} to ${E(day(fy.end))}` : 'Starts on the day your gallery is first published'}</dd>` : ''}
       </dl></section>` : '';
     const gallery = g.programme === 'gallery_artist';
-    const r2 = (g.required || []).includes('PA-GAA-2026-11-R2');   // the revised summary is for artists assigned R2 only
+    const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3');   // the revised summary: artists assigned R2 or R3 (R3 = R2 with the four galleries)
     const tm = ME.terms || {};
     const pct = bp => `${(bp / 100).toLocaleString('en-IE', { maximumFractionDigits: 2 })}%`;
     // Gallery Artists (Phase 2): until the approved agreement is installed there is nothing to read or accept yet

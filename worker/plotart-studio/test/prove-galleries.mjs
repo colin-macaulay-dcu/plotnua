@@ -25,7 +25,7 @@ console.log('PROVE · PlotArt Studio · Three galleries (Phase B)');
   const { mf, url, db } = await start({ port: 8811, schemaSql: mainSchema });
   const call = mkcall(mf, url);
   const v = await call('GET', '/api/admin/galleries', FOUNDER);
-  check('Z1 without migration 0023 the founder view says the gallery records are not installed (defaults only)', v.s === 200 && v.j.installed === false && v.j.galleries.length === 3);
+  check('Z1 without migration 0023 the founder view says the gallery records are not installed (defaults only; Everyday open by default)', v.s === 200 && v.j.installed === false && v.j.galleries.length === 4 && v.j.galleries[3].gallery_id === 'everyday' && v.j.galleries[3].status === 'open');
   const plain = await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Zara Synthetic', email: 'zara@example.test', founding: false });
   check('Z2 an invitation without a gallery choice works exactly as today', plain.s === 200 && !!plain.j.id);
   const n0 = (await db.prepare('SELECT COUNT(*) n FROM artists').first()).n;
@@ -212,7 +212,7 @@ check('W1 an artist who leaves Spaces drops out of it with their works; Contempo
 // X · the pipeline view and the database's own rules
 const pipe = await call('GET', '/api/pipeline/galleries', null, undefined, PIPE);
 check('X1 the pipeline sees each gallery’s status, artists, works, order and features by public address only (no email)',
-  pipe.s === 200 && pipe.j.installed === true && pipe.j.galleries.length === 3 && !pipe.t.includes('@example.test') && pipe.j.galleries[0].artists.includes('aoife-test'));
+  pipe.s === 200 && pipe.j.installed === true && pipe.j.galleries.length === 4 && pipe.j.galleries[3].gallery === 'everyday' && pipe.j.galleries[3].status === 'open' && !pipe.t.includes('@example.test') && pipe.j.galleries[0].artists.includes('aoife-test'));
 const refused = async (sql, ...b) => { try { await db.prepare(sql).bind(...b).run(); return false; } catch { return true; } };
 const T = '2026-11-24T00:00:00.000Z';
 check('X2 the database refuses a live membership without both approval and acceptance, an unknown gallery, a live Contemporary placement, Contemporary features, and a paused Contemporary',

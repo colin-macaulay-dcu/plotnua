@@ -1,5 +1,5 @@
 /* PlotArt Studio · Unified gallery curation (founder approval for development, 26 Nov 2026; migration 0029).
-   One manually curated arrangement per gallery (Contemporary, Spaces, Being), replacing the three separate controls
+   One manually curated arrangement per gallery (Contemporary, Spaces, Being, Everyday), replacing the three separate controls
    (Gallery Showcase, Artists in Focus, Gallery order) in the founder's Studio:
      - positions 1-3 are the opening row (stored in gallery_showcase, migration 0028: an artwork is always chosen);
      - positions 4 onwards are everyone else (stored in gallery_curation, migration 0029: the artwork is optional;
@@ -16,7 +16,7 @@
        the automatic choice; an artist with no published photograph is listed by name only, never an empty tile)
      - a newly published member who is not in the arrangement is added at the end (never in the opening row, never
        displacing anyone), with a notice;
-     - an internal test account never appears; Spaces and Being are published only while open.
+     - an internal test account never appears; Spaces and Being are published only while open; Everyday is always open.
    Automatic defaults (founder operating model, 29 Nov 2026): a gallery that has never been arranged (no saved rows) starts
    from a default arrangement: its first three members with an available work make the opening row, each with their first
    available work, and everyone else follows. An opening place saved without an artwork takes the artist's first available
@@ -159,6 +159,9 @@ export async function publication(env, published) {
     // bounded retries (founder requirement 29 Nov 2026): counted per published arrangement; a new Publish starts afresh
     const n = retries.filter(x => !last || x.at > last.at).length, alerted = alerts.some(x => x.gallery === g && (!last || x.at > last.at));
     if (!p || p.status !== 'open') { out[g] = { state: 'not_public', since: null, checked_at: report && report.at }; continue; }
+    // An open gallery with nothing to publish yet (Everyday before its first published artist, 15 Dec 2026): its public page
+    // shows the growing-gallery message. Nothing is "Publishing", nothing is retried and no reminder or task is raised.
+    if (!p.opening.length && !p.rest.length && !p.held.length) { out[g] = { state: 'empty', since: null, checked_at: report && report.at }; continue; }
     const want = arrKey(p.opening.map(o => [o.artist, o.work]), p.rest.map(r => [r.artist, r.work]));
     const live = report && report.live && report.live[g];
     const got = live ? arrKey(live.opening, live.rest.slice(0, p.rest.length)) : null;
@@ -187,6 +190,7 @@ export async function view(env, published) {
    the opening row and need an eligible artwork; the rest may leave the artwork to the default. Never publishes. */
 export async function saveDraft(env, founder, g, body, published) {
   await need(env); gallery(g);
+  if (g === 'everyday' && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
   const list = body && Array.isArray(body.items) ? body.items : null;
   if (!list || list.length > 2000) throw new Bad('Send the arrangement as a list of artists');
   const mem = await members(env, g, published), elig = await SC.eligible(env, g, published), seen = new Set();
@@ -244,6 +248,7 @@ export async function saveDraft(env, founder, g, body, published) {
    applies). Both published stages are replaced from the drafts in one batch; the caller then starts publishing. */
 export async function publish(env, founder, g, published) {
   await need(env); gallery(g);
+  if (g === 'everyday' && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
   const st = (await G.settings(env))[g].status;
   if (st !== 'open') throw new Bad(`${G.TITLES[g]} is ${st.replace('_', ' ')}: its arrangement can be prepared, but it is published only once the gallery is open`, 409);
   const elig = await SC.eligible(env, g, published);

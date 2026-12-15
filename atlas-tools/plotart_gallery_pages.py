@@ -999,7 +999,7 @@ def artist_meta(pkg):
     return title, description
 
 
-_NAV_GALLERIES = (("contemporary", "gallery/index.html"), ("spaces", "spaces/index.html"), ("being", "being/index.html"))
+_NAV_GALLERIES = (("contemporary", "gallery/index.html"), ("spaces", "spaces/index.html"), ("being", "being/index.html"), ("everyday", "everyday/index.html"))
 _NAV_MEMBER = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
 _NAV_WORK = re.compile(r'data-pa-(?:opening|curated)="([a-z0-9-]+):([a-z0-9]+)"')
 

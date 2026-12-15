@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ORIGIN = "https://plotart.ie"
-GALLERIES = {"gallery": "Contemporary", "spaces": "Spaces", "being": "Being"}
+GALLERIES = {"gallery": "Contemporary", "spaces": "Spaces", "being": "Being", "everyday": "Everyday"}
 
 
 class Catalogue(HTMLParser):

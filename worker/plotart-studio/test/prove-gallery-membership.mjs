@@ -62,10 +62,10 @@ const o2 = (await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'T
 const o3 = (await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Three All', email: 'three@example.test', founding: false, galleries: ['contemporary', 'spaces', 'being'] })).j.id;
 const o4 = (await call('POST', '/api/admin/artists', FOUNDER, { display_name: 'Four Default', email: 'four@example.test', founding: false })).j.id;
 const L = async id => (await gm(id)).galleries.map(x => `${x.gallery_id}:${x.state}`).join(',');
-check('O1 Contemporary only: the default membership, live, nothing else', await L(o1) === 'contemporary:live,spaces:none,being:none');
-check('O2 Being only: in Being at once, not in Contemporary', await L(o2) === 'contemporary:none,spaces:none,being:live');
-check('O3 all three: in all three at once (multiple galleries)', await L(o3) === 'contemporary:live,spaces:live,being:live');
-check('O4 no choice: Contemporary by default, as before', await L(o4) === 'contemporary:live,spaces:none,being:none');
+check('O1 Contemporary only: the default membership, live, nothing else', await L(o1) === 'contemporary:live,spaces:none,being:none,everyday:none');
+check('O2 Being only: in Being at once, not in Contemporary', await L(o2) === 'contemporary:none,spaces:none,being:live,everyday:none');
+check('O3 all three: in all three at once (multiple galleries)', await L(o3) === 'contemporary:live,spaces:live,being:live,everyday:none');
+check('O4 no choice: Contemporary by default, as before', await L(o4) === 'contemporary:live,spaces:none,being:none,everyday:none');
 
 /* ---- S · Save gallery placement (three choices, one save), no artist involvement ---- */
 const mail0 = (await db.prepare('SELECT COUNT(*) n FROM mail_capture').first()).n;
@@ -74,7 +74,7 @@ let r = await put('abrian', { spaces: true });
 check('S1 place an existing artist in Spaces: live at once; their Contemporary default is written down as it was',
   r.s === 200 && JSON.stringify(await rows('abrian')) === JSON.stringify([{ gallery_id: 'contemporary', state: 'live', source: 'existing_contemporary' }, { gallery_id: 'spaces', state: 'live', source: 'founder_curation' }]), r.t.slice(0, 300));
 r = await put('abrian', { spaces: false, being: true });
-check('S2 one save moves Spaces → Being; Contemporary untouched', r.s === 200 && await L('abrian') === 'contemporary:live,spaces:withdrawn,being:live' && r.j.changed.join() === '+being,-spaces');
+check('S2 one save moves Spaces → Being; Contemporary untouched', r.s === 200 && await L('abrian') === 'contemporary:live,spaces:withdrawn,being:live,everyday:none' && r.j.changed.join() === '+being,-spaces');
 const before = await artistRows(db, 'abrian');
 const sd = await call('PUT', '/api/admin/curation/contemporary', FOUNDER, { items: [{ artist_id: 'aaoife', artwork_id: 'waaoife1' }, { artist_id: 'abrian', artwork_id: 'wabrian1' }] });
 const inCur = async () => (await db.prepare("SELECT COUNT(*) n FROM (SELECT artist_id FROM gallery_curation WHERE gallery_id='contemporary' AND artist_id='abrian' UNION ALL SELECT artist_id FROM gallery_showcase WHERE gallery_id='contemporary' AND artist_id='abrian')").first()).n;
@@ -89,7 +89,7 @@ check('S6 nothing else about the artist changed: identifier, access, agreements,
 r = await put('aaoife', { contemporary: false, spaces: true });
 const posA = async () => JSON.stringify(await db.prepare('SELECT position, artist_id, reserved FROM gallery_positions WHERE artist_id = ?').bind('aaoife').first()) + JSON.stringify(await db.prepare('SELECT founding, founding_number FROM artists WHERE id = ?').bind('aaoife').first());
 check('S7 a Founding position holder moves Contemporary → Spaces in one save; their position 01 and Founding record are untouched (independent of curation)',
-  r.s === 200 && await L('aaoife') === 'contemporary:withdrawn,spaces:live,being:none' && (await posA()).includes('"position":1'), r.t.slice(0, 300) + await posA());
+  r.s === 200 && await L('aaoife') === 'contemporary:withdrawn,spaces:live,being:none,everyday:none' && (await posA()).includes('"position":1'), r.t.slice(0, 300) + await posA());
 const pos0 = await posA();
 await put('aaoife', { contemporary: true });
 r = await put('abrian', { contemporary: 'yes' });
@@ -109,7 +109,7 @@ check('B3 only the founder can use bulk placement', r.s === 403 || r.s === 401);
 /* ---- V · move: now immediate ---- */
 const aud = async (id, action) => (await db.prepare('SELECT COUNT(*) n FROM audit WHERE artist_id = ? AND action = ?').bind(id, action).first()).n;
 r = await call('POST', `/api/admin/artists/${o4}/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
-check('V1 Move Contemporary → Being: immediate, in Being and out of Contemporary, recorded', r.s === 200 && await L(o4) === 'contemporary:withdrawn,spaces:live,being:live' && await aud(o4, 'gallery_move_completed') === 1);
+check('V1 Move Contemporary → Being: immediate, in Being and out of Contemporary, recorded', r.s === 200 && await L(o4) === 'contemporary:withdrawn,spaces:live,being:live,everyday:none' && await aud(o4, 'gallery_move_completed') === 1);
 r = await call('POST', `/api/admin/artists/aaoife/galleries/move`, FOUNDER, { from: 'contemporary', to: 'being' });
 check('V2 a Founding position holder can be moved out of Contemporary; position and Founding record unchanged', r.s === 200 && st(await gm('aaoife'), 'being').state === 'live' && st(await gm('aaoife'), 'contemporary').state === 'withdrawn' && await posA() === pos0);
 r = await call('POST', `/api/admin/artists/${o1}/galleries/move`, 'one@example.test', { from: 'spaces', to: 'being' });
@@ -117,13 +117,13 @@ check('V3 only the founder can move an artist', r.s === 403 || r.s === 401);
 
 /* ---- A · the artist keeps their say, without being asked ---- */
 r = await call('POST', '/api/galleries/being/withdraw', 'three@example.test');
-check('A1 an artist may still leave a gallery in their Studio', r.s === 200 && await L(o3) === 'contemporary:live,spaces:live,being:withdrawn');
+check('A1 an artist may still leave a gallery in their Studio', r.s === 200 && await L(o3) === 'contemporary:live,spaces:live,being:withdrawn,everyday:none');
 await call('POST', `/api/admin/artists/${o2}/galleries/being/remove`, FOUNDER);
 await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING', below_target: true });
 r = await call('POST', '/api/galleries/being/request', 'two@example.test');
 d = await gm(o2);
 check('A2 an artist may still ask for a gallery; the founder sees the request and placing them answers it', r.s === 200 && st(d, 'being').awaiting_founder
-  && (await put(o2, { being: true })).s === 200 && await L(o2) === 'contemporary:none,spaces:none,being:live');
+  && (await put(o2, { being: true })).s === 200 && await L(o2) === 'contemporary:none,spaces:none,being:live,everyday:none');
 await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'in_preparation' });
 
 /* ---- M · Martina’s correction: the founder confirms her Spaces placement directly ---- */
