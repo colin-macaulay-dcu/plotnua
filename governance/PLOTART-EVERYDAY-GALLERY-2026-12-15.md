@@ -156,6 +156,22 @@ If the Studio is deployed earlier by mistake it refuses every Everyday action cl
 is later rolled back to the previous code, that code keeps working on the migrated database, never publishes Everyday
 membership and leaves the acceptance records untouched (proved, `test/prove-everyday-rollback.mjs`).
 
+## Tests (revision 2): what GitHub ran and what was run locally
+
+**GitHub** runs one check on this pull request, the *Image rights gate*: on commit `1624449` it passed (42 steps,
+including the PlotArt manifest and re-pin checks, the launch guard, the search, buyers, artworks, large-artwork and
+wall-size proofs, and rendered layouts at desktop, tablet and mobile widths). GitHub does **not** run the Studio
+(Miniflare) suites, the migration proofs or the plotart.ie site build on pull requests.
+
+**Locally** (cloud workspace, Miniflare 4, Chromium 1243) on commit `1624449`: `prove-migration-0042.mjs` 24/24 (new),
+`prove-migration-0041.mjs` 18/18, `prove-everyday.mjs` 51/51, `prove-everyday-rollback.mjs` 6/6 (new), agreement R2 27/27,
+agreement 35/35, gallery-membership 31/31, galleries-integrity 51/51, showcase 24/24, curation 18/18, gallery-automatic
+32/32, placement-provenance 11/11, gallery-order 17/17, gallery-artist 33/33, galleries-waiting-ui 4/4, artist-side
+B1–B4b; `prove-plotart-everyday.py` 15/15; launch guard OK (L1–L28, 36 pages); re-pin check 0 changes; plotart.ie
+`prove-site` 3,458/3,458; `prove-gallery-moves` all pass; app catalogue built (no Everyday entries). Pre-existing failures
+identical on main: Studio R6, G4, artist-side B5, report34 T4, retry S1, and the Python gallery-sync, gallery-membership,
+gallery-curation (B4/B5), three-galleries and join proofs. The exact outputs are in PR 222.
+
 ## Relationship to Art for Businesses
 
 Kept entirely separate (own branch and PR). Art for Business reached main at 17:00 on 15 Dec 2026; this branch was then
