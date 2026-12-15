@@ -55,13 +55,17 @@ def export(plotart):
         if not (folder / page).is_file():
             raise ValueError(f"Missing listing: {artist}/{page}")
         base = f"{ORIGIN}/artists/{quote(artist)}/"
-        works.append({
+        entry = {
             "id": f"{artist}:{work_id}", "artistId": artist, "artist": profile["display_name"],
             "groups": placements[(artist, work_id)] or memberships[artist],
             "title": work["title"], "medium": work.get("medium") or "",
             "alt": image.get("alt") or work["title"], "availability": work.get("availability"),
             "image": base + "img/" + quote(picture["file"]), "url": base + quote(page),
-        })
+        }
+        width, height = work.get("w_cm"), work.get("h_cm")
+        if all(type(value) in (int, float) and 1 <= value <= 500 for value in (width, height)):
+            entry.update(widthCm=width, heightCm=height)
+        works.append(entry)
     if not works:
         raise ValueError("The published catalogue contains no artworks")
     return {"schema": 1, "works": works}
