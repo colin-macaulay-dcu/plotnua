@@ -124,7 +124,8 @@ jobs:
           if [ "$DRILL" = true ]; then echo "ROLLBACK DRILL: failing the outside check on purpose"; exit 1; fi
           sleep 10
           node atlas-tools/release/studio/relay-settings.mjs worker/plotart-studio/enquiry-expected.json after
-          bash atlas-tools/release/studio/relay-outside-check.sh https://plotart-enquiry.colin-a41.workers.dev new
+          BUSINESS=$(python3 -c 'import json; print("open" if json.load(open("worker/plotart-studio/enquiry-production.json"))["vars"].get("BUSINESS_ENQUIRIES_ENABLED") == "true" else "")') \
+            bash atlas-tools/release/studio/relay-outside-check.sh https://plotart-enquiry.colin-a41.workers.dev new
           echo "- Relay deployed: open, email on, both notice versions accepted, garden route off" >> "$GITHUB_STEP_SUMMARY"
       - name: Automatic rollback to the previous version
         if: ${{ failure() && steps.deploy.outcome == 'success' && steps.live.outcome == 'failure' }}

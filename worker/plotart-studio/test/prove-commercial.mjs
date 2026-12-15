@@ -117,7 +117,7 @@ const L2 = await S.db.prepare('SELECT * FROM commercial_leads WHERE reference = 
 check('C19 a website request creates a lead (source website form) with the message on its timeline, and tells hello@ (captured, no artist emailed)',
   f1.s === 200 && L2 && L2.source === 'website_form' && L2.interest === 'rental'
   && (await S.db.prepare("SELECT COUNT(*) AS n FROM commercial_events WHERE lead_id = ? AND kind = 'form'").bind(L2.id).first()).n === 1
-  && (await S.db.prepare("SELECT COUNT(*) AS n FROM mail_capture WHERE to_addr = 'hello@plotnua.ie' AND subject LIKE 'Art for Hire request%'").first()).n === 1
+  && (await S.db.prepare("SELECT COUNT(*) AS n FROM mail_capture WHERE to_addr = 'hello@plotnua.ie' AND subject LIKE 'Art for Business enquiry%'").first()).n === 1
   && (await S.db.prepare("SELECT COUNT(*) AS n FROM mail_capture WHERE to_addr <> 'hello@plotnua.ie'").first()).n === 0, JSON.stringify(f1));
 const hp = await form({ ...good, fax_number: 'x' });
 check('C20 the honeypot is silently dropped (no lead)', hp.s === 200 && (await S.db.prepare('SELECT COUNT(*) AS n FROM commercial_leads').first()).n === 2);

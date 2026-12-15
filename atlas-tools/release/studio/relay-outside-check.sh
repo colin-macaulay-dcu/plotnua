@@ -20,6 +20,11 @@ chk "OPEN, and notice PA-ENQ-2026-10-29 accepted (blank name refused, nothing st
 if [ "$MODE" = new ]; then
   chk "notice PA-ENQ-2026-11 accepted (blank name refused, nothing stored)" "$(P PA-ENQ-2026-11)" 400 "Please check your name"
   chk "Borrowed Garden route present and OFF" "$(req -X POST -H 'Origin: https://plotnua.ie' -H 'Content-Type: application/json' -d '{}' "$U/v1/garden-enquiry")" 503
+  # Art for Business (15 Dec 2026): the project form route, checked from plotart.ie with an outdated notice, which an open
+  # route refuses (400) before it stores anything or sends any email; a closed route answers 503.
+  if [ "${BUSINESS:-}" = open ]; then
+    chk "Art for Business enquiries OPEN (outdated notice refused, nothing stored)" "$(req -X POST -H 'Origin: https://plotart.ie' -H 'Content-Type: application/json' -d '{"notice":"outside-check"}' "$U/v1/business-enquiry")" 400 "Please reload the page"
+  fi
 fi
 rm -f "$T"
 [ $bad = 0 ] && echo "RELAY OUTSIDE CHECK OK ($MODE)" || { echo "RELAY OUTSIDE CHECK FAILED ($MODE)"; exit 1; }

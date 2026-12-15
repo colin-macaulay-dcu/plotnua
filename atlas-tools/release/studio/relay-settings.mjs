@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 const [file, when = 'before'] = process.argv.slice(2);
 const E = process.env, SCRIPT = 'plotart-enquiry';
-const SHOWN = ['ENQUIRIES_ENABLED', 'MAILER', 'GARDEN_ENQUIRIES_ENABLED', 'HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE', 'ENVIRONMENT', 'ORIGIN', 'MAIL_FROM', 'REPLY_TO', 'EXTRA_ORIGINS', 'PUBLIC_GALLERY_URL'];
+const SHOWN = ['ENQUIRIES_ENABLED', 'MAILER', 'GARDEN_ENQUIRIES_ENABLED', 'BUSINESS_ENQUIRIES_ENABLED', 'HIRE_ENQUIRIES_ENABLED', 'HIRE_TERMS_ENABLED', 'HIRE_SCREEN_USE', 'ENVIRONMENT', 'ORIGIN', 'MAIL_FROM', 'REPLY_TO', 'EXTRA_ORIGINS', 'PUBLIC_GALLERY_URL'];
 const fail = m => { console.log('FAIL  ' + m); process.exit(1); };
 const base = E.CF_API_BASE && /^http:\/\/127\.0\.0\.1:\d+$/.test(E.CF_API_BASE) ? E.CF_API_BASE : 'https://api.cloudflare.com/client/v4';
 if (!E.CLOUDFLARE_API_TOKEN || !/^[0-9a-f]{32}$/.test(E.CLOUDFLARE_ACCOUNT_ID || '')) fail('the Cloudflare token or account is not available: nothing was deployed');
@@ -43,7 +43,9 @@ const ADDABLE = { GARDEN_ENQUIRIES_ENABLED: 'false', HIRE_ENQUIRIES_ENABLED: 'fa
 // release can change, and this deploy waits for his approval too. Each may move between "false" and "true" (both 503 until their
 // token or Google audience is installed by commercial-capture-config.yml); every change is printed. The Gmail capture account
 // may be added, but only as exactly colin@plotnua.ie (it does nothing until LEAD_CAPTURE_GOOGLE_AUD is set).
-const SWITCHED = ['LEAD_CAPTURE_ENABLED', 'HOST_REGISTER_ENABLED'], switched = [];
+// Art for Business (founder brief, 15 Dec 2026): the business-enquiry route may likewise move between "false" and "true", and
+// only through a founder-approved change to enquiry-production.json and this deploy's own approval; every change is printed.
+const SWITCHED = ['LEAD_CAPTURE_ENABLED', 'HOST_REGISTER_ENABLED', 'BUSINESS_ENQUIRIES_ENABLED'], switched = [];
 ADDABLE.LEAD_CAPTURE_GOOGLE_EMAIL = 'colin@plotnua.ie';
 const DOMAIN = { EXTRA_ORIGINS: ['', 'https://plotart.ie'], PUBLIC_GALLERY_URL: ['', 'https://plotart.ie'] }, domain = [];
 for (const [k, v] of Object.entries(want.vars)) {
