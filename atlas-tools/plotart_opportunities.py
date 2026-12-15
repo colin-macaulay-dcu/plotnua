@@ -177,7 +177,7 @@ HIRE_SAID = "Original work from PlotArt artists who welcome hire and rental. Eve
 HIRE_HEAD = "Artists open to hire."
 # Art for Business (15 Dec 2026): worded for the live status (hire bookings closed); same address, subject and tracking name.
 HIRE_INVITE = ('<h3>Seen a work you like?</h3><p>Tell us which piece, and where it would go, and we’ll note your interest. Hire bookings are not open yet: once they are, PlotArt confirms availability, price and dates with the artist.</p>'
-               '<p class="afx-acts"><a class="afx-btn" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20a%20specific%20work" data-pa-track="hire_ask_work">Register interest in a work</a></p>')
+               '<p class="afx-acts"><a class="afx-btn" href="#enquire" data-afb-enquire data-interest="rental" data-pa-track="hire_ask_work">Register interest in a work</a></p>')
 
 
 def gallery_image(pkg, choice=None):
@@ -270,11 +270,91 @@ def commissions_meta(packages):
     return COMMISSIONS_TITLE, "%s %s enquiries; size, price and timescale are agreed with the artist." % (COMMISSIONS_LEAD, who)
 
 
+# Art for Business (founder brief, 15 Dec 2026): the page opens with real PlotArt artists' work. The artwork comes from the
+# published galleries in the founder's own curation order (plotart_featured.choices: the Contemporary opening row, then the
+# rest in Curate order), one work per artist, available works only, never cropped, every artist and artwork credited
+# (PA-GPIL 3.1 and 3.4: PlotArt pages that feature artists in fair rotation). It is a second generated region on the Art for
+# Business page, rewritten by the content pipeline with the opportunity lists, so a sale, withdrawal or new curation
+# updates it and never blocks a publication. The hero copy lives here too so the region is one block.
+BIZ_PAGE = "art-for-hire/index.html"
+BIZ_BEGIN, BIZ_END = "<!-- pa-business-art:begin -->", "<!-- pa-business-art:end -->"
+BIZ_REGION = re.compile(re.escape(BIZ_BEGIN) + r".*?" + re.escape(BIZ_END), re.S)
+BIZ_HERO, BIZ_FEATURED = 3, 5
+BIZ_PANELS = ("pink", "citrus", "cobalt", "ink", "citrus", "pink", "cobalt", "ink")
+
+
+def business_works(packages, choices=None):
+    """[(pkg, work, main image)] in curation order: each curated artist's chosen work while it is available, else their first
+    available work; artists with nothing available are skipped. Only artists with a curated choice are considered."""
+    by = {p["artist"]["slug"]: p for p in packages}
+    out = []
+    for slug, wid in (choices or {}).items():
+        p = by.get(slug)
+        if not p:
+            continue
+        avail = [w for w in p["works"] if w.get("availability") == "available"
+                 and any(i.get("role") == "main" and i.get("derivatives") for i in w.get("images", []))]
+        w = next((x for x in avail if x["id"] == wid), avail[0] if avail else None)
+        if w:
+            out.append((p, w, next(i for i in w["images"] if i.get("role") == "main" and i.get("derivatives"))))
+    return out
+
+
+def _biz_fig(p, w, im, base, cls, sizes, eager=False):
+    a = p["artist"]
+    ds = sorted(im["derivatives"], key=lambda d: d["long_edge"])
+    mid = next((d for d in ds if d["long_edge"] >= 1200), ds[-1])
+    root = "%sartists/%s/img/" % (base, E(a["slug"]))
+    dims = [w.get("h_cm"), w.get("w_cm")]
+    size = (" × ".join("%g" % v for v in dims) + " cm") if all(dims) else ""
+    what = ", ".join(x for x in (E(w.get("medium") or ""), size) if x)
+    credit = (' <span class="afb-photo">Photo: %s</span>' % E(im["photo_credit"])) if im.get("photo_credit") else ""
+    href = "%sartists/%s/%s.html" % (base, E(a["slug"]), E(w["slug"]))
+    return ('<figure class="%s"><a class="afb-art-frame" href="%s" data-pa-track="business_artwork"><img src="%s%s" srcset="%s" sizes="%s" '
+            'width="%d" height="%d" alt="%s"%s decoding="async"></a>'
+            '<figcaption><span class="afb-cap-artist">%s</span> <span class="afb-cap-title"><a href="%s" data-pa-track="business_artwork">%s</a></span>'
+            '%s%s</figcaption></figure>') % (
+        cls, href, root, E(mid["file"]), E(", ".join("%s%s %dw" % (root, d["file"], d["pixels"][0]) for d in ds)), sizes,
+        mid["pixels"][0], mid["pixels"][1], E((im.get("alt") or w.get("title") or "").strip()), "" if eager else ' loading="lazy"',
+        E(a["display_name"]), href, E(w["title"]), ('<span class="afb-cap-what">%s</span>' % what) if what else "", credit)
+
+
+def business_art(packages, choices=None, base="../"):
+    """The Art for Business hero and selected work (inside BIZ_BEGIN/BIZ_END)."""
+    ws = business_works(packages, choices)
+    hero, feat = ws[:BIZ_HERO], ws[BIZ_HERO:BIZ_HERO + BIZ_FEATURED]
+    hero_figs = "".join(_biz_fig(p, w, im, base, "afb-hart afb-hart--%d afb-panel--%s" % (i + 1, BIZ_PANELS[i]),
+                                 "(max-width:900px) 92vw, 34vw" if i == 0 else "(max-width:900px) 45vw, 18vw", eager=True)
+                        for i, (p, w, im) in enumerate(hero))
+    feat_figs = "".join(_biz_fig(p, w, im, base, "afb-work afb-work--%d afb-panel--%s" % (i + 1, BIZ_PANELS[(i + 3) % len(BIZ_PANELS)]),
+                                 "(max-width:900px) 92vw, 46vw" if i == 0 else "(max-width:900px) 92vw, 30vw")
+                        for i, (p, w, im) in enumerate(feat))
+    return """<section class="afb-hero2" aria-labelledby="afb-h"><div class="pa-wrap afb-hero2-grid">
+  <div class="afb-hero2-copy">
+    <p class="afb-kicker">Art for Business</p>
+    <h1 id="afb-h">Original Irish art for your business</h1>
+    <p class="afb-sub">Original work by Irish artists for hotels, workplaces and interiors projects.</p>
+    <p class="afb-acts"><a class="afb-btn" href="#enquire" data-pa-track="business_project_brief" data-afb-enquire>Tell us about your project</a></p>
+  </div>
+  <div class="afb-hero2-art" aria-label="Work by PlotArt artists">%s</div>
+</div></section>
+%s""" % (hero_figs, ("""<section class="afb-feat" id="selected-work" aria-labelledby="afb-feat-h"><div class="pa-wrap">
+  <div class="afb-feat-head"><h2 class="afb-h2" id="afb-feat-h">Selected work, available now</h2><p>A few of the original works PlotArt artists have for sale today. Each links to its own page, with the price and the artist’s measurements.</p></div>
+  <div class="afb-feat-grid">%s</div>
+  <p class="afb-feat-more"><a href="%sartworks/" data-pa-track="business_buy_artworks">See every available work →</a></p>
+</div></section>""" % (feat_figs, base)) if feat else "")
+
+
 def update(document, path, packages, choices=None):
     if document.count(BEGIN) != 1 or document.count(END) != 1 or not REGION.search(document):
         raise Refused("Missing or duplicate opportunity region in plotart/" + path)
     inner = content(path, packages, choices)
     document = REGION.sub(lambda m: BEGIN + ("\n" + inner + "\n" if inner else "") + END, document, count=1)
+    if path == BIZ_PAGE and BIZ_BEGIN in document:      # the Art for Business artwork (15 Dec 2026)
+        if document.count(BIZ_BEGIN) != 1 or document.count(BIZ_END) != 1 or not BIZ_REGION.search(document):
+            raise Refused("Missing or duplicate Art for Business artwork region in plotart/" + path)
+        art = business_art(packages, choices)
+        document = BIZ_REGION.sub(lambda m: BIZ_BEGIN + "\n" + art + "\n" + BIZ_END, document, count=1)
     return SEO.set_meta(document, *commissions_meta(packages)) if path == COMMISSIONS and "<head>" in document else document
 
 
@@ -285,6 +365,10 @@ def outside(document):
     if document.count(BEGIN) != 1 or document.count(END) != 1 or not REGION.search(document):
         raise Refused("Missing or duplicate opportunity region")
     document = REGION.sub(BEGIN + "<!-- opportunity artists -->" + END, document, count=1)
+    if BIZ_BEGIN in document:
+        if document.count(BIZ_BEGIN) != 1 or document.count(BIZ_END) != 1 or not BIZ_REGION.search(document):
+            raise Refused("Missing or duplicate Art for Business artwork region")
+        document = BIZ_REGION.sub(BIZ_BEGIN + "<!-- business artwork -->" + BIZ_END, document, count=1)
     return SEO.blank_meta(document) if 'name="description" content="%s' % COMMISSIONS_LEAD in document else document
 
 

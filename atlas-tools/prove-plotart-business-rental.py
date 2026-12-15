@@ -16,8 +16,8 @@ outside=B.outside(page)
 css_version=hashlib.sha256((ROOT/"plotart/art-for-hire/art-for-hire.css").read_bytes()).hexdigest()[:12]
 check("stylesheet cache key matches the current CSS",'href="art-for-hire.css?v='+css_version+'"' in page)
 check("one exact approved business section",page.count(B.BEGIN)==1 and page.count(B.END)==1)
-check("Art for Business: one project brief, the hire route and the pricing anchor",'>Tell us about your project</a>' in page and 'href="#art-for-hire"' in page and '>Register interest in hire</a>' in page and 'id="pricing"' in page and 'Proposed terms.' in page)
-check("closed enquiry form unchanged",'data-enquiries="off"' in page and '<form' not in page)
+check("Art for Business: the project button opens the on-page form; hire routes to it; the pricing anchor stays",'href="#enquire" data-pa-track="business_project_brief" data-afb-enquire>Tell us about your project</a>' in page and 'id="afb-form"' in page and '>Register interest in hire</a>' in page and 'id="pricing"' in page and 'Proposed terms.' in page)
+check("hire enquiry form still closed; the only form is the project form",'data-enquiries="off"' in page and page.count('<form')==1 and '<form class="afb-form" id="afb-form"' in page)
 check("no public artist rental inventory invented",'class="pa-hire-card"' not in page)
 check("download is the verified template",B.verify_document(ROOT,ROOT))
 pdf=ROOT/"plotart"/B.PDF

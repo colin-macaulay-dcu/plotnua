@@ -17,6 +17,8 @@ BRIEF = "mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief"
 # Design standard (founder approval 29 Nov 2026): one pricing section carries the prominent figures (4% a month, six months,
 # one contact) with the split and the price table, directly after where Art for Hire stands; the separate figures band and
 # the repeated €2,000 example are gone. Every rate, split, term and protection is unchanged.
+# Art for Business redesign (15 Dec 2026): the two hire actions open the page's project form with Hire selected (tracking
+# names unchanged); no mailto remains in the region.
 # Art for Business (15 Dec 2026): labels only. The section is marked as proposed and its actions read "Register interest in
 # hire" while hire bookings and the catalogue are closed. Every figure, mailto subject and tracking name is unchanged.
 REGION = BEGIN + """
@@ -49,12 +51,12 @@ REGION = BEGIN + """
     <article class="afx-offer afx-offer--main">
       <h3>Business rental</h3><p class="afx-for">Offices, hotels, clinics and shared workspaces.</p>
       <dl><dt>Price</dt><dd>4% of the artwork’s price, per month</dd><dt>Term</dt><dd>Six months to start</dd><dt>Costs</dt><dd>Transport, installation and insurance quoted up front</dd><dt>Buying</dt><dd>Every work stays for sale</dd></dl>
-      <p class="afx-acts"><a class="afx-btn" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20request%20a%20selection" data-pa-track="hire_request_selection">Register interest in hire</a></p>
+      <p class="afx-acts"><a class="afx-btn" href="#enquire" data-afb-enquire data-interest="rental" data-pa-track="hire_request_selection">Register interest in hire</a></p>
     </article>
     <article class="afx-offer">
       <h3>Project hire</h3><p class="afx-for">Interiors, property staging, photography and events.</p>
       <dl><dt>Price</dt><dd>Quoted per project</dd><dt>Term</dt><dd>Days or weeks</dd><dt>Screen use</dt><dd>Film and TV can’t yet be arranged</dd></dl>
-      <p class="afx-acts"><a class="afx-link" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief" data-pa-track="hire_project_brief">Register interest in project hire →</a></p>
+      <p class="afx-acts"><a class="afx-link" href="#enquire" data-afb-enquire data-interest="rental" data-pa-track="hire_project_brief">Register interest in project hire →</a></p>
     </article>
   </div>
 </div></section>

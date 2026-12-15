@@ -42,9 +42,9 @@ PROVINCES = (("Connacht", ("Galway", "Leitrim", "Mayo", "Roscommon", "Sligo")),
 FORBIDDEN = {"handling_note", "artist_email", "email", "replacement_value", "price_eur", "fee", "private"}
 # Art for Business (15 Dec 2026): the page at art-for-hire/ leads with buying, commissioning and hire for businesses. The
 # address, the #pricing and other anchors, the hire mailto subjects and every data-pa-track name stay as they were.
-TITLE = "Art for Business: Buy, Commission or Hire Original Irish Art | PlotArt"
-DESC = ("Original Irish art for hotels, workplaces and interiors projects. Buy available work, commission a piece, or register "
-        "interest in Art for Hire while rentals are prepared.")
+TITLE = "Art for Business: Original Irish Art for Hotels, Workplaces and Interiors | PlotArt"
+DESC = ("Original work by Irish artists for hotels, workplaces and interiors projects. Buy, commission or register interest in "
+        "hire, and tell us about your project.")
 FINE = ("Works offered for hire are listed by their artists and checked by PlotArt. PlotArt introduces hirers to artists: it doesn't take "
         "artwork rent or deposits, arrange transport or insure work. Any PlotArt fee is separately agreed and invoiced. Photographs of artworks are supplied by the artist and credited where taken by someone else.")
 
@@ -197,48 +197,96 @@ def vat_section():
 HERO_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt. Not for sale or hire through PlotArt."   # image-provenance-records.json
 
 
+ENQUIRY_NOTICE = "PA-ENQ-BUSINESS-2026-12"   # worker/plotart-studio/src/commercial-inbound.js BUSINESS_NOTICE; privacy notice V20 (#plotart-business)
+
+
+def tax_section():
+    """What buying or hiring art could mean for your business (founder brief, 15 Dec 2026). General information drawn from the
+    PlotArt corporate art tax research. WORDING AWAITING PROFESSIONAL CONFIRMATION before release (see the PR): no rates,
+    savings or eligibility claims; the general plant-and-machinery rate is deliberately left out. Carries #vat (the earlier
+    VAT and invoices anchor) and keeps the founder-approved VAT detail and Revenue links in an expander."""
+    ext = lambda href, label, track: ('<a href="%s" target="_blank" rel="noopener" data-pa-track="%s">%s<span class="pa-sr"> (opens in a new tab)</span></a>' % (href, track, label))
+    return """<section class="afb-tax" id="vat" aria-labelledby="afb-tax-h"><div class="pa-wrap">
+  <h2 class="afb-h2" id="afb-tax-h">What buying or hiring art could mean for your business</h2>
+  <div class="afb-tax-grid">
+    <article class="afb-tax-panel afb-panel--citrus" id="vat-reclaim"><h3>Reclaiming VAT</h3><p>If VAT is charged, an eligible business may be able to reclaim some or all of it, depending on how the purchase is used in the business.</p><p class="afb-tax-why">The invoice matters: a VAT claim needs a valid VAT invoice from whoever supplies the work.</p></article>
+    <article class="afb-tax-panel afb-panel--cobalt" id="hire-expense"><h3>Hiring as a business expense</h3><p>Genuine artwork hire may qualify as a trading expense where it is incurred wholly and exclusively for the purposes of the trade.</p><p class="afb-tax-why">Under PlotArt’s proposed hire model the artist invoices their share and PlotArt invoices its fee separately, so both invoices go to your accountant. Hire bookings are not open yet.</p></article>
+    <article class="afb-tax-panel afb-panel--pink" id="hospitality"><h3>Buying art for hospitality</h3><p>For hotels, restaurants and bars, artwork chosen to contribute to the guest experience may raise a capital-allowances question under Section 284 of the Taxes Consolidation Act 1997.</p><p class="afb-tax-why">Eligibility is case-specific, and the treatment of artwork bought through PlotArt has not been confirmed.</p></article>
+  </div>
+  <div class="afb-tax-take"><p>Tell us what you’re considering and we can outline the costs and invoices for your accountant to review.</p>
+    <p class="afb-acts"><a class="afb-btn afb-btn--light" href="#enquire" data-afb-enquire data-brief="Please outline the costs and invoices for what we are considering, for our accountant to review." data-pa-track="business_tax_outline">Outline the costs and invoices</a></p></div>
+  <details class="afb-more" id="vat-detail"><summary>VAT and invoices: more detail</summary><div>
+    <h3>Will I be charged VAT?</h3><p>VAT depends on who supplies the artwork or service and on whether you buy, commission or hire. When requesting a quote, ask who will invoice you, whether VAT applies to each charge and what the total will be, including any separately quoted delivery or installation.</p>
+    <p>Under the proposed Art for Hire model, the artist invoices their share of the hire and PlotArt invoices its fee separately.</p>
+    <h3>Can my business reclaim VAT?</h3><p>If VAT is charged, whether you can reclaim it depends on your business’s VAT position and how the purchase is used. VAT on costs used for exempt activities generally cannot be reclaimed. Businesses with mixed activities may be able to reclaim a proportion. Keep a valid VAT invoice and ask your accountant to confirm what applies to your project.</p>
+    <p class="afb-acts"><a class="afx-link" href="#enquire" data-afb-enquire data-brief="Please send a VAT breakdown: for each charge (the artwork, commission or hire charge, any separate PlotArt fee, and delivery or installation), who will invoice us, whether VAT applies, the VAT amount and the total payable." data-pa-track="business_vat_breakdown">Request a VAT breakdown</a></p>
+  </div></details>
+  <p class="afb-tax-note">General information, not tax or accounting advice; your accountant can confirm what applies to your business. Sources: Revenue, %(r1)s and %(r2)s; Taxes Consolidation Act 1997, sections 81 (trading deductions) and 284 (wear and tear allowances).</p>
+</div></section>""" % {"r1": ext(REVENUE_RECLAIM, "Who can reclaim VAT", "business_vat_revenue_reclaim"),
+                        "r2": ext(REVENUE_WORKS_OF_ART, "VAT on works of art", "business_vat_revenue_works_of_art")}
+
+
 def routes(hire_open):
-    """The three routes after the hero: buy, commission, hire. The hire route jumps to the hire section ("Explore Art for Hire");
-    the email action inside that section reads "Register interest in hire" while bookings and the catalogue are closed."""
-    hire_act = ('<a class="afx-btn" href="#afh3-works" data-pa-track="business_hire_works">See works for hire</a>' if hire_open else
-                '<a class="afx-btn" href="#art-for-hire" data-pa-track="business_hire_interest">Explore Art for Hire</a>')
-    hire_said = ("Rent original work for an agreed period, from artists who have approved it for hire." if hire_open else
-                 "Rent original work for an agreed period. Art for Hire is being prepared: bookings and the hire catalogue are not open yet.")
-    return """<section class="afb-routes" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
-  <h2 class="pa-sr" id="afb-routes-h">Three ways to work with PlotArt</h2>
-  <ol class="afb-route-list">
-    <li class="afb-route"><span class="afb-n">01</span><h3>Buy original art</h3><p>Every available work, with the artist’s own measurements and asking price. Tell us about a particular space and we’ll send a shortlist.</p>
-      <p class="afx-acts"><a class="afx-btn" href="../artworks/" data-pa-track="business_buy_artworks">Browse all artworks</a><a class="afx-link" href="%(short)s" data-pa-track="business_shortlist">Request a shortlist</a></p></li>
-    <li class="afb-route"><span class="afb-n">02</span><h3>Commission a piece</h3><p>Original work made to your brief by a PlotArt artist, for a particular wall, room or building.</p>
-      <p class="afx-acts"><a class="afx-btn" href="../commissions/" data-pa-track="business_commission">Commission a piece</a></p></li>
-    <li class="afb-route"><span class="afb-n">03</span><h3>Art for Hire</h3><p>%(hire_said)s</p>
-      <p class="afx-acts">%(hire_act)s</p></li>
-  </ol>
-</div></section>""" % {"short": E(SHORTLIST), "hire_said": hire_said, "hire_act": hire_act}
+    """Buy, commission, hire: one sentence each, each opening the project form with its option selected. Hire is
+    registration of interest while bookings and the hire catalogue are closed."""
+    hire = ("Rent original work for an agreed period, from artists who have approved it for hire." if hire_open else
+            "Rent original work for an agreed period. Bookings are not open yet, so for now you can register interest.")
+    hire_label = "Enquire about hire" if hire_open else "Register interest in hire"
+    row = lambda key, n, title, said, label, track, panel: (
+        '<li class="afb-route2 afb-route2--%s"><span class="afb-n">%s</span><h3>%s</h3><p>%s</p>'
+        '<p class="afb-acts"><a class="afb-btn afb-btn--small" href="#enquire" data-afb-enquire data-interest="%s" data-pa-track="%s">%s</a></p></li>'
+        % (panel, n, title, said, key, track, label))
+    return """<section class="afb-routes2" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
+  <h2 class="afb-h2" id="afb-routes-h">Buy, commission or hire</h2>
+  <ol class="afb-route2-list">%s%s%s</ol>
+</div></section>""" % (
+        row("purchase", "01", "Buy original art", "Choose from available work, or ask us for a shortlist for a particular space.", "Enquire about buying", "business_buy", "pink"),
+        row("project", "02", "Commission a piece", "Original work made to your brief by a PlotArt artist.", "Enquire about a commission", "business_commission", "citrus"),
+        row("rental", "03", "Art for Hire", hire, hire_label, "business_hire_interest", "cobalt"))
+
+
+def enquiry_form(api):
+    """The project enquiry (founder brief, 15 Dec 2026): name, work email and a short brief, with optional Buy / Commission /
+    Hire / Not sure. Sent by business-enquiry.js to the enquiry relay's /v1/business-enquiry route (commercial-inbound.js),
+    which records it in Studio Commercial and emails hello@plotnua.ie. No cookies; a hidden field keeps out spam."""
+    opt = lambda v, label: '<label class="afb-chip"><input type="radio" name="interest" value="%s"><span>%s</span></label>' % (v, label)
+    return """<section class="afb-enquire" id="enquire" aria-labelledby="afb-enquire-h"><div class="pa-wrap afb-enquire-grid">
+  <div class="afb-enquire-intro"><h2 class="afb-h2" id="afb-enquire-h">Tell us about your project</h2>
+    <p>A few lines is plenty: the space, roughly what you have in mind, your budget and your timing. We’ll reply by email, usually within two working days.</p></div>
+  <form class="afb-form" id="afb-form" data-endpoint="%(ep)s" data-notice="%(notice)s" novalidate>
+    <div class="afb-field"><label for="afb-name">Your name</label><input id="afb-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+    <div class="afb-field"><label for="afb-email">Work email</label><input id="afb-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+    <fieldset class="afb-field afb-interest"><legend>What are you thinking of? <span class="afb-opt">Optional</span></legend>
+      <div class="afb-chips">%(chips)s</div></fieldset>
+    <div class="afb-field"><label for="afb-brief">Your project</label><textarea id="afb-brief" name="message" rows="5" minlength="10" maxlength="2000" required placeholder="For example: a hotel lobby in Galway, two large walls, a budget of around…, needed by spring."></textarea></div>
+    <div class="afb-hp" aria-hidden="true"><label for="afb-fax">Leave this empty</label><input id="afb-fax" name="fax_number" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="afb-privacy">We use your details only to reply to your enquiry. See the <a href="/privacy.html#plotart-business">privacy notice</a>.</p>
+    <p class="afb-acts"><button class="afb-btn" type="submit" data-pa-track="business_enquiry_submit">Send your enquiry</button></p>
+    <div class="afb-status" data-afb-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+  </form>
+</div></section>""" % {"ep": E(api.rstrip("/") + "/v1/business-enquiry"), "notice": ENQUIRY_NOTICE,
+                        "chips": opt("purchase", "Buy") + opt("project", "Commission") + opt("rental", "Hire") + opt("unsure", "Not sure")}
 
 
 def body(cards, api, form, bar=""):
-    # Art for Business (15 Dec 2026): the business offer first (hero, then three routes: buy, commission, hire). The Art for
-    # Hire section follows unchanged in substance (PlotArt communication standard, founder approval 27 Nov 2026): where it
-    # stands, the bounded pricing and process region, the artists open to hire, the approved-works catalogue, the full terms
-    # on demand. One closing action. PlotArt coordinates every placement; the approved rates, splits and protections are unchanged.
+    # Art for Business redesign (founder brief, 15 Dec 2026): artwork first (hero and selected work: a generated region kept
+    # current by the content pipeline, plotart_opportunities.business_art), then what buying or hiring art could mean for a
+    # business (#vat), buy / commission / hire, the project form (#enquire), and Art for Hire (#art-for-hire) with its
+    # proposed pricing (#pricing), status, terms and the artists open to hire, the detail behind labelled expanders.
     business_on = SHELL.SEO.switches().get("business_rental_information") is True
     hire_open = bool(form)
     return """
-<section class="afb-hero" aria-labelledby="afb-h"><div class="pa-wrap afb-hero-grid">
-  <div class="afb-hero-copy">
-    <p class="afb-kicker">Art for Business</p>
-    <h1 id="afb-h">Original Irish art for your business</h1>
-    <p class="afb-sub">Find original work for a hotel, workplace or interiors project. Tell us about the space, your budget and your timing, and we’ll help you find work that fits.</p>
-    <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a><a class="afx-link afb-vat-link" href="#vat" data-pa-track="business_vat_link">VAT and invoices</a></p>
-  </div>
-  <figure class="afb-hero-art"><img src="%(art)s" alt="%(alt)s" width="1332" height="940" fetchpriority="high"><figcaption>%(credit)s</figcaption></figure>
-</div></section>
+%(biz)s
+%(tax)s
 %(routes)s
-%(vat)s
+%(enquire)s
 <div class="afb-hire" id="art-for-hire">
-%(status)s
-%(business)s
+<section class="afb-hire-top" aria-labelledby="afb-hire-h"><div class="pa-wrap">
+  <p class="afb-kicker">Art for Hire</p><h2 class="afb-h2" id="afb-hire-h">Original art, on hire.</h2>
+  <p class="afb-hire-lede">%(intro)s</p>
+  <p class="afb-hire-now">%(now)s</p>
+  <p class="afb-acts"><a class="afb-btn afb-btn--small" href="#enquire" data-afb-enquire data-interest="rental" data-pa-track="hire_request_selection">%(hire_label)s</a></p>
+</div></section>
 %(opportunities)s
 
 <section class="pa-hire-gal afh3-works" id="afh3-works" aria-labelledby="pa-hire-gal-h" data-hire-section%(works_hidden)s><div class="pa-wrap">
@@ -248,21 +296,32 @@ def body(cards, api, form, bar=""):
   <p class="pa-hire-note" id="pa-hire-closed" data-hire-closed tabindex="-1" hidden>Hire enquiries are not yet open.</p>
   %(region)s
 </div></section>
+<div class="afb-details"><div class="pa-wrap"><h2 class="afb-h3">Art for Hire: the detail</h2><p class="afb-details-lede">Everything below is PlotArt’s proposed model. It is not yet in use.</p></div>
+<details class="afb-x" id="hire-pricing"><summary><span class="pa-wrap">Proposed pricing and how hire would work</span></summary>
+%(business)s
+</details>
+<details class="afb-x" id="hire-status"><summary><span class="pa-wrap">Where Art for Hire stands</span></summary>
+%(status)s
+</details>
+<details class="afb-x" id="hire-terms"><summary><span class="pa-wrap">Insurance, delivery, payments and agreements</span></summary>
 %(terms)s
+<div class="pa-wrap">%(artist_line)s</div>
+</details>
 </div>
-<section class="afx-sec afx-close" id="next-steps" aria-labelledby="afx-close-h"><div class="pa-wrap">
-  <h2 class="afx-h2" id="afx-close-h">Tell us about your project.</h2>
-  <p class="afx-lede">Send us the location, wall dimensions, budget and timing. We’ll come back with a shortlist, or a few questions.</p>
-  <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a><a class="afx-link" href="%(sel)s" data-pa-track="hire_request_selection">%(hire_label)s</a></p>
-  %(artist_line)s
-</div></section>
+</div>
+<div class="afb-sticky" data-afb-sticky hidden><a class="afb-btn" href="#enquire" data-afb-enquire data-pa-track="business_project_brief_sticky">Tell us about your project</a></div>
 <script src="hire-live.js" data-api="%(api)s" data-enquiries="%(enq)s" defer></script>
-""" % {"art": SCENES.ART, "alt": SCENES.HERO_ALT, "credit": E(HERO_CREDIT), "region": region(cards, bar), "opportunities": OPP.BEGIN + OPP.END,
-       "works_hidden": "" if cards else " hidden", "brief": E(PROJECT_BRIEF), "sel": BUSINESS.SELECTION, "routes": routes(hire_open), "vat": vat_section(),
+<script src="business-enquiry.js" defer></script>
+""" % {"biz": OPP.BIZ_BEGIN + OPP.BIZ_END, "tax": tax_section(), "routes": routes(hire_open), "enquire": enquiry_form(api),
+       "region": region(cards, bar), "opportunities": OPP.BEGIN + OPP.END, "works_hidden": "" if cards else " hidden",
        "hire_label": "Enquire about hire" if hire_open else "Register interest in hire",
+       "intro": ("Rent original Irish art for your workplace, hotel or project. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
+                 if business_on else "Hire original Irish art for an interior, a staged home or a project. PlotArt selects the work and coordinates it with the artist."),
+       "now": ("Art for Hire is open for enquiries about listed works." if hire_open else
+               "Art for Hire is being prepared. Bookings and the hire catalogue are not open yet: you can register interest today."),
        "business": ("\n" + BUSINESS.REGION + "\n") if business_on else "", "terms": BUSINESS.TERMS if business_on else ARTISTS_ONLY,
        "artist_line": BUSINESS.ARTIST_LINE if business_on else "", "api": E(api), "enq": "on" if form else "off",
-       "status": status(bool(cards), form, business_on), "sizes": SIZES}
+       "status": status(bool(cards), form, business_on)}
 
 
 # Growth package (27 Nov 2026): where Art for Hire stands, said plainly. Every statement has a source in the repository:
@@ -281,7 +340,7 @@ def status(listed, form, business_on):
     works = ("Works their artists have approved for hire are shown under “Available to hire” below." if listed else
              "No work is listed for hire yet. Each artist must approve each work, and its terms, before it can be offered.")
     enquiries = ("You can enquire about a listed work on this page." if form else
-                 "Hire enquiries through this page are not yet open. To register interest, email PlotArt.")
+                 "Hire bookings are not open yet. To register interest, use the project form on this page.")
     bookings = "" if form else "<dt>Bookings</dt><dd>Hire bookings are not open yet.</dd>"
     intro = ("Rent original Irish art for your workplace, hotel or project. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
              if business_on else "Hire original Irish art for an interior, a staged home or a project. PlotArt selects the work and coordinates it with the artist.")
@@ -291,15 +350,15 @@ def status(listed, form, business_on):
              'arrangements for insurance, transport and sales described below are PlotArt’s proposed model. They are not yet in use.</dd>'
              '<dt>The agreement</dt><dd>The agreement template has not yet been independently reviewed by a solicitor or an insurer. '
              'Nothing is agreed until each side signs the completed details.</dd>') if business_on else ""
-    return """<section class="afx-sec afb-hire-top" id="status" aria-labelledby="afx-status-h"><div class="pa-wrap">
-  <div class="afx-head"><div><p class="afb-kicker">Art for Hire</p><h2 class="afx-h2" id="afx-status-h">Original art, on hire.</h2></div><div><p class="afx-lede">%(intro)s</p><p class="afx-lede afb-now">%(now)s</p></div></div>
+    return """<section class="afx-sec" id="status" aria-labelledby="afx-status-h"><div class="pa-wrap">
+  <h2 class="pa-sr" id="afx-status-h">Where Art for Hire stands</h2>
   <div class="afx-offers">
     <article class="afx-offer afx-offer--main">
       <h3>Available now</h3><p class="afx-for">Open to businesses and artists today.</p>
       <dl><dt>Meet the artists</dt><dd>Browse the PlotArt artists who have said they would welcome conversations about hiring out their work.</dd>
-      <dt>Register interest</dt><dd>Email PlotArt about your space: location, wall sizes, number of works, budget and dates. We’ll come back with a first selection, or a few questions.</dd>
+      <dt>Register interest</dt><dd>Tell us about your space in the project form: location, wall sizes, number of works, budget and dates. We’ll come back with a first selection, or a few questions.</dd>
       <dt>See sizes and prices</dt><dd>Every available work is in <a href="../artworks/">All Artworks</a>, with the artist’s own measurements and asking price.</dd>%(guide)s</dl>
-      <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Register interest in hire</a></p>
+      <p class="afx-acts"><a class="afx-btn" href="#enquire" data-afb-enquire data-interest="rental" data-pa-track="hire_request_selection">Register interest in hire</a></p>
     </article>
     <article class="afx-offer">
       <h3>Proposed</h3><p class="afx-for">Not yet in place.</p>
@@ -374,7 +433,7 @@ def build(root, catalogue, api, form=False, update=False):
     out = os.path.join(root, "plotart", "art-for-hire")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-    for f in ("art-for-hire.css", "hire-live.js"):
+    for f in ("art-for-hire.css", "hire-live.js", "business-enquiry.js"):
         shutil.copyfile(os.path.join(PUBLIC_HIRE, f), os.path.join(out, f))
     return len(cards)
 

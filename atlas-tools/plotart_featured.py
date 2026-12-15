@@ -390,8 +390,11 @@ def choices_in(doc):
     absent). Other PlotArt pages that show an artist's artwork (Living Gallery, Art for Hire, the opportunity lists) use
     the same choice, so each artist's image is curated once (founder requirement, 26 Nov 2026)."""
     a = arrangement_in(doc)
-    out = {x["artist"]: x["work"] for x in a["rest"] if x["work"]}
-    out.update({x["artist"]: x["work"] for x in a["opening"]})
+    # Ordered (Art for Business, 15 Dec 2026): the opening row first, in its order, then the rest in Curate order. The
+    # mapping is unchanged (an opening work still wins); the order lets the Art for Business page show the founder's
+    # curation in the same sequence.
+    out = {x["artist"]: x["work"] for x in a["opening"]}
+    out.update({x["artist"]: x["work"] for x in a["rest"] if x["work"] and x["artist"] not in out})
     return out
 
 

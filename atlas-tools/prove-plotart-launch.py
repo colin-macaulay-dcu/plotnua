@@ -235,7 +235,7 @@ if BUSINESS_ON:
     ALLOWED.add(BUSINESS.PDF)
 HIRE_FORM = launch.get("art_for_hire_enquiry_form") is True
 HIRE_PAGE = "art-for-hire/index.html"
-HIRE_FILES = {HIRE_PAGE, "art-for-hire/art-for-hire.css", "art-for-hire/hire-live.js"}
+HIRE_FILES = {HIRE_PAGE, "art-for-hire/art-for-hire.css", "art-for-hire/hire-live.js", "art-for-hire/business-enquiry.js"}   # business-enquiry.js: Art for Business form (15 Dec 2026)
 if HIRE_ON:
     ALLOWED |= HIRE_FILES
 HIRE_BEGIN, HIRE_END = b"<!-- pa-hire-catalogue:begin -->", b"<!-- pa-hire-catalogue:end -->"
@@ -1120,20 +1120,39 @@ if HIRE_ON:
     need(('<meta name="robots" content="index, follow">' in _hp and 'href="https://plotnua.ie/plotart/art-for-hire/"' in _hp) if BUSINESS_ON else ('<meta name="robots" content="noindex, follow">' in _hp and 'rel="canonical"' not in _hp), "L17 the Art for Hire indexing must match the business information switch")
     need(_hp.count(HIRE_BEGIN.decode()) == 1 and _hp.count(HIRE_END.decode()) == 1, "L17 the Art for Hire page needs exactly one catalogue region")
     need("Original art," in _hv and "on hire." in _hv, "L17 the approved headline is missing")
-    # Art for Business (15 Dec 2026): the page opens with the business headline and the three routes; hire keeps its section.
-    need(re.search(r'<h1 id="afb-h">Original Irish art for your business</h1>', _hp) is not None and 'id="art-for-hire"' in _hp
-         and 'href="../artworks/"' in _hp and 'href="../commissions/"' in _hp and 'href="#art-for-hire"' in _hp + ('href="#afh3-works"' if HIRE_FORM else ""),
-         "L17 the Art for Business headline, its three routes or the Art for Hire section anchor is missing")
-    # VAT and invoices (15 Dec 2026): the hero link, the section straight after the routes, the request route and Revenue's
-    # pages; general information only (no rates, savings or tax-relief claims, and the € and % rule above still applies).
-    _vat = _hp[_hp.find('<section class="afb-vat"'):_hp.find("</section>", _hp.find('<section class="afb-vat"')) + 10] if 'class="afb-vat"' in _hp else ""
-    need('href="#vat" data-pa-track="business_vat_link">VAT and invoices</a>' in _hp and 'id="vat"' in _vat
-         and _hp.find('class="afb-routes"') < _hp.find('id="vat"') < _hp.find('id="art-for-hire"')
-         and "mailto:hello@plotnua.ie?subject=Art%20for%20Business%3A%20VAT%20breakdown%20request" in _vat
-         and "https://www.revenue.ie/en/vat/reclaiming-vat/who-can-reclaim-vat.aspx" in _vat
-         and "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/W/works-of-art-works-of-art-.aspx" in _vat
-         and not re.search(r"(?i)13\.5|23 ?per|corporation tax|capital allowance|tax relief|tax[- ]deductible|save on vat", visible_text(_vat)),
-         "L17 the VAT and invoices section, its hero link, request route or Revenue links are missing, or it makes a rate or tax claim")
+    # Art for Business redesign (founder brief, 15 Dec 2026): the business headline and artwork first (the generated artwork
+    # region, the same one the content pipeline writes), then #vat (what buying or hiring art could mean), #routes, the
+    # project form #enquire, and #art-for-hire with #pricing and #status inside it, in that order.
+    _o = [_hp.find(x) for x in ('<h1 id="afb-h">Original Irish art for your business</h1>', 'id="vat"', 'id="routes"', 'id="enquire"', 'id="art-for-hire"', 'id="pricing"' if BUSINESS_ON else 'id="art-for-hire"')]
+    need(min(_o) >= 0 and _o == sorted(_o) and _hp.count(OPP.BIZ_BEGIN) == 1 and _hp.count(OPP.BIZ_END) == 1
+         and _hp.find(OPP.BIZ_BEGIN) < _o[0] < _hp.find(OPP.BIZ_END) < _o[1]
+         and all(('data-interest="%s"' % k) in _hp for k in ("purchase", "project", "rental")) and 'href="../artworks/"' in _hp,
+         "L17 the Art for Business page is missing its headline, artwork region, #vat, #routes, #enquire or #art-for-hire, or they are out of order")
+    _bz = _hp[_hp.find(OPP.BIZ_BEGIN):_hp.find(OPP.BIZ_END)]
+    _figs = re.findall(r'<figure class="afb-(?:hart|work) .*?</figure>', _bz, re.S)
+    need(len(_figs) >= 4 and all('class="afb-cap-artist"' in f and 'class="afb-cap-title"' in f for f in _figs),
+         "L17 the Art for Business artwork needs at least four works, each crediting its artist and title")
+    # The project form: exactly one, posting (by script, no action) to the approved relay's business-enquiry route with the
+    # published privacy notice version; name, work email and brief; no other fields than those the route accepts.
+    _forms = re.findall(r"<form\b[^>]*>", _hp)
+    _relay = (json.load(open(os.path.join(ROOT, "atlas-tools", "release", "plotart-gallery-config.json"), encoding="utf-8")).get("enquiry_endpoint") or "")[:-len("/v1/enquiry")]
+    _fm = re.search(r'<form class="afb-form" id="afb-form" data-endpoint="([^"]+)" data-notice="([^"]+)" novalidate>(.*?)</form>', _hp, re.S)
+    need(len(_forms) == 1 and _fm is not None and _fm.group(1) == _relay + "/v1/business-enquiry" and _fm.group(2) == "PA-ENQ-BUSINESS-2026-12"
+         and sorted(set(re.findall(r'\bname="([a-z_]+)"', _fm.group(3)))) == ["email", "fax_number", "interest", "message", "name"]
+         and 'href="/privacy.html#plotart-business"' in _fm.group(3),
+         "L17 the Art for Business page must carry exactly one project form, posting to the approved business-enquiry route")
+    need(not re.search(r"mailto:[^\"]*\?subject", _hp), "L17 the Art for Business page still sends visitors to an email app for an enquiry")
+    # What buying or hiring art could mean (#vat): general information only. No rates, savings, guarantees or blanket eligibility;
+    # Section 284 always with its case-specific and not-confirmed qualifiers. Wording awaits professional confirmation (PR).
+    _tx = _hp[_hp.find('id="vat"'):_hp.find("</section>", _hp.find('id="vat"'))]
+    _tv = re.sub(r"\s+", " ", visible_text(_tx))
+    need("What buying or hiring art could mean for your business" in _tv and "Reclaiming VAT" in _tv and "Hiring as a business expense" in _tv
+         and "Buying art for hospitality" in _tv and "wholly and exclusively" in _tv and "case-specific" in _tv and "has not been confirmed" in _tv
+         and "Tell us what you’re considering and we can outline the costs and invoices for your accountant to review." in _tv
+         and "https://www.revenue.ie/en/vat/reclaiming-vat/who-can-reclaim-vat.aspx" in _tx
+         and "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/W/works-of-art-works-of-art-.aspx" in _tx
+         and not re.search(r"(?i)\d+(?:\.\d+)? ?(?:%|per ?cent)|12\.5|13\.5|eight years|guarantee|you will save|will qualify|tax[- ]free|tax[- ]deductible|write[- ]off", _tv),
+         "L17 the business tax section is incomplete, or makes a rate, saving, guarantee or eligibility claim")
     # The approved Art for Hire statements (design standard, 27 Nov 2026): PlotArt coordinates; the artist approves; the hire
     # agreement is between the business and the artist; screen use is excluded. Without business information, the headline alone.
     for _st in (("PlotArt selects the work, agrees the terms with the artist and coordinates the placement.", "PlotArt coordinates the placement with the artist.",
@@ -1176,7 +1195,7 @@ if HIRE_ON:
         except (ValueError, OSError, KeyError) as e:
             need(False, "L19 " + str(e))
     _outside_business_text = visible_text(_outside_business)
-    need("€" not in _outside_business_text and "%" not in _outside_business_text and not re.search(r"<form\b", _hp), "L17 the Art for Hire page shows an unapproved price, percentage or form")
+    need("€" not in _outside_business_text and "%" not in _outside_business_text and len(re.findall(r"<form\b", _hp)) <= 1, "L17 the Art for Hire page shows an unapproved price, percentage or form")
     need(all(m == "hello@plotnua.ie" for m in re.findall(r"mailto:([^?\"]+)", _hp)) and not re.search(r"[A-Za-z0-9._%+-]+@(?!plotnua\.ie)[A-Za-z0-9-]+\.[A-Za-z]", _hv),
          "L17 the Art for Hire page exposes an address other than hello@plotnua.ie")
     need(('data-enquiries="on"' in _hp) == HIRE_FORM and ('data-enquiries="off"' in _hp) != HIRE_FORM, "L17 the enquiry form state does not match art_for_hire_enquiry_form")
