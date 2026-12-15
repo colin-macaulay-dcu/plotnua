@@ -83,27 +83,35 @@ FOOT_ARTISTS = '<li><a href="%s" data-pa-track="footer_artist_studio">Artist Stu
 # entrances and the gallery headings only (build-plotart-galleries.py). Former addresses environment/, landscape/,
 # places-and-spaces/ and portraiture/ are generated redirect pages. atlas-tools/plotart-galleries-nav.py applies exactly this markup to hand-built and
 # already-published pages; prove-plotart-launch.py L11 and L21 check it.
+# Everyday (founder brief 15 Dec 2026): the fourth permanent gallery, at everyday/ (plotart.ie/everyday/). It is ALWAYS OPEN,
+# like Contemporary: its launch switch everyday_gallery_state may only be "open", and an empty Everyday shows its
+# growing-gallery note (plotart_featured.EMPTY_NOTES), never "In preparation".
 GALLERIES = (("contemporary", "gallery/", "Contemporary", "nav_gallery_contemporary"),
              ("spaces", "spaces/", "Spaces", "nav_gallery_spaces"),
-             ("being", "being/", "Being", "nav_gallery_being"))
+             ("being", "being/", "Being", "nav_gallery_being"),
+             ("everyday", "everyday/", "Everyday", "nav_gallery_everyday"))
 GALLERY_STATES = ("in_preparation", "open")   # Phase E (founder decision 29 Nov 2026): Spaces opens; guard L21 checks each state
+ALWAYS_OPEN = ("contemporary", "everyday")
 FOOT_GALLERIES = ('<li><a href="{R}gallery/">Contemporary</a></li><li><a href="{R}spaces/">Spaces</a></li>'
-                  '<li><a href="{R}being/">Being</a></li><li><a href="{R}mobile-gallery/">Mobile Gallery</a></li>')
+                  '<li><a href="{R}being/">Being</a></li><li><a href="{R}everyday/">Everyday</a></li><li><a href="{R}mobile-gallery/">Mobile Gallery</a></li>')
 PREP_NOTE = '<span class="pa-dd-note">In preparation</span>'
 
 
 def gallery_state(key):
-    """'open' for Contemporary; for a new gallery, its launch switch (anything but 'in_preparation' is refused here)."""
+    """'open' for Contemporary; for a new gallery, its launch switch (anything but 'in_preparation' is refused here).
+    Everyday is always open: its switch must say "open" (any other value is refused, so it can never show as waiting)."""
     if key == "contemporary":
         return "open"
     st = SEO.switches().get(key + "_gallery_state")
+    if key in ALWAYS_OPEN and st != "open":
+        raise ValueError("%s_gallery_state must be 'open': %s is always open, not %r" % (key, key, st))
     if st not in GALLERY_STATES:
         raise ValueError("%s_gallery_state must be one of %s, not %r" % (key, GALLERY_STATES, st))
     return st
 
 
 def galleries_menu(R, current, mg_href=None):
-    """The header's Galleries menu: the three galleries. current: a gallery key marks that page's link (aria-current); "vg" (an
+    """The header's Galleries menu: the galleries. current: a gallery key marks that page's link (aria-current); "vg" (an
     artist's gallery or artwork page, all of which are in Contemporary today) marks only the menu itself as the current section.
     Mobile Gallery is no longer in this menu: it is its own pill again, straight after this menu (founder decisions 25 Nov 2026;
     mobile_gallery_pill). mg_href is accepted for compatibility and ignored."""
@@ -144,7 +152,7 @@ def menu_items(nav):
 
 
 def gallery_tabs(R, current):
-    """The tabs shared by the three gallery pages (Phase A): the same three galleries, the current one marked."""
+    """The tabs shared by the gallery pages (Phase A): the same galleries, the current one marked."""
     tabs = "".join('<li><a class="pa-gtab" href="%s%s"%s data-pa-track="gallery_tab_%s">%s%s</a></li>' % (
         R, href, ' aria-current="page"' if key == current else "", key, label,
         PREP_NOTE.replace("pa-dd-note", "pa-gtab-note") if gallery_state(key) == "in_preparation" else "")
@@ -159,8 +167,8 @@ def gallery_tabs(R, current):
 # applies exactly the same markup to hand-built and already-published pages, and the launch guard (L24) refuses any PlotArt
 # page whose header or footer differs from std_header()/std_footer(). No other navigation is added: no Galleries menu,
 # no gallery tabs, no pills; Mobile Gallery (View art at home), Services, guides and the Studio are footer links.
-NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being",
-                    "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being"}
+NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being", "everyday": "everyday",
+                    "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being", "gallery:everyday": "everyday"}
 # Host Art / the Living Gallery retired as a PlotArt service (founder, 3 Dec 2026 17:26 and 17:43): no navigation item.
 NAV_COMMERCIAL = (("hire", "art-for-hire/", BUSINESS_LABEL, "nav_art_for_hire"),)   # Art for Business, 15 Dec 2026
 # Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,

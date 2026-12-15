@@ -146,10 +146,10 @@ check('C2 an existing Gallery Artist sees no R2 notice and is not refused for th
 console.log('— Studio summary');
 const UI = readFileSync(HERE + 'ui/studio.js', 'utf8');
 const ASSETS = readFileSync(HERE + 'src/assets.js', 'utf8');
-check('U1 the revised summary lines are conditional on R2; the original line remains for everyone else; the bundle carries the same code',
-  /const r2 = \(g\.required \|\| \[\]\)\.includes\('PA-GAA-2026-11-R2'\)/.test(UI) && /\$\{r2 \? `<li>Independent sales carry no PlotArt commission/.test(UI)
+check('U1 the revised summary lines are conditional on R2 (or R3, R2 with the four galleries); the original line remains for everyone else; the bundle carries the same code',
+  /const r2 = \(g\.required \|\| \[\]\)\.some\(id => id === 'PA-GAA-2026-11-R2' \|\| id === 'PA-GAA-2026-12-R3'\)/.test(UI) && /\$\{r2 \? `<li>Independent sales carry no PlotArt commission/.test(UI)
   && /Collectors pay you directly\. You report each sale and PlotArt invoices you for its commission\./.test(UI) && !/Managed checkout is optional where offered/.test(UI)
-  && ASSETS.includes('PA-GAA-2026-11-R2') && ASSETS.includes("const r2 = (g.required || []).includes('PA-GAA-2026-11-R2')"));
+  && ASSETS.includes('PA-GAA-2026-11-R2') && ASSETS.includes("const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3')"));
 } catch (e) { console.error(e); results.push(false); }
 finally { if (S) await S.mf.dispose(); }
 const pass = results.filter(Boolean).length;

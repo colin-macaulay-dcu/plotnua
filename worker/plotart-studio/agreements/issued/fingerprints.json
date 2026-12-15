@@ -25,6 +25,21 @@
       "title": "PlotArt Gallery Publication and Image Licence",
       "html_sha256": "0732b2d78e04482f3be9e50ee85153891f6c98a39b0692a25bec6cc66fa3be88",
       "pdf_sha256": "52710066590bac8d2f27ef87bd3f7f213765b6249dceca2ee7ebc85a36857833"
+    },
+    "PA-GAA-2026-12-R3": {
+      "title": "PlotArt Artist Agreement",
+      "html_sha256": "4af4c2e9fe9fd5a081a3e57d64db07e5b5aa6f3b29fd65e977f070b718bbc488",
+      "pdf_sha256": "05b425149d596327411309a751cf17a40915c31a037fdaa07b0019a7cd611bc1"
+    },
+    "PA-EVV-2026-12": {
+      "title": "PlotArt Everyday Variation",
+      "html_sha256": "f05389294446502cf773e4c7497a3fc2e114cabaa98585d9c526c4b940e04560",
+      "pdf_sha256": "114b5f7699ade92aac4e2b1d7ca3aac27a0e749e8a596816c9788b01944ec19a"
+    },
+    "PA-EVC-2026-12": {
+      "title": "PlotArt Everyday Placement Consent",
+      "html_sha256": "a918cff32f3030a3d63858977f455f379e649267a5f4e25029d3dbb836345074",
+      "pdf_sha256": "4c3c3e8db605d87cde75b50bf8a65d0188c656c7c6e53e2a536ec3c89a068dec"
     }
   }
 }

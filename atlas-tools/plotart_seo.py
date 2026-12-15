@@ -38,9 +38,10 @@ LANDING_SWITCHES = {"original-art-under-1000/index.html": ("under_1000_indexable
                     "coastal-art-ireland/index.html": ("coastal_art_indexable", "coastal_art_in_sitemap")}
 COLLECTION_PATHS += tuple(LANDING_SWITCHES)
 COLLECTION_SWITCHES.update(LANDING_SWITCHES)
-# The two newer principal galleries (SEO Phase 2, 1 Dec 2026): (indexable switch, sitemap switch). See indexable().
+# The newer principal galleries (SEO Phase 2, 1 Dec 2026; Everyday 15 Dec 2026): (indexable switch, sitemap switch). See indexable().
 GALLERY_SWITCHES = {"spaces/index.html": ("spaces_indexable", "spaces_in_sitemap"),
-                    "being/index.html": ("being_indexable", "being_in_sitemap")}
+                    "being/index.html": ("being_indexable", "being_in_sitemap"),
+                    "everyday/index.html": ("everyday_indexable", "everyday_in_sitemap")}
 EDITORIAL_PATHS = ("choose-art-for-living-room.html",)
 # Commercial Conversion Sprint 1 (founder approval 26 Nov 2026): the homepage's availability line and the living-room
 # guide's price-band recommendations are generated regions too, refreshed from published galleries at every publication

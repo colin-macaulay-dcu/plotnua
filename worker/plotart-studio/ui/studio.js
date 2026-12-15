@@ -167,7 +167,7 @@
     if (!box || !ME.galleries_available) return;
     let d; try { d = await api('GET', '/api/galleries'); } catch { return; }
     if (!box.isConnected) return;
-    const T = { contemporary: 'Contemporary', spaces: 'Spaces', being: 'Being' };
+    const T = { contemporary: 'Contemporary', spaces: 'Spaces', being: 'Being', everyday: 'Everyday' };
     const SC = { homepage_feature: 'a homepage feature', promotional_campaign: 'a promotional campaign', social_media: 'social media', editorial_feature: 'an editorial feature', video_feature: 'a video feature' };
     const shown = WORKS.filter(w => !w.archived), title = id => (WORKS.find(w => w.id === id) || {}).title || 'An artwork';
     const pl = (g, id) => d.placements.find(p => p.gallery_id === g && p.artwork_id === id);
@@ -182,12 +182,25 @@
           : ['Not in ' + T[g], btn('Suggest it', `data-pw="propose" data-g="${g}" data-w="${w.id}"`)];
         return `<li><div><p class="st-work-t" style="margin:0">${E(w.title || 'Untitled')}</p><p class="st-work-s" style="margin:2px 0 0">${txt}</p></div><div class="st-row">${acts}</div></li>`; }).join('')}</ul>`;
     }
+    const link = (label, href, solid) => `<a class="st-btn st-btn--small${solid ? ' st-btn--solid' : ''}" href="${href}">${label}</a>`;
     function gallery(m) {
       const g = m.gallery_id, open = d.status[g] === 'open';
       let line = '', acts = '';
-      if (g === 'contemporary') line = m.state === 'live' ? 'Your gallery is part of Contemporary.' : 'Not part of Contemporary at the moment. Please get in touch if you’d like to discuss it.';
+      // Everyday (founder review of PR 222): joining needs the artist's express acceptance of the identified text their
+      // agreement requires; the card links to the page that shows it in full
+      const ev = g === 'everyday' && d.everyday, r3 = ev && ev.required === 'PA-GAA-2026-12-R3';
+      if (ev && m.state === 'founder_approved' && !ev.accepted) {
+        line = 'PlotArt would like to show your work in Everyday, its gallery for animals, still life, familiar objects, boats and scenes of ordinary life. '
+          + (r3 ? 'Your Artist Agreement names Everyday: once you accept it, your gallery can appear there.' : 'Joining is your choice. Read and accept the short Everyday text for your agreement first; your agreement, terms and own gallery don’t change otherwise.');
+        acts = (r3 ? link('Read your agreement', '#/agreement', 1) : link('Read and accept', '#/everyday', 1)) + btn('Decline', `data-ga="decline" data-g="${g}"`);
+      } else if (ev && !['live', 'founder_approved', 'artist_accepted', 'proposed', 'refused'].includes(m.state) && open && !ev.accepted) {
+        line = r3 ? 'Everyday is open. Accept your Artist Agreement, which names Everyday, and you can ask to join.' : 'Everyday is open. To ask to join, first read and accept the short Everyday text for your agreement.';
+        acts = r3 ? link('Read your agreement', '#/agreement') : link('Ask to join', '#/everyday?then=request');
+      } else if (g === 'contemporary') line = m.state === 'live' ? 'Your gallery is part of Contemporary.' : 'Not part of Contemporary at the moment. Please get in touch if you’d like to discuss it.';
       else if (m.state === 'live') { line = `You’re a member of ${T[g]}.${open ? '' : ' It hasn’t opened to visitors yet.'}`; acts = btn('Leave…', `data-ga="withdraw" data-g="${g}"`); }
-      else if (m.state === 'founder_approved') { line = `PlotArt has invited you to join ${T[g]}. Joining is optional and you can leave at any time; your own gallery doesn’t change.`; acts = btn('Accept', `data-ga="accept" data-g="${g}"`, 1) + btn('Decline', `data-ga="decline" data-g="${g}"`); }
+      else if (m.state === 'founder_approved') { line = g === 'everyday'
+        ? 'PlotArt would like to show your work in Everyday, its gallery for animals, still life, familiar objects, boats and scenes of ordinary life. Joining is your choice and you can leave at any time; your agreement, your terms and your own gallery don’t change.'
+        : `PlotArt has invited you to join ${T[g]}. Joining is optional and you can leave at any time; your own gallery doesn’t change.`; acts = btn('Accept', `data-ga="accept" data-g="${g}"`, 1) + btn('Decline', `data-ga="decline" data-g="${g}"`); }
       else if (m.state === 'artist_accepted' || m.state === 'proposed') { line = 'You’ve asked to join. PlotArt will look at it.'; acts = btn('Withdraw request', `data-ga="withdraw" data-g="${g}"`); }
       else if (m.state === 'refused') line = 'PlotArt hasn’t included your work in this gallery for now. Please get in touch if your work has changed.';
       else if (open) { line = `You can ask to join ${T[g]}.`; acts = btn('Ask to join', `data-ga="request" data-g="${g}"`); }
@@ -201,7 +214,7 @@
       const items = d.galleries.map(gallery).filter(Boolean);
       if (!items.length && !reqs.length && !yes.length) { box.hidden = true; return; }
       box.hidden = false;
-      box.innerHTML = `<h3 id="yg-h">Your galleries</h3><p class="st-muted" style="margin:0">PlotArt has three galleries: Contemporary, Spaces and Being. Your own gallery page stays the same whichever you belong to.</p>
+      box.innerHTML = `<h3 id="yg-h">Your galleries</h3><p class="st-muted" style="margin:0">PlotArt has ${d.status.everyday ? 'four galleries: Contemporary, Spaces, Being and Everyday' : 'three galleries: Contemporary, Spaces and Being'}. Your own gallery page stays the same whichever you belong to.</p>
         <ul class="st-yg-list">${items.join('')}</ul>
         ${reqs.map(r => `<div class="st-yg-req"><p><b>May PlotArt use ${plural(JSON.parse(r.artwork_ids).length, 'image', 'images')} for ${SC[r.scope] || 'a feature'}?</b></p>
           <p class="st-muted">${JSON.parse(r.artwork_ids).map(id => E(title(id))).join(', ')} · ${E(r.purpose)} · ${E(r.channels)}${r.valid_until ? ' · until ' + E(r.valid_until) : ''}</p>
@@ -1001,7 +1014,7 @@
   /* ------------------------------------------------------------- Founding Artist Agreement (development 6 Nov 2026)
      One page with both documents in full, a PDF of each, an optional legal name and ONE tick for both. The page sends
      the fingerprint of the exact text it displayed; the server refuses anything that is not the current text. */
-  const DOCNAME = { 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
+  const DOCNAME = { 'PA-GAA-2026-12-R3': 'Artist Agreement', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
   const agreementTitle = g => DOCNAME[g.required?.[0]] || 'Artist agreement';
   const day = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Dublin' }) : '';
   const irish = t => t ? new Date(t).toLocaleString('en-IE', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Dublin' }) : '';
@@ -1020,6 +1033,55 @@
       <div class="st-actions"><a class="st-btn st-btn--solid" href="#/agreement">Read and accept</a></div></section>`;
   }
   async function sha256Hex(text) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2, '0')).join(''); }
+  /* ------------------------------------------------------------- Everyday acceptance (founder review of PR 222, 15 Dec 2026)
+     The exact identified text the artist's agreement requires for Everyday (Everyday Variation PA-EVV-2026-12 or Everyday
+     Placement Consent PA-EVC-2026-12), its fingerprint, and one tick. The page sends the fingerprint of the text it displayed;
+     the server refuses anything that is not the installed text and records identifier, fingerprints, statement, identity
+     and time. Nothing else in the artist's agreement changes. */
+  async function everydayView() {
+    const v = await api('GET', '/api/everyday/consent'), then = new URLSearchParams(location.hash.split('?')[1] || '').get('then');
+    const back = '<p><a href="#/" style="color:var(--stone);text-decoration:none">← Your gallery</a></p>';
+    if (!v.ready) { app.innerHTML = `${back}<h1 class="st-h1">Everyday</h1><section class="st-card"><p style="margin:0">Everyday isn’t open to new members in your Studio yet. Nothing is needed from you.</p></section>`; return; }
+    if (v.kind === 'agreement') { app.innerHTML = `${back}<h1 class="st-h1">Everyday</h1><section class="st-card"><p style="margin:0">Your Artist Agreement ${E(v.document)} already names Everyday. ${v.accepted ? `You accepted it on ${E(irish(v.accepted.accepted_at))}; nothing more is needed.` : 'Read and accept it on the Agreement page.'}</p><div class="st-actions"><a class="st-btn st-btn--small" href="#/agreement">Your agreement</a></div></section>`; return; }
+    const what = v.kind === 'variation' ? 'Everyday Variation' : 'Everyday Placement Consent';
+    const intro = v.kind === 'variation' ? 'Your Artist Agreement PA-GAA-2026-11-R2 names three PlotArt galleries. This variation adds Everyday to that list. Nothing else in your agreement changes.'
+      : 'This lets PlotArt include your existing gallery in Everyday. It is not a new agreement: your current agreement or licence, your commission arrangements and your rights stay exactly as they are.';
+    const hist = (v.history || []).map(r => `<li>${r.action === 'accepted' ? 'Accepted' : 'Withdrawn (you left Everyday)'} · ${E(r.doc_id)} · ${E(irish(r.recorded_at))}<br><span class="st-muted st-fp">Fingerprint ${E(r.doc_sha256.slice(0, 16))}…</span></li>`).join('');
+    app.innerHTML = `${back}<h1 class="st-h1">${what}</h1><p class="st-sub">${intro}</p>
+      ${v.accepted ? `<section class="st-card st-agr-ok"><h2>Accepted</h2><p style="margin:0">You accepted ${E(v.accepted.doc_id)} on ${E(irish(v.accepted.accepted_at))}.</p></section>` : ''}
+      <section class="st-card st-docwrap" aria-labelledby="ev-h"><div class="st-doc-top"><h2 id="ev-h">${what}</h2><span class="st-muted">${E(v.document)}</span></div>
+        <div class="st-doc" tabindex="0" role="region" aria-label="${what}, full text" id="ev-doc"><p class="st-muted">Loading…</p></div>
+        <p class="st-muted st-fp" id="ev-fp">Fingerprint ${E(v.html_sha256.slice(0, 16))}…</p>
+        <div class="st-actions"><a class="st-btn st-btn--small" href="/agreements/${E(v.document)}.pdf" download>Download PDF</a><a class="st-btn st-btn--small" href="/agreements/${E(v.document)}.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div></section>
+      ${v.accepted ? '' : `<section class="st-card st-accept" aria-labelledby="eva-h"><h2 id="eva-h">Accept</h2>
+        <div class="st-f"><label for="ev-legal">Legal name (optional)</label><input id="ev-legal" type="text" autocomplete="name" maxlength="120">
+          <p class="st-hint">Only if it differs from the name you work under (${E(ME.artist.display_name)}). It’s kept with your acceptance record and never published.</p></div>
+        <label class="st-check st-accept-box"><input type="checkbox" id="ev-agree" style="accent-color:var(--terra);width:22px;height:22px;margin-top:2px"> <span>${E(v.statement)}</span></label>
+        <div class="st-actions"><button class="st-btn st-btn--solid" id="ev-accept" disabled>Accept${then === 'request' ? ' and ask to join' : ''}</button></div>
+        <p class="st-muted" style="margin:10px 0 0">PlotArt Studio records the document identifier and its fingerprints, the statement you ticked, the date and time, your Studio account and your name. Your earlier agreement and acceptance records are kept exactly as they are.</p>
+        <p class="st-err" id="ev-err" role="alert"></p></section>`}
+      ${hist ? `<section class="st-card"><h3>Your Everyday record</h3><ul class="st-list">${hist}</ul></section>` : ''}`;
+    let shown = null;
+    try {
+      const r = await fetch(`/agreements/${v.document}.html`, { credentials: 'same-origin' }), t = await r.text();
+      shown = await sha256Hex(t);
+      const art = new DOMParser().parseFromString(t, 'text/html').querySelector('article');
+      art.querySelectorAll('.eyebrow, h1').forEach(n => n.remove()); art.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      $('#ev-doc').innerHTML = art.innerHTML;
+      if (shown !== v.html_sha256) { shown = null; $('#ev-fp').innerHTML = '<span class="st-err">This text doesn’t match the recorded version. Please reload the page.</span>'; }
+    } catch { $('#ev-doc').innerHTML = '<p class="st-err">The document couldn’t be loaded. Please reload the page.</p>'; }
+    const box = $('#ev-agree'), b = $('#ev-accept');
+    if (!box) return;
+    box.addEventListener('change', () => { b.disabled = !box.checked || !shown; });
+    b.addEventListener('click', async () => {
+      if (!box.checked || !shown) return;
+      b.disabled = true; $('#ev-err').textContent = '';
+      try {
+        await api('POST', '/api/everyday/consent', { accept: true, document: v.document, document_sha256: shown, statement: v.statement, legal_name: $('#ev-legal').value.trim() || null, ...(then === 'request' ? { then: 'request' } : {}) });
+        say(then === 'request' ? 'Accepted · request sent to PlotArt' : 'Accepted · recorded'); location.hash = '#/';
+      } catch (e) { $('#ev-err').textContent = e.message; b.disabled = false; }
+    });
+  }
   async function agreementView() {
     const g = await api('GET', '/api/agreement');
     const fy = g.founding_year;
@@ -1034,7 +1096,7 @@
         ${g.founding ? `<dt>Founding year</dt><dd>${fy ? `${E(day(fy.start))} to ${E(day(fy.end))}` : 'Starts on the day your gallery is first published'}</dd>` : ''}
       </dl></section>` : '';
     const gallery = g.programme === 'gallery_artist';
-    const r2 = (g.required || []).includes('PA-GAA-2026-11-R2');   // the revised summary is for artists assigned R2 only
+    const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3');   // the revised summary: artists assigned R2 or R3 (R3 = R2 with the four galleries)
     const tm = ME.terms || {};
     const pct = bp => `${(bp / 100).toLocaleString('en-IE', { maximumFractionDigits: 2 })}%`;
     // Gallery Artists (Phase 2): until the approved agreement is installed there is nothing to read or accept yet
@@ -1346,6 +1408,7 @@
       else if (h === '#/submit') submitView();
       else if (h === '#/enquiries') await enquiries();
       else if (h === '#/agreement') await agreementView();
+      else if (h === '#/everyday') await everydayView();
       else if (h === '#/hire') await hireView();
       else if (h === '#/opportunities') await opportunities();
       else dashboard();

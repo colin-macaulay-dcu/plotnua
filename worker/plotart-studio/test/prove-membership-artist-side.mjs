@@ -71,7 +71,7 @@ check('configuration: the five artists curated in Contemporary, draft and publis
     VALUES (?, 'contemporary', 'live', 'existing_contemporary', ?, ?, 'existing', ?, ?, ?)`).bind(TEST, FOUNDER, at, T0, T0, at).run();
   await ins('spaces', null); await ins('being', 'MOVE-FROM-contemporary'); }
 check('the test account mirrors production: Contemporary live, Spaces invited, Being invited as a move from Contemporary',
-  await states(TEST) === 'contemporary:live spaces:founder_approved being:founder_approved<contemporary', await states(TEST));
+  await states(TEST) === 'contemporary:live spaces:founder_approved being:founder_approved<contemporary everyday:none', await states(TEST));
 
 const keep = {}; for (const [id] of [...ARTISTS, [TEST]]) keep[id] = await outsideGalleries(id);
 const mail0 = await mail();
@@ -88,15 +88,17 @@ check('B1 the test artist sees both invitations, each with Accept and Decline', 
 let a0 = await lastAudit();
 await card.locator('[data-ga="accept"][data-g="spaces"]').click(); await pg.waitForTimeout(700); card = await page();
 check('B2 accepting Spaces in the Studio page: Spaces live AND Contemporary still live (two galleries at once)',
-  await states(TEST) === 'contemporary:live spaces:live being:founder_approved<contemporary' && /member of Spaces/.test(await txt()), await states(TEST));
+  await states(TEST) === 'contemporary:live spaces:live being:founder_approved<contemporary everyday:none' && /member of Spaces/.test(await txt()), await states(TEST));
 check('B2 audit: the artist’s own acceptance, recorded as the artist', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_accept' && x.role === 'artist' && x.actor === TEST_EMAIL), JSON.stringify(await audits(TEST, a0)));
 a0 = await lastAudit();
 await card.locator('[data-ga="decline"][data-g="being"]').click(); await pg.waitForTimeout(700); card = await page();
 check('B3 declining the pending move to Being: Being declined, Contemporary kept (the move never completes)',
-  await states(TEST) === 'contemporary:live spaces:live being:declined', await states(TEST));
+  await states(TEST) === 'contemporary:live spaces:live being:declined everyday:none', await states(TEST));
 check('B3 audit: decline recorded; no move completed', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_decline')
   && !(await audits(TEST, a0)).some(x => x.action === 'gallery_move_completed'), JSON.stringify(await audits(TEST, a0)));
-check('B4 while Being is in preparation the page offers no "Ask to join" (as in production)', await card.locator('[data-ga="request"]').count() === 0, await txt());
+check('B4 while Being is in preparation the page offers no "Ask to join" for it (as in production)', await card.locator('[data-ga="request"][data-g="being"]').count() === 0, await txt());
+check('B4b without migration 0042 the artist is not offered Everyday: no "Ask to join", no Everyday acceptance link (Everyday needs the identified acceptance records first)',
+  await card.locator('[data-ga="request"][data-g="everyday"]').count() === 0 && await card.locator('a[href^="#/everyday"]').count() === 0, await txt());
 // Being opens (configuration step of this local copy only; production Being stays in preparation)
 const opened = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING', below_target: true });
 card = await page();
@@ -112,7 +114,7 @@ const fp = await fctx.newPage(); fp.on('dialog', x => x.accept());
 await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(600);
 await fp.locator(`[data-gt="${TEST}"] [data-gtg="being"]`).click(); await fp.waitForTimeout(900);
 const chips = await fp.locator(`[data-gt="${TEST}"] .st-gt-b.is-on`).count(), tmsg = await fp.locator(`[data-gtmsg="${TEST}"]`).innerText();
-check('B7 founder answers the artist’s request with one toggle in the artist’s row: three galleries at once, with feedback', await states(TEST) === 'contemporary:live spaces:live being:live'
+check('B7 founder answers the artist’s request with one toggle in the artist’s row: three galleries at once, with feedback', await states(TEST) === 'contemporary:live spaces:live being:live everyday:none'
   && chips === 3 && /Placed in Being/.test(tmsg), await states(TEST) + ' | ' + chips + ' | ' + tmsg);
 check('B7 audit: the request (artist) and the founder’s placement answering it', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_request' && x.role === 'artist')
   && (await audits(TEST, a0)).some(x => x.role === 'founder' && /approve|live|placed/.test(x.action)), JSON.stringify(await audits(TEST, a0)));
@@ -124,7 +126,7 @@ a0 = await lastAudit();
 r = await move('athree', 'contemporary', 'spaces');
 let c = await curated('contemporary', 'athree');
 check('M1 founder moves a published, curated artist Contemporary → Spaces: immediate, no artist step',
-  r.s === 200 && await states('athree') === 'contemporary:withdrawn spaces:live being:none', r.t.slice(0, 200));
+  r.s === 200 && await states('athree') === 'contemporary:withdrawn spaces:live being:none everyday:none', r.t.slice(0, 200));
 check('M2 Curate cleanup: gone from the Contemporary arrangement, draft AND published', !c.draft && !c.published, JSON.stringify(c));
 check('M2 visibility: no longer a public Contemporary member; a Spaces member', !(await members('contemporary')).includes('three-synthetic') && (await members('spaces')).includes('three-synthetic'));
 check('M2 the other four keep their Contemporary places', (await Promise.all(['aone', 'atwo', 'afour', 'afive'].map(id => curated('contemporary', id)))).every(x => x.draft && x.published));
@@ -137,7 +139,7 @@ await fp.locator('[data-gt="afive"] [data-gtg="being"]').click(); await fp.waitF
 await fp.locator('[data-gt="afive"] [data-gtg="contemporary"]').click(); await fp.waitForTimeout(800);
 c = await curated('contemporary', 'afive');
 check('M3b no pop-up and no reload: the page stays where it was', await fp.evaluate(() => window.scrollY) === y0, `${y0} → ${await fp.evaluate(() => window.scrollY)}`);
-check('M3 two toggles in Five’s row move them Contemporary → Being at once, with Curate cleanup', await states('afive') === 'contemporary:withdrawn spaces:none being:live' && !c.draft && !c.published, await states('afive'));
+check('M3 two toggles in Five’s row move them Contemporary → Being at once, with Curate cleanup', await states('afive') === 'contemporary:withdrawn spaces:none being:live everyday:none' && !c.draft && !c.published, await states('afive'));
 // bulk placement from the Artists screen (browser)
 await fp.goto(url + '/admin', { waitUntil: 'networkidle' }); await fp.waitForTimeout(500);
 await fp.fill('#ar-q', 'five'); await fp.waitForTimeout(200);
@@ -154,10 +156,10 @@ await fp.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await f
 { const bb = await fp.locator('#gm-bulk').boundingBox(), vh = fp.viewportSize().height;
   check('U3 with artists selected, the bulk bar shows the count and stays on screen wherever the list is scrolled', !!bb && bb.y >= 0 && bb.y + bb.height <= vh && /2 selected/.test(await fp.locator('#gm-bulk-n').innerText()), JSON.stringify(bb)); }
 await fp.selectOption('#gm-bulk-g', 'spaces'); await fp.locator('[data-gmbulk="place"]').click(); await fp.waitForTimeout(800);
-check('M4 bulk: two artists placed in Spaces from the Artists screen, each keeping Contemporary', await states('atwo') === 'contemporary:live spaces:live being:none'
-  && await states('afour') === 'contemporary:live spaces:live being:none' && /2 placed in Spaces/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
+check('M4 bulk: two artists placed in Spaces from the Artists screen, each keeping Contemporary', await states('atwo') === 'contemporary:live spaces:live being:none everyday:none'
+  && await states('afour') === 'contemporary:live spaces:live being:none everyday:none' && /2 placed in Spaces/.test(await fp.locator('#gm-bulk-out').innerText()), await fp.locator('#gm-bulk-out').innerText());
 await fp.locator('[data-gmclear]').click(); await fp.waitForTimeout(200); await fp.locator('input[data-gmpick="aone"]').check(); await fp.selectOption('#gm-bulk-g', 'contemporary'); await fp.locator('[data-gmbulk="remove"]').click(); await fp.waitForTimeout(800);
-check('M5 bulk removal works for the Founding position 01 holder too, with no pop-up; position 01 stays theirs', await states('aone') === 'contemporary:withdrawn spaces:none being:none'
+check('M5 bulk removal works for the Founding position 01 holder too, with no pop-up; position 01 stays theirs', await states('aone') === 'contemporary:withdrawn spaces:none being:none everyday:none'
   && /1 removed from Contemporary/.test(await fp.locator('#gm-bulk-out').innerText()) && (await db.prepare("SELECT artist_id FROM gallery_positions WHERE position = 1").first()).artist_id === 'aone', await fp.locator('#gm-bulk-out').innerText());
 
 /* ---- G · the Galleries screen: direct placement, no invitation wording ---- */

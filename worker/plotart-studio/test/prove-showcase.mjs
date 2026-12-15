@@ -75,7 +75,7 @@ const view = async () => (await call('GET', '/api/admin/showcase', FOUNDER)).j;
 let v = await view();
 const gc = () => v.galleries.find(x => x.gallery_id === 'contemporary');
 check('S1 every gallery has its own showcase; eligible works are the published, available works of live members, never a test account',
-  v.installed && v.galleries.map(x => x.gallery_id).join() === 'contemporary,spaces,being' && gc().artists.map(a => a.display_name).join() === 'Ann Test,Ben Test,Cai Test'
+  v.installed && v.galleries.map(x => x.gallery_id).join() === 'contemporary,spaces,being,everyday' && gc().artists.map(a => a.display_name).join() === 'Ann Test,Ben Test,Cai Test'
   && !JSON.stringify(gc().artists).includes(TEST) && v.galleries.find(x => x.gallery_id === 'spaces').artists.length === 0);
 const p0 = await pipe();
 let r = await call('PUT', '/api/admin/showcase/contemporary', FOUNDER, { items: [{ position: 1, artist_id: 'acai', artwork_id: 'wacai1' }, { position: 2, artist_id: 'aann', artwork_id: 'waann2' }, { position: 3, artist_id: 'aben', artwork_id: 'waben1' }] });

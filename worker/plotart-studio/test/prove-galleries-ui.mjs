@@ -57,8 +57,8 @@ const F = await page(FOUNDER);
 let r = await F.pg.goto(url + '/admin/galleries'); await settle(F.pg);
 check('G1 the Review Desk has a Galleries tab and it opens the Galleries screen (current tab marked)', r.status() === 200 && await F.pg.locator('.st-tabs a[data-t="gals"][aria-current="page"]').count() === 1
   && (await F.pg.textContent('h1')).trim() === 'Galleries', await F.pg.textContent('#app'));
-check('G2 the three galleries are shown with their status: Spaces and Being in preparation, Contemporary open',
-  (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()))).join('|') === 'Contemporary Open|Spaces In preparation|Being In preparation', (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText))).join('|'));
+check('G2 the four galleries are shown with their status: Spaces and Being in preparation, Contemporary and Everyday open',
+  (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText.replace(/\s+/g, ' ').trim()))).join('|') === 'Contemporary Open|Spaces In preparation|Being In preparation|Everyday Open', (await F.pg.locator('.st-gm-tabs button').evaluateAll(bs => bs.map(x => x.innerText))).join('|'));
 // founder, 1 Dec 2026: the advisory targets were removed; the panel shows actual counts only
 check('G3 Spaces starts empty: no members, no works placed (actual counts: 0 members, 0 published works; no targets shown)', /0\s*members/.test(await F.pg.textContent('.st-gm-status')) && /0\s*published works/.test(await F.pg.textContent('.st-gm-status'))
   && !/target/i.test(await F.pg.textContent('.st-gm-status')) && /No members yet/.test(await F.pg.textContent('#app')));

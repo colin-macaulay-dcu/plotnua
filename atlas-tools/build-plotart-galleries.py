@@ -11,6 +11,9 @@
                                    heading block, then the two generated regions the publisher fills from the founder's Curate
                                    arrangement (opening row and the gallery), kept exactly as last published
   plotart/being/index.html         the same
+  plotart/everyday/index.html      Everyday (founder brief 15 Dec 2026): ALWAYS the open gallery page (never a holding page);
+                                   while it has no artist to show, its gallery region carries the growing-gallery note
+                                   (plotart_featured.EMPTY_NOTES) with one link for artists to apply
   plotart/environment/index.html, plotart/landscape/index.html, plotart/places-and-spaces/index.html,
   plotart/portraiture/index.html   redirect pages for the former names (Environment, Landscape Art, Places & Spaces →
                                    Spaces; Portraiture → Being), each pointing straight at the final address (no chains)
@@ -75,6 +78,19 @@ GALLERY = {
               "artists": "PlotArt welcomes expressions of interest from artists whose work explores what it means to exist: portraiture, "
                          "figurative art, identity, relationships, emotion and interpretations of life, in any medium, photography included.",
               "icon": '<svg viewBox="0 0 100 124" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1" y="1" width="98" height="122" rx="2"/><ellipse cx="50" cy="50" rx="17" ry="21"/><path d="M18 123 C20 96 34 84 50 84 S80 96 82 123"/></svg>'},
+    # Everyday (founder brief 15 Dec 2026): animals, still life, familiar objects, boats and scenes of ordinary life. Always
+    # open. Curatorial boundaries (founder): a landscape or coastal scene that merely contains a boat stays in Spaces; human
+    # portraiture and identity-led figurative work stay in Being; non-representational or experimental work stays in
+    # Contemporary. Placement is the founder's decision in PlotArt Studio, never inferred from titles or keywords.
+    "everyday": {"title": "Everyday", "text": "Animals, objects and the character of ordinary life.",
+                 "tagline": "Original Irish art celebrating animals, objects and the character of ordinary life.",
+                 "search_title": "Everyday | Animal, Still Life & Boat Art | PlotArt",
+                 "search_description": "Original Irish art of animals, still life, flowers, domestic objects, boats and recognisable scenes of daily life, at PlotArt.",
+                 "intro": "Everyday is PlotArt’s gallery for original art of animals and wildlife, still life and flowers, domestic objects, "
+                          "boats and working harbours, and recognisable scenes of daily life.",
+                 "desc": "Everyday at PlotArt: original Irish art celebrating animals, objects and the character of ordinary life.",
+                 "artists": "PlotArt is inviting artists whose work explores animals, still life, boats and familiar subjects.",
+                 "always_open": True},
 }
 # The one compact navigation link approved beneath each gallery tagline. These are links, not curatorial introductions;
 # the launch guard independently pins the exact destinations and labels so content publishing cannot add arbitrary copy.
@@ -82,6 +98,7 @@ COLLECTION_LINKS = {
     "contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
     "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
     "being": ("../figurative-art-ireland/", "Browse figurative art"),
+    "everyday": None,   # no collection page of its own yet: its introduction carries the buyer-facing description
 }
 # Founder decision (26 Nov 2026, SEO release): the gallery headings keep the 25 Nov curatorial identity ("Contemporary.");
 # the search keyword is carried by the page title and description instead.
@@ -119,8 +136,8 @@ def title_block(key, hid):
     introduction where the gallery has one, followed by its approved collection link."""
     g = GALLERY[key]
     intro = '\n  <p class="pa-gt-intro">%s</p>' % E(g["intro"]) if g["intro"] else ""
-    href, label = COLLECTION_LINKS[key]
-    browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(href), E(label))
+    link = COLLECTION_LINKS[key]
+    browse = '\n  <p class="pa-gt-intro"><a href="%s">%s →</a></p>' % (E(link[0]), E(link[1])) if link else ""
     return ('<div class="pa-gt"><h1 class="pa-gt-h" id="%s">%s.</h1>\n  <p class="pa-gt-tag">%s</p>%s%s</div>'
             % (hid, E(PAGE_HEADING.get(key, g["title"])), E(g.get("tagline", g["text"])), intro, browse))
 
@@ -165,7 +182,8 @@ def tile(key, arts, work=None):
     if a:                 # authorised entrance artwork supplied by the founder (L21 checks provenance and consent)
         art = ('<span class="pa-gxp-art" data-pa-entrance-art="%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></span>'
                % (key, E(a["image"]), int(a["width"]), int(a["height"]), E(a["alt"])))
-    status = "In preparation" if state == "in_preparation" else ""
+    # Everyday (always open) before its first opening work: an honest line, never "In preparation" (founder brief 15 Dec 2026)
+    status = "In preparation" if state == "in_preparation" else "Now inviting artists" if g.get("always_open") else ""
     return ('    <li class="pa-gxp%s" data-pa-gallery="%s"><a href="%s" data-pa-track="home_gallery_%s">%s<span class="pa-gxp-t">'
             '<h2>%s.</h2><p>%s</p>%s</span></a></li>\n') % (" pa-gxp--art" if a else "", key, HREF[key], key, art, E(g["title"]), E(g["text"]),
                                                           '<small>%s</small>' % status if status else "")
@@ -194,8 +212,10 @@ def home_region(arts=None, avail=None, root=None):
     avail = (C.BEGIN + "\n" + C.END) if avail is None else avail
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     works = {k: (opening_work(root, k) if S.gallery_state(k) == "open" else None) for k, *_ in S.GALLERIES}
-    open_count = sum(bool(work) for work in works.values())
-    panel_class = " is-equal" if open_count == len(works) else (" has-two-open" if open_count == 2 else "")
+    open_count, n = sum(bool(work) for work in works.values()), len(works)
+    # Panels with an opening work share one row; the others (a gallery in preparation, or Everyday before its first artist)
+    # are compact text panels beneath. Four galleries (Everyday, 15 Dec 2026): all four with a work make a 2 x 2 grid.
+    panel_class = (" is-equal" if open_count == n else " has-two-open" if open_count == 2 else " has-three-open" if open_count == 3 else "") + (" n-%d" % n if n > 3 else "")
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
             '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>\n'
@@ -218,6 +238,13 @@ def open_page(key, root):
     g = GALLERY[key]
     path = HREF[key] + "index.html"
     feat, vg = FEAT.FEAT_BEGIN + FEAT.FEAT_END, GP.VG_BEGIN + "\n  <!-- pa-held: -->\n  " + GP.VG_END
+    if g.get("always_open"):
+        # Everyday's first page: verified empty (no members yet), with its growing-gallery note. The publisher fills it from
+        # the founder's arrangement and verified members in PlotArt Studio from then on, exactly as Spaces and Being.
+        # The published artists are recorded as verified non-members, exactly as the publisher records them, so an empty
+        # Everyday page is already what every publication writes (no change, and no task, until its first member).
+        pub = sorted(p["artist"]["slug"] for p in SEO.public_packages(root) if p.get("publication", {}).get("state") == "approved")
+        vg = FEAT.collection({"opening": [], "rest": [], "held": [], "members": [], "outside": pub}, [], empty=key)
     fp = os.path.join(root, "plotart", path)
     if os.path.exists(fp):
         cur = open(fp, encoding="utf-8").read()
@@ -306,7 +333,7 @@ def plan(root, entrances_path=None):
     vg = open(os.path.join(pa, "gallery", "index.html"), encoding="utf-8").read()
     vg = replace_region(vg, TABS_BEGIN, TABS_END, tabs_region("contemporary"), "gallery/index.html")
     out["gallery/index.html"] = replace_region(vg, HERO_BEGIN, HERO_END, hero_region(), "gallery/index.html")
-    for key in ("spaces", "being"):
+    for key in ("spaces", "being", "everyday"):
         path, doc = open_page(key, root) if S.gallery_state(key) == "open" else holding_page(key)
         out[path] = doc
     for rel in LEGACY:

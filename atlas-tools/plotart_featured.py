@@ -51,6 +51,15 @@ MEMBERS = re.compile(r"<!-- pa-members:([a-z0-9,-]*) -->")
 OUTSIDE = re.compile(r"<!-- pa-outside:([a-z0-9,-]*) -->")
 # the founder's DELIBERATE display-only choices (1 Dec 2026, 22:37): "address:work" pairs, written only when there are any
 CHOSEN_DISPLAY = re.compile(r"<!-- pa-display:([a-z0-9,:-]*) -->")     # published artists verified as NOT members at the same time
+# A gallery that is always open and may have no artists yet (Everyday, founder brief 15 Dec 2026) carries
+# <!-- pa-empty:KEY --> in its collection region. While the gallery has no artist to show, the region renders that gallery's
+# growing-gallery note (EMPTY_NOTES) in place of the cards; the first published member replaces it on the next publication,
+# and leaving the region empty again brings it back. Never placeholder artwork, never invented artists, never "in preparation".
+EMPTY = re.compile(r"<!-- pa-empty:([a-z]+) -->")
+EMPTY_NOTES = {
+    "everyday": ("Everyday is growing.",
+                 "PlotArt is currently inviting artists whose work explores animals, still life, boats and familiar subjects."),
+}
 PAGE = "gallery/index.html"           # under plotart/
 BASE = "../"                         # from plotart/gallery/ to plotart/
 OPEN_MAX = 3
@@ -313,13 +322,31 @@ def opening(arr, packages, base=BASE):
     return '<section class="pa-op" aria-label="Selected artists" data-pa-county-auto-hide><div class="pa-wrap">%s\n</div></section>' % row
 
 
-def collection(arr, packages, base=BASE):
+def empty_note(key, base=BASE):
+    """The growing-gallery note of an always-open gallery with no artist to show yet, with one clear route for artists: the
+    application form while applications are open (guard L18 allows Join links only then), otherwise How PlotArt works with
+    artists (always available)."""
+    import plotart_seo as SEO
+    head, text = EMPTY_NOTES[key]
+    join = SEO.switches().get("gallery_application_state") == "open"
+    href, label = (base + "join.html", "Apply to show your work") if join else (base + "for-artists.html", "How PlotArt works with artists")
+    return ('\n  <div class="pa-gempty" data-pa-gallery-empty="%s"><p class="pa-gempty-h">%s</p><p class="pa-gempty-t">%s</p>'
+            '<p class="pa-gempty-a"><a class="pa-gempty-btn" href="%s" data-pa-track="%s_empty_apply">%s <span aria-hidden="true">→</span></a></p></div>'
+            % (key, E(head), E(text), href, key, E(label)))
+
+
+def collection(arr, packages, base=BASE, empty=None):
     """Everything between VG_BEGIN and VG_END: the held list, the gallery's artist cards in the founder's order, then
-    the Artists A-Z list (every published artist)."""
+    the Artists A-Z list (every published artist). empty: the key of an always-open gallery (Everyday) whose region keeps
+    its pa-empty marker and shows its growing-gallery note while there is no artist to show."""
     a = check_arrangement(arr)
     first, rest = resolve(a, packages)
     cards = "".join(_card(p, w, im, base, c) for p, w, im, c in rest)
     ol = ('\n  <ol class="pa-fa-list pa-gl n-%d" aria-label="Artists in the gallery">%s\n  </ol>' % (min(len(rest), 3), cards)) if rest else ""
+    if empty is not None and empty not in EMPTY_NOTES:
+        raise ValueError("no growing-gallery note for %r" % empty)
+    marker = "\n  <!-- pa-empty:%s -->" % empty if empty else ""
+    note = empty_note(empty, base) if empty and not first and not rest else ""
     shown = [p for p, _w, _im in first] + [p for p, _w, _im, _c in rest]
     counties = sorted({(p["artist"].get("county") or "").strip() for p in shown} - {""}, key=str.casefold)
     opts = "".join('<option value="%s">Co. %s</option>' % (E(c), E(c)) for c in counties)
@@ -331,7 +358,7 @@ def collection(arr, packages, base=BASE):
     # design standard (founder approval 29 Nov 2026): no Artists A–Z list; every artist appears once above
     nm = ("\n  <!-- pa-members:%s -->\n  <!-- pa-outside:%s -->" % (",".join(a["members"]), ",".join(a["outside"]))) if a["members"] is not None else ""
     dm = ("\n  <!-- pa-display:%s -->" % ",".join("%s:%s" % p for p in a["display"])) if a.get("display") else ""
-    return "%s\n  <!-- pa-held:%s -->%s%s%s%s\n  %s" % (P.VG_BEGIN, ",".join(a["held"]), nm, dm, county, ol, P.VG_END)
+    return "%s%s\n  <!-- pa-held:%s -->%s%s%s%s%s\n  %s" % (P.VG_BEGIN, marker, ",".join(a["held"]), nm, dm, county, ol, note, P.VG_END)
 
 
 def region(doc):
@@ -391,7 +418,10 @@ def update(doc, arr, packages):
     span = P.vg_region(doc)
     if span is None:
         raise ValueError("the gallery collection region is missing or repeated")
-    return doc[:span[0]] + collection(a, packages) + doc[span[1]:]
+    em = EMPTY.findall(doc[span[0]:span[1]])
+    if len(em) > 1:
+        raise ValueError("the gallery collection region names more than one empty-gallery note")
+    return doc[:span[0]] + collection(a, packages, empty=em[0] if em else None) + doc[span[1]:]
 
 
 def consistent(doc, packages):
