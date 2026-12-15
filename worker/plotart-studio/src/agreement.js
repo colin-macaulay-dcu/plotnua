@@ -15,7 +15,16 @@ export const GALLERY_R2 = [GAA_R2, GPIL_R2];
    licence is unchanged (PA-GPIL-2026-11-R2), and every other R2 rule (checkout note, required pair) applies to R3 too. */
 export const GAA_R3 = 'PA-GAA-2026-12-R3';
 export const GALLERY_R3 = [GAA_R3, GPIL_R2];
-export const REVISED = [GAA_R2, GAA_R3];   // the agreement versions artist_agreement_versions can fix (0030, 0042)
+export const REVISED = [GAA_R2, GAA_R3];
+/* Everyday texts for EXISTING artists (migration 0042; founder review of PR 222): an identified, fingerprinted acceptance is
+   needed before they can be live in Everyday. EVV varies R2 clause 2.1 only (R2 Gallery Artists); EVC is a narrow placement
+   consent that changes nothing else (Founding, PA-GAA-2026-11, licence-only and other earlier artists). Recorded in
+   everyday_consents; R3 artists accept R3 itself. */
+export const EVV = 'PA-EVV-2026-12', EVC = 'PA-EVC-2026-12';
+export const EVERYDAY_STATEMENT = {
+  [EVV]: `I have read and accept the Everyday Variation ${EVV} to my PlotArt Artist Agreement ${GAA_R2}.`,
+  [EVC]: `I have read and accept the Everyday Placement Consent ${EVC}. Nothing else in my agreement with PlotArt changes.`,
+};   // the agreement versions artist_agreement_versions can fix (0030, 0042)
 /* Managed checkout needs payment terms compatible with R2 (not yet issued): R2 artists cannot opt in, and are told why. */
 export const R2_CHECKOUT_NOTE = 'Managed checkout isn’t available under your Artist Agreement until compatible payment terms are issued. You can still take enquiries and sell directly.';
 const R2_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R2}, including the Gallery Publication and Image Licence ${GPIL_R2}.`;

@@ -1,7 +1,16 @@
 # PlotArt · Everyday, the fourth permanent gallery (development 15 Dec 2026)
 
-Branch `feat/plotart-everyday-gallery`. **Not merged, not deployed, no migration run.** Everything below waits for Colin's
-explicit approval of this specific change.
+Branch `feat/plotart-everyday-gallery`, PR 222. **Not merged, not deployed, no migration run.** Everything below waits for
+Colin's explicit approval of this specific change.
+
+**Revision 2 (15 Dec 2026, after Colin's review of PR 222).** The visual and public implementation was approved in
+principle; five blockers were corrected: (1) an ordinary gallery-membership acceptance is no longer enough for an existing
+artist to enter Everyday: an explicit, identified and fingerprinted acceptance record is required (see *Artist agreement*);
+(2) the migration proof `test/prove-migration-0042.mjs`, which the first handoff and the 0042 header **claimed existed but
+did not**, has now been written and passes (output below); (3) 0042 is no longer optional: every Everyday invitation and
+placement action is refused until 0041 **and** 0042 are installed; (4) R3 clause 2.1 stays the explicit four-gallery
+sentence; (5) this record and the PR description now state the acceptance model, the required migration order, the new
+tests, and which tests GitHub ran versus which were run locally.
 
 ## What Everyday is
 
@@ -50,9 +59,28 @@ image_use_consents, gallery_showcase, gallery_curation, gallery_display_choices 
 Class DESTRUCTIVE in the checker's terms: it waits for Colin's Approve in `studio-database` after both backups.
 Proven by `worker/plotart-studio/test/prove-migration-0041.mjs` (18/18).
 
-**0042_artist_agreement_r3.sql** (SHA-256 `a9c9c9b0139f6d40c946721ceaa68e9fffab08c9fc99a7bfe5c7c605c00b379c`). Installs the
-fixed R3 text record and widens the agreement version lock from R2 only to R2 or R3, rebuilt the same lossless way, with
-its three refusal-only guards recreated only after the copy. Separate from 0041 so each can be approved on its own.
+**0042_artist_agreement_r3.sql**, revision 2 (SHA-256 `8ade237630170cdfb49536945e5d090649740b1bf988b93cc35b13e3d451c71a`).
+**Required before any Everyday invitation or placement** (not optional). In one transaction it: installs the fixed R3 text
+record; widens the agreement version lock from R2 only to R2 or R3, rebuilt the same lossless way, its three refusal-only
+guards recreated only after the copy; creates `everyday_consent_documents` with the two fixed, fingerprinted texts an
+existing artist may accept (`PA-EVV-2026-12`, `PA-EVC-2026-12`), unchangeable and undeletable; creates `everyday_consents`,
+the append-only acceptance record, whose database guard refuses a row unless the document and both fingerprints are the
+installed text, the artist exists, the Variation is used only by an artist fixed on R2 and the Placement Consent only by an
+artist with no version row (Founding, PA-GAA-2026-11, licence-only, earlier), and a withdrawal follows an acceptance; no
+row can be changed, or deleted before its retention period has ended; then a closing check. It writes no consent, moves no
+artist and changes no historical record. Declared tables: artist_agreement_versions, artist_agreement_versions_new,
+gallery_agreement_documents, everyday_consent_documents, everyday_consents. Class DESTRUCTIVE (it recreates an existing
+table): it waits for Colin's Approve in `studio-database` after both backups. A second run is refused by the workflow's
+preflight (a file already applied is never dispatched again) and, failing that, by the database on its first statement,
+changing nothing. Rollback: the Time Travel restore point, and only before anyone has accepted R3 or an Everyday text.
+Proven by `worker/plotart-studio/test/prove-migration-0042.mjs` (24/24, output in the PR).
+
+### Required order
+
+1. The public website (open, empty Everyday page) may be released first, on its own; it needs nothing from the Studio.
+2. Migration **0041**, then migration **0042** (each with Colin's Approve).
+3. Only then deploy the Studio. A Studio running before either migration refuses every Everyday invitation and placement
+   (503, nothing written), offers Everyday to no artist, and leaves the other three galleries working as before.
 
 ## Artist agreement
 
@@ -61,23 +89,41 @@ Artists have accepted R2, so nothing about it changes: its files, identifier, fi
 untouched, and the version lock still refuses any change to an artist's version.
 
 **`PA-GAA-2026-12-R3`** is R2 with exactly three differences: identifier and date; clause 2.1 "PlotArt curates Irish art
-across four galleries: Contemporary, Spaces, Being and Everyday."; the acceptance statement names R3. The licence stays
-`PA-GPIL-2026-11-R2`. Files: `worker/plotart-studio/agreements/issued/PA-GAA-2026-12-R3.{html,pdf}` (PDF printed from the
-HTML, as R2's was), fingerprints added to `fingerprints.json` (no other entry changed). Once 0042 runs, **new** Gallery
-Artist invitations are fixed on R3; every existing artist keeps the agreement they accepted. The public *For artists* page
-keeps linking to R2 until R3 is active.
+across four galleries: Contemporary, Spaces, Being and Everyday." (explicit, no open-ended wording); the acceptance
+statement names R3. The licence stays `PA-GPIL-2026-11-R2`. Files: `worker/plotart-studio/agreements/issued/PA-GAA-2026-12-R3.{html,pdf}`.
 
-**Existing artists are protected in code**, not only by policy: for any artist not fixed on R3 (Founding Artist
-Agreement, PA-GAA-2026-11, R2 or licence only), the founder's "add to Everyday" (single, bulk, move or at invitation before
-R3) is recorded as an **invitation**. The artist appears in Everyday only after their own acceptance in their Studio
-(recorded with its time, as the artist, in `gallery_memberships` and the audit log), or when they ask to join themselves.
-Their agreement, commission, terms and own gallery do not change. A move into Everyday keeps them in their current gallery
-until they accept. An artist fixed on R3 is placed at once, exactly as in the other galleries.
+### Acceptance model (revision 2)
 
-If an existing artist is to be invited into Everyday: send the invitation from Studio; nothing further is needed for their
-contract. If legal advice prefers an express contractual variation instead, that would be a new, separately approved
-step (R3 offered to that artist as a newly accepted agreement), because the version lock deliberately refuses moving an
-existing artist between versions today.
+No artist enters Everyday through an ordinary gallery-membership acceptance. Each artist needs the identified text their
+agreement requires, accepted expressly in their Studio:
+
+| Artist | Text accepted for Everyday | What changes |
+|---|---|---|
+| New Gallery Artist invited after 0042 | `PA-GAA-2026-12-R3` itself, in the ordinary agreement flow | nothing beyond accepting R3 |
+| Existing R2 Gallery Artist | **Everyday Variation `PA-EVV-2026-12`** to their R2 agreement (or, separately, an express acceptance of R3 if offered later) | R2 clause 2.1's first sentence reads as the four-gallery sentence; nothing else |
+| Founding, PA-GAA-2026-11, licence-only and other earlier artists | **Everyday Placement Consent `PA-EVC-2026-12`** | permission to include their gallery in Everyday; agreement, commission, rights and own gallery unchanged |
+
+Files: `agreements/issued/PA-EVV-2026-12.{html,pdf}` (fingerprints `f05389294446…`, `114b5f7699ad…`) and
+`agreements/issued/PA-EVC-2026-12.{html,pdf}` (`a918cff32f30…`, `4c3c3e8db605…`); full fingerprints in `fingerprints.json`
+(entries added; no earlier entry changed). Exact statements ticked:
+
+- EVV: "I have read and accept the Everyday Variation PA-EVV-2026-12 to my PlotArt Artist Agreement PA-GAA-2026-11-R2."
+- EVC: "I have read and accept the Everyday Placement Consent PA-EVC-2026-12. Nothing else in my agreement with PlotArt changes."
+
+The acceptance page (Studio, *Your galleries* → *Read and accept*) shows the exact identified text in full, its identifier,
+its fingerprint, the PDF, an optional legal name and the one statement. The page fingerprints the text it displayed; the
+server refuses anything other than the installed text, fingerprint and statement. Each acceptance is stored in
+`everyday_consents` with the document identifier, HTML and PDF fingerprints, the exact statement, the artist, the Studio
+account, display and legal name, the time and the method. Leaving Everyday records a withdrawal row; returning needs a new
+acceptance. No historical agreement, acceptance or version record is overwritten or reattributed (proved: the agreement,
+acceptance, version and terms tables are byte-identical before and after an Everyday acceptance).
+
+The founder may still choose Everyday for anyone (single, bulk, move, at invitation): without the required acceptance the
+choice is a **pending invitation** and nothing is published. An Everyday membership can never become live, be approved,
+appear in the pipeline or be published without the acceptance (also enforced when the pipeline reads, so even a row
+forced into the database is never shown). A move into Everyday keeps the artist in their current gallery until they
+accept. Existing artists and artworks are not placed in Everyday by this change, and no simulated artist or artwork is
+added to production data.
 
 ## Surfaces updated
 
@@ -85,7 +131,8 @@ Studio: gallery constants, defaults and validation; status controls; invitations
 applications path (gallery chosen at invitation); Review Desk Galleries screen (fourth tab, Everyday status card, invitation
 wording); artist records (Manage galleries, Artists screen toggles, filters, bulk actions); artist Studio card; membership,
 moves, placement and exclusion; order; Artists in Focus; Curate (empty state, publication status); image-use requests;
-pipeline routes and the publication report; agreement versions and downloads (the download route now accepts `-R3`).
+pipeline routes and the publication report; agreement versions and downloads (the download route now accepts `-R3`, and
+`PA-EVV`/`PA-EVC` once installed); the artist's Everyday acceptance page and the founder's per-artist acceptance column.
 
 Website: standard header (desktop and phone menu) and footer on every page; homepage entrance and four-panel layouts
 (2 x 2 when all four are open with an opening work; three-plus-compact while Everyday has none); the Everyday page;
@@ -99,15 +146,15 @@ applies up to 1,290px (was 1,100px), with slightly tighter link spacing between 
 
 ## Release sequence (each step needs Colin's approval where the workflows already require it)
 
-1. Merge this PR.
-2. Run migration 0041 (`studio-d1-migration`, declared tables as above).
-3. Run migration 0042 if R3 is approved (it can wait; Everyday works without it, with every artist invited rather than placed).
-4. Deploy the Studio.
-5. The website release follows the existing governed pipeline.
+1. Merge this PR (the public Everyday page may then be released through the existing governed website pipeline at any
+   time: open and empty).
+2. Run migration 0041 (`studio-d1-migration`).
+3. Run migration 0042 (`studio-d1-migration`). Required, not optional.
+4. Deploy the Studio. Everyday invitations become possible only now.
 
-The order is safe either way: a Studio deployed before 0041 refuses Everyday writes cleanly (503) and leaves the other
-galleries untouched; a website released before the Studio shows Everyday open and empty; the publisher reports only the
-galleries an older Studio knows.
+If the Studio is deployed earlier by mistake it refuses every Everyday action cleanly (proved, P2 and G1). If the Studio
+is later rolled back to the previous code, that code keeps working on the migrated database, never publishes Everyday
+membership and leaves the acceptance records untouched (proved, `test/prove-everyday-rollback.mjs`).
 
 ## Relationship to Art for Businesses
 

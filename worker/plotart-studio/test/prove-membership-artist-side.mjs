@@ -97,7 +97,8 @@ check('B3 declining the pending move to Being: Being declined, Contemporary kept
 check('B3 audit: decline recorded; no move completed', (await audits(TEST, a0)).some(x => x.action === 'gallery_membership_decline')
   && !(await audits(TEST, a0)).some(x => x.action === 'gallery_move_completed'), JSON.stringify(await audits(TEST, a0)));
 check('B4 while Being is in preparation the page offers no "Ask to join" for it (as in production)', await card.locator('[data-ga="request"][data-g="being"]').count() === 0, await txt());
-check('B4b Everyday is always open, so the artist may ask to join it (their own request is their acceptance)', await card.locator('[data-ga="request"][data-g="everyday"]').count() === 1 && /four galleries: Contemporary, Spaces, Being and Everyday/.test(await txt()), await txt());
+check('B4b without migration 0042 the artist is not offered Everyday: no "Ask to join", no Everyday acceptance link (Everyday needs the identified acceptance records first)',
+  await card.locator('[data-ga="request"][data-g="everyday"]').count() === 0 && await card.locator('a[href^="#/everyday"]').count() === 0, await txt());
 // Being opens (configuration step of this local copy only; production Being stays in preparation)
 const opened = await call('POST', '/api/admin/galleries/being/status', FOUNDER, { status: 'open', confirm: 'OPEN BEING', below_target: true });
 card = await page();
