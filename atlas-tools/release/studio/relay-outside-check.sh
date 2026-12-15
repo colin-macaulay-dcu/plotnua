@@ -22,8 +22,16 @@ if [ "$MODE" = new ]; then
   chk "Borrowed Garden route present and OFF" "$(req -X POST -H 'Origin: https://plotnua.ie' -H 'Content-Type: application/json' -d '{}' "$U/v1/garden-enquiry")" 503
   # Art for Business (15 Dec 2026): the project form route, checked from plotart.ie with an outdated notice, which an open
   # route refuses (400) before it stores anything or sends any email; a closed route answers 503.
+  # A switch only differs between versions, so right after a deploy the previous version may still answer for a short while
+  # (run 49635723271: settings read "true", the edge still answered 503 ten seconds later). Wait for the new version for up to
+  # about two minutes (12 tries, 10 s apart) before failing; every try is refused before anything is stored or sent.
   if [ "${BUSINESS:-}" = open ]; then
-    chk "Art for Business enquiries OPEN (outdated notice refused, nothing stored)" "$(req -X POST -H 'Origin: https://plotart.ie' -H 'Content-Type: application/json' -d '{"notice":"outside-check"}' "$U/v1/business-enquiry")" 400 "Please reload the page"
+    for try in $(seq 1 12); do
+      code=$(req -X POST -H 'Origin: https://plotart.ie' -H 'Content-Type: application/json' -d '{"notice":"outside-check"}' "$U/v1/business-enquiry")
+      { [ "$code" = 400 ] && grep -q "Please reload the page" "$T"; } && break
+      [ "$try" -lt 12 ] && { echo "  ....  Art for Business route not yet open from outside (try $try: $code); waiting 10 s for the new version"; sleep 10; }
+    done
+    chk "Art for Business enquiries OPEN (outdated notice refused, nothing stored)" "$code" 400 "Please reload the page"
   fi
 fi
 rm -f "$T"
