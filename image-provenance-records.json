@@ -45695,223 +45695,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-600.webp",
-      "bytes": 88856,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        477,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d02e5bdf7514b8e15c151e5b48f764b2e3bf6d4add5f14faec6e751e8d64645a",
-      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-1200.webp",
-      "bytes": 396894,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        954,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "94b6b88e635c58419da2908943f365bd00cf12499826ae9af90ae59fde898e7c",
-      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-2000.webp",
-      "bytes": 1105322,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1590,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1bd5255d8b679a928eea19c4311a57ec15dbbaf5c7d3e5403733217eb6c93bb3",
-      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-600.webp",
-      "bytes": 100696,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "895feeedb156cd970e32a5dcd7f42aa5c6cd11780433133000a4c81186274ffb",
-      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-2000.webp",
-      "bytes": 604818,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4dd9b8ff109bef37c27e1b7ead4475d5f01809ed2a247ba215a5595b4eb7a785",
-      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-600.webp",
-      "bytes": 30974,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        480,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ae3a7e0a9c92d4b8cd8190d8f64e10249ea6e26a567cbb11d0f86537acfb5f5a",
-      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "angelika-bender",
-      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-2000.webp",
-      "bytes": 379254,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-av9nhqsreuk",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1600,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5747fb2797edc8029c3dc4980c040103306add1a9411bee63010f834808a8b0d",
-      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
-      "subject": "artwork",
-      "work_slug": "summes-tales-from-the-coastline"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "jonathan-dickson",
       "asset": "plotart/artists/jonathan-dickson/img/portrait-600.webp",
       "bytes": 31972,
@@ -46932,6 +46715,502 @@
       "source_sha256": "c7e7d87b3a71c365d5a4865359f3eff8489d172ec3594acb78493bc6304bb827",
       "subject": "artwork",
       "work_slug": "dallah"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-600.webp",
+      "bytes": 88856,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        477,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d02e5bdf7514b8e15c151e5b48f764b2e3bf6d4add5f14faec6e751e8d64645a",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-1200.webp",
+      "bytes": 396894,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        954,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "94b6b88e635c58419da2908943f365bd00cf12499826ae9af90ae59fde898e7c",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-1-2000.webp",
+      "bytes": 1105322,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1590,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1bd5255d8b679a928eea19c4311a57ec15dbbaf5c7d3e5403733217eb6c93bb3",
+      "source_sha256": "0e73027c631535cc3023052118ea289bf39220c9d87d2843aaefb3d66981567c",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-600.webp",
+      "bytes": 100696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "895feeedb156cd970e32a5dcd7f42aa5c6cd11780433133000a4c81186274ffb",
+      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-2-2000.webp",
+      "bytes": 604818,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4dd9b8ff109bef37c27e1b7ead4475d5f01809ed2a247ba215a5595b4eb7a785",
+      "source_sha256": "3e36fd7365234a0f39ada2de452972ab31224c60ae69243bfa72df6dbdd22032",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-600.webp",
+      "bytes": 30974,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        480,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae3a7e0a9c92d4b8cd8190d8f64e10249ea6e26a567cbb11d0f86537acfb5f5a",
+      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/summes-tales-from-the-coastline-3-2000.webp",
+      "bytes": 379254,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1600,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5747fb2797edc8029c3dc4980c040103306add1a9411bee63010f834808a8b0d",
+      "source_sha256": "679c6df9cedd6b45731c6ddda2e761e9a2b17298f4f3d4ba4047f9393dfb85ab",
+      "subject": "artwork",
+      "work_slug": "summes-tales-from-the-coastline"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-1-600.webp",
+      "bytes": 22866,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        480,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "60cb726644fa9a5f167efc68e659b5189ed085c657b6834ad33496a48c7340d6",
+      "source_sha256": "3ebb8dcf1b94ac68234257f613430839a1e11a5bb200674b0f941246885abae5",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-1-1200.webp",
+      "bytes": 75088,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        960,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7147b072ef910e21d5bd76ebb66b7d863991d2df195f653e3e42260cce9e41ad",
+      "source_sha256": "3ebb8dcf1b94ac68234257f613430839a1e11a5bb200674b0f941246885abae5",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-1-2000.webp",
+      "bytes": 192784,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1600,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "82f004836a1884340bcbecf1b90369a46fb9572071440264ccd9de6fb3879b88",
+      "source_sha256": "3ebb8dcf1b94ac68234257f613430839a1e11a5bb200674b0f941246885abae5",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-2-600.webp",
+      "bytes": 73150,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        426,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0c827110128494b702d660449d1cc10a153cae8cfa10b5845775c962c457f9eb",
+      "source_sha256": "369439921ab79c64de9b5e2492981933050da3389761d23c3a7a0ce42f483438",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-2-2000.webp",
+      "bytes": 1052214,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1421,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "10018e64992a7120080862429c5bde2d02b95cbaa540693e8633e1f728c116ba",
+      "source_sha256": "369439921ab79c64de9b5e2492981933050da3389761d23c3a7a0ce42f483438",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-3-600.webp",
+      "bytes": 75672,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        429,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "12cab973fb15d153f238019d5d412d67759f56130af65555ab446f900b81e900",
+      "source_sha256": "3d830c211448119f9ecb14ca4884ed119981b10143a7098a57df00fcdd0c43cc",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-3-2000.webp",
+      "bytes": 1018580,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1429,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0fddabd3842f7e5276eb2efb545fe14197058294daf1f47ad07ff0fcd69b92a5",
+      "source_sha256": "3d830c211448119f9ecb14ca4884ed119981b10143a7098a57df00fcdd0c43cc",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-4-600.webp",
+      "bytes": 72470,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        427,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d6300fb32dca1d8364f8000744c09d80f9498d4363285ad70e9568eb0d969f37",
+      "source_sha256": "3ede43c02426de41df8126bc8739d22d9c4f8d9ae1b30526c047b9b26f26149f",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "angelika-bender",
+      "asset": "plotart/artists/angelika-bender/img/the-depths-of-summer-4-2000.webp",
+      "bytes": 1000508,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-av9nhqsreuk",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1424,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0d390951c4d3437bd104411711fd03618b81c23e69dc7fad808714ab021e54a",
+      "source_sha256": "3ede43c02426de41df8126bc8739d22d9c4f8d9ae1b30526c047b9b26f26149f",
+      "subject": "artwork",
+      "work_slug": "the-depths-of-summer"
     }
   ],
   "legacy_undeclared": [
