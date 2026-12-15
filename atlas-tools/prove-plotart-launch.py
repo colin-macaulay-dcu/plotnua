@@ -1095,6 +1095,16 @@ if HIRE_ON:
     need(re.search(r'<h1 id="afb-h">Original Irish art for your business</h1>', _hp) is not None and 'id="art-for-hire"' in _hp
          and 'href="../artworks/"' in _hp and 'href="../commissions/"' in _hp and 'href="#art-for-hire"' in _hp + ('href="#afh3-works"' if HIRE_FORM else ""),
          "L17 the Art for Business headline, its three routes or the Art for Hire section anchor is missing")
+    # VAT and invoices (15 Dec 2026): the hero link, the section straight after the routes, the request route and Revenue's
+    # pages; general information only (no rates, savings or tax-relief claims, and the € and % rule above still applies).
+    _vat = _hp[_hp.find('<section class="afb-vat"'):_hp.find("</section>", _hp.find('<section class="afb-vat"')) + 10] if 'class="afb-vat"' in _hp else ""
+    need('href="#vat" data-pa-track="business_vat_link">VAT and invoices</a>' in _hp and 'id="vat"' in _vat
+         and _hp.find('class="afb-routes"') < _hp.find('id="vat"') < _hp.find('id="art-for-hire"')
+         and "mailto:hello@plotnua.ie?subject=Art%20for%20Business%3A%20VAT%20breakdown%20request" in _vat
+         and "https://www.revenue.ie/en/vat/reclaiming-vat/who-can-reclaim-vat.aspx" in _vat
+         and "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/W/works-of-art-works-of-art-.aspx" in _vat
+         and not re.search(r"(?i)13\.5|23 ?per|corporation tax|capital allowance|tax relief|tax[- ]deductible|save on vat", visible_text(_vat)),
+         "L17 the VAT and invoices section, its hero link, request route or Revenue links are missing, or it makes a rate or tax claim")
     # The approved Art for Hire statements (design standard, 27 Nov 2026): PlotArt coordinates; the artist approves; the hire
     # agreement is between the business and the artist; screen use is excluded. Without business information, the headline alone.
     for _st in (("PlotArt selects the work, agrees the terms with the artist and coordinates the placement.", "PlotArt coordinates the placement with the artist.",

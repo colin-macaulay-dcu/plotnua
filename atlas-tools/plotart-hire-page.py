@@ -163,6 +163,37 @@ PROJECT_BRIEF = ("mailto:hello@plotnua.ie?subject=" + quote("Art for Business: p
                  + quote("Tell us about your project.\n\n" + _BRIEF_PROMPTS + "Buy, commission or hire (if you know):\n", safe=""))
 SHORTLIST = ("mailto:hello@plotnua.ie?subject=" + quote("Art for Business: shortlist request", safe="") + "&body="
              + quote("Please send a shortlist of available works for this space.\n\n" + _BRIEF_PROMPTS, safe=""))
+# VAT and invoices (15 Dec 2026, founder brief). General information only: no rates, savings or corporation-tax claims until
+# PlotArt's invoicing and the treatment of purchase, commission and hire are professionally confirmed (internal reference:
+# the PlotArt corporate art tax research). The hire wording follows the proposed model (plotart_business_rental.TERMS): the
+# artist's share and PlotArt's fee are invoiced separately.
+VAT_BREAKDOWN = ("mailto:hello@plotnua.ie?subject=" + quote("Art for Business: VAT breakdown request", safe="") + "&body=" + quote(
+    "Please send a VAT breakdown for our project.\n\nBuy, commission or hire:\nArtwork(s), if known:\nLocation of the space:\n\n"
+    "For each charge, please confirm who will invoice us (the supplier), whether VAT applies, the VAT amount and the total payable:\n"
+    "- the artwork price, commission fee or hire charge (under the proposed hire model, the artist invoices their share)\n"
+    "- any separate PlotArt fee (invoiced separately by PlotArt)\n"
+    "- delivery or installation, where applicable\n\nTotal payable, including VAT:\n", safe=""))
+REVENUE_RECLAIM = "https://www.revenue.ie/en/vat/reclaiming-vat/who-can-reclaim-vat.aspx"
+REVENUE_WORKS_OF_ART = "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/W/works-of-art-works-of-art-.aspx"
+
+
+def vat_section():
+    """VAT and invoices for business customers: an open section straight after the three routes (#vat)."""
+    ext = lambda href, label, track: ('<li><a href="%s" target="_blank" rel="noopener" data-pa-track="%s">%s<span aria-hidden="true"> ↗</span>'
+                                      '<span class="pa-sr"> (opens in a new tab)</span></a></li>' % (href, track, label))
+    return """<section class="afb-vat" id="vat" aria-labelledby="afb-vat-h"><div class="pa-wrap">
+  <div class="afx-head"><div><p class="afb-kicker">For business customers</p><h2 class="afx-h2" id="afb-vat-h">VAT and invoices for business customers</h2></div>
+    <p class="afx-acts afb-vat-act"><a class="afx-btn" href="%(req)s" data-pa-track="business_vat_breakdown">Request a VAT breakdown</a></p></div>
+  <div class="afb-vat-grid">
+    <div class="afb-vat-q"><h3>Will I be charged VAT?</h3><p>VAT depends on who supplies the artwork or service and on whether you buy, commission or hire. When requesting a quote, ask who will invoice you, whether VAT applies to each charge and what the total will be, including any separately quoted delivery or installation.</p>
+      <p class="afb-vat-hire">Under the proposed Art for Hire model, the artist invoices their share of the hire and PlotArt invoices its fee separately.</p></div>
+    <div class="afb-vat-q"><h3>Can my business reclaim VAT?</h3><p>If VAT is charged, whether you can reclaim it depends on your business’s VAT position and how the purchase is used. VAT on costs used for exempt activities generally cannot be reclaimed. Businesses with mixed activities may be able to reclaim a proportion. Keep a valid VAT invoice and ask your accountant to confirm what applies to your project.</p></div>
+  </div>
+  <div class="afb-vat-more"><p>From Revenue</p><ul>%(r1)s%(r2)s</ul></div>
+</div></section>""" % {"req": E(VAT_BREAKDOWN), "r1": ext(REVENUE_RECLAIM, "Who can reclaim VAT", "business_vat_revenue_reclaim"),
+                        "r2": ext(REVENUE_WORKS_OF_ART, "VAT on works of art", "business_vat_revenue_works_of_art")}
+
+
 HERO_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt. Not for sale or hire through PlotArt."   # image-provenance-records.json
 
 
@@ -199,11 +230,12 @@ def body(cards, api, form, bar=""):
     <p class="afb-kicker">Art for Business</p>
     <h1 id="afb-h">Original Irish art for your business</h1>
     <p class="afb-sub">Find original work for a hotel, workplace or interiors project. Tell us about the space, your budget and your timing, and we’ll help you find work that fits.</p>
-    <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a></p>
+    <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a><a class="afx-link afb-vat-link" href="#vat" data-pa-track="business_vat_link">VAT and invoices</a></p>
   </div>
   <figure class="afb-hero-art"><img src="%(art)s" alt="%(alt)s" width="1332" height="940" fetchpriority="high"><figcaption>%(credit)s</figcaption></figure>
 </div></section>
 %(routes)s
+%(vat)s
 <div class="afb-hire" id="art-for-hire">
 %(status)s
 %(business)s
@@ -226,7 +258,7 @@ def body(cards, api, form, bar=""):
 </div></section>
 <script src="hire-live.js" data-api="%(api)s" data-enquiries="%(enq)s" defer></script>
 """ % {"art": SCENES.ART, "alt": SCENES.HERO_ALT, "credit": E(HERO_CREDIT), "region": region(cards, bar), "opportunities": OPP.BEGIN + OPP.END,
-       "works_hidden": "" if cards else " hidden", "brief": E(PROJECT_BRIEF), "sel": BUSINESS.SELECTION, "routes": routes(hire_open),
+       "works_hidden": "" if cards else " hidden", "brief": E(PROJECT_BRIEF), "sel": BUSINESS.SELECTION, "routes": routes(hire_open), "vat": vat_section(),
        "hire_label": "Enquire about hire" if hire_open else "Register interest in hire",
        "business": ("\n" + BUSINESS.REGION + "\n") if business_on else "", "terms": BUSINESS.TERMS if business_on else ARTISTS_ONLY,
        "artist_line": BUSINESS.ARTIST_LINE if business_on else "", "api": E(api), "enq": "on" if form else "off",
