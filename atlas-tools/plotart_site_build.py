@@ -286,6 +286,16 @@ def build(root, out, mode):
             else:
                 shutil.copyfile(p, dest)
             files += 1
+    from pathlib import Path
+    from plotart_mobile_catalogue import export as mobile_catalogue
+
+    mobile_feed = Path(out, "app", "catalogue.json")
+    mobile_feed.parent.mkdir(parents=True, exist_ok=True)
+    mobile_feed.write_text(
+        json.dumps(mobile_catalogue(Path(src)), ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    files += 1
     # plotart.ie's own "not found" page: PlotArt's stylesheet only, no third-party script, font or tracker
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
         f.write(NOT_FOUND)
