@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -39,9 +40,11 @@ PROVINCES = (("Connacht", ("Galway", "Leitrim", "Mayo", "Roscommon", "Sligo")),
              ("Munster", ("Clare", "Cork", "Kerry", "Limerick", "Tipperary", "Waterford")),
              ("Ulster", ("Antrim", "Armagh", "Cavan", "Derry", "Donegal", "Down", "Fermanagh", "Monaghan", "Tyrone")))
 FORBIDDEN = {"handling_note", "artist_email", "email", "replacement_value", "price_eur", "fee", "private"}
-TITLE = "Art for Hire: Original Irish Art for Businesses | PlotArt"   # SEO and analytics package, 26 Nov 2026 (section 2.4)
-DESC = ("Proposed terms for renting original Irish art for offices, hotels, restaurants and clinics. Rentals are being prepared: "
-        "register your interest.")
+# Art for Business (15 Dec 2026): the page at art-for-hire/ leads with buying, commissioning and hire for businesses. The
+# address, the #pricing and other anchors, the hire mailto subjects and every data-pa-track name stay as they were.
+TITLE = "Art for Business: Buy, Commission or Hire Original Irish Art | PlotArt"
+DESC = ("Original Irish art for hotels, workplaces and interiors projects. Buy available work, commission a piece, or register "
+        "interest in Art for Hire while rentals are prepared.")
 FINE = ("Works offered for hire are listed by their artists and checked by PlotArt. PlotArt introduces hirers to artists: it doesn't take "
         "artwork rent or deposits, arrange transport or insure work. Any PlotArt fee is separately agreed and invoiced. Photographs of artworks are supplied by the artist and credited where taken by someone else.")
 
@@ -154,28 +157,54 @@ def resolve(root, catalogue):
     return out
 
 
+# Art for Business (15 Dec 2026). One project brief to hello@plotnua.ie, prefilled with the questions we need answered.
+_BRIEF_PROMPTS = "Location of the space:\nWall dimensions (width x height, cm):\nBudget:\nTiming:\n"
+PROJECT_BRIEF = ("mailto:hello@plotnua.ie?subject=" + quote("Art for Business: project brief", safe="") + "&body="
+                 + quote("Tell us about your project.\n\n" + _BRIEF_PROMPTS + "Buy, commission or hire (if you know):\n", safe=""))
+SHORTLIST = ("mailto:hello@plotnua.ie?subject=" + quote("Art for Business: shortlist request", safe="") + "&body="
+             + quote("Please send a shortlist of available works for this space.\n\n" + _BRIEF_PROMPTS, safe=""))
+HERO_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt. Not for sale or hire through PlotArt."   # image-provenance-records.json
+
+
+def routes(hire_open):
+    """The three routes after the hero: buy, commission, hire. Hire reads "Register interest in hire" while bookings and the
+    hire catalogue are closed (no enquiry form and no listed work)."""
+    hire_act = ('<a class="afx-btn" href="#afh3-works" data-pa-track="business_hire_works">See works for hire</a>' if hire_open else
+                '<a class="afx-btn" href="#art-for-hire" data-pa-track="business_hire_interest">Register interest in hire</a>')
+    hire_said = ("Rent original work for an agreed period, from artists who have approved it for hire." if hire_open else
+                 "Rent original work for an agreed period. Art for Hire is being prepared: bookings and the hire catalogue are not open yet.")
+    return """<section class="afb-routes" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
+  <h2 class="pa-sr" id="afb-routes-h">Three ways to work with PlotArt</h2>
+  <ol class="afb-route-list">
+    <li class="afb-route"><span class="afb-n">01</span><h3>Buy original art</h3><p>Every available work, with the artist’s own measurements and asking price. Tell us about a particular space and we’ll send a shortlist.</p>
+      <p class="afx-acts"><a class="afx-btn" href="../artworks/" data-pa-track="business_buy_artworks">Browse all artworks</a><a class="afx-link" href="%(short)s" data-pa-track="business_shortlist">Request a shortlist</a></p></li>
+    <li class="afb-route"><span class="afb-n">02</span><h3>Commission a piece</h3><p>Original work made to your brief by a PlotArt artist, for a particular wall, room or building.</p>
+      <p class="afx-acts"><a class="afx-btn" href="../commissions/" data-pa-track="business_commission">Commission a piece</a></p></li>
+    <li class="afb-route"><span class="afb-n">03</span><h3>Art for Hire</h3><p>%(hire_said)s</p>
+      <p class="afx-acts">%(hire_act)s</p></li>
+  </ol>
+</div></section>""" % {"short": E(SHORTLIST), "hire_said": hire_said, "hire_act": hire_act}
+
+
 def body(cards, api, form, bar=""):
-    # PlotArt communication standard (founder approval, 27 Nov 2026; supersedes the 16 and 22 Nov layouts): the offer at a
-    # glance, two ways to hire, a numbered process and clear pricing (the bounded business region), the artists open to hire,
-    # the approved-works catalogue (hidden until works are approved), the full terms on demand, then one closing action.
-    # PlotArt coordinates every placement; the approved rates, splits and protections are unchanged.
+    # Art for Business (15 Dec 2026): the business offer first (hero, then three routes: buy, commission, hire). The Art for
+    # Hire section follows unchanged in substance (PlotArt communication standard, founder approval 27 Nov 2026): where it
+    # stands, the bounded pricing and process region, the artists open to hire, the approved-works catalogue, the full terms
+    # on demand. One closing action. PlotArt coordinates every placement; the approved rates, splits and protections are unchanged.
     business_on = SHELL.SEO.switches().get("business_rental_information") is True
-    lede = ("Rent original Irish art for your workplace, hotel or project. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
-            if business_on else "Hire original Irish art for an interior, a staged home or a project. PlotArt selects the work and coordinates it with the artist.")
-    second = '<a class="afh3-link" href="#pricing">See pricing</a>' if business_on else '<a class="afh3-link" href="#open-artists">See the artists</a>'
+    hire_open = bool(form)
     return """
-<section class="afh3-hero" aria-labelledby="afh3-h">
-  <div class="afh3-hero-art"><img src="%(art)s" alt="%(alt)s" width="1332" height="940" fetchpriority="high"></div>
-  <div class="afh3-hero-copy">
-    <h1 id="afh3-h">Original art,<br>on hire.</h1>
-    <div class="afh3-hero-row">
-      <p class="afh3-sub">%(lede)s</p>
-      <p class="afh3-cta"><a class="afh3-btn" href="%(sel)s" data-pa-track="hire_request_selection">Request a selection</a>%(second)s</p>
-    </div>
+<section class="afb-hero" aria-labelledby="afb-h"><div class="pa-wrap afb-hero-grid">
+  <div class="afb-hero-copy">
+    <p class="afb-kicker">Art for Business</p>
+    <h1 id="afb-h">Original Irish art for your business</h1>
+    <p class="afb-sub">Find original work for a hotel, workplace or interiors project. Tell us about the space, your budget and your timing, and we’ll help you find work that fits.</p>
+    <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a></p>
   </div>
-  <p class="afh3-hero-credit">%(credit)s</p>
-</section>
-<p class="afh3-hero-credit-m">%(credit)s</p>
+  <figure class="afb-hero-art"><img src="%(art)s" alt="%(alt)s" width="1332" height="940" fetchpriority="high"><figcaption>%(credit)s</figcaption></figure>
+</div></section>
+%(routes)s
+<div class="afb-hire" id="art-for-hire">
 %(status)s
 %(business)s
 %(opportunities)s
@@ -188,15 +217,17 @@ def body(cards, api, form, bar=""):
   %(region)s
 </div></section>
 %(terms)s
+</div>
 <section class="afx-sec afx-close" id="next-steps" aria-labelledby="afx-close-h"><div class="pa-wrap">
-  <h2 class="afx-h2" id="afx-close-h">Tell us about your space.</h2>
-  <p class="afx-lede">We’ll come back with a first selection, or a few questions.</p>
-  <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Request a selection</a><a class="afx-link" href="%(brief)s" data-pa-track="hire_project_brief">Send a project brief</a></p>
+  <h2 class="afx-h2" id="afx-close-h">Tell us about your project.</h2>
+  <p class="afx-lede">Send us the location, wall dimensions, budget and timing. We’ll come back with a shortlist, or a few questions.</p>
+  <p class="afx-acts"><a class="afx-btn" href="%(brief)s" data-pa-track="business_project_brief">Tell us about your project</a><a class="afx-link" href="%(sel)s" data-pa-track="hire_request_selection">%(hire_label)s</a></p>
   %(artist_line)s
 </div></section>
 <script src="hire-live.js" data-api="%(api)s" data-enquiries="%(enq)s" defer></script>
-""" % {"art": SCENES.ART, "alt": SCENES.HERO_ALT, "credit": SCENES.CREDIT, "region": region(cards, bar), "opportunities": OPP.BEGIN + OPP.END,
-       "works_hidden": "" if cards else " hidden", "lede": lede, "second": second, "sel": BUSINESS.SELECTION, "brief": BUSINESS.BRIEF,
+""" % {"art": SCENES.ART, "alt": SCENES.HERO_ALT, "credit": E(HERO_CREDIT), "region": region(cards, bar), "opportunities": OPP.BEGIN + OPP.END,
+       "works_hidden": "" if cards else " hidden", "brief": E(PROJECT_BRIEF), "sel": BUSINESS.SELECTION, "routes": routes(hire_open),
+       "hire_label": "Enquire about hire" if hire_open else "Register interest in hire",
        "business": ("\n" + BUSINESS.REGION + "\n") if business_on else "", "terms": BUSINESS.TERMS if business_on else ARTISTS_ONLY,
        "artist_line": BUSINESS.ARTIST_LINE if business_on else "", "api": E(api), "enq": "on" if form else "off",
        "status": status(bool(cards), form, business_on), "sizes": SIZES}
@@ -212,33 +243,40 @@ def body(cards, api, form, bar=""):
 #    model", "not an executed contract", "not been independently reviewed by a solicitor or insurer", and "Each work requires
 #    the artist's express approval".
 # No price or percentage appears here: the only figures stay inside the approved business region (guard L17).
+# Art for Business (15 Dec 2026): this section now opens the Art for Hire part of the page (#art-for-hire), carrying the
+# hire introduction; its actions read "Register interest in hire" while bookings are closed.
 def status(listed, form, business_on):
     works = ("Works their artists have approved for hire are shown under “Available to hire” below." if listed else
              "No work is listed for hire yet. Each artist must approve each work, and its terms, before it can be offered.")
     enquiries = ("You can enquire about a listed work on this page." if form else
                  "Hire enquiries through this page are not yet open. To register interest, email PlotArt.")
+    bookings = "" if form else "<dt>Bookings</dt><dd>Hire bookings are not open yet.</dd>"
+    intro = ("Rent original Irish art for your workplace, hotel or project. PlotArt selects the work, agrees the terms with the artist and coordinates the placement."
+             if business_on else "Hire original Irish art for an interior, a staged home or a project. PlotArt selects the work and coordinates it with the artist.")
+    now = ("Art for Hire is open for enquiries about listed works. Anything marked proposed is not yet in use." if form else
+           "Art for Hire is being prepared. Bookings and the hire catalogue are not open yet: you can register interest today. Anything marked proposed is not yet in use.")
     terms = ('<dt>The rental terms</dt><dd>The monthly rate, the six-month initial term, the artist’s and PlotArt’s shares, and the '
              'arrangements for insurance, transport and sales described below are PlotArt’s proposed model. They are not yet in use.</dd>'
              '<dt>The agreement</dt><dd>The agreement template has not yet been independently reviewed by a solicitor or an insurer. '
              'Nothing is agreed until each side signs the completed details.</dd>') if business_on else ""
-    return """<section class="afx-sec" id="status" aria-labelledby="afx-status-h"><div class="pa-wrap">
-  <div class="afx-head"><h2 class="afx-h2" id="afx-status-h">Where Art for Hire stands.</h2><p class="afx-lede">Art for Hire is being prepared. Here is what you can do today, and what is still proposed.</p></div>
+    return """<section class="afx-sec afb-hire-top" id="status" aria-labelledby="afx-status-h"><div class="pa-wrap">
+  <div class="afx-head"><div><p class="afb-kicker">Art for Hire</p><h2 class="afx-h2" id="afx-status-h">Original art, on hire.</h2></div><div><p class="afx-lede">%(intro)s</p><p class="afx-lede afb-now">%(now)s</p></div></div>
   <div class="afx-offers">
     <article class="afx-offer afx-offer--main">
       <h3>Available now</h3><p class="afx-for">Open to businesses and artists today.</p>
       <dl><dt>Meet the artists</dt><dd>Browse the PlotArt artists who have said they would welcome conversations about hiring out their work.</dd>
       <dt>Register interest</dt><dd>Email PlotArt about your space: location, wall sizes, number of works, budget and dates. We’ll come back with a first selection, or a few questions.</dd>
       <dt>See sizes and prices</dt><dd>Every available work is in <a href="../artworks/">All Artworks</a>, with the artist’s own measurements and asking price.</dd>%(guide)s</dl>
-      <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Register interest</a></p>
+      <p class="afx-acts"><a class="afx-btn" href="%(sel)s" data-pa-track="hire_request_selection">Register interest in hire</a></p>
     </article>
     <article class="afx-offer">
       <h3>Proposed</h3><p class="afx-for">Not yet in place.</p>
-      <dl>%(terms)s<dt>Works for hire</dt><dd>%(works)s</dd><dt>Enquiries</dt><dd>%(enquiries)s</dd></dl>
+      <dl>%(terms)s<dt>Works for hire</dt><dd>%(works)s</dd>%(bookings)s<dt>Enquiries</dt><dd>%(enquiries)s</dd></dl>
     </article>
   </div>
   <p class="afx-note">Nothing on this page means that an artist has agreed to rental terms. Terms would apply only to a specific work, once its artist has approved it and a written agreement is signed.</p>
 </div></section>""" % {"guide": ('<dt>For artists</dt><dd>Read the proposed artist guide and agreement template (PDF, below).</dd>' if business_on else ""),
-                        "sel": BUSINESS.SELECTION, "terms": terms, "works": works, "enquiries": enquiries}
+                        "sel": BUSINESS.SELECTION, "terms": terms, "works": works, "enquiries": enquiries, "bookings": bookings, "intro": intro, "now": now}
 
 
 # Sizes and spaces (growth package, 27 Nov 2026): no longer published (design standard, founder approval 29 Nov 2026); the

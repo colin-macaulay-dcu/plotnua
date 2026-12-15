@@ -318,9 +318,9 @@ vis = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", regions)))
 check("O4i the wording is interest, never participation or a booking", "Being listed is not a booking, and nothing is confirmed until it’s agreed." in vis
       and not re.search(r"(?i)participating artists|confirmed artists|book now|available now|partner", vis))
 hire = after["art-for-hire/index.html"]
-check("O4j Art for Hire (design standard, 27 Nov 2026): the artists' gallery follows the hero and the offer, apart from the works catalogue, which is unchanged; PlotArt confirms availability with the artist",
-      hire.index("</section>") < hire.index(OPP.BEGIN) < hire.index("<!-- pa-hire-catalogue:begin -->") and "afh3-hero" in hire[:hire.index(OPP.BEGIN)]
-      and OPP.HIRE_SAID in html.unescape(hire) and "Rental enquiries come through PlotArt: we confirm availability, price and dates with the artist for you." in html.unescape(hire) and
+check("O4j Art for Business (15 Dec 2026): the artists' gallery sits in the Art for Hire section, after the hero and the offer, apart from the works catalogue, which is unchanged; worded for closed bookings",
+      hire.index("</section>") < hire.index('id="art-for-hire"') < hire.index(OPP.BEGIN) < hire.index("<!-- pa-hire-catalogue:begin -->") and "afb-hero" in hire[:hire.index(OPP.BEGIN)]
+      and OPP.HIRE_SAID in html.unescape(hire) and "Hire bookings are not open yet: once they are, PlotArt confirms availability, price and dates with the artist." in html.unescape(hire) and
       re.search(r"<!-- pa-hire-catalogue:begin -->.*?<!-- pa-hire-catalogue:end -->", hire, re.S).group(0) == re.search(r"<!-- pa-hire-catalogue:begin -->.*?<!-- pa-hire-catalogue:end -->", before["art-for-hire/index.html"], re.S).group(0))
 
 print("— O5 the content-only boundary")

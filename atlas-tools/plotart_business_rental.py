@@ -17,9 +17,12 @@ BRIEF = "mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief"
 # Design standard (founder approval 29 Nov 2026): one pricing section carries the prominent figures (4% a month, six months,
 # one contact) with the split and the price table, directly after where Art for Hire stands; the separate figures band and
 # the repeated €2,000 example are gone. Every rate, split, term and protection is unchanged.
+# Art for Business (15 Dec 2026): labels only. The section is marked as proposed and its actions read "Register interest in
+# hire" while hire bookings and the catalogue are closed. Every figure, mailto subject and tracking name is unchanged.
 REGION = BEGIN + """
 <section class="afx-sec afx-sec--wall" id="pricing" aria-labelledby="afx-price-h"><div class="pa-wrap">
-  <h2 class="afx-h2" id="afx-price-h">Clear monthly pricing.</h2>
+  <h2 class="afx-h2" id="afx-price-h">Proposed monthly pricing.</h2>
+  <p class="afx-proposed">Proposed terms. Hire bookings are not open yet, and these terms are not yet in use.</p>
   <div class="afx-figs">
     <div class="afx-fig"><span class="afx-num">4<small>%</small></span><p>of the artwork’s price, per month.</p></div>
     <div class="afx-fig"><span class="afx-num">6<small>months</small></span><p>Initial term. Replacements if a work sells.</p></div>
@@ -41,23 +44,23 @@ REGION = BEGIN + """
 </div></section>
 
 <section class="afx-sec" aria-labelledby="afx-offers-h"><div class="pa-wrap">
-  <div class="afx-head"><h2 class="afx-h2" id="afx-offers-h">Two ways to hire.</h2><p class="afx-lede">A monthly rental for the spaces you work in, or a short hire for a single project.</p></div>
+  <div class="afx-head"><h2 class="afx-h2" id="afx-offers-h">Two proposed ways to hire.</h2><p class="afx-lede">A monthly rental for the spaces you work in, or a short hire for a single project.</p></div>
   <div class="afx-offers">
     <article class="afx-offer afx-offer--main">
       <h3>Business rental</h3><p class="afx-for">Offices, hotels, clinics and shared workspaces.</p>
       <dl><dt>Price</dt><dd>4% of the artwork’s price, per month</dd><dt>Term</dt><dd>Six months to start</dd><dt>Costs</dt><dd>Transport, installation and insurance quoted up front</dd><dt>Buying</dt><dd>Every work stays for sale</dd></dl>
-      <p class="afx-acts"><a class="afx-btn" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20request%20a%20selection" data-pa-track="hire_request_selection">Request a selection</a></p>
+      <p class="afx-acts"><a class="afx-btn" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20request%20a%20selection" data-pa-track="hire_request_selection">Register interest in hire</a></p>
     </article>
     <article class="afx-offer">
       <h3>Project hire</h3><p class="afx-for">Interiors, property staging, photography and events.</p>
       <dl><dt>Price</dt><dd>Quoted per project</dd><dt>Term</dt><dd>Days or weeks</dd><dt>Screen use</dt><dd>Film and TV can’t yet be arranged</dd></dl>
-      <p class="afx-acts"><a class="afx-link" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief" data-pa-track="hire_project_brief">Send a project brief →</a></p>
+      <p class="afx-acts"><a class="afx-link" href="mailto:hello@plotnua.ie?subject=Art%20for%20Hire%3A%20project%20brief" data-pa-track="hire_project_brief">Register interest in project hire →</a></p>
     </article>
   </div>
 </div></section>
 
 <section class="afx-sec" id="afh3-how" aria-labelledby="afx-how-h"><div class="pa-wrap">
-  <div class="afx-head"><h2 class="afx-h2" id="afx-how-h">How it works.</h2><p class="afx-lede">One conversation with PlotArt, from first brief to the work on your wall.</p></div>
+  <div class="afx-head"><h2 class="afx-h2" id="afx-how-h">How it would work.</h2><p class="afx-lede">Once bookings open: one conversation with PlotArt, from first brief to the work on your wall.</p></div>
   <ol class="afx-steps">
     <li><span class="n">01</span><h3>Tell us about the space</h3><p>Location, wall sizes, number of works, budget and dates.</p></li>
     <li><span class="n">02</span><h3>Choose from a selection</h3><p>We propose works that their artists have approved for hire, with exact monthly costs.</p></li>
@@ -68,7 +71,7 @@ REGION = BEGIN + """
 """ + END
 TERMS = TERMS_BEGIN + """
 <section class="afx-sec" id="details" aria-labelledby="afx-terms-h"><div class="pa-wrap">
-  <div class="afx-head"><h2 class="afx-h2" id="afx-terms-h">The details.</h2><p class="afx-lede">The full terms, for when you need them.</p></div>
+  <div class="afx-head"><h2 class="afx-h2" id="afx-terms-h">The details.</h2><p class="afx-lede">The full proposed terms, for when you need them.</p></div>
   <div class="afx-details">
     <details id="sale-first"><summary>If a work sells</summary><div><p>Buying is the priority: every work stays for sale while it is on rent. The standard notice is 30 calendar days. We propose a replacement for you to approve. If none is agreed within seven days of removal, that placement ends without penalty, and unused prepaid charges are refunded within 14 days. No rent is charged for an uncovered gap, and a replacement does not restart the six months.</p></div></details>
     <details id="rental-insurance"><summary>Insurance</summary><div><p>The renting business pays for artwork insurance at the agreed value, covering packing, transport, installation, display, removal and return. Ordinary business cover or a courier’s cover is not automatically enough. Cover is confirmed before any work moves. PlotArt doesn’t provide insurance, and the artist is not expected to buy placement cover.</p></div></details>

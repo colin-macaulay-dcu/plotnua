@@ -51,9 +51,12 @@ def analytics_ok(doc):
 ARTIST_FINE = ("Artworks in this gallery are offered by the artist. PlotArt introduces buyers to artists. The artist is the "
                "seller and arranges delivery. Photographs of artworks are supplied by the artist and credited where taken by someone else.")
 # Art for Hire (Stage 3B-4): the fourth gallery tab. OFF until the founder releases the Art for Hire page; with it off every
-# page this module writes is byte-identical to before. atlas-tools/plotart-hire-nav.py adds the same tab to hand-built pages.
+# page this module writes is byte-identical to before. (atlas-tools/plotart-hire-nav.py, the old pill patch, is retired.)
+# Art for Business (15 Dec 2026): the page at art-for-hire/ is now "Art for Business" (buy, commission, hire). The address,
+# incoming links, the #pricing anchors and the nav_art_for_hire tracking names are kept.
 HIRE_NAV = False
-HIRE_PILL = ("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire")
+BUSINESS_LABEL = "Art for Business"
+HIRE_PILL = ("hire", "art-for-hire/", BUSINESS_LABEL, "nav_art_for_hire")
 # Services (founder brief 19 Nov 2026): the "Art Services & Providers" page, the last PlotArt tab before PlotNua ↗, on every
 # PlotArt page. atlas-tools/plotart-services-nav.py adds the same tab to hand-built and already-published pages.
 SERVICES_PILL = ("services", "services.html", "Services", "nav_services")
@@ -159,7 +162,7 @@ def gallery_tabs(R, current):
 NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "spaces": "spaces", "being": "being",
                     "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being"}
 # Host Art / the Living Gallery retired as a PlotArt service (founder, 3 Dec 2026 17:26 and 17:43): no navigation item.
-NAV_COMMERCIAL = (("hire", "art-for-hire/", "Art for Hire", "nav_art_for_hire"),)
+NAV_COMMERCIAL = (("hire", "art-for-hire/", BUSINESS_LABEL, "nav_art_for_hire"),)   # Art for Business, 15 Dec 2026
 # Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,
 # shown only while the campaign teaser page is switched on (launch switch oafe_page).
 CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "Original Art. For Everyone.", "nav_original_art_for_everyone")
@@ -215,7 +218,7 @@ def std_footer_columns(R, T):
     buying = [L(R + "buy-original-art-ireland.html", "Buying original art"), L(R + "art-size-calculator.html", "Art size calculator"),
               L(R + "mobile-gallery/", "View art at home", "footer_view_at_home"), L(R + "large-artworks/", "Large artworks"),
               L(R + "abstract-contemporary-art-ireland.html", "Abstract and contemporary art"), L(R + "choose-art-for-living-room.html", "Art for a living room")]
-    services = ([L(R + "art-for-hire/", "Art for Hire")] if sw.get("art_for_hire_page") is True else []) + [
+    services = ([L(R + "art-for-hire/", BUSINESS_LABEL)] if sw.get("art_for_hire_page") is True else []) + [
         L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
         [L(R + "services.html", "Art services")] if sw.get("services_page") is True else [])
     artists = ([L(R + "join.html", "Artist submissions", "footer_join")] if sw.get("gallery_application_state") == "open" else []) + [

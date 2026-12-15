@@ -725,7 +725,7 @@ NAV_CURRENT = {"index.html": "Discover PlotArt", "gallery/index.html": None, "li
 DD_CURRENT = {"gallery/index.html": "contemporary", "spaces/index.html": "spaces", "being/index.html": "being"}
 NAV_CURRENT.update({p: None for p in SEO.GENERATED_PATHS + SEO.EDITORIAL_PATHS + SEO.TOOL_PATHS if p not in SEO.HOME_PATHS})   # the homepage stays 'Discover PlotArt' (Sprint 1)
 NAV_CURRENT.update({"join.html": None, "curatorial-policy.html": None})
-NAV_CURRENT[HIRE_PAGE] = "Art for Hire"
+NAV_CURRENT[HIRE_PAGE] = SHELL.BUSINESS_LABEL
 NAV_CURRENT[SERVICES_PAGE] = "Services"
 # Design standard (founder approval 29 Nov 2026): every page carries the ONE standard header (plotart_shell.std_header):
 # logo (home) · Contemporary · Spaces · Being · Art for Hire, the PlotNua link and Artist login; L24 checks every page.
@@ -743,7 +743,7 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
             need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
-        need(_labels == ["Contemporary", "Spaces", "Being"] + (["Art for Hire"] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        need(_labels == ["Contemporary", "Spaces", "Being"] + ([SHELL.BUSINESS_LABEL] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
         hv = visible_text(head.group(0)) if head else ""
         need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
              "L11 %s header offers a destination that belongs in the footer" % name)
@@ -1091,6 +1091,10 @@ if HIRE_ON:
     need(('<meta name="robots" content="index, follow">' in _hp and 'href="https://plotnua.ie/plotart/art-for-hire/"' in _hp) if BUSINESS_ON else ('<meta name="robots" content="noindex, follow">' in _hp and 'rel="canonical"' not in _hp), "L17 the Art for Hire indexing must match the business information switch")
     need(_hp.count(HIRE_BEGIN.decode()) == 1 and _hp.count(HIRE_END.decode()) == 1, "L17 the Art for Hire page needs exactly one catalogue region")
     need("Original art," in _hv and "on hire." in _hv, "L17 the approved headline is missing")
+    # Art for Business (15 Dec 2026): the page opens with the business headline and the three routes; hire keeps its section.
+    need(re.search(r'<h1 id="afb-h">Original Irish art for your business</h1>', _hp) is not None and 'id="art-for-hire"' in _hp
+         and 'href="../artworks/"' in _hp and 'href="../commissions/"' in _hp and 'href="#art-for-hire"' in _hp + ('href="#afh3-works"' if HIRE_FORM else ""),
+         "L17 the Art for Business headline, its three routes or the Art for Hire section anchor is missing")
     # The approved Art for Hire statements (design standard, 27 Nov 2026): PlotArt coordinates; the artist approves; the hire
     # agreement is between the business and the artist; screen use is excluded. Without business information, the headline alone.
     for _st in (("PlotArt selects the work, agrees the terms with the artist and coordinates the placement.", "PlotArt coordinates the placement with the artist.",

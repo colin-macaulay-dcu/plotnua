@@ -16,7 +16,7 @@ outside=B.outside(page)
 css_version=hashlib.sha256((ROOT/"plotart/art-for-hire/art-for-hire.css").read_bytes()).hexdigest()[:12]
 check("stylesheet cache key matches the current CSS",'href="art-for-hire.css?v='+css_version+'"' in page)
 check("one exact approved business section",page.count(B.BEGIN)==1 and page.count(B.END)==1)
-check("hero actions: request a selection and see pricing",'>Request a selection</a>' in page and 'href="#pricing">See pricing' in page and 'id="pricing"' in page)
+check("Art for Business: one project brief, the hire route and the pricing anchor",'>Tell us about your project</a>' in page and 'href="#art-for-hire"' in page and '>Register interest in hire</a>' in page and 'id="pricing"' in page and 'Proposed terms.' in page)
 check("closed enquiry form unchanged",'data-enquiries="off"' in page and '<form' not in page)
 check("no public artist rental inventory invented",'class="pa-hire-card"' not in page)
 check("download is the verified template",B.verify_document(ROOT,ROOT))
