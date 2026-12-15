@@ -167,10 +167,10 @@ HERO_CREDIT = "Original artwork by Colin MacAulay, founder of PlotArt. Not for s
 
 
 def routes(hire_open):
-    """The three routes after the hero: buy, commission, hire. Hire reads "Register interest in hire" while bookings and the
-    hire catalogue are closed (no enquiry form and no listed work)."""
+    """The three routes after the hero: buy, commission, hire. The hire route jumps to the hire section ("Explore Art for Hire");
+    the email action inside that section reads "Register interest in hire" while bookings and the catalogue are closed."""
     hire_act = ('<a class="afx-btn" href="#afh3-works" data-pa-track="business_hire_works">See works for hire</a>' if hire_open else
-                '<a class="afx-btn" href="#art-for-hire" data-pa-track="business_hire_interest">Register interest in hire</a>')
+                '<a class="afx-btn" href="#art-for-hire" data-pa-track="business_hire_interest">Explore Art for Hire</a>')
     hire_said = ("Rent original work for an agreed period, from artists who have approved it for hire." if hire_open else
                  "Rent original work for an agreed period. Art for Hire is being prepared: bookings and the hire catalogue are not open yet.")
     return """<section class="afb-routes" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
