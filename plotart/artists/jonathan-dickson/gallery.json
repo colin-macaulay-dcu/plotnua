@@ -92,10 +92,25 @@
    "dhash": "999b596b8d8c3839",
    "source_sha256": "9ec78329eb5303915f47c1d5baa67fe84b109ff435a1196478aa94666332ebfb",
    "stem": "which-will-you-go-for-from-4"
+  },
+  {
+   "dhash": "0e0f0f0f0f1f330f",
+   "source_sha256": "3dd76cbaf3367a553d2e237fb443e60e46daf121774be22d9f7a6bae8caf5302",
+   "stem": "dallah-1"
+  },
+  {
+   "dhash": "090e9f1f1e3e0e3f",
+   "source_sha256": "1d40768e662772806cddb4193f74f68e623f1f1587721177bbbebe9f9d18a08c",
+   "stem": "dallah-2"
+  },
+  {
+   "dhash": "2e1e3b3b9cd81bf0",
+   "source_sha256": "c7e7d87b3a71c365d5a4865359f3eff8489d172ec3594acb78493bc6304bb827",
+   "stem": "dallah-3"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-08T10:36:58.731Z",
+  "approved_at": "2026-12-15T16:20:58.859Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T20:10:45.504Z",
   "licence_accepted_at": "2026-12-01T16:43:05.320Z",
@@ -103,7 +118,7 @@
   "permission_ref": "PA-PERM-a1zec0s3fxi",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -497,6 +512,118 @@
    "slug": "which-will-you-go-for-from",
    "title": "Which will you go for from the stars above?",
    "w_cm": 93.5,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.5,
+   "description": "I spotted this Dallah in a 17th-century monastery in Crete over the summer. It sort of demanded to be painted, so I couldn’t resist. I guess when something calls to you... it’s best to just go with it... and figure out why later.",
+   "h_cm": 63,
+   "id": "wjqa4wx3x27",
+   "images": [
+    {
+     "alt": "Still life of a Dallah, a copper and brass antique coffee pot.",
+     "aspect": 0.84363,
+     "derivatives": [
+      {
+       "file": "dallah-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        506,
+        600
+       ]
+      },
+      {
+       "file": "dallah-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1012,
+        1200
+       ]
+      },
+      {
+       "file": "dallah-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1687,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4807,
+      5698
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Closeup of Still life of a Dallah, a copper and brass antique coffee pot.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "dallah-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "dallah-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2043,
+      2043
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Closeup of Still life of a Dallah, a copper and brass antique coffee pot.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "dallah-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "dallah-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2043,
+      2043
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on wood panel",
+   "price_eur": null,
+   "price_on_request": true,
+   "slug": "dallah",
+   "title": "Dallah",
+   "w_cm": 53,
    "year": 2025
   }
  ]
