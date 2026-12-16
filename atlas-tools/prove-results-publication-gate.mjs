@@ -288,13 +288,10 @@ console.log('-'.repeat(78));
      a lower-cost card is the same test below the band; above-band never. */
   check('the in-band section is budgetFit() === 2 only',
         has('const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))') === 1);
-  /* 16 Dec 2026 — the assessment may open on the shortlist's lead even when
-     it has no cleared image; only that one named product, only while set. */
-  check('the assessment lead override is set only around the Full Atlas assessment render',
-        has('pnAssessmentLeadId = leadEntry && leadEntry.product ? leadEntry.product.id : null;') === 1 &&
-        has('finally { pnAssessmentLeadId = null; }') === 1 && has('pnAssessmentLeadId = ') === 3);
-  check('the override is ignored by the shortlist ranking (includeUncleared)',
-        has("if (pnAssessmentLeadId && !(pnOpts && pnOpts.includeUncleared === true)) {") === 1);
+  check('discovery cards render directly on the shortlist',
+        has('pnSlRenderDiscoveries(sel, rows);') === 1 && has('id="pnSlFull"') === 0);
+  check('the shortlist wildcard applies Irish delivery and stock checks',
+        has('}, shownIds, usable);') === 1);
   check('the lower-cost section is budgetFit() === 2 below the band only',
         has('list.filter(e => budgetFit(e.product, below) === 2 && reachable(e))') === 1);
   check('the old ungated pool line is GONE',
@@ -396,7 +393,7 @@ console.log('='.repeat(78));
    own source must now narrow its candidates with pnResultPublishable. */
 console.log('\n' + '='.repeat(78) + '\n  WILDCARD SELECTOR\n' + '='.repeat(78));
 {
-  const body = slice('  function selectPlotTwist(primaryResult, shownIds){',
+  const body = slice('  function selectPlotTwist(primaryResult, shownIds, canShow = () => true){',
                      '\n  }\n', 'selectPlotTwist');
   check('the Wildcard draws its candidates from the publishable pool',
         /const pool = eligible\.filter\(pnResultPublishable\)/.test(body));
@@ -406,6 +403,6 @@ console.log('\n' + '='.repeat(78) + '\n  WILDCARD SELECTOR\n' + '='.repeat(78));
 
 try { unlinkSync(tmp); } catch (e) { /* best effort */ }
 console.log('\n' + '='.repeat(78));
-console.log(ok ? 'PROOF COMPLETE — only publishable products reach the frozen Results (except the shortlist lead, on request), and Atlas still ranks them'
+console.log(ok ? 'PROOF COMPLETE — only publishable products reach the frozen Results, and Atlas still ranks them'
               : 'PROOF INCOMPLETE — see FAIL above');
 process.exit(ok ? 0 : 1);
