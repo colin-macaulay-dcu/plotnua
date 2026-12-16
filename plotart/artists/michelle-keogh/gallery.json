@@ -1,0 +1,1039 @@
+{
+ "artist": {
+  "bio": "Michelle Keogh is a Dublin-based contemporary artist working from her home studio. Painting mainly in acrylics, she creates expressive landscapes inspired by the shifting light of sunrise, sunset, and changing skies, alongside custom pet portraits that capture the character and spirit of much-loved companions.\n\nMichelle studied Painting at DIT Dublin, graduating with a BA in 1996, where her early work explored the human form, fertility and vulnerability. Life then led her to a career in graphic design where she worked across print, publishing, brand identity and digital media. After facing redundancy during Covid, she set up her own freelance studio called Shell Space in 2021, and that same year returned to painting.\n\nToday, Michelle balances her time between art and design, bringing a natural sense of harmony, clarity and visual storytelling to her work. Through every piece, she aims to create original art that brings warmth, calm and a genuine sense of connection into people’s homes.",
+  "county": "Dublin",
+  "display_name": "Michelle Keogh",
+  "founding": false,
+  "instagram": "michellekeogh_artist",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "Michelle with recent work",
+   "aspect": 1.0,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    2187,
+    2187
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "michelle-keogh",
+  "statement": null,
+  "website": "https://www.michellekeoghart.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "0d3733712d3b3333",
+   "source_sha256": "72ee5c7b57d0ae15150e9bf1e46be7d7aff18a854a25af4406af12f7c7f4ce31",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "0d0786040505e527",
+   "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
+   "stem": "into-the-east-1"
+  },
+  {
+   "dhash": "0613ccccccc40f03",
+   "source_sha256": "69b871383d3b1b14573cdcb3add139cb63abd745f39c339a35a51eea964acf01",
+   "stem": "into-the-east-2"
+  },
+  {
+   "dhash": "033ccc8cc8cc3c07",
+   "source_sha256": "4d793b8670b6e3e0ebd88429d4f6b0cace77946d04d6c1c54167a2d351c399a3",
+   "stem": "into-the-east-3"
+  },
+  {
+   "dhash": "6403060302260500",
+   "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
+   "stem": "reflections-dublin-bay-1"
+  },
+  {
+   "dhash": "13a0e4c4c4c01003",
+   "source_sha256": "3f2883b1d9ab29bb71d66db23ae24cd8dc8311d9f366bdb27d222d7e46b5aea3",
+   "stem": "reflections-dublin-bay-2"
+  },
+  {
+   "dhash": "077dcc8c8c807c1f",
+   "source_sha256": "8543e3e32d237f8cdfa2e5305baf7e9f39622d1e74160fab07bc61d1a85f9aeb",
+   "stem": "reflections-dublin-bay-3"
+  },
+  {
+   "dhash": "9f8f0c111d671881",
+   "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
+   "stem": "sunset-portmarnock-beach-1"
+  },
+  {
+   "dhash": "17ccccd0dcd0c009",
+   "source_sha256": "492fd8bf302dfbf932dde2fc821fbfb3677f69d3cc2dc7b3da4580dd84331d2c",
+   "stem": "sunset-portmarnock-beach-2"
+  },
+  {
+   "dhash": "11812ce830b01021",
+   "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
+   "stem": "red-sky-in-the-morning-1"
+  },
+  {
+   "dhash": "1fd4d4ecc4c0c013",
+   "source_sha256": "c21c28f6bcb88e873999ccfcc5040f975bed6b6527d2d57cfa53a1dad231c666",
+   "stem": "red-sky-in-the-morning-2"
+  },
+  {
+   "dhash": "1e8908b0030ffcf0",
+   "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
+   "stem": "moonrise-1"
+  },
+  {
+   "dhash": "159cc9f1c4ccf011",
+   "source_sha256": "acec3779e5e35a0cb84bef7b36ca4c31b583b18a80ae620a146f689728ab56e1",
+   "stem": "moonrise-2"
+  },
+  {
+   "dhash": "8e9789bb1e96de58",
+   "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
+   "stem": "golden-watermelon-1"
+  },
+  {
+   "dhash": "e08c9a9296d4d8f0",
+   "source_sha256": "6140d605c286e7bd61e280d74eed84e223a6fa1f05cbcd8abaf3384ba6617ec8",
+   "stem": "golden-watermelon-2"
+  },
+  {
+   "dhash": "c3c4ccccccecc0c6",
+   "source_sha256": "ed9395c1b5c66913bb6a20a728db9c04ddcce26cbde38cb789fb155468c47808",
+   "stem": "golden-watermelon-3"
+  },
+  {
+   "dhash": "cd9a7971c7e3cb57",
+   "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
+   "stem": "robin-series-5-1"
+  },
+  {
+   "dhash": "3fddd9f1f5f9fbfe",
+   "source_sha256": "34845f8c522e535b42981a32d921dd952a81b6e20d739d3ebf1020b36b04e0e3",
+   "stem": "robin-series-5-2"
+  },
+  {
+   "dhash": "dfd8b3a1e4ddf8e3",
+   "source_sha256": "0a199dfaf5c41a0dcc9ed1620249f88442515ba2b90622593f562222105bc59d",
+   "stem": "robin-series-5-3"
+  },
+  {
+   "dhash": "3fccc8cccccccce2",
+   "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+   "stem": "robin-series-5-4"
+  },
+  {
+   "dhash": "2fb3f1f16b3af777",
+   "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
+   "stem": "robin-series-11-1"
+  },
+  {
+   "dhash": "78c893b3d193c303",
+   "source_sha256": "702b408018a2c07233ecd79362aea76dc7da2ae94e5bdc89204223e75a47d936",
+   "stem": "robin-series-11-2"
+  },
+  {
+   "dhash": "f9cab2b39999fe7f",
+   "source_sha256": "1b9544b38ad2a73df0b860b1fb337eea8f5529226af37a704ca0fca2270b0d32",
+   "stem": "robin-series-11-3"
+  },
+  {
+   "dhash": "3fccc8cccccccce2",
+   "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+   "stem": "robin-series-11-4"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-16T16:25:11.636Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-16T16:25:11.636Z",
+  "licence_accepted_at": "2026-12-16T11:28:23.207Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-adip4ha81lz",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 81.3,
+   "id": "wgmxa8qzms8",
+   "images": [
+    {
+     "alt": "Painting of bareback horse rider on Portmarnock beach at sunrise",
+     "aspect": 1.24937,
+     "derivatives": [
+      {
+       "file": "into-the-east-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        480
+       ]
+      },
+      {
+       "file": "into-the-east-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        960
+       ]
+      },
+      {
+       "file": "into-the-east-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1601
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2966,
+      2374
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of bareback horse rider on Portmarnock beach at sunrise",
+     "aspect": 0.75005,
+     "derivatives": [
+      {
+       "file": "into-the-east-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "into-the-east-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4153,
+      5537
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Framed painting of bareback horse rider on Portmarnock beach at sunrise",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "into-the-east-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "into-the-east-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3870,
+      5160
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "into-the-east",
+   "title": "Into the East",
+   "w_cm": 102,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 81.3,
+   "id": "wx9jh4drpih",
+   "images": [
+    {
+     "alt": "A dusk view across Dublin Bay, showing the iconic Poolbeg towers and incinerator reflected in a calm sea",
+     "aspect": 1.25374,
+     "derivatives": [
+      {
+       "file": "reflections-dublin-bay-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        479
+       ]
+      },
+      {
+       "file": "reflections-dublin-bay-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        957
+       ]
+      },
+      {
+       "file": "reflections-dublin-bay-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1595
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2930,
+      2337
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "A dusk view across Dublin Bay, showing the iconic Poolbeg towers and incinerator reflected in a calm sea",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "reflections-dublin-bay-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "reflections-dublin-bay-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4157,
+      4157
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "A dusk view across Dublin Bay, showing the iconic Poolbeg towers and incinerator reflected in a calm sea",
+     "aspect": 0.74995,
+     "derivatives": [
+      {
+       "file": "reflections-dublin-bay-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "reflections-dublin-bay-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3830,
+      5107
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "reflections-dublin-bay",
+   "title": "Reflections Dublin Bay",
+   "w_cm": 102,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "wuljwlx7lxm",
+   "images": [
+    {
+     "alt": "Painting of sunset on Portmarnock Beach",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "sunset-portmarnock-beach-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "sunset-portmarnock-beach-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "sunset-portmarnock-beach-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3006,
+      3006
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of sunset on Portmarnock Beach",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "sunset-portmarnock-beach-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "sunset-portmarnock-beach-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      4284
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Arylic on Canvas",
+   "price_eur": 750,
+   "price_on_request": false,
+   "slug": "sunset-portmarnock-beach",
+   "title": "Sunset Portmarnock Beach",
+   "w_cm": 60,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "w6mbqsyl6us",
+   "images": [
+    {
+     "alt": "Painting of fiery red sunrise over Lambay Island and contrasting dark colours of the coast",
+     "aspect": 0.99192,
+     "derivatives": [
+      {
+       "file": "red-sky-in-the-morning-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        595,
+        600
+       ]
+      },
+      {
+       "file": "red-sky-in-the-morning-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1190,
+        1200
+       ]
+      },
+      {
+       "file": "red-sky-in-the-morning-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1984,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3314,
+      3341
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed Painting of fiery red sunrise over Lambay Island and contrasting dark colours of the coast",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "red-sky-in-the-morning-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "red-sky-in-the-morning-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4009,
+      4009
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 750,
+   "price_on_request": false,
+   "slug": "red-sky-in-the-morning",
+   "title": "Red Sky in the Morning",
+   "w_cm": 60,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "w88uy5w0njy",
+   "images": [
+    {
+     "alt": "Painting of moonrise over Donabate beach",
+     "aspect": 1.00346,
+     "derivatives": [
+      {
+       "file": "moonrise-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        598
+       ]
+      },
+      {
+       "file": "moonrise-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1196
+       ]
+      },
+      {
+       "file": "moonrise-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1993
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2897,
+      2887
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of moonrise over Donabate beach",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "moonrise-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "moonrise-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3956,
+      3956
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 750,
+   "price_on_request": false,
+   "slug": "moonrise",
+   "title": "Moonrise",
+   "w_cm": 60,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 60,
+   "id": "wlm08rdhciq",
+   "images": [
+    {
+     "alt": "Painting of golden retriever with red and green background",
+     "aspect": 0.82958,
+     "derivatives": [
+      {
+       "file": "golden-watermelon-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        498,
+        600
+       ]
+      },
+      {
+       "file": "golden-watermelon-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        995,
+        1200
+       ]
+      },
+      {
+       "file": "golden-watermelon-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1659,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3315,
+      3996
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of golden retriever with red and green background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "golden-watermelon-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "golden-watermelon-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Framed painting of golden retriever with red and green background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "golden-watermelon-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "golden-watermelon-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 750,
+   "price_on_request": false,
+   "slug": "golden-watermelon",
+   "title": "Golden Watermelon",
+   "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 25.4,
+   "id": "whmrkj2kn9m",
+   "images": [
+    {
+     "alt": "Painting of a robin on a green background",
+     "aspect": 0.79281,
+     "derivatives": [
+      {
+       "file": "robin-series-5-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        476,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-5-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        951,
+        1200
+       ]
+      },
+      {
+       "file": "robin-series-5-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1586,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2426,
+      3060
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of a robin on a green background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-5-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-5-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2346,
+      3128
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Framed painting of a robin on a green background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-5-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-5-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Series of robin paintings",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-5-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-5-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 195,
+   "price_on_request": false,
+   "slug": "robin-series-5",
+   "title": "Robin Series #5",
+   "w_cm": 20.3,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 25.4,
+   "id": "wotxlp7d7hv",
+   "images": [
+    {
+     "alt": "Robin painting on pink background",
+     "aspect": 0.78929,
+     "derivatives": [
+      {
+       "file": "robin-series-11-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        474,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-11-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        947,
+        1200
+       ]
+      },
+      {
+       "file": "robin-series-11-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1579,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3229,
+      4091
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed robin painting on pink background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-11-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-11-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Framed robin painting on pink background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-11-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-11-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Series of robin paintings",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "robin-series-11-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "robin-series-11-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": 195,
+   "price_on_request": false,
+   "slug": "robin-series-11",
+   "title": "Robin Series #11",
+   "w_cm": 20.3,
+   "year": 2026
+  }
+ ]
+}
