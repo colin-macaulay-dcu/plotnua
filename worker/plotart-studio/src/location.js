@@ -55,15 +55,15 @@ export function validateLocation(b) {
   return { country, county, town: town || null, show_location, show_town: town ? bool(b.show_town) && show_location : 0 };
 }
 
-/* WHERE THE ARTIST CAN DELIVER (general delivery to buyers and hirers), kept apart from where they are based.
+/* WHERE THE ARTIST CAN DELIVER A SOLD WORK, kept apart from where they are based.
    loc: their location row (for "my country"); cur: their current delivery row; methodsOn: migration 0027 has run.
    Report 36: how the work travels (methods) is a separate answer from where. With no delivery area the artist says which
-   of "No delivery: the buyer or hirer collects" (collection) or "Delivery by arrangement" (arrangement) applies, so
+   of "No delivery: the buyer collects" (collection) or "Delivery by arrangement" (arrangement) applies, so
    unanswered, no delivery and by arrangement are three different answers. Public display of delivery areas can only ever
    be withdrawn here, never switched on: an earlier "show once available" tick is never treated as consent, and switching
    public delivery on in future needs a fresh, separately recorded consent (see publicDelivery). */
 export const METHODS = { personal: 'I deliver personally', courier: 'Standard courier', specialist: 'Specialist art transport' };
-export const NO_AREA = { collection: 'No delivery: the buyer or hirer collects', arrangement: 'Delivery by arrangement, agreed with each buyer or hirer' };
+export const NO_AREA = { collection: 'No delivery: the buyer collects', arrangement: 'Delivery by arrangement for enquiry sales' };
 export const METHOD_SHORT = { personal: 'personal delivery', courier: 'standard courier', specialist: 'specialist art transport' };
 export function validateDelivery(b, loc, { cur = null, methodsOn = false } = {}) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) throw new Bad('Tell us where you can deliver');

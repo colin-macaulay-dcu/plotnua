@@ -228,8 +228,8 @@ check('B1b the basket page carries no payment-arrangement detail (separate payme
 check('B1a the page carries PlotArt’s identity (Instrument Serif, Hanken Grotesk, anthracite) and is responsive', /Instrument\+Serif/.test(r.t) && /Hanken\+Grotesk/.test(r.t) && /#27282A/.test(r.t) && /@media \(max-width:560px\)/.test(r.t) && /name="viewport"/.test(r.t));
 r = await pub('GET', '/api/basket/items?ids=wagal1,wafnd1,wagal4,wanob1,nonexistent');
 const it = Object.fromEntries(r.j.items.map(i => [i.id, i]));
-check('B2 live preview: price, seller and delivery for eligible works, from the records', it.wagal1.ok && it.wagal1.price_cents === 120000 && it.wagal1.delivery_cents === 4500 && it.wagal1.artist === 'Gale Gallery' && /5–8 working days/.test(it.wagal1.delivery.window)
-  && it.wafnd1.ok && it.wafnd1.price_cents === 45000 && r.j.open === true && r.j.terms.doc_id === 'PA-BBT-TEST-01', r.j);
+check('B2 live preview: the published price is the delivered total; its internal artwork and delivery allocations, seller and delivery come from the records', it.wagal1.ok && it.wagal1.total_cents === 120000 && it.wagal1.price_cents === 115500 && it.wagal1.delivery_cents === 4500 && it.wagal1.artist === 'Gale Gallery' && /5–8 working days/.test(it.wagal1.delivery.window)
+  && it.wafnd1.ok && it.wafnd1.total_cents === 45000 && it.wafnd1.price_cents === 42000 && r.j.open === true && r.j.terms.doc_id === 'PA-BBT-TEST-01', r.j);
 check('B2a before payment, each work carries its seller’s legally required details (VAT only if registered) and its return arrangements',
   it.wagal1.seller_info.legal_name === 'Gale Gallery' && it.wagal1.seller_info.address && it.wagal1.seller_info.email && it.wagal1.seller_info.phone && it.wagal1.seller_info.trader === true && !('vat_number' in it.wagal1.seller_info)
   && it.wagal1.returns.method && it.wagal1.returns.address && it.wagal1.returns.arranged_by === 'you' && !('seller_info' in it.wagal4), it.wagal1);
@@ -254,7 +254,7 @@ check('B8 a total that differs from the server’s price is refused (the browser
 r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1', 'wagal4']) });
 check('B9 a basket with an ineligible work is refused as a whole, naming the work', r.s === 409 && r.j.artwork === 'wagal4' && !(await q('SELECT * FROM checkout_orders')).length);
 const callsBefore = M.calls.length;
-r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1'], { expected_total_cents: 120000 + 4500 + 45000 + 3000 }) });
+r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1'], { expected_total_cents: 120000 + 45000 }) });
 const B1 = await one('SELECT * FROM checkout_baskets ORDER BY created_at DESC LIMIT 1');
 const sess1 = Object.values(M.sessions).at(-1);
 const L1 = await q('SELECT * FROM basket_lines WHERE basket_id = ? ORDER BY line_no', B1.id);
@@ -263,10 +263,10 @@ check('B10 the buyer is sent to Stripe’s hosted card page (setup mode, on Plot
   && !M.calls.slice(callsBefore).find(c => c.path === '/v1/checkout/sessions').acct && sess1._f['allowed_payment_method_types[0]'] === 'card' && !('amount' in sess1._f) && sess1._f.customer, r.j);
 check('B10a the card page’s confirm button carries the order wording with the basket total (obligation to pay)', /^Selecting Save completes your purchase: you order the artworks in your basket and agree to pay €[0-9,]+\.[0-9]{2} in total\. Your card is saved only to take these payments\.$/.test(sess1._f['custom_text[submit][message]'] || '')
   && sess1._f['custom_text[submit][message]'].includes((B1.total_cents / 100).toLocaleString('en-IE', { minimumFractionDigits: 2 })), sess1._f['custom_text[submit][message]']);
-check('B11 one ordinary order per artwork, priced from the records: 15% on the Gallery Artist’s work, 0% (Founding 25) on the Founding Artist’s', O1.length === 2
-  && O1[0].artwork_cents === 120000 && O1[0].delivery_cents === 4500 && O1[0].commission_bp === 1500 && O1[0].commission_cents === 18000 && O1[0].commission_basis === 'gallery_artist_agreement'
-  && O1[1].artwork_cents === 45000 && O1[1].commission_cents === 0 && O1[1].commission_basis === 'founding_enquiry' && O1.every(o => o.status === 'checkout_open' && o.enquiry_ref === B1.reference), O1);
-check('B12 commission is never charged on delivery; the line amount is artwork + delivery and the fee is the commission only', L1[0].amount_cents === 124500 && L1[0].fee_cents === 18000 && L1[1].amount_cents === 48000 && L1[1].fee_cents === 0, L1);
+check('B11 one ordinary order per artwork: the published price is allocated internally between artwork and included delivery; 15% applies only to the artwork allocation and 0% to the Founding Artist’s work', O1.length === 2
+  && O1[0].artwork_cents === 115500 && O1[0].delivery_cents === 4500 && O1[0].commission_bp === 1500 && O1[0].commission_cents === 17325 && O1[0].commission_basis === 'gallery_artist_agreement'
+  && O1[1].artwork_cents === 42000 && O1[1].delivery_cents === 3000 && O1[1].commission_cents === 0 && O1[1].commission_basis === 'founding_enquiry' && O1.every(o => o.status === 'checkout_open' && o.enquiry_ref === B1.reference), O1);
+check('B12 the buyer pays exactly the two published prices; commission is never charged on the included delivery allowance', L1[0].amount_cents === 120000 && L1[0].fee_cents === 17325 && L1[1].amount_cents === 45000 && L1[1].fee_cents === 0, L1);
 check('B13 every artwork is reserved in the same transaction; each order keeps the seller, delivery to the buyer’s address and a fingerprinted snapshot', (await q('SELECT * FROM artwork_reservations WHERE order_id IN (?,?)', O1[0].id, O1[1].id)).length === 2
   && JSON.parse(O1[0].delivery).destination.includes('Kinsale') && JSON.parse(O1[0].seller).name === 'Gale Gallery' && (await q('SELECT * FROM quote_snapshots WHERE order_id IN (?,?)', O1[0].id, O1[1].id)).length === 2);
 check('B14 the buyer link is stored only as a hash; the basket and its history are recorded', B1.buyer_token_hash.length === 64 && B1.status === 'open' && (await q('SELECT * FROM basket_events WHERE basket_id = ?', B1.id)).length >= 2);
@@ -292,7 +292,7 @@ check('P2 an event signed by PlotArt’s own-account endpoint (its own secret) c
 check('P3 the saved card is cloned to EACH artist’s own account (no second card entry)', clones.length === 2 && clones[0].acct === ACC.agal && clones[1].acct === ACC.afnd && clones.every(c => c.f.customer === B1p.platform_customer));
 check('P4 each artist’s payment is a DIRECT charge on their own account, authorised first (manual capture, off-session, card only)', auths.length === 2 && auths.every(c => c.f.capture_method === 'manual' && c.f.off_session === 'true' && c.f.confirm === 'true' && c.f['allowed_payment_method_types[0]'] === 'card')
   && auths[0].acct === ACC.agal && auths[1].acct === ACC.afnd);
-check('P5 PlotArt’s commission is the application fee: EUR 180 on the Gallery Artist’s charge, none on the Founding Artist’s', auths[0].f.application_fee_amount === '18000' && !('application_fee_amount' in auths[1].f) && auths[0].f.amount === '124500' && auths[1].f.amount === '48000');
+check('P5 PlotArt’s commission is the application fee: 15% of the artwork allocation only, none on included delivery and none on the Founding Artist’s', auths[0].f.application_fee_amount === '17325' && !('application_fee_amount' in auths[1].f) && auths[0].f.amount === '120000' && auths[1].f.amount === '45000');
 const firstCap = newCalls.findIndex(c => /\/capture$/.test(c.path)), lastAuth = newCalls.map(c => c.path === '/v1/payment_intents' && c.method === 'POST').lastIndexOf(true);
 check('P6 nothing is captured until EVERY artist’s payment is authorised', caps.length === 2 && firstCap > lastAuth);
 check('P7 every Stripe call that moves money carries an idempotency key derived from the basket and the order', [...clones, ...auths, ...caps].every(c => c.idem && c.idem.includes(B1.id)));
@@ -302,8 +302,8 @@ check('P8 each captured charge completes its own order through the single-artwor
   && (await one("SELECT availability FROM artworks WHERE id='wagal1'")).availability === 'sold', O1p.map(o => [o.status, o.needs_resolution]));
 const led = await q('SELECT order_id, kind, amount_cents FROM order_ledger WHERE order_id IN (?,?) ORDER BY order_id, kind', O1[0].id, O1[1].id);
 const L = (o, k) => (led.find(x => x.order_id === o && x.kind === k) || {}).amount_cents;
-check('P9 the ledger books each payment exactly: charge, commission (15% of the artwork only) and the artist’s allocations', L(O1[0].id, 'charge') === 124500 && L(O1[0].id, 'commission') === 18000 && L(O1[0].id, 'artist_artwork') === 102000 && L(O1[0].id, 'delivery_allocation') === 4500
-  && L(O1[1].id, 'charge') === 48000 && L(O1[1].id, 'commission') === undefined && L(O1[1].id, 'artist_artwork') === 45000, led);
+check('P9 the ledger books each delivered-price payment exactly: charge, commission on the artwork allocation and the artist’s included-delivery allocation', L(O1[0].id, 'charge') === 120000 && L(O1[0].id, 'commission') === 17325 && L(O1[0].id, 'artist_artwork') === 98175 && L(O1[0].id, 'delivery_allocation') === 4500
+  && L(O1[1].id, 'charge') === 45000 && L(O1[1].id, 'commission') === undefined && L(O1[1].id, 'artist_artwork') === 42000 && L(O1[1].id, 'delivery_allocation') === 3000, led);
 check('P10 the buyer gets one purchase confirmation per artwork, naming the artist as seller and the basket', (await q("SELECT * FROM order_messages WHERE kind='buyer_confirmation' AND order_id IN (?,?)", O1[0].id, O1[1].id)).length === 2
   && /Part of basket PA-B-/.test((await one("SELECT body FROM order_messages WHERE kind='buyer_confirmation' AND order_id = ?", O1[1].id)).body) && /TEST ONLY · Basket purchase terms/.test((await one("SELECT body FROM order_messages WHERE kind='buyer_confirmation' AND order_id = ?", O1[1].id)).body));
 check('P11 the buyer’s saved card is not kept: the platform Customer is deleted once the basket ends', M.customers[B1p.platform_customer].deleted === true && !!B1p.card_released_at);
@@ -311,7 +311,7 @@ r = await pub('GET', `/b/${token1}`);
 await shot('4-paid', `/b/${token1}`, { width: 1280 }); await shot('4b-paid-mobile', `/b/${token1}`, { width: 390, height: 844 });
 check('P12 the confirmation: “Thank you for your purchase”, “Order confirmed”, the agreed message; titles, artists (once each), prices, delivery and total; one simple confirmation link per artwork; no payment-arrangement detail',
   /Thank you for your purchase/.test(r.t) && /Order confirmed/.test(r.t) && /Your order has been successfully placed\./.test(r.t) && /Your artwork will be prepared for delivery to your nominated address\. You’ll receive confirmation of your purchase, and we’ll be in touch with any delivery updates\./.test(r.t)
-  && (r.t.match(/View confirmation/g) || []).length === 2 && /by Gale Gallery/.test(r.t) && !/Gale Gallery \(/.test(r.t) && /€1,245\.00/.test(r.t) && /€1,725\.00/.test(r.t) && /delivered in 5–8 working days/.test(r.t)
+  && (r.t.match(/View confirmation/g) || []).length === 2 && /by Gale Gallery/.test(r.t) && !/Gale Gallery \(/.test(r.t) && /€1,200\.00/.test(r.t) && /€1,650\.00/.test(r.t) && /delivered in 5–8 working days/.test(r.t)
   && !/separate (card )?payments?|paid directly|directly to the artist|each artist(’|')s payment|Stripe emails|transactions?\\b/i.test(r.t.replace(/<footer>[\s\S]*<\/footer>/, '')), r.t.slice(0, 400));
 r = await pub('GET', `/b/${token1}/confirmation/${O1p[0].reference}`);
 check('P13 the confirmation for one artwork is reachable only through this basket’s link', r.s === 200 && /PURCHASE CONFIRMATION/.test(r.t) && (await pub('GET', `/b/${'z'.repeat(48)}/confirmation/${O1p[0].reference}`)).s === 404);
@@ -396,14 +396,14 @@ check('R1 a transient error leaves the basket authorising; the sweep resumes it 
 check('R2 the retry made exactly one charge per artwork (same idempotency keys; never charged twice)', pis6.length === 2 && pis6.every(p => p.status === 'succeeded'));
 
 console.log('— refunds and commission reversal on a basket order (existing order refund path)');
-r = await call('POST', `/api/admin/checkout/orders/${O1[0].id}/refund`, FOUNDER, { artwork_cents: 120000, delivery_cents: 4500, reason: 'Buyer cancelled within 14 days' });
+r = await call('POST', `/api/admin/checkout/orders/${O1[0].id}/refund`, FOUNDER, { artwork_cents: 115500, delivery_cents: 4500, reason: 'Buyer cancelled within 14 days' });
 const rf = M.refunds.at(-1);
 const ledR = await q("SELECT kind, amount_cents FROM order_ledger WHERE order_id = ? AND kind IN ('artwork_refund','delivery_refund','commission_refund')", O1[0].id);
-check('F1 a basket order is refunded on its artist’s account through the existing refund action (one artist only)', r.s === 200 && rf && rf._acct === ACC.agal && rf.amount === 124500 && rf._f.refund_application_fee === 'false', { r: r.j, rf });
+check('F1 a basket order is refunded on its artist’s account through the existing refund action (one artist only)', r.s === 200 && rf && rf._acct === ACC.agal && rf.amount === 120000 && rf._f.refund_application_fee === 'false', { r: r.j, rf });
 const owedF = await q("SELECT kind, cents FROM checkout_owed WHERE order_id = ?", O1[0].id);
 const viaStripe = -(ledR.find(x => x.kind === 'commission_refund') || {}).amount_cents || 0, owedC = owedF.filter(x => x.kind === 'commission_shortfall').reduce((a, x) => a + x.cents, 0);
-check('F2 PlotArt returns its exact commission on the refunded artwork (EUR 180 in total: through Stripe, plus any part already used to reimburse Stripe’s fee owed by bank transfer, fee Model B), and only on that order',
-  viaStripe + owedC === 18000 && viaStripe > 0 && !(await q("SELECT * FROM order_ledger WHERE order_id = ? AND kind LIKE '%refund%'", O1[1].id)).length, { ledR, owedF });
+check('F2 PlotArt returns its exact commission on the refunded artwork (15% of the artwork allocation, through Stripe plus any part owed by bank transfer), and only on that order',
+  viaStripe + owedC === 17325 && viaStripe > 0 && !(await q("SELECT * FROM order_ledger WHERE order_id = ? AND kind LIKE '%refund%'", O1[1].id)).length, { ledR, owedF });
 
 console.log('— founder desk and switches');
 r = await call('GET', '/api/admin/checkout/baskets', FOUNDER);
@@ -413,15 +413,15 @@ check('G2 basket detail: lines, orders and the append-only history (no buyer tok
 r = await call('GET', '/api/admin/checkout/baskets', GAL);
 check('G3 an artist cannot reach the founder’s basket desk', r.s === 403 || r.s === 401);
 const FPI = JSON.parse(readFileSync(HERE + 'agreements/basket-issued/fingerprints.json', 'utf8')).documents;
-const LB = await basketDoc('PA-BBT-2026-11', true), LA = await basketDoc('PA-BAA-2026-11', true);
-check('G4 live mode: only the two ISSUED texts exist, fingerprints match the issued files, no TEST placeholder is live and no live text is offered in TEST mode',
-  Object.keys(LIVE_BASKET_DOCS).sort().join() === 'PA-BAA-2026-11,PA-BBT-2026-11' && LB.html_sha256 === FPI['PA-BBT-2026-11'].html_sha256 && LA.html_sha256 === FPI['PA-BAA-2026-11'].html_sha256
-  && (await basketDoc('PA-BBT-TEST-01', true)) === null && (await basketDoc('PA-BBT-2026-11', false)) === null && !/DRAFT|TEST ONLY/.test(LB.html + LA.html));
+const LB = await basketDoc('PA-BBT-2026-12', true), LA = await basketDoc('PA-BAA-2026-12', true);
+check('G4 live mode: the two original and two delivery-included ISSUED texts exist, fingerprints match, no TEST placeholder is live and no live text is offered in TEST mode',
+  Object.keys(LIVE_BASKET_DOCS).sort().join() === 'PA-BAA-2026-11,PA-BAA-2026-12,PA-BBT-2026-11,PA-BBT-2026-12' && LB.html_sha256 === FPI['PA-BBT-2026-12'].html_sha256 && LA.html_sha256 === FPI['PA-BAA-2026-12'].html_sha256
+  && (await basketDoc('PA-BBT-TEST-01', true)) === null && (await basketDoc('PA-BBT-2026-12', false)) === null && !/DRAFT|TEST ONLY/.test(LB.html + LA.html));
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const mig21 = readFileSync(HERE + 'migrations/0021_basket_terms_issue.sql', 'utf8');
-check('G4a the issued addendum carries, word for word, the processing-fee consent and seller-information statements the Studio records; migration 0021 installs exactly the issued fingerprints',
-  BT.PROCESSING_CONSENT_STATEMENT('PA-BAA-2026-11').split('\n').every(l => LA.html.includes(esc(l))) && LA.html.includes(esc(BT.SELLER_DISCLOSURE_STATEMENT))
-  && mig21.includes(FPI['PA-BBT-2026-11'].html_sha256) && mig21.includes(FPI['PA-BAA-2026-11'].html_sha256) && (mig21.match(/\('PA-B/g) || []).length === 2);
+const mig43 = readFileSync(HERE + 'migrations/0043_basket_delivery_included_terms.sql', 'utf8');
+check('G4a the delivery-included addendum carries, word for word, the processing-fee consent and seller-information statements the Studio records; migration 0043 installs exactly its fingerprints',
+  BT.PROCESSING_CONSENT_STATEMENT('PA-BAA-2026-12').split('\n').every(l => LA.html.includes(esc(l))) && LA.html.includes(esc(BT.SELLER_DISCLOSURE_STATEMENT))
+  && mig43.includes(FPI['PA-BBT-2026-12'].html_sha256) && mig43.includes(FPI['PA-BAA-2026-12'].html_sha256) && (mig43.match(/\('PA-B/g) || []).length === 2);
 check('G5 only TEST keys were presented to the provider', M.calls.every(c => ['Bearer sk_test_mockkey123', 'Bearer rk_test_basketkey456'].includes(c.auth)));
 const basketPaths = c => (c.path === '/v1/customers' || /^\/v1\/customers\/cus_/.test(c.path) && c.method === 'DELETE' || c.path === '/v1/checkout/sessions' || c.path === '/v1/payment_methods'
   || (c.path === '/v1/payment_intents' && c.method === 'POST') || /\/(capture|cancel)$/.test(c.path));
@@ -462,7 +462,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
     { const r0 = await call('PUT', `/api/checkout/basket/offers/${U4W}`, FND, { confirm: true, delivery_cents: 3000, delivery: DELIVERY }); if (r0.s !== 200) console.log('U4 setup', r0.s, r0.j); }
     await ap.reload({ waitUntil: 'load' }); await ap.waitForSelector(`li.st-dv[data-id="${U4W}"]`, { timeout: 10000 });
     const before = await one('SELECT delivery_cents, version FROM artwork_delivery_offers WHERE artwork_id = ?', U4W);
-    const li = ap.locator(`li.st-dv[data-id="${U4W}"]`); await li.locator('.st-dv-opt[data-dv="fixed"]').click();
+    const li = ap.locator(`li.st-dv[data-id="${U4W}"]`); await li.locator('details').evaluate(d => { d.open = true; });
     await li.locator('input[name="charge"]').fill('35.00'); await li.locator('input[name="confirm"]').check(); await li.locator('button[type="submit"]').click();
     await ap.waitForFunction(w => /€35\.00/.test(document.querySelector(`li.st-dv[data-id="${w}"]`)?.textContent || ''), U4W, { timeout: 10000 }).catch(() => {});
     const after = await one('SELECT delivery_cents, version FROM artwork_delivery_offers WHERE artwork_id = ?', U4W);
@@ -703,39 +703,40 @@ console.log('— artist: Online sales in the Studio (card, tab, steps; 22 Nov 20
       if (process.env.BASKET_UI_SHOTS) await bp.screenshot({ path: `${process.env.BASKET_UI_SHOTS}/buyer-arranged-phone.png` });
       const bNew = await buyerPage(nW);
       await bc.close();
-      check('OS19 buyer page (phone): fixed and approved → “Buy online” first, “Enquire to purchase” second (outlined); arranged personally → no basket button and “Delivery for this work is arranged with the artist. Enquire for a delivery quote and the full price before you buy.”; not set up → unchanged enquiry page. “Enquire” is always there',
+      check('OS19 buyer page (phone): delivery-included and approved → “Buy online” first, “Enquire to purchase” second; enquiry-only → no basket button and a clear enquiry note; not set up → unchanged enquiry page. “Enquire” is always there',
         bFix.shown && bFix.add && bFix.buyFirst && bFix.buyLabel === 'Buy online' && !bFix.enquirySolid && bArr.shown && !bArr.add && !bArr.buyFirst && bArr.enquirySolid
-        && /arranged with the artist\. Enquire for a delivery quote and the full price before you buy/.test(bArr.note) && !bNew.shown && bNew.enquirySolid && bFix.enquire && bArr.enquire && bNew.enquire, { bFix, bArr, bNew });
-      // Sprint 1: the eligible work's own details, straight from the checkout's answer (as text): delivery cost and days,
+        && /available by enquiry\. Delivery and the final price are agreed before purchase/.test(bArr.note) && !bNew.shown && bNew.enquirySolid && bFix.enquire && bArr.enquire && bNew.enquire, { bFix, bArr, bNew });
+      // The eligible work's own details, straight from the checkout's answer (as text): included insured delivery and days,
       // the 14-day right to cancel with the work's return cost, the seller; nothing for the other two works
-      check('OS19b buyer page: the eligible work lists its own delivery price and days, cover, the 14-day right to cancel with its return cost, and the seller (text only); the other works list nothing',
-        bFix.assure.length >= 3 && /^Delivery in Ireland €\d[\d,]*\.\d\d · dispatched within \d+ days?, delivered within \d+ days? of payment$/.test(bFix.assure[0])
+      check('OS19b buyer page: the eligible work says insured delivery is included and lists days, the 14-day right to cancel with its return cost, and the seller (text only); the other works list nothing',
+        bFix.assure.length >= 3 && /^Insured delivery in Ireland included · dispatched within \d+ days?, delivered within \d+ days? of payment$/.test(bFix.assure[0])
         && bFix.assure.some(t => /^14-day right to cancel after delivery · Return cost if you change your mind: /.test(t)) && bFix.assure.some(t => /^Sold by .+ · secure card payment through PlotArt$/.test(t))
         && !/<[a-z]/i.test(bFix.assure.join(' ')) && bArr.assure.length === 0 && bNew.assure.length === 0, { assure: bFix.assure });
       // the 14-day line on the gallery page must match the issued buyer basket terms the checkout applies (PA-BBT §7.2)
-      const bbt = readFileSync(HERE + 'agreements/basket-issued/PA-BBT-2026-11.html', 'utf8');
-      check('OS19c the gallery page’s “14-day right to cancel after delivery” is what the issued buyer terms give (PA-BBT-2026-11 §7.2)',
+      const bbt = readFileSync(HERE + 'agreements/basket-issued/PA-BBT-2026-12.html', 'utf8');
+      check('OS19c the gallery page’s “14-day right to cancel after delivery” is what the current issued buyer terms give (PA-BBT-2026-12 §7.2)',
         /You may cancel without giving any reason within 14 days from the day you/.test(bbt) && /14-day right to cancel after delivery/.test(js));
-      // the artist switches one work between the two choices (phone, taps)
+      // the artist sees one delivery-included route for online purchase; removal is a separate secondary control
       const ac = await BR.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), apg = await ac.newPage();
       await apg.setExtraHTTPHeaders({ 'Cf-Access-Jwt-Assertion': token('walkphone@example.test') });
       await apg.goto(S.url + '/checkout-pilot', { waitUntil: 'load' }); await apg.waitForSelector(`li.st-dv[data-id="${pFix}"]`);
-      const state = () => apg.$$eval('li.st-dv', ls => ls.map(l => [l.dataset.id, [...l.querySelectorAll('.st-dv-opt')].map(b => b.dataset.dv + ':' + b.getAttribute('aria-pressed')).join(',')]));
+      const state = () => apg.$$eval('li.st-dv', ls => ls.map(l => [l.dataset.id, l.textContent, l.querySelectorAll('.st-dv-opt').length]));
       const s0 = await state();
       const arrFields = await apg.$eval(`li.st-dv[data-id="${pArr}"]`, l => l.querySelectorAll('input:not([type=checkbox]), select, textarea').length + (l.querySelector('details[open]') ? 100 : 0));
       if (process.env.BASKET_UI_SHOTS) { await apg.evaluate(() => document.getElementById('pay-delivery').scrollIntoView()); await apg.evaluate(() => scrollBy(0, -130)); await apg.screenshot({ path: `${process.env.BASKET_UI_SHOTS}/artist-delivery-phone.png` }); }
-      await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-opt[data-dv="arranged"]`);
+      await apg.tap(`li.st-dv[data-id="${pFix}"] [data-remove-online]`);
       const conf = await apg.$eval(`li.st-dv[data-id="${pFix}"] .st-dv-off`, e => !e.hidden && e.textContent);
       await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-off button[data-withdraw-offer]`); await apg.waitForTimeout(800);
       const wd = await one('SELECT withdrawn_at FROM artwork_delivery_offers WHERE artwork_id = ?', pFix), ev = await q("SELECT kind FROM delivery_offer_events WHERE artwork_id = ? ORDER BY at", pFix);
       it = await items([pFix]); const afterOff = it[0];
       await apg.reload({ waitUntil: 'load' }); await apg.waitForSelector(`li.st-dv[data-id="${pFix}"]`); const s1 = await state();
-      check('OS20 phone: two clear choices per available artwork; “Arranged personally” needs no fields; switching a fixed price to arranged asks to confirm, then withdraws the offer (recorded): the work is enquiry-only at once',
-        s0.find(x => x[0] === pFix)[1] === 'fixed:true,arranged:false' && s0.find(x => x[0] === pArr)[1] === 'fixed:false,arranged:true' && arrFields < 100
-        && /Buyers will enquire instead/.test(conf || '') && !!wd.withdrawn_at && ev.map(x => x.kind).pop() === 'withdrawn' && !afterOff.ok && afterOff.delivery_arranged === true
-        && s1.find(x => x[0] === pFix)[1] === 'fixed:false,arranged:true', { s0, s1, conf, wd, ev, afterOff, arrFields });
-      // back to a fixed price: a new version, not buyable until PlotArt approves it again
-      await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-opt[data-dv="fixed"]`);
+      check('OS20 phone: online sale has one delivery-included route, with no enquiry-only delivery choice; removing a work from online purchase is separate, confirmed and recorded',
+        s0.every(x => x[2] === 0) && /Online purchase: delivery included/.test(s0.find(x => x[0] === pFix)[1])
+        && /Not set up for online purchase/.test(s0.find(x => x[0] === pArr)[1]) && !/Enquiry only/.test(s0.map(x => x[1]).join(' ')) && arrFields < 100
+        && /Remove this artwork from online purchase/.test(conf || '') && !!wd.withdrawn_at && ev.map(x => x.kind).pop() === 'withdrawn' && !afterOff.ok && afterOff.delivery_arranged === true
+        && /Not set up for online purchase/.test(s1.find(x => x[0] === pFix)[1]), { s0, s1, conf, wd, ev, afterOff, arrFields });
+      // set up delivery included again: a new version, not buyable until PlotArt approves it again
+      await apg.locator(`li.st-dv[data-id="${pFix}"] details`).evaluate(d => { d.open = true; });
       const li = apg.locator(`li.st-dv[data-id="${pFix}"]`);
       await call('PUT', `/api/checkout/basket/offers/${pFix}`, 'walkphone@example.test', { confirm: true, delivery_cents: 5500, delivery: DELIVERY });   // the long form itself is covered by U4
       it = await items([pFix]); const waiting = it[0];
@@ -858,8 +859,8 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   await call('PUT', '/api/checkout/basket/offers/wds3', FND, { confirm: true, delivery_cents: 9000, delivery: { ...DELIVERY, offshore_islands: true } });
   await approveOffers(['wds2', 'wds3']);
   const items = (await pub('GET', '/api/basket/items?ids=wds2,wds3')).j;
-  check('DS14 the basket items say, per artwork, whether offshore islands are covered, and carry the Ireland-only delivery scope',
-    items.items.find(i => i.id === 'wds2').delivery.islands === false && items.items.find(i => i.id === 'wds3').delivery.islands === true && /Republic of Ireland only/.test(items.delivery_scope), items);
+  check('DS14 the basket items say, per artwork, whether offshore islands are covered, and carry the Ireland delivery-included scope',
+    items.items.find(i => i.id === 'wds2').delivery.islands === false && items.items.find(i => i.id === 'wds3').delivery.islands === true && /includes insured delivery to addresses in the Republic of Ireland/.test(items.delivery_scope), items);
   const ISL = { address_line1: 'Teach na Trá', town: 'Inis Oírr', county: 'Galway', eircode: '' };
   r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2', 'wds3'], { island: 'yes' }) });
   check('DS15 a buyer who says the address is on an offshore island cannot buy an artwork whose offer does not cover islands: directed to enquire', r.s === 409 && /offshore island/.test(r.j.error) && /enquire/.test(r.j.error), r.j);
@@ -875,8 +876,8 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
 
   // Ireland-only shown before checkout
   const bp = await pub('GET', '/basket');
-  const iScope = bp.t.indexOf('Republic of Ireland only'), iForm = bp.t.indexOf('id="buy"');
-  check('DS19 the basket page states Ireland-only delivery before the buyer starts checkout (above the items and address form), and the county field says Republic of Ireland',
+  const iScope = bp.t.indexOf('includes insured delivery to addresses in the Republic of Ireland'), iForm = bp.t.indexOf('id="buy"');
+  check('DS19 the basket page states insured delivery is included in Ireland before the buyer starts checkout, and the county field says Republic of Ireland',
     iScope > 0 && iScope < iForm && /County \(Republic of Ireland\)/.test(bp.t) && /offshore island/.test(bp.t), { iScope, iForm });
   const gp = readFileSync(HERE + '../../atlas-tools/plotart_gallery_pages.py', 'utf8');
   check('DS20 the artwork-page basket note (gallery generator) says online purchase delivers in the Republic of Ireland only', /Online purchase delivers in the Republic of Ireland only; for delivery elsewhere, please enquire/.test(gp));
@@ -945,11 +946,11 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
     const tryOpen = (ids, who) => pub('POST', '/basket/checkout', { json: { artworks: ids, accept_terms: 'PA-BBT-TEST-01', ...who } });
     await ready('waml1', 9800, 30000); await ready('waml2', 9999, 0); await ready('waml3', 6000, 0); await ready('waml4', 6000, 0); await ready('waml5', 500, 0);
     let calls = M.calls.length;
-    r = await tryOpen(['waml1'], AB(1));
+    r = await tryOpen(['waml1', 'waml5'], AB(1));
     const ac1 = await one("SELECT * FROM aml_cases WHERE buyer_email = 'aml1@example.test'");
-    check('AB1 EUR 9,800 + EUR 300 delivery through the public basket: held with the approved message, no Stripe call, no basket, a case on the desk',
+    check('AB1 published delivered prices totalling EUR 10,300 through the public basket: held with the approved message, no Stripe call, no basket, a case on the desk',
       r.s === 409 && r.j.error === 'For purchases of this value, PlotArt is required to complete additional verification checks under Irish anti-money laundering legislation. We will contact you to assist with the next steps.'
-      && M.calls.length === calls && !(await one("SELECT * FROM checkout_baskets WHERE buyer_email = 'aml1@example.test'")) && ac1 && ac1.aggregate_cents === 1_010_000, { r: r.j, ac1 });
+      && M.calls.length === calls && !(await one("SELECT * FROM checkout_baskets WHERE buyer_email = 'aml1@example.test'")) && ac1 && ac1.aggregate_cents === 1_030_000, { r: r.j, ac1 });
     r = await tryOpen(['waml2'], AB(2));
     check('AB2 EUR 9,999 with no delivery opens the basket as before (ordinary checkout unaffected)', r.s === 200 && !!r.j.url, r.j);
     r = await tryOpen(['waml3'], AB(3));

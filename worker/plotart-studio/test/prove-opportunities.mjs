@@ -46,6 +46,8 @@ console.log('— the artist side');
 let r = await call('GET', '/api/opportunities', ORLA);
 check('O1 before answering: nothing saved (saved: null), no row, and the county on her profile is offered as a starting point only',
   r.s === 200 && r.j.installed && r.j.saved === null && r.j.suggested_county === 'Galway' && await rows() === 0, JSON.stringify(r.j).slice(0, 300));
+check('O1a retired hosting and hire programmes are not offered to artists',
+  !('living_gallery' in r.j.options.interests) && !('art_for_hire' in r.j.options.interests) && !('venues' in r.j.options.interests), JSON.stringify(r.j.options.interests));
 r = await call('GET', '/api/opportunities', CIA);
 check('O2 a profile county that is not one of the 32 is never offered', r.j.suggested_county === null);
 
@@ -169,7 +171,7 @@ check('U1 a first visit: nothing selected, "Not answered yet", no county chosen,
 await shot(p, 'artist-first-visit-1280.png');
 await p.click('#o-save'); await p.waitForTimeout(200);
 check('U2 saving with nothing chosen explains what is needed and stores nothing', /Choose at least one option/.test(await p.locator('#o-err').innerText()) && !(await row('acia')));
-await p.click('[data-k="living_gallery"]'); await p.click('[data-k="mobile_gallery"]');
+await p.click('[data-k="exhibitions"]'); await p.click('[data-k="mobile_gallery"]');
 await p.click('[data-k="online_only"]');
 const afterOnline = await pressed(p), hiddenTr = await p.locator('#o-tr-card').isHidden(), m1 = await p.locator('#o-i-msg').innerText();
 await p.click('[data-k="commissions"]');
@@ -214,7 +216,7 @@ check('U11 the county on the artist\'s profile is offered and labelled as change
   await p.inputValue('#o-county') === 'Galway' && /Change it if your work is kept somewhere else/.test(await p.locator('#o-county-h').innerText())
   && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth) && p.errs.length === 0);
 await shot(p, 'artist-first-visit-390.png');
-await p.click('[data-k="living_gallery"]'); await p.click('[data-k="art_for_hire"]'); await p.click('[data-k="deliver"]'); await p.click('[data-prov="Connacht"]'); await p.click('[data-k="Clare"]');
+await p.click('[data-k="exhibitions"]'); await p.click('[data-k="talks"]'); await p.click('[data-k="deliver"]'); await p.click('[data-prov="Connacht"]'); await p.click('[data-k="Clare"]');
 await shot(p, 'artist-filled-390.png');
 await p.click('#o-save'); await p.waitForTimeout(500);
 await shot(p, 'artist-saved-390.png');
@@ -259,7 +261,7 @@ await p.click('.st-opp-ask a'); await p.waitForTimeout(600);
 check('U17 the prompt opens the Opportunities form', /#\/opportunities$/.test(p.url()) && await p.locator('#oform').count() === 1);
 const mob = await p.locator('[data-k="mobile_gallery"]').innerText();
 check('U18 the Mobile Gallery choice describes the existing service (home viewings through participating galleries)', mob === 'Mobile Gallery — home viewings through participating galleries', mob);
-await p.click('[data-k="living_gallery"]'); await p.click('[data-k="deliver"]'); await p.click('[data-k="Dublin"]'); await p.click('#o-save'); await p.waitForTimeout(500);
+await p.click('[data-k="exhibitions"]'); await p.click('[data-k="deliver"]'); await p.click('[data-k="Dublin"]'); await p.click('#o-save'); await p.waitForTimeout(500);
 let f = await page(FOUNDER);
 await f.goto(S.url + '/admin/opportunities', { waitUntil: 'load' }); await f.waitForTimeout(800);
 const benRow1 = await f.locator('#of-list > li', { hasText: 'Ben Test' }).innerText(), kp1 = await f.locator('.st-kpis').innerText();
@@ -275,8 +277,8 @@ await f.selectOption('#of-status', 'online'); const onl = await f.locator('#of-l
 await f.selectOption('#of-status', 'unanswered'); const una = await f.locator('#of-list').innerText();
 await f.selectOption('#of-status', ''); await f.selectOption('#of-reach', 'Dublin'); const dub = await f.locator('#of-list').innerText();
 await f.ctx.close(); await p.ctx.close();
-check('U19 once saved, the prompt is gone; the founder sees the saved answers (Art Hosting, delivers, Dublin)',
-  goneAfter === 0 && /Art Hosting/.test(benRow1) && /Placements, transport: Delivers/.test(benRow1) && /Placements, deliver & collect: Dublin/.test(benRow1) && !/Not answered yet/.test(benRow1), JSON.stringify([goneAfter, benRow1, kp1]));
+check('U19 once saved, the prompt is gone; the founder sees the saved answers (Exhibitions, delivers, Dublin)',
+  goneAfter === 0 && /Exhibitions/.test(benRow1) && /Placements, transport: Delivers/.test(benRow1) && /Placements, deliver & collect: Dublin/.test(benRow1) && !/Not answered yet/.test(benRow1), JSON.stringify([goneAfter, benRow1, kp1]));
 check('U20 after the artist edits to "Online gallery only for now", the founder sees Online only (not unanswered) and the old delivery answers are gone',
   /Online only for now/.test(benRow2) && !/Delivers/.test(benRow2) && onl.includes('Ben Test') && !una.includes('Ben Test') && !dub.includes('Ben Test')
   && (await db.prepare('SELECT COUNT(*) AS n FROM mail_capture').first()).n === mailsBefore, JSON.stringify([benRow2, onl.slice(0, 120), una.slice(0, 200)]));
@@ -314,6 +316,7 @@ check('U22 the form shows the care checkbox (unticked) with its supporting text,
   && !(await p.isChecked('#o-care')) && /care and handling requirements, insurance, transport costs, artwork size limits or availability\?/.test(noteLbl)
   && await p.getAttribute('#o-note', 'maxlength') === '2000' && p.errs.length === 0, JSON.stringify([careLbl, careHint, noteLbl]));
 await p.check('#o-care'); await p.fill('#o-note', long);
+await p.click('[data-k="exhibitions"]');
 const cnt = await p.locator('#o-note-n').innerText();
 await shot(p, 'artist-care-note-1280.png');
 await p.click('#o-save'); await p.waitForTimeout(500);

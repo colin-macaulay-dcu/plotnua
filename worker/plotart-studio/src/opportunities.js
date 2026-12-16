@@ -49,7 +49,7 @@ export async function publicFor(env, artistId) {
   return R.publicKeys(parse(await one(env, 'SELECT * FROM artist_opportunities WHERE artist_id = ?', artistId)));
 }
 
-const OPTIONS = { interests: R.INTERESTS, transport: R.TRANSPORT, transport_clash: R.TRANSPORT_CLASH, provinces: R.PROVINCES, coverage: R.COVERAGE, note_max: R.NOTE_MAX };
+const OPTIONS = { interests: R.ACTIVE_INTERESTS, transport: R.TRANSPORT, transport_clash: R.TRANSPORT_CLASH, provinces: R.PROVINCES, coverage: R.COVERAGE, note_max: R.NOTE_MAX };
 const options = (care, pub, v27 = false) => ({ ...(care ? { ...OPTIONS, care: R.CARE } : { ...OPTIONS, note_max: R.NOTE_MAX_BEFORE_0010, care: null }),
   public: pub ? { ...R.PUBLIC, keys: R.PUBLIC_KEYS, notice: R.PUBLIC_NOTICE } : null,
   ...(v27 ? { transport: R.TRANSPORT_27, transport_clash: R.TRANSPORT_CLASH_27, placement_area: R.PLACEMENT_AREA, v27: true } : { v27: false }) });
@@ -84,7 +84,7 @@ export async function save(env, artist, body) {
   // country); "No delivery" or "By arrangement" has none.
   if (p.placement_area === 'general') {
     const g = await one(env, 'SELECT scope FROM artist_delivery WHERE artist_id = ?', artist.id).catch(() => null);
-    if (!g || g.scope === 'none') throw new Bad('“Same as my general delivery” needs a delivery area in your Profile first (“Delivering to buyers and hirers”).');
+    if (!g || g.scope === 'none') throw new Bad('“Same as my general delivery” needs a delivery area in your Profile first (“Sales and delivery”).');
   }
   // With 'general' the artist's own placement area is kept exactly as stored (restored if they choose 'own' again).
   const keepOwn = p.placement_area === 'general';

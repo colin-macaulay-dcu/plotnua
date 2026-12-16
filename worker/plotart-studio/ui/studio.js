@@ -253,7 +253,7 @@
     // account set-up and artwork purchase are separate (23 Nov 2026): a set-up account never reads as "everything is for sale"
     const d = r.delivery || { arranged: 0, fixed_waiting: 0 };
     if (r.ready) body = `<p class="st-os-state"><span class="st-os-dot on" aria-hidden="true"></span>Account set up for online sales</p>
-      <p class="st-muted" style="margin:0"><b style="color:var(--ivory);font-weight:500">${o.purchasable} of ${plural(o.available, 'available artwork', 'available artworks')} can be bought online.</b>${d.arranged ? ` ${d.arranged} with delivery arranged personally (buyers enquire).` : ''}${d.fixed_waiting ? ` ${d.fixed_waiting} waiting for PlotArt to review the delivery price.` : ''}</p>`;
+      <p class="st-muted" style="margin:0"><b style="color:var(--ivory);font-weight:500">${o.purchasable} of ${plural(o.available, 'available artwork', 'available artworks')} can be bought online with insured delivery included.</b>${d.arranged ? ` ${d.arranged} not set up for online purchase.` : ''}${d.fixed_waiting ? ` ${d.fixed_waiting} waiting for PlotArt to review the delivery-included price.` : ''}</p>`;
     else if (r.started) body = `<div class="st-os-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.total}" aria-valuenow="${r.done}" aria-label="Online sales set-up"><span style="width:${Math.round(100 * r.done / r.total)}%"></span></div>
       <p class="st-os-state">${r.done} of ${r.total} steps done</p><p class="st-muted" style="margin:0">Next: ${E(LBL[r.next])}</p>`;
     else body = `<p class="st-muted" style="margin:0">Let buyers buy your available artworks online, with one secure card payment. You remain the seller and are paid into your own Stripe account. Your gallery and enquiries work exactly as now whether or not you set this up.</p>`;
@@ -459,15 +459,15 @@
       const loc = d.location, abroad = loc && loc.country !== 'IE' && !(loc.country === 'GB' && loc.county);
       const area = S.choice && !['collection', 'arrangement', 'none'].includes(S.choice);
       const asked = d.delivery && d.delivery.show_delivery;
-      dc.innerHTML = `<h3>Delivering to buyers and hirers</h3>
-        <p class="st-muted" style="margin:0 0 14px">Where you can get a sold or hired artwork to, and how. Separate from where you’re based, and from temporary placements (asked in Opportunities &amp; delivery).</p>
+      dc.innerHTML = `<h3>Sales and delivery</h3>
+      <p class="st-muted" style="margin:0 0 14px">Where you can deliver a sold artwork, and how. This is separate from where you’re based. Online purchases use the insured delivery-included price you set for each artwork.</p>
         ${S.choice ? '' : `<p class="st-muted" style="margin:0 0 10px"><b style="color:var(--ivory);font-weight:500">${S.legacyNone ? 'Please choose again.' : 'Not answered yet.'}</b> ${S.legacyNone ? 'You answered “No delivery or by arrangement” before; these are now two separate answers.' : 'Choose one, including “No delivery” or “By arrangement” if that’s your answer.'}</p>`}
-        <fieldset class="st-f" style="border:0;padding:0;margin:0 0 12px"><legend class="st-sr">Delivery to buyers and hirers</legend>${SC.filter(([k]) => k !== 'country' || abroad).map(([k, t]) => `<label class="st-check"><input type="radio" name="del-scope" value="${k}"${S.choice === k ? ' checked' : ''} style="accent-color:var(--terra);width:20px;height:20px"> ${E(t)}</label>`).join('')}</fieldset>
+        <fieldset class="st-f" style="border:0;padding:0;margin:0 0 12px"><legend class="st-sr">Delivery of sold artworks to buyers</legend>${SC.filter(([k]) => k !== 'country' || abroad).map(([k, t]) => `<label class="st-check"><input type="radio" name="del-scope" value="${k}"${S.choice === k ? ' checked' : ''} style="accent-color:var(--terra);width:20px;height:20px"> ${E(t)}</label>`).join('')}</fieldset>
         ${S.choice === 'counties' ? `<div class="st-f" role="group" aria-label="Counties you deliver to">${Object.entries(d.provinces).map(([p, cs]) => `<p class="st-muted" style="margin:12px 0 6px">${p}</p><div class="st-county-grid">${cs.map(c => `<label class="st-check"><input type="checkbox" name="del-county" value="${c}"${S.counties.includes(c) ? ' checked' : ''} style="accent-color:var(--terra);width:18px;height:18px"> ${c}</label>`).join('')}</div>`).join('')}</div>` : ''}
         ${V27 && area ? `<fieldset class="st-f" style="border:0;padding:0;margin:4px 0 12px"><legend style="padding:0;margin:0 0 6px">How would it travel? <span class="st-muted">Choose any that apply</span></legend>${Object.entries(d.methods).map(([k, t]) => `<label class="st-check"><input type="checkbox" name="del-how" value="${k}"${S.methods.includes(k) ? ' checked' : ''} style="accent-color:var(--terra);width:20px;height:20px"> ${E(t)}</label>`).join('')}</fieldset>` : ''}
         ${asked ? `<div class="st-loc-confirm" role="status">Earlier you asked for your delivery areas to be shown publicly once available. That earlier choice won’t be used: if PlotArt offers this in future, you’ll be asked again. <button type="button" class="st-linkbtn" id="del-withdraw">Withdraw that request now</button></div>` : ''}
         <p class="st-hint" style="margin:0 0 10px">Your delivery areas and how you deliver aren’t shown publicly.</p>
-        <div class="st-actions"><button class="st-btn st-btn--solid" type="button" id="del-save">Save delivery to buyers and hirers</button></div><p class="st-err" id="del-msg" aria-live="polite"></p>`;
+        <div class="st-actions"><button class="st-btn st-btn--solid" type="button" id="del-save">Save delivery to buyers</button></div><p class="st-err" id="del-msg" aria-live="polite"></p>`;
       dc.querySelectorAll('input[name="del-scope"]').forEach(i => i.addEventListener('change', () => paintDel(dState())));
       const save = async extra => {
         const msg = $('#del-msg', dc); msg.textContent = '';
@@ -687,9 +687,9 @@
     hirePanel(w.id);
   }
 
-  /* ------------------------------------------------------------- Art for Hire (separate, optional; Stage 3B-2)
-     Shown only once Art for Hire is open (terms issued and switched on), or while a work is still offered so the artist
-     can always take it off. Nothing here changes the gallery. Screen and photo choices are willingness to discuss only. */
+  /* ------------------------------------------------------------- Legacy Art for Hire (separate, optional; Stage 3B-2)
+     Closed to new participants. It remains available only to an artist who already accepted it, or while a historic work
+     is still offered, so records and withdrawal controls are preserved. Nothing here changes the gallery. */
   const HIRE = {
     availability: { now: 'Available for hire now', from: 'Available from a date', not_now: 'Not available for hire at the moment' },
     screen_use: { none: 'No', background: 'Open to discussing background use on screen', featured: 'Open to discussing featured use on screen' },
@@ -703,10 +703,7 @@
     let H;
     try { H = await api('GET', '/api/hire'); } catch { return; }                    // not installed: nothing shown
     const it = H.works.find(x => x.artwork_id === workId);
-    if (!it || (!H.active && !it.hire.offered)) {
-      if (H.enabled && H.terms && it) box.innerHTML = `<section class="st-card"><h3>Commercial hire (optional)</h3><p class="st-muted" style="margin:0">Art for Hire is separate from your gallery and from your Founding Artist agreement. ${H.left ? 'You have left Art for Hire.' : 'To take part, read and accept the Art for Hire Artist Terms first.'} <a href="#/hire">Art for Hire</a></p></section>`;
-      return;
-    }
+    if (!it || (!H.active && !it.hire.offered)) return;
     const h = it.hire, sel = (k, map) => `<select name="hire_${k}" id="hire_${k}">${Object.entries(map).map(([v, t]) => `<option value="${v}"${String(h[k] ?? '') === v ? ' selected' : ''}>${E(t)}</option>`).join('')}</select>`;
     box.innerHTML = `<section class="st-card" aria-labelledby="hireh"><h3 id="hireh">Commercial hire (optional)</h3>
       <p class="st-muted" style="margin:0 0 10px">Separate from your gallery. Off unless you switch it on. PlotArt checks each work before it is listed, and you can take it off at any time.</p>
@@ -739,20 +736,18 @@
   async function hireView() {
     let H;
     try { H = await api('GET', '/api/hire'); } catch { H = null; }
-    if (!H || !H.enabled || !H.terms) { app.innerHTML = '<div class="st-card"><h2>Art for Hire</h2><p class="st-muted">Art for Hire is not open yet.</p></div>'; return; }
+    if (!H || !H.enabled || !H.terms || !H.active) { dashboard(); return; }
     app.innerHTML = `<h1 class="st-h1">Art for Hire</h1>
       <p class="st-sub">Optional, and separate from your gallery and your Founding Artist agreement. PlotArt only introduces hirers to you; any hire, fee, replacement value or screen-use permission is agreed between you and the hirer.</p>
       <section class="st-card"><h3>${E(H.terms.title)} <span class="st-muted">(${E(H.terms.doc_id)})</span></h3>
         <p><a href="/hire-terms/${E(H.terms.doc_id)}.pdf" target="_blank" rel="noopener">Read the Art for Hire Artist Terms (PDF)</a></p>
-        ${H.active ? `<p class="ok">You accepted these terms on ${E(new Date(H.accepted_at).toLocaleDateString('en-IE'))}.</p>
-          <label class="st-check"><input type="checkbox" id="lv"> I want to leave Art for Hire. All my works come off hire at once; my gallery is not affected.</label>
-          <button class="st-btn st-btn--danger" id="lvb" disabled>Leave Art for Hire</button>`
-        : `<label class="st-check"><input type="checkbox" id="acc"> ${E(H.statement)}</label><button class="st-btn st-btn--solid" id="accb" disabled>Accept</button>`}
+        <p class="ok">You accepted these terms on ${E(new Date(H.accepted_at).toLocaleDateString('en-IE'))}.</p>
+        <label class="st-check"><input type="checkbox" id="lv"> I want to leave Art for Hire. All my works come off hire at once; my gallery is not affected.</label>
+        <button class="st-btn st-btn--danger" id="lvb" disabled>Leave Art for Hire</button>
         <p class="st-err" id="herr" aria-live="polite"></p></section>
       <div id="hirereports"></div>`;
     const pair = (c, b, fn) => { const x = $(c), y = $(b); if (!x) return; x.addEventListener('change', () => { y.disabled = !x.checked; });
       y.addEventListener('click', async () => { y.disabled = true; try { await fn(); await hireView(); } catch (e) { $('#herr').textContent = e.message; y.disabled = !x.checked; } }); };
-    pair('#acc', '#accb', async () => { await api('POST', '/api/hire/accept', { confirm: true, doc_id: H.terms.doc_id }); say('Accepted'); });
     pair('#lv', '#lvb', async () => { await api('POST', '/api/hire/leave', { confirm: true }); say('You have left Art for Hire'); });
     await hireReports();
   }
@@ -1185,7 +1180,10 @@
     // new answers: the box starts UNTICKED (founder decision 16 Nov 2026: showing is always the artist's active choice);
     // answers saved before the choice existed stay "not decided" (null) until the artist confirms in the panel at the top,
     // so saving the form never changes that by itself
-    const st = sv ? { interests: [...sv.interests], county: sv.artwork_county || '', transport: [...sv.transport], mode: sv.coverage_mode, counties: [...sv.coverage_counties], care: !!sv.care_condition, note: sv.note || '', pub: sv.public_display ?? null }
+    // Retired programmes can remain in historic records, but they never reappear as invisible selected answers in the
+    // current form. If the artist next saves, the current active choices become their current preferences.
+    const activeInterests = sv ? sv.interests.filter(k => Object.hasOwn(O.interests, k)) : [];
+    const st = sv ? { interests: activeInterests, county: sv.artwork_county || '', transport: [...sv.transport], mode: sv.coverage_mode, counties: [...sv.coverage_counties], care: !!sv.care_condition, note: sv.note || '', pub: sv.public_display ?? null }
       : { interests: [], county: d.suggested_county || '', transport: [], mode: null, counties: [], care: false, note: '', pub: false };
     let offerC = false;
     let last = JSON.stringify(st), savedAt = sv ? sv.updated_at : null;
@@ -1226,7 +1224,7 @@
       </div></section>
       <section class="st-card" id="o-tr-card"><fieldset class="st-opp-fs">
         <legend><h2 class="st-opp-q">For temporary placements, how could your work get there and back?</h2></legend>
-        <p class="st-hint" style="margin:0">Exhibitions, Art Hosting in homes, businesses and venues, Mobile Gallery and hire placements. Choose any that fit. This is separate from how you send a sold or hired work to a customer.</p>
+        <p class="st-hint" style="margin:0">For an exhibition or Mobile Gallery opportunity, choose any that fit. Business rental transport is agreed only when you approve a real placement. This is separate from delivering a sold work.</p>
         <div class="st-opts">${Object.entries(O.transport).map(([k, v]) => btn('t', k, v, on(st.transport, k))).join('')}</div>
         <p class="st-opp-msg" id="o-t-msg" aria-live="polite"></p>
         ${legacy && on(st.transport, 'courier') ? '<p class="st-loc-confirm" role="status" style="margin:10px 0 0">You chose “a courier or art transporter” before. These are now two answers, standard courier and specialist art transport: please check which apply, then save.</p>' : ''}
@@ -1234,7 +1232,7 @@
       </fieldset></section>
       <section class="st-card" id="o-cov-card"><fieldset class="st-opp-fs">
         <legend><h2 class="st-opp-q">For temporary placements, where could you deliver and collect?</h2></legend>
-        ${d.general ? `<div class="st-opp-ref"><p class="st-hint" style="margin:0">Your general delivery to buyers and hirers (Profile): <b style="color:var(--ivory);font-weight:500">${E(d.general.line)}</b>.</p>
+        ${d.general ? `<div class="st-opp-ref"><p class="st-hint" style="margin:0">Your sales delivery area (Profile): <b style="color:var(--ivory);font-weight:500">${E(d.general.line)}</b>.</p>
           ${['counties', 'republic', 'northern_ireland', 'island'].includes(d.general.scope) ? '<button type="button" class="st-btn st-btn--small" id="o-from-gen" style="margin-top:8px">Start from my general delivery</button>' : ''}</div>` : ''}
         ${legacy ? '<p class="st-loc-confirm" role="status" style="margin:0 0 12px">You can now choose “Same as my general delivery”. Your earlier answer is shown below as you saved it: please check it and save.</p>' : ''}
         ${V27 ? `<div class="st-opts" style="margin-top:4px" role="group" aria-label="Delivery and collection area for placements">${btn('a', 'general', O.placement_area.general, st.area === 'general', 'st-opt--alone')}${btn('a', 'own', O.placement_area.own, st.area === 'own', 'st-opt--alone')}${btn('a', 'ask', O.coverage.ask, st.area === 'ask', 'st-opt--alone')}</div>
@@ -1276,7 +1274,7 @@
       if (V27) {
         $('#o-own').hidden = st.area === 'general' || st.area === 'ask';   // choosing an area or a county here means "a different area"
         const ga = app.querySelector('[data-g="a"][data-k="general"]'); ga.disabled = !canGeneral();
-        $('#o-gen-h').textContent = !canGeneral() ? 'To use “Same as my general delivery”, first choose a delivery area in your Profile (“Delivering to buyers and hirers”).'
+        $('#o-gen-h').textContent = !canGeneral() ? 'To use “Same as my general delivery”, first choose a delivery area in your Profile (“Sales and delivery”).'
           : st.area === 'general' ? `Placements will follow your Profile: ${d.general.line}. If you change it there, this follows. Your own area${st.mode ? ' is kept and comes back if you choose “A different area”' : ' stays empty'}.` : '';
         if ($('#o-from-gen')) $('#o-from-gen').hidden = st.area === 'general' || st.area === 'ask';
       }

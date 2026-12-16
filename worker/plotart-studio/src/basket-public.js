@@ -108,7 +108,7 @@ function basketPage(env) {
 <div class="grid bk"><section aria-label="Artworks"><div id="items"><p class="empty">Loading your basket…</p></div><div id="sellers"></div>
 <noscript><p class="note">The basket needs JavaScript. You can still enquire about any artwork from its page in the gallery.</p></noscript></section>
 <aside class="panel" aria-label="Order summary"><table class="sum"><tbody>
-<tr><td>Artworks</td><td id="t-art">—</td></tr><tr><td>Delivery</td><td id="t-del">—</td></tr><tr class="tot"><td>Total</td><td id="t-tot">—</td></tr></tbody></table>
+<tr><td>Insured delivery</td><td>Included</td></tr><tr class="tot"><td>Total</td><td id="t-tot">—</td></tr></tbody></table>
 <form id="buy" novalidate hidden><fieldset><legend>Delivery address</legend>
 <label>Full name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
@@ -146,11 +146,11 @@ it.ok?el('p',{'class':'meta',text:it.delivery.window+' · '+it.delivery.tracking
 it.ok?el('p',{'class':'meta',text:'Delivery in the Republic of Ireland'+(it.delivery.islands?', including offshore islands':' (mainland; offshore islands by enquiry)')}):null,
 it.ok?el('p',{'class':'meta',text:it.delivery.returns}):null,
 !it.ok?el('p',{'class':'why',text:it.reason}):null,rm]);
-var price=it.ok?el('div',{'class':'price'},[document.createTextNode(eur(it.price_cents)),el('span',{'class':'d',text:'+ '+eur(it.delivery_cents)+' delivery'})]):el('div',{'class':'price'});
+var price=it.ok?el('div',{'class':'price'},[document.createTextNode(eur(it.total_cents)),el('span',{'class':'d',text:'insured delivery included'})]):el('div',{'class':'price'});
 box.appendChild(el('article',{'class':'item'+(it.ok?'':' off')},[art,info,price]))});
 renderSellers(data.items.filter(function(i){return i.ok}));
 var ok=data.items.filter(function(i){return i.ok}),artists={};ok.forEach(function(i){artists[i.artist]=1});
-document.getElementById('t-art').textContent=eur(data.totals.artworks_cents);document.getElementById('t-del').textContent=eur(data.totals.delivery_cents);document.getElementById('t-tot').textContent=eur(data.totals.total_cents);
+document.getElementById('t-tot').textContent=eur(data.totals.total_cents);
 var can=data.open&&ok.length>0&&ok.length===data.items.length;form.hidden=!data.open||!ok.length;document.getElementById('closed').hidden=data.open;
 document.getElementById('pay').disabled=!can;document.getElementById('pay').textContent=payLabel();if(data.terms){var t=document.getElementById('terms');t.href='/terms/'+data.terms.doc_id+'.html';t.textContent='purchase terms ('+data.terms.doc_id+')'}
 if(ok.length!==data.items.length&&ok.length)showErr('Remove the artworks that are no longer available to continue.');else hideErr()}
@@ -185,7 +185,7 @@ function statusPage(env, token, v, msg = null) {
   const pending = ['open', 'authorising', 'capturing'].includes(v.status);
   const rows = v.lines.map(l => `<article class="item st"><div><h3>${esc(l.title || 'Original artwork')}</h3>
 <p class="by">by ${esc(l.artist)}</p>
-<p class="meta">${eur(l.artwork_cents)} + ${eur(l.delivery_cents)} delivery${l.delivery_window ? ` · delivered in ${esc(l.delivery_window)}` : ''}</p>
+<p class="meta">${eur(l.total_cents)} · insured delivery included${l.delivery_window ? ` · delivered in ${esc(l.delivery_window)}` : ''}</p>
 ${l.action ? `<p><a class="btn inl" href="/b/${esc(token)}/authenticate/${esc(l.order)}">Confirm payment</a></p>` : ''}
 ${l.confirmation ? `<p class="small"><a href="/b/${esc(token)}/confirmation/${esc(l.order)}">View confirmation</a></p>` : ''}</div>
 <div class="price">${eur(l.total_cents)}${l.action ? '<span class="d"><span class="state action_required">Needs confirmation</span></span>' : ''}</div></article>`).join('');

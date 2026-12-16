@@ -1,5 +1,5 @@
 {
- "note": "ISSUED 21 November 2026 with the founder's approval (PA-BBT-2026-11 r2, PA-BAA-2026-11 r2). Installed by migration 0021. Once anyone has accepted an identifier, its file must never change; a changed text gets a new identifier.",
+ "note": "PA-BBT-2026-11 and PA-BAA-2026-11 issued 21 November 2026. Delivery-included PA-BBT-2026-12 and PA-BAA-2026-12 issued 16 December 2026. Once anyone has accepted an identifier, its file must never change; a changed text gets a new identifier.",
  "documents": {
   "PA-BAA-2026-11": {
    "title": "PlotArt Artist Basket Addendum",
@@ -10,6 +10,16 @@
    "title": "PlotArt Basket Purchase Terms",
    "kind": "buyer_basket_terms",
    "html_sha256": "6b30e468265cd4f042eee62ea212a408548afca544f7357cf9e138e2f87b31ff"
+  },
+  "PA-BAA-2026-12": {
+   "title": "PlotArt Artist Basket Addendum",
+   "kind": "artist_basket_addendum",
+   "html_sha256": "1e5eddf9d10fae11dfaff54faa7675c07d800dd2980a185e4715fa094a3f3bc4"
+  },
+  "PA-BBT-2026-12": {
+   "title": "PlotArt Basket Purchase Terms",
+   "kind": "buyer_basket_terms",
+   "html_sha256": "b1b34b6d7f42f74ee8ec7842246e574f8ca05bde8c768e0e3fbef7a6c2d0e89b"
   }
  }
 }
