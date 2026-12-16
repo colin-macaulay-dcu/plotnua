@@ -2320,15 +2320,9 @@ async function route(req, env) {
   }
   if (p.startsWith('/api/checkout')) {
     if (p === '/api/checkout' && m === 'GET') {
-      const view = await CO.artistView(env, artist), terms = await termsFor(env, artist.id);
-      return json({ ok: true, ...view, ...(AG.REVISED.includes(terms?.agreement_version) ? { agreement_unavailable: AG.R2_CHECKOUT_NOTE, checkout_available: false } : {}) });
+      return json({ ok: true, ...(await CO.artistView(env, artist)) });
     }
     if (!(await CO.installed(env))) return json({ ok: false, error: 'The payment pilot is not available' }, 404);
-    if (m === 'POST' && (p === '/api/checkout/opt-in' || p === '/api/checkout/basket/opt-in')) {
-      const terms = await termsFor(env, artist.id);
-      if (AG.REVISED.includes(terms?.agreement_version))
-        throw new Bad(AG.R2_CHECKOUT_NOTE, 409);
-    }
     const b = m === 'GET' ? null : await req.json().catch(() => ({}));
     if (p === '/api/checkout/opt-in' && m === 'POST') return json({ ok: true, ...(await CO.optIn(env, artist, b)) });
     if (p === '/api/checkout/leave' && m === 'POST') return json({ ok: true, ...(await CO.leave(env, artist)) });
