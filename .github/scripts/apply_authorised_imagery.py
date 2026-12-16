@@ -342,6 +342,122 @@ HAND_ASSETS = [
         # isolated product shot. No stronger candidate exists.
         "products": ["recLEonLKyhNTUiAt"],
     },
+    # ---- THE POD FACTORY (10 Dec 2026, review branch) -------------------
+    # Grant IPO-050 (11 Nov 2026, founder-confirmed): "showcase our products
+    # with direct credits to our website". These seven photographs are already
+    # published on suppliers/the-pod-factory.html with founder approval for
+    # production (showcase.json, sha256 recorded there). NO ATLAS ASSET RECORD
+    # EXISTS, so the ids are PlotNua references, as for the Powersheds
+    # customer photographs above. PRODUCT ASSOCIATION IS THE SUPPLIER'S OWN:
+    # each photograph's source page is that model's own product page on
+    # thepodfactory.ie, which is also the product URL Atlas holds for the
+    # canonical product (Pod 17 rec6emodtImdSPOUm, Pod 22 recwB65msRX01JISW).
+    # Exterior first, so the card leads with the building; interior last.
+    # Pod 52, Pod 72 and the house extension are homes, not garden rooms, and
+    # are not linked.
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2023/05/Showroom-Pod-17-scaled.jpg",
+        "alt": "A single-storey garden pod with cedar cladding, a dark grey render frame and full-height anthracite glazing, beside a paved yard.",
+        "products": ["rec6emodtImdSPOUm"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-02-POD17-DOORS-OPEN",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Showroom-Ireland.jpg",
+        "alt": "A cedar-clad garden pod with its folding glass doors open onto a paved yard, showing a desk and chairs inside.",
+        "products": ["rec6emodtImdSPOUm"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-03-POD17-NIGHT",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-17-Pod-Factory-Ireland.jpg",
+        "alt": "A garden pod lit at night, its glazed front showing a furnished interior, with downlights under the roof edge.",
+        "products": ["rec6emodtImdSPOUm"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-04-POD17-INTERIOR",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Office-Pod-17-Pod-Factory-Ireland.jpg",
+        "alt": "Inside a garden pod: a grey corner sofa, a striped rug and a small desk with a yellow chair, under white walls.",
+        "products": ["rec6emodtImdSPOUm"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Pod-22-Ireland.jpg",
+        "alt": "A long cedar-clad garden pod with white render corners and two glazed openings, on a lawn in a suburban back garden.",
+        "products": ["recwB65msRX01JISW"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-06-POD22-WIDE",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Garden-Room-Ireland-Pod-22.jpg",
+        "alt": "A cedar and white-render garden pod at the end of a long, planted back garden with a curving path.",
+        "products": ["recwB65msRX01JISW"],
+    },
+    {
+        "asset": "PN-ASSET-PODFACTORY-PF-07-POD22-GRAVEL",
+        "organisation": "The Pod Factory",
+        "url": "https://www.thepodfactory.ie/wp-content/uploads/2022/03/Granny-Flat-Garden-Room-22-Ireland.jpg",
+        "alt": "A cedar-clad pod front with a sliding glass door, a cast-iron bench and potted flowers on gravel.",
+        "products": ["recwB65msRX01JISW"],
+    },
+
+    # ---- NOOK PREFAB (10 Dec 2026, review branch) ------------------------
+    # Grant OUTREACH-NOOK-PREFAB-20261002 (11 Nov 2026, founder-confirmed):
+    # NOOK supplied six files and gave written permission to HOST them on
+    # PlotNua. These are PlotNua's hosted 1600 px copies, already published on
+    # suppliers/nook-prefab.html and bound by image-provenance-records.json.
+    # The rights record declares PlotNua's own NOOK folder as the delivery
+    # scope (image-rights-records.json, same date). PRODUCT ASSOCIATION IS
+    # THE SUPPLIER'S OWN: NOOK named every file by model (NOOK-10-..., NOOK-20-...).
+    # One photograph (NOOK 10, installed in Spain); five visualisations of the
+    # NOOK 20, each alt text beginning "Visualisation:" so no surface can
+    # present a render as a photograph. Exterior first; interiors last.
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-10-INSTALLED-SPAIN",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-10-installed-spain-1600.jpg",
+        "alt": "A finished NOOK 10 in timber cladding with a full-height sliding glass front, installed in a sunny walled garden in Spain, with outdoor sofas on the lawn.",
+        "products": ["recDa5vihxcYG9xoH"],
+    },
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-oak-garden-room-1600.jpg",
+        "alt": "Visualisation: A NOOK 20 garden room clad in oak-toned timber, with a full-height sliding glass front and a covered porch opening onto a timber deck, set on a lawn among mature trees and flowering borders.",
+        "products": ["rectQX4XpBbD6H3LU"],
+    },
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-20-BLACK-HOME-OFFICE",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-black-home-office-1600.jpg",
+        "alt": "Visualisation: A NOOK 20 clad in black timber at the end of a garden, its glass front showing a home office with a desk, shelving and track lighting, beside an olive tree in a planter.",
+        "products": ["rectQX4XpBbD6H3LU"],
+    },
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-20-INTERIOR-KITCHEN-BATHROOM",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-kitchen-bathroom-1600.jpg",
+        "alt": "Visualisation: Inside a NOOK 20: a pale oak-lined room with a sofa and rug, a fitted kitchen under a garden-facing window, a bathroom behind an oak partition, and glass doors to the garden.",
+        "products": ["rectQX4XpBbD6H3LU"],
+    },
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-20-INTERIOR-WINDOW-SEAT",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-window-seat-1600.jpg",
+        "alt": "Visualisation: Inside a NOOK 20: an oak-lined room with a cushioned window seat set into the joinery under a garden window, a sofa, a rug and floor cushions.",
+        "products": ["rectQX4XpBbD6H3LU"],
+    },
+    {
+        "asset": "PN-ASSET-NOOK-NOOK-20-INTERIOR-BEDROOM-BATHROOM",
+        "organisation": "NOOK Prefab (espacio NOOK)",
+        "url": "https://plotnua.ie/assets/suppliers/nook-prefab/nook-20-interior-bedroom-bathroom-1600.jpg",
+        "alt": "Visualisation: Inside a NOOK 20: a double bed against a pale wall with artwork, an oak-clad bathroom partition, a sofa and coffee table, and sliding glass doors onto the garden.",
+        "products": ["rectQX4XpBbD6H3LU"],
+    },
 ]
 
 
@@ -644,7 +760,21 @@ def prove(doc_before, grants):
 
         # G7 — the scoping rule is authoritative, per supplier.
         grant = grants[key]
-        hosts = grant.get("permitted_delivery_hosts") or []
+        # G7 IS ABOUT SHARED HOSTS. A delivery host that IS the supplier's
+        # own domain (The Pod Factory declares www.thepodfactory.ie
+        # /wp-content/uploads/) is already authorised by the own-domain rule
+        # in resolve(), exactly as Elm's WordPress uploads are without any
+        # delivery entry, so stripping its prefix cannot and should not
+        # de-authorise it. The guard still runs, unchanged, for every host
+        # that is NOT the supplier's own domain -- the CDN case it exists for.
+        own = (grant.get("permitted_domain") or "").lower()
+        own = own[4:] if own.startswith("www.") else own
+        def _shared(h):
+            h = (h or "").lower()
+            h = h[4:] if h.startswith("www.") else h
+            return not (own and (h == own or h.endswith("." + own)))
+        hosts = [h for h in (grant.get("permitted_delivery_hosts") or [])
+                 if _shared(h.get("host"))]
         if hosts:
             bare = copy.deepcopy(grants)
             b = copy.deepcopy(grant)

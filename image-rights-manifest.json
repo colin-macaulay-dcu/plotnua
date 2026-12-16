@@ -1,6 +1,6 @@
 {
   "schema": "plotnua.image-rights.manifest.v1",
-  "generated": "2026-12-03",
+  "generated": "2026-12-10",
   "source_of_record": "Atlas Core · Image Permission Outreach (tblDnEVrH26beMy1B)",
   "governance": "GENERATED, NOT HAND-EDITED. Produced by .github/scripts/generate_image_rights_manifest.py from image-rights-records.json, which carries the canonical rights records and the Atlas id behind each one. It is the input to atlas-tools/validate-image-rights.js, which runs in the publish path and refuses to publish any supplier image without a live grant here. Regenerate and commit it in the same act as recording a grant or a withdrawal: the gate refuses a manifest older than 30 days precisely so a stale one cannot quietly authorise anything.",
   "reality_note": "PlotNua publishes supplier imagery for 24 supplier(s) under a live grant: TRIQBRIQ AG, Powersheds, Yard Box, Superior Pergola Ireland, Hutsmith, Garden Room Ireland, Elm Landscaping, Don Modular Homes, BIOBUILDS, Tanktribe, OGNYX, Irish Sauna Company, ÖÖD House, Nua Modular, The Mobile Pods, Gardenhouse24 Ireland, Arctic Wellness, NOOK Prefab (espacio NOOK), The Pod Factory, Hang-It, FastLane Couriers, DropBy, N.I. Couriers, AromaBuff. Every other supplier row in Image Permission Outreach reads Unknown — Awaiting Reply, and no other supplier image is published anywhere on the site.",
@@ -1441,6 +1441,13 @@
       "organisation_name": "NOOK Prefab (espacio NOOK)",
       "permission_outcome": "Granted with Conditions — Founder Confirmed",
       "permitted_domain": "nookprefab.com",
+      "permitted_delivery_hosts": [
+        {
+          "host": "plotnua.ie",
+          "path_prefix": "/assets/suppliers/nook-prefab/",
+          "why": "PlotNua's own hosted copies, which this grant expressly permits ('You're welcome to host the photographs and visualisations we sent on PlotNua'). The prefix is NOOK's folder alone, and every file in it is bound by image-provenance-records.json (P2 bytes, P4 live grant). Declared 10 Dec 2026 so Your Plot can show the same six images for the two models NOOK named in its filenames; no new image and no new use."
+        }
+      ],
       "required_credit": "Image: NOOK Prefab",
       "evidence": "Written permission from NOOK Prefab's co-founder by email, 11 November 2026: PlotNua may host on PlotNua the photographs and visualisations NOOK sent, once the page goes live. The images are the six NOOK selected and sent to PlotNua by email on 6 November 2026. Recorded in Atlas Image Permission Outreach OUTREACH-NOOK-PREFAB-20261002 (receUDY5Nh2GXZOwh) as Granted with Conditions — Founder Confirmed. Correspondence held privately (evidence reference PN-EVID-RIGHTS-ORG-000209-20261111).",
       "conditions": [

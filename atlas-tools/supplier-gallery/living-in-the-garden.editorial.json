@@ -27,6 +27,12 @@
       "base": null,
       "link": "https://oodhouse.com/",
       "linkNote": "The governed linkBack host www.oodhouse.com resets HTTPS connections (checked 30 Oct 2026); oodhouse.com is the granted domain and loads."
+    },
+    "NOOK Prefab (espacio NOOK)": {
+      "featureHold": "Review branch 10 Dec 2026: cleared imagery was linked to this maker's products for the Your Plot shortlist preview; featuring it in this gallery would displace a current featured maker and is a separate founder decision. Remove this key to feature. Maker Explorer listing and image unchanged."
+    },
+    "The Pod Factory": {
+      "featureHold": "Review branch 10 Dec 2026: cleared imagery was linked to this maker's products for the Your Plot shortlist preview; featuring it in this gallery would displace a current featured maker and is a separate founder decision. Remove this key to feature. Maker Explorer listing and image unchanged."
     }
   },
   "relationships": {},

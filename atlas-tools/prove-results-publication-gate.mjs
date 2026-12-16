@@ -32,7 +32,7 @@ function slice(startNeedle, endNeedle, label) {
 const rights = slice('  function pnAuthorisedImage(product){',
                      '  function normalizePoolProduct(raw){', 'rights block');
 const gate   = slice('  function pnResultPublishable(product){',
-                     '  function rankGardenRoomCandidates(decisionProfile){', 'gate');
+                     '  function rankGardenRoomCandidates(decisionProfile, pnOpts){', 'gate');
 /* Everything scoreCandidate needs, in one contiguous region. */
 const engine = slice('  const AS_BUDGET_BANDS = {',
                      '  function rankCandidates(decisionProfile){', 'engine block');
@@ -261,8 +261,22 @@ console.log('-'.repeat(78));
   const has = (n) => src.split(n).length - 1;
   check('the publishable pool is derived from the gate, exactly once',
         has('const publishableCandidates = allCandidates.filter(pnResultPublishable);') === 1);
-  check('the scored pool is the PUBLISHABLE pool, exactly once',
-        has('const pool = publishableCandidates.slice();') === 1);
+  /* 10 DEC 2026 — ONE OPT-IN, AND ONLY THE PREVIEW HOLDS IT. The founder
+     asked the review-only shortlist preview (?preview=shortlist) to score
+     every eligible product, cleared imagery or not. The default pool is
+     still the PUBLISHABLE pool for every caller that passes no options --
+     the behavioural tests above call it exactly that way -- and the opt-in
+     may appear once in the page, inside the preview block, nowhere else. */
+  check('the scored pool is the PUBLISHABLE pool unless the preview opts in, exactly once',
+        has('const pool = (pnOpts && pnOpts.includeUncleared === true ? allCandidates : publishableCandidates).slice();') === 1);
+  check('the opt-in is used exactly once in the page',
+        has('includeUncleared: true') === 1);
+  {
+    const at = src.indexOf('includeUncleared: true');
+    const block = src.indexOf('const PN_SHORTLIST_PREVIEW = ');
+    check('that one use sits inside the review-only shortlist preview',
+          block > 0 && at > block && at < src.indexOf('LOCAL DEVELOPMENT REVIEW MODE — START (RESULTS R1.2)', block));
+  }
   check('the old ungated pool line is GONE',
         has('const pool = allCandidates.slice();') === 0);
   check('scoring still reads that pool',
@@ -352,6 +366,22 @@ console.log('='.repeat(78));
   check('Best Match is publishable', ordered.length > 0 && L.pnResultPublishable(ordered[0].product));
   check('no frozen product appears anywhere in the visible set',
         ordered.every(e => L.pnResultPublishable(e.product)));
+}
+
+/* 10 DEC 2026 — THE WILDCARD IS A RESULTS SURFACE TOO.
+   selectPlotTwist() puts one product on the Results page as the Wildcard.
+   It read getEligibleAtlasPool() directly, so on an open budget it featured
+   a product with no governed imagery (Waltons' Thoresby). Nothing above
+   could see that: this proof exercised the ranked set only. The selector's
+   own source must now narrow its candidates with pnResultPublishable. */
+console.log('\n' + '='.repeat(78) + '\n  WILDCARD SELECTOR\n' + '='.repeat(78));
+{
+  const body = slice('  function selectPlotTwist(primaryResult, shownIds){',
+                     '\n  }\n', 'selectPlotTwist');
+  check('the Wildcard draws its candidates from the publishable pool',
+        /const pool = eligible\.filter\(pnResultPublishable\)/.test(body));
+  check('the Wildcard does not rank the raw eligible pool',
+        !/pool = getEligibleAtlasPool\(\)/.test(body));
 }
 
 try { unlinkSync(tmp); } catch (e) { /* best effort */ }
