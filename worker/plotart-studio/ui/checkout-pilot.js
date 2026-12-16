@@ -199,11 +199,11 @@
       if (ty === 'd') return field(id, label(k), `<input id="${id}" name="${k}" type="date" value="${esc(v || '')}">`);
       const val = CENTS.includes(k) && typeof v === 'number' ? (v / 100).toFixed(2) : (v ?? '');
       return field(id, label(k) + (opt ? ' (optional)' : ''), `<input id="${id}" name="${k}" value="${esc(val)}" ${ty === 'n' && !CENTS.includes(k) ? 'inputmode="decimal"' : ''}>`); };
-    return step('offer', w.offer ? 'Change the fixed delivery price…' : 'Set the fixed delivery price…', `<div data-id="${esc(w.id)}">
-      ${field(`of-${esc(w.id)}-charge`, 'Delivery charge to the buyer (€), anywhere in the Republic of Ireland', `<input id="of-${esc(w.id)}-charge" name="charge" value="${w.offer ? (w.offer.delivery_cents / 100).toFixed(2) : ''}" required>`)}
+    return step('offer', w.offer ? 'Change the included delivery allowance…' : 'Set the included delivery allowance…', `<div data-id="${esc(w.id)}">
+      ${field(`of-${esc(w.id)}-charge`, 'Included delivery allowance (€), anywhere in the Republic of Ireland', `<input id="of-${esc(w.id)}-charge" name="charge" value="${w.offer ? (w.offer.delivery_cents / 100).toFixed(2) : ''}" required>`)}
       ${Object.entries(F).filter(([k]) => !['destination', 'destination_country'].includes(k)).map(([k, t]) => input(k, t)).join('')}
-      <p class="st-muted">PlotArt reviews each delivery offer, and every change to it, before the artwork can be bought online.</p>
-      ${tick('I will sell and deliver this artwork as described, anywhere in the Republic of Ireland, for this delivery charge, with this transit insurance and these return arrangements.')}</div>`, 'Save the fixed delivery price'); };
+      <p class="st-muted">This allowance is part of the artwork’s displayed price, not added to it, and is excluded from PlotArt commission. Raise the artwork price in Studio first if needed to cover delivery. The buyer pays that one displayed price and sees no separate delivery charge. PlotArt reviews each offer, and every change to it, before the artwork can be bought online.</p>
+      ${tick('I will sell and deliver this artwork as described, anywhere in the Republic of Ireland, for the single delivered price shown to the buyer, with this transit insurance and these return arrangements.')}</div>`, 'Save delivery-included price'); };
   function basketArtist(bj, j) {
     const m = bj.membership, pc = m.processing_consent || {}, sd = m.seller_disclosure || {};
     let h = `<section class="st-card" id="basket"><h2>Online purchase through the basket <small class="st-muted">(optional)</small></h2>
@@ -227,20 +227,19 @@
       h += pc.valid ? `<p>You agreed on ${esc(pc.at)} that your commission-free artworks may be bought online, with Stripe’s processing fees deducted from your Stripe balance and 0% PlotArt commission. <button data-a2="withdraw-basket-processing">Withdraw this consent</button></p>`
         : `<p class="st-muted">Without this consent your commission-free artworks stay on enquiry and direct sale, as now.</p><form data-f="basket-processing"><p style="white-space:pre-line">${esc(bj.processing_statement)}</p><label><input type="checkbox" name="accept" required> I agree to the statement above.</label><button>Give this consent</button></form>`;
     }
-    // 3 · delivery, per artwork (23 Nov 2026): two choices. Fixed delivery price = the existing offer form (insurance,
-    //     PlotArt's review, every rule unchanged). Arranged personally = no offer: buyers enquire; nothing to fill in.
+    // 3 · delivery, per artwork: delivery included = insured online purchase. Enquiry only = no online offer.
     h += `<h3 id="pay-delivery">Delivery for each artwork</h3><p class="st-muted">Choose for each available artwork. You can change it at any time.</p><ul class="st-dv-list">`;
     for (const w of bj.works) {
       const avail = w.availability === 'available', fixed = !!w.offer, rv = fixed && w.offer.review, priced = !!w.price_eur && !w.price_on_request;
       h += `<li class="st-dv" data-id="${esc(w.id)}"><p class="st-dv-t"><strong>${esc(w.title)}</strong> <span class="st-muted">${priced ? '€' + esc(w.price_eur) : 'price on request'} · ${esc(w.availability)}</span></p>`;
       if (!avail) { h += `<p class="st-muted st-dv-s">Not available, so no delivery choice is needed.</p></li>`; continue; }
       h += `<div class="st-dv-choice" role="group" aria-label="Delivery for ${esc(w.title)}">
-          <button type="button" class="st-dv-opt" data-dv="fixed" aria-pressed="${fixed}" ${priced ? '' : 'disabled'}><b>Fixed delivery price</b><small>Buyers can pay online</small></button>
-          <button type="button" class="st-dv-opt" data-dv="arranged" aria-pressed="${!fixed}"><b>Arranged personally</b><small>Buyers enquire</small></button></div>`;
-      if (!priced) h += `<p class="st-muted st-dv-s">Add a price to this artwork in Studio to offer a fixed delivery price. Until then buyers enquire.</p>`;
-      else if (fixed) h += `<p class="st-dv-s">Delivery ${eur(w.offer.delivery_cents)} · <span class="${rv && rv.state === 'approved' ? 'st-ok' : 'st-warn'}">${esc(rv ? rv.text : 'Waiting for PlotArt to review it')}</span>${rv && rv.note ? `<br><small>PlotArt’s note: ${esc(rv.note)}</small>` : ''}</p>`
-        + `<div class="st-dv-off" hidden><p>Stop the fixed delivery price for this artwork? Buyers will enquire instead. A basket already being paid is not affected.</p><button data-withdraw-offer="${esc(w.id)}">Yes, arrange delivery personally</button> <button type="button" data-dv-cancel>Keep the fixed price</button></div>`;
-      else h += `<p class="st-muted st-dv-s">Buyers see “Enquire to purchase” and a note that delivery is arranged with you. You agree delivery and the full price with them before any payment.</p>`;
+          <button type="button" class="st-dv-opt" data-dv="fixed" aria-pressed="${fixed}" ${priced ? '' : 'disabled'}><b>Delivery included</b><small>Buyers can pay online</small></button>
+          <button type="button" class="st-dv-opt" data-dv="arranged" aria-pressed="${!fixed}"><b>Enquiry only</b><small>Not sold online</small></button></div>`;
+      if (!priced) h += `<p class="st-muted st-dv-s">Add a price to this artwork in Studio before offering it for online purchase. Until then buyers enquire.</p>`;
+      else if (fixed) h += `<p class="st-dv-s">Public delivered price €${esc(w.price_eur)} <small class="st-muted">(includes internal delivery allowance ${eur(w.offer.delivery_cents)})</small> · <span class="${rv && rv.state === 'approved' ? 'st-ok' : 'st-warn'}">${esc(rv ? rv.text : 'Waiting for PlotArt to review it')}</span>${rv && rv.note ? `<br><small>PlotArt’s note: ${esc(rv.note)}</small>` : ''}</p>`
+        + `<div class="st-dv-off" hidden><p>Make this artwork enquiry only? It will no longer be available for immediate online purchase. A basket already being paid is not affected.</p><button data-withdraw-offer="${esc(w.id)}">Yes, make it enquiry only</button> <button type="button" data-dv-cancel>Keep online purchase</button></div>`;
+      else h += `<p class="st-muted st-dv-s">Buyers see “Enquire to purchase”. You agree delivery and the final price with them before any payment.</p>`;
       if (priced) h += offerForm(w, bj);
       h += `</li>`;
     }
@@ -258,7 +257,7 @@
       ${bj.artists.map(a => `<tr><td>${esc(a.display_name)}${a.founding ? ' <small>(Founding)</small>' : ''}</td><td>${esc(a.stripe)}</td><td>${esc(a.basket_addendum || '—')}${a.basket_addendum && !a.basket_current ? ' (old)' : ''}</td>
         <td>${a.seller_disclosure.valid ? 'confirmed ' + esc(a.seller_disclosure.at) : a.seller_disclosure.changed_since ? 'changed since confirmed' : '—'}</td>
         <td>${a.founding ? (a.processing_consent.valid ? 'given ' + esc(a.processing_consent.at) + ' (' + esc(a.processing_consent.doc_id) + ')' : a.processing_consent.given ? 'given for an older addendum' : 'none') : 'not needed'}</td>
-        <td>${a.delivery ? `${a.delivery.fixed_approved} fixed, approved${a.delivery.fixed_waiting ? `<br><strong>${a.delivery.fixed_waiting} fixed, waiting for you</strong>` : ''}${a.delivery.fixed_returned ? `<br>${a.delivery.fixed_returned} fixed, returned` : ''}<br>${a.delivery.arranged} arranged personally` : `${esc(a.delivery_offers_approved ?? 0)} of ${esc(a.delivery_offers)} approved`}</td><td>${a.missing.length ? esc(a.missing.join(', ')) : 'account set up'}</td>
+        <td>${a.delivery ? `${a.delivery.fixed_approved} delivery-included, approved${a.delivery.fixed_waiting ? `<br><strong>${a.delivery.fixed_waiting} waiting for you</strong>` : ''}${a.delivery.fixed_returned ? `<br>${a.delivery.fixed_returned} returned` : ''}<br>${a.delivery.arranged} enquiry only` : `${esc(a.delivery_offers_approved ?? 0)} of ${esc(a.delivery_offers)} approved`}</td><td>${a.missing.length ? esc(a.missing.join(', ')) : 'account set up'}</td>
         <td><strong>${on(a).purchasable} of ${on(a).available}</strong> artworks${on(a).purchasable < on(a).available ? `<br><small class="st-muted">${why(on(a))}</small>` : ''}</td></tr>`).join('')}</table></div></section>`;
   }
 
@@ -299,7 +298,8 @@
   function offerReviews(oj) {
     if (!oj.reviews_installed) return '<section class="st-card"><h2>Delivery offers to review</h2><p class="st-warn">Reviews are not installed (migration 0022): no artwork can be bought online.</p></section>';
     const card = o => { const d = o.delivery, st = o.review.state;
-      const facts = [['Artwork price', o.price_eur ? '€' + o.price_eur : 'no price'], ['Delivery charge', eur(o.delivery_cents)], ['From', d.collection_county], ['Islands', d.offshore_islands ? 'included' : 'not included (enquiry)'],
+      const artworkCents = Math.round(Number(o.price_eur || 0) * 100);
+      const facts = [['Public delivered price', o.price_eur ? '€' + o.price_eur : 'no price'], ['Included delivery allowance (part of that price)', eur(o.delivery_cents)], ['Commission basis', eur(Math.max(0, artworkCents - o.delivery_cents))], ['From', d.collection_county], ['Islands', d.offshore_islands ? 'included' : 'not included (enquiry)'],
         ['Dispatch within', d.dispatch_days ? d.dispatch_days + ' days' : '—'], ['Delivered within', d.delivery_days ? d.delivery_days + ' days' : '—'], ['Window shown to buyer', d.delivery_window],
         ['Packed / transport by', `${PARTY_LABEL(d.packer)} / ${PARTY_LABEL(d.transport_contracting_party)}${d.transporter_name ? ' (' + d.transporter_name + ')' : ''}`], ['Tracking', d.tracking],
         ['Insurance', `${d.cover_provider || '—'} · holder ${PARTY_LABEL(d.insured_party)} · up to ${eur(d.covered_value_cents || 0)} · excess ${d.excess_cents != null ? eur(d.excess_cents) : '—'} · ${d.cover_period || ''}`],
@@ -314,9 +314,9 @@
         ${step('offer-return', st === 'approved' ? 'Withdraw approval and return to the artist…' : 'Return to the artist…', `<label>What should the artist change?<textarea name="note" rows="3" maxlength="600" required></textarea></label>`, 'Return')}
         ${hist ? `<details><summary>History</summary><ul>${hist}</ul></details>` : ''}</article>`; };
     const open = oj.offers.filter(o => !o.review.approved), done = oj.offers.filter(o => o.review.approved);
-    const compact = o => `<details class="st-step" data-offer="${esc(o.artwork_id)}" data-version="${esc(o.version)}" data-sha="${esc(o.sha256)}"><summary>${esc(o.title)} · ${esc(o.artist)} · delivery ${eur(o.delivery_cents)} · v${esc(o.version)}</summary>${card(o)}</details>`;
-    return `<section class="st-card" id="offer-reviews"><h2>Delivery offers to review <small class="st-muted">${oj.waiting} waiting</small></h2>
-      <p class="st-muted">An artwork can be bought online only after you approve its exact current delivery offer. Any change by the artist comes back here.</p>
+    const compact = o => `<details class="st-step" data-offer="${esc(o.artwork_id)}" data-version="${esc(o.version)}" data-sha="${esc(o.sha256)}"><summary>${esc(o.title)} · ${esc(o.artist)} · included delivery ${eur(o.delivery_cents)} · v${esc(o.version)}</summary>${card(o)}</details>`;
+    return `<section class="st-card" id="offer-reviews"><h2>Included delivery to review <small class="st-muted">${oj.waiting} waiting</small></h2>
+      <p class="st-muted">The allowance is excluded from commission, while the buyer sees one total with insured delivery included. An artwork can be bought online only after you approve its exact current offer. Any change by the artist comes back here.</p>
       ${open.length ? open.map(card).join('') : '<p>Nothing waiting for review.</p>'}
       ${done.length ? `<details><summary>Approved offers (${done.length})</summary>${done.map(compact).join('')}</details>` : ''}</section>`;
   }
@@ -369,8 +369,8 @@
     }));
   }
 
-  /* Two separate things (23 Nov 2026): the account set-up (five steps, once) and, per artwork, whether it can be bought
-     online (a fixed delivery price approved by PlotArt, or delivery arranged personally: buyers enquire). Finishing the
+  /* Two separate things: the account set-up (five steps, once) and, per artwork, whether it can be bought
+     online (delivery included and approved by PlotArt, or enquiry only). Finishing the
      set-up never suggests that every artwork can now be bought online. */
   function stepsCard(r) {
     const o = r.online, d = r.delivery || { fixed_approved: 0, fixed_waiting: 0, fixed_returned: 0, arranged: 0 };
@@ -386,15 +386,15 @@
       </section>
       <section class="st-card st-os-art" aria-labelledby="os-art-h"><div class="st-ck-top"><h2 id="os-art-h">Your artworks</h2><span class="st-ck-count">${o.purchasable} of ${o.available} online</span></div>
       <p class="st-os-state">${o.available ? `${n(o.purchasable, 'artwork', 'artworks')} of ${o.available} available can be bought online` : 'No available artworks yet'}</p>
-      <p class="st-muted st-os-note" style="margin-top:4px">${r.ready ? 'An artwork can be bought online only with a fixed delivery price that PlotArt has approved. For the others, buyers enquire.' : 'Artworks can be bought online once your account set-up is complete and an artwork has a fixed delivery price approved by PlotArt.'}</p>
+      <p class="st-muted st-os-note" style="margin-top:4px">${r.ready ? 'An artwork can be bought online only with an insured delivery-included price that PlotArt has approved. For the others, buyers enquire.' : 'Artworks can be bought online once your account set-up is complete and an insured delivery-included price is approved by PlotArt.'}</p>
       <ul class="st-os-dv">
-        <li><span>Fixed delivery price, approved</span><b>${d.fixed_approved}</b></li>
-        ${d.fixed_waiting ? `<li><span>Fixed delivery price, waiting for PlotArt</span><b>${d.fixed_waiting}</b></li>` : ''}
-        ${d.fixed_returned ? `<li class="st-warn"><span>Fixed delivery price, returned by PlotArt</span><b>${d.fixed_returned}</b></li>` : ''}
-        <li><span>Delivery arranged personally (buyers enquire)</span><b>${d.arranged}</b></li>
+        <li><span>Delivery included, approved</span><b>${d.fixed_approved}</b></li>
+        ${d.fixed_waiting ? `<li><span>Delivery included, waiting for PlotArt</span><b>${d.fixed_waiting}</b></li>` : ''}
+        ${d.fixed_returned ? `<li class="st-warn"><span>Delivery included, returned by PlotArt</span><b>${d.fixed_returned}</b></li>` : ''}
+        <li><span>Enquiry only</span><b>${d.arranged}</b></li>
       </ul>
       ${why.length ? `<ul class="st-os-why">${why.map(([t, k]) => `<li>${k} ${esc(t)}</li>`).join('')}</ul>` : ''}
-      <p class="st-actions" style="margin:12px 0 0"><a class="st-btn st-btn--small" href="#pay-delivery" data-step="delivery">Choose delivery for each artwork</a></p></section>`;
+      <p class="st-actions" style="margin:12px 0 0"><a class="st-btn st-btn--small" href="#pay-delivery" data-step="delivery">Set online purchase for each artwork</a></p></section>`;
   }
 
   async function load() {
@@ -546,19 +546,19 @@
     on('form[data-f="basket-disclosure"]', 'submit', async () => { const b = J_BASKET; await api('POST', base + '/basket/seller-disclosure', { accept: true, statement: b.disclosure_statement, subject_sha256: b.seller_info.subject_sha256 }); say('Confirmed'); load(); });
     on('form[data-f="basket-processing"]', 'submit', async () => { const b = J_BASKET; await api('POST', base + '/basket/processing-consent', { accept: true, statement: b.processing_statement }); say('Consent recorded'); load(); });
     on('form[data-f="offer"]', 'submit', async e => { const f = new FormData(e.target), id = e.target.querySelector('[data-id]').dataset.id, F = J_BASKET.delivery_fields, d = {};
-      need(f.get('confirm') === 'on', 'Tick the box to confirm the delivery offer');
+      need(f.get('confirm') === 'on', 'Tick the box to confirm the delivery-included offer');
       for (const [k, t] of Object.entries(F)) { if (k === 'destination' || k === 'destination_country') continue; const raw = String(f.get(k) ?? '').trim(), ty = typeof t === 'string' ? t.replace('?', '') : t;
         if (!raw) { d[k] = null; continue; }
         d[k] = CENTS.includes(k) ? toCents(raw, label(k)) : ty === 'n' ? Number(raw.replace(',', '.')) : ty === 'b' ? raw === 'true' : raw; }
-      await api('PUT', `${base}/basket/offers/${encodeURIComponent(id)}`, { confirm: true, delivery_cents: toCents(f.get('charge'), 'delivery charge'), delivery: d }); say('Delivery offer saved'); load(); });
-    // delivery choice (23 Nov 2026): "Fixed" opens the existing form; "Arranged personally" on a fixed offer asks to confirm, then withdraws it
+      await api('PUT', `${base}/basket/offers/${encodeURIComponent(id)}`, { confirm: true, delivery_cents: toCents(f.get('charge'), 'included delivery allowance'), delivery: d }); say('Delivery-included price saved'); load(); });
+    // Delivery included opens the existing form; enquiry only withdraws an online offer after confirmation.
     app.querySelectorAll('.st-dv-opt').forEach(b => b.addEventListener('click', () => {
       const li = b.closest('.st-dv'), form = li.querySelector('details'), off = li.querySelector('.st-dv-off');
       if (b.dataset.dv === 'fixed') { if (off) off.hidden = true; if (form) { form.open = true; goTo(form); } return; }
       if (off) { off.hidden = false; off.querySelector('button').focus(); } else if (form) form.open = false;
     }));
     app.querySelectorAll('[data-dv-cancel]').forEach(b => b.addEventListener('click', () => { b.closest('.st-dv-off').hidden = true; }));
-    on('button[data-withdraw-offer]', 'click', async e => { await api('DELETE', `${base}/basket/offers/${encodeURIComponent(e.target.dataset.withdrawOffer)}`); say('Delivery is now arranged personally for this artwork'); load(); });
+    on('button[data-withdraw-offer]', 'click', async e => { await api('DELETE', `${base}/basket/offers/${encodeURIComponent(e.target.dataset.withdrawOffer)}`); say('This artwork is now enquiry only'); load(); });
     on('form[data-f="basket-leave"]', 'submit', async (e) => { need(new FormData(e.target).get('confirm') === 'on', 'Tick the box to confirm'); await api('POST', base + '/basket/leave', {}); say('Online purchase stopped'); load(); });
     on('form[data-f="processing"]', 'submit', async () => { await api('POST', base + '/processing-consent', { accept: true, statement: j.processing_statement }); say('Consent recorded'); load(); });
     const F = (kind, fn) => on(`form[data-f="${kind}"]`, 'submit', async e => fn(e, new FormData(e.target), e.target));

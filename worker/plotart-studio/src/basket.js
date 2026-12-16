@@ -199,8 +199,8 @@ export async function withdrawDeliveryOffer(env, artist, artworkId) {
    and the exact content (a fingerprint of the charge and every delivery field). Any change the artist saves is a new version,
    so an earlier approval stops counting until the founder reviews again. Reviews are append-only (migration 0022); without
    that migration nothing is approved and every artwork stays enquiry-only. */
-export const DELIVERY_SCOPE = 'Online purchase delivers to addresses in the Republic of Ireland only. Offshore islands only where an artwork’s delivery offer includes them. For delivery anywhere else, please enquire about the artwork.';
-export const REVIEW_STATEMENT = 'I have reviewed this exact delivery offer. The delivery charge, transit insurance, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork, and it may be bought online on these terms.';
+export const DELIVERY_SCOPE = 'The displayed price includes insured delivery to addresses in the Republic of Ireland. Offshore islands are included only where the artwork’s offer says so. For delivery anywhere else, please enquire about the artwork.';
+export const REVIEW_STATEMENT = 'I have reviewed this exact delivery-included offer. The internal delivery allowance, transit insurance, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork. The buyer will see one delivered price and no later delivery charge, and it may be bought online on these terms.';
 const canon = v => Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',')}}` : JSON.stringify(v ?? null);
 export async function offerSha(o) {
   const d = typeof o.delivery === 'string' ? JSON.parse(o.delivery) : o.delivery;
@@ -304,6 +304,7 @@ async function lineFor(env, artworkId, at) {
   if (!bm.seller_disclosure.valid) return no('enquire', bm.seller_disclosure.changed_since ? 'seller information changed since the artist confirmed it may be shown' : 'artist has not confirmed seller information may be shown before payment');
   const offer = await one(env, 'SELECT * FROM artwork_delivery_offers WHERE artwork_id = ? AND withdrawn_at IS NULL', w.id);
   if (!offer) return no('enquire', 'no delivery offer');
+  if (!Number.isInteger(offer.delivery_cents) || offer.delivery_cents < 0 || offer.delivery_cents >= artworkCents) return no('enquire', 'included delivery allowance must be less than the displayed price');
   const delivery = J(offer.delivery);
   try { R.checkCover(delivery, artworkCents); } catch { return no('enquire', 'delivery cover below the price'); }
   if (R.returnProblems(delivery).length) return no('enquire', 'return arrangements missing');
@@ -316,7 +317,9 @@ async function lineFor(env, artworkId, at) {
   if (!e.ok) return no('enquire', e.reason);
   if (e.bp === 0 && commissionFreePolicy(env) !== 'with_processing_consent') return no('enquire', 'commission-free: direct payment (policy)');
   if (e.bp === 0 && !bm.processing_consent.valid) return no('enquire', 'commission-free: no valid processing-fee consent');
-  const money = R.amounts({ artwork_cents: artworkCents, delivery_cents: offer.delivery_cents, commission_bp: e.bp });
+  // The published gallery price is already the final delivered price. Allocate it internally between the artwork and
+  // the included delivery allowance so the buyer is never shown a surcharge and commission remains off delivery.
+  const money = R.amounts({ artwork_cents: artworkCents - offer.delivery_cents, delivery_cents: offer.delivery_cents, commission_bp: e.bp });
   return { ok: true, artist, work: w, pw, prof, mem, bm, offer, delivery, review, entitlement: e, money };
 }
 const artworkUrl = (env, artist, w) => env.STAGING_GALLERY === 'true' && ['staging', 'test', 'local'].includes(env.ENVIRONMENT) ? `${env.STAGING_GALLERY_URL || '/gallery'}/${w.id}` : `${String(env.PUBLIC_GALLERY_URL || `${env.GALLERY_ORIGIN || 'https://plotnua.ie'}/plotart`).replace(/\/$/, '')}/artists/${artist.slug}/${w.slug}.html`;
@@ -820,15 +823,16 @@ export async function adminEligibility(env, ids) {
    step still to do cannot sell any, so only a ready artist's works are checked one by one. */
 const ARTIST_REASON = {
   'artist not ready': 'online sales set-up not finished', 'price on request': 'price on request (add a price to sell online)',
-  'above the pilot price limit': 'above the online price limit', 'no delivery offer': 'delivery arranged personally (buyers enquire)',
+  'above the pilot price limit': 'above the online price limit', 'no delivery offer': 'enquiry only',
   'delivery cover below the price': 'transit insurance below the price', 'return arrangements missing': 'return arrangements missing from the delivery offer',
   'commission-free: no valid processing-fee consent': 'commission-free work: needs the optional processing-fee consent',
   'commission-free: direct payment (policy)': 'commission-free work: enquiry and direct sale only', 'sold': 'sold',
   'reserved': 'reserved for a buyer just now', 'published price differs from the Studio': 'new price not yet published',
   'not published as available': 'not yet published as available',
-  'delivery offer awaiting founder approval': 'fixed delivery price waiting for PlotArt to review it',
-  'delivery offer returned by the founder': 'fixed delivery price returned by PlotArt: see the note and save it again',
+  'delivery offer awaiting founder approval': 'delivery-included price waiting for PlotArt to review it',
+  'delivery offer returned by the founder': 'delivery-included price returned by PlotArt: see the note and save it again',
   'delivery offer has no dispatch and delivery deadlines': 'delivery offer needs dispatch and delivery deadlines (save it again)',
+  'included delivery allowance must be less than the displayed price': 'included delivery allowance must be less than the displayed delivered price',
 };
 export async function artistReadiness(env, a) {
   const bm = await artistMembership(env, a.id), mem = await C.membership(env, a.id), prof = await C.sellerProfile(env, a.id);
@@ -843,8 +847,8 @@ export async function artistReadiness(env, a) {
     { key: 'basket', label: 'Accept the basket addendum', founder: 'basket addendum', done: !!bm.current },
     { key: 'disclosure', label: 'Confirm what buyers see about you as the seller', founder: 'seller-information confirmation', done: !!bm.seller_disclosure.valid },
   ];
-  // Delivery is chosen per artwork, not an account step (23 Nov 2026): a fixed delivery price (buyers can pay online once
-  // PlotArt approves it) or arranged personally (no current offer: buyers enquire; the default). Counted over the
+  // Delivery is chosen per artwork, not an account step: a delivery-included price (buyers can pay online once
+  // PlotArt approves it) or enquiry only (no current offer; the default). Counted over the
   // artist's available artworks. Nothing here makes a work buyable: lineFor alone decides that.
   const missing = steps.filter(x => !x.done).map(x => x.founder);
   const avail = await all(env, `SELECT id, price_eur, price_on_request FROM artworks WHERE artist_id = ? AND archived = 0 AND availability = 'available' ORDER BY ord`, a.id);

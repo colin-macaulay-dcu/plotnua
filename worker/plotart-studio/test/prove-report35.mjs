@@ -145,7 +145,7 @@ const dctx = await b.newContext({ viewport: { width: 1200, height: 1000 }, extra
 const dp = await dctx.newPage(); await dp.goto(url + '/#/profile', { waitUntil: 'networkidle' }); await dp.waitForTimeout(900);
 const checkedScope = await dp.locator('input[name="del-scope"]:checked').count();
 const delText = await dp.locator('#del-card').innerText();
-check('F10 the Profile shows general delivery as "Not answered yet" with nothing pre-selected', checkedScope === 0 && /Not answered yet/.test(delText) && /Delivering to buyers and hirers/.test(delText), delText);
+check('F10 the Profile shows general delivery as "Not answered yet" with nothing pre-selected', checkedScope === 0 && /Not answered yet/.test(delText) && /Sales and delivery/.test(delText), delText);
 await dctx.close(); await b.close();
 await mf.dispose();
 console.log(`\n${results.filter(Boolean).length}/${results.length} passed`);

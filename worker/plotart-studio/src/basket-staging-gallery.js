@@ -64,7 +64,7 @@ export async function route(env, url, { page, esc, eur }, where = 'checkout') {
     const more = ws.length > B.MAX_LINES ? await B.preview(env, ws.map(w => w.id).slice(B.MAX_LINES, 2 * B.MAX_LINES)) : { items: [] };
     const ok = Object.fromEntries([...pv.items, ...more.items].map(i => [i.id, i]));
     const cards = ws.map(w => `<a class="card" href="${esc(P.item(w.id))}"><div class="im"><img src="${esc(P.img(w.id))}" alt="Synthetic abstract image for “${esc(w.title)}”" loading="lazy"></div>
-<h3>${esc(w.title)}</h3><p>${esc(w.artist)}${w.founding ? ' · Founding Artist' : ''}</p><p>${ok[w.id] && ok[w.id].ok ? eur(ok[w.id].price_cents) + ' · can be bought online' : w.availability === 'sold' ? 'Sold' : 'Enquire'}</p></a>`).join('');
+<h3>${esc(w.title)}</h3><p>${esc(w.artist)}${w.founding ? ' · Founding Artist' : ''}</p><p>${ok[w.id] && ok[w.id].ok ? eur(ok[w.id].total_cents) + ' · delivery included' : w.availability === 'sold' ? 'Sold' : 'Enquire'}</p></a>`).join('');
     return page(env, 'Staging gallery', `${STYLE}<p class="eyebrow">Private staging</p><h1>Artists’ Gallery</h1>
 <p class="lede">Synthetic works by two synthetic artists, set up exactly as real artists would be for online purchase. Add works by both artists to one basket and pay once.</p><div class="gal">${cards}</div>`);
   }
@@ -78,9 +78,9 @@ export async function route(env, url, { page, esc, eur }, where = 'checkout') {
       ? `<p><a class="btn" href="${esc(`${P.basket}?add=${encodeURIComponent(w.id)}&img=${encodeURIComponent(img)}`)}">Add to basket</a></p><p class="small muted">Add works by any of our artists to one basket and check out once.</p>`
       : `<p class="note">${esc(it.reason || 'This artwork can’t be bought online.')}</p>`;
     return page(env, w.title, `${STYLE}<p class="eyebrow"><a href="${esc(P.list)}">Gallery</a> / ${esc(w.artist)}</p><div class="aw"><div class="im"><img src="${esc(P.img(w.id))}" alt="Synthetic abstract image for “${esc(w.title)}”"></div>
-<div><p>${esc(w.artist)}${w.founding ? '<span class="badge">Founding Artist</span>' : ''}</p><h1>${esc(w.title)}</h1><p class="price">${it.ok ? eur(it.price_cents) : w.availability === 'sold' ? 'Sold' : w.price_eur ? eur(w.price_eur * 100) : 'Price on request'}</p>
+<div><p>${esc(w.artist)}${w.founding ? '<span class="badge">Founding Artist</span>' : ''}</p><h1>${esc(w.title)}</h1><p class="price">${it.ok ? eur(it.total_cents) : w.availability === 'sold' ? 'Sold' : w.price_eur ? eur(w.price_eur * 100) : 'Price on request'}</p>
 <dl class="d"><dt>Medium</dt><dd>${esc(w.medium || '')}</dd>${size ? `<dt>Size</dt><dd>${esc(size)}</dd>` : ''}${w.year ? `<dt>Year</dt><dd>${esc(w.year)}</dd>` : ''}
-${it.ok ? `<dt>Delivery</dt><dd>${eur(it.delivery_cents)} · ${esc(it.delivery.window)} with ${esc(it.delivery.transporter)}; ${esc(it.delivery.tracking)}. Insured: ${esc(it.delivery.cover)}.</dd><dt>Returns</dt><dd>${esc(it.delivery.returns)}</dd><dt>Seller</dt><dd>${esc(it.seller)} (the artist)</dd>` : ''}</dl>
+${it.ok ? `<dt>Delivery</dt><dd>Included · ${esc(it.delivery.window)} with ${esc(it.delivery.transporter)}; ${esc(it.delivery.tracking)}. Insured: ${esc(it.delivery.cover)}.</dd><dt>Returns</dt><dd>${esc(it.delivery.returns)}</dd><dt>Seller</dt><dd>${esc(it.seller)} (the artist)</dd>` : ''}</dl>
 ${w.description ? `<p>${esc(w.description)}</p>` : ''}${cta}</div></div>`);
   }
   return null;

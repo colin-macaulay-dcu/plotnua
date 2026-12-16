@@ -16,12 +16,12 @@ const BUYER_TEST = `<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8
 <p><strong>This is a labelled placeholder for Stripe TEST mode. It is not a PlotArt document and no real purchase can be made under it.</strong></p>
 <p>Each artwork in your basket is sold to you by its artist, who is the seller. You make a separate contract with each artist. You enter your card once; each artist's payment is a separate card payment to that artist's own Stripe account, and each appears separately on your statement. PlotArt introduces you to the artists, provides the checkout and may receive a commission from an artist. PlotArt does not hold your payment; it is not escrow.</p>
 <p>Your basket is paid only when every artist's payment has been confirmed. If any payment cannot be completed, no artwork in the basket is bought and every payment already authorised is cancelled.</p>
-<p>Delivery: each artist's delivery charge, route, cover and return arrangements are shown before you pay and in your confirmation. Cancellation, returns and refunds are handled per artwork with that artist; PlotArt helps coordinate.</p>
+<p>Delivery: each artist arranges and pays for insured delivery. The buyer sees one total delivered price, with no delivery charge added at checkout or negotiated afterwards. The route, cover and return arrangements are shown before payment and in the confirmation. Cancellation, returns and refunds are handled per artwork with that artist; PlotArt helps coordinate.</p>
 </body></html>`;
 const ARTIST_TEST = `<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><title>TEST ONLY · PlotArt basket addendum (placeholder)</title></head><body>
 <h1>TEST ONLY · Basket addendum (placeholder)</h1>
 <p><strong>This is a labelled placeholder for Stripe TEST mode. It is not a PlotArt document.</strong></p>
-<p>I agree that my available artworks with an approved delivery offer may be bought online, alone or in a basket with other artists' works. Each purchase is a direct payment to my own Stripe account; I remain the seller. PlotArt's commission (if any) applies only as my existing agreement provides and never to delivery. A basket payment is authorised first and captured only when every artist's payment in the basket is authorised.</p>
+<p>I agree that my available artworks with an approved delivery-included offer may be bought online, alone or in a basket with other artists' works. I arrange and pay for insured delivery from the single total shown to the buyer. Each purchase is a direct payment to my own Stripe account; I remain the seller. PlotArt's commission (if any) applies only as my existing agreement provides and never to the included delivery allowance. A basket payment is authorised first and captured only when every artist's payment in the basket is authorised.</p>
 </body></html>`;
 
 export const TEST_BASKET_DOCS = Object.freeze({
@@ -35,7 +35,7 @@ export async function basketDoc(docId, live) {
   const d = (live ? LIVE_BASKET_DOCS : TEST_BASKET_DOCS)[docId];
   return d ? { ...d, doc_id: docId, html_sha256: await sha(d.html) } : null;
 }
-export const ARTIST_STATEMENT = docId => `I have read and accept the PlotArt Basket Addendum ${docId}. I understand that my artworks with an approved delivery offer may be bought online, alone or in a basket with other artists' works, that every payment is made to my own Stripe account and I remain the seller, and that I can stop at any time.`;
+export const ARTIST_STATEMENT = docId => `I have read and accept the PlotArt Basket Addendum ${docId}. I understand that my artworks with an approved delivery-included offer may be bought online for one total price, that I arrange and pay for insured delivery from that total, that every payment is made to my own Stripe account and I remain the seller, and that I can stop online purchase at any time without affecting my gallery or enquiries.`;
 
 /* The separate, optional consent for commission-free works (PA-BAA cl. 4). Shown exactly as recorded; any change to this
    text is a new statement (its fingerprint is stored with each consent). */
@@ -63,7 +63,7 @@ export const BASKET_DECISIONS = Object.freeze({
   /* Charges per basket: one direct charge per ARTWORK (each artwork is its own order, receipt, refund and dispute). Two
      works by one artist are two lines on the buyer's statement. A single charge per artist is possible later. */
   charge_granularity: 'per_artwork',
-  /* Delivery: Republic of Ireland only, at the artist's approved standing offer for that artwork. */
+  /* Delivery: insured delivery included in the public total; Republic of Ireland only, at the artist's approved standing offer. */
   delivery_region: 'IE',
   /* How long the buyer has to complete an extra bank authentication for one artist's payment before every authorisation
      in the basket is cancelled. */

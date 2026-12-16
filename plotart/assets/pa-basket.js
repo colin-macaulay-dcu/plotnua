@@ -24,7 +24,7 @@
   function details(it) {
     var d = it.delivery || {}, out = [], t;
     if (typeof it.delivery_cents === 'number' && it.delivery_cents >= 0) {
-      t = 'Delivery in Ireland ' + (it.delivery_cents === 0 ? 'included' : eur(it.delivery_cents));
+      t = 'Insured delivery in Ireland included';
       if (whole(d.dispatch_days)) t += ' · dispatched within ' + days(d.dispatch_days);
       if (whole(d.delivery_days)) t += ', delivered within ' + days(d.delivery_days) + ' of payment';
       out.push(t);
@@ -45,13 +45,12 @@
       if (!j || !j.open || !j.items || !j.items[0]) return;
       var it = j.items[0];
       if (!j.items[0].ok) {
-        // the artist arranges this work's delivery personally (no fixed delivery price): say so beside the enquiry button
-        // (23 Nov 2026). No basket button; the buyer enquires and agrees delivery and the full price before paying.
+        // No delivery-included online offer: the buyer enquires and agrees delivery and the final price before paying.
         if (it.delivery_arranged !== true) return;
         var link = box.querySelector('a'), note = box.querySelector('.pa-aw-cta-note'), lst = box.querySelector('.pa-aw-assure');
         if (link) link.parentNode.removeChild(link);
         if (lst) lst.parentNode.removeChild(lst);
-        if (note) note.textContent = 'Delivery for this work is arranged with the artist. Enquire for a delivery quote and the full price before you buy.';
+        if (note) note.textContent = 'This artwork is available by enquiry. Delivery and the final price are agreed before purchase.';
         box.hidden = false;
         return;
       }
@@ -60,7 +59,7 @@
         try {
           if (typeof window.gtag === 'function' && ((window.Cookiebot && window.Cookiebot.consent && window.Cookiebot.consent.statistics) || (window.paConsent && window.paConsent.statistics === true))) {
             var ev = { currency: 'EUR', items: [{ item_id: id }] };
-            if (typeof it.price_cents === 'number' && it.price_cents > 0) { ev.value = it.price_cents / 100; ev.items[0].price = it.price_cents / 100; }
+            if (typeof it.total_cents === 'number' && it.total_cents > 0) { ev.value = it.total_cents / 100; ev.items[0].price = it.total_cents / 100; }
             window.gtag('event', 'begin_checkout', ev);
           }
         } catch (err) { /* analytics never affects the checkout link */ }

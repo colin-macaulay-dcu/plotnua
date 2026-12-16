@@ -17,6 +17,12 @@ export const INTERESTS = {
   talks: 'Artist talks or events',
   online_only: 'Online gallery only for now',
 };
+// Retired from the artist journey on 16 Dec 2026. Keep the keys above only so historic answers remain readable and
+// auditable; they are no longer offered in the artist UI or published. Business rental has its own explicit
+// per-work permission and placement approval, so the older venue-interest checkbox is retired with the two overlapping
+// home/hire choices.
+export const RETIRED_INTERESTS = ['living_gallery', 'art_for_hire', 'venues'];
+export const ACTIVE_INTERESTS = Object.fromEntries(Object.entries(INTERESTS).filter(([k]) => !RETIRED_INTERESTS.includes(k)));
 // Short labels for the founder's table and filters.
 export const INTEREST_SHORT = { exhibitions: 'Exhibitions', living_gallery: 'Art Hosting', art_for_hire: 'Art for Hire', mobile_gallery: 'Mobile Gallery',
   venues: 'Business and venue hosting', commissions: 'Commissions', talks: 'Talks and events', online_only: 'Online only for now' };
@@ -143,7 +149,7 @@ export const FOUNDER_NOTICE = 'PA-OPP-FOUNDER-CONFIRMED-2026-11';
    publicly: it reads as "not decided" until the artist chooses with one click in PlotArt Studio (answers preserved; the
    "Open for commissions" box stays unticked and is never switched on silently). The founder can no longer record new ones. */
 export const founderRecorded = r => Boolean(r && r.public_notice === FOUNDER_NOTICE && (r.public_display === 1 || r.public_display === true || r.founder_recorded === true));
-export const PUBLIC_KEYS = ['exhibitions', 'living_gallery', 'art_for_hire', 'mobile_gallery', 'venues', 'commissions', 'talks'];
+export const PUBLIC_KEYS = ['exhibitions', 'mobile_gallery', 'commissions', 'talks'];
 export const PUBLIC_NOTICE = 'PA-OPP-PUBLIC-2026-11-R2';   // the wording below (shown only by the artist's own choice); privacy notice V17 describes it
 export const PUBLIC = {
   label: 'Show the opportunities I’ve chosen on my public PlotArt gallery',
