@@ -930,6 +930,9 @@ ARTIST_META = {
     # Her published work spans painting and printmaking, including mixed-media works in Blowout Series II.
     "leah-hewson": ("Leah Hewson Art for Sale | Original Works | PlotArt",
                     "Explore {works}{from_price} by Leah Hewson. View dimensions and prices, and enquire directly through PlotArt."),
+    # His published biography identifies PIGSY as the artistic identity of Ciarán McCoy.
+    "pigsy": ("PIGSY (Ciarán McCoy) | Original Art for Sale | PlotArt",
+              "Explore {works}{from_price} by PIGSY, the artistic identity of Irish painter Ciarán McCoy. View sizes and enquire through PlotArt."),
     # page fixes (27 Nov 2026, fix 8; the two artists with the most Search Console impressions after the three above).
     # Titles set by founder decision (28 Nov 2026). bio: "Rasher, is a self-taught artist based in Wicklow. His emotionally resonating
     # oil paintings ..."; "noted for being an invited artist of the Royal Hibernian Academy Dublin"
