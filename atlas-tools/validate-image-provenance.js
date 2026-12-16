@@ -370,6 +370,35 @@ const FOUNDER_ATTESTED_OAFE_POSTER = {
 };
 const FOUNDER_ATTESTED_ALL = [FOUNDER_ATTESTED_OAFE_POSTER, FOUNDER_ATTESTED_DISC037_HERO, FOUNDER_ATTESTED_GRP, FOUNDER_ATTESTED_H6, FOUNDER_ATTESTED_DISC031, FOUNDER_ATTESTED_DISC033, FOUNDER_ATTESTED_DISC032, FOUNDER_ATTESTED_PLOTART_LG, FOUNDER_ATTESTED_PLOTART_MG, FOUNDER_ATTESTED_FOUNDER_PORTRAIT, FOUNDER_ATTESTED_SUPPLIER_INVITE, FOUNDER_ATTESTED_H6V7];
 const attestedFor = h => FOUNDER_ATTESTED_ALL.find(x => x.sha256.has(String(h)));
+/* FOUNDER POLICY EXCEPTION · ONE REFERENCE-BASED AI ILLUSTRATION ON ONE PRODUCT CARD
+   (PN-FDR-2026-12-16-CABIN17-AI-CARD, founder decision 16 Dec 2026; governance/PN-FDR-2026-12-16-CABIN17-AI-CARD.md).
+   The founder overrode, for this one image only, the rules that an AI illustration never reaches a product card
+   (P7), never depicts a named product or uses a supplier's image as reference (P6), never sits beside a supplier's
+   name (P10), and carries a register label (P8). It is pinned to ONE file by SHA-256, ONE asset path, ONE Atlas
+   product, ONE page and ONE caption. It records the reference truthfully (founder-stated: Atlas asset
+   recIlZdLa4xYl01Y6, Concept Modular's own image) and the supplier permission truthfully (NOT granted). It grants
+   no permission (P11 unchanged), opens product-card to no other image, and names no other organisation. A changed
+   file, path, product, page or caption fails closed. */
+const FOUNDER_EXCEPTION_CABIN17 = Object.freeze({
+  decision: 'PN-FDR-2026-12-16-CABIN17-AI-CARD',
+  sha256: '517a9dfd577375f8b78d2031e360fadec8ed95316e28f2a18be8ab530f336e09',
+  asset: 'assets/img/517a9dfd577375f8.png',
+  product_id: 'recQ5bWFXPQlaTVkN',
+  reference_asset: 'recIlZdLa4xYl01Y6',
+  organisation: 'Concept Modular',
+  surfaces: ['product-card'],
+  page: 'your-plot.html',
+  caption: 'AI illustration of this model. Supplier-approved imagery pending.',
+});
+const isCabin17Exception = r => !!r && r.sha256 === FOUNDER_EXCEPTION_CABIN17.sha256
+  && r.asset === FOUNDER_EXCEPTION_CABIN17.asset
+  && String(r.decision_ref || '') === FOUNDER_EXCEPTION_CABIN17.decision
+  && r.atlas_product_id === FOUNDER_EXCEPTION_CABIN17.product_id
+  && JSON.stringify(r.permitted_surfaces) === JSON.stringify(FOUNDER_EXCEPTION_CABIN17.surfaces)
+  && r.visible_caption === FOUNDER_EXCEPTION_CABIN17.caption
+  && (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
+  && String((r.reference_disclosure || {}).statement || '').includes(FOUNDER_EXCEPTION_CABIN17.reference_asset)
+  && (r.supplier_permission || {}).status === 'NOT_GRANTED';
 /* 'gridnua' (founder approval of the GridNua limited launch, 29 Oct 2026): the GridNua initiative pages.
    'supplier-invitation' (founder approval, 2 Nov 2026): the private supplier invitation page and its social preview. */
 const PERMITTED_SURFACES = ['discovery', 'library-card', 'homepage',
@@ -863,7 +892,10 @@ console.log('-'.repeat(74));
       if ('prompt' in r || 'reference_inputs' in r) problems.push(`${r.asset}: metadata record also claims a prompt or reference_inputs`);
       if (r.prompt_status !== 'UNAVAILABLE') problems.push(`${r.asset}: prompt_status is not UNAVAILABLE`);
       const rd = r.reference_disclosure || {};
-      if (!['UNCERTAIN', 'CREDENTIALED'].includes(rd.status) || !rd.statement) problems.push(`${r.asset}: references not disclosed`);
+      const rdOk = ['UNCERTAIN', 'CREDENTIALED'].includes(rd.status) || (rd.status === 'FOUNDER_STATED' && isCabin17Exception(r));
+      if (!rdOk || !rd.statement) problems.push(`${r.asset}: references not disclosed`);
+      if (r.decision_ref === FOUNDER_EXCEPTION_CABIN17.decision && !isCabin17Exception(r))
+        problems.push(`${r.asset}: claims ${FOUNDER_EXCEPTION_CABIN17.decision} but does not match its pinned file, product, surface, caption, reference or permission status`);
       continue;
     }
     if (origin) { problems.push(`${r.asset}: unknown origin basis ${origin.basis}`); continue; }
@@ -1016,7 +1048,9 @@ console.log('-'.repeat(74));
       // PlotArt's own exact calculator CTA is a destination, not a supplier reference.
       // Keep supplier names, every reference input and lookalike URLs subject to P6.
       .replace(/(^|[\s"'(])(?:https?:\/\/)?plotnua\.ie\/plotart\/art-size-calculator\.html(?=$|[\s"',)])/g, '$1[own calculator link]');
+    const excOrg = isCabin17Exception(r) ? FOUNDER_EXCEPTION_CABIN17.organisation.toLowerCase() : null;
     for (const o of orgs) {
+      if (o === excOrg) continue;
       if (o.length > 3 && prompt.includes(o)) {
         problems.push(`${id}: prompt names ${o}`);          // never excepted
       }
@@ -1034,7 +1068,8 @@ console.log('-'.repeat(74));
         problems.push(`${id}: reference input is an enumerated supplier photograph`);
       }
     }
-    if (r.depicts_named_product !== false && !(b.ok && r.depicts_named_product === true)) {
+    if (r.depicts_named_product !== false && !(b.ok && r.depicts_named_product === true)
+        && !(isCabin17Exception(r) && r.depicts_named_product === true)) {
       problems.push(`${id}: depicts_named_product not false`);
     }
     if (r.depicts_named_organisation !== false) problems.push(`${id}: depicts_named_organisation not false`);
@@ -1060,6 +1095,8 @@ console.log('-'.repeat(74));
     const s = r.permitted_surfaces;
     if (!Array.isArray(s) || !s.length) { problems.push(`${r.asset}: no permitted_surfaces`); continue; }
     for (const surface of s) {
+      /* product-card stays OUT of the vocabulary; only the pinned founder exception may name it. */
+      if (surface === 'product-card' && isCabin17Exception(r)) continue;
       if (!PERMITTED_SURFACES.includes(surface)) {
         problems.push(`${r.asset}: ${surface} is not a permitted surface`);
       }
@@ -1130,6 +1167,13 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       /* The caption exceptions (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION; PN-FDR-2026-12-03-OAFE-POSTER-CAPTION): only an image whose SHA-256 is
          pinned to a decision that grants it, whose record names that same decision, and whose alt text discloses
          the AI edit on every page. Anything else falls through to the visible label below. */
+      if (isCabin17Exception(r)) {
+        for (const page of onPages) {
+          if (page !== FOUNDER_EXCEPTION_CABIN17.page) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+          if (!readFileSync(join(ROOT, page), 'utf8').includes(FOUNDER_EXCEPTION_CABIN17.caption)) missing.push(`${r.asset} on ${page}: exception caption missing`);
+        }
+        continue;
+      }
       const fa = attestedFor(r.sha256) || {}, ce = fa.caption_exception, rce = r.caption_exception;
       if (rce && !ce) { missing.push(`${r.asset}: record claims a caption exception that no pinned decision grants`); continue; }
       if (ce) {
@@ -1220,6 +1264,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         const lab = b.ok ? compositeLabels(r, b) : { ok: false };
         for (const o of orgNames) {
           if (o.length <= 3) continue;
+          if (isCabin17Exception(r) && o === FOUNDER_EXCEPTION_CABIN17.organisation) continue;
           let seen = win;
           if (credits.length && o === b.row.organisation_name) {
             for (const credit of credits) seen = seen.split(credit).join(' ');

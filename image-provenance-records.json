@@ -21,7 +21,8 @@
     "AI illustrations do not appear on individual supplier product cards. product-card is not an available permitted surface.",
     "Provenance is never inferred from appearance.",
     "One founder-attested exception (PN-FDR-2026-10-23-GRP-HERO): the six Garden Room Prices hero files, whose exact prompt is unavailable, carry prompt_status UNAVAILABLE, a reference_disclosure (UNCERTAIN) and a resemblance_review instead of a prompt and reference_inputs. It is pinned to those files by SHA-256 in validate-image-provenance.js and is not a way to declare images: every new AI illustration records its prompt verbatim at creation.",
-    "One founder caption exception (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION, Colin MacAulay, 30 Oct 2026): the founder portrait assets/founder/colin-macaulay-founder-portrait-440x550.jpg, an AI edit of a real photograph of him, shows only the caption 'Colin MacAulay'; its AI edit is disclosed in the image's alt text and in its record, which stays AI_ILLUSTRATION. It is pinned to that file by SHA-256 in validate-image-provenance.js; every other AI image keeps its visible label, and the exception is not a way to declare or caption any other image."
+    "One founder caption exception (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION, Colin MacAulay, 30 Oct 2026): the founder portrait assets/founder/colin-macaulay-founder-portrait-440x550.jpg, an AI edit of a real photograph of him, shows only the caption 'Colin MacAulay'; its AI edit is disclosed in the image's alt text and in its record, which stays AI_ILLUSTRATION. It is pinned to that file by SHA-256 in validate-image-provenance.js; every other AI image keeps its visible label, and the exception is not a way to declare or caption any other image.",
+    "One founder policy exception (PN-FDR-2026-12-16-CABIN17-AI-CARD, Colin MacAulay, 16 Dec 2026): the founder overrode, for ONE image only, the rules that AI does not recreate from a supplier's image, does not depict a named supplier's product, and does not appear on a product card. assets/img/517a9dfd577375f8.png (ChatGPT, C2PA-credentialed) appears only on the Your Plot shortlist card of Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), with the caption 'AI illustration of this model. Supplier-approved imagery pending.' directly beneath. Its reference is recorded as founder-stated (Atlas asset recIlZdLa4xYl01Y6) and its supplier permission as NOT_GRANTED. It is pinned by SHA-256, path, product, surface, page and caption in validate-image-provenance.js and proved narrow by atlas-tools/prove-cabin17-exception-narrow.mjs. It opens product-card to no other image and is not a way to declare any other image. Record: governance/PN-FDR-2026-12-16-CABIN17-AI-CARD.md."
   ],
   "recovery": {
     "performed": "2026-10-11",
@@ -47211,6 +47212,55 @@
       "source_sha256": "3ede43c02426de41df8126bc8739d22d9c4f8d9ae1b30526c047b9b26f26149f",
       "subject": "artwork",
       "work_slug": "the-depths-of-summer"
+    },
+    {
+      "asset": "assets/img/517a9dfd577375f8.png",
+      "sha256": "517a9dfd577375f8b78d2031e360fadec8ed95316e28f2a18be8ab530f336e09",
+      "bytes": 1958973,
+      "pixels": [
+        1504,
+        1046
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Your Plot garden-room shortlist card image for Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), under founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD",
+      "decision_ref": "PN-FDR-2026-12-16-CABIN17-AI-CARD",
+      "atlas_product_id": "recQ5bWFXPQlaTVkN",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python on 16 Dec 2026: issuer OpenAI OpCo, LLC (common name OpenAI Media Service), signed 2026-12-16T11:11:21Z, claim generator OpenAI Media Service API; actions c2pa.created by ChatGPT gpt-image with digital source type trainedAlgorithmicMedia, c2pa.converted, c2pa.watermarked.unbound; no ingredients recorded; validation Valid.",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026), within founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD"
+      },
+      "generated": {
+        "tool": "ChatGPT (gpt-image), OpenAI, per the file's own signed C2PA credential",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "The founder states the image was generated with the supplier's own image of this model as a visual reference: Atlas asset recIlZdLa4xYl01Y6 (Concept Modular, Cabin 17m2 hero, from the maker's Cabin 17 showcase page). The C2PA credential records no ingredients, so the file itself does not prove or disprove this. Visual comparison on 16 Dec 2026: the supplier's image is itself a render (grey and white pod on a lawn, portrait framing); this image differs in colourway (charcoal with oak slats), glazing layout, setting and camera angle."
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Concept Modular has not granted permission to use or adapt its imagery. Atlas outreach IPO-006 is unanswered (four outbound messages, 9 Sep to 15 Oct 2026). Published on the founder's own decision; this record grants nothing."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "human_review": {
+        "reviewer": "Colin (founder)",
+        "date": "2026-12-16",
+        "attests": "Founder supplied the finished file and approved its publication on this one card under PN-FDR-2026-12-16-CABIN17-AI-CARD."
+      },
+      "introduced": {
+        "date": "2026-12-16",
+        "subject": "Founder exception: AI illustration on the Concept Modular Cabin 17m2 card"
+      }
     }
   ],
   "legacy_undeclared": [
