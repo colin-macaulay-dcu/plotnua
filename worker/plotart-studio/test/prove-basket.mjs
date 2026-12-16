@@ -143,17 +143,20 @@ check('A2 a different text fingerprint is refused', r.s === 400);
 for (const e of [GAL, FND]) r = await call('POST', '/api/checkout/basket/opt-in', e, { accept: true, doc_id: BAA.doc_id, html_sha256: BAA.html_sha256 });
 check('A3 artists opt in to baskets themselves (append-only record with the statement and fingerprint)', r.s === 200 && (await q("SELECT * FROM basket_artist_events WHERE kind='opted_in'")).length === 2
   && !!(await db.prepare("UPDATE basket_artist_events SET kind='left'").run().catch(e => e)).message);
-const DELIVERY = { dispatch_days: 5, delivery_days: 10, collection_county: 'Dublin', unpacked_cm: '60 × 50 × 3', packed_cm: '75 × 65 × 12', weight_kg: 6, medium: 'Oil on board', framing: 'Framed, oak', glazing: 'None',
-  condition: 'Excellent', access_notes: null, organiser: 'artist', packer: 'artist', transport_booker: 'artist', transport_contracting_party: 'artist', transport_payer: 'artist',
-  transporter_name: 'Synthetic Art Couriers', installation: 'not_applicable', import_costs: 'not_applicable', cover_type: 'transit_insurance', cover_provider: 'Synthetic Underwriting (SIMULATED)', covered_value_cents: 150000,
-  insured_party: 'transporter', cover_confirmation_ref: 'SIM-COVER-0001', cover_confirmed_by: 'Synthetic Underwriting', cover_confirmed_on: '2026-11-16', valuation_basis: 'Sale price', excess_cents: 0, exclusions: null,
-  cover_period: 'Collection to signed delivery', claims_contact: 'claims@example.test', delivery_window: '5–8 working days', tracking: 'Tracked, signature on delivery', signed_receipt: true, condition_photos: true,
-  return_method: 'Same courier, insured', return_address: '1 Studio Lane, Dublin 8', return_cost_cents: 6000, return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer',
-  shipment_confirmation_ref: 'SAC-RATE-2026', shipment_confirmed_by: 'Synthetic Art Couriers', shipment_confirmed_on: '2026-11-16' };
+const DELIVERY = { dispatch_days: 5, delivery_days: 10, collection_county: 'Dublin',
+  delivery_method: 'Specialist art courier or insured carrier selected after purchase', offshore_islands: false,
+  return_method: 'Insured collection or specialist art courier', return_address: '1 Studio Lane, Dublin 8', return_cost_cents: 6000,
+  return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer' };
+const QUOTE_DELIVERY = { collection_county: 'Dublin', destination: 'Cork, Ireland', destination_country: 'IE', dispatch_days: 5, delivery_days: 10, offshore_islands: false,
+  unpacked_cm: '60 × 50 × 3', packed_cm: '75 × 65 × 12', weight_kg: 6, medium: 'Oil on board', framing: 'Framed', glazing: 'None', condition: 'Excellent', access_notes: null,
+  organiser: 'artist', packer: 'artist', transport_booker: 'artist', transport_contracting_party: 'artist', transport_payer: 'artist', transporter_name: 'Synthetic Art Couriers', installation: 'not_applicable', import_costs: 'not_applicable',
+  cover_type: 'transit_insurance', cover_provider: 'Synthetic Underwriting', covered_value_cents: 150000, valuation_basis: 'Sale price', excess_cents: 0, exclusions: null, cover_period: 'Collection to signed delivery', claims_contact: 'claims@example.test', insured_party: 'transporter',
+  cover_confirmation_ref: 'SIM-COVER-0001', cover_confirmed_by: 'Synthetic Underwriting', cover_confirmed_on: '2026-11-16', delivery_window: '5–8 working days', tracking: 'Tracked', signed_receipt: true, condition_photos: true,
+  return_method: 'Same courier, insured', return_address: '1 Studio Lane, Dublin 8', return_cost_cents: 6000, return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer', shipment_confirmation_ref: 'SAC-RATE-2026', shipment_confirmed_by: 'Synthetic Art Couriers', shipment_confirmed_on: '2026-11-16' };
 r = await call('PUT', '/api/checkout/basket/offers/wagal1', GAL, { delivery_cents: 4500, delivery: DELIVERY });
 check('A4 a delivery offer needs the artist’s explicit confirmation', r.s === 400);
-r = await call('PUT', '/api/checkout/basket/offers/wagal1', GAL, { confirm: true, delivery_cents: 4500, delivery: { ...DELIVERY, covered_value_cents: 50000 } });
-check('A5 transit insurance must cover at least the artwork price (pilot rule reused)', r.s === 409 && /cover at least/.test(r.j.error), r.j);
+r = await call('PUT', '/api/checkout/basket/offers/wagal1', GAL, { confirm: true, delivery_cents: 4500, delivery: { ...DELIVERY, delivery_method: '' } });
+check('A5 a standing offer needs an honest pre-sale delivery method, not a booked courier or policy', r.s === 409 && /delivery method is required/.test(r.j.error), r.j);
 r = await call('PUT', '/api/checkout/basket/offers/wafnd1', GAL, { confirm: true, delivery_cents: 4500, delivery: DELIVERY });
 check('A6 an artist can never set an offer on another artist’s work', r.s === 404);
 for (const [e, w, c] of [[GAL, 'wagal1', 4500], [GAL, 'wagal2', 4500], [GAL, 'wagal3', 4500], [FND, 'wafnd1', 3000], [FND, 'wafnd2', 3000], [FND, 'wafnd3', 3000]]) r = await call('PUT', `/api/checkout/basket/offers/${w}`, e, { confirm: true, delivery_cents: c, delivery: DELIVERY });
@@ -228,7 +231,7 @@ check('B1b the basket page carries no payment-arrangement detail (separate payme
 check('B1a the page carries PlotArt’s identity (Instrument Serif, Hanken Grotesk, anthracite) and is responsive', /Instrument\+Serif/.test(r.t) && /Hanken\+Grotesk/.test(r.t) && /#27282A/.test(r.t) && /@media \(max-width:560px\)/.test(r.t) && /name="viewport"/.test(r.t));
 r = await pub('GET', '/api/basket/items?ids=wagal1,wafnd1,wagal4,wanob1,nonexistent');
 const it = Object.fromEntries(r.j.items.map(i => [i.id, i]));
-check('B2 live preview: the published price is the delivered total; its internal artwork and delivery allocations, seller and delivery come from the records', it.wagal1.ok && it.wagal1.total_cents === 120000 && it.wagal1.price_cents === 115500 && it.wagal1.delivery_cents === 4500 && it.wagal1.artist === 'Gale Gallery' && /5–8 working days/.test(it.wagal1.delivery.window)
+check('B2 live preview: the published price is the delivered total; its internal artwork and delivery allocations, seller and delivery come from the records', it.wagal1.ok && it.wagal1.total_cents === 120000 && it.wagal1.price_cents === 115500 && it.wagal1.delivery_cents === 4500 && it.wagal1.artist === 'Gale Gallery' && /Dispatch within 5 days/.test(it.wagal1.delivery.window)
   && it.wafnd1.ok && it.wafnd1.total_cents === 45000 && it.wafnd1.price_cents === 42000 && r.j.open === true && r.j.terms.doc_id === 'PA-BBT-TEST-01', r.j);
 check('B2a before payment, each work carries its seller’s legally required details (VAT only if registered) and its return arrangements',
   it.wagal1.seller_info.legal_name === 'Gale Gallery' && it.wagal1.seller_info.address && it.wagal1.seller_info.email && it.wagal1.seller_info.phone && it.wagal1.seller_info.trader === true && !('vat_number' in it.wagal1.seller_info)
@@ -306,12 +309,16 @@ check('P9 the ledger books each delivered-price payment exactly: charge, commiss
   && L(O1[1].id, 'charge') === 45000 && L(O1[1].id, 'commission') === undefined && L(O1[1].id, 'artist_artwork') === 42000 && L(O1[1].id, 'delivery_allocation') === 3000, led);
 check('P10 the buyer gets one purchase confirmation per artwork, naming the artist as seller and the basket', (await q("SELECT * FROM order_messages WHERE kind='buyer_confirmation' AND order_id IN (?,?)", O1[0].id, O1[1].id)).length === 2
   && /Part of basket PA-B-/.test((await one("SELECT body FROM order_messages WHERE kind='buyer_confirmation' AND order_id = ?", O1[1].id)).body) && /TEST ONLY · Basket purchase terms/.test((await one("SELECT body FROM order_messages WHERE kind='buyer_confirmation' AND order_id = ?", O1[1].id)).body));
+const buyerConfirmation = (await one("SELECT body FROM order_messages WHERE kind='buyer_confirmation' AND order_id = ?", O1[0].id)).body;
+check('P10a the basket confirmation shows one delivered price and the post-sale cover process, not the internal allowance or a fictitious pre-booked carrier',
+  /Delivered price, including packing, transport and transit cover: EUR 1200\.00/.test(buyerConfirmation) && /arrange transit cover for at least the full artwork price before dispatch/.test(buyerConfirmation)
+  && /actual carrier, cover confirmation and tracking/.test(buyerConfirmation) && !/Artwork: EUR 1155\.00|Packing, transport and transit insurance: EUR 45\.00/.test(buyerConfirmation), buyerConfirmation);
 check('P11 the buyer’s saved card is not kept: the platform Customer is deleted once the basket ends', M.customers[B1p.platform_customer].deleted === true && !!B1p.card_released_at);
 r = await pub('GET', `/b/${token1}`);
 await shot('4-paid', `/b/${token1}`, { width: 1280 }); await shot('4b-paid-mobile', `/b/${token1}`, { width: 390, height: 844 });
 check('P12 the confirmation: “Thank you for your purchase”, “Order confirmed”, the agreed message; titles, artists (once each), prices, delivery and total; one simple confirmation link per artwork; no payment-arrangement detail',
   /Thank you for your purchase/.test(r.t) && /Order confirmed/.test(r.t) && /Your order has been successfully placed\./.test(r.t) && /Your artwork will be prepared for delivery to your nominated address\. You’ll receive confirmation of your purchase, and we’ll be in touch with any delivery updates\./.test(r.t)
-  && (r.t.match(/View confirmation/g) || []).length === 2 && /by Gale Gallery/.test(r.t) && !/Gale Gallery \(/.test(r.t) && /€1,200\.00/.test(r.t) && /€1,650\.00/.test(r.t) && /delivered in 5–8 working days/.test(r.t)
+  && (r.t.match(/View confirmation/g) || []).length === 2 && /by Gale Gallery/.test(r.t) && !/Gale Gallery \(/.test(r.t) && /€1,200\.00/.test(r.t) && /€1,650\.00/.test(r.t) && /delivered in Dispatch within 5 days/.test(r.t)
   && !/separate (card )?payments?|paid directly|directly to the artist|each artist(’|')s payment|Stripe emails|transactions?\\b/i.test(r.t.replace(/<footer>[\s\S]*<\/footer>/, '')), r.t.slice(0, 400));
 r = await pub('GET', `/b/${token1}/confirmation/${O1p[0].reference}`);
 check('P13 the confirmation for one artwork is reachable only through this basket’s link', r.s === 200 && /PURCHASE CONFIRMATION/.test(r.t) && (await pub('GET', `/b/${'z'.repeat(48)}/confirmation/${O1p[0].reference}`)).s === 404);
@@ -413,15 +420,15 @@ check('G2 basket detail: lines, orders and the append-only history (no buyer tok
 r = await call('GET', '/api/admin/checkout/baskets', GAL);
 check('G3 an artist cannot reach the founder’s basket desk', r.s === 403 || r.s === 401);
 const FPI = JSON.parse(readFileSync(HERE + 'agreements/basket-issued/fingerprints.json', 'utf8')).documents;
-const LB = await basketDoc('PA-BBT-2026-12', true), LA = await basketDoc('PA-BAA-2026-12', true);
-check('G4 live mode: the two original and two delivery-included ISSUED texts exist, fingerprints match, no TEST placeholder is live and no live text is offered in TEST mode',
-  Object.keys(LIVE_BASKET_DOCS).sort().join() === 'PA-BAA-2026-11,PA-BAA-2026-12,PA-BBT-2026-11,PA-BBT-2026-12' && LB.html_sha256 === FPI['PA-BBT-2026-12'].html_sha256 && LA.html_sha256 === FPI['PA-BAA-2026-12'].html_sha256
-  && (await basketDoc('PA-BBT-TEST-01', true)) === null && (await basketDoc('PA-BBT-2026-12', false)) === null && !/DRAFT|TEST ONLY/.test(LB.html + LA.html));
+const LB = await basketDoc('PA-BBT-2026-12-R2', true), LA = await basketDoc('PA-BAA-2026-12-R2', true);
+check('G4 live mode: the original, delivery-included and delivery-after-sale R2 ISSUED texts exist, fingerprints match, no TEST placeholder is live and no live text is offered in TEST mode',
+  Object.keys(LIVE_BASKET_DOCS).sort().join() === 'PA-BAA-2026-11,PA-BAA-2026-12,PA-BAA-2026-12-R2,PA-BBT-2026-11,PA-BBT-2026-12,PA-BBT-2026-12-R2' && LB.html_sha256 === FPI['PA-BBT-2026-12-R2'].html_sha256 && LA.html_sha256 === FPI['PA-BAA-2026-12-R2'].html_sha256
+  && (await basketDoc('PA-BBT-TEST-01', true)) === null && (await basketDoc('PA-BBT-2026-12-R2', false)) === null && !/DRAFT|TEST ONLY/.test(LB.html + LA.html));
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const mig43 = readFileSync(HERE + 'migrations/0043_basket_delivery_included_terms.sql', 'utf8');
-check('G4a the delivery-included addendum carries, word for word, the processing-fee consent and seller-information statements the Studio records; migration 0043 installs exactly its fingerprints',
-  BT.PROCESSING_CONSENT_STATEMENT('PA-BAA-2026-12').split('\n').every(l => LA.html.includes(esc(l))) && LA.html.includes(esc(BT.SELLER_DISCLOSURE_STATEMENT))
-  && mig43.includes(FPI['PA-BBT-2026-12'].html_sha256) && mig43.includes(FPI['PA-BAA-2026-12'].html_sha256) && (mig43.match(/\('PA-B/g) || []).length === 2);
+const mig44 = readFileSync(HERE + 'migrations/0044_basket_delivery_after_sale_terms.sql', 'utf8');
+check('G4a the R2 addendum carries, word for word, the processing-fee consent and seller-information statements the Studio records; migration 0044 installs exactly its fingerprints',
+  BT.PROCESSING_CONSENT_STATEMENT('PA-BAA-2026-12-R2').split('\n').every(l => LA.html.includes(esc(l))) && LA.html.includes(esc(BT.SELLER_DISCLOSURE_STATEMENT))
+  && mig44.includes(FPI['PA-BBT-2026-12-R2'].html_sha256) && mig44.includes(FPI['PA-BAA-2026-12-R2'].html_sha256) && (mig44.match(/\('PA-B/g) || []).length === 2);
 check('G5 only TEST keys were presented to the provider', M.calls.every(c => ['Bearer sk_test_mockkey123', 'Bearer rk_test_basketkey456'].includes(c.auth)));
 const basketPaths = c => (c.path === '/v1/customers' || /^\/v1\/customers\/cus_/.test(c.path) && c.method === 'DELETE' || c.path === '/v1/checkout/sessions' || c.path === '/v1/payment_methods'
   || (c.path === '/v1/payment_intents' && c.method === 'POST') || /\/(capture|cancel)$/.test(c.path));
@@ -713,8 +720,8 @@ console.log('— artist: Online sales in the Studio (card, tab, steps; 22 Nov 20
         && bFix.assure.some(t => /^14-day right to cancel after delivery · Return cost if you change your mind: /.test(t)) && bFix.assure.some(t => /^Sold by .+ · secure card payment through PlotArt$/.test(t))
         && !/<[a-z]/i.test(bFix.assure.join(' ')) && bArr.assure.length === 0 && bNew.assure.length === 0, { assure: bFix.assure });
       // the 14-day line on the gallery page must match the issued buyer basket terms the checkout applies (PA-BBT §7.2)
-      const bbt = readFileSync(HERE + 'agreements/basket-issued/PA-BBT-2026-12.html', 'utf8');
-      check('OS19c the gallery page’s “14-day right to cancel after delivery” is what the current issued buyer terms give (PA-BBT-2026-12 §7.2)',
+      const bbt = readFileSync(HERE + 'agreements/basket-issued/PA-BBT-2026-12-R2.html', 'utf8');
+      check('OS19c the gallery page’s “14-day right to cancel after delivery” is what the current issued buyer terms give (PA-BBT-2026-12-R2 §7.2)',
         /You may cancel without giving any reason within 14 days from the day you/.test(bbt) && /14-day right to cancel after delivery/.test(js));
       // the artist sees one delivery-included route for online purchase; removal is a separate secondary control
       const ac = await BR.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), apg = await ac.newPage();
@@ -751,7 +758,7 @@ console.log('— artist: Online sales in the Studio (card, tab, steps; 22 Nov 20
         .bind('elarr', 'PA-E-261123-ARRNGD', 'awdt', dArr, ago(1), 0, null, ago(1)).run();
       const c0 = await call('POST', '/api/admin/checkout/orders', FOUNDER, { artist_id: 'awdt', artwork_id: dArr, enquiry_ref: 'PA-E-261123-ARRNGD', buyer_email: 'enquirer@example.test' });
       const oid = c0.j && c0.j.order && c0.j.order.id;
-      const u0 = oid && await call('PUT', `/api/admin/checkout/orders/${oid}`, FOUNDER, { artwork_cents: 90000, delivery_cents: 12000, delivery: { ...DELIVERY, covered_value_cents: 150000, destination: '3 Quay Street, Galway (agreed with the buyer by enquiry)', destination_country: 'IE' } }); if (u0 && u0.s !== 200) console.log('OS22 quote refused:', u0.j && u0.j.error);
+      const u0 = oid && await call('PUT', `/api/admin/checkout/orders/${oid}`, FOUNDER, { artwork_cents: 90000, delivery_cents: 12000, delivery: { ...QUOTE_DELIVERY, destination: '3 Quay Street, Galway (agreed with the buyer by enquiry)', destination_country: 'IE' } }); if (u0 && u0.s !== 200) console.log('OS22 quote refused:', u0.j && u0.j.error);
       const s2 = oid && await call('POST', `/api/admin/checkout/orders/${oid}/send`, FOUNDER, {});
       const ov = oid && await one('SELECT quote_version FROM checkout_orders WHERE id = ?', oid);
       const a2 = oid && await call('POST', `/api/checkout/orders/${oid}/approve`, 'walkdesk@example.test', { quote_version: ov.quote_version, confirm: { available: true, location: true, condition: true, framing: true, dimensions: true, packing_and_handover: true, returns: true, seller_information: true } });
@@ -816,7 +823,7 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
 
   await fresh('wagal1', 'wds1'); await fresh('wagal1', 'wds2'); await fresh('wafnd1', 'wds3');
   r = await call('PUT', '/api/checkout/basket/offers/wds1', GAL, { confirm: true, delivery_cents: 4500, delivery: { ...DELIVERY, dispatch_days: undefined, delivery_days: undefined } });
-  check('DS2 a delivery offer without dispatch and delivery deadlines is refused when saved', r.s === 409 && /dispatch deadline/.test(r.j.error), r.j);
+  check('DS2 a delivery offer without dispatch and delivery deadlines is refused when saved', r.s === 409 && /dispatch days is required/.test(r.j.error), r.j);
   r = await call('PUT', '/api/checkout/basket/offers/wds1', GAL, { confirm: true, delivery_cents: 4500, delivery: { ...DELIVERY, dispatch_days: 9, delivery_days: 5 } });
   check('DS2a the delivery deadline cannot be earlier than dispatch', r.s === 409 && /no earlier than dispatch/.test(r.j.error), r.j);
   r = await call('PUT', '/api/checkout/basket/offers/wds1', GAL, { confirm: true, delivery_cents: 4500, delivery: DELIVERY });
@@ -836,16 +843,16 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   const e3 = await elig('wds1'), o3 = await offerOf('wds1');
   check('DS8 any change by the artist (here the charge) is a new version: the earlier approval no longer counts and the artwork is enquiry-only again',
     !e3.ok && e3.why === 'delivery offer awaiting founder approval' && o3.review.state === 'awaiting_review' && o3.review.previous && o3.review.previous.decision === 'approved', { e3, rv: o3.review });
-  r = await call('PUT', '/api/checkout/basket/offers/wds1', GAL, { confirm: true, delivery_cents: 4600, delivery: { ...DELIVERY, cover_provider: 'Other Underwriting (SIMULATED)' } });
+  r = await call('PUT', '/api/checkout/basket/offers/wds1', GAL, { confirm: true, delivery_cents: 4600, delivery: { ...DELIVERY, delivery_method: 'Another insured art courier selected after purchase' } });
   r = await review('wds1', { decision: 'approved', version: o3.version, sha256: o3.sha256, confirm: true, statement: (await offers()).statement });
-  check('DS9 an approval prepared for an earlier version cannot be applied after a further change (insurance details changed)', r.s === 409 && !(await elig('wds1')).ok, r.j);
+  check('DS9 an approval prepared for an earlier version cannot be applied after a further change (delivery method changed)', r.s === 409 && !(await elig('wds1')).ok, r.j);
   const o4 = await offerOf('wds1');
   r = await review('wds1', { decision: 'returned', version: o4.version, sha256: o4.sha256, note: 'x' });
   check('DS10 returning an offer needs a note for the artist', r.s === 400, r.j);
-  r = await review('wds1', { decision: 'returned', version: o4.version, sha256: o4.sha256, note: 'Please confirm the insurer covers wall-hung works in transit.' });
+  r = await review('wds1', { decision: 'returned', version: o4.version, sha256: o4.sha256, note: 'Please confirm that this delivery allowance and return estimate are realistic.' });
   const av = (await call('GET', '/api/checkout/basket', GAL)).j.works.find(w => w.id === 'wds1');
   check('DS11 a returned offer stays enquiry-only and the artist sees PlotArt’s note', r.s === 200 && (await elig('wds1')).why === 'delivery offer returned by the founder'
-    && av.offer.review.state === 'returned' && /wall-hung/.test(av.offer.review.note), av.offer);
+    && av.offer.review.state === 'returned' && /realistic/.test(av.offer.review.note), av.offer);
   let trig = null; try { await db.prepare("UPDATE delivery_offer_reviews SET decision = 'approved'").run(); } catch (e) { trig = e.message; }
   let trig2 = null; try { await db.prepare('DELETE FROM delivery_offer_reviews').run(); } catch (e) { trig2 = e.message; }
   let trig3 = null; try { await db.prepare("INSERT INTO delivery_offer_reviews (id, artwork_id, artist_id, offer_version, offer_sha256, decision, reviewed_by, reviewed_at) VALUES ('drx','wds1','agal',1,'x','approved','founder:x','2026-11-22')").run(); } catch (e) { trig3 = e.message; }
@@ -941,7 +948,7 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
       for (const x of snap.works) if (x.id === id) { x.price_eur = eur; x.price_on_request = 0; }
       await db.prepare('UPDATE versions SET snapshot = ? WHERE artist_id = ? AND version = ?').bind(JSON.stringify(snap), w.artist_id, v.version).run(); };
     const ready = async (id, eur, deliveryCents) => { await fresh('wagal1', id); await setPrice(id, eur);
-      const pr = await call('PUT', `/api/checkout/basket/offers/${id}`, GAL, { confirm: true, delivery_cents: deliveryCents, delivery: { ...DELIVERY, covered_value_cents: eur * 100 } }); if (pr.s !== 200) console.log('DEBUGPUT', id, pr.s, JSON.stringify(pr.j).slice(0, 300)); await approveOffers([id]); };
+      const pr = await call('PUT', `/api/checkout/basket/offers/${id}`, GAL, { confirm: true, delivery_cents: deliveryCents, delivery: DELIVERY }); if (pr.s !== 200) console.log('DEBUGPUT', id, pr.s, JSON.stringify(pr.j).slice(0, 300)); await approveOffers([id]); };
     const AB = (k, extra = {}) => ({ name: `Aml Buyer ${k}`, email: `aml${k}@example.test`, address_line1: `${k} Test Road`, address_line2: '', town: 'Ennis', county: 'Clare', eircode: `V95 ${String(k).padStart(2, '0')}${String(k).padStart(2, '0')}`, phone: `+353 65 555 0${100 + k}`, island: 'no', ...extra });
     const tryOpen = (ids, who) => pub('POST', '/basket/checkout', { json: { artworks: ids, accept_terms: 'PA-BBT-TEST-01', ...who } });
     await ready('waml1', 9800, 30000); await ready('waml2', 9999, 0); await ready('waml3', 6000, 0); await ready('waml4', 6000, 0); await ready('waml5', 500, 0);

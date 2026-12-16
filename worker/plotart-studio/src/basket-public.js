@@ -142,7 +142,7 @@ var rm=el('button',{'class':'link',type:'button',text:'Remove'});rm.addEventList
 var info=el('div',null,[el('h3',null,[it.url?el('a',{href:it.url,text:it.title||'Artwork'}):el('span',{text:it.title||'Artwork'})]),
 el('p',{'class':'by',text:it.artist?('by '+it.artist):''}),
 it.ok?el('p',{'class':'meta',text:[it.medium,it.size,it.year].filter(Boolean).join(' · ')}):null,
-it.ok?el('p',{'class':'meta',text:it.delivery.window+' · '+it.delivery.tracking+' · insured'}):null,
+it.ok?el('p',{'class':'meta',text:it.delivery.window+' · '+it.delivery.method+' · full-value transit cover arranged before dispatch'}):null,
 it.ok?el('p',{'class':'meta',text:'Delivery in the Republic of Ireland'+(it.delivery.islands?', including offshore islands':' (mainland; offshore islands by enquiry)')}):null,
 it.ok?el('p',{'class':'meta',text:it.delivery.returns}):null,
 !it.ok?el('p',{'class':'why',text:it.reason}):null,rm]);

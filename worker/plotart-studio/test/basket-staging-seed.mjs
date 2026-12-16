@@ -38,15 +38,12 @@ const BBT = await basketDoc('PA-BBT-TEST-01', false), BAA = await basketDoc('PA-
 for (const d of [BBT, BAA]) out.push(ins('basket_terms', { doc_id: d.doc_id, kind: d.kind, title: d.title, html_sha256: d.html_sha256, effective_at: T0, created_at: now }));
 const ADD = Object.entries(fp).find(([, d]) => d.kind === 'artist_payment_addendum');
 
-const DELIVERY = { dispatch_days: 5, delivery_days: 10, offshore_islands: false, destination_country: 'IE', collection_county: 'Dublin',
-  destination: 'Anywhere on the mainland of the Republic of Ireland; offshore islands by enquiry (the buyer’s address is given at checkout)', unpacked_cm: 'as listed', packed_cm: 'listed size + 15 cm',
-  weight_kg: 5, medium: 'Oil on board', framing: 'Unframed', glazing: 'None', condition: 'Excellent (synthetic staging work)', access_notes: null,
-  organiser: 'artist', packer: 'artist', transport_booker: 'artist', transport_contracting_party: 'artist', transport_payer: 'artist', transporter_name: 'Synthetic Art Couriers (STAGING)',
-  installation: 'not_applicable', import_costs: 'not_applicable', cover_type: 'transit_insurance', cover_provider: 'Synthetic Underwriting (SIMULATED, staging only)', covered_value_cents: 500000,
-  insured_party: 'transporter', cover_confirmation_ref: 'SIM-STAGING-COVER', cover_confirmed_by: 'Synthetic Underwriting', cover_confirmed_on: now.slice(0, 10), valuation_basis: 'Sale price',
-  excess_cents: 0, exclusions: null, cover_period: 'Collection to signed delivery', claims_contact: 'claims@example.invalid', delivery_window: '5–8 working days', tracking: 'Tracked, signature on delivery',
-  signed_receipt: true, condition_photos: true, return_method: 'Same courier, packed as delivered, insured', return_address: '1 Synthetic Studio Lane, Dublin 8', return_cost_cents: 4500,
-  return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer', shipment_confirmation_ref: 'SAC-STAGING-RATE', shipment_confirmed_by: 'Synthetic Art Couriers', shipment_confirmed_on: now.slice(0, 10) };
+const DELIVERY = { dispatch_days: 5, delivery_days: 10, offshore_islands: false, collection_county: 'Dublin',
+  delivery_method: 'Specialist art courier or insured carrier selected after purchase',
+  destination_country: 'IE', destination: 'Anywhere on the mainland of the Republic of Ireland; offshore islands by enquiry (the buyer’s address is given at checkout)',
+  delivery_window: 'Dispatch within 5 days; delivery within 10 days after payment', cover_commitment: true,
+  return_method: 'Insured collection or specialist art courier', return_address: '1 Synthetic Studio Lane, Dublin 8', return_cost_cents: 4500,
+  return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer' };
 
 const ARTISTS = [
   { id: 'astgal', slug: 'aoife-staging', name: 'Aoife Lennon (synthetic)', founding: 0, account: accounts[0], delivery: 3500, works: [

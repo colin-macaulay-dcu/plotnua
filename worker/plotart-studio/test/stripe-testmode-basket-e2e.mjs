@@ -66,11 +66,10 @@ export async function basketE2E({ rec, KEY, accounts, runId, playwrightFrom, v1,
     for (const id of ['PA-BBT-TEST-01', 'PA-BAA-TEST-01']) { const d = await basketDoc(id, false); await db.prepare('INSERT INTO basket_terms (doc_id, kind, title, html_sha256, effective_at, created_at) VALUES (?,?,?,?,?,?)').bind(id, d.kind, d.title, d.html_sha256, '2018-01-01T00:00:00Z', ago(0)).run(); }
     const ADD = Object.entries(terms).find(([, t]) => t.kind === 'artist_payment_addendum');
     const SELLER = n => ({ legal_name: n, address: '1 Studio Lane, Dublin 8, Ireland', email: 'seller@example.test', phone: '+353 1 555 0100', trader_status: 'trader', confirm: true });
-    const DELIVERY = { dispatch_days: 5, delivery_days: 10, collection_county: 'Dublin', unpacked_cm: '40 × 50 × 3', packed_cm: '55 × 65 × 10', weight_kg: 4, medium: 'Oil on board', framing: 'Unframed', glazing: 'None', condition: 'Excellent', access_notes: null,
-      organiser: 'artist', packer: 'artist', transport_booker: 'artist', transport_contracting_party: 'artist', transport_payer: 'artist', transporter_name: 'Synthetic Art Couriers (TEST)', installation: 'not_applicable', import_costs: 'not_applicable',
-      cover_type: 'transit_insurance', cover_provider: 'Synthetic Underwriting (SIMULATED)', covered_value_cents: 20000, insured_party: 'transporter', cover_confirmation_ref: 'SIM-COVER-T', cover_confirmed_by: 'Synthetic', cover_confirmed_on: '2026-11-21',
-      valuation_basis: 'Sale price', excess_cents: 0, exclusions: null, cover_period: 'Collection to signed delivery', claims_contact: 'claims@example.test', delivery_window: '5–8 working days', tracking: 'Tracked', signed_receipt: true, condition_photos: true,
-      return_method: 'Same courier', return_address: '1 Studio Lane, Dublin 8', return_cost_cents: 2000, return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer', shipment_confirmation_ref: 'SAC-T', shipment_confirmed_by: 'Synthetic', shipment_confirmed_on: '2026-11-21' };
+    const DELIVERY = { dispatch_days: 5, delivery_days: 10, collection_county: 'Dublin', offshore_islands: false,
+      delivery_method: 'Specialist art courier or insured carrier selected after purchase',
+      return_method: 'Insured collection or specialist art courier', return_address: '1 Studio Lane, Dublin 8', return_cost_cents: 2000,
+      return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer' };
     for (const [aid, e, n, acct] of [['agal', GAL, 'Gale Gallery', accounts[0]], ['afnd', FND, 'Fia Founding', accounts[1]]]) {
       await call('POST', '/api/checkout/opt-in', e, { accept: true, doc_id: ADD[0], html_sha256: ADD[1].html_sha256 });
       const a = await api('GET', '/v1/accounts/' + acct);
