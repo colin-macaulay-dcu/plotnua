@@ -10094,6 +10094,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-actions{ padding-top:10px; margin-top:6px; }
   .pn-sl-google{ display:block; margin:12px 0 0; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
   .pn-sl-google[hidden]{ display:none; }
+  .pn-sl-google-panel{ margin-top:12px; }
+  .pn-sl-google-panel > summary{ cursor:pointer; font-weight:600; }
+  .pn-sl-google-panel gmp-place-details-compact{ display:block; margin-top:8px; }
   .pn-sl-google small{ display:block; margin-top:3px; font-weight:400; }
   .pn-sl-card.is-text{ background:var(--pj-band,#27282A); }
   .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
@@ -40498,6 +40501,22 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         googleLink.appendChild(date);
       }
       googleLink.hidden = false;
+      if (!verified && identity && !googleKeyIsPlaceholder) {
+        const panel = document.createElement('details');
+        panel.className = 'pn-sl-google-panel';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Google rating and reviews';
+        panel.append(summary);
+        googleLink.before(panel);
+        panel.append(googleLink);
+        panel.addEventListener('toggle', () => {
+          if (!panel.open || panel.querySelector('gmp-place-details-compact')) return;
+          pnEnsureMapsLoader();
+          panel.insertBefore(pnGoogleElement('gmp-place-details-compact', identity.placeId,
+            ['gmp-place-rating', 'gmp-place-attribution'],
+            { orientation: 'horizontal', 'truncation-preferred': '' }), googleLink);
+        });
+      }
     });
 
     const why = pnSlWhy(entry, ev, pv);
