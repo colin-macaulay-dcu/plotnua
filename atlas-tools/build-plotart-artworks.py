@@ -98,6 +98,7 @@ BODY = '''
 <a class="pa-btn pa-btn--ghost" href="../mixed-media-art-ireland/">Mixed media →</a>
 <a class="pa-btn pa-btn--ghost" href="../original-prints-ireland/">Original prints →</a>
 </nav>
+<p class="pa-coll-how">Buying within a budget? Browse <a href="../original-art-under-500/">original art under €500</a> or <a href="../original-art-under-1000/">original art under €1,000</a>.</p>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
 <h2 id="collH" class="pa-sr">Available original artworks</h2>
