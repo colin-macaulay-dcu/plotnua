@@ -561,6 +561,17 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     commission = commission_block(pkg, enquiry_endpoint)
     top_bio = '<div class="pa-ag-bio">%s%s</div>' % (bio, links_html)
     intro_tail = top_bio + ("</div>" + reel + "</div>" if reel else "")
+    has_available_work = any(w["availability"] == "available" for w in works)
+    if has_available_work:
+        works_intro = "Browse available work by %s. Open an artwork for dimensions, pricing and purchase enquiries." % name
+        if a["slug"] == "leah-hewson" and any(
+            w["availability"] == "available" and w["title"].startswith("Blowout Series II") for w in works
+        ):
+            works_intro = "Browse available work by Leah Hewson, including Blowout Series II. Open an artwork for dimensions, pricing and purchase enquiries."
+    elif works:
+        works_intro = "Browse works by %s. Enquire below about new work." % name
+    else:
+        works_intro = "None on show right now"
     return """%s
 <section class="pa-ag-hero%s"><div class="pa-wrap">
   <nav class="pa-crumb" aria-label="Breadcrumb"><a href="../../gallery/">Artists’ Gallery</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>
@@ -587,7 +598,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        name_heading(name), (('<p class="pa-ag-meta">%s</p>' % E(meta_line(a))) if meta_line(a) else ""),
        EXHIBITIONS_JUMP if cv else "",
        OPP.artist_line(pkg), intro_tail,
-       ("%d %s" % (len(works), "artwork" if len(works) == 1 else "artworks")) if works else "None on show right now",
+       E(works_intro),
        klarna_banner,
        ('<ol class="pa-ag-grid">%s\n  </ol>' % "".join(tiles)) if works else empty_works(a),
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
@@ -916,10 +927,9 @@ ARTIST_META = {
     # first, then what the work is. Facts verified against her published biography 1 Dec 2026; figures live.
     "carolyn-walsh": ("Carolyn Walsh Art – Original Coastal Mixed-Media | PlotArt",
                       "Original coastal art by Carolyn Walsh, from Cahirciveen, Co. Kerry, and based in Dublin: layered paint, print and collage. {works}{from_price}."),
-    # bio: "Hewson won the Whyte's Award for painting at the 190th RHA Annual Exhibition"; "currently Artist in Residence at
-    # The Royal Hibernian Academy"; statement: "abstract language that ... extends into print"
-    "leah-hewson": ("Leah Hewson | Abstract Paintings & Prints | PlotArt",
-                    "Leah Hewson, Artist in Residence at the RHA and winner of the Whyte’s Award for painting at the 190th RHA Annual. See {works}{from_price}."),
+    # Her published work spans painting and printmaking, including mixed-media works in Blowout Series II.
+    "leah-hewson": ("Leah Hewson Art for Sale | Original Works | PlotArt",
+                    "Explore {works}{from_price} by Leah Hewson. View dimensions and prices, and enquire directly through PlotArt."),
     # page fixes (27 Nov 2026, fix 8; the two artists with the most Search Console impressions after the three above).
     # Titles set by founder decision (28 Nov 2026). bio: "Rasher, is a self-taught artist based in Wicklow. His emotionally resonating
     # oil paintings ..."; "noted for being an invited artist of the Royal Hibernian Academy Dublin"
@@ -966,9 +976,11 @@ def artist_standard_meta(pkg):
     asking price. The county is where the artist says they are based; nothing is said about nationality."""
     a = pkg["artist"]
     name, kind = a["display_name"], artist_kind(pkg)
-    title = next(t for t in ("%s | Original %s for Sale | PlotArt" % (name, kind), "%s | Original %s | PlotArt" % (name, kind),
-                             "%s | PlotArt" % name, name) if len(t) <= TITLE_LIMIT or t == name)
     available = [w for w in pkg["works"] if w["availability"] == "available"]
+    sale_titles = ("%s | Original %s for Sale | PlotArt" % (name, kind),
+                   "%s %s for Sale | PlotArt" % (name, kind)) if available else ()
+    title = next(t for t in sale_titles + ("%s | Original %s | PlotArt" % (name, kind),
+                                           "%s | PlotArt" % name, name) if len(t) <= TITLE_LIMIT or t == name)
     prices = [w["price_eur"] for w in available if w.get("price_eur") and not w.get("price_on_request")]
     place = (", based in Co. %s" % a["county"]) if a.get("county") and re.fullmatch(r"[A-Z][a-z]+", str(a["county"])) else ""
     lead = "Original %s by %s%s" % ({"Art": "art"}.get(kind, kind.lower()), name, place)
@@ -990,6 +1002,8 @@ def artist_meta(pkg):
         return standard
     title, template = ARTIST_META[a["slug"]]
     available = [w for w in pkg["works"] if w["availability"] == "available"]
+    if not available and "for sale" in title.lower():
+        return standard
     prices = [w["price_eur"] for w in available if w.get("price_eur") and not w.get("price_on_request")]
     works = ("%d original %s" % (len(available), "work" if len(available) == 1 else "works")) if available else "the artist’s original work"
     description = template.format(works=works, from_price=(" from " + euro(min(prices))) if prices else "")
