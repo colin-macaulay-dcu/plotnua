@@ -40600,9 +40600,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       addProduct('Wildcard', wildcard.product, note);
     }
 
-    const europe = raEuropeanPick(localRows.filter(entry => !shownIds[entry.product.id]));
-    if (europe) addProduct('Best European', europe, 'Made in ' + raCountryOf(europe) + '.');
-
     const twist = pickHiddenPotential();
     if (twist) {
       const card = document.createElement('li');
