@@ -160,7 +160,7 @@ def _gr(U):
         if r.get("noPublishedIrishRoute"): return "r"
         return "u"
     eligible = [(r["organisation"], r["id"], r["productName"], r.get("productType") or "", st(r),
-                 {"kinds": [], "price": garden_price_label(r), "nav": universe_nav(r),
+                 {"kinds": [], "price": garden_stock_line(r, garden_price_label(r)), "nav": universe_nav(r),
                   "fu": r.get("priceFreshUntil") if (price_current(r) and not (r.get("priceEvidence") or {}).get("presentationHold")) else None,
                   "region": ((r.get("priceEvidence") or {}).get("presentationHold") or {}).get("region")}) for r in rows]
     # "confirmed" is cross-checked against the qualification signal each
@@ -302,6 +302,25 @@ IMG_DIMS.update({
     "recreVS6GWDvjQuEi": (1600, 1067),
     "recvHKzv3ojOozJCG": (1600, 1200),
     "recyz2arjsX1KE6dq": (1600, 2000)
+})
+# SHORTLIST PREVIEW IMAGERY (review branch, 10 Dec 2026). The Pod Factory's sizes are the
+# natural sizes recorded with each photograph's sha256 in supplier-preview-system/showcases/
+# the-pod-factory/showcase.json when it was published; NOOK's are PlotNua's hosted 1600 px
+# copies as built by supplier-preview-system/build-nook-prefab-showcase.py.
+IMG_DIMS.update({
+    "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM": (2560, 1182),
+    "PN-ASSET-PODFACTORY-PF-02-POD17-DOORS-OPEN": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-03-POD17-NIGHT": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-04-POD17-INTERIOR": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-05-POD22-GARDEN": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-06-POD22-WIDE": (900, 600),
+    "PN-ASSET-PODFACTORY-PF-07-POD22-GRAVEL": (900, 600),
+    "PN-ASSET-NOOK-NOOK-10-INSTALLED-SPAIN": (1600, 1066),
+    "PN-ASSET-NOOK-NOOK-20-OAK-GARDEN-ROOM": (1600, 1600),
+    "PN-ASSET-NOOK-NOOK-20-BLACK-HOME-OFFICE": (1600, 1600),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-KITCHEN-BATHROOM": (1600, 900),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-WINDOW-SEAT": (1600, 900),
+    "PN-ASSET-NOOK-NOOK-20-INTERIOR-BEDROOM-BATHROOM": (1600, 900),
 })
 # IRISH SAUNA COMPANY ISLAND COLLECTION (founder approval 27 Oct 2026): natural
 # sizes of the eight enumerated product visualisations at ?width=1024, fetched
@@ -678,6 +697,19 @@ def page_price_view(r):
     fig = (_page_money(fr, cur) + "\u00a0\u2013\u00a0" + _page_money(to, cur)) if kind == "range" else _page_money(amount, cur)
     disp = {"from": "From ", "estimated": "Estimated ", "quoted": "Quoted "}.get(kind, "") + fig
     return kind, disp, cur
+
+
+OOS_SUFFIX = " \u00b7 Out of stock"
+
+
+def garden_stock_line(r, label):
+    """STOCK BESIDE THE PRICE, NEVER IN PLACE OF DELIVERY (founder instruction, 10 Dec
+    2026). Atlas's explicit 'Out of Stock' availability state is stated on the row so a
+    browsable out-of-stock product says so. A withheld-figure hold already leads with
+    its own 'Out of stock' label (11 Nov 2026), so it is left exactly as it was."""
+    if r.get("availabilityStatus") != "Out of Stock" or label.startswith("Out of stock"):
+        return label
+    return label + OOS_SUFFIX
 
 
 def garden_price_label(r):
@@ -1461,21 +1493,23 @@ def build(fname, P, src):
         for m in c["makers"]:
             shown = [p for p in m["p"] if len(p) > 4 and p[4]]
             for p in shown:
-                if p[4] in (PRICE_UNAVAILABLE, PRICE_ENQUIRY):
+                # 10 Dec 2026: the stock suffix (garden_stock_line) is not part of the price wording.
+                pl = p[4][:-len(OOS_SUFFIX)] if p[4].endswith(OOS_SUFFIX) else p[4]
+                if pl in (PRICE_UNAVAILABLE, PRICE_ENQUIRY):
                     continue   # garden-room labels with no figure (DISC-008 pricing correction)
-                if p[4] == PRICE_UNVERIFIED:
+                if pl == PRICE_UNVERIFIED:
                     # Stage 3D-D2: an ineligible price shows no figure at all.
-                    if re.search(r"[\d€£$]", p[4]) or (len(p) > 5 and p[5].get("fu")):
+                    if re.search(r"[\d€£$]", pl) or (len(p) > 5 and p[5].get("fu")):
                         die("G14 an unverified price shows a figure or an expiry: %s" % p[0])
                     continue
                 if p[0] in WITHHELD:
-                    if re.search(r"[\d€£$]", p[4]): die("G14 a withheld figure is shown: %s" % p[0])
+                    if re.search(r"[\d€£$]", pl): die("G14 a withheld figure is shown: %s" % p[0])
                     continue   # Stage 3C: a withheld figure (price-presentation hold) shows no figure at all
-                cur = "GBP" if "£" in p[4] else "EUR" if "€" in p[4] else "USD" if "$" in p[4] else None
+                cur = "GBP" if "£" in pl else "EUR" if "€" in pl else "USD" if "$" in pl else None
                 if cur is None: die("G14 a price with no recognised currency: %s" % p[0])
                 # the record's own governed currency (garden rooms), else the register's, else EUR
                 want = CORR[p[0]]["publishedCurrency"] if p[0] in CORR else GOV_CUR.get(p[0], "EUR")
-                if cur != "EUR" and p[0] not in CORR and not p[4].endswith(REGION_NOTE.get(cur, "\0")):
+                if cur != "EUR" and p[0] not in CORR and not pl.endswith(REGION_NOTE.get(cur, "\0")):
                     die("G14 %s shows a %s figure without its region note" % (p[0], cur))
                 if cur != want: die("G14 %s is shown in %s, its published currency is %s" % (p[0], cur, want))
                 if p[0] in CORR and "{:,.0f}".format(CORR[p[0]]["amount"]) not in p[4]:

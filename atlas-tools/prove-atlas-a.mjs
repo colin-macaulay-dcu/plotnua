@@ -295,11 +295,21 @@ else {
        record, Organisation-Wide, a scope-limited read: +102; the two Modular
        House rooms each gained one, Product-Specific, a model-level read: +2. The
        17 updated Installation Model records (Adman, ÖÖD, Live in Garden Pods)
-       kept their scope. No scope note was lost and leak stays 0. */
-    refused === 1506 ? ok('1,506 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,506 scope-limited refusals, measured ' + refused);
-    allowed === 574 ? ok('574 model-level established reads allowed')
-                    : bad('expected 574 model-level marks, measured ' + allowed);
+       kept their scope. No scope note was lost and leak stays 0.
+
+       RE-CENSUSED 10 December 2026 for the founder-directed removal of
+       borrowed ModPod evidence from The Nova 17.8m Pavillion Sun Room
+       (recyMjzPUzBOvXD7Q, targeted update 20261210-224749): model-level
+       574 -> 575, scope-limited 1506 -> 1504. Decomposed before the numbers
+       moved: irishAvailability Organisation-Wide -> Product-Specific, still
+       established (the product page's own delivery terms): -1 refused, +1
+       allowed; insulationRating Range-Level YEAR-ROUND INSULATED ->
+       Product-Specific YEAR-ROUND USABILITY NOT ESTABLISHED, no longer an
+       established read: -1 refused, +0 allowed. No other record moved. */
+    refused === 1504 ? ok('1,504 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,504 scope-limited refusals, measured ' + refused);
+    allowed === 575 ? ok('575 model-level established reads allowed')
+                    : bad('expected 575 model-level marks, measured ' + allowed);
     const none = ['none', 'stated', 'deferred', 'negative', 'flat']
       .filter(s => marked({ state: s, scope: null, conflict: null }));
     none.length ? bad('states that must never be marked are: ' + none.join(', '))
