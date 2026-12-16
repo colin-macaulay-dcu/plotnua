@@ -10092,6 +10092,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     letter-spacing:.08em; text-transform:uppercase; border:1px solid rgba(194,189,181,.34); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-tag.is-installed{ border-color:rgba(179,146,114,.6); color:var(--pj-lime,#E7DED0); }
   .pn-sl-actions{ padding-top:10px; margin-top:6px; }
+  .pn-sl-google{ display:block; margin:12px 0 0; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
+  .pn-sl-google[hidden]{ display:none; }
+  .pn-sl-google small{ display:block; margin-top:3px; font-weight:400; }
   .pn-sl-card.is-text{ background:var(--pj-band,#27282A); }
   .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
   @media (max-width:600px){
@@ -40471,6 +40474,32 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
     if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
     body.appendChild(price);
+    const googleLink = document.createElement('a');
+    googleLink.className = 'pn-sl-google';
+    googleLink.hidden = true;
+    body.appendChild(googleLink);
+    pnDetailPartitionReady('suppliers').then(() => {
+      const identity = pnGoogleIdentity(p);
+      const evidence = buildSupplierEvidence(p, 'google');
+      const verified = evidence?.verification === 'verified';
+      const profile = verified && evidence.href ? evidence.href : identity && (
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(p.organisation || p.name) + '&query_place_id=' + encodeURIComponent(identity.placeId));
+      if (!profile) return;
+      googleLink.href = profile;
+      googleLink.target = '_blank';
+      googleLink.rel = 'noopener noreferrer';
+      googleLink.textContent = verified
+        ? 'Google reviews · ' + evidence.rating + '/5 · ' + evidence.reviewCount.toLocaleString('en-IE') + ' reviews ↗'
+        : 'Read Google reviews ↗';
+      if (verified && evidence.sourceDate) {
+        const date = document.createElement('small');
+        date.textContent = 'Checked ' + evidence.sourceDate;
+        googleLink.appendChild(date);
+      }
+      googleLink.hidden = false;
+    });
+
     const why = pnSlWhy(entry, ev, pv);
     if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
