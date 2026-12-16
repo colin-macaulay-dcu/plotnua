@@ -79,7 +79,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-07T19:16:01.556Z",
+  "approved_at": "2026-12-16T22:06:03.973Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-12T18:27:53.502Z",
   "licence_accepted_at": "2026-11-12T15:56:18.240Z",
@@ -87,7 +87,7 @@
   "permission_ref": "PA-PERM-a420f3op1jw",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -224,7 +224,7 @@
    ],
    "materials": null,
    "medium": "Mixed media, raw silk & oil on canvas",
-   "price_eur": 6200,
+   "price_eur": 6400,
    "price_on_request": false,
    "slug": "walk-of-life",
    "title": "Walk of life",
