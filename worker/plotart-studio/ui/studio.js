@@ -1113,7 +1113,7 @@
         <li>No upfront, joining, membership, subscription or listing fees.</li>
         <li>No exclusivity: you remain free to sell your work anywhere.</li>
         ${r2 ? `<li>Independent sales carry no PlotArt commission. Report qualifying sales that you complete directly to PlotArt.</li>
-        <li>Managed checkout (online sales) isn’t available under this agreement until compatible payment terms are issued. You can still take enquiries and sell directly.</li>`
+        <li>Online sales are available if you separately accept the current payment and basket addenda in Studio. Buyers then pay one displayed price that includes insured delivery.</li>`
           : '<li>Collectors pay you directly. You report each sale and PlotArt invoices you for its commission.</li>'}
         <li>Newly commissioned artwork is not covered unless you and PlotArt agree it separately in writing.</li>
         <li>You keep your copyright. You can withdraw any work, or leave, at any time.</li>

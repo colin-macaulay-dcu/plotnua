@@ -38,7 +38,7 @@ try {
     if (label === 'desktop') {
       check('G1 desktop: the fresh Gallery Artist sees “Artist Agreement”, both R2 documents and the revised summary', /Artist Agreement/.test(h1) && !/Gallery Artist Agreement/.test(h1)
         && body.includes('PA-GAA-2026-11-R2') && body.includes('PA-GPIL-2026-11-R2') && /Independent sales carry no PlotArt commission/.test(body)
-        && /until compatible payment terms are issued/.test(body) && !/Collectors pay you directly/.test(body), h1 + ' | ' + body.slice(0, 300));
+        && /Online sales are available if you separately accept the current payment and basket addenda/.test(body) && !/Collectors pay you directly/.test(body), h1 + ' | ' + body.slice(0, 300));
       await n.screenshot({ path: `${OUT}/r2-new-gallery-artist-desktop-before.png`, fullPage: true });
       const pdfs = await n.$$eval('a[href$=".pdf"]', as => as.map(a => a.getAttribute('href')));
       check('G2 desktop: both R2 PDFs are offered for download', pdfs.some(h => h.includes('PA-GAA-2026-11-R2.pdf')) && pdfs.some(h => h.includes('PA-GPIL-2026-11-R2.pdf')), JSON.stringify(pdfs));
@@ -60,8 +60,8 @@ try {
     }
     await n.goto(S.url + '/checkout-pilot'); await n.waitForTimeout(1200);
     const cb = await n.textContent('body');
-    check(`G7 ${label}: Online sales tells the R2 artist managed checkout is unavailable until compatible payment terms are issued; no opt-in form`,
-      /until compatible payment terms are issued/.test(cb) && !(await n.$('form[data-f="optin"]')), cb.slice(0, 300));
+    check(`G7 ${label}: Online sales offers the ordinary payment-addendum opt-in to the R2 artist`,
+      !/until compatible payment terms are issued/.test(cb) && !!(await n.$('form[data-f="optin"]')), cb.slice(0, 300));
     await n.screenshot({ path: `${OUT}/r2-new-gallery-artist-${label}-online-sales.png`, fullPage: true });
 
     // existing Founding Artist

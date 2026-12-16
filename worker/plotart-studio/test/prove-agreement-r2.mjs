@@ -135,9 +135,10 @@ console.log('— managed checkout');
 r = await call('GET', '/api/checkout', NEWG);
 const o = await call('POST', '/api/checkout/opt-in', NEWG, { accept: true });
 const ob = await call('POST', '/api/checkout/basket/opt-in', NEWG, { accept: true });
-check('C1 an R2 artist is told managed checkout is unavailable until compatible payment terms are issued, and cannot opt in (409)',
-  r.s === 200 && /compatible payment terms are issued/.test(r.j.agreement_unavailable || '') && r.j.checkout_available === false
-  && o.s === 409 && /compatible payment terms/.test(o.j.error) && ob.s === 409, JSON.stringify([r.s, r.j && r.j.agreement_unavailable, o.s, o.j, ob.s]));
+check('C1 an R2 artist can now enter online-sales set-up; invalid submissions get the ordinary validation response, not an agreement block',
+  r.s === 200 && !r.j.agreement_unavailable && o.s === 503 && /payment pilot is switched off/.test((o.j && o.j.error) || '')
+  && ob.s === 409 && /Baskets are not installed/.test((ob.j && ob.j.error) || '')
+  && !/compatible payment terms/.test(JSON.stringify([o.j, ob.j])), JSON.stringify([r.s, r.j && r.j.agreement_unavailable, o.s, o.j, ob.s, ob.j]));
 r = await call('GET', '/api/checkout', OLDG);
 const oo = await call('POST', '/api/checkout/opt-in', OLDG, { accept: true });
 check('C2 an existing Gallery Artist sees no R2 notice and is not refused for that reason', r.s === 200 && !r.j.agreement_unavailable && !/compatible payment terms/.test((oo.j && oo.j.error) || ''), JSON.stringify([r.j && r.j.agreement_unavailable, oo.s, oo.j]));
@@ -146,8 +147,9 @@ check('C2 an existing Gallery Artist sees no R2 notice and is not refused for th
 console.log('— Studio summary');
 const UI = readFileSync(HERE + 'ui/studio.js', 'utf8');
 const ASSETS = readFileSync(HERE + 'src/assets.js', 'utf8');
-check('U1 the revised summary lines are conditional on R2 (or R3, R2 with the four galleries); the original line remains for everyone else; the bundle carries the same code',
+check('U1 the revised summary lines are conditional on R2 (or R3, R2 with the four galleries), now point to the issued online-sales terms; the original line remains for everyone else; the bundle carries the same code',
   /const r2 = \(g\.required \|\| \[\]\)\.some\(id => id === 'PA-GAA-2026-11-R2' \|\| id === 'PA-GAA-2026-12-R3'\)/.test(UI) && /\$\{r2 \? `<li>Independent sales carry no PlotArt commission/.test(UI)
+  && /Online sales are available if you separately accept the current payment and basket addenda in Studio/.test(UI)
   && /Collectors pay you directly\. You report each sale and PlotArt invoices you for its commission\./.test(UI) && !/Managed checkout is optional where offered/.test(UI)
   && ASSETS.includes('PA-GAA-2026-11-R2') && ASSETS.includes("const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3')"));
 } catch (e) { console.error(e); results.push(false); }
