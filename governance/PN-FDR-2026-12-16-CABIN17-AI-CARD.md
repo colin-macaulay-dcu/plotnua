@@ -18,7 +18,11 @@
 
 - **Origin.** The file's own signed C2PA credential identifies it: OpenAI Media Service, ChatGPT gpt-image, created 2026-12-16T11:11:21Z, trainedAlgorithmicMedia, validation Valid. It records no ingredients.
 - **Reference.** The founder states it was made with Concept Modular's own image of this model as a visual reference: Atlas asset `recIlZdLa4xYl01Y6`. This is recorded as `FOUNDER_STATED`; the file neither proves nor disproves it.
-- **Visual comparison.** The supplier's image is itself a render: a grey and white pod on a lawn, in portrait framing. This image differs in colourway (charcoal with oak slats), glazing layout, setting (an industrial yard) and camera angle.
+- **Visual comparison, corrected the same afternoon.**
+  - **What was wrong:** the first comparison used the Atlas reference `recIlZdLa4xYl01Y6`, a grey and white render on a lawn. That render is no longer used on the maker's page, so the earlier finding that this image differs in colourway, setting and angle was wrong.
+  - **The real source:** the Cabin 17 page's main image is now a **real photograph by Concept Modular**, `…_Cabin-17-Exterior.webp` (1920 × 1081). This image is a **close AI recreation of that photograph**. It shows the same building and configuration: charcoal cladding, oak-slat panels, side window, four-panel glazed front with door and rounded corners. It has the same industrial yard, palisade fence and warehouse, and the same front-left three-quarter view.
+  - **The differences:** a tighter, lower crop; the supplier's "trade prices" sign removed; and the ground cleaned up.
+  - **Atlas:** the reference asset `recIlZdLa4xYl01Y6` points at an image the maker no longer shows.
 - **Supplier permission: not granted.** Concept Modular has not replied to PlotNua's image-permission outreach (IPO-006; four outbound messages, 9 September to 15 October 2026). Atlas permission status is unchanged, and nothing in this decision or its record grants or implies a permission.
 
 ## Rules overridden for this image only

@@ -47129,7 +47129,7 @@
         1046
       ],
       "class": "AI_ILLUSTRATION",
-      "what": "Your Plot garden-room shortlist card image for Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), under founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD",
+      "what": "Your Plot garden-room shortlist card image for Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), under founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD. Close AI recreation of the supplier's own photograph (see reference_disclosure).",
       "decision_ref": "PN-FDR-2026-12-16-CABIN17-AI-CARD",
       "atlas_product_id": "recQ5bWFXPQlaTVkN",
       "depicts_named_product": true,
@@ -47146,7 +47146,7 @@
       "prompt_status": "UNAVAILABLE",
       "reference_disclosure": {
         "status": "FOUNDER_STATED",
-        "statement": "The founder states the image was generated with the supplier's own image of this model as a visual reference: Atlas asset recIlZdLa4xYl01Y6 (Concept Modular, Cabin 17m2 hero, from the maker's Cabin 17 showcase page). The C2PA credential records no ingredients, so the file itself does not prove or disprove this. Visual comparison on 16 Dec 2026: the supplier's image is itself a render (grey and white pod on a lawn, portrait framing); this image differs in colourway (charcoal with oak slats), glazing layout, setting and camera angle."
+        "statement": "CORRECTED 16 Dec 2026 (afternoon). The founder states the image was generated with a supplier image as a visual reference, recorded in Atlas as asset recIlZdLa4xYl01Y6. That Atlas asset's URL (688b35653be1802db8b19310_Product Images.jpg, a grey and white render on a lawn) is no longer used on the maker's Cabin 17 page. The page's current main image is a real photograph by Concept Modular: https://cdn.prod.website-files.com/68823125a57c883cfb9858f1/6ac6992c6ab5b6e23d75dc1d_6ac698d3e7873ad26ebc78ef_Cabin-17-Exterior.webp (1920x1081, og:image of https://www.conceptmodular.ie/showcase/cabin-17, read 16 Dec 2026). Visual comparison: this image is a close AI recreation of that photograph, not of the Atlas render: same building and configuration (charcoal cladding, oak-slat panels, side window, four-panel glazed front with door, rounded corners), same industrial yard, palisade fence and warehouse, same front-left three-quarter view. Differences: tighter, lower crop; the supplier's 'trade prices' sign removed; ground cleaned up. The earlier note that this image differed from its reference in colourway, setting and angle compared it with the stale Atlas render and was wrong. The C2PA credential records no ingredients."
       },
       "supplier_permission": {
         "status": "NOT_GRANTED",
