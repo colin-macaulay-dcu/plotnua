@@ -39,6 +39,7 @@ BUDGET = {'under-10k': 'Under €10,000', '10k-20k': '€10,000 – €20,000', 
 GEO = {"lat": 53.34965, "lon": -6.26036, "isRooftop": True,
        "formattedAddress": "General Post Office, O'Connell Street Lower, North City, Dublin 1, D01 F5P2, Ireland"}
 TODAY = time.strftime('%Y-%m-%d')
+AI_CARD = {'product': 'recQ5bWFXPQlaTVkN', 'caption': 'AI illustration of this model. Supplier-approved imagery pending.'}
 
 def verified_eur(p):
     return (isinstance(p.get('price'), (int, float)) and p['price'] > 0 and p.get('priceSafeForMatching') is True
@@ -87,7 +88,7 @@ def main():
                             if pg.is_visible('#pnShortlistPanel'): break
                             time.sleep(0.1)
                         pg.wait_for_selector('#pnShortlistPanel:not([hidden])', timeout=20000)
-                        cards = lambda sel: pg.eval_on_selector_all(sel + ' > li', 'e=>e.map(li=>({id:li.dataset.productId,maker:li.querySelector(".pn-sl-maker").textContent,text:li.classList.contains("is-text")}))')
+                        cards = lambda sel: pg.eval_on_selector_all(sel + ' > li', 'e=>e.map(li=>({id:li.dataset.productId,maker:li.querySelector(".pn-sl-maker").textContent,text:li.classList.contains("is-text"),ai:li.getAttribute("data-image")==="ai-illustration",cap:(li.querySelector(".pn-sl-aicap")||{}).textContent||"",capAfter:!!(li.querySelector(".pn-sl-aicard")&&li.querySelector(".pn-sl-aicard").nextElementSibling===li.querySelector(".pn-sl-aicap"))}))')
                         lead, lower = cards('#pnSlGrid'), cards('#pnSlLowerGrid')
                         head = pg.inner_text('#pnSlHeadline')
                         tag = f'{vp} {style} {budget}'
@@ -102,7 +103,11 @@ def main():
                             p = BY[c['id']]
                             if p.get('availabilityStatus') == 'Out of Stock': F('out-of-stock product shown ' + c['id'])
                             if p.get('noPublishedIrishRoute') is True: F('no-Irish-route product shown ' + c['id'])
-                            if not p.get('imagery') and not c['text']: F('image card without cleared imagery ' + c['id'])
+                            # PN-FDR-2026-12-16-CABIN17-AI-CARD: the ONE pinned AI card image, only with its caption directly beneath.
+                            if c['ai']:
+                                if c['id'] != AI_CARD['product']: F('AI image on a card outside the founder exception ' + c['id'])
+                                elif c['cap'] != AI_CARD['caption'] or not c['capAfter']: F('AI card image without its caption directly beneath ' + c['id'])
+                            elif not p.get('imagery') and not c['text']: F('image card without cleared imagery ' + c['id'])
                         band = BANDS.get(budget)
                         if band:
                             for c in lead:
