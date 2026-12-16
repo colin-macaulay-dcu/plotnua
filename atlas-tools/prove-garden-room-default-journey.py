@@ -45,7 +45,9 @@ AI_CARD_CAPTIONS = {
     "recrfXlRTCNCf8VB5": "AI illustration of this model. Supplier-approved imagery pending.",
     "recbwAaAUFUWj5OvT": "AI illustration of this model. Supplier-approved imagery pending.",
     "recnBe46LKTCzLJ3P": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending.",
-    "recl7aqko67sA8SGF": "AI illustration of this model. Supplier-approved imagery pending."
+    "recl7aqko67sA8SGF": "AI illustration of this model. Supplier-approved imagery pending.",
+    "rect9ZuAtfSmjfNuE": "AI illustration of this model. Supplier-approved imagery pending.",
+    "recQIhbMjC2B1EJvR": "AI illustration of this model. Supplier-approved imagery pending."
 }
 
 def verified_eur(p):
@@ -107,7 +109,7 @@ def main():
                         makers = [c['maker'] for c in lead + lower]
                         if len(set(makers)) != len(makers): F('a maker appears twice')
                         expected_modern = (
-                            {c['id'] for c in lead if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
+                            {c['id'] for c in lead + lower if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
                             if style == 'modern' and budget == '30k-plus' else set()
                         )
                         actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
