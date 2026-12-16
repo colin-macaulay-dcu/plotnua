@@ -15,7 +15,9 @@ of the page's own code:
   * no explicitly Out of Stock product, no product with no published Irish
     route, no maker twice, no image card without cleared imagery;
   * no page errors, no horizontal overflow, and the old glowing-P interstitial
-    never appears on this path.
+    never appears on this path;
+  * for EUR 30,000+, Full Atlas assessment opens on the shortlist's lead and
+    "Back to your shortlist" restores the same list.
 
 The geocode Worker is replaced by a fixed public location (the GPO, D01 F5P2);
 every other external host is blocked, so cleared images fall back to text
@@ -114,6 +116,15 @@ def main():
                             if exists and not lead: F('an in-band product exists but none leads')
                             if not lead and 'No verified garden room fits' not in head: F('no plain no-match statement')
                         elif lower: F('lower-cost section shown without a budget')
+                        # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
+                        if budget == '30k-plus' and lead:
+                            names = pg.eval_on_selector_all('#pnSlGrid > li .pn-sl-name', 'e=>e.map(x=>x.textContent)')
+                            pg.click('#pnSlFull'); time.sleep(1.5)
+                            hero = (pg.evaluate('(document.querySelector("#matchResultsPanel .results-hero-name")||{}).textContent||""') or '').strip()
+                            if hero != names[0]: F(f'assessment opened on {hero!r}, shortlist lead is {names[0]!r}')
+                            pg.click('#pnSlBackToShortlist'); pg.wait_for_selector('#pnShortlistPanel:not([hidden])'); time.sleep(0.3)
+                            if pg.eval_on_selector_all('#pnSlGrid > li .pn-sl-name', 'e=>e.map(x=>x.textContent)') != names:
+                                F('return from the assessment did not restore the same shortlist')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()

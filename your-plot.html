@@ -18824,6 +18824,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return !!pnAuthorisedImage(product);
   }
 
+  /* 16 DEC 2026 — FULL ATLAS ASSESSMENT OPENS ON THE SHORTLIST'S LEAD.
+     Set only by pnShortlistShowFull() for the duration of that one render.
+     The engine still ranks the publishable pool for everything else; the
+     named product is placed first (scored by the same scoreCandidate) so the
+     assessment explains the product the homeowner was just shown, with or
+     without a cleared image. Never set, nothing changes. */
+  let pnAssessmentLeadId = null;
   function rankGardenRoomCandidates(decisionProfile, pnOpts){
     /* MATCH-ELIGIBILITY-001 — the gate sits HERE, before the budget band and
        before any scoring. Everything downstream (bands, diversity, carousel,
@@ -18930,6 +18937,14 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // vector's own order — Best Overall — and the origin perspective is
     // rendered beneath it rather than displacing it.
     const ordered = scored;
+    if (pnAssessmentLeadId && !(pnOpts && pnOpts.includeUncleared === true)) {
+      const at = ordered.findIndex(e => e.product && e.product.id === pnAssessmentLeadId);
+      if (at > 0) ordered.unshift(ordered.splice(at, 1)[0]);
+      else if (at < 0) {
+        const lead = allCandidates.find(p => p && p.id === pnAssessmentLeadId);
+        if (lead) ordered.unshift(scoreCandidate(lead));
+      }
+    }
 
     // =====================================================================
     // PB040 PART B.4
@@ -40296,7 +40311,19 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       picked.forEach(e => { e.pnSlSection = 'open'; });
       return Object.assign(base, { picked: picked, lower: [], inBandTotal: 0, lowerTotal: 0, unpricedTotal: 0 });
     }
-    const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e));
+    /* 16 DEC 2026 (founder) — when in-band options tie on style and evidence,
+       a verified INSTALLED price goes ahead of a kit, supply-only or unstated
+       scope; then the existing tie-break (Atlas's own order) applies. Every
+       in-band price is already verified (budgetFit === 2), so the scope is the
+       only thing this compares: like is put before unlike, never re-scored. */
+    const pnSlInstalledFirst = e => (e.pnSl.scope.kind === 'installed' ? 0 : 1);
+    const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))
+      .map((e, i) => ({ e, i }))
+      .sort((a, b) => ((b.e.tuple ? b.e.tuple[1] : 0) - (a.e.tuple ? a.e.tuple[1] : 0))
+        || (b.e.pnSl.score - a.e.pnSl.score)
+        || (pnSlInstalledFirst(a.e) - pnSlInstalledFirst(b.e))
+        || (a.i - b.i))
+      .map(x => x.e);
     const below = { lo: 0, hi: band.lo };
     /* Lower-cost options: style band first, then CLOSEST TO THE BUDGET first
        (a governed euro price, so the comparison is like with like), then the
@@ -40581,7 +40608,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       els.matchResultsPanel.insertBefore(back, els.matchResultsPanel.firstChild);
     }
     back.hidden = false;
-    await computeAndShowResults(true);
+    /* The assessment opens on the product that leads the shortlist (the first
+       in-band card, or the first card shown when nothing fits the band). */
+    const leadEntry = pnSlLast && ((pnSlLast.picked && pnSlLast.picked[0]) || (pnSlLast.lower && pnSlLast.lower[0]));
+    pnAssessmentLeadId = leadEntry && leadEntry.product ? leadEntry.product.id : null;
+    try { await computeAndShowResults(true); }
+    finally { pnAssessmentLeadId = null; }
   }
   /* REVIEW AID, preview only (?preview=shortlist&review=imagery): every
      product with cleared imagery as a shortlist card, in Atlas order, so the
