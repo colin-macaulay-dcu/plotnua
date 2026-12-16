@@ -23,10 +23,15 @@
    "dhash": "07090133073158a4",
    "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
    "stem": "the-pink-that-knows-no-silence-1"
+  },
+  {
+   "dhash": "7260d1325a1a392b",
+   "source_sha256": "15af009e2cd248b7b81481c31d792b7daa331d1d26d037b157fc5bb1da1c3b3a",
+   "stem": "do-i-look-all-right-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-13T19:07:24.968Z",
+  "approved_at": "2026-12-16T16:15:25.421Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-13T14:11:54.523Z",
   "licence_accepted_at": "2026-12-06T21:51:43.167Z",
@@ -34,7 +39,7 @@
   "permission_ref": "PA-PERM-ayd3bb5jh1d",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -93,6 +98,62 @@
    "title": "The Pink That Knows No Silence",
    "w_cm": 91,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Do I Look All Right? (120 × 100 cm) is a bold, multi-layered acrylic painting built up with palette knife impasto, drips, scrapes, and subtle gold accents. Centered around an expressive female face motif with a piercing gaze and hands with red nails, vibrant turquoise, pink, magenta, and red come together in a dynamic composition that shifts with natural and evening light. Painted by Irish-based artist and muralist Remy Szutran; comes ready to hang with painted edges and a signed Certificate of Authenticity.",
+   "h_cm": 120,
+   "id": "wkcb79ajrba",
+   "images": [
+    {
+     "alt": "Expressive acrylic painting on turquoise background with pink eye and hands with red nails",
+     "aspect": 0.83317,
+     "derivatives": [
+      {
+       "file": "do-i-look-all-right-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        500,
+        600
+       ]
+      },
+      {
+       "file": "do-i-look-all-right-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1000,
+        1200
+       ]
+      },
+      {
+       "file": "do-i-look-all-right-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1666,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2532,
+      3039
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Acrylic on stretched canvas, palette knife texture",
+   "medium": "Acrylic",
+   "price_eur": 1650,
+   "price_on_request": false,
+   "slug": "do-i-look-all-right",
+   "title": "Do I look All Right?",
+   "w_cm": 100,
+   "year": 2023
   }
  ]
 }

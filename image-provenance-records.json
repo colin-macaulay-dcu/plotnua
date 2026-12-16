@@ -42441,99 +42441,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "remy-szutran",
-      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-600.webp",
-      "bytes": 67660,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ayd3bb5jh1d",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        447,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "cf4f213b4c175f9ce50f1dcd86f57145e6c3bf777e461ed66af6466f242eb51d",
-      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
-      "subject": "artwork",
-      "work_slug": "the-pink-that-knows-no-silence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "remy-szutran",
-      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-1200.webp",
-      "bytes": 274296,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ayd3bb5jh1d",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        895,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "77b8aa0746a858d269544fab115648a66de667e094ddbdff37098e30b9a1067f",
-      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
-      "subject": "artwork",
-      "work_slug": "the-pink-that-knows-no-silence"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "remy-szutran",
-      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-2000.webp",
-      "bytes": 717696,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-ayd3bb5jh1d",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1491,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "eb5d33fbeeb115c824857e27e1b01876c6bf663699caba68fd07ea958d0f31bf",
-      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
-      "subject": "artwork",
-      "work_slug": "the-pink-that-knows-no-silence"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "louise-cherry",
       "asset": "plotart/artists/louise-cherry/img/portrait-600.webp",
       "bytes": 97582,
@@ -47261,6 +47168,192 @@
         "date": "2026-12-16",
         "subject": "Founder exception: AI illustration on the Concept Modular Cabin 17m2 card"
       }
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-600.webp",
+      "bytes": 67660,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        447,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf4f213b4c175f9ce50f1dcd86f57145e6c3bf777e461ed66af6466f242eb51d",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-1200.webp",
+      "bytes": 274296,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        895,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "77b8aa0746a858d269544fab115648a66de667e094ddbdff37098e30b9a1067f",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-2000.webp",
+      "bytes": 717696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1491,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eb5d33fbeeb115c824857e27e1b01876c6bf663699caba68fd07ea958d0f31bf",
+      "source_sha256": "4142f61e124ef29f9e9773c5edb26f0cd5faca1a61d59dc236dc385589d7271f",
+      "subject": "artwork",
+      "work_slug": "the-pink-that-knows-no-silence"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/do-i-look-all-right-1-600.webp",
+      "bytes": 100768,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        500,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e6124a853f5e0367b3911b9a82c913d07881d13801cb2494248b4019dbf8df23",
+      "source_sha256": "15af009e2cd248b7b81481c31d792b7daa331d1d26d037b157fc5bb1da1c3b3a",
+      "subject": "artwork",
+      "work_slug": "do-i-look-all-right"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/do-i-look-all-right-1-1200.webp",
+      "bytes": 383250,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1000,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "951ae2e545beb045eeb73e80749ac9835c4e167dbf22ec3ac83ca419602923a6",
+      "source_sha256": "15af009e2cd248b7b81481c31d792b7daa331d1d26d037b157fc5bb1da1c3b3a",
+      "subject": "artwork",
+      "work_slug": "do-i-look-all-right"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "remy-szutran",
+      "asset": "plotart/artists/remy-szutran/img/do-i-look-all-right-1-2000.webp",
+      "bytes": 943358,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ayd3bb5jh1d",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1666,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "75e1bd4e01b3bfb8f18e3fcd49064bc4b172c5f4bb20ef49ad8925d1f2e5e2d9",
+      "source_sha256": "15af009e2cd248b7b81481c31d792b7daa331d1d26d037b157fc5bb1da1c3b3a",
+      "subject": "artwork",
+      "work_slug": "do-i-look-all-right"
     }
   ],
   "legacy_undeclared": [
