@@ -10032,6 +10032,27 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-actions .match-card-actions{ margin:0; }
   .pn-sl-actions .match-card-save-primary{ min-height:44px; width:auto !important; max-width:100%; white-space:nowrap;
     padding-right:16px !important; }
+  .pn-sl-sr{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .pn-sl-h:focus{ outline:none; }
+  #pnShortlistPanel .pn-sl-sec-h{ max-width:1180px; margin:0 auto 14px; font:600 11px/1.2 var(--pj-sans,'Hanken Grotesk',sans-serif); letter-spacing:.16em;
+    text-transform:uppercase; color:var(--pj-meta,#ABA59C); text-align:left; }
+  .pn-sl-sec-h[hidden], .pn-sl-lower[hidden], .pn-sl-grid[hidden], .pn-gr-loading[hidden]{ display:none !important; }
+  .pn-sl-lower{ max-width:1180px; margin:44px auto 0; padding-top:28px; border-top:1px solid rgba(194,189,181,.18); }
+  #pnShortlistPanel .pn-sl-lower .pn-sl-sec-h{ margin-bottom:6px; }
+  .pn-sl-sec-sub{ margin:0 0 18px; font:400 14.5px/1.55 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); max-width:62ch; }
+  .pn-sl-grid.is-secondary .pn-sl-card{ background:transparent; }
+  .pn-sl-line.is-why .pn-sl-line-t{ font:500 13.5px/1.4 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-lime,#E7DED0); }
+  .pn-sl-line.is-why.is-below .pn-sl-line-t{ color:var(--pj-stone,#C2BDB5); }
+  .pn-gr-loading{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:var(--pj-anth,#1B1C1E); color:var(--pj-ivory,#F2EBE0); }
+  .pn-gr-loading-inner{ width:min(280px,70vw); text-align:center; }
+  .pn-gr-loading-rule{ display:block; position:relative; height:1px; overflow:hidden; background:rgba(242,235,224,.18); }
+  .pn-gr-loading-rule span{ position:absolute; top:0; left:0; height:1px; width:32%; background:var(--pj-ivory,#F2EBE0);
+    animation:pnGrLoad 1.8s ease-in-out infinite alternate; }
+  .pn-gr-loading-text{ margin:18px 0 0; font:400 14.5px/1.5 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-ivory,#F2EBE0);
+    letter-spacing:.01em; }
+  @keyframes pnGrLoad{ from{ transform:translateX(0); } to{ transform:translateX(212%); } }
+  @media (prefers-reduced-motion: reduce){ .pn-gr-loading-rule span{ animation:none; left:34%; } }
   .pn-sl-method{ max-width:1180px; margin:28px auto 0; font:400 12.5px/1.65 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-meta,#ABA59C); }
   .pn-sl-back{ display:inline-flex; min-height:44px; align-items:center; margin:0 0 10px; background:none; border:0; cursor:pointer;
     font:500 14px var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-ivory,#F2EBE0); text-decoration:underline; text-underline-offset:3px; }
@@ -10638,6 +10659,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
 
 </section>
 
+<!-- GARDEN-ROOM LOADING STATE (16 Dec 2026). Shown only while the Atlas
+     universe is still loading after the last answer; hidden the moment the
+     results are ready. Charcoal and ivory, no logo, no glow. -->
+<div class="pn-gr-loading" id="pnGrLoading" hidden>
+  <div class="pn-gr-loading-inner">
+    <span class="pn-gr-loading-rule" aria-hidden="true"><span></span></span>
+    <p class="pn-gr-loading-text" id="pnGrLoadingText" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
 <!-- ============== SCREEN 6: MATCH RESULTS (LAUNCH v1.2) ============== -->
 <section id="screen-match-results" class="screen is-hidden is-overlay">
   <!-- SHORTLIST PREVIEW (review branch, 10 Dec 2026) — a second PRESENTATION
@@ -10648,7 +10679,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   <div class="pn-sl-panel interactive" id="pnShortlistPanel" hidden>
     <header class="pn-sl-head">
       <div class="pn-sl-kicker" id="pnSlKicker">Your shortlist</div>
-      <h2 class="pn-sl-h" id="pnSlHeadline"></h2>
+      <h2 class="pn-sl-h" id="pnSlHeadline" tabindex="-1"></h2>
       <p class="pn-sl-sub" id="pnSlSub"></p>
       <div class="pn-sl-controls">
         <button type="button" class="pn-sl-ctl" id="pnSlEdit">Change style or budget</button>
@@ -10656,8 +10687,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         <button type="button" class="pn-sl-ctl" id="pnSlFull">Full Atlas assessment</button>
       </div>
       <p class="pn-sl-3dnote" id="pnSl3DNote" role="status" hidden></p>
+      <p class="pn-sl-sr" id="pnSlStatus" role="status" aria-live="polite"></p>
     </header>
+    <h3 class="pn-sl-sec-h" id="pnSlLeadH" hidden></h3>
     <ol class="pn-sl-grid" id="pnSlGrid"></ol>
+    <section class="pn-sl-lower" id="pnSlLower" aria-labelledby="pnSlLowerH" hidden>
+      <h3 class="pn-sl-sec-h" id="pnSlLowerH">Lower-cost options</h3>
+      <p class="pn-sl-sec-sub" id="pnSlLowerSub"></p>
+      <ol class="pn-sl-grid is-secondary" id="pnSlLowerGrid"></ol>
+    </section>
     <p class="pn-sl-method" id="pnSlMethod"></p>
   </div>
   <div class="match-results-panel interactive results-v2" id="matchResultsPanel">
@@ -38478,7 +38516,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         // decisionProfile is not passed to it or consumed by anything
         // downstream yet.
         decisionProfile = buildDecisionProfile(matchState);
-        computeAndShowResults();
+        if (activeFlow === GARDEN_ROOM_CONTEXT && PN_SL_ON) pnShortlistShow();
+        else computeAndShowResults();
       } else {
         goToMatchStep(matchStepIndex + 1);
       }
@@ -39281,6 +39320,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   }
 
   function resetToEntry(){
+    pnSlLeave();
     els.revealCard.classList.remove('is-in');
     els.fallbackNote.classList.remove('is-visible');
     // FA-01 — release the reserved space with the banner.
@@ -40071,6 +40111,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       return;
     }
 
+    pnSlLeave();
     resetMatchUI();
     showScreen(els.matchInputScreen);
     enableShadowsForSunLight();
@@ -40101,6 +40142,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   // then no published Irish route. Nothing is excluded: unknown is never
   // false. Ties keep the authoritative order.
   const PN_SHORTLIST_PREVIEW = intendedUse === 'garden-room' && urlParams.get('preview') === 'shortlist';
+  /* 16 DEC 2026 — THE SHORTLIST IS THE DEFAULT GARDEN-ROOM RESULT (review
+     branch fix/garden-room-budget-default; founder approval required before
+     release, as it amends PLOTNUA-DEFAULT-JOURNEY-UI-FREEZE.md). The default
+     two-step intake (style, then budget) is unchanged and ends here instead of
+     at the frozen Results, which stay one tap away ("Full Atlas assessment").
+     ?results=classic restores the previous default for side-by-side review.
+     ?preview=shortlist still adds the one-card intake straight after the
+     location is confirmed. */
+  const PN_SHORTLIST_DEFAULT = intendedUse === 'garden-room' && urlParams.get('results') !== 'classic';
+  const PN_SL_ON = PN_SHORTLIST_PREVIEW || PN_SHORTLIST_DEFAULT;
   const PN_SL_MAX = 6;
   let pnSlIn3D = false;
   let pnSlLast = null;
@@ -40188,22 +40239,79 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
      shortlist (it stays browsable, with its stock shown in Product Detail).
      Only Atlas's explicit 'Out of Stock' state counts; an unknown is not out. */
   function pnSlOutOfStock(p){ return !!p && p.availabilityStatus === 'Out of Stock'; }
+  /* 16 DEC 2026 — THE DEFAULT GARDEN-ROOM RESULTS, BUDGET FIRST.
+     Founder brief: confirmed in-band matches lead when they exist; lower-cost
+     options sit in a clearly labelled secondary section; if no verified
+     match fits the band, say so plainly. Above-band products are never
+     shown against a stated band (the "never pad" rule of Results V2).
+
+     "In band" is budgetFit() === 2 and nothing weaker: a governed EURO price
+     that Atlas marks safe for matching (priceSafeForMatching, carried by the
+     normaliser since 10 Dec), current on today's Europe/Dublin calendar
+     (priceFreshUntil), not held, and inside the half-open band. "Lower cost"
+     is the same test against [0, band.lo). A product with no published Irish
+     route is never offered as a match, and an explicitly Out of Stock product
+     is left out (it stays reachable through Product Detail and the Explorer).
+     An unknown price is unknown: never in band, never below it. */
+  function pnSlBand(){
+    const key = decisionProfile && decisionProfile.searchConstraints ? decisionProfile.searchConstraints.budget : null;
+    /* `label` reads inside a sentence ("within your €30,000+ budget"); the
+       button text "Under €10,000" does not, so it gets its own phrase. */
+    const PHRASE = { 'under-10k': 'under-\u20AC10,000' };
+    return (key && AS_BUDGET_BANDS[key]) ? { key: key, lo: AS_BUDGET_BANDS[key].lo, hi: AS_BUDGET_BANDS[key].hi,
+      label: PHRASE[key] || AS_BUDGET_LABEL[key] || key } : null;
+  }
+  function pnSlOnePerMaker(list, max, seen){
+    seen = seen || new Set(); const out = [];
+    for (const e of list) {
+      const org = e.product.organisation || e.product.id;
+      if (seen.has(org)) continue;
+      seen.add(org); out.push(e);
+      if (out.length >= max) break;
+    }
+    return out;
+  }
   function pnSlSelect(rows){
     const all = (rows && rows.__ordered) || [];
     const ordered = all.filter(e => !pnSlOutOfStock(e.product));
     const outOfStock = all.length - ordered.length;
+    const band = pnSlBand();
+    /* Order inside every section: style band (tuple slot 1), then the
+       evidence score, then Atlas's own order. Budget is no longer a sort key
+       here because it is what DEFINES the sections. */
     const keyed = ordered.map((e, i) => { const ev = pnSlEvidence(e); e.pnSl = ev;
-      return { e, k: [-(e.tuple ? e.tuple[0] : 0), -(e.tuple ? e.tuple[1] : 0), -ev.score, i] }; });
-    keyed.sort((a, b) => { for (let j = 0; j < 4; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; });
-    const seen = new Set(), out = [];
-    for (const x of keyed) {
-      const org = x.e.product.organisation || x.e.product.id;
-      if (seen.has(org)) continue;
-      seen.add(org); out.push(x.e);
-      if (out.length >= PN_SL_MAX) break;
+      return { e, k: [-(e.tuple ? e.tuple[1] : 0), -ev.score, i] }; });
+    keyed.sort((a, b) => { for (let j = 0; j < 3; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; });
+    const list = keyed.map(x => x.e);
+    const reachable = e => e.pnSl.st !== 'no-published-irish-route';
+    const base = { pool: ordered.length, outOfStock: outOfStock, band: band,
+      makers: new Set(ordered.map(e => e.product.organisation)).size,
+      cleared: ordered.filter(e => pnResultPublishable(e.product)).length };
+    if (!band) {
+      const picked = pnSlOnePerMaker(list, PN_SL_MAX);
+      picked.forEach(e => { e.pnSlSection = 'open'; });
+      return Object.assign(base, { picked: picked, lower: [], inBandTotal: 0, lowerTotal: 0, unpricedTotal: 0 });
     }
-    return { picked: out, pool: ordered.length, outOfStock: outOfStock, makers: new Set(ordered.map(e => e.product.organisation)).size,
-             cleared: ordered.filter(e => pnResultPublishable(e.product)).length };
+    const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e));
+    const below = { lo: 0, hi: band.lo };
+    /* Lower-cost options: style band first, then CLOSEST TO THE BUDGET first
+       (a governed euro price, so the comparison is like with like), then the
+       evidence order. A €28,000 room says more to a €30,000+ homeowner than a
+       €6,000 kit does. */
+    const lowerAll = band.lo > 0 ? list.filter(e => budgetFit(e.product, below) === 2 && reachable(e))
+      .map((e, i) => ({ e, i })).sort((a, b) => ((b.e.tuple ? b.e.tuple[1] : 0) - (a.e.tuple ? a.e.tuple[1] : 0))
+        || (b.e.product.price - a.e.product.price) || (a.i - b.i)).map(x => x.e) : [];
+    const seen = new Set();
+    const picked = pnSlOnePerMaker(inBand, PN_SL_MAX, seen);
+    picked.forEach(e => { e.pnSlSection = 'in-band'; });
+    /* The secondary section is smaller when matches exist (it is an aside),
+       and fuller when nothing fits (it is then the useful answer). Makers
+       already shown above are not repeated. */
+    const lower = pnSlOnePerMaker(lowerAll, picked.length ? 3 : PN_SL_MAX, seen);
+    lower.forEach(e => { e.pnSlSection = 'lower'; });
+    return Object.assign(base, { picked: picked, lower: lower, inBandTotal: inBand.length, lowerTotal: lowerAll.length,
+      inBandMakers: new Set(inBand.map(e => e.product.organisation)).size,
+      unpricedTotal: list.filter(e => budgetFit(e.product, band) === 1).length });
   }
   /* The strongest cleared image for the card: a photograph before a
      visualisation, in the product's own governed order. The others stay in
@@ -40234,6 +40342,26 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     li.classList.add('is-text');
     li.removeAttribute('data-image');
   }
+  /* WHY THIS CARD IS HERE, in one line, from the same governed reads the card
+     already shows: the price against the stated band, what that price buys,
+     and the style evidence when a style was chosen. Never a new claim. */
+  function pnSlWhy(entry, ev, pv){
+    const band = pnSlBand();
+    if (!band || !pv || !pv.known) return '';
+    const buys = ev.scope.kind === 'installed' ? 'installed price' : ev.scope.kind === 'kit' ? 'kit price'
+      : ev.scope.kind === 'supply' ? 'supply-only price' : 'published price';
+    /* Style from the same governed classification that orders the section
+       (appearanceBand: 2 = reads as the chosen style, 0 = reads as the
+       opposite one, 1 = not classified, which says nothing). */
+    const pref = decisionProfile && decisionProfile.appearancePreference;
+    const other = pref === 'modern' ? 'traditional' : 'modern';
+    const style = (!pref || pref === 'either') ? ''
+      : entry.appearanceBand === 2 ? ' \u00B7 Reads as ' + pref
+      : entry.appearanceBand === 0 ? ' \u00B7 Reads as ' + other + ', not ' + pref : '';
+    if (entry.pnSlSection === 'in-band') return 'Within your ' + band.label + ' budget (' + buys + ')' + style;
+    if (entry.pnSlSection === 'lower') return 'Below your ' + band.label + ' budget (' + buys + ')' + style;
+    return '';
+  }
   function pnSlCard(entry, idx){
     const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
@@ -40262,6 +40390,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
     if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
     body.appendChild(price);
+    const why = pnSlWhy(entry, ev, pv);
+    if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
     else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
@@ -40300,39 +40430,122 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const first = document.querySelector('#pnShortlistIntake .pn-sl-chip');
     if (first) try { first.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* LOADING ONLY WHILE WORK IS PENDING (16 Dec 2026). The full-screen
+     glowing P played a fixed ~6s sequence AFTER the results were already
+     computed. The garden-room default now shows a restrained charcoal-and-
+     ivory status only while the Atlas universe is still loading, and goes
+     straight to the results the moment they are ready. A short grace period
+     stops it flashing on a fast connection. Reduced motion: no movement at
+     all (CSS). Screen readers hear the loading line and then the outcome. */
+  /* Leaving the shortlist for the default intake (Try another location, or
+     Continue from the reveal): the one-card styling must not hide the default
+     two-step flow. Function declaration, so it is callable from handlers
+     bound earlier in the file. */
+  function pnSlLeave(){
+    pnSlRun++;
+    document.body.classList.remove('pn-sl-on');
+    const panel = document.getElementById('pnShortlistPanel'); if (panel) panel.hidden = true;
+    const intake = document.getElementById('pnShortlistIntake'); if (intake) intake.hidden = true;
+    const loading = document.getElementById('pnGrLoading'); if (loading) loading.hidden = true;
+    if (els.matchResultsPanel) els.matchResultsPanel.hidden = false;
+    if (els.matchResultsScreen) els.matchResultsScreen.classList.remove('pn-sl-showing');
+  }
+  let pnSlRun = 0;
+  let pnSlPoolSettled = false;
+  atlasMatchPoolReady.then(() => { pnSlPoolSettled = true; }, () => { pnSlPoolSettled = true; });
+  let pnSlLoadingTimer = null;
+  function pnSlLoading(on){
+    const el = pnSl('pnGrLoading'); if (!el) return;
+    clearTimeout(pnSlLoadingTimer);
+    if (on) {
+      pnSlLoadingTimer = setTimeout(() => {
+        el.hidden = false; el.setAttribute('aria-busy', 'true');
+        pnSl('pnGrLoadingText').textContent = 'Finding garden rooms for your plot';
+      }, 150);
+    } else {
+      el.hidden = true; el.removeAttribute('aria-busy');
+      pnSl('pnGrLoadingText').textContent = '';
+    }
+  }
+  function pnSlText(id, text){ const el = pnSl(id); if (el) el.textContent = text; }
   async function pnShortlistShow(){
+    const run = ++pnSlRun;
     decisionProfile = buildDecisionProfile(matchState);
-    await atlasMatchPoolReady;
-    if (!atlasPoolIsUsable()) { showAtlasLoadFailure(); return; }
+    if (!pnSlPoolSettled) {
+      pnSlLoading(true);
+      await atlasMatchPoolReady;
+      if (run !== pnSlRun) return;          /* a newer answer superseded this one */
+    }
+    if (!atlasPoolIsUsable()) { pnSlLoading(false); showAtlasLoadFailure(); return; }
     const rows = rankGardenRoomCandidates(decisionProfile, { includeUncleared: true });
     const sel = pnSlSelect(rows);
     pnSlLast = sel;
+    const band = sel.band;
+    const n = sel.picked.length;
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i)));
-    const n = sel.picked.length;
+    const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
+    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i)));
     const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
-    pnSl('pnSlKicker').textContent = 'Your shortlist' + (place ? ' \u00B7 ' + place : '');
-    pnSl('pnSlHeadline').textContent = n
-      ? (n === 1 ? 'One garden room to look at first.' : n + ' garden rooms, each from a different maker.')
-      : 'No eligible garden rooms for these answers.';
-    pnSl('pnSlSub').textContent = n
-      ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '. '
-         + 'Prices say what they buy: an installed price, a kit or supply only.')
-      : 'Try a different budget or style.';
-    pnSl('pnSlMethod').textContent =
-      'How this is ordered: your budget and style first. Then the evidence Atlas holds: delivery to Ireland confirmed, '
+    pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
+    const deliveryLine = n ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '.') : '';
+    const buysLine = 'Prices say what they buy: an installed price, a kit or supply only.';
+    let headline, sub, status;
+    if (!band) {
+      headline = n ? (n === 1 ? 'One garden room to look at first.' : n + ' garden rooms, each from a different maker.')
+                   : 'No eligible garden rooms for these answers.';
+      sub = n ? deliveryLine + ' ' + buysLine : 'Try a different style.';
+      status = n ? 'Results ready. ' + n + ' garden rooms.' : 'Results ready. No eligible garden rooms for these answers.';
+    } else if (n) {
+      headline = (n === 1 ? 'One garden room' : n + ' garden rooms') + ' within your ' + band.label + ' budget.';
+      sub = 'Each has a current, verified price inside your budget. ' + buysLine + ' ' + deliveryLine;
+      status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
+        + (sel.lower.length ? ', and ' + sel.lower.length + ' lower-cost ' + (sel.lower.length === 1 ? 'option' : 'options') + ' listed separately.' : '.');
+    } else {
+      headline = 'No verified garden room fits your ' + band.label + ' budget.';
+      sub = 'Atlas holds no garden room with a current, verified euro price in this band that can be delivered to Ireland.'
+        + (sel.lower.length ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
+      status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
+        + (sel.lower.length ? '. ' + sel.lower.length + ' lower-cost ' + (sel.lower.length === 1 ? 'option is' : 'options are') + ' listed.' : '.');
+    }
+    pnSlText('pnSlHeadline', headline);
+    pnSlText('pnSlSub', sub);
+    const leadH = pnSl('pnSlLeadH');
+    leadH.hidden = !(band && n);
+    leadH.textContent = band ? 'Within your budget' : '';
+    grid.hidden = !n;
+    const lowerSec = pnSl('pnSlLower');
+    lowerSec.hidden = !sel.lower.length;
+    pnSlText('pnSlLowerH', n ? 'Lower-cost options' : 'Lower-cost options with verified prices');
+    pnSlText('pnSlLowerSub', band ? ('Below your ' + band.label + ' budget. '
+      + (n ? 'Shown for comparison only; they are not matches for the budget you chose.' : 'Each has a current, verified price.') + (decisionProfile && decisionProfile.appearancePreference && decisionProfile.appearancePreference !== 'either' ? ' Your style first, then closest to your budget.' : ' Closest to your budget first.')
+      + (sel.lowerTotal > sel.lower.length ? ' One per maker; ' + sel.lowerTotal + ' in Atlas.' : '')) : '');
+    pnSlText('pnSlMethod',
+      'How this is ordered: '
+      + (band ? 'a garden room leads only if its price is verified, current, in euro and inside your budget. Within each section, ' : '')
+      + 'your style first. Then the evidence Atlas holds: delivery to Ireland confirmed, '
       + 'evidence for this exact model, a stated installation scope, installation included, a published price, year-round insulation and a domestic garden-room type; '
       + 'models Atlas records as built for hospitality use come lower. One option per maker. Photographs never affect the order. '
       + 'Considered: all ' + sel.pool + ' eligible garden rooms from ' + sel.makers + ' makers'
       + (sel.outOfStock ? ' (' + sel.outOfStock + ' that the retailer lists as out of stock ' + (sel.outOfStock === 1 ? 'is' : 'are') + ' left out)' : '') + '; '
-      + sel.cleared + ' have a photograph PlotNua is cleared to show, the rest appear as text. Preview \u2014 not yet the default journey.';
+      + sel.cleared + ' have a photograph PlotNua is cleared to show, the rest appear as text.'
+      + (band ? ' ' + sel.inBandTotal + ' have a verified price within ' + band.label
+        + (sel.unpricedTotal ? '; ' + sel.unpricedTotal + ' have no current verified euro price, so Atlas cannot say whether they fit and they are not listed as matches' : '')
+        + '. Products above your budget are not shown.' : ''));
     pnSl('pnSl3DNote').hidden = true;
+    pnSl('pnShortlistIntake').hidden = true;
+    document.body.classList.add('pn-sl-on');
     els.matchResultsPanel.hidden = true;
     pnSl('pnShortlistPanel').hidden = false;
     els.matchResultsScreen.classList.add('pn-sl-showing');
+    pnSlLoading(false);
     showScreen(els.matchResultsScreen);
     pnSl('pnShortlistPanel').scrollTop = 0;
+    pnSlText('pnSlStatus', '');
+    setTimeout(() => { pnSlText('pnSlStatus', status); }, 60);
+    const h = pnSl('pnSlHeadline');
+    if (h) try { h.focus({ preventScroll: true }); } catch (e) {}
   }
   async function pnShortlistShow3D(){
     const note = pnSl('pnSl3DNote');
@@ -40403,11 +40616,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     img.addEventListener('load', sync); img.addEventListener('error', () => setTimeout(sync, 0));
     sync();
   }
-  if (PN_SHORTLIST_PREVIEW) {
+  if (PN_SL_ON) {
     pnSlWatchDetailImage();
     if (urlParams.get('review') === 'imagery') window.__PN_SL_IMAGERY_REVIEW__ = () => pnSlImageryReview();
-    /* Review aid, preview only: what the last shortlist was built from. */
-    window.__PN_SL_LAST__ = () => pnSlLast && { dp: decisionProfile && decisionProfile.searchConstraints,
+    /* Review aid, review URLs only: what the last shortlist was built from. */
+    if (PN_SHORTLIST_PREVIEW || urlParams.get('trace') === 'shortlist') window.__PN_SL_LAST__ = () => pnSlLast && { dp: decisionProfile && decisionProfile.searchConstraints,
       appearance: decisionProfile && decisionProfile.appearancePreference,
       picked: pnSlLast.picked.map(e => ({ id: e.product.id, org: e.product.organisation, name: e.product.name, tuple: e.tuple,
         score: e.pnSl && e.pnSl.score, delivery: e.pnSl && e.pnSl.st, region: e.pnSl && e.pnSl.region, scope: e.pnSl && e.pnSl.scope.kind,
