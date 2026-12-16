@@ -7,13 +7,37 @@
   "instagram": "cicituite",
   "medium": "painting",
   "open_for_commissions": true,
-  "portrait": null,
-  "practice": "Painter",
+  "portrait": {
+   "alt": "Snapshot of artist explaining her installation",
+   "aspect": 1.0,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1440,
+    1440
+   ],
+   "role": "portrait"
+  },
+  "practice": "Visual Artist",
   "slug": "ciara-tuite",
   "statement": null,
   "website": "https://www.ciaratuite.com/"
  },
  "provenance_sources": [
+  {
+   "dhash": "119193939383c37c",
+   "source_sha256": "dc425a1c637b79dde0fa95a7ba3ace997f6a1c91ec7e7b56776544ed24aec4fb",
+   "stem": "portrait"
+  },
   {
    "dhash": "3157266cc0115173",
    "source_sha256": "488d4a06058de5add1378aa753001d17df479231a49748a172cf821265d07feb",
@@ -41,7 +65,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-08T13:45:32.114Z",
+  "approved_at": "2026-12-16T17:17:04.674Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-02T15:29:01.442Z",
   "licence_accepted_at": "2026-12-02T15:02:54.180Z",
@@ -49,7 +73,7 @@
   "permission_ref": "PA-PERM-a02b1ja2jx5",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
