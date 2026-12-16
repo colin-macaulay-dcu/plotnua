@@ -39,7 +39,14 @@ BUDGET = {'under-10k': 'Under €10,000', '10k-20k': '€10,000 – €20,000', 
 GEO = {"lat": 53.34965, "lon": -6.26036, "isRooftop": True,
        "formattedAddress": "General Post Office, O'Connell Street Lower, North City, Dublin 1, D01 F5P2, Ireland"}
 TODAY = time.strftime('%Y-%m-%d')
-AI_CARD = {'product': 'recQ5bWFXPQlaTVkN', 'caption': 'AI illustration of this model. Supplier-approved imagery pending.'}
+AI_CARD_CAPTIONS = {
+    "recQ5bWFXPQlaTVkN": "AI illustration of this model. Supplier-approved imagery pending.",
+    "recompzydsCVirAt1": "AI illustration of the Shomera 14. Supplier-approved imagery pending.",
+    "recrfXlRTCNCf8VB5": "AI illustration of this model. Supplier-approved imagery pending.",
+    "recbwAaAUFUWj5OvT": "AI illustration of this model. Supplier-approved imagery pending.",
+    "recnBe46LKTCzLJ3P": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending.",
+    "recl7aqko67sA8SGF": "AI illustration of this model. Supplier-approved imagery pending."
+}
 
 def verified_eur(p):
     return (isinstance(p.get('price'), (int, float)) and p['price'] > 0 and p.get('priceSafeForMatching') is True
@@ -99,14 +106,21 @@ def main():
                         if pg.evaluate('(()=>{const p=document.getElementById("pnShortlistPanel");return p.scrollWidth>p.clientWidth})()'): F('horizontal overflow')
                         makers = [c['maker'] for c in lead + lower]
                         if len(set(makers)) != len(makers): F('a maker appears twice')
+                        expected_modern = (
+                            {c['id'] for c in lead if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
+                            if style == 'modern' and budget == '30k-plus' else set()
+                        )
+                        actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
+                        if actual_modern != expected_modern - {'recQ5bWFXPQlaTVkN'}:
+                            F('modern shortlist AI image scope mismatch')
                         for c in lead + lower:
                             p = BY[c['id']]
                             if p.get('availabilityStatus') == 'Out of Stock': F('out-of-stock product shown ' + c['id'])
                             if p.get('noPublishedIrishRoute') is True: F('no-Irish-route product shown ' + c['id'])
-                            # PN-FDR-2026-12-16-CABIN17-AI-CARD: the ONE pinned AI card image, only with its caption directly beneath.
+                            # Founder-approved AI images carry their caption directly beneath.
                             if c['ai']:
-                                if c['id'] != AI_CARD['product']: F('AI image on a card outside the founder exception ' + c['id'])
-                                elif c['cap'] != AI_CARD['caption'] or not c['capAfter']: F('AI card image without its caption directly beneath ' + c['id'])
+                                if c['id'] not in AI_CARD_CAPTIONS: F('AI image on a card outside the founder exception ' + c['id'])
+                                elif c['cap'] != AI_CARD_CAPTIONS[c['id']] or not c['capAfter']: F('AI card image without its caption directly beneath ' + c['id'])
                             elif not p.get('imagery') and not c['text']: F('image card without cleared imagery ' + c['id'])
                         band = BANDS.get(budget)
                         if band:

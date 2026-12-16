@@ -40396,7 +40396,34 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (entry.pnSlSection === 'lower') return 'Below your ' + band.label + ' budget (' + buys + ')' + style;
     return '';
   }
-  function pnSlCard(entry, idx){
+  const PN_MODERN_CARD_IMAGES = {
+    "recompzydsCVirAt1": {
+      "src": "assets/img/118100ec58737f81.png",
+      "alt": "AI-generated illustration. Charcoal garden studio with a timber-lined glazed corner",
+      "caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending."
+    },
+    "recrfXlRTCNCf8VB5": {
+      "src": "assets/img/eed818ce0980202a.png",
+      "alt": "AI-generated illustration. Dark timber-clad studio pod with a recessed entrance",
+      "caption": "AI illustration of this model. Supplier-approved imagery pending."
+    },
+    "recbwAaAUFUWj5OvT": {
+      "src": "assets/img/b96c8bad092cfc38.png",
+      "alt": "AI-generated illustration. Ribbed metal garden studio with a glazed door",
+      "caption": "AI illustration of this model. Supplier-approved imagery pending."
+    },
+    "recnBe46LKTCzLJ3P": {
+      "src": "assets/img/a6caf288f63c8547.png",
+      "alt": "AI-generated illustration. Timber garden room with a dark frame and broad glazing",
+      "caption": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending."
+    },
+    "recl7aqko67sA8SGF": {
+      "src": "assets/img/27fdf68204777779.png",
+      "alt": "AI-generated illustration. Curved shingle-clad office with arched glazing",
+      "caption": "AI illustration of this model. Supplier-approved imagery pending."
+    }
+  };
+  function pnSlCard(entry, idx, showModernImages = false){
     const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
     li.setAttribute('data-product-id', p.id); li.setAttribute('data-role', 'shortlist');
@@ -40413,22 +40440,21 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         media.append(img, cap); li.appendChild(media); li.setAttribute('data-image', 'pending');
       }
     }
-    /* FOUNDER EXCEPTION PN-FDR-2026-12-16-CABIN17-AI-CARD (16 Dec 2026). ONE
-       product card may show ONE AI illustration, pinned by SHA-256 in
-       atlas-tools/validate-image-provenance.js (P5-P10) and declared in
-       image-provenance-records.json. Shown only when no cleared supplier image
-       exists, always with its caption directly beneath. It never changes rank,
-       price or actions. Supplier permission for this image: NOT granted. */
-    if (!li.querySelector('.pn-sl-media') && p.id === PN_AI_CARD_PRODUCT) {
+    const aiImage = p.id === PN_AI_CARD_PRODUCT ? {
+      "src": "assets/img/517a9dfd577375f8.png",
+      alt: 'AI-generated illustration of a compact charcoal garden room with oak slats and full-height glazing',
+      caption: 'AI illustration of this model. Supplier-approved imagery pending.',
+    } : showModernImages ? PN_MODERN_CARD_IMAGES[p.id] : null;
+    if (aiImage && !li.querySelector('.pn-sl-media')) {
       const fig = document.createElement('figure'); fig.className = 'pn-sl-media pn-sl-aicard';
       const img = document.createElement('img');
-      img.src = 'assets/img/517a9dfd577375f8.png';
-      img.alt = 'AI-generated illustration of a compact charcoal garden room with oak slats and full-height glazing';
+      img.src = aiImage.src;
+      img.alt = aiImage.alt;
       img.loading = idx < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { fig.remove(); cap.remove(); li.classList.add('is-text'); });
       fig.appendChild(img);
       const cap = document.createElement('p'); cap.className = 'pn-sl-aicap';
-      cap.textContent = 'AI illustration of this model. Supplier-approved imagery pending.';
+      cap.textContent = aiImage.caption;
       li.append(fig, cap); li.setAttribute('data-image', 'ai-illustration');
     }
     if (!li.querySelector('.pn-sl-media')) li.classList.add('is-text');
@@ -40535,7 +40561,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const band = sel.band;
     const n = sel.picked.length;
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i)));
+    const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
+    sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i)));
     const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;

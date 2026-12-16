@@ -390,15 +390,60 @@ const FOUNDER_EXCEPTION_CABIN17 = Object.freeze({
   page: 'your-plot.html',
   caption: 'AI illustration of this model. Supplier-approved imagery pending.',
 });
-const isCabin17Exception = r => !!r && r.sha256 === FOUNDER_EXCEPTION_CABIN17.sha256
-  && r.asset === FOUNDER_EXCEPTION_CABIN17.asset
-  && String(r.decision_ref || '') === FOUNDER_EXCEPTION_CABIN17.decision
-  && r.atlas_product_id === FOUNDER_EXCEPTION_CABIN17.product_id
-  && JSON.stringify(r.permitted_surfaces) === JSON.stringify(FOUNDER_EXCEPTION_CABIN17.surfaces)
-  && r.visible_caption === FOUNDER_EXCEPTION_CABIN17.caption
+// Individually pinned illustrations authorised for the Modern €30,000+ shortlist.
+const FOUNDER_MODERN_CARD_DECISION = 'PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS';
+const FOUNDER_MODERN_CARDS = [
+  {
+    "sha256": "118100ec58737f81897ddacb583c11b5bbf987519ccce6d075f039d0a26c3c89",
+    "asset": "assets/img/118100ec58737f81.png",
+    "product_id": "recompzydsCVirAt1",
+    "reference_asset": "https://www.shomera.ie/Contemporary-M14.jpg",
+    "organisation": "Shomera",
+    "caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "eed818ce0980202ab7643cc2268e5a6c94d7e52d469af4c7ac11c63706234e0d",
+    "asset": "assets/img/eed818ce0980202a.png",
+    "product_id": "recrfXlRTCNCf8VB5",
+    "reference_asset": "https://liveingardenpods.ie/wp-content/uploads/2024/10/tinyHome-2-edit-scaled.jpg",
+    "organisation": "Live in Garden Pods",
+    "caption": "AI illustration of this model. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "b96c8bad092cfc38b3106615cfb26a40a2b17d08f859e3fd52eba2ede51151f4",
+    "asset": "assets/img/b96c8bad092cfc38.png",
+    "product_id": "recbwAaAUFUWj5OvT",
+    "reference_asset": "https://modularhouse.ie/resource/garden-room/garden-room1.png",
+    "organisation": "Modular House",
+    "caption": "AI illustration of this model. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
+    "asset": "assets/img/a6caf288f63c8547.png",
+    "product_id": "recnBe46LKTCzLJ3P",
+    "reference_asset": "https://www.gardenrooms.ie/wp-content/uploads/2018/12/Ultimate-Garden-Rooms-Ireland.jpg",
+    "organisation": "Garden Rooms",
+    "caption": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "27fdf68204777779901b62166674dd0cc8464d6721967f5a010f7eca3f91278c",
+    "asset": "assets/img/27fdf68204777779.png",
+    "product_id": "recl7aqko67sA8SGF",
+    "reference_asset": "https://cdn.iglucraft.com/products/360/office-1/eben/natural/iglu_0000.png",
+    "organisation": "Iglucraft",
+    "caption": "AI illustration of this model. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, decision: FOUNDER_MODERN_CARD_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS].find(card =>
+  r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
+  && r.atlas_product_id === card.product_id
+  && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
+  && r.visible_caption === card.caption
   && (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
-  && String((r.reference_disclosure || {}).statement || '').includes(FOUNDER_EXCEPTION_CABIN17.reference_asset)
-  && (r.supplier_permission || {}).status === 'NOT_GRANTED';
+  && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset)
+  && (r.supplier_permission || {}).status === 'NOT_GRANTED');
 /* 'gridnua' (founder approval of the GridNua limited launch, 29 Oct 2026): the GridNua initiative pages.
    'supplier-invitation' (founder approval, 2 Nov 2026): the private supplier invitation page and its social preview. */
 const PERMITTED_SURFACES = ['discovery', 'library-card', 'homepage',
@@ -892,10 +937,10 @@ console.log('-'.repeat(74));
       if ('prompt' in r || 'reference_inputs' in r) problems.push(`${r.asset}: metadata record also claims a prompt or reference_inputs`);
       if (r.prompt_status !== 'UNAVAILABLE') problems.push(`${r.asset}: prompt_status is not UNAVAILABLE`);
       const rd = r.reference_disclosure || {};
-      const rdOk = ['UNCERTAIN', 'CREDENTIALED'].includes(rd.status) || (rd.status === 'FOUNDER_STATED' && isCabin17Exception(r));
+      const rdOk = ['UNCERTAIN', 'CREDENTIALED'].includes(rd.status) || (rd.status === 'FOUNDER_STATED' && founderCardException(r));
       if (!rdOk || !rd.statement) problems.push(`${r.asset}: references not disclosed`);
-      if (r.decision_ref === FOUNDER_EXCEPTION_CABIN17.decision && !isCabin17Exception(r))
-        problems.push(`${r.asset}: claims ${FOUNDER_EXCEPTION_CABIN17.decision} but does not match its pinned file, product, surface, caption, reference or permission status`);
+      if ([FOUNDER_EXCEPTION_CABIN17.decision, FOUNDER_MODERN_CARD_DECISION].includes(r.decision_ref) && !founderCardException(r))
+        problems.push(`${r.asset}: claims ${r.decision_ref} but does not match its pinned file, product, surface, caption, reference or permission status`);
       continue;
     }
     if (origin) { problems.push(`${r.asset}: unknown origin basis ${origin.basis}`); continue; }
@@ -1048,7 +1093,7 @@ console.log('-'.repeat(74));
       // PlotArt's own exact calculator CTA is a destination, not a supplier reference.
       // Keep supplier names, every reference input and lookalike URLs subject to P6.
       .replace(/(^|[\s"'(])(?:https?:\/\/)?plotnua\.ie\/plotart\/art-size-calculator\.html(?=$|[\s"',)])/g, '$1[own calculator link]');
-    const excOrg = isCabin17Exception(r) ? FOUNDER_EXCEPTION_CABIN17.organisation.toLowerCase() : null;
+    const excOrg = founderCardException(r)?.organisation.toLowerCase();
     for (const o of orgs) {
       if (o === excOrg) continue;
       if (o.length > 3 && prompt.includes(o)) {
@@ -1069,7 +1114,7 @@ console.log('-'.repeat(74));
       }
     }
     if (r.depicts_named_product !== false && !(b.ok && r.depicts_named_product === true)
-        && !(isCabin17Exception(r) && r.depicts_named_product === true)) {
+        && !(founderCardException(r) && r.depicts_named_product === true)) {
       problems.push(`${id}: depicts_named_product not false`);
     }
     if (r.depicts_named_organisation !== false) problems.push(`${id}: depicts_named_organisation not false`);
@@ -1096,7 +1141,7 @@ console.log('-'.repeat(74));
     if (!Array.isArray(s) || !s.length) { problems.push(`${r.asset}: no permitted_surfaces`); continue; }
     for (const surface of s) {
       /* product-card stays OUT of the vocabulary; only the pinned founder exception may name it. */
-      if (surface === 'product-card' && isCabin17Exception(r)) continue;
+      if (surface === 'product-card' && founderCardException(r)) continue;
       if (!PERMITTED_SURFACES.includes(surface)) {
         problems.push(`${r.asset}: ${surface} is not a permitted surface`);
       }
@@ -1167,10 +1212,11 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       /* The caption exceptions (PN-FDR-2026-10-30-FOUNDER-PORTRAIT-CAPTION; PN-FDR-2026-12-03-OAFE-POSTER-CAPTION): only an image whose SHA-256 is
          pinned to a decision that grants it, whose record names that same decision, and whose alt text discloses
          the AI edit on every page. Anything else falls through to the visible label below. */
-      if (isCabin17Exception(r)) {
+      const cardException = founderCardException(r);
+      if (cardException) {
         for (const page of onPages) {
-          if (page !== FOUNDER_EXCEPTION_CABIN17.page) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
-          if (!readFileSync(join(ROOT, page), 'utf8').includes(FOUNDER_EXCEPTION_CABIN17.caption)) missing.push(`${r.asset} on ${page}: exception caption missing`);
+          if (page !== cardException.page) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+          if (!readFileSync(join(ROOT, page), 'utf8').includes(cardException.caption)) missing.push(`${r.asset} on ${page}: exception caption missing`);
         }
         continue;
       }
@@ -1264,7 +1310,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         const lab = b.ok ? compositeLabels(r, b) : { ok: false };
         for (const o of orgNames) {
           if (o.length <= 3) continue;
-          if (isCabin17Exception(r) && o === FOUNDER_EXCEPTION_CABIN17.organisation) continue;
+          if (o === founderCardException(r)?.organisation) continue;
           let seen = win;
           if (credits.length && o === b.row.organisation_name) {
             for (const credit of credits) seen = seen.split(credit).join(' ');
