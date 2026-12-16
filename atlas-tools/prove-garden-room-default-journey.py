@@ -16,8 +16,7 @@ of the page's own code:
     route, no maker twice, no image card without cleared imagery;
   * no page errors, no horizontal overflow, and the old glowing-P interstitial
     never appears on this path;
-  * for EUR 30,000+, Full Atlas assessment opens on the shortlist's lead and
-    "Back to your shortlist" restores the same list.
+  * Plot Twist is rendered on the shortlist and the separate assessment control is gone.
 
 The geocode Worker is replaced by a fixed public location (the GPO, D01 F5P2);
 every other external host is blocked, so cleared images fall back to text
@@ -45,7 +44,9 @@ AI_CARD_CAPTIONS = {
     "recrfXlRTCNCf8VB5": "AI illustration of this model. Supplier-approved imagery pending.",
     "recbwAaAUFUWj5OvT": "AI illustration of this model. Supplier-approved imagery pending.",
     "recnBe46LKTCzLJ3P": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending.",
-    "recl7aqko67sA8SGF": "AI illustration of this model. Supplier-approved imagery pending."
+    "recl7aqko67sA8SGF": "AI illustration of this model. Supplier-approved imagery pending.",
+    "rect9ZuAtfSmjfNuE": "AI illustration of this model. Supplier-approved imagery pending.",
+    "recQIhbMjC2B1EJvR": "AI illustration of this model. Supplier-approved imagery pending."
 }
 
 def verified_eur(p):
@@ -107,7 +108,7 @@ def main():
                         makers = [c['maker'] for c in lead + lower]
                         if len(set(makers)) != len(makers): F('a maker appears twice')
                         expected_modern = (
-                            {c['id'] for c in lead if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
+                            {c['id'] for c in lead + lower if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
                             if style == 'modern' and budget == '30k-plus' else set()
                         )
                         actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
@@ -136,14 +137,9 @@ def main():
                             if not lead and 'No verified garden room fits' not in head: F('no plain no-match statement')
                         elif lower: F('lower-cost section shown without a budget')
                         # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
-                        if budget == '30k-plus' and lead:
-                            names = pg.eval_on_selector_all('#pnSlGrid > li .pn-sl-name', 'e=>e.map(x=>x.textContent)')
-                            pg.click('#pnSlFull'); time.sleep(1.5)
-                            hero = (pg.evaluate('(document.querySelector("#matchResultsPanel .results-hero-name")||{}).textContent||""') or '').strip()
-                            if hero != names[0]: F(f'assessment opened on {hero!r}, shortlist lead is {names[0]!r}')
-                            pg.click('#pnSlBackToShortlist'); pg.wait_for_selector('#pnShortlistPanel:not([hidden])'); time.sleep(0.3)
-                            if pg.eval_on_selector_all('#pnSlGrid > li .pn-sl-name', 'e=>e.map(x=>x.textContent)') != names:
-                                F('return from the assessment did not restore the same shortlist')
+                        if pg.locator('#pnSlFull').count(): F('separate assessment still present')
+                        if not pg.locator('#pnSlDiscoverGrid').get_by_text('Plot Twist', exact=True).count():
+                            F('Plot Twist missing from main results')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()

@@ -10092,6 +10092,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     letter-spacing:.08em; text-transform:uppercase; border:1px solid rgba(194,189,181,.34); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-tag.is-installed{ border-color:rgba(179,146,114,.6); color:var(--pj-lime,#E7DED0); }
   .pn-sl-actions{ padding-top:10px; margin-top:6px; }
+  .pn-sl-google{ display:block; margin:12px 0 0; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
+  .pn-sl-google[hidden]{ display:none; }
+  .pn-sl-google-panel{ margin-top:12px; }
+  .pn-sl-google-panel > summary{ cursor:pointer; font-weight:600; }
+  .pn-sl-google-panel gmp-place-details-compact{ display:block; margin-top:8px; }
+  .pn-sl-google small{ display:block; margin-top:3px; font-weight:400; }
   .pn-sl-card.is-text{ background:var(--pj-band,#27282A); }
   .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
   @media (max-width:600px){
@@ -10690,13 +10696,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       <div class="pn-sl-controls">
         <button type="button" class="pn-sl-ctl" id="pnSlEdit">Change style or budget</button>
         <button type="button" class="pn-sl-ctl" id="pnSl3D">See your plot in 3D</button>
-        <button type="button" class="pn-sl-ctl" id="pnSlFull">Full Atlas assessment</button>
       </div>
       <p class="pn-sl-3dnote" id="pnSl3DNote" role="status" hidden></p>
       <p class="pn-sl-sr" id="pnSlStatus" role="status" aria-live="polite"></p>
     </header>
     <h3 class="pn-sl-sec-h" id="pnSlLeadH" hidden></h3>
     <ol class="pn-sl-grid" id="pnSlGrid"></ol>
+    <section class="pn-sl-lower" id="pnSlDiscover" aria-labelledby="pnSlDiscoverH" hidden>
+      <h3 class="pn-sl-sec-h" id="pnSlDiscoverH">More to discover</h3>
+      <ol class="pn-sl-grid is-secondary" id="pnSlDiscoverGrid"></ol>
+    </section>
     <section class="pn-sl-lower" id="pnSlLower" aria-labelledby="pnSlLowerH" hidden>
       <h3 class="pn-sl-sec-h" id="pnSlLowerH">Lower-cost options</h3>
       <p class="pn-sl-sec-sub" id="pnSlLowerSub"></p>
@@ -18832,7 +18841,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
      named product is placed first (scored by the same scoreCandidate) so the
      assessment explains the product the homeowner was just shown, with or
      without a cleared image. Never set, nothing changes. */
-  let pnAssessmentLeadId = null;
   function rankGardenRoomCandidates(decisionProfile, pnOpts){
     /* MATCH-ELIGIBILITY-001 — the gate sits HERE, before the budget band and
        before any scoring. Everything downstream (bands, diversity, carousel,
@@ -18939,15 +18947,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // vector's own order — Best Overall — and the origin perspective is
     // rendered beneath it rather than displacing it.
     const ordered = scored;
-    if (pnAssessmentLeadId && !(pnOpts && pnOpts.includeUncleared === true)) {
-      const at = ordered.findIndex(e => e.product && e.product.id === pnAssessmentLeadId);
-      if (at > 0) ordered.unshift(ordered.splice(at, 1)[0]);
-      else if (at < 0) {
-        const lead = allCandidates.find(p => p && p.id === pnAssessmentLeadId);
-        if (lead) ordered.unshift(scoreCandidate(lead));
-      }
-    }
-
     // =====================================================================
     // PB040 PART B.4
     // =====================================================================
@@ -24581,7 +24580,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return { score: score, reasons: reasons };
   }
 
-  function selectPlotTwist(primaryResult, shownIds){
+  function selectPlotTwist(primaryResult, shownIds, canShow = () => true){
     if (!primaryResult || !primaryResult.product) return null;
     /* MATCH-ELIGIBILITY-001 — the Plot Twist SELECTS a product to put in
        front of a homeowner, so it draws from the eligible pool too. */
@@ -24625,7 +24624,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        reassigns it. The filtering and scoring pipeline is unchanged. */
     let ranked = pool
       .filter(function(x){
-        if (!x || seen[x.id] || x.id === primaryResult.product.id) return false;
+        if (!x || seen[x.id] || x.id === primaryResult.product.id || !canShow(x)) return false;
         if (x.organisation && shownOrgs[x.organisation]) return false;
         if (x.price == null) return false;                       // unpriced is a dead end
         /* ATLAS 487 BATCH 2 PIECE 2H-1 — THESE ARE EURO THRESHOLDS.
@@ -40167,7 +40166,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
      branch fix/garden-room-budget-default; founder approval required before
      release, as it amends PLOTNUA-DEFAULT-JOURNEY-UI-FREEZE.md). The default
      two-step intake (style, then budget) is unchanged and ends here instead of
-     at the frozen Results, which stay one tap away ("Full Atlas assessment").
+     on this page, with product evidence available under Details.
      ?results=classic restores the previous default for side-by-side review.
      ?preview=shortlist still adds the one-card intake straight after the
      location is confirmed. */
@@ -40421,6 +40420,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       "src": "assets/img/27fdf68204777779.png",
       "alt": "AI-generated illustration. Curved shingle-clad office with arched glazing",
       "caption": "AI illustration of this model. Supplier-approved imagery pending."
+    },
+    "rect9ZuAtfSmjfNuE": {
+      "src": "assets/img/4c9f2e85070c3e71.png",
+      "alt": "AI-generated illustration of the RAMSAY 70 A ALU garden room",
+      "caption": "AI illustration of this model. Supplier-approved imagery pending."
+    },
+    "recQIhbMjC2B1EJvR": {
+      "src": "assets/img/b9588756e4628dee.png",
+      "alt": "AI-generated illustration of the Roberta garden room",
+      "caption": "AI illustration of this model. Supplier-approved imagery pending."
     }
   };
   function pnSlCard(entry, idx, showModernImages = false){
@@ -40468,6 +40477,48 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
     if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
     body.appendChild(price);
+    const googleLink = document.createElement('a');
+    googleLink.className = 'pn-sl-google';
+    googleLink.hidden = true;
+    body.appendChild(googleLink);
+    pnDetailPartitionReady('suppliers').then(() => {
+      const identity = pnGoogleIdentity(p);
+      const evidence = buildSupplierEvidence(p, 'google');
+      const verified = evidence?.verification === 'verified';
+      const profile = verified && evidence.href ? evidence.href : identity && (
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(p.organisation || p.name) + '&query_place_id=' + encodeURIComponent(identity.placeId));
+      if (!profile) return;
+      googleLink.href = profile;
+      googleLink.target = '_blank';
+      googleLink.rel = 'noopener noreferrer';
+      googleLink.textContent = verified
+        ? 'Google reviews · ' + evidence.rating + '/5 · ' + evidence.reviewCount.toLocaleString('en-IE') + ' reviews ↗'
+        : 'Read Google reviews ↗';
+      if (verified && evidence.sourceDate) {
+        const date = document.createElement('small');
+        date.textContent = 'Checked ' + evidence.sourceDate;
+        googleLink.appendChild(date);
+      }
+      googleLink.hidden = false;
+      if (!verified && identity && !googleKeyIsPlaceholder) {
+        const panel = document.createElement('details');
+        panel.className = 'pn-sl-google-panel';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Google rating and reviews';
+        panel.append(summary);
+        googleLink.before(panel);
+        panel.append(googleLink);
+        panel.addEventListener('toggle', () => {
+          if (!panel.open || panel.querySelector('gmp-place-details-compact')) return;
+          pnEnsureMapsLoader();
+          panel.insertBefore(pnGoogleElement('gmp-place-details-compact', identity.placeId,
+            ['gmp-place-rating', 'gmp-place-attribution'],
+            { orientation: 'horizontal', 'truncation-preferred': '' }), googleLink);
+        });
+      }
+    });
+
     const why = pnSlWhy(entry, ev, pv);
     if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
@@ -40546,6 +40597,88 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
   }
   function pnSlText(id, text){ const el = pnSl(id); if (el) el.textContent = text; }
+  function pnSlRenderDiscoveries(selection, rows){
+    const section = pnSl('pnSlDiscover');
+    const grid = pnSl('pnSlDiscoverGrid');
+    grid.replaceChildren();
+    const displayed = selection.picked.concat(selection.lower);
+    const shownIds = Object.fromEntries(displayed.map(entry => [entry.product.id, true]));
+    const primary = displayed[0];
+    const county = pnHomeownerCounty();
+    const usable = product => !pnSlOutOfStock(product)
+      && scoreAvailabilityConfidence(product).state === 'confirmed';
+
+    function addProduct(label, product, explanation){
+      const entry = rows.find(candidate => candidate.product.id === product.id)
+        || { product, availability: scoreAvailabilityConfidence(product) };
+      const card = pnSlCard(entry, grid.children.length);
+      const body = card.querySelector('.pn-sl-body');
+      const heading = document.createElement('p');
+      heading.className = 'pn-sl-maker';
+      heading.textContent = label;
+      body.prepend(heading);
+      if (explanation) body.insertBefore(pnSlLine('is-why', '', explanation, ''), body.querySelector('.pn-sl-actions'));
+      grid.appendChild(card);
+      shownIds[product.id] = true;
+    }
+
+    const localRows = rows.filter(entry => usable(entry.product) &&
+      (!selection.band || budgetFit(entry.product, selection.band) === 2));
+    const local = raLocalResolve(localRows, county, primary && localRows.includes(primary) ? primary.product : null);
+    if (local) {
+      const existing = Array.from(pnSl('pnSlGrid').children).concat(Array.from(pnSl('pnSlLowerGrid').children))
+        .find(card => card.dataset.productId === local.product.id);
+      const label = 'Based in your county · ' + local.county;
+      if (existing) existing.querySelector('.pn-sl-body').prepend(pnSlLine('is-yes', '✓', 'Local option · ' + label, ''));
+      else addProduct('Local option', local.product, label);
+    }
+
+    const wildcard = primary && selectPlotTwist({
+      product: primary.product, ctx: { decisionProfile }
+    }, shownIds, usable);
+    if (wildcard) {
+      const price = wildcard.product.price;
+      const band = selection.band;
+      let note = '';
+      if (band) {
+        note = budgetFit(wildcard.product, band) === 1 ? 'Budget fit unverified.'
+          : price >= band.hi ? 'Above your ' + band.label + ' budget.'
+          : price < band.lo ? 'Below your ' + band.label + ' budget.' : '';
+      }
+      addProduct('Wildcard', wildcard.product, note);
+    }
+
+    const twist = pickHiddenPotential();
+    if (twist) {
+      const card = document.createElement('li');
+      card.className = 'pn-sl-card';
+      const figure = document.createElement('figure');
+      figure.className = 'pn-sl-media';
+      const image = document.createElement('img');
+      image.src = twist.img;
+      image.alt = twist.alt || '';
+      image.loading = 'lazy';
+      image.addEventListener('error', () => figure.remove());
+      figure.append(image);
+      const body = document.createElement('div');
+      body.className = 'pn-sl-body';
+      const label = document.createElement('p');
+      label.className = 'pn-sl-maker';
+      label.textContent = 'Plot Twist';
+      const title = document.createElement('h3');
+      title.className = 'pn-sl-name';
+      title.textContent = twist.headline || twist.name || '';
+      const link = document.createElement('a');
+      link.className = 'pn-sl-detail';
+      link.href = twist.href;
+      link.textContent = 'Explore this Discovery →';
+      body.append(label, title, pnSlLine('is-why', '', twist.hook || twist.line || '', ''), link);
+      card.append(figure, body);
+      grid.append(card);
+    }
+    section.hidden = !grid.children.length;
+  }
+
   async function pnShortlistShow(){
     const run = ++pnSlRun;
     decisionProfile = buildDecisionProfile(matchState);
@@ -40564,7 +40697,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
     sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
-    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i)));
+    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i, showModernImages)));
+    pnSlRenderDiscoveries(sel, rows);
     const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
@@ -40597,21 +40731,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const lowerSec = pnSl('pnSlLower');
     lowerSec.hidden = !sel.lower.length;
     pnSlText('pnSlLowerH', n ? 'Lower-cost options' : 'Lower-cost options with verified prices');
-    pnSlText('pnSlLowerSub', band ? ('Below your ' + band.label + ' budget. '
-      + (n ? 'Shown for comparison only; they are not matches for the budget you chose.' : 'Each has a current, verified price.') + (decisionProfile && decisionProfile.appearancePreference && decisionProfile.appearancePreference !== 'either' ? ' Your style first, then closest to your budget.' : ' Closest to your budget first.')
-      + (sel.lowerTotal > sel.lower.length ? ' One per maker; ' + sel.lowerTotal + ' in Atlas.' : '')) : '');
+    pnSlText('pnSlLowerSub', band ? 'Verified prices below your ' + band.label + ' range.' : '');
     pnSlText('pnSlMethod',
-      'How this is ordered: '
-      + (band ? 'a garden room leads only if its price is verified, current, in euro and inside your budget. Within each section, ' : '')
-      + 'your style first. Then the evidence Atlas holds: delivery to Ireland confirmed, '
-      + 'evidence for this exact model, a stated installation scope, installation included, a published price, year-round insulation and a domestic garden-room type; '
-      + 'models Atlas records as built for hospitality use come lower. One option per maker. Photographs never affect the order. '
-      + 'Considered: all ' + sel.pool + ' eligible garden rooms from ' + sel.makers + ' makers'
-      + (sel.outOfStock ? ' (' + sel.outOfStock + ' that the retailer lists as out of stock ' + (sel.outOfStock === 1 ? 'is' : 'are') + ' left out)' : '') + '; '
-      + sel.cleared + ' have a photograph PlotNua is cleared to show, the rest appear as text.'
-      + (band ? ' ' + sel.inBandTotal + ' have a verified price within ' + band.label
-        + (sel.unpricedTotal ? '; ' + sel.unpricedTotal + ' have no current verified euro price, so Atlas cannot say whether they fit and they are not listed as matches' : '')
-        + '. Products above your budget are not shown.' : ''));
+      'Atlas considered ' + sel.pool + ' garden rooms from ' + sel.makers + ' makers. '
+      + 'Your style and supplier evidence shape the order. Images do not affect ranking.'
+      + (band ? ' Budget matches require a current, verified euro price.' : ''));
     pnSl('pnSl3DNote').hidden = true;
     pnSl('pnShortlistIntake').hidden = true;
     document.body.classList.add('pn-sl-on');
@@ -40643,25 +40767,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     els.continueBtn.textContent = 'Back to your shortlist →';
     showScreen(els.reveal);
     els.revealCard.classList.add('is-in');
-  }
-  async function pnShortlistShowFull(){
-    pnSl('pnShortlistPanel').hidden = true;
-    els.matchResultsScreen.classList.remove('pn-sl-showing');
-    els.matchResultsPanel.hidden = false;
-    let back = pnSl('pnSlBackToShortlist');
-    if (!back) {
-      back = document.createElement('button'); back.type = 'button'; back.id = 'pnSlBackToShortlist';
-      back.className = 'pn-sl-back'; back.textContent = '← Back to your shortlist';
-      back.addEventListener('click', () => { back.hidden = true; pnShortlistShow(); });
-      els.matchResultsPanel.insertBefore(back, els.matchResultsPanel.firstChild);
-    }
-    back.hidden = false;
-    /* The assessment opens on the product that leads the shortlist (the first
-       in-band card, or the first card shown when nothing fits the band). */
-    const leadEntry = pnSlLast && ((pnSlLast.picked && pnSlLast.picked[0]) || (pnSlLast.lower && pnSlLast.lower[0]));
-    pnAssessmentLeadId = leadEntry && leadEntry.product ? leadEntry.product.id : null;
-    try { await computeAndShowResults(true); }
-    finally { pnAssessmentLeadId = null; }
   }
   /* REVIEW AID, preview only (?preview=shortlist&review=imagery): every
      product with cleared imagery as a shortlist card, in Atlas order, so the
@@ -40723,7 +40828,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSl('pnSlChangePlace').addEventListener('click', () => { document.body.classList.remove('pn-sl-on'); resetToEntry(); });
     pnSl('pnSlEdit').addEventListener('click', () => pnShortlistOpenIntake(true));
     pnSl('pnSl3D').addEventListener('click', () => { pnShortlistShow3D(); });
-    pnSl('pnSlFull').addEventListener('click', () => { pnShortlistShowFull(); });
     /* The floating "Back to your answers" control (#pnReturn) goes back to the
        combined card, with the answers kept, while the shortlist is showing. */
     const pnReturnEl = pnSl('pnReturn');
