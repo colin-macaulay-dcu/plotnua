@@ -462,7 +462,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
     { const r0 = await call('PUT', `/api/checkout/basket/offers/${U4W}`, FND, { confirm: true, delivery_cents: 3000, delivery: DELIVERY }); if (r0.s !== 200) console.log('U4 setup', r0.s, r0.j); }
     await ap.reload({ waitUntil: 'load' }); await ap.waitForSelector(`li.st-dv[data-id="${U4W}"]`, { timeout: 10000 });
     const before = await one('SELECT delivery_cents, version FROM artwork_delivery_offers WHERE artwork_id = ?', U4W);
-    const li = ap.locator(`li.st-dv[data-id="${U4W}"]`); await li.locator('.st-dv-opt[data-dv="fixed"]').click();
+    const li = ap.locator(`li.st-dv[data-id="${U4W}"]`); await li.locator('details').evaluate(d => { d.open = true; });
     await li.locator('input[name="charge"]').fill('35.00'); await li.locator('input[name="confirm"]').check(); await li.locator('button[type="submit"]').click();
     await ap.waitForFunction(w => /€35\.00/.test(document.querySelector(`li.st-dv[data-id="${w}"]`)?.textContent || ''), U4W, { timeout: 10000 }).catch(() => {});
     const after = await one('SELECT delivery_cents, version FROM artwork_delivery_offers WHERE artwork_id = ?', U4W);
@@ -716,26 +716,27 @@ console.log('— artist: Online sales in the Studio (card, tab, steps; 22 Nov 20
       const bbt = readFileSync(HERE + 'agreements/basket-issued/PA-BBT-2026-12.html', 'utf8');
       check('OS19c the gallery page’s “14-day right to cancel after delivery” is what the current issued buyer terms give (PA-BBT-2026-12 §7.2)',
         /You may cancel without giving any reason within 14 days from the day you/.test(bbt) && /14-day right to cancel after delivery/.test(js));
-      // the artist switches one work between the two choices (phone, taps)
+      // the artist sees one delivery-included route for online purchase; removal is a separate secondary control
       const ac = await BR.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), apg = await ac.newPage();
       await apg.setExtraHTTPHeaders({ 'Cf-Access-Jwt-Assertion': token('walkphone@example.test') });
       await apg.goto(S.url + '/checkout-pilot', { waitUntil: 'load' }); await apg.waitForSelector(`li.st-dv[data-id="${pFix}"]`);
-      const state = () => apg.$$eval('li.st-dv', ls => ls.map(l => [l.dataset.id, [...l.querySelectorAll('.st-dv-opt')].map(b => b.dataset.dv + ':' + b.getAttribute('aria-pressed')).join(',')]));
+      const state = () => apg.$$eval('li.st-dv', ls => ls.map(l => [l.dataset.id, l.textContent, l.querySelectorAll('.st-dv-opt').length]));
       const s0 = await state();
       const arrFields = await apg.$eval(`li.st-dv[data-id="${pArr}"]`, l => l.querySelectorAll('input:not([type=checkbox]), select, textarea').length + (l.querySelector('details[open]') ? 100 : 0));
       if (process.env.BASKET_UI_SHOTS) { await apg.evaluate(() => document.getElementById('pay-delivery').scrollIntoView()); await apg.evaluate(() => scrollBy(0, -130)); await apg.screenshot({ path: `${process.env.BASKET_UI_SHOTS}/artist-delivery-phone.png` }); }
-      await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-opt[data-dv="arranged"]`);
+      await apg.tap(`li.st-dv[data-id="${pFix}"] [data-remove-online]`);
       const conf = await apg.$eval(`li.st-dv[data-id="${pFix}"] .st-dv-off`, e => !e.hidden && e.textContent);
       await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-off button[data-withdraw-offer]`); await apg.waitForTimeout(800);
       const wd = await one('SELECT withdrawn_at FROM artwork_delivery_offers WHERE artwork_id = ?', pFix), ev = await q("SELECT kind FROM delivery_offer_events WHERE artwork_id = ? ORDER BY at", pFix);
       it = await items([pFix]); const afterOff = it[0];
       await apg.reload({ waitUntil: 'load' }); await apg.waitForSelector(`li.st-dv[data-id="${pFix}"]`); const s1 = await state();
-      check('OS20 phone: two clear choices per available artwork; “Enquiry only” needs no fields; switching an online delivered price to enquiry-only asks to confirm, then withdraws the offer (recorded)',
-        s0.find(x => x[0] === pFix)[1] === 'fixed:true,arranged:false' && s0.find(x => x[0] === pArr)[1] === 'fixed:false,arranged:true' && arrFields < 100
-        && /Make this artwork enquiry only/.test(conf || '') && !!wd.withdrawn_at && ev.map(x => x.kind).pop() === 'withdrawn' && !afterOff.ok && afterOff.delivery_arranged === true
-        && s1.find(x => x[0] === pFix)[1] === 'fixed:false,arranged:true', { s0, s1, conf, wd, ev, afterOff, arrFields });
-      // back to a fixed price: a new version, not buyable until PlotArt approves it again
-      await apg.tap(`li.st-dv[data-id="${pFix}"] .st-dv-opt[data-dv="fixed"]`);
+      check('OS20 phone: online sale has one delivery-included route, with no enquiry-only delivery choice; removing a work from online purchase is separate, confirmed and recorded',
+        s0.every(x => x[2] === 0) && /Online purchase: delivery included/.test(s0.find(x => x[0] === pFix)[1])
+        && /Not set up for online purchase/.test(s0.find(x => x[0] === pArr)[1]) && !/Enquiry only/.test(s0.map(x => x[1]).join(' ')) && arrFields < 100
+        && /Remove this artwork from online purchase/.test(conf || '') && !!wd.withdrawn_at && ev.map(x => x.kind).pop() === 'withdrawn' && !afterOff.ok && afterOff.delivery_arranged === true
+        && /Not set up for online purchase/.test(s1.find(x => x[0] === pFix)[1]), { s0, s1, conf, wd, ev, afterOff, arrFields });
+      // set up delivery included again: a new version, not buyable until PlotArt approves it again
+      await apg.locator(`li.st-dv[data-id="${pFix}"] details`).evaluate(d => { d.open = true; });
       const li = apg.locator(`li.st-dv[data-id="${pFix}"]`);
       await call('PUT', `/api/checkout/basket/offers/${pFix}`, 'walkphone@example.test', { confirm: true, delivery_cents: 5500, delivery: DELIVERY });   // the long form itself is covered by U4
       it = await items([pFix]); const waiting = it[0];
