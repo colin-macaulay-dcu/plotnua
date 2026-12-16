@@ -49090,6 +49090,201 @@
       "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
       "subject": "artwork",
       "work_slug": "landfill-luckydip"
+    },
+    {
+      "asset": "assets/img/118100ec58737f81.png",
+      "sha256": "118100ec58737f81897ddacb583c11b5bbf987519ccce6d075f039d0a26c3c89",
+      "bytes": 3009560,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shomera-14 shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recompzydsCVirAt1",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://www.shomera.ie/Contemporary-M14.jpg"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/img/eed818ce0980202a.png",
+      "sha256": "eed818ce0980202ab7643cc2268e5a6c94d7e52d469af4c7ac11c63706234e0d",
+      "bytes": 3183363,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Studio-Living-Pod shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recrfXlRTCNCf8VB5",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://liveingardenpods.ie/wp-content/uploads/2024/10/tinyHome-2-edit-scaled.jpg"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/img/b96c8bad092cfc38.png",
+      "sha256": "b96c8bad092cfc38b3106615cfb26a40a2b17d08f859e3fd52eba2ede51151f4",
+      "bytes": 2630540,
+      "pixels": [
+        1561,
+        1008
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Modular-House-Studio-25m2 shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://modularhouse.ie/resource/garden-room/garden-room1.png"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/img/a6caf288f63c8547.png",
+      "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
+      "bytes": 3159698,
+      "pixels": [
+        1796,
+        876
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Ultimate-Range shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recnBe46LKTCzLJ3P",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://www.gardenrooms.ie/wp-content/uploads/2018/12/Ultimate-Garden-Rooms-Ireland.jpg"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/img/27fdf68204777779.png",
+      "sha256": "27fdf68204777779901b62166674dd0cc8464d6721967f5a010f7eca3f91278c",
+      "bytes": 2762063,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Igluoffice-1 shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recl7aqko67sA8SGF",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://cdn.iglucraft.com/products/360/office-1/eben/natural/iglu_0000.png"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
     }
   ],
   "legacy_undeclared": [
