@@ -187,8 +187,8 @@
         + step('decline', 'Ask for changes instead…', `<p class="st-muted">The quote goes back to PlotArt as a draft; nothing is sent to the buyer.</p>
           ${field(`dc-note-${esc(o.id)}`, 'What should change? (optional, up to 500 characters)', `<textarea id="dc-note-${esc(o.id)}" name="note" rows="3" maxlength="500"></textarea>`)}`, 'Ask for changes');
     }
-    if (['paid', 'dispatched', 'delivered', 'disputed'].includes(o.status)) h += `<form data-f="fulfil"><label>Record <select name="kind"><option>insurance</option><option>dispatched</option><option>tracking</option><option>condition_photos</option><option>delivered</option><option>signed_receipt</option><option>note</option></select></label>
-      <label>Evidence <input name="evidence" maxlength="2000" required placeholder="tracking number, receipt or photo reference"></label><button>Record</button></form>`;
+    if (['paid', 'dispatched', 'delivered', 'disputed'].includes(o.status)) h += `<form data-f="fulfil"><p class="st-muted">Now that the buyer’s address is known, record the actual booking details here. Transit cover must be confirmed before dispatch. Send the courier and tracking details to the buyer when booked.</p><label>Record <select name="kind"><option value="insurance">Insurance / cover confirmation</option><option value="tracking">Courier and tracking</option><option value="dispatched">Dispatched</option><option value="condition_photos">Condition photos</option><option value="delivered">Delivered</option><option value="signed_receipt">Signed receipt</option><option value="note">Note</option></select></label>
+      <label>Details <input name="evidence" maxlength="2000" required placeholder="provider, policy/certificate reference, courier, tracking number or evidence reference"></label><button>Record</button></form>`;
     return h + '</section>';
   }
 
@@ -196,13 +196,15 @@
   let J_BASKET = null;
   let RD = null;   // the artist's readiness (steps), for the step links
   const CENTS = ['covered_value_cents', 'excess_cents', 'return_cost_cents'];
-  const LABELS = { dispatch_days: 'Dispatch within (days after payment)', delivery_days: 'Delivered within (days after payment)', offshore_islands: 'Also deliver to offshore islands (no road connection) at this charge' };
+  const LABELS = { collection_county: 'Artwork collected from (county)', delivery_method: 'Planned delivery method', dispatch_days: 'Dispatch within (days after payment)', delivery_days: 'Delivered within (days after payment)', offshore_islands: 'Also deliver to offshore islands (no road connection) at this price', return_method: 'How a change-of-mind return would be made', return_address: 'Return address', return_cost_cents: 'Maximum estimated return cost (€)', return_cost_basis: 'Return cost basis', return_arranged_by: 'Who arranges a change-of-mind return' };
   const REQUIRED_HERE = ['dispatch_days', 'delivery_days'];   // optional in quotes, required in a basket delivery offer
   const label = k => LABELS[k] || k.replace(/_cents$/, ' (€)').replace(/_kg$/, ' (kg)').replace(/_cm$/, ' (cm)').replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
   const offerForm = (w, bj) => { const d = (w.offer && w.offer.delivery) || {}, F = bj.delivery_fields;
-    const input = (k, t) => { const id = `of-${esc(w.id)}-${k}`, v = k === 'offshore_islands' ? d[k] === true : d[k], opt = typeof t === 'string' && t.endsWith('?') && !REQUIRED_HERE.includes(k), ty = typeof t === 'string' ? t.replace('?', '') : t;
-      if (Array.isArray(ty)) return field(id, label(k), `<select id="${id}" name="${k}">${ty.map(x => `<option ${v === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`);
-      if (ty === 'p') return field(id, label(k), `<select id="${id}" name="${k}">${bj.parties.map(x => `<option value="${esc(x)}" ${v === x ? 'selected' : ''}>${esc(x.replace(/_/g, ' '))}</option>`).join('')}</select>`);
+    const defaults = { delivery_method: 'Specialist art courier or insured carrier selected after purchase', dispatch_days: 7, delivery_days: 14, offshore_islands: false, return_method: 'Insured collection or specialist art courier', return_cost_basis: 'estimated_maximum', return_arranged_by: 'buyer' };
+    const input = (k, t) => { const id = `of-${esc(w.id)}-${k}`, v = k === 'offshore_islands' ? d[k] === true : (d[k] ?? defaults[k]), opt = typeof t === 'string' && t.endsWith('?') && !REQUIRED_HERE.includes(k), ty = typeof t === 'string' ? t.replace('?', '') : t;
+      if (Array.isArray(ty)) return field(id, label(k), `<select id="${id}" name="${k}">${ty.map(x => `<option value="${esc(x)}" ${v === x ? 'selected' : ''}>${esc(x === 'estimated_maximum' ? 'estimated maximum' : x)}</option>`).join('')}</select>`);
+      if (ty === 'p') { const parties = k === 'return_arranged_by' ? bj.parties.filter(x => ['buyer', 'artist', 'transporter'].includes(x)) : bj.parties;
+        return field(id, label(k), `<select id="${id}" name="${k}">${parties.map(x => `<option value="${esc(x)}" ${v === x ? 'selected' : ''}>${esc(x.replace(/_/g, ' '))}</option>`).join('')}</select>`); }
       if (ty === 'b') return field(id, label(k), `<select id="${id}" name="${k}"><option value="true" ${v === true ? 'selected' : ''}>yes</option><option value="false" ${v === false ? 'selected' : ''}>no</option></select>`);
       if (ty === 'd') return field(id, label(k), `<input id="${id}" name="${k}" type="date" value="${esc(v || '')}">`);
       const val = CENTS.includes(k) && typeof v === 'number' ? (v / 100).toFixed(2) : (v ?? '');
@@ -210,8 +212,8 @@
     return step('offer', w.offer ? 'Change the included delivery allowance…' : 'Set the included delivery allowance…', `<div data-id="${esc(w.id)}">
       ${field(`of-${esc(w.id)}-charge`, 'Included delivery allowance (€), anywhere in the Republic of Ireland', `<input id="of-${esc(w.id)}-charge" name="charge" value="${w.offer ? (w.offer.delivery_cents / 100).toFixed(2) : ''}" required>`)}
       ${Object.entries(F).filter(([k]) => !['destination', 'destination_country'].includes(k)).map(([k, t]) => input(k, t)).join('')}
-      <p class="st-muted">This allowance is part of the artwork’s displayed price, not added to it, and is excluded from PlotArt commission. Raise the artwork price in Studio first if needed to cover delivery. The buyer pays that one displayed price and sees no separate delivery charge. PlotArt reviews each offer, and every change to it, before the artwork can be bought online.</p>
-      ${tick('I will sell and deliver this artwork as described, anywhere in the Republic of Ireland, for the single delivered price shown to the buyer, with this transit insurance and these return arrangements.')}</div>`, 'Save delivery-included price'); };
+      <p class="st-muted"><strong>You do not need a courier, insurance policy or tracking number yet.</strong> Choose those after a purchase, when you know the buyer’s address. This allowance is part of the artwork’s displayed price, not added to it, and is excluded from PlotArt commission. Raise the artwork price in Studio first if needed to cover delivery.</p>
+      ${tick('I will deliver this artwork anywhere covered above for the single displayed price, arrange transit cover for at least the full artwork price before dispatch, and record the actual courier, insurance confirmation and tracking after purchase. The return estimate is realistic for this artwork.')}</div>`, 'Save delivery-included price'); };
   function basketArtist(bj, j) {
     const m = bj.membership, pc = m.processing_consent || {}, sd = m.seller_disclosure || {};
     let h = `<section class="st-card" id="basket"><h2>Online purchase through the basket <small class="st-muted">(optional)</small></h2>
@@ -236,7 +238,7 @@
         : `<p class="st-muted">Without this consent your commission-free artworks remain available through ordinary gallery enquiries and direct sale, as now.</p><form data-f="basket-processing"><p style="white-space:pre-line">${esc(bj.processing_statement)}</p><label><input type="checkbox" name="accept" required> I agree to the statement above.</label><button>Give this consent</button></form>`;
     }
     // 3 · delivery, per artwork: every online purchase has insured delivery included in the displayed price.
-    h += `<h3 id="pay-delivery">Delivery included for online purchases</h3><p class="st-muted">There is no delivery choice for the buyer. Every artwork you offer for online purchase must include insured delivery in its displayed price. Set up that delivered price below.</p><ul class="st-dv-list">`;
+    h += `<h3 id="pay-delivery">Delivery included for online purchases</h3><p class="st-muted">There is no delivery choice or later charge for the buyer. Before a sale you set the included allowance, timing and return estimate. After a sale, when the address is known, you book the carrier and insurance and add the actual details to the order.</p><ul class="st-dv-list">`;
     for (const w of bj.works) {
       const avail = w.availability === 'available', fixed = !!w.offer, rv = fixed && w.offer.review, priced = !!w.price_eur && !w.price_on_request;
       h += `<li class="st-dv" data-id="${esc(w.id)}"><p class="st-dv-t"><strong>${esc(w.title)}</strong> <span class="st-muted">${priced ? '€' + esc(w.price_eur) : 'price on request'} · ${esc(w.availability)}</span></p>`;
@@ -307,9 +309,8 @@
       const artworkCents = Math.round(Number(o.price_eur || 0) * 100);
       const facts = [['Public delivered price', o.price_eur ? '€' + o.price_eur : 'no price'], ['Included delivery allowance (part of that price)', eur(o.delivery_cents)], ['Commission basis', eur(Math.max(0, artworkCents - o.delivery_cents))], ['From', d.collection_county], ['Islands', d.offshore_islands ? 'included' : 'not included (enquiry)'],
         ['Dispatch within', d.dispatch_days ? d.dispatch_days + ' days' : '—'], ['Delivered within', d.delivery_days ? d.delivery_days + ' days' : '—'], ['Window shown to buyer', d.delivery_window],
-        ['Packed / transport by', `${PARTY_LABEL(d.packer)} / ${PARTY_LABEL(d.transport_contracting_party)}${d.transporter_name ? ' (' + d.transporter_name + ')' : ''}`], ['Tracking', d.tracking],
-        ['Insurance', `${d.cover_provider || '—'} · holder ${PARTY_LABEL(d.insured_party)} · up to ${eur(d.covered_value_cents || 0)} · excess ${d.excess_cents != null ? eur(d.excess_cents) : '—'} · ${d.cover_period || ''}`],
-        ['Cover confirmed', `${d.cover_confirmation_ref || '—'} by ${d.cover_confirmed_by || '—'} on ${d.cover_confirmed_on || '—'}`],
+        ['Delivery method', d.delivery_method || d.transporter_name || '—'],
+        ['Transit cover', d.cover_commitment === true ? 'Artist promises full artwork value; actual policy or certificate recorded after purchase' : `${d.cover_provider || '—'} · up to ${eur(d.covered_value_cents || 0)}`],
         ['Returns', `${d.return_method || '—'} · ${d.return_address || '—'} · ${d.return_cost_cents != null ? eur(d.return_cost_cents) : '—'} (${d.return_cost_basis || '—'}) · arranged by ${PARTY_LABEL(d.return_arranged_by)}`]];
       const hist = (o.history || []).map(h => `<li>${esc(h.at)} · ${esc(h.type === 'review' ? 'PlotArt ' + h.what : 'artist ' + h.what)} v${esc(h.version)}${h.note ? ' · ' + esc(h.note) : ''}</li>`).join('');
       return `<article class="st-card" data-offer="${esc(o.artwork_id)}" data-version="${esc(o.version)}" data-sha="${esc(o.sha256)}"><h3>${esc(o.title)} <small class="st-muted">by ${esc(o.artist)} · offer version ${esc(o.version)}</small></h3>

@@ -13,9 +13,9 @@ An artwork whose artist cannot offer this remains enquiry-only. Delivery outside
 1. The artist publishes an artwork and its public price through the usual Studio review process.
 2. Online sales is optional. To join, the artist accepts the identified online-sale addendum and completes the seller and payment steps.
 3. There is no alternative delivery choice. Every artwork offered for online purchase must have insured delivery included in its displayed price.
-4. The artist records an internal delivery allowance and the practical delivery details. The allowance must be less than the published artwork price.
+4. Before sale, the artist records an internal delivery allowance, collection county, planned delivery method, dispatch and delivery deadlines, and the change-of-mind return method, address and cost or reasonable maximum estimate. The allowance must be less than the published artwork price. No carrier booking, insurance certificate or tracking number is required at this stage.
 5. PlotArt reviews the offer. Once approved, the buyer sees the published price as the complete delivered price.
-6. After a sale, the artist packs and dispatches the work using insured delivery and supplies the fulfilment information required by PlotArt.
+6. After a sale, when the buyer's address is known, the artist books the shipment, arranges transit cover for at least the artwork price, and records the actual carrier or delivery method, cover confirmation and tracking before dispatch.
 
 ## Removed ambiguity
 

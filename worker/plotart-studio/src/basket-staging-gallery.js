@@ -80,7 +80,7 @@ export async function route(env, url, { page, esc, eur }, where = 'checkout') {
     return page(env, w.title, `${STYLE}<p class="eyebrow"><a href="${esc(P.list)}">Gallery</a> / ${esc(w.artist)}</p><div class="aw"><div class="im"><img src="${esc(P.img(w.id))}" alt="Synthetic abstract image for “${esc(w.title)}”"></div>
 <div><p>${esc(w.artist)}${w.founding ? '<span class="badge">Founding Artist</span>' : ''}</p><h1>${esc(w.title)}</h1><p class="price">${it.ok ? eur(it.total_cents) : w.availability === 'sold' ? 'Sold' : w.price_eur ? eur(w.price_eur * 100) : 'Price on request'}</p>
 <dl class="d"><dt>Medium</dt><dd>${esc(w.medium || '')}</dd>${size ? `<dt>Size</dt><dd>${esc(size)}</dd>` : ''}${w.year ? `<dt>Year</dt><dd>${esc(w.year)}</dd>` : ''}
-${it.ok ? `<dt>Delivery</dt><dd>Included · ${esc(it.delivery.window)} with ${esc(it.delivery.transporter)}; ${esc(it.delivery.tracking)}. Insured: ${esc(it.delivery.cover)}.</dd><dt>Returns</dt><dd>${esc(it.delivery.returns)}</dd><dt>Seller</dt><dd>${esc(it.seller)} (the artist)</dd>` : ''}</dl>
+${it.ok ? `<dt>Delivery</dt><dd>Included · ${esc(it.delivery.window)} · ${esc(it.delivery.method)}. Transit cover: ${esc(it.delivery.cover)}.</dd><dt>Returns</dt><dd>${esc(it.delivery.returns)}</dd><dt>Seller</dt><dd>${esc(it.seller)} (the artist)</dd>` : ''}</dl>
 ${w.description ? `<p>${esc(w.description)}</p>` : ''}${cta}</div></div>`);
   }
   return null;

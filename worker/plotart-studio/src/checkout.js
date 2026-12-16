@@ -923,7 +923,8 @@ export function buyerDelivery(d) {
     exclusions: d.exclusions, cover_period: d.cover_period, claims_contact: d.claims_contact, delivery_window: d.delivery_window, tracking: d.tracking,
     signed_receipt: d.signed_receipt, condition_photos: d.condition_photos,
     return_method: d.return_method, return_address: d.return_address, return_cost_cents: d.return_cost_cents, return_cost_basis: d.return_cost_basis, return_arranged_by: d.return_arranged_by,
-    destination_country: d.destination_country ?? null, dispatch_days: d.dispatch_days ?? null, delivery_days: d.delivery_days ?? null, offshore_islands: d.offshore_islands ?? null };
+    destination_country: d.destination_country ?? null, dispatch_days: d.dispatch_days ?? null, delivery_days: d.delivery_days ?? null, offshore_islands: d.offshore_islands ?? null,
+    delivery_method: d.delivery_method ?? null, cover_commitment: d.cover_commitment === true };
 }
 async function quoteSnapshot(env, o) {
   const r = await one(env, 'SELECT snapshot, sha256 FROM quote_snapshots WHERE order_id = ? AND quote_version = ?', o.id, o.quote_version);
@@ -2079,8 +2080,12 @@ export function confirmationText(q, o, terms, origin) {
     ...(s.vat_number ? [`VAT number: ${s.vat_number}`] : []), trader ? `Seller's declaration: ${BUYER_TRADER_SENTENCE}` : 'Seller’s declaration: the seller has not declared that they sell as a trader.',
     `PlotArt (PlotNua, operated by Colin Macaulay, CRO business name no. 794392, hello@plotnua.ie) introduced you to the seller and provided the checkout. PlotArt is not the seller.`, '');
   L.push('THE ARTWORK', `${a.title || 'Original artwork'}${a.medium ? `, ${a.medium}` : ''}${a.h_cm ? `, ${a.h_cm} × ${a.w_cm}${a.d_cm ? ' × ' + a.d_cm : ''} cm` : ''}${a.year ? `, ${a.year}` : ''}. One original.`, '');
-  L.push('WHAT YOU PAID', `Artwork: ${money(q.amounts.artwork_cents)}`, `Packing, transport and transit insurance: ${money(q.amounts.delivery_cents)}`, `Total paid by card through Stripe to the seller's own Stripe account: ${money(q.amounts.total_cents)}`, '');
-  L.push('DELIVERY', `From ${d.collection_county} to ${d.destination}; delivery window: ${d.delivery_window}`, `Packed by ${PARTY_TXT[d.packer]}; transport contracted by ${PARTY_TXT[d.transport_contracting_party]}${d.transporter_name ? ` (${d.transporter_name})` : ''}; installation: ${PARTY_TXT[d.installation]}; import costs: ${PARTY_TXT[d.import_costs]}`,
+  if (q.basket) L.push('WHAT YOU PAID', `Delivered price, including packing, transport and transit cover: ${money(q.amounts.total_cents)}`, `Total paid by card through Stripe to the seller's own Stripe account: ${money(q.amounts.total_cents)}`, '');
+  else L.push('WHAT YOU PAID', `Artwork: ${money(q.amounts.artwork_cents)}`, `Packing, transport and transit insurance: ${money(q.amounts.delivery_cents)}`, `Total paid by card through Stripe to the seller's own Stripe account: ${money(q.amounts.total_cents)}`, '');
+  if (q.basket && d.cover_commitment) L.push('DELIVERY', `From ${d.collection_county} to ${d.destination}; ${d.delivery_window}`,
+    `Method: ${d.delivery_method || 'specialist art courier or insured carrier selected after purchase'}.`,
+    `The seller will arrange transit cover for at least the full artwork price before dispatch. The actual carrier, cover confirmation and tracking are recorded on the order and sent as delivery updates once booked.`, '');
+  else L.push('DELIVERY', `From ${d.collection_county} to ${d.destination}; delivery window: ${d.delivery_window}`, `Packed by ${PARTY_TXT[d.packer]}; transport contracted by ${PARTY_TXT[d.transport_contracting_party]}${d.transporter_name ? ` (${d.transporter_name})` : ''}; installation: ${PARTY_TXT[d.installation]}; import costs: ${PARTY_TXT[d.import_costs]}`,
     `Transit insurance: ${d.cover_provider}, held by ${PARTY_TXT[d.insured_party]}, up to ${money(d.covered_value_cents)}; period: ${d.cover_period}; claims: ${d.claims_contact} (ref. ${d.cover_confirmation_ref})`,
     `Tracking: ${d.tracking}. ${d.signed_receipt ? 'Signed receipt on delivery.' : ''}${d.condition_photos ? ' Condition photographs before dispatch and on arrival.' : ''}`, '');
   L.push('RETURNS', `Method: ${d.return_method}`, `Return address: ${d.return_address}`, `Arranged by: ${PARTY_TXT[d.return_arranged_by]}`,

@@ -139,7 +139,7 @@ export async function artistView(env, artist) {
     membership: await artistMembership(env, artist.id), pilot: await C.membership(env, artist.id), commission_free_policy: commissionFreePolicy(env),
     processing_statement: doc ? PROCESSING_CONSENT_STATEMENT(doc.doc_id) : null, disclosure_statement: SELLER_DISCLOSURE_STATEMENT,
     seller_info: await C.sellerProfile(env, artist.id).then(async p => p ? { shown: sellerInfo(p), subject_sha256: await sellerHash(p) } : null),
-    founding: !!artist.founding, delivery_fields: R.DELIVERY_FIELDS, parties: R.PARTIES,
+    founding: !!artist.founding, delivery_fields: R.BASKET_DELIVERY_FIELDS, parties: R.PARTIES,
     works: await Promise.all(works.map(async ({ delivery, ...w }) => ({ ...w, offer: w.approved_at && !w.withdrawn_at
       ? { delivery_cents: w.delivery_cents, version: w.version, approved_at: w.approved_at, delivery: J(delivery), review: artistReviewView(await offerReview(env, { artwork_id: w.id, version: w.version, delivery_cents: w.delivery_cents, delivery })) } : null }))) };
 }
@@ -171,11 +171,15 @@ export async function setDeliveryOffer(env, artist, artworkId, b) {
   const cents = b.delivery_cents;
   if (!Number.isInteger(cents) || cents < 0 || cents > R.MAX_DELIVERY_CENTS) throw new Bad(`Give the delivery charge in whole euro cents (0 to ${R.MAX_DELIVERY_CENTS})`, 400);
   const islands = !!(b.delivery && b.delivery.offshore_islands === true);
-  const d = R.cleanDelivery({ ...b.delivery, offshore_islands: islands, destination_country: 'IE', destination: islands
+  const d = R.cleanBasketDelivery({ ...b.delivery, offshore_islands: islands });
+  d.destination_country = 'IE';
+  d.destination = islands
     ? 'Anywhere in the Republic of Ireland, including offshore islands (the buyer’s address is given at checkout)'
-    : 'Anywhere on the mainland of the Republic of Ireland; offshore islands by enquiry (the buyer’s address is given at checkout)' });
+    : 'Anywhere on the mainland of the Republic of Ireland; offshore islands by enquiry (the buyer’s address is given at checkout)';
+  d.delivery_window = `Dispatch within ${d.dispatch_days} days; delivery within ${d.delivery_days} days after payment`;
+  d.cover_commitment = true;
   R.checkDeadlines(d);
-  if (w.price_eur) R.checkCover(d, w.price_eur * 100);
+  if (w.price_eur) R.checkBasketCover(d, w.price_eur * 100);
   const ret = R.returnProblems(d);
   if (ret.length) throw new Bad(`Give the return arrangements: ${ret.join('; ')}`, 400);
   const t = now(), cur = await one(env, 'SELECT version FROM artwork_delivery_offers WHERE artwork_id = ?', w.id);
@@ -200,7 +204,7 @@ export async function withdrawDeliveryOffer(env, artist, artworkId) {
    so an earlier approval stops counting until the founder reviews again. Reviews are append-only (migration 0022); without
    that migration nothing is approved and every artwork stays enquiry-only. */
 export const DELIVERY_SCOPE = 'The displayed price includes insured delivery to addresses in the Republic of Ireland. Offshore islands are included only where the artwork’s offer says so. For delivery anywhere else, please enquire about the artwork.';
-export const REVIEW_STATEMENT = 'I have reviewed this exact delivery-included offer. The internal delivery allowance, transit insurance, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork. The buyer will see one delivered price and no later delivery charge, and it may be bought online on these terms.';
+export const REVIEW_STATEMENT = 'I have reviewed this exact delivery-included offer. The internal delivery allowance, promise of full-value transit cover, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork. The buyer will see one delivered price and no later delivery charge. The actual carrier, insurance confirmation and tracking will be recorded after purchase and before dispatch.';
 const canon = v => Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',')}}` : JSON.stringify(v ?? null);
 export async function offerSha(o) {
   const d = typeof o.delivery === 'string' ? JSON.parse(o.delivery) : o.delivery;
@@ -235,7 +239,7 @@ export async function adminOffers(env) {
   const offers = [];
   for (const o of rows) {
     const d = J(o.delivery) || {}, rv = await offerReview(env, o), problems = [];
-    try { R.checkCover(d, (o.price_eur || 0) * 100); } catch (e) { problems.push(e.message); }
+    try { R.checkBasketCover(d, (o.price_eur || 0) * 100); } catch (e) { problems.push(e.message); }
     problems.push(...R.returnProblems(d).map(x => 'missing: ' + x));
     if (R.deliveryDeadlines(d).basis !== 'agreed') problems.push('no dispatch and delivery deadlines (the artist must save the offer again)');
     if (!o.price_eur) problems.push('the artwork has no price');
@@ -262,7 +266,7 @@ export async function reviewOffer(env, founder, artworkId, b) {
     if (b.confirm !== true || b.statement !== REVIEW_STATEMENT) throw new Bad('Tick the box to confirm your review', 400);
     const d = J(o.delivery) || {};
     if (!o.price_eur) throw new Bad('The artwork has no price: it cannot be bought online', 409);
-    R.checkCover(d, o.price_eur * 100);
+    R.checkBasketCover(d, o.price_eur * 100);
     const ret = R.returnProblems(d); if (ret.length) throw new Bad(`Return arrangements missing: ${ret.join('; ')}`, 409);
     if (R.deliveryDeadlines(d).basis !== 'agreed') throw new Bad('This offer has no dispatch and delivery deadlines: return it to the artist', 409);
   }
@@ -306,7 +310,7 @@ async function lineFor(env, artworkId, at) {
   if (!offer) return no('enquire', 'no delivery offer');
   if (!Number.isInteger(offer.delivery_cents) || offer.delivery_cents < 0 || offer.delivery_cents >= artworkCents) return no('enquire', 'included delivery allowance must be less than the displayed price');
   const delivery = J(offer.delivery);
-  try { R.checkCover(delivery, artworkCents); } catch { return no('enquire', 'delivery cover below the price'); }
+  try { R.checkBasketCover(delivery, artworkCents); } catch { return no('enquire', 'full-value transit cover not promised'); }
   if (R.returnProblems(delivery).length) return no('enquire', 'return arrangements missing');
   if (R.deliveryDeadlines(delivery).basis !== 'agreed') return no('enquire', 'delivery offer has no dispatch and delivery deadlines');
   const review = await offerReview(env, offer);
@@ -323,7 +327,10 @@ async function lineFor(env, artworkId, at) {
   return { ok: true, artist, work: w, pw, prof, mem, bm, offer, delivery, review, entitlement: e, money };
 }
 const artworkUrl = (env, artist, w) => env.STAGING_GALLERY === 'true' && ['staging', 'test', 'local'].includes(env.ENVIRONMENT) ? `${env.STAGING_GALLERY_URL || '/gallery'}/${w.id}` : `${String(env.PUBLIC_GALLERY_URL || `${env.GALLERY_ORIGIN || 'https://plotnua.ie'}/plotart`).replace(/\/$/, '')}/artists/${artist.slug}/${w.slug}.html`;
-const deliverySummary = d => ({ islands: d.offshore_islands === true, dispatch_days: d.dispatch_days, delivery_days: d.delivery_days, window: d.delivery_window, transporter: d.transporter_name, tracking: d.tracking, cover: `${d.cover_provider}, up to €${(d.covered_value_cents / 100).toFixed(2)}`,
+const deliverySummary = d => ({ islands: d.offshore_islands === true, dispatch_days: d.dispatch_days, delivery_days: d.delivery_days,
+  window: d.delivery_window || `Dispatch within ${d.dispatch_days} days; delivery within ${d.delivery_days} days after payment`,
+  method: d.delivery_method || d.transporter_name || 'Insured carrier selected after purchase',
+  cover: d.cover_commitment === true ? 'Full artwork value; arranged before dispatch' : `${d.cover_provider}, up to €${(d.covered_value_cents / 100).toFixed(2)}`,
   from: d.collection_county, returns: d.return_cost_basis === 'fixed' ? `Return cost if you change your mind: €${(d.return_cost_cents / 100).toFixed(2)}` : `Return cost if you change your mind: up to about €${(d.return_cost_cents / 100).toFixed(2)}` });
 
 /* What the basket page shows for each artwork: live availability, the seller, price and delivery (nothing internal). */

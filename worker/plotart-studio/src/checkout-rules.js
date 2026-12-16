@@ -160,6 +160,22 @@ export const DELIVERY_FIELDS = {
   //   offshore_islands     the offer also covers offshore islands (no road connection to the mainland); default no
   destination_country: 's?', dispatch_days: 'n?', delivery_days: 'n?', offshore_islands: 'b?',
 };
+
+/* A standing basket offer is made before there is a buyer, address, carrier booking or insurance certificate. Keep its
+   fields to facts and promises the artist can honestly give at that point. Actual carrier, policy/certificate reference,
+   tracking and dispatch evidence belong to the paid order's fulfilment record, not here. */
+export const BASKET_DELIVERY_FIELDS = {
+  collection_county: 's',
+  delivery_method: 's',
+  dispatch_days: 'n',
+  delivery_days: 'n',
+  offshore_islands: 'b',
+  return_method: 's',
+  return_address: 's',
+  return_cost_cents: 'n',
+  return_cost_basis: ['fixed', 'estimated_maximum'],
+  return_arranged_by: 'p',
+};
 /* Delivery safety rules (22 Nov 2026). */
 export const QUOTE_DESTINATIONS = ['IE'];          // the only destination a single-artwork quote can be paid for (founder policy pending for others)
 export const MAX_DISPATCH_DAYS = 60, MAX_DELIVERY_DAYS = 90;
@@ -214,6 +230,32 @@ export function cleanDelivery(o) {
   const extra = Object.keys(o).filter(k => !(k in DELIVERY_FIELDS));
   if (extra.length) throw new RuleError('Delivery: unknown field ' + extra[0]);
   return out;
+}
+
+export function cleanBasketDelivery(o) {
+  if (!o || typeof o !== 'object') throw new RuleError('Delivery details are required');
+  const out = {};
+  for (const [k, t] of Object.entries(BASKET_DELIVERY_FIELDS)) {
+    let v = o[k], ty = t;
+    if (v === undefined || v === null || v === '') throw new RuleError(`Delivery: ${k.replace(/_/g, ' ')} is required`);
+    if (Array.isArray(ty)) { if (!ty.includes(v)) throw new RuleError(`Delivery: choose a valid ${k.replace(/_/g, ' ')}`); }
+    else if (ty === 's') { v = String(v).trim(); if (!v || v.length > 400) throw new RuleError(`Delivery: ${k.replace(/_/g, ' ')} must be 1–400 characters`); }
+    else if (ty === 'n') { if (typeof v !== 'number' || !isFinite(v) || v < 0) throw new RuleError(`Delivery: ${k.replace(/_/g, ' ')} must be a number`); }
+    else if (ty === 'b') { if (v !== true && v !== false) throw new RuleError(`Delivery: ${k.replace(/_/g, ' ')} must be yes or no`); }
+    else if (ty === 'p') { if (!PARTIES.includes(v)) throw new RuleError(`Delivery: ${k.replace(/_/g, ' ')} must name a party`); }
+    out[k] = v;
+  }
+  const extra = Object.keys(o).filter(k => !(k in BASKET_DELIVERY_FIELDS));
+  if (extra.length) throw new RuleError('Delivery: unknown field ' + extra[0]);
+  return out;
+}
+
+/* New offers record a promise to arrange full-value transit cover after the buyer's address is known. Legacy offers that
+   already contain a valid shipment certificate remain readable until the artist next edits them. */
+export function checkBasketCover(delivery, artworkCents) {
+  if (!REQUIRE_TRANSIT_INSURANCE) return;
+  if (delivery && delivery.cover_commitment === true) return;
+  checkCover(delivery, artworkCents);
 }
 /* Initial pilot (founder decision 16 Nov 2026): a real shipment needs CONFIRMED transit insurance for this shipment, covering
    at least the artwork price, from collection to signed delivery. Carrier's limited liability or no cover is refused. Test
