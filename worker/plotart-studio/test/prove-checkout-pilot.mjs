@@ -1537,7 +1537,18 @@ console.log('— founder forms in a real browser (no dialogs)');
     // artist: ask for changes, then leave the pilot
     const oa2 = await makeOrder('agal', workC.id, 'PA-E-261101-AAAAAA', 31000, 0, 'changes@example.test'); await call('POST', `/api/admin/checkout/orders/${oa2.id}/send`, FOUNDER, {});
     const ap = await br.newPage({ viewport: { width: 1200, height: 1000 }, locale: 'en-IE', timezoneId: 'Europe/Dublin' }); ap.on('dialog', d => { dialogs.push(d.type() + ': ' + d.message()); d.dismiss().catch(() => {}); });
-    await ap.setExtraHTTPHeaders({ 'Cf-Access-Jwt-Assertion': token(GAL) }); await ap.goto(S.url + '/checkout-pilot', { waitUntil: 'load' });
+    await ap.setExtraHTTPHeaders({ 'Cf-Access-Jwt-Assertion': token(GAL) });
+    const refreshBefore = M.calls.filter(c => c.method === 'GET' && c.path === `/v1/accounts/${ACCT}`).length;
+    await ap.goto(S.url + '/checkout-pilot?onboarding=return', { waitUntil: 'load' });
+    const returned = ap.locator('[data-onboarding-status]'); await returned.waitFor({ timeout: 20000 });
+    check('UI24a returning from Stripe automatically refreshes the account, removes the one-time return query and shows a persistent ready message',
+      /Stripe is connected/.test(await returned.innerText()) && new URL(ap.url()).search === ''
+      && M.calls.filter(c => c.method === 'GET' && c.path === `/v1/accounts/${ACCT}`).length === refreshBefore + 1, { url: ap.url(), text: await returned.innerText() });
+    await ap.route('https://accounts.stripe.test/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Stripe setup</title><p data-fresh-link>Fresh secure Stripe link</p>' }));
+    await ap.goto(S.url + '/checkout-pilot?onboarding=refresh', { waitUntil: 'load' }); await ap.waitForURL(/accounts\.stripe\.test/, { timeout: 20000 });
+    check('UI24b Stripe’s expired-link return automatically creates and opens a fresh hosted onboarding link',
+      /accounts\.stripe\.test/.test(ap.url()) && await ap.locator('[data-fresh-link]').count() === 1, ap.url());
+    await ap.goto(S.url + '/checkout-pilot', { waitUntil: 'load' });
     const acard = ap.locator(`#order-${oa2.id}`); await acard.waitFor({ timeout: 20000 }); await acard.locator('summary', { hasText: 'Ask for changes instead…' }).click();
     const fd = acard.locator('form[data-f="decline"]'); await fd.getByLabel(/What should change/).fill('Please correct the packed size (SIMULATED)'); await fd.getByRole('button', { name: 'Ask for changes' }).click(); await settle();
     check('UI25 the artist asks for changes with an on-page form: the quote goes back to a draft with the note recorded, as before',

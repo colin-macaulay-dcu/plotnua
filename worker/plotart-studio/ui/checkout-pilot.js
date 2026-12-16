@@ -6,11 +6,18 @@
   const app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const eur = c => c == null ? '—' : '€' + (c / 100).toFixed(2);
-  const api = async (method, path, body) => {
-    const r = await fetch(path, { method, headers: { 'X-Studio': '1', 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-    const j = await r.json().catch(() => ({ ok: false, error: 'Unreadable response' }));
-    if (!j.ok) throw new Error(j.error || 'Refused');
-    return j;
+  const api = async (method, path, body, timeoutMs = 0) => {
+    const ctl = timeoutMs ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+    try {
+      const r = await fetch(path, { method, headers: { 'X-Studio': '1', 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl && ctl.signal });
+      const j = await r.json().catch(() => ({ ok: false, error: 'Unreadable response' }));
+      if (!j.ok) throw new Error(j.error || 'Refused');
+      return j;
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error('PlotArt could not reach Stripe within 20 seconds. Check your connection and try again.');
+      throw e;
+    } finally { if (timer) clearTimeout(timer); }
   };
   const say = m => { const s = document.getElementById('saved'); s.textContent = m; s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 4000); };
   /* Errors are written into the page (role="alert"): next to the form that was submitted, else at the top. Browser dialogs
@@ -38,6 +45,7 @@
     if (!/^\d{1,7}(\.\d{1,2})?$/.test(t)) throw new Error(`Enter the ${what} in euro, for example 12.50`);
     const [w, c = ''] = t.split('.'); return Number(w) * 100 + Number((c + '00').slice(0, 2)); };
   let ISSUED = null;   // the one-time buyer link, kept on screen until the page is left or reloaded
+  let ONBOARDING_NOTICE = null;
   const todayIE = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date());
   const plusDaysIE = n => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin' }).format(new Date(Date.now() + n * 86400_000));
   const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
@@ -406,6 +414,7 @@
     } else {
       // the artist's Online sales page (22 Nov 2026): what it is, then their steps and which artworks can be bought online
       h = `<p class="st-muted">Optional</p><h1 class="st-h1">Online sales</h1><p id="page-error" class="st-err" role="alert" tabindex="-1" hidden></p>
+        ${ONBOARDING_NOTICE ? `<p class="st-os-msg${ONBOARDING_NOTICE.kind === 'warn' ? ' st-warn' : ''}" data-onboarding-status role="status" tabindex="-1">${esc(ONBOARDING_NOTICE.text)}</p>` : ''}
         <p class="st-muted st-os-lead">Buyers can buy your available artworks online with one secure card payment, alone or with other artists’ works. You remain the seller and are paid into your own Stripe account. Your gallery, enquiries and direct sales work exactly as now whether or not you set this up.${sw.enabled ? (sw.live ? '' : ' <strong>Test mode: no real payment can be taken.</strong>') : ' <strong>Online sales are not open at the moment.</strong>'}</p>`;
       let rd = null; try { rd = await api('GET', base + '/basket/readiness'); } catch { rd = null; }
       RD = rd && rd.installed ? rd : null;
@@ -595,11 +604,35 @@
       if (a === 'withdraw-basket-processing') { await api('POST', base + '/basket/processing-consent/withdraw', {}); say('Consent withdrawn'); load(); return; }
       if (a === 'withdraw-disclosure') { await api('POST', base + '/basket/seller-disclosure/withdraw', {}); say('Withdrawn'); load(); return; }
       if (a === 'withdraw-processing') { await api('POST', base + '/processing-consent/withdraw', {}); load(); return; }
-      if (a === 'onboard') { const r = await api('POST', base + '/onboarding', {}); location.href = r.url; return; }
+      if (a === 'onboard') { const p = document.getElementById('pay-stripe'), prior = p && p.textContent; if (p) p.textContent = 'Opening secure Stripe setup…';
+        try { const r = await api('POST', base + '/onboarding', {}, 20000); if (!r.url) throw new Error('Stripe did not provide a secure setup link. Please try again.'); location.assign(r.url); }
+        catch (err) { if (p) p.textContent = prior; throw err; } return; }
       if (a === 'refresh') { await api('POST', `${base}/account/refresh`, {}); load(); } });
     on('button[data-refresh]', 'click', async e => { await api('POST', `${base}/accounts/${e.target.dataset.refresh}/refresh`, {}); load(); });
   }
+  async function resumeStripeOnboarding() {
+    if (founder) return false;
+    const state = new URLSearchParams(location.search).get('onboarding');
+    if (state !== 'return' && state !== 'refresh') return false;
+    app.innerHTML = `<p class="st-muted" data-onboarding-loading role="status">${state === 'refresh' ? 'Your secure Stripe link expired. Opening a fresh one…' : 'Checking your Stripe connection…'}</p>`;
+    try {
+      if (state === 'refresh') {
+        const r = await api('POST', base + '/onboarding', {}, 20000);
+        if (!r.url) throw new Error('Stripe did not provide a fresh secure setup link.');
+        location.replace(r.url);
+        return true;
+      }
+      const r = await api('POST', `${base}/account/refresh`, {}, 20000), m = r.membership || {};
+      ONBOARDING_NOTICE = m.ready
+        ? { kind: 'ok', text: 'Stripe is connected. Your account is ready to receive online payments.' }
+        : { kind: 'warn', text: 'Stripe setup has not finished yet. Choose “Continue Stripe onboarding” below to complete the remaining details. You do not need to create another Stripe account.' };
+    } catch (e) {
+      ONBOARDING_NOTICE = { kind: 'warn', text: `Stripe sent you back, but PlotArt could not confirm the connection: ${e.message} Use “Refresh status” below, or continue Stripe onboarding.` };
+    }
+    history.replaceState(null, '', location.pathname + location.hash);
+    return false;
+  }
   if (location.pathname === '/admin/baskets') { loadReadiness(); return; }
   document.querySelector('.st-tabs a[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });   // Online sales tab in view on phones
-  load().catch(e => { app.innerHTML = `<p>${esc(e.message)}</p>`; });
+  resumeStripeOnboarding().then(redirected => { if (!redirected) return load(); }).catch(e => { app.innerHTML = `<p>${esc(e.message)}</p>`; });
 })();
