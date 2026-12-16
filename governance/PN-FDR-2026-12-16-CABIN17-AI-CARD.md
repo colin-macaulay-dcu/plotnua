@@ -52,3 +52,7 @@ These are the register rules: "Never recreate a supplier photograph"; "Never imp
 ## Withdrawal
 
 Remove the card block that references `PN_AI_CARD_PRODUCT` in `your-plot.html`, remove the record, and the validator's P9 and P1 will require the asset to go too. If Concept Modular objects, or grants its own imagery, the image comes down. In the second case the supplier's image replaces it through the normal grant route.
+
+## Withdrawn
+
+The image, its record and the card code were removed (branch `takedown/cabin17-ai-card`) after it was found to recreate Concept Modular's own photograph. The validator's pinned exception now matches no record and admits nothing.
