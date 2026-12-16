@@ -32,7 +32,7 @@ function slice(startNeedle, endNeedle, label) {
 const rights = slice('  function pnAuthorisedImage(product){',
                      '  function normalizePoolProduct(raw){', 'rights block');
 const gate   = slice('  function pnResultPublishable(product){',
-                     '  function rankGardenRoomCandidates(decisionProfile){', 'gate');
+                     '  function rankGardenRoomCandidates(decisionProfile, pnOpts){', 'gate');
 /* Everything scoreCandidate needs, in one contiguous region. */
 const engine = slice('  const AS_BUDGET_BANDS = {',
                      '  function rankCandidates(decisionProfile){', 'engine block');
@@ -261,8 +261,42 @@ console.log('-'.repeat(78));
   const has = (n) => src.split(n).length - 1;
   check('the publishable pool is derived from the gate, exactly once',
         has('const publishableCandidates = allCandidates.filter(pnResultPublishable);') === 1);
-  check('the scored pool is the PUBLISHABLE pool, exactly once',
-        has('const pool = publishableCandidates.slice();') === 1);
+  /* 10 DEC 2026 — ONE OPT-IN. 16 DEC 2026 — the shortlist that holds it is
+     now the DEFAULT garden-room result (review branch; founder approval
+     required before release). The founder's rule: rank the full eligible
+     catalogue independently of image availability, and show compact text
+     cards where PlotNua holds no cleared image. The frozen Results ("Full
+     Atlas assessment") and every caller that passes no options still score
+     the PUBLISHABLE pool -- the behavioural tests above call it exactly that
+     way -- and the opt-in may appear once in the page, inside the shortlist
+     block, nowhere else. */
+  check('the scored pool is the PUBLISHABLE pool unless the shortlist opts in, exactly once',
+        has('const pool = (pnOpts && pnOpts.includeUncleared === true ? allCandidates : publishableCandidates).slice();') === 1);
+  check('the opt-in is used exactly once in the page',
+        has('includeUncleared: true') === 1);
+  {
+    const at = src.indexOf('includeUncleared: true');
+    const block = src.indexOf('const PN_SHORTLIST_PREVIEW = ');
+    check('that one use sits inside the shortlist block',
+          block > 0 && at > block && at < src.indexOf('LOCAL DEVELOPMENT REVIEW MODE — START (RESULTS R1.2)', block));
+  }
+  /* The shortlist may only DRAW an image through the governed reader, so a
+     product without cleared imagery is a text card, never an ungoverned photo. */
+  check('shortlist cards draw images only through the governed rights check',
+        has('const set = pnAuthorisedImages(p).filter(pnImageRightsOk);') === 1);
+  /* Budget sections: a lead card is budgetFit() === 2 and nothing weaker;
+     a lower-cost card is the same test below the band; above-band never. */
+  check('the in-band section is budgetFit() === 2 only',
+        has('const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))') === 1);
+  /* 16 Dec 2026 — the assessment may open on the shortlist's lead even when
+     it has no cleared image; only that one named product, only while set. */
+  check('the assessment lead override is set only around the Full Atlas assessment render',
+        has('pnAssessmentLeadId = leadEntry && leadEntry.product ? leadEntry.product.id : null;') === 1 &&
+        has('finally { pnAssessmentLeadId = null; }') === 1 && has('pnAssessmentLeadId = ') === 3);
+  check('the override is ignored by the shortlist ranking (includeUncleared)',
+        has("if (pnAssessmentLeadId && !(pnOpts && pnOpts.includeUncleared === true)) {") === 1);
+  check('the lower-cost section is budgetFit() === 2 below the band only',
+        has('list.filter(e => budgetFit(e.product, below) === 2 && reachable(e))') === 1);
   check('the old ungated pool line is GONE',
         has('const pool = allCandidates.slice();') === 0);
   check('scoring still reads that pool',
@@ -354,8 +388,24 @@ console.log('='.repeat(78));
         ordered.every(e => L.pnResultPublishable(e.product)));
 }
 
+/* 10 DEC 2026 — THE WILDCARD IS A RESULTS SURFACE TOO.
+   selectPlotTwist() puts one product on the Results page as the Wildcard.
+   It read getEligibleAtlasPool() directly, so on an open budget it featured
+   a product with no governed imagery (Waltons' Thoresby). Nothing above
+   could see that: this proof exercised the ranked set only. The selector's
+   own source must now narrow its candidates with pnResultPublishable. */
+console.log('\n' + '='.repeat(78) + '\n  WILDCARD SELECTOR\n' + '='.repeat(78));
+{
+  const body = slice('  function selectPlotTwist(primaryResult, shownIds){',
+                     '\n  }\n', 'selectPlotTwist');
+  check('the Wildcard draws its candidates from the publishable pool',
+        /const pool = eligible\.filter\(pnResultPublishable\)/.test(body));
+  check('the Wildcard does not rank the raw eligible pool',
+        !/pool = getEligibleAtlasPool\(\)/.test(body));
+}
+
 try { unlinkSync(tmp); } catch (e) { /* best effort */ }
 console.log('\n' + '='.repeat(78));
-console.log(ok ? 'PROOF COMPLETE — only publishable products reach Results, and Atlas still ranks them'
+console.log(ok ? 'PROOF COMPLETE — only publishable products reach the frozen Results (except the shortlist lead, on request), and Atlas still ranks them'
               : 'PROOF INCOMPLETE — see FAIL above');
 process.exit(ok ? 0 : 1);
