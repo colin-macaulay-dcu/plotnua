@@ -40421,16 +40421,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       "src": "assets/img/27fdf68204777779.png",
       "alt": "AI-generated illustration. Curved shingle-clad office with arched glazing",
       "caption": "AI illustration of this model. Supplier-approved imagery pending."
-    },
-    "rect9ZuAtfSmjfNuE": {
-      "src": "assets/img/4c9f2e85070c3e71.png",
-      "alt": "AI-generated illustration of the RAMSAY 70 A ALU garden room",
-      "caption": "AI illustration of this model. Supplier-approved imagery pending."
-    },
-    "recQIhbMjC2B1EJvR": {
-      "src": "assets/img/b9588756e4628dee.png",
-      "alt": "AI-generated illustration of the Roberta garden room",
-      "caption": "AI illustration of this model. Supplier-approved imagery pending."
     }
   };
   function pnSlCard(entry, idx, showModernImages = false){
@@ -40574,7 +40564,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
     sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
-    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i, showModernImages)));
+    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i)));
     const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));

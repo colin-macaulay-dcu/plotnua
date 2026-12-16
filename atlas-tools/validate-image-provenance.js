@@ -432,22 +432,6 @@ const FOUNDER_MODERN_CARDS = [
     "reference_asset": "https://cdn.iglucraft.com/products/360/office-1/eben/natural/iglu_0000.png",
     "organisation": "Iglucraft",
     "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "4c9f2e85070c3e718c294c5049a22664db4a0bc540b8206a2c06e053922b0571",
-    "asset": "assets/img/4c9f2e85070c3e71.png",
-    "product_id": "rect9ZuAtfSmjfNuE",
-    "reference_asset": "https://gardenhouse24.co.nz/wp-content/uploads/2023/03/Ramsay-70-A-ALU-1-1-300x169.jpg",
-    "organisation": "Gardenhouse24 Ireland",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "b9588756e4628dee8cbc47c4c9db2aca835d8c11ee1271fcc4e232d8d1de8368",
-    "asset": "assets/img/b9588756e4628dee.png",
-    "product_id": "recQIhbMjC2B1EJvR",
-    "reference_asset": "https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-roberta-g0396-1024x683.jpg",
-    "organisation": "Hansa24 Group",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_MODERN_CARD_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
