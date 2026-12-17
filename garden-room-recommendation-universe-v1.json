@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 601,
- "eligibleCount": 589,
- "highConfidenceCount": 176,
+ "sourceGardenRoomCount": 603,
+ "eligibleCount": 591,
+ "highConfidenceCount": 178,
  "withCaveatCount": 413,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,22 +17,22 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 292,
+ "confirmedIrishAvailabilityCount": 294,
  "unknownIrishAvailabilityCount": 309,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 293,
+  "verified": 295,
   "present-unverified": 59,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 66,
+ "organisationCount": 67,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "9f77b9eb30b32cd11c792648c39e2e54ce88a94998cff59980ec8eb3e5b48287",
+ "governedDigest": "9d2553463de093f57846a710dce659372bead5b3d902fe1c5a453a1aedc8fdad",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -51149,6 +51149,272 @@
     "lastPriceCheck": "2026-11-06",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "DIY OR INSTALLED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recAn8tKcQ79cym3o",
+   "name": "Jeszara Insulated Garden Room 10ft x 8ft — Deluxe",
+   "organisation": "Jeszara Farm & Timber Products",
+   "productId": "recAn8tKcQ79cym3o",
+   "productCode": "PROD-001358",
+   "productName": "Jeszara Insulated Garden Room 10ft x 8ft — Deluxe",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recPWI3Y3kv07WOTq",
+     "name": "Jeszara Farm & Timber Products"
+    }
+   ],
+   "productUrl": "https://jeszaratimberproducts.ie/product/garden-room/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Jeszara Farm & Timber Products."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 9750,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN THE REPUBLIC OF IRELAND (mainland). Islands unconfirmed.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "insulation": {
+     "text": "INSULATED — Deluxe finish: 'Fully insulated walls, floor and ceiling'. No thickness or U-value published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED BY THE MAKER — BASE EXCLUDED. Price includes delivery and installation by the maker's own team; customer provides a solid, level base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    }
+   },
+   "price": 9750,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": "INSULATED — Deluxe finish: 'Fully insulated walls, floor and ceiling'. No thickness or U-value published.",
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "reci6IVJq8dtFlxDu"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-15",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reci6IVJq8dtFlxDu"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recF4NhyAPpE9QisD",
+   "name": "Jeszara Insulated Garden Room 8ft x 8ft — Deluxe",
+   "organisation": "Jeszara Farm & Timber Products",
+   "productId": "recF4NhyAPpE9QisD",
+   "productCode": "PROD-001357",
+   "productName": "Jeszara Insulated Garden Room 8ft x 8ft — Deluxe",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recPWI3Y3kv07WOTq",
+     "name": "Jeszara Farm & Timber Products"
+    }
+   ],
+   "productUrl": "https://jeszaratimberproducts.ie/product/garden-room/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Jeszara Farm & Timber Products."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 8800,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN THE REPUBLIC OF IRELAND (mainland). Islands unconfirmed.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "insulation": {
+     "text": "INSULATED — Deluxe finish: 'Fully insulated walls, floor and ceiling'. No thickness or U-value published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED BY THE MAKER — BASE EXCLUDED. Price includes delivery and installation by the maker's own team; customer provides a solid, level base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    }
+   },
+   "price": 8800,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": "INSULATED — Deluxe finish: 'Fully insulated walls, floor and ceiling'. No thickness or U-value published.",
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recU9pXfyW9S1yGlS"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-15",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recU9pXfyW9S1yGlS"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
    },
    "priceState": "eligible"
   },

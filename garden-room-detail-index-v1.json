@@ -55,9 +55,9 @@
     {
       "category": "suppliers",
       "file": "garden-room-detail-suppliers-v1.json",
-      "productCount": 64,
-      "recordCount": 788,
-      "rawBytes": 63888
+      "productCount": 65,
+      "recordCount": 789,
+      "rawBytes": 64122
     }
   ]
 }

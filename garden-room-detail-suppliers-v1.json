@@ -5,7 +5,7 @@
   "categories": [
     "suppliers"
   ],
-  "productCount": 64,
+  "productCount": 65,
   "products": {
     "rec0E8ongSL0hZnZR": {
       "name": "Lasita Maja",
@@ -1254,6 +1254,14 @@
       },
       "organisationType": "Modular Builder",
       "lastReviewed": "2026-08-28"
+    },
+    "recPWI3Y3kv07WOTq": {
+      "name": "Jeszara Farm & Timber Products",
+      "locality": {
+        "jurisdiction": "Republic of Ireland"
+      },
+      "organisationType": "Manufacturer",
+      "lastReviewed": "2026-12-17"
     }
   }
 }
