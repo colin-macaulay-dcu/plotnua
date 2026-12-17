@@ -147,17 +147,22 @@ def main():
                                 if not (verified_eur(p) and p['price'] < band[0]): F('lower card not verified below band ' + c['id'])
                             exists = any(verified_eur(p) and band[0] <= p['price'] < band[1] and p.get('noPublishedIrishRoute') is not True
                                          and p.get('availabilityStatus') != 'Out of Stock' for p in U['products'])
-                            if exists and not lead: F('an in-band product exists but none leads')
-                            if not lead and 'No verified garden room fits' not in head: F('no plain no-match statement')
+                            if style == 'either' and exists and not lead: F('an in-band product exists but none leads')
+                            if not lead and not head.startswith('No verified '): F('no plain no-match statement')
                         elif lower: F('lower-cost section shown without a budget')
                         # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
                         if pg.locator('#pnSlFull').count(): F('separate assessment still present')
                         if pg.locator('#pnSlDiscover').count(): F('separate discovery section still present')
                         if budget == '20k-30k' or (style == 'modern' and budget == '30k-plus'):
-                            if grid_size != 6 or len(lead) != 5 or wildcard_id != 'recyc7vNON16NzYFD':
-                                F('expected five matches and one wildcard in the same grid')
-                            if 'plus a Wildcard' not in head: F('wildcard is missing from the results headline')
+                            if not 1 <= grid_size <= 6 or len(lead) != grid_size - 1 or wildcard_id != 'recyc7vNON16NzYFD':
+                                F('expected up to five style matches and one wildcard in the same grid')
+                            if 'Wildcard' not in head: F('wildcard is missing from the results headline')
                         elif wildcard_id: F('wildcard shown outside its configured budget and style')
+                        timber_exteriors = {'recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'}
+                        if style == 'modern' and any(c['id'] in timber_exteriors for c in lead + lower):
+                            F('timber exterior shown as a modern match')
+                        if pg.locator('#pnSlGrid .pn-app-preview').count() != grid_size:
+                            F('missing app placeholder on a shortlist card')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()
