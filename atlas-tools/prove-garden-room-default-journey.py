@@ -143,11 +143,11 @@ def main():
                         # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
                         if pg.locator('#pnSlFull').count(): F('separate assessment still present')
                         if pg.locator('#pnSlDiscover').count(): F('separate discovery section still present')
-                        if style == 'modern' and budget == '30k-plus':
+                        if budget == '20k-30k' or (style == 'modern' and budget == '30k-plus'):
                             if grid_size != 6 or len(lead) != 5 or wildcard_id != 'recyc7vNON16NzYFD':
                                 F('expected five matches and one wildcard in the same grid')
                             if 'plus a Wildcard' not in head: F('wildcard is missing from the results headline')
-                        elif wildcard_id: F('wildcard shown outside the Modern €30,000+ search')
+                        elif wildcard_id: F('wildcard shown outside its configured budget and style')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()

@@ -40613,7 +40613,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       pnSlLine('is-yes', '✓', 'Local option · Based in your county · ' + local.county, ''));
   }
 
-  function pnSlWildcardCard(entry, index){
+  function pnSlWildcardCard(entry, index, band){
     const card = pnSlCard(entry, index);
     card.classList.add('is-wildcard');
     const label = document.createElement('p');
@@ -40621,7 +40621,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     label.textContent = 'Wildcard';
     const body = card.querySelector('.pn-sl-body');
     body.prepend(label);
-    body.insertBefore(pnSlLine('is-why', '', 'A mirrored glamping cabin for a different kind of outdoor retreat. Its published supply price is below your selected range.', ''),
+    const priceNote = entry.product.price < band.lo
+      ? 'Its published supply price is below your selected range.'
+      : 'Its published supply price falls within your range. Installation is separate.';
+    body.insertBefore(pnSlLine('is-why', '', 'A mirrored glamping cabin for a different kind of outdoor retreat. ' + priceNote, ''),
       body.querySelector('.pn-sl-actions'));
     return card;
   }
@@ -40640,15 +40643,20 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlLast = sel;
     const band = sel.band;
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
-    const wildcard = showModernImages && sel.picked.length === 6 && sel.lower.find(entry =>
+    const midBudget = band?.key === '20k-30k';
+    const wildcardPool = midBudget ? (rows.__ordered || []) : sel.lower;
+    const wildcard = (midBudget || showModernImages) && sel.picked.length === 6 && wildcardPool.find(entry =>
       entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'
-      && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product));
-    const matches = wildcard ? sel.picked.slice(0, -1) : sel.picked;
-    const lower = sel.lower.filter(entry => entry !== wildcard);
+      && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product)
+      && (!midBudget || budgetFit(entry.product, band) === 2));
+    const matches = wildcard
+      ? sel.picked.filter(entry => entry.product.organisation !== wildcard.product.organisation).slice(0, 5)
+      : sel.picked;
+    const lower = sel.lower.filter(entry => !wildcard || entry.product.organisation !== wildcard.product.organisation);
     const n = matches.length;
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
-    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
+    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n, band));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages)));
     pnSlMarkLocal(sel, rows);
@@ -40677,7 +40685,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
     if (wildcard) {
       headline = n + ' garden rooms within your ' + band.label + ' budget, plus a Wildcard.';
-      sub = 'The five garden rooms have verified prices in your range. The pink Wildcard is a lower-cost alternative.';
+      sub += wildcard.product.price < band.lo
+        ? ' The pink Wildcard is a lower-cost glamping alternative.'
+        : ' The pink Wildcard is a glamping alternative with a supply-only price in your range.';
       status += ' One Wildcard is also shown.';
     }
     pnSlText('pnSlHeadline', headline);

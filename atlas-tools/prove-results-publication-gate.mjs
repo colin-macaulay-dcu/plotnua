@@ -289,7 +289,7 @@ console.log('-'.repeat(78));
   check('the in-band section is budgetFit() === 2 only',
         has('const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))') === 1);
   check('the wildcard occupies a shortlist slot and replaces the separate discovery section',
-        has('sel.picked.slice(0, -1)') === 1 && has('grid.appendChild(pnSlWildcardCard(wildcard, n))') === 1
+        has('grid.appendChild(pnSlWildcardCard(wildcard, n, band))') === 1
         && has('id="pnSlDiscover"') === 0 && has('id="pnSlFull"') === 0);
   check('the shortlist wildcard applies Irish delivery, stock and publication checks',
         has("entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'") === 1
