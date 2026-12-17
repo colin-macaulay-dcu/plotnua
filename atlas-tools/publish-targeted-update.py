@@ -66,6 +66,7 @@ import copy
 import datetime as _dt
 import difflib
 import hashlib
+import html
 import importlib.util
 import json
 import os
@@ -367,14 +368,14 @@ def outside_text_change(rest_a, rest_b, targets, org_names):
                     # product link may move to ANOTHER TARGET product of the same organisation when
                     # its first product leaves the explorer; never to a non-target product.
                     and ma.group(1) in targets and mb.group(1) in targets
-                    and ma.group(2) == mb.group(2) and ma.group(2) in org_names
+                    and ma.group(2) == mb.group(2) and html.unescape(ma.group(2)) in org_names
                     for a, b in zip(oa[i1:i2], ob[j1:j2])):
                 continue
         if op != "insert":
             return "%s of %d line(s) near line %d" % (op, max(i2 - i1, j2 - j1), i1 + 1)
         for line in ob[j1:j2]:
             m = AZ_TARGET_LINE.match(line)
-            if not m or m.group(1) not in targets or m.group(2) not in org_names:
+            if not m or m.group(1) not in targets or html.unescape(m.group(2)) not in org_names:
                 return "added line is not a target organisation's A-Z index entry: %r" % line[:120]
     return None
 
