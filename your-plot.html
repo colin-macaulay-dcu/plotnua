@@ -9998,6 +9998,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-3dnote{ font:400 13px/1.5 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); margin:12px 0 0; }
   .pn-sl-grid{ list-style:none; margin:0 auto; padding:0; max-width:1180px; display:grid; gap:20px;
     grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  .pn-app-preview { display:flex; align-items:center; gap:9px; margin:10px 0 0;
+    font:500 13px/1.35 var(--pj-sans,'Hanken Grotesk',sans-serif); }
+  .pn-app-preview img { width:24px; height:24px; object-fit:contain; flex:none; }
+  .reveal-card .pn-app-preview { justify-content:center; }
   .pn-sl-card{ background:var(--pj-card,#2C2E30); border:1px solid rgba(194,189,181,.16); border-radius:4px; overflow:hidden;
     display:flex; flex-direction:column; text-align:left; }
   .pn-sl-media{ position:relative; aspect-ratio:4/3; background:var(--pj-band,#27282A); overflow:hidden; }
@@ -10250,6 +10254,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       <button class="btn-primary small" id="continueBtn">Continue →</button>
       <button class="btn-muted-text" id="tryAnotherBtn1">Try another location</button>
     </div>
+    <p class="pn-app-preview"><img src="assets/brand/plotnua-mark-master.png" alt=""> <span>See a garden room on your plot · PlotNua app coming soon</span></p>
     <div class="explore-hint">Double-click (or double-tap) anywhere on the view to look closer.</div>
   </div>
 </section>
@@ -10368,6 +10373,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
            thing that reads it, and does not score it. -->
       <div class="match-question is-active" data-step="1">
         <h3 class="match-question-title">Which style feels more like you?</h3>
+        <p>Modern includes sharp-lined pods and modules. Traditional includes timber cabins and studios.</p>
         <div class="match-options">
           <button type="button" class="match-option" data-field="appearancePreference" data-value="modern" aria-pressed="false">Modern</button>
           <button type="button" class="match-option" data-field="appearancePreference" data-value="traditional" aria-pressed="false">Traditional</button>
@@ -10459,6 +10465,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       <h2 class="pn-sl-title">Two choices, then your shortlist.</h2>
       <div class="pn-sl-q" role="group" aria-labelledby="pnSlStyleH">
         <h3 class="pn-sl-qh" id="pnSlStyleH">Which style feels more like you?</h3>
+        <p>Modern includes sharp-lined pods and modules. Traditional includes timber cabins and studios.</p>
         <div class="pn-sl-chips">
           <button type="button" class="pn-sl-chip" data-field="appearancePreference" data-value="modern" aria-pressed="false">Modern</button>
           <button type="button" class="pn-sl-chip" data-field="appearancePreference" data-value="traditional" aria-pressed="false">Traditional</button>
@@ -40294,6 +40301,24 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
     return out;
   }
+  function pnSlExteriorStyle(entry){
+    const p = entry.product;
+    const construction = p.features?.construction?.text || '';
+    const cladding = p.features?.externalCladding?.text || p.features?.cladding?.text || '';
+    const form = [p.name, p.productType, p.designLanguage].filter(Boolean).join(' ');
+    // These supplier exteriors were reviewed for the mid-budget shortlist.
+    const timberExteriors = ['recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'];
+    const exterior = cladding + ' ' + construction;
+    const timber = /thermowood|thermo wood|log cabin construction|(?:timber|wood(?:en)?|cedar|larch|spruce)[ -](?:external )?cladding|cladding.{0,18}(?:timber|wood|cedar|larch|spruce)/i.test(exterior);
+    const metal = /(?:alumini?um|steel|metal)(?: plate| panel)?[ -]cladding|(?:cladding|exterior).{0,18}(?:alumini?um|steel|metal)/i.test(exterior);
+    if (timberExteriors.includes(p.id) || /\blog cabin\b|\bclassic range\b/i.test(form) || timber && !metal) return 'traditional';
+    if (timber && metal) return null;
+    if ((metal && /\b(?:modular|prefab|pod|container|modern|contemporary|studio)\b/i.test(form))
+      || /\b(?:shipping container|container conversion|mirror(?:ed)? glass)\b/i.test(form)) return 'modern';
+    if (entry.appearanceClass?.appearance === 'traditional') return 'traditional';
+    return null;
+  }
+
   function pnSlSelect(rows){
     const all = (rows && rows.__ordered) || [];
     const ordered = all.filter(e => !pnSlOutOfStock(e.product));
@@ -40305,7 +40330,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const keyed = ordered.map((e, i) => { const ev = pnSlEvidence(e); e.pnSl = ev;
       return { e, k: [-(e.tuple ? e.tuple[1] : 0), -ev.score, i] }; });
     keyed.sort((a, b) => { for (let j = 0; j < 3; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; });
-    const list = keyed.map(x => x.e);
+    const style = decisionProfile?.appearancePreference;
+    const list = keyed.map(x => x.e).filter(entry =>
+      !style || style === 'either' || pnSlExteriorStyle(entry) === style);
     const reachable = e => e.pnSl.st !== 'no-published-irish-route';
     const base = { pool: ordered.length, outOfStock: outOfStock, band: band,
       makers: new Set(ordered.map(e => e.product.organisation)).size,
@@ -40385,14 +40412,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (!band || !pv || !pv.known) return '';
     const buys = ev.scope.kind === 'installed' ? 'installed price' : ev.scope.kind === 'kit' ? 'kit price'
       : ev.scope.kind === 'supply' ? 'supply-only price' : 'published price';
-    /* Style from the same governed classification that orders the section
-       (appearanceBand: 2 = reads as the chosen style, 0 = reads as the
-       opposite one, 1 = not classified, which says nothing). */
-    const pref = decisionProfile && decisionProfile.appearancePreference;
-    const other = pref === 'modern' ? 'traditional' : 'modern';
-    const style = (!pref || pref === 'either') ? ''
-      : entry.appearanceBand === 2 ? ' \u00B7 Reads as ' + pref
-      : entry.appearanceBand === 0 ? ' \u00B7 Reads as ' + other + ', not ' + pref : '';
+    const pref = decisionProfile?.appearancePreference;
+    const style = (pref === 'modern' || pref === 'traditional') && pnSlExteriorStyle(entry) === pref
+      ? ' · ' + (pref === 'modern' ? 'Modern exterior' : 'Traditional exterior') : '';
     if (entry.pnSlSection === 'in-band') return 'Within your ' + band.label + ' budget (' + buys + ')' + style;
     if (entry.pnSlSection === 'lower') return 'Below your ' + band.label + ' budget (' + buys + ')' + style;
     return '';
@@ -40563,6 +40585,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     det.addEventListener('click', () => openProductDetail(p.id, els.matchResultsScreen));
     actions.appendChild(det);
     try { const s = buildSaveActions(p); actions.appendChild(s.actions); actions.appendChild(s.openMyPlotLink); } catch (e) {}
+    const app = document.createElement('p');
+    app.className = 'pn-app-preview';
+    const icon = document.createElement('img');
+    icon.src = 'assets/brand/plotnua-mark-master.png';
+    icon.alt = '';
+    app.append(icon, 'See it in your garden · App coming soon');
+    body.appendChild(app);
     body.appendChild(actions);
     li.appendChild(body);
     return li;
@@ -40671,16 +40700,18 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const band = sel.band;
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
     const midBudget = band?.key === '20k-30k';
-    const wildcardPool = midBudget ? (rows.__ordered || []) : sel.lower;
-    const wildcard = (midBudget || showModernImages) && sel.picked.length === 6 && wildcardPool.find(entry =>
+    const wildcardPool = rows.__ordered || [];
+    const wildcard = (midBudget || showModernImages) && wildcardPool.find(entry =>
       entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'
       && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product)
-      && (!midBudget || budgetFit(entry.product, band) === 2));
+      && budgetFit(entry.product, midBudget ? band : { lo: 0, hi: band.lo }) === 2);
     const matches = wildcard
-      ? sel.picked.filter(entry => entry.product.organisation !== wildcard.product.organisation).slice(0, 5)
+      ? sel.picked.filter(entry => entry.product.organisation !== wildcard.product.organisation).slice(0, PN_SL_MAX - 1)
       : sel.picked;
     const lower = sel.lower.filter(entry => !wildcard || entry.product.organisation !== wildcard.product.organisation);
     const n = matches.length;
+    const style = decisionProfile?.appearancePreference;
+    const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n, band));
@@ -40694,24 +40725,24 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const buysLine = 'Prices say what they buy: an installed price, a kit or supply only.';
     let headline, sub, status;
     if (!band) {
-      headline = n ? (n === 1 ? 'One garden room to look at first.' : n + ' garden rooms, each from a different maker.')
-                   : 'No eligible garden rooms for these answers.';
+      headline = n ? (n === 1 ? 'One ' + styledRoom + ' to look at first.' : n + ' ' + styledRoom + 's, each from a different maker.')
+                   : 'No verified ' + styledRoom + ' matches.';
       sub = n ? deliveryLine + ' ' + buysLine : 'Try a different style.';
       status = n ? 'Results ready. ' + n + ' garden rooms.' : 'Results ready. No eligible garden rooms for these answers.';
     } else if (n) {
-      headline = (n === 1 ? 'One garden room' : n + ' garden rooms') + ' within your ' + band.label + ' budget.';
+      headline = (n === 1 ? 'One ' + styledRoom : n + ' ' + styledRoom + 's') + ' within your ' + band.label + ' budget.';
       sub = 'Each has a current, verified price inside your budget. ' + buysLine + ' ' + deliveryLine;
       status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
         + (lower.length ? ', and ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
-      headline = 'No verified garden room fits your ' + band.label + ' budget.';
-      sub = 'Atlas holds no garden room with a current, verified euro price in this band that can be delivered to Ireland.'
+      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget.';
+      sub = 'No ' + styledRoom + ' with a verified price in this band meets the shortlist criteria.'
         + (lower.length ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
         + (lower.length ? '. ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option is' : 'options are') + ' listed.' : '.');
     }
     if (wildcard) {
-      headline = n + ' garden rooms within your ' + band.label + ' budget, plus a Wildcard.';
+      headline = n ? headline.slice(0, -1) + ', plus a Wildcard.' : headline + ' One Wildcard is available.';
       sub += wildcard.product.price < band.lo
         ? ' The pink Wildcard is a lower-cost glamping alternative.'
         : ' The pink Wildcard is a glamping alternative with a supply-only price in your range.';
@@ -40722,14 +40753,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const leadH = pnSl('pnSlLeadH');
     leadH.hidden = !(band && n);
     leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
-    grid.hidden = !n;
+    grid.hidden = !n && !wildcard;
     const lowerSec = pnSl('pnSlLower');
     lowerSec.hidden = !lower.length;
-    pnSlText('pnSlLowerH', n ? 'Lower-cost options' : 'Lower-cost options with verified prices');
+    pnSlText('pnSlLowerH', style === 'modern' || style === 'traditional'
+      ? style[0].toUpperCase() + style.slice(1) + ' options below budget' : 'Lower-cost options');
     pnSlText('pnSlLowerSub', band ? 'Verified prices below your ' + band.label + ' range.' : '');
     pnSlText('pnSlMethod',
       'Atlas considered ' + sel.pool + ' garden rooms from ' + sel.makers + ' makers. '
-      + 'Your style and supplier evidence shape the order. Images do not affect ranking.'
+      + 'Chosen styles filter by recorded exterior evidence. Images do not affect ranking.'
       + (band ? ' Budget matches require a current, verified euro price.' : ''));
     pnSl('pnSl3DNote').hidden = true;
     pnSl('pnShortlistIntake').hidden = true;
