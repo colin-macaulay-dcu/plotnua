@@ -308,8 +308,8 @@ else {
        established read: -1 refused, +0 allowed. No other record moved. */
     refused === 1504 ? ok('1,504 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
                      : bad('expected 1,504 scope-limited refusals, measured ' + refused);
-    allowed === 575 ? ok('575 model-level established reads allowed')
-                    : bad('expected 575 model-level marks, measured ' + allowed);
+    allowed === 578 ? ok('578 model-level established reads allowed')
+                    : bad('expected 578 model-level marks, measured ' + allowed);
     const none = ['none', 'stated', 'deferred', 'negative', 'flat']
       .filter(s => marked({ state: s, scope: null, conflict: null }));
     none.length ? bad('states that must never be marked are: ' + none.join(', '))

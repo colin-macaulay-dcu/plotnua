@@ -5,7 +5,7 @@
   "categories": [
     "suppliers"
   ],
-  "productCount": 63,
+  "productCount": 64,
   "products": {
     "rec0E8ongSL0hZnZR": {
       "name": "Lasita Maja",
@@ -1238,6 +1238,21 @@
         "evidenceScope": "Organisation-Wide"
       },
       "organisationType": "Supplier",
+      "lastReviewed": "2026-08-28"
+    },
+    "recyvk5qXIB0aIzYR": {
+      "name": "TeachNua Modular Living",
+      "locality": {
+        "contractingEntity": "Teachnua Modular Living Limited, Irish company number 817853, registered 9 June 2026",
+        "installationModel": "The supplier states it delivers ECO-FRIENDLY TURNKEY solutions in Kerry, ENGINEERED FOR THE IRISH CLIMATE, indicating it installs; no coverage area published",
+        "irishPresence": "Irish registered company based in Co. Kerry with two published Irish mobile lines ([phone number withheld] and [phone number withheld])",
+        "deliveryCoverage": "Not published as a county list; the supplier's published market is Kerry",
+        "manufacturingLocation": "Not published",
+        "jurisdiction": "Republic of Ireland",
+        "evidenceTier": "B",
+        "evidenceScope": "Organisation-Wide"
+      },
+      "organisationType": "Modular Builder",
       "lastReviewed": "2026-08-28"
     }
   }

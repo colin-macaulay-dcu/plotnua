@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 592,
- "eligibleCount": 580,
+ "sourceGardenRoomCount": 593,
+ "eligibleCount": 581,
  "highConfidenceCount": 168,
- "withCaveatCount": 412,
+ "withCaveatCount": 413,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 284,
- "unknownIrishAvailabilityCount": 308,
+ "unknownIrishAvailabilityCount": 309,
  "confirmedUnavailableCount": 0,
- "unclassifiedIrishAvailabilityCount": 3,
+ "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 284,
+  "verified": 285,
   "present-unverified": 59,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 65,
+ "organisationCount": 66,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "5f82258c1c4d5b1f15d2e7529cb9d88d026688dfe204ec220a0239c38d94a9a3",
+ "governedDigest": "ffbdf594ba7c06436fe9182f6ab23e59f1ee16f2d26b3d264aa8bb096bea9e06",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -83433,6 +83433,138 @@
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
    "priceState": "none"
+  },
+  {
+   "id": "rectk6hnN6eQRZ0rZ",
+   "name": "TeachNua 20ft Garden Room",
+   "organisation": "TeachNua Modular Living",
+   "productId": "rectk6hnN6eQRZ0rZ",
+   "productCode": "",
+   "productName": "TeachNua 20ft Garden Room",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recyvk5qXIB0aIzYR",
+     "name": "TeachNua Modular Living"
+    }
+   ],
+   "productUrl": "https://infoteachnua.com/our-units/20ft-garden-room/",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: TeachNua Modular Living."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "Irish supplier markets the unit from Killarney and includes delivery and crane hire. Confirm the specific site and stock before ordering.",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": false,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 25465,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "construction": {
+     "text": "Steel-frame pod with metal or aluminium panel cladding depending on configuration, and aluminium-framed double-layer tempered glazing.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
+    },
+    "installationModel": {
+     "text": "Delivered empty shell with crane hire and air conditioning included. Site preparation, foundations and utility connections are excluded.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
+    },
+    "irishAvailability": {
+     "text": "Irish supplier markets the unit from Killarney and includes delivery and crane hire. Confirm the specific site and stock before ordering.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
+    }
+   },
+   "price": 25465,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recRnLltxi3lU00WW"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-15",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recRnLltxi3lU00WW"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
   },
   {
    "id": "recuyH8VrmIzd3zxC",

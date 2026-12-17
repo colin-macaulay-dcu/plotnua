@@ -488,6 +488,13 @@ const FOUNDER_MID_BUDGET_CARDS = [
     "product_id": "recJ7l2wnNtqA81Di",
     "organisation": "Pineca Ireland",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
+    "asset": "assets/img/7e4b54e8b5782884.webp",
+    "product_id": "rectk6hnN6eQRZ0rZ",
+    "organisation": "TeachNua Modular Living",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',

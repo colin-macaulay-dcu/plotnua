@@ -51,7 +51,7 @@ AI_CARD_CAPTIONS = {
 
 MID_BUDGET_CONCEPTS = {
     'recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf',
-    'recCeS3wKxXtuJ6Er', 'recJ7l2wnNtqA81Di',
+    'recCeS3wKxXtuJ6Er', 'recJ7l2wnNtqA81Di', 'rectk6hnN6eQRZ0rZ',
 }
 AI_CARD_CAPTIONS.update(dict.fromkeys(MID_BUDGET_CONCEPTS,
     'AI concept illustration. Design details may vary. Supplier-approved imagery pending.'))

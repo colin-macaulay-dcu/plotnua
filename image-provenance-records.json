@@ -49787,6 +49787,35 @@
       "permitted_surfaces": [
         "product-card"
       ]
+    },
+    {
+      "asset": "assets/img/7e4b54e8b5782884.webp",
+      "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
+      "bytes": 447562,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: empty black steel-frame garden pod with a glazed front",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: empty black steel-frame garden pod with a glazed front. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [
