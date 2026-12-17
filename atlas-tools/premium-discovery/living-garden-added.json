@@ -357,6 +357,26 @@
    "why": "10 Dec 2026 (review branch, PR #208, pending founder approval): cleared imagery linked to The Pod Factory's Pod 17 and Pod 22 (IPO-050, seven photographs already published on suppliers/the-pod-factory.html) and NOOK Prefab's NOOK 10 and NOOK 20 (OUTREACH-NOOK-PREFAB-20261002, the six hosted images on suppliers/nook-prefab.html) for the Your Plot shortlist. The Maker Explorer reads the same governed imagery, so its credit line follows (atlas-tools/build-maker-explorer.py). The supplier gallery is unchanged: both makers carry a featureHold.",
    "from": "Product images: Image: Powersheds, Image: Yard Box, Photo: Powersheds, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs.",
    "to": "Product images: Image: NOOK Prefab , Image: Powersheds, Image: The Pod Factory , Image: Yard Box, Photo: Powersheds, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs."
+  },
+  {
+   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "from": "Garden rooms 580",
+   "to": "Garden rooms 581"
+  },
+  {
+   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "from": "580 garden rooms",
+   "to": "581 garden rooms"
+  },
+  {
+   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "from": "76 makers researched",
+   "to": "77 makers researched"
+  },
+  {
+   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "from": "All 65 garden room makers and 10 garden home makers, A to Z",
+   "to": "All 66 garden room makers and 10 garden home makers, A to Z"
   }
  ],
  "homeownerImprovement": {
@@ -410,6 +430,15 @@
    "links": [
     "https://www.nookprefab.com/"
    ]
+  },
+  {
+   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "blocks": [
+    "TeachNua Modular Living 1 garden room · Irish availability not yet confirmed"
+   ],
+   "links": [
+    "#p-rectk6hnN6eQRZ0rZ"
+   ]
   }
  ],
  "guideReferences": [
@@ -451,8 +480,8 @@
    "blocks": [
     "At a glance",
     "Garden rooms in Ireland, compared.",
-    "PlotNua lists 580 garden rooms from 65 makers; 280 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
-    "Browse all 580 in the Maker Explorer Compare published prices",
+    "PlotNua lists 581 garden rooms from 66 makers; 280 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
+    "Browse all 581 in the Maker Explorer Compare published prices",
     "All 6 makers with a published PlotNua profile and garden rooms in the Maker Explorer, A to Z. Not a ranking: PlotNua has no agreed commercial arrangement with any maker listed here. Counts are the garden rooms PlotNua publishes, from its 7 October 2026 research snapshot as corrected since.",
     "Maker",
     "What they make",
@@ -490,7 +519,7 @@
     "Confirmed",
     "No published price; each pod is priced on enquiry.",
     "Images: © Don Modular Homes; © Garden Room Ireland; Image: Gardenhouse24 ; Image: The Pod Factory . Shown as supplied by each maker; a visualisation is computer-generated, not a photograph.",
-    "Every maker and all 580 garden rooms",
+    "Every maker and all 581 garden rooms",
     "Compare published prices: garden room prices in Ireland",
     "Working from home: garden offices in Ireland",
     "What the 2026 planning conditions say"
