@@ -40349,6 +40349,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (p.id === 'recompzydsCVirAt1') return 'modern';
     // https://www.gardenrooms.ie/wp-content/uploads/2022/05/The-Cube-Collection-Brochure-2022.pdf
     if (p.id === 'recfFcnNP9ZV4BcVW') return 'traditional';
+    // Steeltech's verified grey steel-composite and woodgrain variants.
+    if (p.organisation === 'Steeltech Sheds' && /^Steeltech Home Office /.test(p.name || '')) {
+      if (/^Modern — 40 mm steel composite/.test(p.designLanguage || '')) return 'modern';
+      if (/^Traditional — Woodgrain-effect steel composite/.test(p.designLanguage || '')) return 'traditional';
+    }
+    // Jeszara Deluxe: supplier description and timber exterior reviewed 17 December.
+    if (['recAn8tKcQ79cym3o', 'recF4NhyAPpE9QisD'].includes(p.id)) return 'traditional';
     // These supplier exteriors were reviewed for the mid-budget shortlist.
     const timberExteriors = ['recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'];
     const exterior = cladding || construction;
@@ -40802,11 +40809,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const style = decisionProfile?.appearancePreference;
     const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    const showTraditionalEntryImages = style === 'traditional' && ['under-10k', '10k-20k'].includes(band?.key);
-    const cardImages = midBudget ? PN_MID_BUDGET_CARD_IMAGES
-      : showModernImages ? PN_MODERN_CARD_IMAGES
-      : showTraditionalEntryImages ? PN_TRADITIONAL_ENTRY_CARD_IMAGES
-      : null;
+    // The illustrations belong to a product, including when it appears in a different band.
+    const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES,
+      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES };
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
