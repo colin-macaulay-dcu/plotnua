@@ -310,8 +310,9 @@ else {
     refused === 1510 ? ok('1,510 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
                      : bad('expected 1,510 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
-    allowed === 602 ? ok('602 model-level established reads allowed')
-                    : bad('expected 602 model-level marks, measured ' + allowed);
+    // Twelve Steeltech configurations add three model-level evidence reads each.
+    allowed === 638 ? ok('638 model-level established reads allowed')
+                    : bad('expected 638 model-level marks, measured ' + allowed);
     const none = ['none', 'stated', 'deferred', 'negative', 'flat']
       .filter(s => marked({ state: s, scope: null, conflict: null }));
     none.length ? bad('states that must never be marked are: ' + none.join(', '))
