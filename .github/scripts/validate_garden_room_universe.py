@@ -42,6 +42,7 @@ THE ONE RELATIVE GUARD, AND WHY IT IS NOT A FROZEN COUNT.
 import argparse, datetime, gzip, json, math, os, re, sys
 from collections import Counter
 from pathlib import Path
+from atlas_common import supplier_price_deadlines
 
 ATLAS_ID = re.compile(r"^rec[A-Za-z0-9]{14}$")
 
@@ -385,6 +386,9 @@ def validate_r_match(products, as_of):
             want_fu = (datetime.date.fromisoformat(checked) + datetime.timedelta(days=R_MATCH_WINDOW_DAYS)).isoformat()
         except (TypeError, ValueError):
             want_fu = None
+        supplier_until = supplier_price_deadlines().get(pid)
+        if want_fu and supplier_until:
+            want_fu = min(want_fu, supplier_until)
         held = bool(pe.get("presentationHold"))
         meets = bool(is_num(p.get("price")) and p.get("price") > 0 and p.get("currency")
                      and ref.get("adjudication") == "adjudicated" and p.get("priceStatus") == "Verified"
@@ -395,7 +399,7 @@ def validate_r_match(products, as_of):
         if (st == "eligible") != (safe is True):
             errors.append(f"R-MATCH: {pid} priceState {st} disagrees with priceSafeForMatching {safe}")
         if safe is True and fu != want_fu:
-            errors.append(f"R-MATCH: {pid} priceFreshUntil {fu!r} is not Last Price Check + {R_MATCH_WINDOW_DAYS} days")
+            errors.append(f"R-MATCH: {pid} priceFreshUntil {fu!r} does not match the governed expiry {want_fu!r}")
         if safe is not True and fu is not None:
             errors.append(f"R-MATCH: {pid} is not eligible but carries priceFreshUntil {fu!r}")
         if held and st != "held":

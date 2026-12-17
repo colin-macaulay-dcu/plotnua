@@ -24,7 +24,10 @@ snapshot under a pinned clock.
 """
 from __future__ import annotations
 
+import datetime
 import json
+from functools import lru_cache
+from pathlib import Path
 import re
 import sys
 import time
@@ -339,3 +342,12 @@ def classify_irish_availability(feat_rows: list) -> tuple:
         best = ("unknown", legacy_no[0], legacy_no[1])
 
     return best + (classified, no_route)
+
+@lru_cache(maxsize=1)
+def supplier_price_deadlines():
+    """Explicit supplier expiry dates, shared with the Maker Explorer."""
+    path = Path(__file__).resolve().parents[2] / "atlas-tools" / "maker-product-notes.json"
+    notes = json.loads(path.read_text(encoding="utf-8"))["productNotes"]
+    return {pid: min(datetime.date.fromisoformat(note["validUntil"]).isoformat()
+                     for note in entries if note.get("validUntil"))
+            for pid, entries in notes.items() if any(note.get("validUntil") for note in entries)}
