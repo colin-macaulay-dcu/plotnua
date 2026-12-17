@@ -361,12 +361,17 @@
   {
    "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
    "from": "Garden rooms 580",
-   "to": "Garden rooms 581"
+   "to": "Garden rooms 589"
   },
   {
    "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
    "from": "580 garden rooms",
-   "to": "581 garden rooms"
+   "to": "589 garden rooms"
+  },
+  {
+   "why": "17 Dec 2026: Eight Sprout Pod standard anthracite configurations added through the scoped Atlas exporter.",
+   "from": "Sprout Pod 25 garden rooms · Irish availability confirmed",
+   "to": "Sprout Pod 33 garden rooms · Irish availability confirmed"
   },
   {
    "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
@@ -480,8 +485,8 @@
    "blocks": [
     "At a glance",
     "Garden rooms in Ireland, compared.",
-    "PlotNua lists 581 garden rooms from 66 makers; 280 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
-    "Browse all 581 in the Maker Explorer Compare published prices",
+    "PlotNua lists 589 garden rooms from 66 makers; 288 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
+    "Browse all 589 in the Maker Explorer Compare published prices",
     "All 6 makers with a published PlotNua profile and garden rooms in the Maker Explorer, A to Z. Not a ranking: PlotNua has no agreed commercial arrangement with any maker listed here. Counts are the garden rooms PlotNua publishes, from its 7 October 2026 research snapshot as corrected since.",
     "Maker",
     "What they make",
@@ -519,7 +524,7 @@
     "Confirmed",
     "No published price; each pod is priced on enquiry.",
     "Images: © Don Modular Homes; © Garden Room Ireland; Image: Gardenhouse24 ; Image: The Pod Factory . Shown as supplied by each maker; a visualisation is computer-generated, not a photograph.",
-    "Every maker and all 581 garden rooms",
+    "Every maker and all 589 garden rooms",
     "Compare published prices: garden room prices in Ireland",
     "Working from home: garden offices in Ireland",
     "What the 2026 planning conditions say"
