@@ -102,7 +102,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L28 Klarna artwork marks and external artist websites (founder brief 10 Dec 2026): every artwork-card renderer uses the
       payment pilot's eligibility rule for one compact pink Klarna badge, and artist website links open in a new tab.
 """
-import html, json, os, posixpath, re, sys
+import hashlib, html, json, os, posixpath, re, sys
 import plotart_business_rental as BUSINESS
 import plotart_seo as SEO
 import plotart_search_content as C
@@ -280,8 +280,26 @@ def visible_text(s):
 
 AP_FILE = '<input id="ap-images" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-ap-file>'
 # Design refinement (founder direction 14 Nov 2026): the 15% appears ONLY once, in plain type, in "The practical details" on
-# join.html. No figure, no emphasis, nothing on the homepage.
+# join.html. This remains the rule outside the exact published Why Buy campaign below.
 APPROVED_15_MARKUP = []
+# Founder-approved 17 Dec 2026: the one public homepage campaign may compare a fully hypothetical
+# €12,000 sale at the 50% gallery benchmark and PlotArt's standard 15%. Only the exact reviewed
+# region is governed; changed content, other prices and other commission statements remain refused.
+WHY_BUY_BEGIN = "<!-- pa-why-buy:begin -->"
+WHY_BUY_END = "<!-- pa-why-buy:end -->"
+WHY_BUY_SHA256 = "ca91ac39e401ba1c0b54e10dee9586e1d3aba9a176b79d8df090e319acf1d6f4"
+
+def outside_governed_why_buy(document, name):
+    if name != "index.html":
+        return document
+    if WHY_BUY_BEGIN not in document and WHY_BUY_END not in document:
+        return document
+    regions = re.findall(re.escape(WHY_BUY_BEGIN) + r".*?" + re.escape(WHY_BUY_END), document, re.S)
+    exact = (document.count(WHY_BUY_BEGIN) == 1 and document.count(WHY_BUY_END) == 1
+             and len(regions) == 1 and hashlib.sha256(regions[0].encode("utf-8")).hexdigest() == WHY_BUY_SHA256)
+    need(exact, "L3/L4 homepage Why Buy campaign differs from the founder-approved example")
+    return document.replace(regions[0], "", 1) if exact else document
+
 # Klarna credit disclosure is allowed on the homepage and the pilot pages only.
 KLARNA_APR_DISCLOSURE = '<p class="pa-klarna-risk"><strong>Caution! There is a financial cost to borrowing money.</strong> Credit subject to status (0% APR). 18+. Republic of Ireland residents only. Missed payments may affect future access to Klarna. <a href="https://www.klarna.com/ie/terms-and-conditions/">Klarna terms apply</a>.</p>'
 KLARNA_ARTIST_PAGES = {
@@ -351,7 +369,7 @@ for name in PAGES:
             need(C.update(s, name, SEO.public_packages(SITE)) == s, "L3 %s has stale or unapproved collection content" % name)
             # Original art under €500 (growth package, 27 Nov 2026): that page alone may name its fixed threshold
             # (C.UNDER_LABEL, i.e. C.UNDER_EUR) outside the collection; any other euro figure there is still refused.
-            _outside_vt = visible_text(C.outside(s))
+            _outside_vt = visible_text(outside_governed_why_buy(C.outside(s), name))
             if name == "original-art-under-500/index.html" and C.UNDER_LABEL == "€%d" % C.UNDER_EUR:
                 _outside_vt = _outside_vt.replace(C.UNDER_LABEL, "")
             # Growth 3 (28 Nov 2026): the same narrow exception for the under-€1,000 page, declared in C.PRICE_LABELS. Only
@@ -365,7 +383,7 @@ for name in PAGES:
     need(not re.search(r"example price|demonstration|fictional", vt, re.I), "L3 %s uses demonstration wording" % name)
     # L4
     if name == "index.html":
-        vt = visible_text(s.replace(KLARNA_APR_DISCLOSURE, "", 1))
+        vt = visible_text(outside_governed_why_buy(s, name).replace(KLARNA_APR_DISCLOSURE, "", 1))
     vt4 = re.sub(r"\b100% (?:free\b|of your artwork sales\b)", " ", vt, flags=re.I)
     s4 = s
     if name == "join.html":   # the standard Gallery Artist terms, in the approved wording only (founder, 13-14 Nov 2026)
