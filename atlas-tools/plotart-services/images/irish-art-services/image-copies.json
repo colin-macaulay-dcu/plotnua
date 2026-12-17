@@ -1,5 +1,5 @@
 {
- "what": "Irish Art Services images for the PlotArt Services listing; copies made 17 Dec 2026. Photograph: Transport-2.jpg, the specialist-transport photograph the provider selected in its PlotArt media pack, retrieved byte-exact from its original link on irishartservices.com (SHA-256 matched in the browser and here); cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate at the lower-left edge is not shown, resized and recompressed, metadata stripped; no recolouring or other edit. Logo: Irish_Art_Services_Logo.png from the media pack (already on pure white), resized proportionally to 130 px high only; no trimming, recolouring or distortion of the mark.",
+ "what": "Irish Art Services images for the PlotArt Services listing; copies made 17 Dec 2026. Photograph: Transport-2.jpg, the specialist-transport photograph the provider selected in its PlotArt media pack, retrieved byte-exact from its original link on irishartservices.com (SHA-256 matched in the browser and here); cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate at the lower-left edge is not shown, resized and recompressed, metadata stripped; no recolouring or other edit. Logo: Irish_Art_Services_Logo.png from the media pack (already on pure white), resized proportionally to 130 px high only; no trimming, recolouring or distortion of the mark. Gallery (added 17 Dec 2026, founder refinement brief): crate.jpg, Installation-2.jpg and art-storage-1.jpg, each retrieved byte-exact from its supplied link (SHA-256 matched), kept at full frame (no crop), recompressed and metadata stripped, plus an 800 px WebP; no recolouring or other edit.",
  "rights": "image-rights-records.json ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217",
  "media_pack": {
   "supplied_as": "Irish_Art_Services_PlotArt_Media_Pack.zip",
@@ -27,41 +27,119 @@
     1200,
     900
    ]
+  },
+  "gallery": {
+   "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg": {
+    "label": "Protective crating",
+    "sha256": "d19462d9896082b3bc51fa7d9d5cf9626783ab17c674503b2c004fe699ca5815",
+    "pixels": [
+     1000,
+     750
+    ],
+    "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg (link in media pack)",
+    "bytes": 195374
+   },
+   "https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg": {
+    "label": "Art installation",
+    "sha256": "640bac22ff3a113c0c53ac07d0ccb78ed6c7586ee893ef9732d0a7291e9c2b87",
+    "pixels": [
+     1200,
+     900
+    ],
+    "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg (link in media pack)",
+    "bytes": 234899
+   },
+   "https://www.irishartservices.com/wp-content/uploads/2023/01/art-storage-1.jpg": {
+    "label": "Art storage",
+    "sha256": "8002710ac044d7a031d691e5d8e2c5772471a64e915e2b0da460fbc8ab46accc",
+    "pixels": [
+     1024,
+     768
+    ],
+    "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2023/01/art-storage-1.jpg (link in media pack)",
+    "bytes": 213086
+   }
   }
  },
- "selected_not_used": {
-  "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg": {
-   "label": "Protective crating",
-   "sha256": "d19462d9896082b3bc51fa7d9d5cf9626783ab17c674503b2c004fe699ca5815",
+ "copies": {
+  "ias-crating-1000.jpg": {
+   "sha256": "4b5b07f73e25bcbadad1cd6027c59b806f39210a23bdd6b504406c717bf70a5d",
+   "bytes": 130745,
    "pixels": [
     1000,
     750
    ]
   },
-  "https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg": {
-   "label": "Art installation",
-   "sha256": "640bac22ff3a113c0c53ac07d0ccb78ed6c7586ee893ef9732d0a7291e9c2b87",
+  "ias-crating-1000.webp": {
+   "sha256": "11c8d8ca31dfa45681e855ef848db65c108191d56516341adc439d52abf8fa0e",
+   "bytes": 67920,
+   "pixels": [
+    1000,
+    750
+   ]
+  },
+  "ias-crating-800.webp": {
+   "sha256": "6b8ac72c14dca56162d5d887e538682386ff58a38ce1fdb6755a498d9723df8c",
+   "bytes": 49814,
+   "pixels": [
+    800,
+    600
+   ]
+  },
+  "ias-installation-1200.jpg": {
+   "sha256": "0b6f6a335adb021c6addaecf0b29e8aeb550640ba4b6390415fdcaebc070ef0c",
+   "bytes": 200534,
    "pixels": [
     1200,
     900
    ]
   },
-  "https://www.irishartservices.com/wp-content/uploads/2023/01/art-storage-1.jpg": {
-   "label": "Art storage",
-   "sha256": "8002710ac044d7a031d691e5d8e2c5772471a64e915e2b0da460fbc8ab46accc",
+  "ias-installation-1200.webp": {
+   "sha256": "8176b461659b6d35768e76381276146a12610620ed91b67d447c686981d03dcf",
+   "bytes": 113926,
    "pixels": [
-    1024,
-    768
+    1200,
+    900
    ]
-  }
- },
- "copies": {
+  },
+  "ias-installation-800.webp": {
+   "sha256": "1c99029711581e02797e0732dbba1ba563bf2423eaea7164866d649528493efb",
+   "bytes": 66572,
+   "pixels": [
+    800,
+    600
+   ]
+  },
   "ias-logo.png": {
    "sha256": "56e87e959d23e8a7e5e5dec73bb94e742ade5529a4a701cb4ea85ef9f46dbac7",
    "bytes": 84281,
    "pixels": [
     568,
     130
+   ]
+  },
+  "ias-storage-1024.jpg": {
+   "sha256": "d94c73347297aa9d27705d8d6806b587685266f7fc99faf37a0222e414e9e27a",
+   "bytes": 146619,
+   "pixels": [
+    1024,
+    768
+   ]
+  },
+  "ias-storage-1024.webp": {
+   "sha256": "0c7d4182b734e0024befb8171d962b1c9f48ef03b2e3c1d9a7aa935844eb765d",
+   "bytes": 91054,
+   "pixels": [
+    1024,
+    768
+   ]
+  },
+  "ias-storage-800.webp": {
+   "sha256": "90ad7741499f622fcd10b3640d8fa6a1badb507818bf69a98a7add0832475642",
+   "bytes": 60444,
+   "pixels": [
+    800,
+    600
    ]
   },
   "ias-transport-1128.jpg": {

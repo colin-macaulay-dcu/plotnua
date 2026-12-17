@@ -111,6 +111,14 @@ PROVIDERS = [
      "photo": {"dir": "irish-art-services", "stem": "ias-transport", "big": 1128, "w": 1128, "h": 752, "credit": "Photo: Irish Art Services",
                "alt": "A green Irish Art Services fine-art transport van parked on a gravel yard"},
      "logo": {"dir": "irish-art-services", "file": "ias-logo.png", "w": 568, "h": 130, "alt": "Irish Art Services", "plaque": "white"},
+     # gallery (17 Dec 2026, founder refinement): the other three photographs the provider selected in its media pack,
+     # each retrieved byte-exact from its supplied link and kept at full frame (4:3); same grant and credit as the photo
+     "gallery": [{"dir": "irish-art-services", "stem": "ias-crating", "big": 1000, "w": 1000, "h": 750, "label": "Protective crating",
+                  "alt": "Wooden art crates marked Fragile and Handle with care on warehouse racking"},
+                 {"dir": "irish-art-services", "stem": "ias-installation", "big": 1200, "w": 1200, "h": 900, "label": "Art installation",
+                  "alt": "An art handler on a stepladder installing gilt-framed portraits in a period room"},
+                 {"dir": "irish-art-services", "stem": "ias-storage", "big": 1024, "w": 1024, "h": 768, "label": "Art storage",
+                  "alt": "A long art storage aisle lined with crated artworks and shelving"}],
      "what": "Specialist fine art transport, packing and international shipping.",
      "about": "Over 26 years of experience working with artists, private collectors, galleries, museums and national cultural institutions.",
      # given particular prominence (founder brief): a highlighted panel above the facts
@@ -123,12 +131,18 @@ PROVIDERS = [
                                  "scheduling and availability. International fine art shipping, including the USA and Canada, "
                                  "by arrangement."),
                ("Packing and protection", "Professional protective wrapping, specialist packing and bespoke crating where required."),
+               # installation (17 Dec 2026, founder refinement): confirmed by the provider's own Services page
+               # (irishartservices.com/services/, "Installation") and by its media-pack selection of an installation photograph
+               ("Installation", "Artwork installation and de-installation by the company's own art handlers, including "
+                                "installations at height."),
                ("Insurance", "Transit insurance can be arranged separately upon request, based on the declared value of the artwork."),
                ("Quotations", "Provide artwork dimensions, photographs, declared value, collection and delivery locations, and "
                               "details of framing, glazing or particular fragility.")],
      "links": [("https://www.irishartservices.com", "Visit Website / Request a Quote", "services_irishartservices_web", True),
                ("mailto:info@irishartservices.com", "Email info@irishartservices.com", "services_irishartservices_email", False),
-               ("tel:+353868170151", "Call 086 817 0151", "services_irishartservices_phone", False)]},
+               # both numbers supplied by the provider (founder refinement, 17 Dec 2026); the landline is also on its website
+               ("tel:+353868170151", "Call 086 817 0151 (mobile)", "services_irishartservices_phone", False),
+               ("tel:+3536384951", "Call 063 84951 (landline)", "services_irishartservices_landline", False)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
     # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
     # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
@@ -160,6 +174,9 @@ def assets():
             big = ph.get("big", 1600)
             for suf in ("-%d.jpg" % big, "-%d.webp" % big, "-800.webp"):
                 out.append((IMG / ph["dir"] / (ph["stem"] + suf), "assets/services/" + ph["stem"] + suf))
+        for g in p.get("gallery", ()):
+            for suf in ("-%d.jpg" % g["big"], "-%d.webp" % g["big"], "-800.webp"):
+                out.append((IMG / g["dir"] / (g["stem"] + suf), "assets/services/" + g["stem"] + suf))
         if "logo" in p:
             out.append((IMG / p["logo"]["dir"] / p["logo"]["file"], "assets/services/" + p["logo"]["file"]))
     return out
@@ -238,6 +255,23 @@ def row(p, prefix):
         lg = p["logo"]
         logo = ('<span class="pa-sv2-logo pa-sv2-logo--%s"><img src="assets/services/%s" width="%d" height="%d" alt="%s logo" data-kind="Logo"></span>'
                 % (lg["plaque"], lg["file"], lg["w"], lg["h"], lg["alt"]))
+    # optional (17 Dec 2026, Irish Art Services): further supplied photographs. Desktop: the main photograph with the others
+    # in a row beneath it; narrow screens: one compact sideways-scrolling strip (CSS scroll-snap, no script). Every figure
+    # carries the provider's exact credit; a visible shared credit line sits under the gallery. Omitted for every other
+    # provider, so their markup is unchanged.
+    if media and p.get("gallery"):
+        credit = p["photo"]["credit"]
+        items = "".join(
+            '<figure class="pa-sv2-gallery-item"><picture>'
+            '<source type="image/webp" srcset="%(b)s-800.webp 800w, %(b)s-%(big)d.webp %(big)dw" sizes="(max-width:820px) 60vw, 120px">'
+            '<img src="%(b)s-%(big)d.jpg" width="%(w)d" height="%(h)d" alt="%(alt)s" data-kind="Photograph" loading="lazy" decoding="async"></picture>'
+            '<figcaption><span class="pa-sv2-gallery-label">%(label)s</span><span class="pa-sr"> · %(credit)s</span></figcaption></figure>'
+            % dict(b="assets/services/" + g["stem"], big=g["big"], w=g["w"], h=g["h"], alt=g["alt"], label=e(g["label"]), credit=credit)
+            for g in p["gallery"])
+        media = ('<div class="pa-sv2-gallery" role="group" aria-label="%s photographs"><div class="pa-sv2-gallery-track">%s%s</div>'
+                 '<p class="pa-sv2-gallery-credit">Photos: %s</p></div>'
+                 % (e(p["name"]), media.replace('<figure class="pa-sv2-media">', '<figure class="pa-sv2-media pa-sv2-gallery-main">', 1),
+                    items, e(credit.split(": ", 1)[1])))
     lead = media or (logo and '<div class="pa-sv2-media pa-sv2-media--logo">%s</div>' % logo)
     if media:
         media_logo = logo

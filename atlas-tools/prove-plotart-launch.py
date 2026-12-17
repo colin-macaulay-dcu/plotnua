@@ -206,7 +206,10 @@ if SERVICES_ON:
                                                   "nicouriers-logo.png",
                                                   # Irish Art Services, 17 Dec 2026 (provider's media pack; ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217)
                                                   "ias-transport-1128.jpg", "ias-transport-1128.webp", "ias-transport-800.webp",
-                                                  "ias-logo.png")}
+                                                  "ias-logo.png",
+                                                  "ias-crating-1000.jpg", "ias-crating-1000.webp", "ias-crating-800.webp",
+                                                  "ias-installation-1200.jpg", "ias-installation-1200.webp", "ias-installation-800.webp",
+                                                  "ias-storage-1024.jpg", "ias-storage-1024.webp", "ias-storage-800.webp")}
     PAGES.append(SERVICES_PAGE)
 # Original Art. For Everyone. (founder brief 3 Dec 2026): the campaign teaser page, its stylesheet and the approved master
 # poster's web derivatives (image-provenance-records.json) exist ONLY while the launch switch oafe_page is on, and the one
