@@ -49,65 +49,56 @@
 <script>document.documentElement.classList.remove('no-js');</script>
 <link rel="stylesheet" href="/assets/identity/pn-section-menu.css?v=1">
 <style>
-/* Artist-first editorial campaign; isolated from existing homepage layouts. */
-#why-buy-from-plotart{scroll-margin-top:120px;padding:clamp(28px,5vw,70px) 0}
-.pa-why-shell{border:1px solid var(--line-2);background:var(--anth);padding:clamp(24px,4vw,56px);border-radius:var(--r)}
-.pa-why-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.pa-why-shell .pa-why-kicker{font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);margin:0 0 16px}
-body.pa .pa-why-shell h2{font-size:clamp(40px,5vw,70px);line-height:1;max-width:16ch;margin:0 0 24px}
-.pa-why-shell .pa-why-lede{font-size:clamp(18px,1.8vw,22px);line-height:1.55;max-width:45ch}
-.pa-why-shell .pa-why-note{font-size:14px;line-height:1.5;color:var(--stone);margin:14px 0 0}
-.pa-why-comparison{border:1px solid var(--line-2);padding:clamp(18px,2.7vw,32px);border-radius:12px;background:var(--wall)}
-.pa-why-comparison .pa-why-example{font-size:clamp(19px,2vw,24px);margin:0 0 24px;color:var(--ivory)}
-.pa-why-row{margin:0 0 22px}
-.pa-why-row .pa-why-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:8px;color:var(--ivory)}
-.pa-why-label strong{font-family:var(--serif);font-size:clamp(28px,3vw,38px);font-weight:400;line-height:1;color:var(--ivory);white-space:nowrap}
-.pa-why-bar{display:flex;gap:2px;height:34px;background:var(--line-2);border-radius:4px;overflow:hidden}
-.pa-why-bar span:first-child{background:var(--paper);color:var(--anth)}
-.pa-why-bar span:last-child{background:#626468;color:#fff}
-.pa-why-bar span{display:flex;align-items:center;justify-content:center;min-width:0;font-size:13px;font-weight:600}
-.pa-why-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--stone);margin:0}
-.pa-why-legend span{display:inline-flex;align-items:center;gap:7px}
-.pa-why-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--paper)}
-.pa-why-legend span:last-child i{background:#626468}
-.pa-why-extra{border-top:1px solid var(--line-2);margin:clamp(24px,4vw,42px) 0 0;padding-top:20px}
-.pa-why-extra strong{font-family:var(--serif);font-size:clamp(36px,4vw,54px);font-weight:400;line-height:1;color:var(--ivory);display:block;margin-bottom:5px}
-.pa-why-extra p{margin:0}
-.pa-why-shell .pa-why-detail{border-top:1px solid var(--line-2);margin-top:clamp(24px,4vw,40px);padding-top:20px}
-.pa-why-detail summary{font-size:18px;font-weight:600;cursor:pointer;color:var(--ivory);padding:3px 0 12px}
-body.pa .pa-why-detail h3{font-size:30px;margin:20px 0 10px}
-.pa-why-costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pa-why-costs div{border-top:1px solid var(--line-2);padding-top:10px}
-.pa-why-costs strong{color:var(--ivory)}
-.pa-why-costs p{font-size:15px;margin:5px 0}
-.pa-why-sources{font-size:14px;line-height:1.5;color:var(--stone);padding-left:20px;margin-bottom:0}
-.pa-why-sources li{margin:6px 0}
-.pa-why-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;margin-top:24px}
-.pa-why-links a{color:var(--ivory)}
-.pa-why-links a.pa-btn--solid{color:var(--anth)}
-@media(max-width:780px){.pa-why-top,.pa-why-costs{grid-template-columns:1fr}.pa-why-shell{padding:24px}.pa-why-comparison{padding:18px}.pa-why-label strong{font-size:30px}.pa-why-costs{gap:12px}}
-@media(max-width:360px){.pa-why-shell{padding:17px}.pa-why-comparison{padding:14px}.pa-why-bar span{font-size:12px}}
 
-.pa-why-split{font-size:13px;color:var(--stone);margin:7px 0 0!important}
-.pa-why-story{border-top:1px solid var(--line-2);margin-top:clamp(28px,5vw,52px);padding-top:clamp(24px,4vw,36px)}
-body.pa .pa-why-story h3{font-size:clamp(32px,3.8vw,48px);margin:0 0 14px}
-.pa-why-story>p{max-width:85ch}
-.pa-why-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:24px}
-.pa-why-work,.pa-why-result{padding:clamp(16px,2.4vw,28px);border:1px solid var(--line-2);background:var(--wall);border-radius:12px}
-.pa-why-big{font:400 clamp(38px,4vw,58px)/1.08 var(--serif);color:var(--ivory);display:block;margin-bottom:8px}
-.pa-why-work>strong{display:block;color:var(--ivory);font-size:16px;margin-bottom:9px}
-.pa-why-expenses{margin:18px 0 0}
-.pa-why-expenses>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;border-top:1px solid var(--line-2);padding:11px 0}
-.pa-why-expenses dt{line-height:1.35;font-size:15px}
-.pa-why-expenses dd{margin:0;color:var(--ivory);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pa-why-expenses small{display:block;color:var(--stone);font-size:12px;margin-top:3px}
-.pa-why-expenses-total{font-weight:600}
-.pa-why-result h4{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ivory);margin:0 0 10px}
-.pa-why-living{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-2)}
-.pa-why-living p{font-size:14px;line-height:1.5;margin:0}
-.pa-why-result .pa-why-extra{margin-top:16px;padding-top:16px}
-.pa-why-result .pa-why-extra strong{font-size:clamp(28px,3vw,42px)}
-@media(max-width:780px){.pa-why-story-grid{grid-template-columns:1fr}}
+/* Artist-first, single-page poster; scoped to the campaign. */
+#why-buy-from-plotart{scroll-margin-top:120px;padding:clamp(24px,4vw,60px) 0}
+.pa-why-poster{--pa-neon:#ccff47;--pa-cyan:#5ce0e3;--pa-commission:#55585b;--pa-muted:#b8b9b7;--pa-line:#3c3f40;background:#18191a;border:1px solid var(--pa-line);padding:clamp(20px,3.8vw,52px);color:#f4f0eb;border-radius:var(--r)}
+.pa-why-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:clamp(20px,3vw,34px);border-bottom:1px solid var(--pa-line)}
+.pa-why-kicker{font:600 clamp(11px,1.15vw,15px)/1.35 var(--sans);text-transform:uppercase;letter-spacing:.035em;color:var(--pa-muted);margin:0 0 12px!important}
+body.pa .pa-why-poster h2{font-size:clamp(35px,4.7vw,68px);line-height:1.04;font-weight:400;letter-spacing:-.02em;margin:0 0 15px;color:#f4f0eb}
+.pa-why-poster h2 span{color:var(--pa-neon)}
+.pa-why-mark{width:clamp(48px,5.5vw,70px);height:auto;flex:none}
+.pa-why-intro{font-size:clamp(16px,1.8vw,21px);margin:0!important}
+.pa-why-poster-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.7fr);gap:clamp(22px,4vw,54px);padding:clamp(22px,3vw,35px) 0}
+.pa-why-price{font:400 clamp(50px,5.8vw,84px)/1 var(--serif);margin:0 0 8px!important;color:#f4f0eb}
+.pa-why-hours{font:400 clamp(35px,3.6vw,51px)/1 var(--serif);margin:22px 0 8px!important;color:#f4f0eb}
+.pa-why-muted{color:var(--pa-muted);font-size:clamp(13px,1.25vw,16px);line-height:1.45;margin:0!important}
+body.pa .pa-why-cost-panel h3{font:600 clamp(14px,1.4vw,17px)/1.4 var(--sans);color:#f4f0eb;border-top:1px solid var(--pa-line);margin:20px 0 10px;padding-top:13px}
+.pa-why-cost-list{margin:0}
+.pa-why-cost-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:5px 0;font-size:clamp(13px,1.3vw,17px)}
+.pa-why-cost-list dt{color:var(--pa-muted);min-width:0}
+.pa-why-cost-list dd{font-weight:600;white-space:nowrap;margin:0}
+.pa-why-cost-list .pa-why-total{margin-top:9px;padding-top:10px;border-top:1px solid var(--pa-line)}
+.pa-why-cost-list .pa-why-total dt{font-weight:600;color:#f4f0eb}
+.pa-why-total dd{color:var(--pa-cyan);font-size:clamp(18px,2vw,24px)}
+.pa-why-chart-row{margin:18px 0 20px}
+.pa-why-chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+body.pa .pa-why-chart-title h3{font:600 clamp(16px,2vw,24px)/1.2 var(--sans);margin:0;color:#f4f0eb}
+.pa-why-chart-title>span{font-size:clamp(12px,1.35vw,16px);color:var(--pa-muted)}
+.pa-why-stacked{display:flex;height:clamp(42px,5.1vw,64px);overflow:hidden}
+.pa-why-stacked>div{display:flex;align-items:center;justify-content:center;min-width:0}
+.pa-why-stacked span{font-size:clamp(12px,2vw,25px);white-space:nowrap;font-weight:700;letter-spacing:-.03em}
+.pa-why-artist{background:var(--pa-neon);color:#111213}
+.pa-why-cost{background:var(--pa-cyan);color:#111213}
+.pa-why-commission{background:var(--pa-commission);color:#f4f0eb}
+.pa-why-chart-values{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
+.pa-why-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:clamp(12px,1.25vw,16px);color:var(--pa-muted);margin-top:5px}
+.pa-why-legend span{display:inline-flex;align-items:center;gap:7px}
+.pa-why-legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.pa-why-win{border-top:1px solid var(--pa-line);margin-top:24px;padding-top:18px;display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.pa-why-win strong{font:400 clamp(44px,5vw,68px)/1 var(--serif);color:var(--pa-neon)}
+.pa-why-win span{font:400 clamp(25px,3vw,40px)/1.1 var(--serif)}
+.pa-why-win-note{color:var(--pa-muted);font-size:clamp(14px,1.5vw,18px);margin:9px 0 0!important}
+.pa-why-foot{border-top:1px solid var(--pa-line);padding-top:12px;color:var(--pa-muted);font-size:12px;line-height:1.5}
+.pa-why-foot p{margin:0 0 5px}
+.pa-why-foot a,.pa-why-foot a:visited{color:#f4f0eb;text-decoration:underline}
+.pa-why-poster-actions{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-top:16px}
+.pa-why-poster-actions .pa-btn{flex:none}
+.pa-why-poster-sources{font-size:14px;min-width:0}
+.pa-why-poster-sources summary{cursor:pointer;color:var(--ivory);padding:7px 0}
+.pa-why-poster-sources p,.pa-why-poster-sources ul{margin:10px 0}
+@media(max-width:850px){.pa-why-poster-body{grid-template-columns:1fr;gap:24px}.pa-why-numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pa-why-hours{margin:0 0 8px!important}.pa-why-cost-panel{border-bottom:1px solid var(--pa-line);padding-bottom:20px}.pa-why-chart-title>span{font-size:13px}.pa-why-stacked span{font-size:clamp(14px,3vw,21px)}}
+@media(max-width:520px){.pa-why-poster-actions{flex-direction:column}.pa-why-poster h2{font-size:clamp(32px,8.5vw,45px)}.pa-why-chart-title>span{font-size:12px}.pa-why-stacked span{display:none}.pa-why-stacked{height:28px}.pa-why-chart-values{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:8px 0 0!important;font-size:12px;color:var(--pa-muted);line-height:1.45}.pa-why-legend{display:none}.pa-why-heading{gap:7px}.pa-why-mark{width:40px}}
 </style>
 </head>
 <body class="pa">
@@ -145,92 +136,74 @@ body.pa .pa-why-story h3{font-size:clamp(32px,3.8vw,48px);margin:0 0 14px}
   <p class="pa-home-line"><a href="gallery/">Contemporary Irish art</a> <span aria-hidden="true">·</span> <a href="abstract-contemporary-art-ireland.html">Irish abstract art</a> <span aria-hidden="true">·</span> <a href="landscape-paintings-ireland/">Irish landscape paintings</a></p>
 </nav>
 
-<!-- pa-why-buy:begin · Artist-first campaign: illustrative example, no individual artist data. -->
+<!-- pa-why-buy:begin · Single-page poster campaign; illustrative inputs, no individual artist data. -->
 <section id="why-buy-from-plotart" class="pa-wrap" aria-labelledby="paWhyTitle">
-  <div class="pa-why-shell">
-    <div class="pa-why-top">
+  <div class="pa-why-poster">
+    <div class="pa-why-heading">
       <div>
         <p class="pa-why-kicker">Why buy from PlotArt?</p>
-        <h2 id="paWhyTitle">More value.<br>More respect.<br>More for artists.</h2>
-        <p class="pa-why-lede">Every original artwork has a story. Behind it are years of experience, creativity, exploration and dedication.</p>
-        <p>Buying original art is a wonderful way to bring something unique and meaningful into your life, while supporting the person who created it.</p>
-        <p>Our standard commission is 15% on eligible completed sales. It helps fund PlotArt's running costs, promotion and support, while leaving 85% of the artwork price with the artist before their own costs.</p>
-        <p>We respect the prices artists place on their work. With original artworks available across a wide range of prices, there is something meaningful to discover at every budget.</p>
+        <h2 id="paWhyTitle">More value. More respect.<br><span>More for artists.</span></h2>
+        <p class="pa-why-intro">Original art brings something unique into your life.</p>
       </div>
-      <div class="pa-why-comparison" aria-label="Illustrative commission comparison for an artwork priced at 12,000 euro">
-        <p class="pa-why-example">A €12,000 artwork</p>
-        <div class="pa-why-row">
-          <div class="pa-why-label"><span>Commercial gallery example · 50%</span><strong>€6,000</strong></div>
-          <div class="pa-why-bar" aria-hidden="true"><span style="flex:50">50%</span><span style="flex:50">50%</span></div>
-          <p class="pa-why-split">Artist's share €6,000 · Commission €6,000</p>
-        </div>
-        <div class="pa-why-row">
-          <div class="pa-why-label"><span>PlotArt · 15%</span><strong>€10,200</strong></div>
-          <div class="pa-why-bar" aria-hidden="true"><span style="flex:85">85%</span><span style="flex:15">15%</span></div>
-          <p class="pa-why-split">Artist's share €10,200 · Commission €1,800</p>
-        </div>
-        <p class="pa-why-legend"><span><i aria-hidden="true"></i> Artist's share</span><span><i aria-hidden="true"></i> Commission</span></p>
-        <div class="pa-why-extra"><strong>€4,200 more</strong><p>for the artist at the same selling price.</p></div>
-        <p class="pa-why-note">Illustration, not an actual sale. Visual Artists Ireland describes a 50/50 commercial-gallery split as standard; individual agreements vary. Figures isolate commission on the same artwork price, excluding VAT, delivery, payment fees and artist expenses. The artist remains the seller.</p>
-      </div>
+      <img class="pa-why-mark" src="/assets/brand/plotart-logo-stacked.svg" width="70" height="78" alt="PlotArt">
     </div>
-    <div class="pa-why-story" aria-labelledby="paWhyStory">
-      <h3 id="paWhyStory">The story behind a €12,000 painting.</h3>
-      <p>What might go into creating one original work? This hypothetical example brings the time, craft and financial investment into focus. It is not the price breakdown of a particular painting or artist, nor a formula for valuing art.</p>
-      <div class="pa-why-story-grid">
-        <div class="pa-why-work">
-          <span class="pa-why-big">350 hours</span>
-          <strong>At the canvas, in our example</strong>
-          <p>Beyond those hours are research, location visits, experimentation, finishing and years of experience.</p>
-          <dl class="pa-why-expenses">
-            <div><dt>Canvas, paints, brushes and materials</dt><dd>€750</dd></div>
-            <div><dt>Professional framing</dt><dd>€250</dd></div>
-            <div><dt>Studio rent <small>(3 months allocated at €350/month)</small></dt><dd>€1,050</dd></div>
-            <div><dt>Travel, equipment and other costs</dt><dd>€250</dd></div>
-            <div class="pa-why-expenses-total"><dt>Illustrative business costs</dt><dd>€2,300</dd></div>
-          </dl>
+    <div class="pa-why-poster-body">
+      <div class="pa-why-cost-panel">
+        <p class="pa-why-kicker">The story behind the painting</p>
+        <div class="pa-why-numbers">
+          <div><p class="pa-why-price">€12,000</p><p class="pa-why-muted">Illustrative painting price</p></div>
+          <div><p class="pa-why-hours">350 hours</p><p class="pa-why-muted">At the canvas, plus research and preparation</p></div>
         </div>
-        <div class="pa-why-result">
-          <h4>What remains after these costs?</h4>
-          <dl class="pa-why-expenses">
-            <div><dt>Commercial gallery example <small>(€6,000 − €2,300)</small></dt><dd>€3,700</dd></div>
-            <div><dt>PlotArt <small>(€10,200 − €2,300)</small></dt><dd>€7,900</dd></div>
-          </dl>
-          <div class="pa-why-extra"><strong>€10.57 vs €22.57</strong><p>Equivalent per painting hour, using 350 hours.</p></div>
-          <p class="pa-why-note">Not wages or take-home pay. The calculation excludes additional unpaid work, other overheads, tax and any applicable payment charges.</p>
-          <div class="pa-why-living">
-            <h4>Supporting a life and a practice</h4>
-            <span class="pa-why-big">€605/week</span>
-            <p>A 2025 Irish minimum essential living-cost scenario for a single working-age adult in private rental accommodation in Dublin. Actual households vary. Living costs are not a painting expense: artists meet housing, food and bills from their overall income, alongside sustaining their practice.</p>
+        <h3>Illustrative business costs</h3>
+        <dl class="pa-why-cost-list">
+          <div><dt>Materials &amp; framing</dt><dd>€1,000</dd></div>
+          <div><dt>Studio rent · 3 months</dt><dd>€1,050</dd></div>
+          <div><dt>Travel &amp; other costs</dt><dd>€250</dd></div>
+          <div class="pa-why-total"><dt>Total</dt><dd>€2,300</dd></div>
+        </dl>
+      </div>
+      <div class="pa-why-graph-panel">
+        <p class="pa-why-kicker">Where the €12,000 goes</p>
+        <div class="pa-why-chart-row">
+          <div class="pa-why-chart-title"><h3>Commercial gallery</h3><span>50% commission example</span></div>
+          <div class="pa-why-stacked" aria-hidden="true">
+            <div class="pa-why-artist" style="flex:3700"><span>€3,700</span></div><div class="pa-why-cost" style="flex:2300"><span>€2,300</span></div><div class="pa-why-commission" style="flex:6000"><span>€6,000</span></div>
           </div>
+          <p class="pa-why-chart-values">Artist after stated costs €3,700 · Business costs €2,300 · Commission €6,000</p>
         </div>
+        <div class="pa-why-chart-row">
+          <div class="pa-why-chart-title"><h3>PlotArt</h3><span>15% standard commission</span></div>
+          <div class="pa-why-stacked" aria-hidden="true">
+            <div class="pa-why-artist" style="flex:7900"><span>€7,900</span></div><div class="pa-why-cost" style="flex:2300"><span>€2,300</span></div><div class="pa-why-commission" style="flex:1800"><span>€1,800</span></div>
+          </div>
+          <p class="pa-why-chart-values">Artist after stated costs €7,900 · Business costs €2,300 · Commission €1,800</p>
+        </div>
+        <div class="pa-why-legend" aria-hidden="true"><span><i class="pa-why-artist"></i> Artist after stated costs</span><span><i class="pa-why-cost"></i> Business costs</span><span><i class="pa-why-commission"></i> Commission</span></div>
+        <div class="pa-why-win"><strong>€4,200</strong><span>more for the artist.</span></div>
+        <p class="pa-why-win-note">Same price. More to support the artist’s life and work.</p>
       </div>
-      <p class="pa-why-note">All artwork inputs are illustrative. The studio assumption is comparable to published Patrick Street Studios rents (€250–€400/month). The living-cost benchmark comes from the Vincentian MESL Research Centre (2025), Table 2, p. 27, for its urban single-adult employment scenario; it is not artist-specific. Full source links below.</p>
     </div>
-    <details class="pa-why-detail">
-      <summary>What else goes into the value of original art?</summary>
-      <div class="pa-why-costs">
-        <div><strong>Time and expertise</strong><p>Research, location visits, studies, preparation, making, reworking and finishing. The hours vary with the artist, medium and work.</p></div>
-        <div><strong>Materials and production</strong><p>Paint, canvas or board, brushes, equipment, primers, varnish, framing and photography. For example, selected 37ml artist-grade oil colours were listed from €11.17 to €32.80 per tube in December 2026; this is a retail example, not a painting's materials bill.</p></div>
-        <div><strong>Keeping a practice alive</strong><p>Studio rent, utilities, insurance, travel, administration and the time invested in work that may not sell. A sale helps sustain the next piece.</p></div>
-      </div>
-      <h3>Why fair pay matters</h3>
-      <p>Irish research on the Basic Income for the Arts pilot (2025) found that recipients spent about 11 additional hours each week on creative practice and invested about €250 more per month in their practice than the comparison group. Supporting a sustainable livelihood can give artists more space to create.</p>
-      <p>Commercial galleries provide valuable services and incur real costs, including exhibitions, staffing and premises. PlotArt offers a different model. Our aim is to connect buyers with original Irish art while helping artists retain more of its value.</p>
-      <!-- Future Behind the Painting case studies may be added after artists approve their publication and identifying details. -->
-      <h3>Sources and further reading</h3>
-      <ul class="pa-why-sources">
-        <li><a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland, Artists, Commercial Galleries &amp; the International Art Market</a> (commercial-gallery benchmark and costs).</li>
-        <li><a href="https://visualartists.ie/how-to-manual/budgeting-and-financing">Visual Artists Ireland, Budgeting and Financing</a> (practice overheads and materials).</li>
-        <li><a href="https://patrickstreetstudios.com/">Patrick Street Studios, studio rates</a> (published fees, checked 17 December 2026).</li>
-        <li><a href="https://budgeting.ie/wp-content/uploads/2025/11/MESL-2025.pdf">Vincentian MESL Research Centre (2025), Minimum Essential Standard of Living</a>, Table 2, p. 27; housing assumptions, p. 41.</li>
-        <li><a href="https://artscouncil.ie/wp-content/uploads/2024/11/Paying-the-Artist-Policy.pdf">The Arts Council (2020), Paying the Artist</a> (fair and equitable remuneration).</li>
-        <li><a href="https://assets.gov.ie/static/documents/25207450/2-year_report.pdf">Feldkircher &amp; O'Donnell (2025), Basic Income for the Arts: Impact Assessment (2 years)</a>, p. 3.</li>
-        <li><a href="https://www.jacksonsart.com/en-ie/brands/winsor-newton/w-n-artist-oils">Jackson's Art, Winsor &amp; Newton Artist Oil colours</a> (selected retail prices checked 17 December 2026; prices may change).</li>
-        <li><a href="join.html">PlotArt artist terms</a> (commission scope and applicable exclusions).</li>
+    <div class="pa-why-foot">
+      <p>Illustrative time and costs, not an individual artist’s accounts. Remaining amounts are before tax, VAT, payment fees and additional expenses. 50% gallery benchmark: <a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland</a>; individual agreements vary.</p>
+      <p>PlotArt's 15% applies to eligible completed sales. It helps fund running costs, promotion and support.</p>
+    </div>
+  </div>
+  <div class="pa-why-poster-actions">
+    <details class="pa-why-poster-sources">
+      <summary>About the figures and sources</summary>
+      <p>The graphic illustrates a hypothetical artwork, not a quotation or pricing formula. The €2,300 allowance combines €750 for art materials, €250 for framing, three months at €350/month for studio rental, and €250 for travel, equipment and other costs. Time at the canvas is only part of an artist’s working life.</p>
+      <p>Commercial galleries provide valuable services and incur expenses; commission terms vary. Examples assume the same artwork selling price, with the artist receiving €6,000 or €10,200 before the stated business costs.</p>
+      <p>Living costs are separate from the cost of making a painting. For context, the Vincentian MESL Research Centre (2025) reported €605 per week in its urban single-adult employment scenario, with private rental accommodation in Dublin. Household costs vary and the benchmark is not specific to artists.</p>
+      <ul>
+        <li><a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland — commercial-gallery commission benchmark</a></li>
+        <li><a href="https://visualartists.ie/how-to-manual/budgeting-and-financing">Visual Artists Ireland — practice costs and budgeting</a></li>
+        <li><a href="https://patrickstreetstudios.com/">Patrick Street Studios — published monthly studio rates (€250–€400)</a></li>
+        <li><a href="https://budgeting.ie/wp-content/uploads/2025/11/MESL-2025.pdf">Vincentian MESL Research Centre (2025) — living cost scenario, Table 2, p. 27</a></li>
+        <li><a href="https://artscouncil.ie/wp-content/uploads/2024/11/Paying-the-Artist-Policy.pdf">The Arts Council — Paying the Artist</a></li>
+        <li><a href="join.html">PlotArt artist terms</a></li>
       </ul>
     </details>
-    <div class="pa-why-links"><a class="pa-btn pa-btn--solid" href="artworks/" data-pa-track="home_why_buy_browse">Discover original Irish art <span aria-hidden="true">→</span></a><a href="original-art-under-500/" data-pa-track="home_why_buy_under_500">Art under €500</a></div>
+    <a class="pa-btn pa-btn--solid" href="artworks/" data-pa-track="home_why_buy_browse">Discover original Irish art <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <!-- pa-why-buy:end -->
