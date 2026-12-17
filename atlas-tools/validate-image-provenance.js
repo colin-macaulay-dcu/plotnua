@@ -675,6 +675,13 @@ const FOUNDER_COVERAGE_CARDS = [
     "product_id": "recfFcnNP9ZV4BcVW",
     "organisation": "Garden Rooms",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "7a30f666bc4246629213eeec4daa249cac314250b5e0c914f2b67fd4254b02cf",
+    "asset": "assets/img/7a30f666bc424662.webp",
+    "product_id": "recXi7u4Hv7tTcB80",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_COVERAGE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',

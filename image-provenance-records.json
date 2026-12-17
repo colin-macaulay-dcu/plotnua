@@ -51645,6 +51645,35 @@
       "permitted_surfaces": [
         "product-card"
       ]
+    },
+    {
+      "asset": "assets/img/7a30f666bc424662.webp",
+      "sha256": "7a30f666bc4246629213eeec4daa249cac314250b5e0c914f2b67fd4254b02cf",
+      "bytes": 154762,
+      "pixels": [
+        1067,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "recXi7u4Hv7tTcB80",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [
