@@ -346,3 +346,90 @@
   });
 })();
 /* pa-galleries-nav:end */
+
+
+/* Why buy from PlotArt? — gallery disclosure (mouse, keyboard and touch). */
+(function () {
+  'use strict';
+  function init() {
+    if (!document.body.classList.contains('pa') || document.querySelector('.pa-wb-banner,.pa-wb-gallery-bar')) return;
+    var hero = document.querySelector('main .pa-vg2-hero,main .pa-coll-hero,main .pa-ag-hero');
+    if (!hero) return;
+    var row = document.createElement('div');
+    row.className = 'pa-wb-gallery-bar';
+    row.innerHTML = '<div class="pa-wrap"><button type="button" class="pa-wb-trigger" aria-expanded="false" aria-controls="pa-wb-gallery-panel">Why buy from PlotArt?</button></div>';
+    hero.before(row);
+    var trigger = row.querySelector('button');
+    var panel = document.createElement('div');
+    panel.className = 'pa-wb-pop';
+    panel.id = 'pa-wb-gallery-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','region');
+    panel.setAttribute('aria-label','Why buy from PlotArt?');
+    panel.innerHTML = '<button type="button" class="pa-wb-close" aria-label="Close Why buy from PlotArt">×</button>' + "<div class=\"pa-wb-layout\">\n  <div class=\"pa-wb-story\">\n    <p class=\"pa-wb-kicker\">Why buy from PlotArt?</p>\n    <h2 class=\"pa-wb-title\">More for artists.</h2>\n    <div class=\"pa-wb-example\"><div><strong>€12,000</strong><span>Example painting price</span></div><div><strong>350 hours</strong><span>At the canvas</span></div></div>\n    <div class=\"pa-wb-costhead\"><span>Approximate business costs</span><strong>€2,750 total</strong></div>\n    <dl class=\"pa-wb-costs\"><div><dt>Materials &amp; framing</dt><dd>€1,000</dd></div><div><dt>Studio · 3 months</dt><dd>€1,500</dd></div><div><dt>Travel &amp; other</dt><dd>€250</dd></div></dl>\n  </div>\n  <div class=\"pa-wb-comparison\">\n    <div class=\"pa-wb-row\" style=\"--a:3250fr;--b:2750fr;--c:6000fr;--first:27.08333%;--second:50.00000%\"><div class=\"pa-wb-rowhead\"><strong>Commercial gallery</strong><span>Approx. 50% commission</span></div><div class=\"pa-wb-chart\"><div class=\"pa-wb-seg pa-wb-artist\"><span>Artist after listed costs</span><strong>€3,250</strong></div><div class=\"pa-wb-seg pa-wb-cost\"><span>Business costs</span><strong>€2,750</strong></div><div class=\"pa-wb-seg pa-wb-commission\"><span>Commission</span><strong>€6,000</strong></div></div><div class=\"pa-wb-strip\" aria-hidden=\"true\"></div></div>\n    <div class=\"pa-wb-row\" style=\"--a:7450fr;--b:2750fr;--c:1800fr;--first:62.08333%;--second:85.00000%\"><div class=\"pa-wb-rowhead\"><strong>PlotArt</strong><span>15% standard commission</span></div><div class=\"pa-wb-chart\"><div class=\"pa-wb-seg pa-wb-artist\"><span>Artist after listed costs</span><strong>€7,450</strong></div><div class=\"pa-wb-seg pa-wb-cost\"><span>Business costs</span><strong>€2,750</strong></div><div class=\"pa-wb-seg pa-wb-commission\"><span>Commission</span><strong>€1,800</strong></div></div><div class=\"pa-wb-strip\" aria-hidden=\"true\"></div></div>\n    <p class=\"pa-wb-win\"><strong>€4,200</strong> more for the artist.</p>\n    <p class=\"pa-wb-same\">Same price. More to support the artist’s life and work.</p>\n  </div>\n  <div class=\"pa-wb-bottom\"><p>Respect the art. Respect the artist.</p><details class=\"pa-wb-sources\"><summary>About the figures &amp; sources</summary><p>A hypothetical example, not the finances of any individual artist. Studio rent is illustrated at €500/month for three months, not a national average. Remaining amounts are before tax, VAT, payment fees and additional costs. Gallery commissions vary; PlotArt’s standard 15% applies to eligible completed sales. Gallery services also have value. The comparison assumes the same selling price. We respect artists’ asking prices and do not offer discounts on their behalf.</p><ul><li><a href=\"https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2\">Visual Artists Ireland — gallery commission benchmark</a></li><li><a href=\"https://visualartists.ie/advert/studio-vacancy-studio-available-from-universal-art-supplies\">Visual Artists Ireland — November 2026 studio listing</a></li><li><a href=\"https://patrickstreetstudios.com/\">Patrick Street Studios — published studio rents</a></li></ul></details></div>\n</div>";
+    document.body.appendChild(panel);
+    var closeButton = panel.querySelector('.pa-wb-close');
+    var pinned = false, timer = null, suppressFocus = false;
+    function cancelClose() { if (timer !== null) clearTimeout(timer); timer = null; }
+    function position() {
+      if (panel.hidden) return;
+      var h = window.innerHeight;
+      var top = trigger.getBoundingClientRect().bottom + 7;
+      panel.style.top = Math.max(12, Math.min(top, h - Math.min(panel.offsetHeight,h - 24) - 12)) + 'px';
+    }
+    function show(pin) {
+      cancelClose();
+      if (pin) pinned = true;
+      if (panel.hidden) {
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded','true');
+      }
+      position();
+    }
+    function hide(restoreFocus) {
+      cancelClose();
+      pinned = false;
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded','false');
+      if (restoreFocus) {
+        suppressFocus = true;
+        trigger.focus({preventScroll:true});
+        suppressFocus = false;
+      }
+    }
+    function queueClose() {
+      cancelClose();
+      if (pinned) return;
+      timer = setTimeout(function () {
+        if (!pinned && !panel.matches(':hover') && !trigger.matches(':hover') && !panel.contains(document.activeElement) && document.activeElement !== trigger) hide(false);
+      }, 240);
+    }
+    trigger.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(false); });
+    trigger.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') queueClose(); });
+    trigger.addEventListener('focus', function () { if (!suppressFocus && trigger.matches(':focus-visible')) show(false); });
+    trigger.addEventListener('blur', queueClose);
+    trigger.addEventListener('click', function () {
+      if (pinned && !panel.hidden) { hide(true); return; }
+      show(true);
+      closeButton.focus({preventScroll:true});
+    });
+    panel.addEventListener('pointerenter', cancelClose);
+    panel.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') queueClose(); });
+    panel.addEventListener('focusin', cancelClose);
+    panel.addEventListener('focusout', queueClose);
+    panel.addEventListener('toggle', position, true);
+    closeButton.addEventListener('click', function () { hide(true); });
+    document.addEventListener('pointerdown', function (e) {
+      if (!panel.hidden && !panel.contains(e.target) && !row.contains(e.target)) hide(panel.contains(document.activeElement));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) {
+        hide(panel.contains(document.activeElement) || document.activeElement === trigger);
+      }
+    });
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', function () { if (!panel.hidden && !pinned) hide(false); }, {passive:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
