@@ -15871,6 +15871,118 @@
       "source": "N.I. Couriers' (NiC) logo, from N.I. Couriers' email of 25 Nov 2026 (sha256 febf1b30093891e9…, 809 × 228 PNG); use founder-confirmed 25 Nov 2026; PlotNua copy resized only (transparency kept), not recoloured, cropped or redrawn."
     },
     {
+      "asset": "plotart/assets/services/ias-logo.png",
+      "sha256": "56e87e959d23e8a7e5e5dec73bb94e742ade5529a4a701cb4ea85ef9f46dbac7",
+      "bytes": 84281,
+      "pixels": [
+        568,
+        130
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Logo",
+      "source": "Irish Art Services' logo, Irish_Art_Services_Logo.png from the PlotArt media pack supplied 17 Dec 2026 (sha256 687c5a50073d188f…, 730 × 167, on white); PlotNua copy: resized proportionally to 130 px high only; not trimmed, recoloured or distorted."
+    },
+    {
+      "asset": "plotart/assets/services/ias-transport-1128.jpg",
+      "sha256": "050243cf1989929b353a31e4c1c8976809b1c3669d7eaef0d086b6385363bbcd",
+      "bytes": 156323,
+      "pixels": [
+        1128,
+        752
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' specialist-transport photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Transport-2.jpg, 17 Dec 2026 (sha256 8b1472c07a2e8a53…, 1200 × 900); PlotNua web copy: cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate is not shown, resized and recompressed, metadata stripped; no recolouring."
+    },
+    {
+      "asset": "plotart/assets/services/ias-transport-1128.webp",
+      "sha256": "9e7640d070898fd77ef63929d4cec95df1354c71b576390043917b12697451de",
+      "bytes": 101280,
+      "pixels": [
+        1128,
+        752
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' specialist-transport photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Transport-2.jpg, 17 Dec 2026 (sha256 8b1472c07a2e8a53…, 1200 × 900); PlotNua web copy: cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate is not shown, resized and recompressed, metadata stripped; no recolouring."
+    },
+    {
+      "asset": "plotart/assets/services/ias-transport-800.webp",
+      "sha256": "69d9936f8355a5ff25058ad15df3cacac027da32b4a0459044dc0014eb890cfe",
+      "bytes": 60442,
+      "pixels": [
+        800,
+        533
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' specialist-transport photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Transport-2.jpg, 17 Dec 2026 (sha256 8b1472c07a2e8a53…, 1200 × 900); PlotNua web copy: cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate is not shown, resized and recompressed, metadata stripped; no recolouring."
+    },
+    {
+      "asset": "plotart/assets/services/ias-installation-1200.jpg",
+      "sha256": "0b6f6a335adb021c6addaecf0b29e8aeb550640ba4b6390415fdcaebc070ef0c",
+      "bytes": 200534,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' art installation photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg, 17 Dec 2026 (sha256 640bac22ff3a113c…, 1200 × 900); PlotNua web copy: full frame (no crop), recompressed (and an 800 px WebP), metadata stripped; no recolouring or other edit."
+    },
+    {
+      "asset": "plotart/assets/services/ias-installation-1200.webp",
+      "sha256": "8176b461659b6d35768e76381276146a12610620ed91b67d447c686981d03dcf",
+      "bytes": 113926,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' art installation photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg, 17 Dec 2026 (sha256 640bac22ff3a113c…, 1200 × 900); PlotNua web copy: full frame (no crop), recompressed (and an 800 px WebP), metadata stripped; no recolouring or other edit."
+    },
+    {
+      "asset": "plotart/assets/services/ias-installation-800.webp",
+      "sha256": "1c99029711581e02797e0732dbba1ba563bf2423eaea7164866d649528493efb",
+      "bytes": 66572,
+      "pixels": [
+        800,
+        600
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-IRISHARTSERVICES",
+        "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217"
+      },
+      "supplier_label": "Photograph",
+      "source": "Irish Art Services' art installation photograph, selected by the provider in its PlotArt media pack and retrieved byte-exact from the supplied link https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg, 17 Dec 2026 (sha256 640bac22ff3a113c…, 1200 × 900); PlotNua web copy: full frame (no crop), recompressed (and an 800 px WebP), metadata stripped; no recolouring or other edit."
+    },
+    {
       "ai_involvement": "none",
       "artist_slug": "david-king",
       "asset": "plotart/artists/david-king/img/portrait-600.webp",
