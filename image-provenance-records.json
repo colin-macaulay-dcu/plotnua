@@ -48735,223 +48735,6 @@
     {
       "ai_involvement": "none",
       "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-600.webp",
-      "bytes": 39588,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        478,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "438318cddd34538bce9f1691a15dc04ffc47ef7bbbaaa75eaf84dc992ef07727",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-1200.webp",
-      "bytes": 117580,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        957,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d5ce89dae2dafdf15ae851df90a6974ae57e470e01b09f21e3129a72fdefad2f",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-2000.webp",
-      "bytes": 225714,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1595,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f9673d43ed4588e89d5a8dd2f6b68f1170e4dc28e5641f61065cc16321ae38f6",
-      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-600.webp",
-      "bytes": 27650,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d613de9fed40132081b842875ebc4963d1a90e4d9b551da349add854a013fdd7",
-      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-2000.webp",
-      "bytes": 182002,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "13e97baca2780ee8597887ad71b3001685eaaa4684a39937b8e7934e435ba3c0",
-      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-600.webp",
-      "bytes": 21092,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0d3cc869302c75be19fdf3ee1b2364880161db3b464a63a7077fec107e549652",
-      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-2000.webp",
-      "bytes": 145996,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5a998d635f5815d94e9b445e028739308cf41550c7aa660c6309d8ca22bc4c83",
-      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
-      "subject": "artwork",
-      "work_slug": "the-kinsugi-klub"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/no-kaiser-no-crown-1-600.webp",
       "bytes": 78196,
       "class": "ARTIST_SUPPLIED_ARTWORK",
@@ -49227,6 +49010,223 @@
       "source_sha256": "3d732c2c8e8664018408104383a5e17e30ef90412e33023e71a48e2473a41740",
       "subject": "artwork",
       "work_slug": "no-kaiser-no-crown"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-600.webp",
+      "bytes": 39588,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        478,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "438318cddd34538bce9f1691a15dc04ffc47ef7bbbaaa75eaf84dc992ef07727",
+      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-1200.webp",
+      "bytes": 117580,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        957,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d5ce89dae2dafdf15ae851df90a6974ae57e470e01b09f21e3129a72fdefad2f",
+      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-1-2000.webp",
+      "bytes": 225714,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1595,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f9673d43ed4588e89d5a8dd2f6b68f1170e4dc28e5641f61065cc16321ae38f6",
+      "source_sha256": "ba1ffe7b940b646651278209485529ddfd9a94dc78319efc666174b294ac08dc",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-600.webp",
+      "bytes": 27650,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d613de9fed40132081b842875ebc4963d1a90e4d9b551da349add854a013fdd7",
+      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-2-2000.webp",
+      "bytes": 182002,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13e97baca2780ee8597887ad71b3001685eaaa4684a39937b8e7934e435ba3c0",
+      "source_sha256": "0ef041c20016b4c7882530b7809e9d0ab39a8f8832f1b2ab48275a0bf56d1c87",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-600.webp",
+      "bytes": 21092,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0d3cc869302c75be19fdf3ee1b2364880161db3b464a63a7077fec107e549652",
+      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/the-kinsugi-klub-3-2000.webp",
+      "bytes": 145996,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5a998d635f5815d94e9b445e028739308cf41550c7aa660c6309d8ca22bc4c83",
+      "source_sha256": "ddaa16d47d6dea4fb3e282aec82b25bceef7284b55328367e2ead1b29bf36721",
+      "subject": "artwork",
+      "work_slug": "the-kinsugi-klub"
     },
     {
       "ai_involvement": "none",
