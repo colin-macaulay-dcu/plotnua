@@ -288,10 +288,12 @@ console.log('-'.repeat(78));
      a lower-cost card is the same test below the band; above-band never. */
   check('the in-band section is budgetFit() === 2 only',
         has('const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))') === 1);
-  check('discovery cards render directly on the shortlist',
-        has('pnSlRenderDiscoveries(sel, rows);') === 1 && has('id="pnSlFull"') === 0);
-  check('the shortlist wildcard applies Irish delivery and stock checks',
-        has('}, shownIds, usable);') === 1);
+  check('the wildcard occupies a shortlist slot and replaces the separate discovery section',
+        has('sel.picked.slice(0, -1)') === 1 && has('grid.appendChild(pnSlWildcardCard(wildcard, n))') === 1
+        && has('id="pnSlDiscover"') === 0 && has('id="pnSlFull"') === 0);
+  check('the shortlist wildcard applies Irish delivery, stock and publication checks',
+        has("entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'") === 1
+        && has('!pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product)') === 1);
   check('the lower-cost section is budgetFit() === 2 below the band only',
         has('list.filter(e => budgetFit(e.product, below) === 2 && reachable(e))') === 1);
   check('the old ungated pool line is GONE',

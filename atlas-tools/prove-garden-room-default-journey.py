@@ -98,6 +98,10 @@ def main():
                         pg.wait_for_selector('#pnShortlistPanel:not([hidden])', timeout=20000)
                         cards = lambda sel: pg.eval_on_selector_all(sel + ' > li', 'e=>e.map(li=>({id:li.dataset.productId,maker:li.querySelector(".pn-sl-maker").textContent,text:li.classList.contains("is-text"),ai:li.getAttribute("data-image")==="ai-illustration",cap:(li.querySelector(".pn-sl-aicap")||{}).textContent||"",capAfter:!!(li.querySelector(".pn-sl-aicard")&&li.querySelector(".pn-sl-aicard").nextElementSibling===li.querySelector(".pn-sl-aicap"))}))')
                         lead, lower = cards('#pnSlGrid'), cards('#pnSlLowerGrid')
+                        wildcard = pg.locator('#pnSlGrid > .is-wildcard')
+                        wildcard_id = wildcard.get_attribute('data-product-id') if wildcard.count() else None
+                        grid_size = len(lead)
+                        lead = [c for c in lead if c['id'] != wildcard_id]
                         head = pg.inner_text('#pnSlHeadline')
                         tag = f'{vp} {style} {budget}'
                         F = lambda m: fails.append(f'{tag}: {m}')
@@ -138,8 +142,12 @@ def main():
                         elif lower: F('lower-cost section shown without a budget')
                         # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
                         if pg.locator('#pnSlFull').count(): F('separate assessment still present')
-                        if not pg.locator('#pnSlDiscoverGrid').get_by_text('Plot Twist', exact=True).count():
-                            F('Plot Twist missing from main results')
+                        if pg.locator('#pnSlDiscover').count(): F('separate discovery section still present')
+                        if style == 'modern' and budget == '30k-plus':
+                            if grid_size != 6 or len(lead) != 5 or wildcard_id != 'recyc7vNON16NzYFD':
+                                F('expected five matches and one wildcard in the same grid')
+                            if 'plus a Wildcard' not in head: F('wildcard is missing from the results headline')
+                        elif wildcard_id: F('wildcard shown outside the Modern €30,000+ search')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()
