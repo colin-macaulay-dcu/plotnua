@@ -1263,7 +1263,7 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 /* Why buy from PlotArt? — artist-first campaign, 17 Dec 2026.
    The palette is local to this campaign; no changes to artwork or checkout. */
 body.pa .pa-wb-banner,body.pa .pa-wb-pop{
-  --wb-bg:#343638;--wb-pink:#ff63b8;--wb-green:#ccff47;--wb-cyan:#5ce0e3;--wb-grey:#686b6e;--wb-ivory:#f4f0eb;--wb-muted:#d0d0ce;--wb-line:#57595b;
+  --wb-bg:#333537;--wb-pink:#ff63b8;--wb-green:#ccff47;--wb-cyan:#5ce0e3;--wb-grey:#686b6e;--wb-ivory:#f4f0eb;--wb-muted:#d0d0ce;--wb-line:#57595b;
   background:var(--wb-bg);color:var(--wb-ivory);font-family:var(--sans);line-height:1.25;
 }
 .pa-wb-banner{width:100%;margin:16px 0 24px;scroll-margin-top:96px;border-block:1px solid #57595b}
