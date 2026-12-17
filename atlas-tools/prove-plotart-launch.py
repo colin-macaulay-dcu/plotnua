@@ -287,7 +287,7 @@ APPROVED_15_MARKUP = []
 # region is governed; changed content, other prices and other commission statements remain refused.
 WHY_BUY_BEGIN = "<!-- pa-why-buy:begin -->"
 WHY_BUY_END = "<!-- pa-why-buy:end -->"
-WHY_BUY_SHA256 = "ca91ac39e401ba1c0b54e10dee9586e1d3aba9a176b79d8df090e319acf1d6f4"
+WHY_BUY_SHA256 = "f0e02f885cbef84b9d5b521b912d10854672180832fd8206ae66f06ee2dd2385"
 
 def outside_governed_why_buy(document, name):
     if name != "index.html":
