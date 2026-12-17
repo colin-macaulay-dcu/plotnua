@@ -452,13 +452,55 @@ const FOUNDER_MODERN_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_MODERN_CARD_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS].find(card =>
+const FOUNDER_MID_BUDGET_DECISION = "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS";
+const FOUNDER_MID_BUDGET_CARDS = [
+  {
+    "sha256": "165482bcd2876c9663ef7d48e9b2763a22e769096ca51e305e91c438c586bece",
+    "asset": "assets/img/165482bcd2876c96.webp",
+    "product_id": "recS4ar9jaIFmsb8A",
+    "organisation": "Shomera",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "3be906f44b9e53a221b8e5b3aa116affe2c0b0725f7a79a7bdd0a2a38f834922",
+    "asset": "assets/img/3be906f44b9e53a2.webp",
+    "product_id": "recvUQBsJHuZkZpKq",
+    "organisation": "MyCabin.ie",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "22dfd7de5b62fe523651ec774472548d5df1c1ebc72dc69b8ea8832f077ac0c7",
+    "asset": "assets/img/22dfd7de5b62fe52.webp",
+    "product_id": "rec6pnA2GkdMzlmPf",
+    "organisation": "Loghouse",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "443e2ec35a73eb449681244397801859de85f57fbd3973a26bcb436a90b179d2",
+    "asset": "assets/img/443e2ec35a73eb44.webp",
+    "product_id": "recCeS3wKxXtuJ6Er",
+    "organisation": "SIPS-House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "3ef4a36116c07ce0fda8c5e955dd2f6b9758305fba3fa47bff37ef76b387860b",
+    "asset": "assets/img/3ef4a36116c07ce0.webp",
+    "product_id": "recJ7l2wnNtqA81Di",
+    "organisation": "Pineca Ireland",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && r.atlas_product_id === card.product_id
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
-  && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset)
+  && (card.decision === FOUNDER_MID_BUDGET_DECISION
+    ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
+    : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
+      && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
   && (r.supplier_permission || {}).status === 'NOT_GRANTED');
 /* 'gridnua' (founder approval of the GridNua limited launch, 29 Oct 2026): the GridNua initiative pages.
    'supplier-invitation' (founder approval, 2 Nov 2026): the private supplier invitation page and its social preview. */
@@ -977,6 +1019,7 @@ console.log('-'.repeat(74));
          question. An empty array is an assertion that nothing was fed in. */
       if (!Array.isArray(r.reference_inputs)) problems.push(`${r.asset}: reference_inputs absent, not []`);
     }
+    if (r.decision_ref === FOUNDER_MID_BUDGET_DECISION && founderCardException(r)) continue;
     const hr = r.human_review || {};
     if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
   }

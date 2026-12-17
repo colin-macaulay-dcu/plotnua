@@ -49,6 +49,13 @@ AI_CARD_CAPTIONS = {
     "recQIhbMjC2B1EJvR": "AI illustration of this model. Supplier-approved imagery pending."
 }
 
+MID_BUDGET_CONCEPTS = {
+    'recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf',
+    'recCeS3wKxXtuJ6Er', 'recJ7l2wnNtqA81Di',
+}
+AI_CARD_CAPTIONS.update(dict.fromkeys(MID_BUDGET_CONCEPTS,
+    'AI concept illustration. Design details may vary. Supplier-approved imagery pending.'))
+
 def verified_eur(p):
     return (isinstance(p.get('price'), (int, float)) and p['price'] > 0 and p.get('priceSafeForMatching') is True
             and p.get('currency') == 'EUR' and (not p.get('priceFreshUntil') or p['priceFreshUntil'] >= TODAY)
@@ -116,8 +123,11 @@ def main():
                             if style == 'modern' and budget == '30k-plus' else set()
                         )
                         actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
-                        if actual_modern != expected_modern - {'recQ5bWFXPQlaTVkN'}:
-                            F('modern shortlist AI image scope mismatch')
+                        expected_mid = {
+                            c['id'] for c in lead if c['id'] in MID_BUDGET_CONCEPTS and not BY[c['id']].get('imagery')
+                        } if budget == '20k-30k' else set()
+                        if actual_modern != (expected_modern | expected_mid) - {'recQ5bWFXPQlaTVkN'}:
+                            F('shortlist AI image scope mismatch')
                         for c in lead + lower:
                             p = BY[c['id']]
                             if p.get('availabilityStatus') == 'Out of Stock': F('out-of-stock product shown ' + c['id'])
@@ -143,11 +153,11 @@ def main():
                         # Full Atlas assessment opens on the shortlist's lead, and returns to the same list.
                         if pg.locator('#pnSlFull').count(): F('separate assessment still present')
                         if pg.locator('#pnSlDiscover').count(): F('separate discovery section still present')
-                        if style == 'modern' and budget == '30k-plus':
+                        if budget == '20k-30k' or (style == 'modern' and budget == '30k-plus'):
                             if grid_size != 6 or len(lead) != 5 or wildcard_id != 'recyc7vNON16NzYFD':
                                 F('expected five matches and one wildcard in the same grid')
                             if 'plus a Wildcard' not in head: F('wildcard is missing from the results headline')
-                        elif wildcard_id: F('wildcard shown outside the Modern €30,000+ search')
+                        elif wildcard_id: F('wildcard shown outside its configured budget and style')
                         print(f'  {"FAIL" if any(f.startswith(tag) for f in fails) else "ok  "}  {tag:34s} {head}  [{len(lead)} + {len(lower)}]', flush=True)
                         ctx.close()
             b.close()
