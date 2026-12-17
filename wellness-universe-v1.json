@@ -21,7 +21,7 @@
     ]
   },
   "snapshotSha256": "31397887e2de5dc534d100a32c8a6791c3e9c9339b08df718f94dd0b45a66613",
-  "snapshotScope": "Atlas Core appoLZFWesvoPhZGR via the Airtable connector, 14 Oct 2026, with the five 14 Oct recorded contradictions written to Standards (all 153 Wellness / Sauna products, 11 organisations); internal governance data, never committed; targeted update 2026-10-16 for Irish Sauna Company (1 record(s), snapshot sha256 35695f8a4916c3fc); targeted update 2026-10-27 for Irish Sauna Company (7 record(s), snapshot sha256 7442073f692e12db); targeted update 2026-11-04 for Gardenhouse24 Ireland (6 record(s), snapshot sha256 9199a3bbc373333e); targeted update 2026-11-10 for Arctic Wellness (13 record(s), snapshot sha256 3e3598e557978c33); targeted update 2026-11-12 for Irish Sauna Company (4 record(s), snapshot sha256 bb828b7be7c18c50); targeted update 2026-11-12 for Pineca Ireland (34 record(s), snapshot sha256 c04d421a1d46dda1)",
+  "snapshotScope": "Atlas Core appoLZFWesvoPhZGR via the Airtable connector, 14 Oct 2026, with the five 14 Oct recorded contradictions written to Standards (all 153 Wellness / Sauna products, 11 organisations); internal governance data, never committed; targeted update 2026-10-16 for Irish Sauna Company (1 record(s), snapshot sha256 35695f8a4916c3fc); targeted update 2026-10-27 for Irish Sauna Company (7 record(s), snapshot sha256 7442073f692e12db); targeted update 2026-11-04 for Gardenhouse24 Ireland (6 record(s), snapshot sha256 9199a3bbc373333e); targeted update 2026-11-10 for Arctic Wellness (13 record(s), snapshot sha256 3e3598e557978c33); targeted update 2026-11-12 for Irish Sauna Company (4 record(s), snapshot sha256 bb828b7be7c18c50); targeted update 2026-11-12 for Pineca Ireland (34 record(s), snapshot sha256 c04d421a1d46dda1); targeted update 2026-12-17 for Polaris Sauna (3 record(s), snapshot sha256 2beea89f79d29c5d)",
   "sourceCategory": "Wellness / Sauna",
   "sourceCategoryCount": 177,
   "eligibleCount": 133,
@@ -4620,10 +4620,10 @@
       "productUrl": "https://polaris-sauna.ie/product/fibreglass-cold-plunge-tub-1-person/",
       "price": {
         "state": "VERIFIED_NUMERIC_PRICE",
-        "amount": 2500,
+        "amount": 2490,
         "currency": "EUR",
         "type": "Standard Price",
-        "basis": "Published price. The supplier does not state whether it includes VAT."
+        "basis": "Published price, including VAT."
       },
       "irish": {
         "state": "UNCONFIRMED"
@@ -4651,10 +4651,10 @@
       "productUrl": "https://polaris-sauna.ie/product/fibreglass-cold-plunge-tub-2-people/",
       "price": {
         "state": "VERIFIED_NUMERIC_PRICE",
-        "amount": 3500,
+        "amount": 3490,
         "currency": "EUR",
         "type": "Standard Price",
-        "basis": "Published price. The supplier does not state whether it includes VAT."
+        "basis": "Published price, including VAT."
       },
       "irish": {
         "state": "UNCONFIRMED"
@@ -4992,10 +4992,10 @@
       "productUrl": "https://polaris-sauna.ie/product/hot-tub-1-8m-oval/",
       "price": {
         "state": "VERIFIED_NUMERIC_PRICE",
-        "amount": 3200,
+        "amount": 4390,
         "currency": "EUR",
         "type": "Standard Price",
-        "basis": "Published price. The supplier does not state whether it includes VAT."
+        "basis": "Published price, including VAT."
       },
       "irish": {
         "state": "UNCONFIRMED"
