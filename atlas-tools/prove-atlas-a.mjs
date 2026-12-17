@@ -306,8 +306,9 @@ else {
        allowed; insulationRating Range-Level YEAR-ROUND INSULATED ->
        Product-Specific YEAR-ROUND USABILITY NOT ESTABLISHED, no longer an
        established read: -1 refused, +0 allowed. No other record moved. */
-    refused === 1504 ? ok('1,504 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,504 scope-limited refusals, measured ' + refused);
+    // Two Jeszara Deluxe sizes add six scope-limited evidence reads.
+    refused === 1510 ? ok('1,510 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,510 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
     allowed === 602 ? ok('602 model-level established reads allowed')
                     : bad('expected 602 model-level marks, measured ' + allowed);
