@@ -2,7 +2,7 @@
 """PlotArt · four galleries (Everyday added 15 Dec 2026). Builds:
 
   plotart/index.html               the region between the pa-galleries markers: the one heading "A new home for Irish art.",
-                                   the curatorial statement, the governed Why Buy campaign, and the four gallery entrances:
+                                   the curatorial statement and the four gallery entrances:
                                    Contemporary. · Spaces. · Being. · Everyday. (heading and tagline)
   plotart/gallery/index.html       the gallery tabs (pa-gallery-tabs markers) and the heading region (pa-gallery-hero
                                    markers): "Contemporary.", its tagline and its curatorial introduction. The collection,
@@ -45,7 +45,6 @@ S.HIRE_NAV = SEO.switches().get("art_for_hire_page") is True   # as plotart-gall
 E = S.E
 OPEN_FINE = "Artworks in PlotArt galleries are offered by their artists: PlotArt introduces buyers; the artist is the seller."
 HOME_BEGIN, HOME_END = "<!-- pa-galleries:begin -->", "<!-- pa-galleries:end -->"
-WHY_BUY_BEGIN, WHY_BUY_END = "<!-- pa-why-buy:begin -->", "<!-- pa-why-buy:end -->"
 TABS_BEGIN, TABS_END = "<!-- pa-gallery-tabs:begin -->", "<!-- pa-gallery-tabs:end -->"
 FOUNDER_IMG = ('<img src="assets/hero/founder-01-abstract.webp" width="1332" height="940" alt="Painting by Colin MacAulay: an abstract '
                'of bold yellow outlined shapes over deep violet loops and pink and blue lines on grey" decoding="async" fetchpriority="high">')
@@ -192,7 +191,7 @@ def tile(key, arts, work=None):
 
 
 # The curatorial statement (founder wording, 28 Nov 2026; not to be altered). It follows the homepage identity heading.
-# The founder-approved Why Buy campaign follows it, then the four gallery entrances.
+# The four gallery entrances follow it; Why Buy is displayed only in gallery pop-ups.
 STATEMENT_LINE = "Independently curated. Artist-led. Rooted in Ireland."
 STATEMENT_TEXT = ("PlotArt celebrates originality, artistic integrity and the individual creative voice. Through considered curation, "
                   "we bring together distinctive artistic practices from established and emerging artists, creating meaningful "
@@ -204,14 +203,13 @@ def statement():
     return '  <p class="pa-gx-line">%s</p>' % E(STATEMENT_LINE)
 
 
-def home_region(arts=None, avail=None, root=None, why_buy=None):
+def home_region(arts=None, avail=None, root=None):
     """avail: the homepage availability line's generated region (Commercial Conversion Sprint 1, founder approval 26 Nov
     2026): the discreet "Browse available artworks" link with its figures, directly after the gallery panels (design
     standard, 29 Nov 2026). This builder never writes its CONTENT: it keeps the region exactly as the publishing pipeline
     last refreshed it (plotart_search_content, checked by L3 and recomputed by L22)."""
     arts = entrances() if arts is None else arts
     avail = (C.BEGIN + "\n" + C.END) if avail is None else avail
-    why_buy = (WHY_BUY_BEGIN + "\n" + WHY_BUY_END) if why_buy is None else why_buy
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     works = {k: (opening_work(root, k) if S.gallery_state(k) == "open" else None) for k, *_ in S.GALLERIES}
     open_count, n = sum(bool(work) for work in works.values()), len(works)
@@ -221,7 +219,7 @@ def home_region(arts=None, avail=None, root=None, why_buy=None):
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH">\n'
             '<div class="pa-wrap pa-gx-intro">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
-            '</div>\n' + why_buy + '\n'
+            '</div>\n'
             '<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n'
             '  <h2 class="pa-gx-explore-title" id="exploreGalleriesH">Explore our galleries.</h2>\n'
             '  <p class="pa-gx-explore-copy">Choose a gallery below, or use the gallery links at the top of the page.</p>\n'
@@ -332,19 +330,13 @@ def plan(root, entrances_path=None):
     pa = os.path.join(root, "plotart")
     out = {}
     home = open(os.path.join(pa, "index.html"), encoding="utf-8").read()
-    why = re.findall(re.escape(WHY_BUY_BEGIN) + r".*?" + re.escape(WHY_BUY_END), home, re.S)
-    if len(why) != 1:
-        raise ValueError("index.html: expected exactly one Why Buy region")
     kept = C.REGION.findall(home)
     if len(kept) > 1:
         raise ValueError("index.html: more than one availability region")
     avail = kept[0] if kept else C.BEGIN + "\n" + C.content("index.html", SEO.public_packages(root)) + "\n" + C.END
-    # Why Buy is founder-governed content. Preserve it byte-for-byte, but place it in the generated homepage story between
-    # the opening statement and the gallery entrances. Removing it first also makes this operation idempotent once it is
-    # nested inside the gallery region.
-    home = replace_region(home, WHY_BUY_BEGIN, WHY_BUY_END, "", "index.html")
+    # Why Buy is gallery-only (founder decision 17 Dec 2026). Do not regenerate the former homepage campaign.
     out["index.html"] = replace_region(home, HOME_BEGIN, HOME_END,
-                                      home_region(entrances(entrances_path), avail, root, why[0]), "index.html")
+                                      home_region(entrances(entrances_path), avail, root), "index.html")
     vg = open(os.path.join(pa, "gallery", "index.html"), encoding="utf-8").read()
     vg = replace_region(vg, TABS_BEGIN, TABS_END, tabs_region("contemporary"), "gallery/index.html")
     out["gallery/index.html"] = replace_region(vg, HERO_BEGIN, HERO_END, hero_region(), "gallery/index.html")
