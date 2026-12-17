@@ -10099,6 +10099,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-google-panel gmp-place-details-compact{ display:block; margin-top:8px; }
   .pn-sl-google small{ display:block; margin-top:3px; font-weight:400; }
   .pn-sl-card.is-text{ background:var(--pj-band,#27282A); }
+  .pn-sl-card.is-wildcard {
+    background:#ff56b3; color:#21121a; border-color:#ff56b3;
+    --pj-ivory:#21121a; --pj-stone:#37202c; --pj-meta:#37202c;
+    --pj-bronze-text:#37202c; --pj-terra-text:#37202c; --pj-lime:#21121a;
+  }
+  .pn-sl-card.is-wildcard .pn-sl-actions { border-color:rgba(33,18,26,.35); }
   .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
   @media (max-width:600px){
     .pn-sl-grid{ grid-template-columns:1fr; gap:12px; }
@@ -10702,10 +10708,6 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     </header>
     <h3 class="pn-sl-sec-h" id="pnSlLeadH" hidden></h3>
     <ol class="pn-sl-grid" id="pnSlGrid"></ol>
-    <section class="pn-sl-lower" id="pnSlDiscover" aria-labelledby="pnSlDiscoverH" hidden>
-      <h3 class="pn-sl-sec-h" id="pnSlDiscoverH">More to discover</h3>
-      <ol class="pn-sl-grid is-secondary" id="pnSlDiscoverGrid"></ol>
-    </section>
     <section class="pn-sl-lower" id="pnSlLower" aria-labelledby="pnSlLowerH" hidden>
       <h3 class="pn-sl-sec-h" id="pnSlLowerH">Lower-cost options</h3>
       <p class="pn-sl-sec-sub" id="pnSlLowerSub"></p>
@@ -40597,86 +40599,31 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
   }
   function pnSlText(id, text){ const el = pnSl(id); if (el) el.textContent = text; }
-  function pnSlRenderDiscoveries(selection, rows){
-    const section = pnSl('pnSlDiscover');
-    const grid = pnSl('pnSlDiscoverGrid');
-    grid.replaceChildren();
-    const displayed = selection.picked.concat(selection.lower);
-    const shownIds = Object.fromEntries(displayed.map(entry => [entry.product.id, true]));
-    const primary = displayed[0];
-    const county = pnHomeownerCounty();
-    const usable = product => !pnSlOutOfStock(product)
-      && scoreAvailabilityConfidence(product).state === 'confirmed';
+  function pnSlMarkLocal(selection, rows){
+    const localRows = rows.filter(entry => !pnSlOutOfStock(entry.product)
+      && entry.availability?.state === 'confirmed'
+      && (!selection.band || budgetFit(entry.product, selection.band) === 2));
+    const primary = selection.picked[0];
+    const local = raLocalResolve(localRows, pnHomeownerCounty(),
+      primary && localRows.includes(primary) ? primary.product : null);
+    if (!local) return;
+    const card = Array.from(pnSl('pnSlGrid').children)
+      .find(item => item.dataset.productId === local.product.id);
+    if (card) card.querySelector('.pn-sl-body').prepend(
+      pnSlLine('is-yes', '✓', 'Local option · Based in your county · ' + local.county, ''));
+  }
 
-    function addProduct(label, product, explanation){
-      const entry = rows.find(candidate => candidate.product.id === product.id)
-        || { product, availability: scoreAvailabilityConfidence(product) };
-      const card = pnSlCard(entry, grid.children.length);
-      const body = card.querySelector('.pn-sl-body');
-      const heading = document.createElement('p');
-      heading.className = 'pn-sl-maker';
-      heading.textContent = label;
-      body.prepend(heading);
-      if (explanation) body.insertBefore(pnSlLine('is-why', '', explanation, ''), body.querySelector('.pn-sl-actions'));
-      grid.appendChild(card);
-      shownIds[product.id] = true;
-    }
-
-    const localRows = rows.filter(entry => usable(entry.product) &&
-      (!selection.band || budgetFit(entry.product, selection.band) === 2));
-    const local = raLocalResolve(localRows, county, primary && localRows.includes(primary) ? primary.product : null);
-    if (local) {
-      const existing = Array.from(pnSl('pnSlGrid').children).concat(Array.from(pnSl('pnSlLowerGrid').children))
-        .find(card => card.dataset.productId === local.product.id);
-      const label = 'Based in your county · ' + local.county;
-      if (existing) existing.querySelector('.pn-sl-body').prepend(pnSlLine('is-yes', '✓', 'Local option · ' + label, ''));
-      else addProduct('Local option', local.product, label);
-    }
-
-    const wildcard = primary && selectPlotTwist({
-      product: primary.product, ctx: { decisionProfile }
-    }, shownIds, usable);
-    if (wildcard) {
-      const price = wildcard.product.price;
-      const band = selection.band;
-      let note = '';
-      if (band) {
-        note = budgetFit(wildcard.product, band) === 1 ? 'Budget fit unverified.'
-          : price >= band.hi ? 'Above your ' + band.label + ' budget.'
-          : price < band.lo ? 'Below your ' + band.label + ' budget.' : '';
-      }
-      addProduct('Wildcard', wildcard.product, note);
-    }
-
-    const twist = pickHiddenPotential();
-    if (twist) {
-      const card = document.createElement('li');
-      card.className = 'pn-sl-card';
-      const figure = document.createElement('figure');
-      figure.className = 'pn-sl-media';
-      const image = document.createElement('img');
-      image.src = twist.img;
-      image.alt = twist.alt || '';
-      image.loading = 'lazy';
-      image.addEventListener('error', () => figure.remove());
-      figure.append(image);
-      const body = document.createElement('div');
-      body.className = 'pn-sl-body';
-      const label = document.createElement('p');
-      label.className = 'pn-sl-maker';
-      label.textContent = 'Plot Twist';
-      const title = document.createElement('h3');
-      title.className = 'pn-sl-name';
-      title.textContent = twist.headline || twist.name || '';
-      const link = document.createElement('a');
-      link.className = 'pn-sl-detail';
-      link.href = twist.href;
-      link.textContent = 'Explore this Discovery →';
-      body.append(label, title, pnSlLine('is-why', '', twist.hook || twist.line || '', ''), link);
-      card.append(figure, body);
-      grid.append(card);
-    }
-    section.hidden = !grid.children.length;
+  function pnSlWildcardCard(entry, index){
+    const card = pnSlCard(entry, index);
+    card.classList.add('is-wildcard');
+    const label = document.createElement('p');
+    label.className = 'pn-sl-maker';
+    label.textContent = 'Wildcard';
+    const body = card.querySelector('.pn-sl-body');
+    body.prepend(label);
+    body.insertBefore(pnSlLine('is-why', '', 'A mirrored glamping cabin for a different kind of outdoor retreat. Its published supply price is below your selected range.', ''),
+      body.querySelector('.pn-sl-actions'));
+    return card;
   }
 
   async function pnShortlistShow(){
@@ -40692,14 +40639,20 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const sel = pnSlSelect(rows);
     pnSlLast = sel;
     const band = sel.band;
-    const n = sel.picked.length;
-    const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
-    sel.picked.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
+    const wildcard = showModernImages && sel.picked.length === 6 && sel.lower.find(entry =>
+      entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'
+      && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product));
+    const matches = wildcard ? sel.picked.slice(0, -1) : sel.picked;
+    const lower = sel.lower.filter(entry => entry !== wildcard);
+    const n = matches.length;
+    const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
+    matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
+    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
-    sel.lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, n + i, showModernImages)));
-    pnSlRenderDiscoveries(sel, rows);
-    const confirmed = sel.picked.filter(e => e.availability && e.availability.state === 'confirmed').length;
+    lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages)));
+    pnSlMarkLocal(sel, rows);
+    const confirmed = matches.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
     const deliveryLine = n ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '.') : '';
@@ -40714,22 +40667,27 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       headline = (n === 1 ? 'One garden room' : n + ' garden rooms') + ' within your ' + band.label + ' budget.';
       sub = 'Each has a current, verified price inside your budget. ' + buysLine + ' ' + deliveryLine;
       status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
-        + (sel.lower.length ? ', and ' + sel.lower.length + ' lower-cost ' + (sel.lower.length === 1 ? 'option' : 'options') + ' listed separately.' : '.');
+        + (lower.length ? ', and ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
       headline = 'No verified garden room fits your ' + band.label + ' budget.';
       sub = 'Atlas holds no garden room with a current, verified euro price in this band that can be delivered to Ireland.'
-        + (sel.lower.length ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
+        + (lower.length ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
-        + (sel.lower.length ? '. ' + sel.lower.length + ' lower-cost ' + (sel.lower.length === 1 ? 'option is' : 'options are') + ' listed.' : '.');
+        + (lower.length ? '. ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option is' : 'options are') + ' listed.' : '.');
+    }
+    if (wildcard) {
+      headline = n + ' garden rooms within your ' + band.label + ' budget, plus a Wildcard.';
+      sub = 'The five garden rooms have verified prices in your range. The pink Wildcard is a lower-cost alternative.';
+      status += ' One Wildcard is also shown.';
     }
     pnSlText('pnSlHeadline', headline);
     pnSlText('pnSlSub', sub);
     const leadH = pnSl('pnSlLeadH');
     leadH.hidden = !(band && n);
-    leadH.textContent = band ? 'Within your budget' : '';
+    leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
     grid.hidden = !n;
     const lowerSec = pnSl('pnSlLower');
-    lowerSec.hidden = !sel.lower.length;
+    lowerSec.hidden = !lower.length;
     pnSlText('pnSlLowerH', n ? 'Lower-cost options' : 'Lower-cost options with verified prices');
     pnSlText('pnSlLowerSub', band ? 'Verified prices below your ' + band.label + ' range.' : '');
     pnSlText('pnSlMethod',
