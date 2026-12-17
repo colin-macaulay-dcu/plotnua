@@ -99,21 +99,6 @@
    "stem": "hedonic-free-dive-3"
   },
   {
-   "dhash": "f69ebaae8edcccac",
-   "source_sha256": "e96e2186b05e79218ecddcfa9806afc120d88db7ad42d796d1028c9f4ea3fe6e",
-   "stem": "fable-1"
-  },
-  {
-   "dhash": "1cfcc48c84b0b0b4",
-   "source_sha256": "2e48d1a3ddb01bf80fc86bf51375df57c89cad3406ffdda18a46246810c0005e",
-   "stem": "fable-2"
-  },
-  {
-   "dhash": "c3c0ccd4d6f6f0e0",
-   "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
-   "stem": "fable-3"
-  },
-  {
    "dhash": "f633333737b3b3b2",
    "source_sha256": "62fb454daeefc78c0ee4c28acf1179d1e01fbbce1e4cd5b72a445f54e831da00",
    "stem": "no-kaiser-no-crown-1"
@@ -132,10 +117,25 @@
    "dhash": "fffffeb6b7b7b3b7",
    "source_sha256": "3d732c2c8e8664018408104383a5e17e30ef90412e33023e71a48e2473a41740",
    "stem": "no-kaiser-no-crown-4"
+  },
+  {
+   "dhash": "f69ebaae8edcccac",
+   "source_sha256": "e96e2186b05e79218ecddcfa9806afc120d88db7ad42d796d1028c9f4ea3fe6e",
+   "stem": "fable-1"
+  },
+  {
+   "dhash": "1cfcc48c84b0b0b4",
+   "source_sha256": "2e48d1a3ddb01bf80fc86bf51375df57c89cad3406ffdda18a46246810c0005e",
+   "stem": "fable-2"
+  },
+  {
+   "dhash": "c3c0ccd4d6f6f0e0",
+   "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
+   "stem": "fable-3"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-16T18:40:55.741Z",
+  "approved_at": "2026-12-17T13:37:28.609Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-09T20:50:43.068Z",
   "licence_accepted_at": "2026-12-09T20:02:09.860Z",
@@ -143,7 +143,7 @@
   "permission_ref": "PA-PERM-a098t1q52ef",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -796,118 +796,6 @@
    "ai_involvement": "none",
    "ai_note": null,
    "availability": "available",
-   "d_cm": 5,
-   "description": "My work is always inspired by my life. The challenges & lessons I learn & my evolvement through it. To always look ahead and upward",
-   "h_cm": 150,
-   "id": "wte9jsnfws7",
-   "images": [
-    {
-     "alt": "Contemporary abstract large canvas Contemporary abstract in teal, turquoise and deep cobalt blue, with touches of mint green, lilac and ochre.",
-     "aspect": 0.86722,
-     "derivatives": [
-      {
-       "file": "fable-1-600.webp",
-       "long_edge": 600,
-       "pixels": [
-        520,
-        600
-       ]
-      },
-      {
-       "file": "fable-1-1200.webp",
-       "long_edge": 1200,
-       "pixels": [
-        1041,
-        1200
-       ]
-      },
-      {
-       "file": "fable-1-2000.webp",
-       "long_edge": 2000,
-       "pixels": [
-        1734,
-        2000
-       ]
-      }
-     ],
-     "photo_credit": null,
-     "pixels": [
-      3011,
-      3472
-     ],
-     "role": "main"
-    },
-    {
-     "alt": "Side angle, right",
-     "aspect": 0.75,
-     "derivatives": [
-      {
-       "file": "fable-2-600.webp",
-       "long_edge": 600,
-       "pixels": [
-        450,
-        600
-       ]
-      },
-      {
-       "file": "fable-2-2000.webp",
-       "long_edge": 2000,
-       "pixels": [
-        1500,
-        2000
-       ]
-      }
-     ],
-     "photo_credit": null,
-     "pixels": [
-      3024,
-      4032
-     ],
-     "role": "view"
-    },
-    {
-     "alt": "Side angle left",
-     "aspect": 0.75,
-     "derivatives": [
-      {
-       "file": "fable-3-600.webp",
-       "long_edge": 600,
-       "pixels": [
-        450,
-        600
-       ]
-      },
-      {
-       "file": "fable-3-2000.webp",
-       "long_edge": 2000,
-       "pixels": [
-        1500,
-        2000
-       ]
-      }
-     ],
-     "photo_credit": null,
-     "pixels": [
-      3024,
-      4032
-     ],
-     "role": "view"
-    }
-   ],
-   "materials": "Acrylic on canvas",
-   "medium": "Acrylic on canvas",
-   "price_eur": 12000,
-   "price_on_request": false,
-   "slug": "fable",
-   "title": "Fable",
-   "w_cm": 150,
-   "year": 2023
-  },
-  {
-   "ai_founder_decision": null,
-   "ai_involvement": "none",
-   "ai_note": null,
-   "availability": "available",
    "d_cm": 3.8,
    "description": "No Kaiser, No Crown\nI bow to no one.. Not to power, nor approval, & not the voice that says I can't.\nNo Kaiser, No Crown is answering to no ruler, no title and no expectations. It is about being unbowed, unafraid & standing apart.\nA scar, a stitch. A stitch, a strength",
    "h_cm": 150,
@@ -1042,6 +930,118 @@
    "title": "No Kaiser, No Crown",
    "w_cm": 150,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "My work is always inspired by my life. The challenges & lessons I learn & my evolvement through it. To always look ahead and upward",
+   "h_cm": 150,
+   "id": "wte9jsnfws7",
+   "images": [
+    {
+     "alt": "Contemporary abstract large canvas Contemporary abstract in teal, turquoise and deep cobalt blue, with touches of mint green, lilac and ochre.",
+     "aspect": 0.86722,
+     "derivatives": [
+      {
+       "file": "fable-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        520,
+        600
+       ]
+      },
+      {
+       "file": "fable-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1041,
+        1200
+       ]
+      },
+      {
+       "file": "fable-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1734,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3011,
+      3472
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Side angle, right",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "fable-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "fable-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Side angle left",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "fable-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "fable-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Acrylic on canvas",
+   "medium": "Acrylic on canvas",
+   "price_eur": 12000,
+   "price_on_request": false,
+   "slug": "fable",
+   "title": "Fable",
+   "w_cm": 150,
+   "year": 2023
   }
  ]
 }
