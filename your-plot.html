@@ -40339,6 +40339,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const construction = p.features?.construction?.text || '';
     const cladding = p.features?.externalCladding?.text || p.features?.cladding?.text || '';
     const form = [p.name, p.productType, p.designLanguage, construction].filter(Boolean).join(' ');
+    // Supplier specifications checked 17 December 2026. Match only the
+    // reviewed products or the exact named range on the supplier's price list.
+    // https://admansteelsheds.com/sheds/garden-room/
+    if (p.organisation === 'Adman Steel Sheds' && /^Multiroom Garden Room \d/.test(p.name || '')) return 'modern';
+    // https://modularhouse.ie/garden-rooms — composite exterior included.
+    if (['recm4ShGKIAWDlgg9', 'recbwAaAUFUWj5OvT'].includes(p.id)) return 'modern';
+    // https://www.shomera.ie/garden-rooms/contemporary-range — grey composite option.
+    if (p.id === 'recompzydsCVirAt1') return 'modern';
+    // https://www.gardenrooms.ie/wp-content/uploads/2022/05/The-Cube-Collection-Brochure-2022.pdf
+    if (p.id === 'recfFcnNP9ZV4BcVW') return 'traditional';
     // These supplier exteriors were reviewed for the mid-budget shortlist.
     const timberExteriors = ['recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'];
     const exterior = cladding || construction;
