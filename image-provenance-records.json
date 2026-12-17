@@ -48053,6 +48053,35 @@
       ]
     },
     {
+      "asset": "assets/img/7e4b54e8b5782884.webp",
+      "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
+      "bytes": 447562,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: empty black steel-frame garden pod with a glazed front",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: empty black steel-frame garden pod with a glazed front. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
       "ai_involvement": "none",
       "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/tender-remains-1-600.webp",
@@ -49078,223 +49107,6 @@
     {
       "ai_involvement": "none",
       "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-600.webp",
-      "bytes": 68616,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        591,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d7acc413a5fe9a28a2398751a4277cdd0465e4761e041e40e64fb15fd8a1fc14",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-1200.webp",
-      "bytes": 213278,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1182,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "90bfd2f6e6215d249d1c1eb1a7462a4b4feccf3e9650e2a382a8866e04a8ca4c",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-2000.webp",
-      "bytes": 480112,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1970,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "898f53588d1a481a4bfc68b49fb2815e7a29df0e2b02b6d55068bfb42eb439ff",
-      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-600.webp",
-      "bytes": 28264,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "712cb5bcd8f117e80d135579388924d33100d93ae3d7c68421732efadb663a15",
-      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-2000.webp",
-      "bytes": 188662,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f73484fd29fc265eea6e7e67326e2c36cb0c1639838a06d389dd15f71b235e33",
-      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-600.webp",
-      "bytes": 28024,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1e72f60b4e23b45692dfdcea94f6f0744238dc9b99fb3b1ffd4a23676d397715",
-      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-2000.webp",
-      "bytes": 230424,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d904351e060bb2681c2d905f1be3219817e382888d50169c9ccafd2d47888b9c",
-      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
-      "subject": "artwork",
-      "work_slug": "hedonic-free-dive"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/no-kaiser-no-crown-1-600.webp",
       "bytes": 78196,
       "class": "ARTIST_SUPPLIED_ARTWORK",
@@ -49574,6 +49386,223 @@
     {
       "ai_involvement": "none",
       "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-600.webp",
+      "bytes": 68616,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        591,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d7acc413a5fe9a28a2398751a4277cdd0465e4761e041e40e64fb15fd8a1fc14",
+      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-1200.webp",
+      "bytes": 213278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1182,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "90bfd2f6e6215d249d1c1eb1a7462a4b4feccf3e9650e2a382a8866e04a8ca4c",
+      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-1-2000.webp",
+      "bytes": 480112,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1970,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "898f53588d1a481a4bfc68b49fb2815e7a29df0e2b02b6d55068bfb42eb439ff",
+      "source_sha256": "d9faffb79d53550a2fd1ff5ef542e3736cedd27817b276078353859f1985cd64",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-600.webp",
+      "bytes": 28264,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "712cb5bcd8f117e80d135579388924d33100d93ae3d7c68421732efadb663a15",
+      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-2-2000.webp",
+      "bytes": 188662,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f73484fd29fc265eea6e7e67326e2c36cb0c1639838a06d389dd15f71b235e33",
+      "source_sha256": "935d45d2b76db3f752975558b9125a914ecf213ea279548ae85f295f72d7237d",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-600.webp",
+      "bytes": 28024,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1e72f60b4e23b45692dfdcea94f6f0744238dc9b99fb3b1ffd4a23676d397715",
+      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/hedonic-free-dive-3-2000.webp",
+      "bytes": 230424,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d904351e060bb2681c2d905f1be3219817e382888d50169c9ccafd2d47888b9c",
+      "source_sha256": "fc42129f9dee3a40440da792325f0d67fb0207810cf70f07e3a89a12d96fb0f4",
+      "subject": "artwork",
+      "work_slug": "hedonic-free-dive"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/fable-1-600.webp",
       "bytes": 23302,
       "class": "ARTIST_SUPPLIED_ARTWORK",
@@ -49787,35 +49816,6 @@
       "source_sha256": "81ae5a16aa3b207ad79353e82e0e62449af284888f2dca0ffcaa9c4fa478ef1b",
       "subject": "artwork",
       "work_slug": "fable"
-    },
-    {
-      "asset": "assets/img/7e4b54e8b5782884.webp",
-      "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
-      "bytes": 447562,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: empty black steel-frame garden pod with a glazed front",
-      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photoreal editorial garden-room concept from written specifications: empty black steel-frame garden pod with a glazed front. Soft daylight, new composition, Irish residential garden.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
     }
   ],
   "legacy_undeclared": [
