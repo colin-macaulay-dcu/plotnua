@@ -57,7 +57,7 @@ WARN_GZIP = 36 * 1024
 # its boundary check has proved every record outside the update byte-
 # identical; each such re-freeze is logged in governance/SEARCH-V1-CONTRACT.md
 # (TARGETED-UPDATE RE-FREEZES) with the update's report.
-BASE_UNIVERSE_SHA = "fa573714c92ea0a580fe244b6bf03911b28dca9964352b068e62a7ccfc9407ff"
+BASE_UNIVERSE_SHA = "d3ab619737f00a4db9497d9b89744346892aed52eec982dbb56a284fdbd304ca"
 
 ALLOWED_FIELDS = {
     "possibility": {"id", "type", "title", "standfirst", "topics", "route"},

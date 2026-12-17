@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 593,
- "eligibleCount": 581,
- "highConfidenceCount": 168,
+ "sourceGardenRoomCount": 601,
+ "eligibleCount": 589,
+ "highConfidenceCount": 176,
  "withCaveatCount": 413,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,14 +17,14 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 284,
+ "confirmedIrishAvailabilityCount": 292,
  "unknownIrishAvailabilityCount": 309,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 285,
+  "verified": 293,
   "present-unverified": 59,
   "quote-only": 15,
   "missing": 222
@@ -32,7 +32,7 @@
  "quoteOnlyPriceCount": 15,
  "organisationCount": 66,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "ffbdf594ba7c06436fe9182f6ab23e59f1ee16f2d26b3d264aa8bb096bea9e06",
+ "governedDigest": "91f423eadd7b0b56452a0bdb89bb799be18cf72ff01cde08c380500642628a36",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -81088,6 +81088,1070 @@
     "lastPriceCheck": "",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recJSRoTiZ7nXLGOq",
+   "name": "Sprout Pod Garden Room 3.0 x 2.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "recJSRoTiZ7nXLGOq",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 3.0 x 2.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 13546.65,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 13546.65,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recKyOuMMo6N88l94"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recKyOuMMo6N88l94"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recOBCPZVp10Sih6d",
+   "name": "Sprout Pod Garden Room 3.0 x 3.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "recOBCPZVp10Sih6d",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 3.0 x 3.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 17344.68,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 17344.68,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "reccObSwNwLVlKsfH"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reccObSwNwLVlKsfH"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recQeFJIxr82ld90H",
+   "name": "Sprout Pod Garden Room 4.0 x 2.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "recQeFJIxr82ld90H",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 4.0 x 2.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 17460.65,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 17460.65,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recbQ8xBV4jeIGIOB"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recbQ8xBV4jeIGIOB"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "rec3Ef709wq0wsUN9",
+   "name": "Sprout Pod Garden Room 4.0 x 3.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "rec3Ef709wq0wsUN9",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 4.0 x 3.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 22154.61,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 22154.61,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recf0ttNHuBBSrMmU"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recf0ttNHuBBSrMmU"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "rec1IAgtmO6bsqnBv",
+   "name": "Sprout Pod Garden Room 5.0 x 3.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "rec1IAgtmO6bsqnBv",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 5.0 x 3.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 24244.65,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 24244.65,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recB5QVO4hzW2zp8m"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recB5QVO4hzW2zp8m"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "rec65Ty3MUeC4ymAn",
+   "name": "Sprout Pod Garden Room 6.0 x 3.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "rec65Ty3MUeC4ymAn",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 6.0 x 3.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 26428.65,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 26428.65,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recDSom29yAVDDdIK"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recDSom29yAVDDdIK"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recF6TUlG04EkjZAs",
+   "name": "Sprout Pod Garden Room 6.0 x 4.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "recF6TUlG04EkjZAs",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 6.0 x 4.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 30784.65,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 30784.65,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "reckSLj4CLuIsrObR"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reckSLj4CLuIsrObR"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "rec8vsGqSdavbumir",
+   "name": "Sprout Pod Garden Room 7.0 x 3.0 m - standard anthracite panel",
+   "organisation": "Sprout Pod",
+   "productId": "rec8vsGqSdavbumir",
+   "productCode": "",
+   "productName": "Sprout Pod Garden Room 7.0 x 3.0 m - standard anthracite panel",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFQ1GyK0fq2fK4I",
+     "name": "Sprout Pod"
+    }
+   ],
+   "productUrl": "https://quote.sproutpod.ie/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Sprout Pod."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 28929.3,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Estimated Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Planner style card: 'delivered and installed'; sproutpod.ie: free turnkey delivery and installation nationwide",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Included (as above); no concrete foundations required (sproutpod.ie)",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 28929.3,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — Planner: roof and panel walls anthracite as standard; Standard (metal) panel front",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recKQMWYVsbNHMxI5"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Estimated Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recKQMWYVsbNHMxI5"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Estimated Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
    },
    "priceState": "not-verified"
   },
