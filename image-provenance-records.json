@@ -50033,6 +50033,122 @@
       "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
       "subject": "artwork",
       "work_slug": "robin-series-11"
+    },
+    {
+      "asset": "assets/img/7322b40379a9217a.webp",
+      "sha256": "7322b40379a9217aed40942ad6634946dba695ac1cf13fec1b813f954e3cafee",
+      "bytes": 165692,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-5 if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/c54ff25e413b6ae7.webp",
+      "sha256": "c54ff25e413b6ae72c4d5b1aeebf79db5724d9fdb7f19881cd8034461ae4877d",
+      "bytes": 147916,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recMklMPlZN6DAmwc",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-4 if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/d56fece02d2a5a1f.webp",
+      "sha256": "d56fece02d2a5a1f91e92e510bb3ef3d1cd82d38285225eae5711ca510f4f4d4",
+      "bytes": 166940,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rec0lmoob3jo4FfNg",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as concept-signature if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/2c26b78f210cd596.webp",
+      "sha256": "2c26b78f210cd5968cd7c55e258f022428369bc912b7364e4461d183d579b9f3",
+      "bytes": 201304,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3.5 by 2.15 metres, 2.45 metres tall compact steel modular office, grey aluminium plate cladding and aluminium framed double glazing, simple rectangular massing, photographed from front left in a small enclosed Irish garden",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recpYA6pQlRsFUfIm",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3.5 by 2.15 metres, 2.45 metres tall compact steel modular office, grey aluminium plate cladding and aluminium framed double glazing, simple rectangular massing, photographed from front left in a small enclosed Irish garden. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as concept-standard if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [

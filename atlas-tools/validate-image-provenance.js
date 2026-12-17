@@ -495,6 +495,34 @@ const FOUNDER_MID_BUDGET_CARDS = [
     "product_id": "rectk6hnN6eQRZ0rZ",
     "organisation": "TeachNua Modular Living",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "7322b40379a9217aed40942ad6634946dba695ac1cf13fec1b813f954e3cafee",
+    "asset": "assets/img/7322b40379a9217a.webp",
+    "product_id": "recN0bJ1hnq0gaZ2R",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "c54ff25e413b6ae72c4d5b1aeebf79db5724d9fdb7f19881cd8034461ae4877d",
+    "asset": "assets/img/c54ff25e413b6ae7.webp",
+    "product_id": "recMklMPlZN6DAmwc",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "d56fece02d2a5a1f91e92e510bb3ef3d1cd82d38285225eae5711ca510f4f4d4",
+    "asset": "assets/img/d56fece02d2a5a1f.webp",
+    "product_id": "rec0lmoob3jo4FfNg",
+    "organisation": "Concept Modular",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "2c26b78f210cd5968cd7c55e258f022428369bc912b7364e4461d183d579b9f3",
+    "asset": "assets/img/2c26b78f210cd596.webp",
+    "product_id": "recpYA6pQlRsFUfIm",
+    "organisation": "Concept Modular",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',

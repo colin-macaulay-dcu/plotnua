@@ -52,6 +52,7 @@ AI_CARD_CAPTIONS = {
 MID_BUDGET_CONCEPTS = {
     'recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf',
     'recCeS3wKxXtuJ6Er', 'recJ7l2wnNtqA81Di', 'rectk6hnN6eQRZ0rZ',
+    'recN0bJ1hnq0gaZ2R', 'recMklMPlZN6DAmwc', 'rec0lmoob3jo4FfNg', 'recpYA6pQlRsFUfIm',
 }
 AI_CARD_CAPTIONS.update(dict.fromkeys(MID_BUDGET_CONCEPTS,
     'AI concept illustration. Design details may vary. Supplier-approved imagery pending.'))
@@ -142,7 +143,7 @@ def main():
                         )
                         actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
                         expected_mid = {
-                            c['id'] for c in lead if c['id'] in MID_BUDGET_CONCEPTS and not BY[c['id']].get('imagery')
+                            c['id'] for c in lead + lower if c['id'] in MID_BUDGET_CONCEPTS and not BY[c['id']].get('imagery')
                         } if budget == '20k-30k' else set()
                         if actual_modern != (expected_modern | expected_mid) - {'recQ5bWFXPQlaTVkN'}:
                             F('shortlist AI image scope mismatch')

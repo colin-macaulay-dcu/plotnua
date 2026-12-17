@@ -40528,6 +40528,26 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     "src": "assets/img/7e4b54e8b5782884.webp",
     "alt": "AI-generated concept illustration of an empty black steel-frame garden pod with a glazed front",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recN0bJ1hnq0gaZ2R": {
+    "src": "assets/img/7322b40379a9217a.webp",
+    "alt": "AI-generated concept illustration of a 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recMklMPlZN6DAmwc": {
+    "src": "assets/img/c54ff25e413b6ae7.webp",
+    "alt": "AI-generated concept illustration of a 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec0lmoob3jo4FfNg": {
+    "src": "assets/img/d56fece02d2a5a1f.webp",
+    "alt": "AI-generated concept illustration of a 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recpYA6pQlRsFUfIm": {
+    "src": "assets/img/2c26b78f210cd596.webp",
+    "alt": "AI-generated concept illustration of a 3.5 by 2.15 metres, 2.45 metres tall compact steel modular office, grey aluminium plate cladding and aluminium framed double glazing, simple rectangular massing",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 };
   function pnSlCard(entry, idx, cardImages = null){
@@ -40760,10 +40780,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const style = decisionProfile?.appearancePreference;
     const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null)));
+    const cardImages = midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null;
+    matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
-    lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages ? PN_MODERN_CARD_IMAGES : null)));
+    lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, cardImages)));
     pnSlMarkLocal(sel, rows);
     const confirmed = matches.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
