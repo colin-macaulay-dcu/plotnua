@@ -3,9 +3,8 @@
    galleries: Contemporary, Spaces, Being (final curatorial identity, 25 Nov 2026; migration 0024) and Everyday (15 Dec 2026; 0041).
 
    The rules, in one place:
-   - Membership of a gallery needs BOTH the founder's approval and the artist's acceptance before it is live. It can begin
-     as a founder invitation, an application, the founder's curation or the artist's own request (the request counts as
-     the artist's acceptance; the founder's invitation or curation counts as the founder's approval).
+   - Gallery membership is a curatorial decision. A founder placement is live at once, without an artist invitation or
+     acceptance. An artist can still ask to join (their request waits for the founder), leave a gallery, or remove work.
    - Contemporary keeps today's behaviour: an artist with NO membership rows at all is a live Contemporary member,
      and every work of a live Contemporary member is in Contemporary unless an explicit 'withdrawn' placement row takes
      it out. Nothing is ever written for existing artists or artworks; the first time an artist who has no rows is given
@@ -29,18 +28,10 @@
      decision, nobody is placed automatically, a member's published works are available automatically) except that it is
      ALWAYS OPEN, like Contemporary: never in preparation or paused (the database refuses it too), and an empty Everyday is
      a normal public state, not unfinished work. Its readiness figures are advisory only.
-     Everyday acceptance (revision 2, founder review of PR 222): an Everyday membership is LIVE only while the artist holds a
-     current, identified and fingerprinted acceptance of the text their agreement requires for Everyday:
-       - an artist fixed on PA-GAA-2026-12-R3 (new Gallery Artists after migration 0042): their ordinary acceptance of R3,
-         whose clause 2.1 names the four galleries (gallery_agreement_acceptances);
-       - an R2 Gallery Artist: the Everyday Variation PA-EVV-2026-12 (everyday_consents);
-       - a Founding, PA-GAA-2026-11, licence-only or other earlier artist: the Everyday Placement Consent PA-EVC-2026-12
-         (everyday_consents), which changes nothing but permission to include their gallery in Everyday.
-     Until then the founder's "add to Everyday" (single, bulk, move or at invitation) is a PENDING invitation, never live and
-     never published; recording the acceptance makes it live. An ordinary membership acceptance is never enough, a request
-     to join needs the acceptance first, and contents() leaves out any Everyday member without one (defence in depth).
-     Leaving Everyday records a withdrawal; a later return needs a new acceptance. No historical agreement or acceptance is
-     changed or reattributed. Every Everyday action is refused until migrations 0041 AND 0042 are installed.
+     Everyday follows the same founder-controlled curatorial placement model as Spaces and Being. A founder placement is live
+     at once: it is not an invitation and does not ask or email the artist. Artists keep the same controls as elsewhere: they
+     may ask to join, leave a gallery, or take work out. The identified Everyday acceptances introduced by migration 0042 are
+     retained as historical records, but they are no longer a gate on curation or publication.
    This module writes only the seven migration-0023 tables and the audit log. It never changes an artist, artwork, image,
    price, agreement, commission term, payment record, gallery position (01-25) or Featured Artists selection. */
 import { Bad, now, rid } from './lib.js';
@@ -89,9 +80,8 @@ export async function everydayInstalled(env) {
   EVERYDAY_DB = !!(r && /'everyday'/.test(r.sql || ''));
   return EVERYDAY_DB;
 }
-// The acceptance records (migration 0042): the consent tables, both Everyday texts and R3, each installed with the exact
-// fingerprints of the texts this Studio carries. Everyday membership actions need it as well as 0041 (founder decision on
-// PR 222: 0042 is required before any Everyday invitation or placement; the public page may be open and empty before it).
+// The acceptance records introduced by migration 0042 remain readable as historical records. They no longer gate Everyday
+// membership: founder-controlled placement follows the same rules as Spaces and Being.
 let CONSENT_DB = null;
 export async function consentInstalled(env) {
   if (CONSENT_DB === true) return true;
@@ -104,84 +94,21 @@ export async function consentInstalled(env) {
   } catch { CONSENT_DB = false; }
   return CONSENT_DB;
 }
-export async function everydayReady(env) { return (await installed(env)) && (await everydayInstalled(env)) && (await consentInstalled(env)); }
+// Current Everyday placement needs only the gallery records. Migration 0042's acceptance tables are historical records,
+// not a switch that can hide Everyday or stop the founder curating it.
+export async function everydayReady(env) { return (await installed(env)) && (await everydayInstalled(env)); }
 async function needGallery(env, g) {
   await need(env); gallery(g);
   if (g === 'everyday' && !(await everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
-  if (g === 'everyday' && !(await consentInstalled(env))) throw new Bad('Everyday invitations become available once the Everyday acceptance records are installed (migration 0042)', 503);
   return g;
 }
-/* The text an artist must have accepted before they can be live in Everyday (see the header). */
-export async function everydayDocFor(env, artistId) {
-  let v = null;
-  try { const r = await one(env, 'SELECT agreement_version FROM artist_agreement_versions WHERE artist_id = ?', artistId); v = r ? r.agreement_version : null; } catch { v = null; }
-  return v === AG.GAA_R3 ? AG.GAA_R3 : v === AG.GAA_R2 ? AG.EVV : AG.EVC;
-}
-/* The artist's current Everyday acceptance, or null: { doc_id, accepted_at, statement, id }. Only an acceptance of the exact
-   text this Studio carries counts; for EVV / EVC the artist's latest Everyday record must be that acceptance (a later
-   withdrawal ends it). */
-export async function everydayConsent(env, artistId) {
-  if (!(await consentInstalled(env))) return null;
-  const req = await everydayDocFor(env, artistId), d = AG.doc(req);
-  if (!d) return null;
-  if (req === AG.GAA_R3) {
-    const r = await one(env, `SELECT id, doc_id, accepted_at, statement FROM gallery_agreement_acceptances WHERE artist_id = ? AND doc_id = ? AND doc_sha256 = ? AND pdf_sha256 = ?
-      AND method = 'studio_checkbox' ORDER BY accepted_at DESC LIMIT 1`, artistId, req, d.html_sha256, d.pdf_sha256);
-    return r || null;
-  }
-  const r = await one(env, 'SELECT id, action, doc_id, doc_sha256, pdf_sha256, recorded_at, statement FROM everyday_consents WHERE artist_id = ? ORDER BY recorded_at DESC, rowid DESC LIMIT 1', artistId);
-  return r && r.action === 'accepted' && r.doc_id === req && r.doc_sha256 === d.html_sha256 && r.pdf_sha256 === d.pdf_sha256
-    ? { id: r.id, doc_id: r.doc_id, accepted_at: r.recorded_at, statement: r.statement } : null;
-}
-async function consentedIds(env, ids) {
-  const out = new Set();
-  for (const id of ids) if (await everydayConsent(env, id)) out.add(id);
-  return out;
-}
-/* A pending Everyday invitation becomes live once the acceptance exists (called after the artist accepts R3 or an Everyday
-   text). Returns true when it went live. */
-export async function activateEveryday(env, artistId, by, role) {
-  if (!(await everydayReady(env))) return false;
-  const cur = (await rowsFor(env, artistId)).find(r => r.gallery_id === 'everyday');
-  if (!cur || cur.state !== 'founder_approved') return false;
-  const c = await everydayConsent(env, artistId);
-  if (!c) return false;
-  const at = now();
-  await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state='live', artist_accepted_at=?, updated_at=? WHERE ${MEMBER_CAS}`).bind(at, at, ...memberCas(artistId, 'everyday', cur)),
-    ...(await hasProv(env) ? [provMember(env, artistId, 'everyday', null)] : [])], 0);
-  await audit(env, by, role, 'gallery_membership_accept', artistId, { gallery: 'everyday', acceptance: c.doc_id, acceptance_record: c.id });
-  await completeMove(env, artistId, 'everyday', by, role);
-  return true;
-}
-/* The artist records their acceptance of the Everyday text their agreement requires (PA-EVV-2026-12 or PA-EVC-2026-12),
-   having been shown its exact text; then = 'request' also asks to join. R3 artists accept R3 on the Agreement page. */
-export async function recordEverydayConsent(env, artist, body, legalName) {
-  await needGallery(env, 'everyday');
-  const a = await one(env, 'SELECT id, display_name FROM artists WHERE id = ?', artist.id);
-  const req = await everydayDocFor(env, artist.id), d = AG.doc(req);
-  if (req === AG.GAA_R3) throw new Bad('Your Artist Agreement already names Everyday: accept it on the Agreement page', 409);
-  if (await everydayConsent(env, artist.id)) throw new Bad('You have already accepted this for Everyday', 409);
-  if (!body || body.accept !== true) throw new Bad('Tick the box to accept.');
-  if (body.document !== req || body.document_sha256 !== d.html_sha256 || body.statement !== AG.EVERYDAY_STATEMENT[req])
-    throw new Bad('The document has changed since you opened this page. Please reload it and read it again.', 409);
-  const id = rid('evc'), at = now();
-  await env.DB.prepare(`INSERT INTO everyday_consents (id, artist_id, action, doc_id, doc_sha256, pdf_sha256, statement, account_email, display_name, legal_name, method, recorded_at)
-    VALUES (?,?,'accepted',?,?,?,?,?,?,?,'studio_checkbox',?)`).bind(id, a.id, req, d.html_sha256, d.pdf_sha256, AG.EVERYDAY_STATEMENT[req], artist.email, a.display_name, legalName, at).run();
-  await audit(env, artist.email, 'artist', 'everyday_consent_accepted', a.id, { document: req, record: id, legal_name_given: !!legalName });
-  if (body.then === 'request') {
-    const eff = effective(await rowsFor(env, artist.id), 'everyday');
-    if (!eff || !['live', ...OPEN_STATES].includes(eff.state)) return { consent: id, ...(await artistAct(env, artist, 'everyday', 'request')) };
-  }
-  await activateEveryday(env, artist.id, artist.email, 'artist');
-  return { consent: id, ...(await membershipView(env, artist.id)) };
-}
+/* Historical Everyday acceptance records installed by migration 0042 remain readable and immutable, but do not decide
+   current membership. */
 export async function everydayConsentView(env, artist) {
-  const ready = await everydayReady(env);
-  if (!ready) return { ready: false };
-  const req = await everydayDocFor(env, artist.id), d = AG.doc(req), cur = await everydayConsent(env, artist.id);
-  const history = await all(env, 'SELECT id, action, doc_id, doc_sha256, statement, legal_name, recorded_at FROM everyday_consents WHERE artist_id = ? ORDER BY recorded_at, rowid', artist.id);
-  return { ready: true, document: req, kind: req === AG.GAA_R3 ? 'agreement' : req === AG.EVV ? 'variation' : 'consent', title: d.title,
-    html_sha256: d.html_sha256, pdf_sha256: d.pdf_sha256, statement: req === AG.GAA_R3 ? null : AG.EVERYDAY_STATEMENT[req], accepted: cur, history };
+  const history = await consentInstalled(env)
+    ? await all(env, 'SELECT id, action, doc_id, doc_sha256, statement, legal_name, recorded_at FROM everyday_consents WHERE artist_id = ? ORDER BY recorded_at, rowid', artist.id)
+    : [];
+  return { ready: await everydayReady(env), historical: true, history };
 }
 
 /* ---- settings and readiness ------------------------------------------------------------------------------------------ */
@@ -313,17 +240,14 @@ export async function founderPropose(env, founder, g, body) {
   // Only a CURRENT request from the artist counts as their acceptance; a declined, refused or withdrawn row starts afresh.
   // Founder-controlled curation (29 Nov 2026): the founder's choice is the placement, live at once (see founderPlace).
   const at = now(), asked = !!(cur && cur.state === 'artist_accepted' && cur.artist_accepted_at), accepted = asked ? cur.artist_accepted_at : at;
-  // Everyday (see the header): live only with the artist's current Everyday acceptance; otherwise a pending invitation
-  const invite = g === 'everyday' && !(await everydayConsent(env, a.id));
-  if (invite && cur && cur.state === 'founder_approved') throw new Bad(`${a.display_name} has already been invited to ${TITLES[g]}`, 409);
-  const state = invite ? 'founder_approved' : 'live';
-  await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state, source: asked ? cur.source : invite && source === 'founder_curation' ? 'founder_invitation' : source,
+  await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state: 'live', source: asked ? cur.source : source,
     application_ref: source === 'application' ? body.application_ref : body.move_from ? MOVE_PREFIX + body.move_from
       : (cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null), proposed_by: founder, proposed_at: at,
-    founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: invite ? null : accepted, updated_at: at }, cur),
-    ...(!invite && await hasProv(env) ? [provMember(env, a.id, g, asked ? null : at)] : [])], 1);
-  await audit(env, founder, 'founder', invite ? 'gallery_membership_invited' : 'gallery_membership_placed', a.id,
-    { gallery: g, source, was: eff ? eff.state : 'none', ...(invite ? { reason: 'everyday_acceptance_outstanding' } : {}) });
+    founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: accepted, updated_at: at }, cur),
+    ...(await hasProv(env) ? [provMember(env, a.id, g, asked ? null : at)] : [])], 1);
+  await audit(env, founder, 'founder', 'gallery_membership_placed', a.id,
+    { gallery: g, source, was: eff ? eff.state : 'none' });
+  await completeMove(env, a.id, g, founder, 'founder');
   return membershipView(env, a.id);
 }
 /* The founder approves an artist's own request. */
@@ -332,7 +256,6 @@ export async function founderApprove(env, founder, g, artistId) {
   await artistById(env, artistId);
   const cur = (await rowsFor(env, artistId)).find(r => r.gallery_id === g);
   if (!cur || !['proposed', 'artist_accepted'].includes(cur.state)) throw new Bad('There is no request to approve', 409);
-  if (g === 'everyday' && !(await everydayConsent(env, artistId))) throw new Bad('The artist hasn’t accepted the Everyday text their agreement requires yet', 409);
   const at = now(), live = cur.state === 'artist_accepted' && !!cur.artist_accepted_at;
   await commit(env, [env.DB.prepare(`UPDATE gallery_memberships SET state=?, founder_approved_by=?, founder_approved_at=?, updated_at=? WHERE ${MEMBER_CAS}`)
     .bind(live ? 'live' : 'founder_approved', founder, at, at, ...memberCas(artistId, g, cur))], 0);
@@ -363,10 +286,6 @@ export async function artistAct(env, artist, g, action) {
   await needGallery(env, g);
   const a = await one(env, 'SELECT id, created_at, licence_accepted_at FROM artists WHERE id = ?', artist.id);
   const rows = await rowsFor(env, artist.id), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g), at = now();
-  // Everyday: asking to join or accepting an invitation needs the identified Everyday acceptance first (never a bare
-  // membership acceptance); the Studio page shows the exact text and records it (recordEverydayConsent)
-  if (g === 'everyday' && ['request', 'accept'].includes(action) && !(await everydayConsent(env, artist.id)))
-    throw new Bad('First read and accept the Everyday text for your agreement', 409);
   if (action === 'request') {
     if (eff && [...OPEN_STATES, 'live'].includes(eff.state)) throw new Bad(eff.state === 'live' ? 'You’re already in this gallery' : 'This is already in progress', 409);
     if (cur && cur.state === 'refused') throw new Bad('PlotArt has decided on this gallery; please get in touch if your work has changed', 409);
@@ -388,15 +307,6 @@ export async function artistAct(env, artist, g, action) {
       ...closeStmts(env, g, artist.id, artist.email, at)], 1);
   } else throw new Bad('Refused');
   if (action === 'withdraw' || action === 'decline') await dropCuration(env, g, artist.id);
-  if (g === 'everyday' && action === 'withdraw') {
-    // leaving Everyday withdraws an Everyday Variation / Placement Consent (a new row; the acceptance stays on record)
-    const last = await one(env, 'SELECT action, doc_id, doc_sha256, pdf_sha256 FROM everyday_consents WHERE artist_id = ? ORDER BY recorded_at DESC, rowid DESC LIMIT 1', artist.id);
-    if (last && last.action === 'accepted') {
-      const who = await one(env, 'SELECT display_name FROM artists WHERE id = ?', artist.id);
-      await env.DB.prepare(`INSERT INTO everyday_consents (id, artist_id, action, doc_id, doc_sha256, pdf_sha256, statement, account_email, display_name, legal_name, method, recorded_at)
-        VALUES (?,?,'withdrawn',?,?,?,NULL,?,?,NULL,'studio_leave',?)`).bind(rid('evc'), artist.id, last.doc_id, last.doc_sha256, last.pdf_sha256, artist.email, who.display_name, now()).run();
-    }
-  }
   await audit(env, artist.email, 'artist', 'gallery_membership_' + action, artist.id, { gallery: g });
   return membershipView(env, artist.id);
 }
@@ -413,11 +323,10 @@ async function dropCuration(env, g, artistId) {
 
 /* ---- Manage galleries: one artist's record (founder brief 29 Nov 2026) --------------------------------------------------
    The founder's administrative control over which galleries one artist appears in, from that artist's record. It uses the
-   same rules as everything above (no new consent model): the founder's selection is the founder's approval; Spaces, Being and
-   any later invitation to Contemporary are live only once the artist accepts in their Studio (a request from the artist is
-   their acceptance). Nothing here touches the artist's identifier, Studio access, agreements, Founding status, commission,
+   same rules as everything above (no new consent model): the founder's selection is a direct placement; a request from the
+   artist waits for the founder. Nothing here touches the artist's identifier, Studio access, agreements, Founding status, commission,
    artworks, biography, images, gallery address, Stripe, opportunities or delivery preferences. */
-const STATE_LABEL = { none: 'Not in this gallery', live: 'In this gallery', founder_approved: 'Invited · waiting for the artist to accept',
+const STATE_LABEL = { none: 'Not in this gallery', live: 'In this gallery', founder_approved: 'Earlier invitation · not placed yet',
   artist_accepted: 'Requested by the artist · waiting for you', proposed: 'Proposed · waiting for you', declined: 'Declined by the artist',
   withdrawn: 'Removed or left', refused: 'Not accepted' };
 function actionsFor(e) {
@@ -464,7 +373,7 @@ export async function founderArtistAction(env, founder, artistId, g, action, pub
   return artistGalleries(env, artistId, published);
 }
 /* Founder-controlled curation (founder decision 29 Nov 2026, superseding acceptance of founder-initiated moves). Gallery
-   placement is curatorial (PA-GAA: "PlotArt curates Irish art across three galleries ... on curatorial grounds"), so the
+   placement is curatorial under the PlotArt agreements, so the
    founder's choice takes effect at once: no invitation, acceptance, login, email or form for the artist. It changes ONLY the
    gallery_memberships row (plus, on removal, that gallery's order, features, work placements and Curate places, as before);
    never agreements, Founding status, commission, artworks, images, opportunities, Stripe or rental/commercial consent.
@@ -476,15 +385,6 @@ async function founderPlace(env, founder, artistId, g) {
   const a = await artistById(env, artistId), rows = await rowsFor(env, artistId), cur = rows.find(r => r.gallery_id === g), eff = effective(rows, g);
   if (eff && eff.state === 'live') return false;
   const at = now();
-  // Everyday without the artist's current Everyday acceptance: a pending invitation (live once they accept)
-  if (g === 'everyday' && !(await everydayConsent(env, artistId))) {
-    if (cur && cur.state === 'founder_approved') return false;
-    await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state: 'founder_approved', source: 'founder_invitation',
-      application_ref: cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null,
-      proposed_by: founder, proposed_at: at, founder_approved_by: founder, founder_approved_at: at, artist_accepted_at: null, updated_at: at }, cur)], 1);
-    await audit(env, founder, 'founder', 'gallery_membership_invited', a.id, { gallery: g, was: eff ? eff.state : 'none', reason: 'everyday_acceptance_outstanding' });
-    return 'invited';
-  }
   await commit(env, [settleStmt(env, a, founder, at), memberUpsert(env, { artist_id: a.id, gallery_id: g, state: 'live', source: 'founder_curation',
     application_ref: cur && cur.application_ref && !cur.application_ref.startsWith(MOVE_PREFIX) ? cur.application_ref : null,
     proposed_by: founder, proposed_at: at, founder_approved_by: founder, founder_approved_at: at,
@@ -503,7 +403,6 @@ async function founderUnplace(env, founder, artistId, g) {
   return true;
 }
 /* Save gallery placement: { galleries: { contemporary: true|false, spaces: ..., being: ..., everyday: ... } } — only the galleries sent change.
-   An Everyday invitation (an artist on earlier terms) is reported as '?everyday' in changed.
    Checked first (refusing the whole save if a removal would break a safeguard), then placements, then removals, so a move
    never leaves the artist in neither gallery. */
 export async function savePlacement(env, founder, artistId, body, published) {
@@ -513,7 +412,7 @@ export async function savePlacement(env, founder, artistId, body, published) {
     throw new Bad('Choose the galleries to save');
   await artistById(env, artistId);
   const changed = [];
-  for (const g of GALLERIES) if (want[g] === true) { const r = await founderPlace(env, founder, artistId, g); if (r) changed.push((r === 'invited' ? '?' : '+') + g); }
+  for (const g of GALLERIES) if (want[g] === true) { const r = await founderPlace(env, founder, artistId, g); if (r) changed.push('+' + g); }
   for (const g of GALLERIES) if (want[g] === false && await founderUnplace(env, founder, artistId, g)) changed.push('-' + g);
   return { ...(await artistGalleries(env, artistId, published)), changed };
 }
@@ -527,7 +426,7 @@ export async function bulkPlacement(env, founder, g, body) {
   for (const id of ids) {
     try {
       const changed = body.place ? await founderPlace(env, founder, id, g) : await founderUnplace(env, founder, id, g);
-      results.push({ artist_id: id, ok: true, changed: !!changed, ...(changed === 'invited' ? { invited: true } : {}) });
+      results.push({ artist_id: id, ok: true, changed: !!changed });
     } catch (e) { results.push({ artist_id: id, ok: false, error: e.message }); }
   }
   return { gallery: g, place: body.place, results };
@@ -539,13 +438,6 @@ export async function founderMove(env, founder, artistId, body, published) {
   if (from === to) throw new Bad('Choose two different galleries');
   if (!(await isLive(env, artistId, from))) throw new Bad(`The artist isn’t in ${TITLES[from]}`, 409);
   if (to === 'everyday') await needGallery(env, to);
-  if (to === 'everyday' && !(await everydayConsent(env, artistId))) {
-    // Everyday without the artist's acceptance: a pending invitation that remembers the move; the artist leaves the old
-    // gallery only once they accept (completeMove), so they are never left in neither
-    await founderPropose(env, founder, to, { artist_id: artistId, move_from: from });
-    await audit(env, founder, 'founder', 'gallery_move_invited', artistId, { from, to });
-    return artistGalleries(env, artistId, published);
-  }
   await founderPlace(env, founder, artistId, to);
   await founderUnplace(env, founder, artistId, from);
   await audit(env, founder, 'founder', 'gallery_move_completed', artistId, { from, to });
@@ -578,18 +470,17 @@ async function isLive(env, artistId, g) { const e = effective(await rowsFor(env,
 export function validInviteGalleries(galleries) {
   return Array.isArray(galleries) && galleries.length > 0 && galleries.every(g => GALLERIES.includes(g)) && new Set(galleries).size === galleries.length;
 }
-// Everyday chosen at invitation is always a PENDING invitation: a new artist has accepted nothing yet. It becomes live when
-// they accept R3 (or, for a Founding invitation, the Everyday Placement Consent) in their Studio.
+// Every gallery chosen at invitation is a founder-controlled curatorial placement and is live at once. The artist still
+// accepts their programme agreement before their own gallery can first be published, independently of this placement.
 export function inviteStatements(env, founder, artistId, galleries, applicationRef, at) {
-  const everydayLive = false;
   if (galleries === undefined) return [];
   if (!validInviteGalleries(galleries)) throw new Bad('Choose one or more galleries');
   /* Phase C (26 Nov 2026, founder decision on Report 33): Contemporary keeps today's meaning, the default membership that comes
      with joining PlotArt and needs no separate acceptance. So Contemporary alone writes nothing (exactly as an invitation
      without a choice); Contemporary with Spaces or Being writes that default down (live, as for every existing artist) beside
      the other invitations; leaving Contemporary out means the artist is NOT in Contemporary.
-     Founder-controlled curation (29 Nov 2026): gallery placement is the founder's curatorial decision (PA-GAA clause on curating
-     across three galleries), so Spaces and Being chosen here are LIVE memberships at once, with no acceptance step. The artist
+     Founder-controlled curation (29 Nov 2026): gallery placement is the founder's curatorial decision, so every non-Contemporary
+     gallery chosen here is a LIVE membership at once, with no acceptance step. The artist
      can still leave a gallery or ask for another in their Studio. */
   if (galleries.length === 1 && galleries[0] === 'contemporary') return [];
   const source = applicationRef ? 'application' : 'founder_invitation';
@@ -597,9 +488,8 @@ export function inviteStatements(env, founder, artistId, galleries, applicationR
   return [...(galleries.includes('contemporary') ? [settleStmt(env, { id: artistId, created_at: at, licence_accepted_at: null }, founder, at)] : []),
     ...others.map(g => env.DB.prepare(`INSERT INTO gallery_memberships (artist_id, gallery_id, state, source, application_ref, proposed_by, proposed_at,
     founder_approved_by, founder_approved_at, artist_accepted_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)`)
-    .bind(artistId, g, g === 'everyday' && !everydayLive ? 'founder_approved' : 'live', source, applicationRef || null, founder, at, founder, at,
-      g === 'everyday' && !everydayLive ? null : at, at)),   // placement date (see founderPlace); none for an invitation
-    ...(PROV ? others.filter(g => g !== 'everyday' || everydayLive).map(g => provMember(env, artistId, g, at)) : [])];   // founder placements once 0033 is installed
+    .bind(artistId, g, 'live', source, applicationRef || null, founder, at, founder, at, at, at)),
+    ...(PROV ? others.map(g => provMember(env, artistId, g, at)) : [])];   // founder placements once 0033 is installed
 }
 
 /* ---- artwork placement ------------------------------------------------------------------------------------------------ */
@@ -706,10 +596,6 @@ export function excluded(p, e) { return !!p && CLOSED.includes(p.state) && Strin
 // published: [{artist_id, slug, display_name, works:[{id, slug, ...}]}] from featured.js (latest published version, shown works).
 export async function contents(env, published) {
   const rows = await all(env, 'SELECT * FROM gallery_memberships');
-  // Everyday: never shown or published for a member without a current Everyday acceptance (defence in depth: such a row
-  // should never be live, see the header)
-  const evLive = rows.filter(r => r.gallery_id === 'everyday' && r.state === 'live').map(r => r.artist_id);
-  const evOk = evLive.length ? await consentedIds(env, evLive) : new Set();
   const pl = await all(env, `SELECT p.artwork_id, p.artist_id, p.gallery_id, p.state, p.closed_at ${PLACEMENTS}`);
   const out = Object.fromEntries(GALLERIES.map(g => [g, { artists: [], works: [] }]));
   for (const a of published) {
@@ -717,7 +603,6 @@ export async function contents(env, published) {
     for (const g of GALLERIES) {
       const e = effective(mine, g);
       if (!e || e.state !== 'live') continue;
-      if (g === 'everyday' && !evOk.has(a.artist_id)) continue;
       const works = a.works.filter(w => g === 'contemporary'
         ? !pl.some(p => p.artwork_id === w.id && p.artist_id === a.artist_id && p.gallery_id === 'contemporary')
         : !excluded(pl.find(p => p.artwork_id === w.id && p.artist_id === a.artist_id && p.gallery_id === g), e));
@@ -900,11 +785,8 @@ export async function consentsView(env, artistId) {
 export async function adminView(env, published) {
   if (!(await installed(env))) return { installed: false, galleries: GALLERIES.map(g => ({ gallery_id: g, title: TITLES[g], ...DEFAULTS[g] })) };
   const c = await contents(env, published), r = await readiness(env, published);
-  const ready = await everydayReady(env), evRows = ready ? (await all(env, "SELECT artist_id FROM gallery_memberships WHERE gallery_id = 'everyday'")) : [];
-  // each Everyday artist's required text and current acceptance, for the founder's screen (identifiers and times only)
-  const everyday_acceptance = await Promise.all(evRows.map(async r => { const c = await everydayConsent(env, r.artist_id);
-    return { artist_id: r.artist_id, required: await everydayDocFor(env, r.artist_id), accepted_doc: c ? c.doc_id : null, accepted_at: c ? c.accepted_at : null }; }));
-  return { installed: true, everyday_installed: ready, everyday_db: await everydayInstalled(env), everyday_acceptance, galleries: await Promise.all(GALLERIES.map(async g => ({ ...r[g], members: c[g].artists, order: await shownOrder(env, g, c),
+  const ready = await everydayInstalled(env);
+  return { installed: true, everyday_installed: ready, everyday_db: ready, galleries: await Promise.all(GALLERIES.map(async g => ({ ...r[g], members: c[g].artists, order: await shownOrder(env, g, c),
     features: g === 'contemporary' ? null : await shownFeatures(env, g, c) }))),
     memberships: await all(env, 'SELECT m.*, a.display_name, a.slug FROM gallery_memberships m JOIN artists a ON a.id = m.artist_id ORDER BY m.gallery_id, a.display_name'),
     placements: await all(env, `SELECT p.* ${PLACEMENTS} ORDER BY p.gallery_id, p.artist_id`),
@@ -912,12 +794,11 @@ export async function adminView(env, published) {
 }
 export async function artistView(env, artist) {
   await need(env);
-  // status of each gallery (Phase C): the artist's card offers "Ask to join" only for a gallery the founder has opened
-  const st = await settings(env), ev = await everydayReady(env);
-  // Everyday is offered to artists ("Ask to join") only once its records are installed (migration 0041)
+  // status of each gallery: the artist's card offers "Ask to join" only for a gallery the founder has opened
+  const st = await settings(env), ev = await everydayInstalled(env);
+  // Everyday is offered to artists ("Ask to join") once its gallery records are installed (migration 0041)
   return { ...(await membershipView(env, artist.id)), ...(await placementView(env, artist.id)), ...(await consentsView(env, artist.id)),
-    status: Object.fromEntries(GALLERIES.filter(g => g !== 'everyday' || ev).map(g => [g, st[g].status])),
-    ...(ev ? { everyday: { required: await everydayDocFor(env, artist.id), accepted: await everydayConsent(env, artist.id) } } : {}) };
+    status: Object.fromEntries(GALLERIES.filter(g => g !== 'everyday' || ev).map(g => [g, st[g].status])) };
 }
 /* For the publishing pipeline (Phase E): public identifiers only, and only what is valid now. */
 export async function pipeline(env, published) {

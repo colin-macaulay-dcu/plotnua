@@ -250,8 +250,6 @@ async function acceptAgreement(env, artist, body) {
       account_email, display_name, legal_name, method, statement, note, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
     .bind(rid('acc'), event, a.id, id, AG.doc(id).html_sha256, AG.doc(id).pdf_sha256, at, artist.email, a.display_name, legal, 'studio_checkbox', ag.statement, null, at)));
   await audit(env, artist.email, 'artist', 'agreement_accepted', a.id, { event, documents: ag.required, legal_name_given: !!legal });
-  // R3 names Everyday: a pending Everyday invitation becomes live with this acceptance (no other agreement does this)
-  if (ag.required.includes(AG.GAA_R3)) { try { await G.activateEveryday(env, a.id, artist.email, 'artist'); } catch { /* the invitation stays pending */ } }
   return { event_id: event, accepted_at: at, documents: ag.required };
 }
 
@@ -941,7 +939,7 @@ async function overview(env) {
   const flags = await all(env, `SELECT i.id, i.artist_id, a.display_name, i.sha256 FROM images i JOIN artists a ON a.id=i.artist_id WHERE i.deleted_at IS NULL AND i.checks LIKE '%DUPLICATE_OF_OTHER_ARTIST%'`);
   return { artists: out, submissions: subs, queue, flags, agreement_installed: !!(await agreementDocs(env)),
     founding_reservations: foundingReservations, open_founding_numbers_installed: await openFoundingNumbersInstalled(env),
-    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env), everyday_installed: await G.everydayReady(env),
+    instant_autopublish: env.INSTANT_AUTOPUBLISH === 'true', terms_installed: await termsInstalled(env), galleries_installed: await G.installed(env), everyday_installed: await G.everydayInstalled(env),
     agreement_r3_installed: !!(await agreementDocs(env))?.some(d => d.doc_id === AG.GAA_R3),
     review_archive_installed: reviewArchiveInstalled };
 }
@@ -2083,7 +2081,7 @@ async function route(req, env) {
       // Three galleries (Phase B): an optional choice of galleries at invitation. Absent: Contemporary by default, as today.
       if (b.galleries !== undefined && !G.validInviteGalleries(b.galleries)) throw new Bad('Choose one or more galleries');
       if (b.galleries !== undefined && !(await G.installed(env))) throw new Bad('Gallery choice at invitation needs the three-gallery records (migration 0023)', 503);
-      if (b.galleries !== undefined && b.galleries.includes('everyday') && !(await G.everydayReady(env))) throw new Bad('Everyday invitations become available once its gallery and acceptance records are installed (migrations 0041 and 0042)', 503);
+      if (b.galleries !== undefined && b.galleries.includes('everyday') && !(await G.everydayInstalled(env))) throw new Bad('Everyday becomes available once its gallery records are installed (migration 0041)', 503);
       if (b.galleries !== undefined) await G.hasProv(env);   // founder placement provenance (0033), read once before the batch
       const id = rid('a'), at = now();
       const writes = [
@@ -2105,8 +2103,8 @@ async function route(req, env) {
         // R2 (migration 0030) or R3 (0042): the version is fixed in the same batch as the invitation, at the artist's creation time
         ...(useR2 ? [env.DB.prepare(`INSERT INTO artist_agreement_versions (artist_id, agreement_version, licence_version, assigned_by, assigned_at)
           VALUES (?,?,?,?,?)`).bind(id, revised[0], revised[1], me.email, at)] : []),
-        // the chosen galleries go in the SAME batch: the artist and their gallery invitations are created together or not at all
-        // Everyday chosen here is a pending invitation: live only once the artist accepts R3 (or the Everyday consent)
+        // the chosen galleries go in the SAME batch: founder-curated memberships are live at once, without a separate
+        // gallery invitation or acceptance (the artist's agreement flow remains independent)
         ...G.inviteStatements(env, me.email, id, b.galleries, b.application_ref || null, at)];
       const written = await env.DB.batch(writes);
       const reservationWrite = foundingReservation ? (foundingNumber > 25 ? 2 : 1) : -1;
@@ -2272,14 +2270,9 @@ async function route(req, env) {
   if (p === '/' || p === '/index.html') return html(A.STUDIO_HTML);
   /* Three galleries (Phase B, migration 0023): the artist's own memberships, placements and image-use requests only. */
   if (p === '/api/galleries' && m === 'GET') return json({ ok: true, ...(await G.artistView(env, artist)) });
-  // Everyday acceptance (migration 0042; founder review of PR 222): the identified text this artist's agreement requires, and
-  // the record of the artist's express acceptance of it (document, fingerprints, statement, identity, time)
+  // Historical migration-0042 Everyday records remain readable. Current Everyday curation never asks for a separate consent.
   if (p === '/api/everyday/consent' && m === 'GET') return json({ ok: true, ...(await G.everydayConsentView(env, artist)) });
-  if (p === '/api/everyday/consent' && m === 'POST') {
-    const b = await req.json().catch(() => null);
-    const legal = !b || b.legal_name === undefined || b.legal_name === null || String(b.legal_name).trim() === '' ? null : L.text(b.legal_name, 2, 120, 'Legal name');
-    return json({ ok: true, ...(await G.recordEverydayConsent(env, artist, b, legal)) });
-  }
+  if (p === '/api/everyday/consent' && m === 'POST') throw new Bad('Everyday no longer needs a separate artist acceptance. Nothing is required from you.', 409);
   // Business rental (Option A, 29 Nov 2026; migration 0034): the artist's standing permission per work, and one-tap placement answers
   if (p === '/api/rental' && m === 'GET') return json({ ok: true, ...(await RN.artistView(env, artist, await HP.published(env, pubSql(env)))) });
   if (p === '/api/rental' && m === 'PUT') return json({ ok: true, ...(await RN.save(env, artist, await req.json().catch(() => null), await HP.published(env, pubSql(env)))) });

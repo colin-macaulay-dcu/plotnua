@@ -254,7 +254,7 @@
           <label class="st-check"><input type="checkbox" name="i-gal" value="contemporary" checked style="accent-color:var(--terra);width:20px;height:20px"> <span>Contemporary <span class="st-muted">· joins with their gallery, as every artist does today</span></span></label>
           <label class="st-check"><input type="checkbox" name="i-gal" value="spaces" style="accent-color:var(--terra);width:20px;height:20px"> <span>Spaces <span class="st-muted">· placed at once</span></span></label>
           <label class="st-check"><input type="checkbox" name="i-gal" value="being" style="accent-color:var(--terra);width:20px;height:20px"> <span>Being <span class="st-muted">· placed at once</span></span></label>
-          ${o.everyday_installed ? `<label class="st-check"><input type="checkbox" name="i-gal" value="everyday" style="accent-color:var(--terra);width:20px;height:20px"> <span>Everyday <span class="st-muted">· pending until they accept the Artist Agreement PA-GAA-2026-12-R3, which names Everyday</span></span></label>` : ''}
+          ${o.everyday_installed ? `<label class="st-check"><input type="checkbox" name="i-gal" value="everyday" style="accent-color:var(--terra);width:20px;height:20px"> <span>Everyday <span class="st-muted">· placed at once</span></span></label>` : ''}
         </fieldset>` : ''}
         <button class="st-btn st-btn--solid" id="inv"${o.terms_installed ? '' : ' disabled'}>Create Studio account</button><p class="st-err" id="ierr"></p></div></div></section>
       ${o.open_founding_numbers_installed ? `<section class="st-card"><h2>Complete an earlier Founding Artist invitation</h2>
@@ -270,7 +270,7 @@
             <label class="st-check"><input type="checkbox" name="gf-gal" value="contemporary" checked style="accent-color:var(--terra);width:20px;height:20px"> <span>Contemporary</span></label>
             <label class="st-check"><input type="checkbox" name="gf-gal" value="spaces" style="accent-color:var(--terra);width:20px;height:20px"> <span>Spaces</span></label>
             <label class="st-check"><input type="checkbox" name="gf-gal" value="being" style="accent-color:var(--terra);width:20px;height:20px"> <span>Being</span></label>
-            ${o.everyday_installed ? '<label class="st-check"><input type="checkbox" name="gf-gal" value="everyday" style="accent-color:var(--terra);width:20px;height:20px"> <span>Everyday <span class="st-muted">· pending until they accept the Everyday Placement Consent PA-EVC-2026-12 (their Founding terms don’t change)</span></span></label>' : ''}
+            ${o.everyday_installed ? '<label class="st-check"><input type="checkbox" name="gf-gal" value="everyday" style="accent-color:var(--terra);width:20px;height:20px"> <span>Everyday <span class="st-muted">· placed at once</span></span></label>' : ''}
           </fieldset>` : ''}
           <label class="st-check"><input type="checkbox" id="gf-ok" style="accent-color:var(--terra);width:20px;height:20px"> <span>I have checked this artist was accepted earlier and should retain the original Founding terms.</span></label>
           <button class="st-btn st-btn--solid" id="gf-inv" style="margin-top:12px">Create Founding Artist account</button><p class="st-err" id="gf-err"></p>
@@ -370,7 +370,7 @@
       return r.state === 'live' ? 'live' : r.state === 'founder_approved' ? 'pending' : ['proposed', 'artist_accepted'].includes(r.state) ? 'request' : null; };
     const gtDraw = id => { const el = $(`[data-gt="${id}"]`); if (!el || !MEM[id]) return;
       el.innerHTML = Object.keys(GT).map(g => { const st = MEM[id][g], on = st === 'live';
-        const tip = st === 'pending' && g === 'everyday' ? 'Invited: pending until the artist accepts the Everyday text for their agreement' : st === 'pending' ? 'Earlier invitation pending: select to place now' : st === 'request' ? 'The artist asked to join: select to place' : on ? `In ${GT[g]}: select to remove` : `Not in ${GT[g]}: select to place`;
+        const tip = st === 'pending' ? 'Earlier invitation pending: select to place now' : st === 'request' ? 'The artist asked to join: select to place' : on ? `In ${GT[g]}: select to remove` : `Not in ${GT[g]}: select to place`;
         return `<button type="button" class="st-gt-b${on ? ' is-on' : ''}${st === 'pending' || st === 'request' ? ' is-wait' : ''}" data-gtg="${g}" aria-pressed="${on}" title="${tip}">${GT[g]}${st === 'pending' ? ' · pending' : st === 'request' ? ' · asked' : ''}</button>`; }).join(''); };
     const gmSummaries = async () => { try { const v = await api('GET', '/api/admin/galleries'); if (!v.installed) return;
       MEM = {}; for (const a of o.artists) { const rows = v.memberships.filter(m => m.artist_id === a.id); MEM[a.id] = Object.fromEntries(Object.keys(GT).map(g => [g, stOf(rows, g)])); gtDraw(a.id); }
@@ -381,7 +381,7 @@
       b.disabled = true; msg.className = 'st-gt-msg'; msg.textContent = 'Saving…';
       try { const r = await api('PUT', `/api/admin/artists/${id}/galleries`, { galleries: { [g]: !on } });
         MEM[id] = Object.fromEntries(r.galleries.map(x => [x.gallery_id, x.state === 'live' ? 'live' : x.awaiting_artist ? 'pending' : x.awaiting_founder ? 'request' : null]));
-        gtDraw(id); msg.textContent = on ? `Removed from ${GT[g]}` : MEM[id][g] === 'pending' ? `Invited to ${GT[g]}: pending until the artist accepts the Everyday text for their agreement` : `Placed in ${GT[g]}`; arFilter(); }
+        gtDraw(id); msg.textContent = on ? `Removed from ${GT[g]}` : `Placed in ${GT[g]}`; arFilter(); }
       catch (e) { msg.className = 'st-gt-msg st-err'; msg.textContent = e.message; b.disabled = false; }
     }));
     // search and filters (in the browser: the list is already loaded)
@@ -411,8 +411,8 @@
         b.disabled = true; out.textContent = 'Saving…';
         try {
           const r = await api('POST', `/api/admin/galleries/${g}/placement`, { artist_ids: ids, place });
-          const name = id => (o.artists.find(a => a.id === id) || {}).display_name || id, bad = r.results.filter(x => !x.ok), invited = r.results.filter(x => x.ok && x.invited).length, done = r.results.filter(x => x.ok && x.changed).length - invited, same = r.results.length - done - invited - bad.length;
-          out.innerHTML = `${done} ${place ? 'placed in' : 'removed from'} ${GT[g] || g}${invited ? ` · ${invited} invited (pending until they accept the Everyday text)` : ''}${same ? ` · ${same} already ${place ? 'there' : 'not there'}` : ''}${bad.length ? ` · <span class="st-err">${bad.map(x => `${E(name(x.artist_id))}: ${E(x.error)}`).join('; ')}</span>` : ''}`;
+          const name = id => (o.artists.find(a => a.id === id) || {}).display_name || id, bad = r.results.filter(x => !x.ok), done = r.results.filter(x => x.ok && x.changed).length, same = r.results.length - done - bad.length;
+          out.innerHTML = `${done} ${place ? 'placed in' : 'removed from'} ${GT[g] || g}${same ? ` · ${same} already ${place ? 'there' : 'not there'}` : ''}${bad.length ? ` · <span class="st-err">${bad.map(x => `${E(name(x.artist_id))}: ${E(x.error)}`).join('; ')}</span>` : ''}`;
           await gmSummaries(); say('Gallery placement saved');
         } catch (e) { out.innerHTML = `<span class="st-err">${E(e.message)}</span>`; }
         b.disabled = false;
@@ -1210,7 +1210,8 @@
       const prev = arr.map((it, i) => ({ it, i, w: shownOf(it, i), a: A(it.artist_id) })).filter(v => v.a);
       const op = prev.filter(v => v.i < 3 && v.w), rest = prev.filter(v => v.i >= 3);
       return `<section class="st-card st-cu"><h2>Curate ${E(x.title)}</h2>
-        <p class="st-muted">One list for the whole ${E(x.title)} page. Places 1–3 are the large opening row; everyone else follows in this order, each once, with the artwork you choose (or their first available work). You may choose a sold or not-for-sale work for display in any place; it is never offered for sale, and its price and availability do not change. The chosen artwork also represents the artist on Living Gallery, Art for Hire and the opportunity lists; where a work must be available (Art for Hire and the opportunity lists), a display-only choice gives way to their first available work. Saving keeps a private draft; the website changes only when you publish.${prep ? ` <b style="color:var(--ivory);font-weight:500">${E(x.title)} is in preparation: you can arrange it privately; it can be published once the gallery is open.</b>` : ''}</p>
+        <p class="st-muted">One list for the whole ${E(x.title)} page. Places 1–3 form the large opening row and appear side by side; everyone else follows in this order, each once, with the artwork you choose (or their first available work). You may choose a sold or not-for-sale work for display in any place; it is never offered for sale, and its price and availability do not change. Saving keeps a private draft; the website changes only when you publish.${prep ? ` <b style="color:var(--ivory);font-weight:500">${E(x.title)} is in preparation: you can arrange it privately; it can be published once the gallery is open.</b>` : ''}</p>
+        ${pubLine(x, dirtyC, pendingC)}
         ${x.notices.filter(n => n.opening).length ? `<div class="st-sc-alert" role="alert">${x.notices.filter(n => n.opening).map(n => `<p style="margin:0 0 4px"><b>Opening place ${n.position} is empty on the public page:</b> “${E(n.title || '')}” by ${E(n.display_name)}: ${E(n.notice)}. Nothing has been put in its place.</p>`).join('')}</div>` : ''}
         ${gone.length ? `<p class="st-muted">No longer shown, and left out when you save: ${gone.map(r => E(r.display_name)).join(', ')}.</p>` : ''}
         ${arr.length ? `<ol class="st-cu-list">${arr.map(row).join('')}</ol>` : '<p class="st-muted">No published members yet.</p>'}
@@ -1219,8 +1220,7 @@
           ${rest.length ? `<p class="st-lab" style="margin:16px 0 6px">Explore the Gallery</p><ol class="st-cu-grid">${rest.map(v => `<li${v.w && v.w.image ? '' : ' class="is-textonly"'}>${v.w && v.w.image ? `<img src="/api/admin/featured/image/${E(v.w.image.id)}" alt="">` : ''}<p class="st-work-t">${E(v.a.display_name)}</p>${v.w && v.w.image ? '' : '<p class="st-muted" style="margin:0;font-size:11px">Name only, no artwork image</p>'}</li>`).join('')}</ol>` : ''}</details>
         <div class="st-row st-cu-save"><button type="button" class="st-btn st-btn--small" data-cu-save${needsSave ? '' : ' disabled'}>Save draft</button>
           <button type="button" class="st-btn st-btn--small${(needsSave || x.unpublished_changes) && !prep ? ' st-btn--solid' : ''}" data-cu-publish${prep || (!needsSave && !x.unpublished_changes) ? ' disabled' : ''}>${needsSave ? 'Save &amp; publish…' : 'Publish…'}</button>
-          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : pendingC ? 'Newly published artists are not in the live arrangement yet.' : x.unpublished_changes ? 'The saved draft differs from the published arrangement.' : 'The draft matches the published arrangement.'}</span></div>
-        ${pubLine(x, dirtyC, pendingC)}</section>`;
+          <span class="st-muted">${dirtyC ? 'Unsaved changes.' : pendingC ? 'Newly published artists are not in the live arrangement yet.' : x.unpublished_changes ? 'The saved draft differs from the published arrangement.' : 'The draft matches the published arrangement.'}</span></div></section>`;
     }
     function loadShow() { const x = SCG(); show = [1, 2, 3].map(p => { const r = x && x.draft.find(d => d.position === p); return r ? { position: p, artist_id: r.artist_id, artwork_id: r.artwork_id, eligible: r.eligible, reason: r.reason, title: r.title } : { position: p, artist_id: '', artwork_id: '' }; }); dirtyS = false; }
     function showcaseCard() {
@@ -1281,9 +1281,7 @@
           <div class="st-row">${x.status !== 'open' ? `<button class="st-btn st-btn--solid st-btn--small" data-status="open">Open ${TITLE[g]}…</button>` : ''}
             ${x.status === 'open' ? '<button class="st-btn st-btn--small" data-status="paused">Pause</button>' : ''}
             ${x.status !== 'in_preparation' ? '<button class="st-btn st-btn--small" data-status="in_preparation">Back to preparation</button>' : ''}</div>`
-        : g === 'everyday' ? `<p class="st-muted st-gm-note">Always open. Membership is your curatorial decision: nobody is added automatically, and every published work of a member appears unless you exclude it. With no published artists the public page shows its growing-gallery message and invites artists to apply, which is not a task for you.</p>
-          <p class="st-muted st-gm-note">An artist is live in Everyday only once they have accepted, in their Studio, the identified text their agreement requires: <b>PA-GAA-2026-12-R3</b> (new Gallery Artists), the <b>Everyday Variation PA-EVV-2026-12</b> (R2 Gallery Artists) or the <b>Everyday Placement Consent PA-EVC-2026-12</b> (Founding, earlier and licence-only artists; nothing else in their terms changes). Until then your choice is a pending invitation and nothing is published. No email is sent.</p>
-          ${d.everyday_installed ? '' : '<p class="st-gm-note"><b>Invitations aren’t available yet.</b> They need migrations 0041 and 0042 (the Everyday acceptance records). The public Everyday page is open and empty meanwhile.</p>'}`
+        : g === 'everyday' ? `<p class="st-muted st-gm-note">Always open. Membership is your curatorial decision: nobody is added automatically, and every published work of a member appears unless you exclude it. Your placement takes effect at once; the artist isn’t asked or emailed. With no published artists the public page shows its growing-gallery message and invites artists to apply, which is not a task for you.</p>`
         : `<p class="st-muted st-gm-note">Always open. Every artist is a member unless taken out, and every published work appears unless taken out here.${CUG() ? ' The order of the page and each artist’s artwork are set in Curate below.' : ' Positions 01–25 stay in <a href="/admin/gallery">Gallery order</a>; Artists in Focus stays in <a href="/admin/featured">Featured Artists</a>.'}</p>`}</section>`;
     }
     function membersCard() {
@@ -1292,20 +1290,18 @@
       const unpub = rows(['live']).filter(m => !liveIds.has(m.artist_id));
       const can = d.artists.filter(a => { const r = d.memberships.find(m => m.gallery_id === g && m.artist_id === a.id); return !r || ['declined', 'withdrawn', 'refused'].includes(r.state); })
         .filter(a => g !== 'contemporary' || d.memberships.some(m => m.artist_id === a.id));   // Contemporary: only someone taken out can be invited back
-      const evA = id => (d.everyday_acceptance || []).find(x => x.artist_id === id);
-      const label = (state, id) => g === 'everyday' && state === 'founder_approved' ? `Invited · pending until the artist accepts ${evA(id) ? evA(id).required : 'the Everyday text'}`
-        : g === 'everyday' && state === 'live' && evA(id) && evA(id).accepted_doc ? `Member · accepted ${evA(id).accepted_doc} on ${when(evA(id).accepted_at)}` : MEMBER[state] || state;
-      const li = (id, state, acts, extra = '') => `<li class="st-gm-person"><div><p class="st-work-t">${E(name(id))}${TB(id)}</p><p class="st-work-s">${E(label(state, id))}${extra}</p></div><div class="st-row">${acts}</div></li>`;
+      const label = state => MEMBER[state] || state;
+      const li = (id, state, acts, extra = '') => `<li class="st-gm-person"><div><p class="st-work-t">${E(name(id))}${TB(id)}</p><p class="st-work-s">${E(label(state))}${extra}</p></div><div class="st-row">${acts}</div></li>`;
       return `<section class="st-card"><h2>Artists</h2>
         ${reqs.length ? `<h3 class="st-gm-h3">Asked to join (${reqs.length})</h3><ul class="st-gm-list">${reqs.map(m => li(m.artist_id, m.state, `<button class="st-btn st-btn--solid st-btn--small" data-m="approve" data-a="${m.artist_id}">Place</button><button class="st-btn st-btn--small" data-m="refuse" data-a="${m.artist_id}">Don’t accept</button>`)).join('')}</ul>` : ''}
         <h3 class="st-gm-h3">Members (${live.length + unpub.length})</h3>
         ${live.length + unpub.length ? `<ul class="st-gm-list">${live.map(m => li(m.artist_id, 'live', `<button class="st-btn st-btn--small" data-m="withdraw" data-a="${m.artist_id}">${g === 'contemporary' ? 'Remove from Contemporary…' : 'Withdraw…'}</button>`, ` · ${m.works} ${m.works === 1 ? 'work' : 'works'} shown`)).join('')}
           ${unpub.map(m => li(m.artist_id, 'live', `<button class="st-btn st-btn--small" data-m="withdraw" data-a="${m.artist_id}">Withdraw…</button>`, ' · gallery not published yet')).join('')}</ul>` : `<p class="st-muted">No members yet. Nobody is added to ${TITLE[g]} automatically.</p>`}
-        ${wait.length ? `<h3 class="st-gm-h3">${g === 'everyday' ? 'Invited, waiting for the artist' : 'Earlier invitations, not placed yet'} (${wait.length})</h3><ul class="st-gm-list">${wait.map(m => li(m.artist_id, m.state, `${g === 'everyday' ? '' : `<button class="st-btn st-btn--solid st-btn--small" data-m="place" data-a="${m.artist_id}">Place now</button>`}<button class="st-btn st-btn--small" data-m="withdraw" data-a="${m.artist_id}">Cancel</button>`, ` · ${when(m.founder_approved_at)}`)).join('')}</ul>` : ''}
+        ${wait.length ? `<h3 class="st-gm-h3">Earlier invitations, not placed yet (${wait.length})</h3><ul class="st-gm-list">${wait.map(m => li(m.artist_id, m.state, `<button class="st-btn st-btn--solid st-btn--small" data-m="place" data-a="${m.artist_id}">Place now</button><button class="st-btn st-btn--small" data-m="withdraw" data-a="${m.artist_id}">Cancel</button>`, ` · ${when(m.founder_approved_at)}`)).join('')}</ul>` : ''}
         <form class="st-gm-invite" data-invite novalidate><h3 class="st-gm-h3">Add an artist to ${TITLE[g]}</h3>
           <div class="st-gm-invite-row"><div class="st-f"><label for="gm-who">Artist</label><select id="gm-who" name="artist_id"><option value="">Choose…</option>${can.map(a => `<option value="${a.id}"${a.id === inv.artist_id ? ' selected' : ''}>${E(a.display_name)}${TEST.has(a.id) ? ' (TEST)' : ''}</option>`).join('')}</select></div>
-          <button class="st-btn st-btn--solid st-btn--small" type="submit"${can.length && (g !== 'everyday' || d.everyday_installed) ? '' : ' disabled'}>Add to ${TITLE[g]}</button></div>
-          <p class="st-muted st-gm-note">${g === 'everyday' ? 'Live at once only if the artist has already accepted the Everyday text for their agreement; otherwise a pending invitation until they accept it in their Studio. No email is sent.' : 'Placed at once. The artist isn’t asked and no email is sent.'}</p></form>
+          <button class="st-btn st-btn--solid st-btn--small" type="submit"${can.length ? '' : ' disabled'}>Add to ${TITLE[g]}</button></div>
+          <p class="st-muted st-gm-note">Placed at once. The artist isn’t asked and no email is sent.</p></form>
         ${closed.length ? `<details class="st-gm-closed"><summary>Earlier decisions (${closed.length})</summary><ul class="st-gm-list">${closed.map(m => li(m.artist_id, m.state, '', m.closed_at ? ` · ${when(m.closed_at)}` : '')).join('')}</ul></details>` : ''}</section>`;
     }
     function worksCard() {
@@ -1369,7 +1365,7 @@
       const waiting = gallery => d.memberships.filter(m => m.gallery_id === gallery
         && ['artist_accepted', 'proposed'].includes(m.state) && !TEST.has(m.artist_id)).length;
       app.innerHTML = `<h1 class="st-h1">Galleries</h1>
-        <p class="st-sub">Contemporary, Spaces, Being and Everyday. You place artists and works directly; artists aren’t asked or emailed (in Everyday, artists on earlier agreements are invited and accept in their Studio). Nothing here changes an artist’s own gallery, prices, agreements or Contemporary positions 01–25.</p>
+        <p class="st-sub">Contemporary, Spaces, Being and Everyday. You place artists and works directly; artists aren’t asked or emailed. Nothing here changes an artist’s own gallery, prices, agreements or Contemporary positions 01–25.</p>
         <nav class="st-gm-tabs" aria-label="Gallery">${Object.entries(TITLE).map(([k, v]) => { const y = d.galleries.find(z => z.gallery_id === k), n = waiting(k);
           return `<button type="button" data-g="${k}"${k === g ? ' aria-current="true"' : ''}><b>${v}</b><span>${STATUS[y.status]}${n ? ` · <em>${n} waiting</em>` : ''}</span></button>`; }).join('')}</nav>
         ${msg ? `<p class="st-gm-msg st-err" role="alert">${E(msg)}</p>` : ''}
@@ -1459,9 +1455,8 @@
         if (!v.artist_id) return say('Choose an artist', true);
         const body = { artist_id: v.artist_id, source: 'founder_curation' };
         inv = { artist_id: body.artist_id, source: body.source, application_ref: '' };
-        let invited = false;
-        return act(async () => { const r = await api('POST', `/api/admin/galleries/${g}/members`, body); invited = ((r.galleries || []).find(x => x.gallery_id === g) || {}).state === 'founder_approved'; inv = { artist_id: '', source: 'founder_curation', application_ref: '' }; },
-          () => invited ? `Invited to ${TITLE[g]}: pending until the artist accepts the Everyday text for their agreement` : `Added to ${TITLE[g]}`);
+        return act(async () => { await api('POST', `/api/admin/galleries/${g}/members`, body); inv = { artist_id: '', source: 'founder_curation', application_ref: '' }; },
+          `Added to ${TITLE[g]}`);
       }
       if (f.hasAttribute('data-use')) {
         const ids = [...f.querySelectorAll('input[name="artwork_ids"]:checked')].map(i => i.value);
