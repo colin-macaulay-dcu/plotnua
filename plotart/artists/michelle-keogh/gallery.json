@@ -114,6 +114,21 @@
    "stem": "golden-watermelon-3"
   },
   {
+   "dhash": "be8ed4ecd4e5a58f",
+   "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
+   "stem": "pet-portrait-1"
+  },
+  {
+   "dhash": "e3dcccf8ecccdcfa",
+   "source_sha256": "a9fefceb82b934c5395ef9f8f16b962d8965edbd778215468f7b5e8019c3c658",
+   "stem": "pet-portrait-2"
+  },
+  {
+   "dhash": "7ff9d8f8c89c3c3e",
+   "source_sha256": "390d98677a9e84def39a66bf2a96d2aa9356a67eaa2a4d9d0aea7034db8e9c63",
+   "stem": "pet-portrait-3"
+  },
+  {
    "dhash": "cd9a7971c7e3cb57",
    "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
    "stem": "robin-series-5-1"
@@ -155,7 +170,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-16T16:25:11.636Z",
+  "approved_at": "2026-12-17T14:09:51.203Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-16T16:25:11.636Z",
   "licence_accepted_at": "2026-12-16T11:28:23.207Z",
@@ -163,7 +178,7 @@
   "permission_ref": "PA-PERM-adip4ha81lz",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -272,7 +287,7 @@
    ],
    "materials": null,
    "medium": "Acrylic on canvas",
-   "price_eur": 1800,
+   "price_eur": 1950,
    "price_on_request": false,
    "slug": "into-the-east",
    "title": "Into the East",
@@ -384,7 +399,7 @@
    ],
    "materials": null,
    "medium": "Acrylic on canvas",
-   "price_eur": 1800,
+   "price_eur": 1950,
    "price_on_request": false,
    "slug": "reflections-dublin-bay",
    "title": "Reflections Dublin Bay",
@@ -753,6 +768,118 @@
    "slug": "golden-watermelon",
    "title": "Golden Watermelon",
    "w_cm": 50,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "not_for_sale",
+   "d_cm": null,
+   "description": "I paint custom pet portraits in a loose, expressive style, using bold brushwork to capture your pet’s personality. They make a great statement piece for your home or a thoughtful gift for a wedding or special occasion. Pictured here is Chica the Chihuahua on a 10×12 inch canvas. Get in touch for a quote.",
+   "h_cm": 30.5,
+   "id": "wskp5wy47fx",
+   "images": [
+    {
+     "alt": "Painting of chihuahua on teal background",
+     "aspect": 0.83272,
+     "derivatives": [
+      {
+       "file": "pet-portrait-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        500,
+        600
+       ]
+      },
+      {
+       "file": "pet-portrait-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        999,
+        1200
+       ]
+      },
+      {
+       "file": "pet-portrait-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1665,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3634,
+      4364
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Framed painting of chihuahua on teal background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "pet-portrait-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "pet-portrait-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Framed painting of chihuahua on teal background",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "pet-portrait-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "pet-portrait-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "pet-portrait",
+   "title": "Pet Portrait",
+   "w_cm": 25.4,
    "year": 2026
   },
   {
