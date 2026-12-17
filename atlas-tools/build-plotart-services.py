@@ -112,13 +112,11 @@ PROVIDERS = [
                "alt": "A green Irish Art Services fine-art transport van parked on a gravel yard"},
      "logo": {"dir": "irish-art-services", "file": "ias-logo.png", "w": 568, "h": 130, "alt": "Irish Art Services", "plaque": "white"},
      # gallery (17 Dec 2026, founder refinement): the other three photographs the provider selected in its media pack,
-     # each retrieved byte-exact from its supplied link and kept at full frame (4:3); same grant and credit as the photo
-     "gallery": [{"dir": "irish-art-services", "stem": "ias-crating", "big": 1000, "w": 1000, "h": 750, "label": "Protective crating",
-                  "alt": "Wooden art crates marked Fragile and Handle with care on warehouse racking"},
-                 {"dir": "irish-art-services", "stem": "ias-installation", "big": 1200, "w": 1200, "h": 900, "label": "Art installation",
-                  "alt": "An art handler on a stepladder installing gilt-framed portraits in a period room"},
-                 {"dir": "irish-art-services", "stem": "ias-storage", "big": 1024, "w": 1024, "h": 768, "label": "Art storage",
-                  "alt": "A long art storage aisle lined with crated artworks and shelving"}],
+     # each retrieved byte-exact from its supplied link and kept at full frame (4:3); same grant and credit as the photo.
+     # Withheld before release (17 Dec 2026, founder instruction): crate.jpg (source not established: no metadata) and
+     # art-storage-1.jpg (embedded "UOVO Long Island City", (c) Halkin Mason Photography: a third party's photograph).
+     "gallery": [{"dir": "irish-art-services", "stem": "ias-installation", "big": 1200, "w": 1200, "h": 900, "label": "Art installation",
+                  "alt": "An art handler on a stepladder installing gilt-framed portraits in a period room"}],
      "what": "Specialist fine art transport, packing and international shipping.",
      "about": "Over 26 years of experience working with artists, private collectors, galleries, museums and national cultural institutions.",
      # given particular prominence (founder brief): a highlighted panel above the facts

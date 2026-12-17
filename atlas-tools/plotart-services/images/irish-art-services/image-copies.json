@@ -1,5 +1,5 @@
 {
- "what": "Irish Art Services images for the PlotArt Services listing; copies made 17 Dec 2026. Photograph: Transport-2.jpg, the specialist-transport photograph the provider selected in its PlotArt media pack, retrieved byte-exact from its original link on irishartservices.com (SHA-256 matched in the browser and here); cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate at the lower-left edge is not shown, resized and recompressed, metadata stripped; no recolouring or other edit. Logo: Irish_Art_Services_Logo.png from the media pack (already on pure white), resized proportionally to 130 px high only; no trimming, recolouring or distortion of the mark. Gallery (added 17 Dec 2026, founder refinement brief): crate.jpg, Installation-2.jpg and art-storage-1.jpg, each retrieved byte-exact from its supplied link (SHA-256 matched), kept at full frame (no crop), recompressed and metadata stripped, plus an 800 px WebP; no recolouring or other edit.",
+ "what": "Irish Art Services images for the PlotArt Services listing; copies made 17 Dec 2026. Photograph: Transport-2.jpg, the specialist-transport photograph the provider selected in its PlotArt media pack, retrieved byte-exact from its original link on irishartservices.com (SHA-256 matched in the browser and here); cropped to 3:2 at (72,48)-(1200,800) so the vehicle registration plate at the lower-left edge is not shown, resized and recompressed, metadata stripped; no recolouring or other edit. Logo: Irish_Art_Services_Logo.png from the media pack (already on pure white), resized proportionally to 130 px high only; no trimming, recolouring or distortion of the mark. Gallery (added 17 Dec 2026, founder refinement brief): Installation-2.jpg, retrieved byte-exact from its supplied link (SHA-256 matched), kept at full frame (no crop), recompressed and metadata stripped, plus an 800 px WebP; no recolouring or other edit. crate.jpg and art-storage-1.jpg were withheld before release (see originals.withheld).",
  "rights": "image-rights-records.json ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217",
  "media_pack": {
   "supplied_as": "Irish_Art_Services_PlotArt_Media_Pack.zip",
@@ -29,16 +29,6 @@
    ]
   },
   "gallery": {
-   "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg": {
-    "label": "Protective crating",
-    "sha256": "d19462d9896082b3bc51fa7d9d5cf9626783ab17c674503b2c004fe699ca5815",
-    "pixels": [
-     1000,
-     750
-    ],
-    "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg (link in media pack)",
-    "bytes": 195374
-   },
    "https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg": {
     "label": "Art installation",
     "sha256": "640bac22ff3a113c0c53ac07d0ccb78ed6c7586ee893ef9732d0a7291e9c2b87",
@@ -48,6 +38,19 @@
     ],
     "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2019/02/Installation-2.jpg (link in media pack)",
     "bytes": 234899
+   }
+  },
+  "withheld": {
+   "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg": {
+    "label": "Protective crating",
+    "sha256": "d19462d9896082b3bc51fa7d9d5cf9626783ab17c674503b2c004fe699ca5815",
+    "pixels": [
+     1000,
+     750
+    ],
+    "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2023/01/crate.jpg (link in media pack)",
+    "bytes": 195374,
+    "withheld": "Not published: its source could not be established (no embedded metadata; no evidence it is Irish Art Services' own photograph). Founder instruction 17 Dec 2026: exclude unless rights are established."
    },
    "https://www.irishartservices.com/wp-content/uploads/2023/01/art-storage-1.jpg": {
     "label": "Art storage",
@@ -57,35 +60,12 @@
      768
     ],
     "supplied_as": "https://www.irishartservices.com/wp-content/uploads/2023/01/art-storage-1.jpg (link in media pack)",
-    "bytes": 213086
+    "bytes": 213086,
+    "withheld": "Not published: embedded metadata reads ImageDescription 'UOVO Long Island City', Copyright '(c) Halkin Mason Photography' (Phase One IQ3 100MP, 2021-11-12), i.e. a third party's photograph that Irish Art Services cannot license. Founder instruction 17 Dec 2026: exclude."
    }
   }
  },
  "copies": {
-  "ias-crating-1000.jpg": {
-   "sha256": "4b5b07f73e25bcbadad1cd6027c59b806f39210a23bdd6b504406c717bf70a5d",
-   "bytes": 130745,
-   "pixels": [
-    1000,
-    750
-   ]
-  },
-  "ias-crating-1000.webp": {
-   "sha256": "11c8d8ca31dfa45681e855ef848db65c108191d56516341adc439d52abf8fa0e",
-   "bytes": 67920,
-   "pixels": [
-    1000,
-    750
-   ]
-  },
-  "ias-crating-800.webp": {
-   "sha256": "6b8ac72c14dca56162d5d887e538682386ff58a38ce1fdb6755a498d9723df8c",
-   "bytes": 49814,
-   "pixels": [
-    800,
-    600
-   ]
-  },
   "ias-installation-1200.jpg": {
    "sha256": "0b6f6a335adb021c6addaecf0b29e8aeb550640ba4b6390415fdcaebc070ef0c",
    "bytes": 200534,
@@ -116,30 +96,6 @@
    "pixels": [
     568,
     130
-   ]
-  },
-  "ias-storage-1024.jpg": {
-   "sha256": "d94c73347297aa9d27705d8d6806b587685266f7fc99faf37a0222e414e9e27a",
-   "bytes": 146619,
-   "pixels": [
-    1024,
-    768
-   ]
-  },
-  "ias-storage-1024.webp": {
-   "sha256": "0c7d4182b734e0024befb8171d962b1c9f48ef03b2e3c1d9a7aa935844eb765d",
-   "bytes": 91054,
-   "pixels": [
-    1024,
-    768
-   ]
-  },
-  "ias-storage-800.webp": {
-   "sha256": "90ad7741499f622fcd10b3640d8fa6a1badb507818bf69a98a7add0832475642",
-   "bytes": 60444,
-   "pixels": [
-    800,
-    600
    ]
   },
   "ias-transport-1128.jpg": {
