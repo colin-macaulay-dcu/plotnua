@@ -50598,6 +50598,502 @@
       "source_sha256": "7d11612f7902ded9036df300f9f16833a6ab03d91ad57b160845fd0770392d2b",
       "subject": "artwork",
       "work_slug": "midnights"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/portrait-600.webp",
+      "bytes": 67634,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "07da9d1514e15f2ca59c08efaad335cf11585a70007e298fabfaca75f1f9aa68",
+      "source_sha256": "e4741daf8e7df08c896e52ea58e525a7cd3bdac8adaba4a2244875b3c33d93aa",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/jammie-dodgers-1-600.webp",
+      "bytes": 39076,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0c88a11eff1bf026bd9f87256f8e584b6b0b8c12ec9e536c587701ec872c037",
+      "source_sha256": "b4d7509951f0d059482d8d8fea15709df0fab7db40f5deab9a807064a1ed9f70",
+      "subject": "artwork",
+      "work_slug": "jammie-dodgers"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/jammie-dodgers-1-1200.webp",
+      "bytes": 140154,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "41579bf82c02afe5787b0af23b8b79b4a946d3957fd5481be3bae127ff70954a",
+      "source_sha256": "b4d7509951f0d059482d8d8fea15709df0fab7db40f5deab9a807064a1ed9f70",
+      "subject": "artwork",
+      "work_slug": "jammie-dodgers"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/jammie-dodgers-1-2000.webp",
+      "bytes": 271564,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2c46a8ab3627bfb8f789630eb2c461de51f61ea9a8d7e515d0c1b0d9088604a6",
+      "source_sha256": "b4d7509951f0d059482d8d8fea15709df0fab7db40f5deab9a807064a1ed9f70",
+      "subject": "artwork",
+      "work_slug": "jammie-dodgers"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/jammie-dodgers-2-600.webp",
+      "bytes": 9218,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aacc67ce3a34ec076d410d84861a312066f5dd18901fd4c01d7c4ea88b2267db",
+      "source_sha256": "4b6f27d5f009c6ae79b5a55f5eed461582277a26d977736d60d62a563b7d1224",
+      "subject": "artwork",
+      "work_slug": "jammie-dodgers"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/jammie-dodgers-2-2000.webp",
+      "bytes": 60070,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9062d3391efa7c16f2622bda43a3267a99e5ebbc779a616f1acd84dc1af46618",
+      "source_sha256": "4b6f27d5f009c6ae79b5a55f5eed461582277a26d977736d60d62a563b7d1224",
+      "subject": "artwork",
+      "work_slug": "jammie-dodgers"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/fig-rolls-1-600.webp",
+      "bytes": 41936,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6487db180f33e0d833f6efca633258befcabc7f6be749021d35d7bf4cdb2c17a",
+      "source_sha256": "920812d5532ec474d48e336e609be0df5318ee6f873b9e459dcf15191a68b578",
+      "subject": "artwork",
+      "work_slug": "fig-rolls"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/fig-rolls-1-1200.webp",
+      "bytes": 140926,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "04dac19bcc17b38e67f7e2b96098f2f0d02502531239879432a68e086bb8090f",
+      "source_sha256": "920812d5532ec474d48e336e609be0df5318ee6f873b9e459dcf15191a68b578",
+      "subject": "artwork",
+      "work_slug": "fig-rolls"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/fig-rolls-1-2000.webp",
+      "bytes": 259732,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "61c9ccb42dba18c3b65cc7533a83fcbd2e92c6b27f9813001d5997e7a9dbc3f6",
+      "source_sha256": "920812d5532ec474d48e336e609be0df5318ee6f873b9e459dcf15191a68b578",
+      "subject": "artwork",
+      "work_slug": "fig-rolls"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/fig-rolls-2-600.webp",
+      "bytes": 8558,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9ac8715c9391a12fdb80d04fbe42c119f0d1db12dee1cdb4daf8cab1b73eb793",
+      "source_sha256": "a7836ea159d8fd2207b630a79d18eaa9ed158d34c5b6729ac50e1ecf2cad3539",
+      "subject": "artwork",
+      "work_slug": "fig-rolls"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/fig-rolls-2-2000.webp",
+      "bytes": 52358,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9391d695036b2f73bd92c25e52fbcd87227ccb642befbfce597939de917d2cc9",
+      "source_sha256": "a7836ea159d8fd2207b630a79d18eaa9ed158d34c5b6729ac50e1ecf2cad3539",
+      "subject": "artwork",
+      "work_slug": "fig-rolls"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/party-rings-1-600.webp",
+      "bytes": 24816,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d90a947d2014025ee8757627bc1acab1587707d232d9827faaf9570ee57008d3",
+      "source_sha256": "aad51618b6c103f2a1e0c685337f75e56bba357511b31221c52aafba1067d203",
+      "subject": "artwork",
+      "work_slug": "party-rings"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/party-rings-1-1200.webp",
+      "bytes": 85702,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "85a1c935e33cdeb32db623f5e709b14f24c0e045efe9a2b5e43f1c1ab8ccdb44",
+      "source_sha256": "aad51618b6c103f2a1e0c685337f75e56bba357511b31221c52aafba1067d203",
+      "subject": "artwork",
+      "work_slug": "party-rings"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/party-rings-1-2000.webp",
+      "bytes": 161288,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "21e731a26d7cdd69612c87c86d08c629002886b50254b53f9790dbbaa8da99ea",
+      "source_sha256": "aad51618b6c103f2a1e0c685337f75e56bba357511b31221c52aafba1067d203",
+      "subject": "artwork",
+      "work_slug": "party-rings"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/party-rings-2-600.webp",
+      "bytes": 9744,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf6b19210561f6324949fff587d973bcc8cb8cccdf6af6afcde0bad911eab402",
+      "source_sha256": "a66b3ecca6ad5f8e8e97c7f75747872a69e5fa0fd7af30bf20aebf90208ab4b0",
+      "subject": "artwork",
+      "work_slug": "party-rings"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-prendergast",
+      "asset": "plotart/artists/jane-prendergast/img/party-rings-2-2000.webp",
+      "bytes": 84966,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB IEC61966-2.1)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-aafmrf0djkw",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ffc4d017606f8ac4626d2b7da44a69af6f10a550084441fcc083a8267ccb6212",
+      "source_sha256": "a66b3ecca6ad5f8e8e97c7f75747872a69e5fa0fd7af30bf20aebf90208ab4b0",
+      "subject": "artwork",
+      "work_slug": "party-rings"
     }
   ],
   "legacy_undeclared": [

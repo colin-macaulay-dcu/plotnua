@@ -1,0 +1,341 @@
+{
+ "artist": {
+  "bio": "Jane Prendergast is a Wexford-based visual artist and painter. Working primarily in acrylics, she creates work that spotlights the mundane. Using everyday objects, and candid moments from her day-to-day, to reveal hidden connections and nostalgia.\n\nIn 2024, Jane graduated with a BA in Art from Dún Laoghaire Institute of Art, Design and Technology. Her early work explored the human form and it's vulnerability, before evolving to focus on the captured moment. From her graduating exhibition, two portraiture works on wood were purchased by the Office of Public Works (OPW), with one later exhibiting in the cross-border contemporary art exhibition 'Connections'.\n\nToday, Jane's practise investigates broad and acute lived experiences as a point of connection, through both still life and portraiture.",
+  "county": null,
+  "display_name": "Jane Prendergast",
+  "founding": false,
+  "instagram": "ms.jane.pren",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "open_to": [
+   "commissions"
+  ],
+  "portrait": {
+   "alt": "The artist holding her work.",
+   "aspect": 1.0,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    2428,
+    2428
+   ],
+   "role": "portrait"
+  },
+  "practice": "Visual Artist, Painter",
+  "slug": "jane-prendergast",
+  "statement": null,
+  "website": "https://janeprendergastart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "69cdd595c5c39792",
+   "source_sha256": "e4741daf8e7df08c896e52ea58e525a7cd3bdac8adaba4a2244875b3c33d93aa",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "a007276b3b1f0580",
+   "source_sha256": "b4d7509951f0d059482d8d8fea15709df0fab7db40f5deab9a807064a1ed9f70",
+   "stem": "jammie-dodgers-1"
+  },
+  {
+   "dhash": "80056361716b0580",
+   "source_sha256": "4b6f27d5f009c6ae79b5a55f5eed461582277a26d977736d60d62a563b7d1224",
+   "stem": "jammie-dodgers-2"
+  },
+  {
+   "dhash": "8005594969717388",
+   "source_sha256": "920812d5532ec474d48e336e609be0df5318ee6f873b9e459dcf15191a68b578",
+   "stem": "fig-rolls-1"
+  },
+  {
+   "dhash": "a001637971730182",
+   "source_sha256": "a7836ea159d8fd2207b630a79d18eaa9ed158d34c5b6729ac50e1ecf2cad3539",
+   "stem": "fig-rolls-2"
+  },
+  {
+   "dhash": "8021654b4b754f80",
+   "source_sha256": "aad51618b6c103f2a1e0c685337f75e56bba357511b31221c52aafba1067d203",
+   "stem": "party-rings-1"
+  },
+  {
+   "dhash": "9045616161690380",
+   "source_sha256": "a66b3ecca6ad5f8e8e97c7f75747872a69e5fa0fd7af30bf20aebf90208ab4b0",
+   "stem": "party-rings-2"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-17T23:21:43.732Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-17T23:21:43.732Z",
+  "licence_accepted_at": "2026-12-17T21:32:30.252Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-aafmrf0djkw",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.2,
+   "description": "- Size: 6.4 × 8.9 cm original, 11.9 x 16.8cm framed\n- 250gsm Mixed Media Paper\n- Satin Varnish finish",
+   "h_cm": 11.9,
+   "id": "w4fc9pyv2vx",
+   "images": [
+    {
+     "alt": "Acrylic painting of Jammie Dodgers with an orange background.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "jammie-dodgers-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "jammie-dodgers-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "jammie-dodgers-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Acrylic painting of Jammie Dodgers with an orange background in a white frame.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "jammie-dodgers-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "jammie-dodgers-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and watercolour on mixed media paper.",
+   "price_eur": 95,
+   "price_on_request": false,
+   "slug": "jammie-dodgers",
+   "title": "Jammie Dodgers",
+   "w_cm": 16.8,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.2,
+   "description": "- Size: 6.4 × 8.9 cm original, 11.9 x 16.8cm framed\n- 250gsm Mixed Media Paper\n- Satin Varnish finish",
+   "h_cm": 11.9,
+   "id": "wd2ixaofkcz",
+   "images": [
+    {
+     "alt": "Acrylic painting of Fig Rolls with a yellow background.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "fig-rolls-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "fig-rolls-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "fig-rolls-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Acrylic painting of Fig Rolls with a yellow background in a white frame.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "fig-rolls-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "fig-rolls-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic and watercolour on mixed media paper",
+   "price_eur": 95,
+   "price_on_request": false,
+   "slug": "fig-rolls",
+   "title": "Fig Rolls",
+   "w_cm": 16.8,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3.2,
+   "description": "- Size: 6.4 × 8.9 cm original, 11.9 x 16.8cm framed\n- 250gsm Mixed Media Paper\n- Satin Varnish finish",
+   "h_cm": 11.9,
+   "id": "wrdbcx8z8g3",
+   "images": [
+    {
+     "alt": "Acrylic painting of Party Rings with a blue background.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "party-rings-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "party-rings-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "party-rings-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Acrylic painting of Party Rings with a blue background in a white frame.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "party-rings-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "party-rings-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "crylic and watercolour on mixed media paper.",
+   "price_eur": 95,
+   "price_on_request": false,
+   "slug": "party-rings",
+   "title": "Party Rings",
+   "w_cm": 16.8,
+   "year": 2026
+  }
+ ]
+}
