@@ -48,6 +48,46 @@
 <link rel="stylesheet" href="assets/plotart-galleries.css">
 <script>document.documentElement.classList.remove('no-js');</script>
 <link rel="stylesheet" href="/assets/identity/pn-section-menu.css?v=1">
+<style>
+/* Artist-first editorial campaign; isolated from existing homepage layouts. */
+#why-buy-from-plotart{scroll-margin-top:120px;padding:clamp(28px,5vw,70px) 0}
+.pa-why-shell{border:1px solid var(--line-2);background:var(--anth);padding:clamp(24px,4vw,56px);border-radius:var(--r)}
+.pa-why-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.pa-why-shell .pa-why-kicker{font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--stone);margin:0 0 16px}
+body.pa .pa-why-shell h2{font-size:clamp(40px,5vw,70px);line-height:1;max-width:16ch;margin:0 0 24px}
+.pa-why-shell .pa-why-lede{font-size:clamp(18px,1.8vw,22px);line-height:1.55;max-width:45ch}
+.pa-why-shell .pa-why-note{font-size:14px;line-height:1.5;color:var(--stone);margin:14px 0 0}
+.pa-why-comparison{border:1px solid var(--line-2);padding:clamp(18px,2.7vw,32px);border-radius:12px;background:var(--wall)}
+.pa-why-comparison .pa-why-example{font-size:clamp(19px,2vw,24px);margin:0 0 24px;color:var(--ivory)}
+.pa-why-row{margin:0 0 22px}
+.pa-why-row .pa-why-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:8px;color:var(--ivory)}
+.pa-why-label strong{font-family:var(--serif);font-size:clamp(28px,3vw,38px);font-weight:400;line-height:1;color:var(--ivory);white-space:nowrap}
+.pa-why-bar{display:flex;gap:2px;height:34px;background:var(--line-2);border-radius:4px;overflow:hidden}
+.pa-why-bar span:first-child{background:var(--paper);color:var(--anth)}
+.pa-why-bar span:last-child{background:#626468;color:#fff}
+.pa-why-bar span{display:flex;align-items:center;justify-content:center;min-width:0;font-size:13px;font-weight:600}
+.pa-why-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--stone);margin:0}
+.pa-why-legend span{display:inline-flex;align-items:center;gap:7px}
+.pa-why-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--paper)}
+.pa-why-legend span:last-child i{background:#626468}
+.pa-why-extra{border-top:1px solid var(--line-2);margin:clamp(24px,4vw,42px) 0 0;padding-top:20px}
+.pa-why-extra strong{font-family:var(--serif);font-size:clamp(36px,4vw,54px);font-weight:400;line-height:1;color:var(--ivory);display:block;margin-bottom:5px}
+.pa-why-extra p{margin:0}
+.pa-why-shell .pa-why-detail{border-top:1px solid var(--line-2);margin-top:clamp(24px,4vw,40px);padding-top:20px}
+.pa-why-detail summary{font-size:18px;font-weight:600;cursor:pointer;color:var(--ivory);padding:3px 0 12px}
+body.pa .pa-why-detail h3{font-size:30px;margin:20px 0 10px}
+.pa-why-costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pa-why-costs div{border-top:1px solid var(--line-2);padding-top:10px}
+.pa-why-costs strong{color:var(--ivory)}
+.pa-why-costs p{font-size:15px;margin:5px 0}
+.pa-why-sources{font-size:14px;line-height:1.5;color:var(--stone);padding-left:20px;margin-bottom:0}
+.pa-why-sources li{margin:6px 0}
+.pa-why-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;margin-top:24px}
+.pa-why-links a{color:var(--ivory)}
+.pa-why-links a.pa-btn--solid{color:var(--anth)}
+@media(max-width:780px){.pa-why-top,.pa-why-costs{grid-template-columns:1fr}.pa-why-shell{padding:24px}.pa-why-comparison{padding:18px}.pa-why-label strong{font-size:30px}.pa-why-costs{gap:12px}}
+@media(max-width:360px){.pa-why-shell{padding:17px}.pa-why-comparison{padding:14px}.pa-why-bar span{font-size:12px}}
+</style>
 </head>
 <body class="pa">
 <a class="pa-skip" href="#main">Skip to content</a>
@@ -68,7 +108,7 @@
 <section class="pa-gx pa-gx--std" aria-labelledby="homeH"><div class="pa-wrap">
   <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>
   <p class="pa-gx-line">Independently curated. Artist-led. Rooted in Ireland.</p>
-  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a></p>
+  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse Irish art for sale <span aria-hidden="true">→</span></a> <span aria-hidden="true">·</span> <a class="pa-textlink" href="#why-buy-from-plotart" data-pa-track="home_why_buy_jump">Why buy from PlotArt?</a></p>
   <ul class="pa-gx-panels is-equal n-4" aria-label="PlotArt galleries">
     <li class="pa-gxp pa-gxp--art" data-pa-gallery="contemporary"><a href="gallery/" data-pa-track="home_gallery_contemporary"><span class="pa-gxp-art"><img src="artists/leah-hewson/img/blowout-series-ii-2-1-1200.webp" width="798" height="1200" alt="Abstract and geometric shapes and patterns in bright colours." decoding="async" fetchpriority="high"></span><span class="pa-gxp-t"><h2>Contemporary.</h2><p>Abstraction, expression and experimentation.</p><small>Blowout Series II #2, Leah Hewson</small></span></a></li>
     <li class="pa-gxp pa-gxp--art" data-pa-gallery="spaces"><a href="spaces/" data-pa-track="home_gallery_spaces"><span class="pa-gxp-art"><img src="artists/jonathan-dickson/img/at-nightfall-they-arrive-everywhere-and-1-1200.webp" width="945" height="1200" alt="Figurative forest landscape at sundown during winter solstice." decoding="async" fetchpriority="high"></span><span class="pa-gxp-t"><h2>Spaces.</h2><p>The spaces we inhabit, encounter and imagine.</p><small>At nightfall, they arrive everywhere and all at once, Jonathan Dickson</small></span></a></li>
@@ -83,6 +123,64 @@
 <nav class="pa-wrap" aria-label="Browse Irish art by style or subject">
   <p class="pa-home-line"><a href="gallery/">Contemporary Irish art</a> <span aria-hidden="true">·</span> <a href="abstract-contemporary-art-ireland.html">Irish abstract art</a> <span aria-hidden="true">·</span> <a href="landscape-paintings-ireland/">Irish landscape paintings</a></p>
 </nav>
+
+<!-- pa-why-buy:begin · Artist-first campaign: no artist testimony until approved. -->
+<section id="why-buy-from-plotart" class="pa-wrap" aria-labelledby="paWhyTitle">
+  <div class="pa-why-shell">
+    <div class="pa-why-top">
+      <div>
+        <p class="pa-why-kicker">Why buy from PlotArt?</p>
+        <h2 id="paWhyTitle">More of the price.<br>Back to the artist.</h2>
+        <p class="pa-why-lede">An original painting is more than paint and canvas. It is the work, skill, research and years of experience of a professional artist.</p>
+        <p>Our standard commission is 15% on eligible completed sales. It helps fund PlotArt's running costs, promotion and support, while leaving 85% of the artwork price with the artist before their own costs. Founding Artists retain their commission-free arrangement.</p>
+        <p>We respect the prices artists set. PlotArt does not run discount campaigns on their work. If you have a smaller budget, find a work within it rather than asking an artist to reduce the value of their work.</p>
+      </div>
+      <div class="pa-why-comparison" aria-label="Illustrative commission comparison for an artwork priced at 20,000 euro">
+        <p class="pa-why-example">A €20,000 artwork</p>
+        <div class="pa-why-row">
+          <div class="pa-why-label"><span>Commercial gallery example · 50%</span><strong>€10,000</strong></div>
+          <div class="pa-why-bar" aria-hidden="true"><span style="flex:50">50%</span><span style="flex:50">50%</span></div>
+          <span class="pa-sr">Artist share €10,000; gallery commission €10,000.</span>
+        </div>
+        <div class="pa-why-row">
+          <div class="pa-why-label"><span>PlotArt · 15%</span><strong>€17,000</strong></div>
+          <div class="pa-why-bar" aria-hidden="true"><span style="flex:85">85%</span><span style="flex:15">15%</span></div>
+          <span class="pa-sr">Artist share €17,000; PlotArt commission €3,000.</span>
+        </div>
+        <p class="pa-why-legend"><span><i aria-hidden="true"></i> Artist's share</span><span><i aria-hidden="true"></i> Commission</span></p>
+        <div class="pa-why-extra"><strong>€7,000 more</strong><p>for the artist at the same selling price.</p></div>
+        <p class="pa-why-note">Illustration, not an actual sale. Visual Artists Ireland identifies a 50/50 commercial-gallery split as standard; individual agreements vary. Figures isolate commission on the same artwork price, excluding VAT, delivery, payment fees and other expenses. The artist remains the seller.</p>
+      </div>
+    </div>
+    <details class="pa-why-detail">
+      <summary>What really goes into the price of an original artwork?</summary>
+      <h3>Behind the price</h3>
+      <div class="pa-why-costs">
+        <div><strong>Time and expertise</strong><p>Research, location visits, studies, preparation, making, reworking and finishing. The hours vary with the artist, medium and work.</p></div>
+        <div><strong>Materials and production</strong><p>Paint, canvas or board, brushes, equipment, primers, varnish, framing and photography. For example, selected 37ml artist-grade oil colours were listed from €11.17 to €32.80 per tube in December 2026; this is a retail example, not a painting's materials bill.</p></div>
+        <div><strong>Keeping a practice alive</strong><p>Studio rent, utilities, insurance, travel, administration and the time invested in work that may not sell. A sale helps sustain the next piece.</p></div>
+      </div>
+      <h3>What is left after the sale?</h3>
+      <p>Imagine, purely for illustration, that a €20,000 artwork required 300 hours of labour and €2,000 in attributable expenses. At 50% commission, €8,000 remains after those expenses (€26.67 per hour); at PlotArt's standard 15%, €15,000 remains (€50 per hour). Neither is take-home pay: tax, payment fees and any further business costs still come out of it. These are hypothetical inputs, not an estimate of any artist's practice or the basis on which art must be priced.</p>
+      <h3>Why fair pay matters</h3>
+      <p>Irish research on the Basic Income for the Arts pilot (2025) found that recipients spent about 11 additional hours each week on creative practice and invested about €250 more per month in their practice than the comparison group. Supporting a sustainable livelihood can give artists more space to create.</p>
+      <p>Commercial galleries provide valuable services and incur real costs, including exhibitions, staffing and premises. PlotArt offers a different model. Our aim is to connect buyers with original Irish art while helping artists retain more of its value.</p>
+      <!-- Future Behind the Painting case studies should be added here only after artist approval. No cost or time claims are attributed to individual artists at launch. -->
+      <h3>Sources and further reading</h3>
+      <ul class="pa-why-sources">
+        <li><a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland, Artists, Commercial Galleries &amp; the International Art Market</a> (commercial-gallery benchmark and costs).</li>
+        <li><a href="https://visualartists.ie/how-to-manual/budgeting-and-financing">Visual Artists Ireland, Budgeting and Financing</a> (practice overheads and materials).</li>
+        <li><a href="https://artscouncil.ie/wp-content/uploads/2024/11/Paying-the-Artist-Policy.pdf">The Arts Council (2020), Paying the Artist</a> (fair and equitable remuneration).</li>
+        <li><a href="https://assets.gov.ie/static/documents/25207450/2-year_report.pdf">Feldkircher &amp; O'Donnell (2025), Basic Income for the Arts: Impact Assessment (2 years)</a>, p. 3.</li>
+        <li><a href="https://www.jacksonsart.com/en-ie/brands/winsor-newton/w-n-artist-oils">Jackson's Art, Winsor &amp; Newton Artist Oil colours</a> (selected retail prices checked 17 December 2026; prices may change).</li>
+        <li><a href="join.html">PlotArt artist terms</a> (commission scope and applicable exclusions).</li>
+      </ul>
+    </details>
+    <div class="pa-why-links"><a class="pa-btn pa-btn--solid" href="artworks/" data-pa-track="home_why_buy_browse">Explore original Irish art <span aria-hidden="true">→</span></a><a href="original-art-under-500/" data-pa-track="home_why_buy_under_500">Art under €500</a></div>
+  </div>
+</section>
+<!-- pa-why-buy:end -->
+
 <!-- pa-home-services:begin · design standard (founder approval 29 Nov 2026): Art for Hire, one sentence, then the compact
      connection to PlotNua. Host Art retired as a PlotArt service (founder, 3 Dec 2026); nothing here promises availability. -->
 <section class="pa-hsv" aria-label="Art for Hire"><div class="pa-wrap">
@@ -102,7 +200,7 @@
   <div class="pa-wrap">
     <div class="pa-foot-brand"><img src="/assets/brand/plotart-logo-stacked.svg" width="44" height="43" alt=""><p>Independently curated. Artist-led. Rooted in Ireland.</p><p>Part of <a href="../index.html" data-pa-track="cross_plotnua_footer">PlotNua</a>, the Irish home-discovery platform.</p><p class="pa-foot-social"><a href="https://www.instagram.com/plotart.ie/" target="_blank" rel="noopener" data-pa-track="footer_instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg><span>Follow PlotArt on Instagram</span><span class="pa-sr"> (opens in a new tab)</span></a></p></div>
     <div><h2>Galleries</h2><ul><li><a href="gallery/">Contemporary</a></li><li><a href="spaces/">Spaces</a></li><li><a href="being/">Being</a></li><li><a href="everyday/">Everyday</a></li><li><a href="artworks/" data-pa-track="footer_all_artworks">All artworks</a></li></ul></div>
-    <div><h2>Buying art</h2><ul><li><a href="buy-original-art-ireland.html">Buying original art</a></li><li><a href="art-size-calculator.html">Art size calculator</a></li><li><a href="mobile-gallery/" data-pa-track="footer_view_at_home">View art at home</a></li><li><a href="large-artworks/">Large artworks</a></li><li><a href="abstract-contemporary-art-ireland.html">Abstract and contemporary art</a></li><li><a href="choose-art-for-living-room.html">Art for a living room</a></li></ul></div>
+    <div><h2>Buying art</h2><ul><li><a href="#why-buy-from-plotart">Why buy from PlotArt?</a></li><li><a href="buy-original-art-ireland.html">Buying original art</a></li><li><a href="art-size-calculator.html">Art size calculator</a></li><li><a href="mobile-gallery/" data-pa-track="footer_view_at_home">View art at home</a></li><li><a href="large-artworks/">Large artworks</a></li><li><a href="abstract-contemporary-art-ireland.html">Abstract and contemporary art</a></li><li><a href="choose-art-for-living-room.html">Art for a living room</a></li></ul></div>
     <div><h2>Services</h2><ul><li><a href="art-for-hire/">Art for Business</a></li><li><a href="commissions/">Commissions</a></li><li><a href="art-for-offices/">Art for offices</a></li><li><a href="services.html">Art services</a></li></ul></div>
     <div><h2>For artists</h2><ul><li><a href="join.html" data-pa-track="footer_join">Artist submissions</a></li><li><a href="for-artists.html" data-pa-track="footer_for_artists">How PlotArt works with artists</a></li><li><a href="https://plotart-studio.colin-a41.workers.dev/" data-pa-track="footer_artist_studio">Artist Studio</a></li><li><a href="about.html">About PlotArt</a></li></ul></div>
     <div><h2>PlotNua</h2><ul><li><a href="../discovery-a-home-for-art.html" data-pa-track="cross_home_for_art">A Home for Art</a></li><li><a href="../discoveries.html" data-pa-track="cross_discoveries">Discovery Library</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html#legal-information">Terms and legal information</a></li></ul></div>
