@@ -203,7 +203,11 @@ if SERVICES_ON:
                                                   # DropBy, 25 Nov 2026 (supplier-supplied; ORG-DROPBY / IPO-DROPBY-20261125)
                                                   "dropby-logo-969.jpg", "dropby-logo-969.webp", "dropby-logo-800.webp",
                                                   # N.I. Couriers logo, 25 Nov 2026 (ORG-NICOURIERS / IPO-NICOURIERS-20261125)
-                                                  "nicouriers-logo.png")}
+                                                  "nicouriers-logo.png",
+                                                  # Irish Art Services, 17 Dec 2026 (provider's media pack; ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217)
+                                                  "ias-transport-1128.jpg", "ias-transport-1128.webp", "ias-transport-800.webp",
+                                                  "ias-logo.png",
+                                                  "ias-installation-1200.jpg", "ias-installation-1200.webp", "ias-installation-800.webp")}
     PAGES.append(SERVICES_PAGE)
 # Original Art. For Everyone. (founder brief 3 Dec 2026): the campaign teaser page, its stylesheet and the approved master
 # poster's web derivatives (image-provenance-records.json) exist ONLY while the launch switch oafe_page is on, and the one
@@ -287,7 +291,7 @@ APPROVED_15_MARKUP = []
 # region is governed; changed content, other prices and other commission statements remain refused.
 WHY_BUY_BEGIN = "<!-- pa-why-buy:begin -->"
 WHY_BUY_END = "<!-- pa-why-buy:end -->"
-WHY_BUY_SHA256 = "bd81f6dd8fe3d5d6e2562aaefc84fe145b0da63512b00464b3c5145301b78325"
+WHY_BUY_SHA256 = "a1fec0b49d19df6b46d0ede24c5471cd258f93183f4ab058e8a1323b94bf5a9b"
 
 def outside_governed_why_buy(document, name):
     if name != "index.html":
