@@ -594,3 +594,8 @@ body.pa main .afb-tax-link:hover{ color:var(--afb-citrus); }
 @media (max-width:640px){ .afb-hero2 .afb-acts{ flex-direction:column; align-items:stretch; gap:14px; } body.pa main .afb-tax-link{ text-align:center; } }
 .afb-tax .pa-wrap > .afb-acts{ margin-top:22px; }
 body.pa main .afb-tax .afx-link, body.pa main .afb-tax-note a{ text-decoration:underline !important; text-decoration-thickness:1px !important; text-underline-offset:3px !important; }
+
+/* Art Services line under the routes (17 Dec 2026) */
+.afb-routes-note{ margin:clamp(18px,2vw,26px) 0 0; max-width:72ch; font-size:14.5px; line-height:1.6; color:var(--mute); }
+.afb-routes-note a{ color:var(--lime); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+.afb-routes-note a:hover, .afb-routes-note a:focus-visible{ text-decoration-thickness:2px; }
