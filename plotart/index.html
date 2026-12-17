@@ -87,6 +87,27 @@ body.pa .pa-why-detail h3{font-size:30px;margin:20px 0 10px}
 .pa-why-links a.pa-btn--solid{color:var(--anth)}
 @media(max-width:780px){.pa-why-top,.pa-why-costs{grid-template-columns:1fr}.pa-why-shell{padding:24px}.pa-why-comparison{padding:18px}.pa-why-label strong{font-size:30px}.pa-why-costs{gap:12px}}
 @media(max-width:360px){.pa-why-shell{padding:17px}.pa-why-comparison{padding:14px}.pa-why-bar span{font-size:12px}}
+
+.pa-why-split{font-size:13px;color:var(--stone);margin:7px 0 0!important}
+.pa-why-story{border-top:1px solid var(--line-2);margin-top:clamp(28px,5vw,52px);padding-top:clamp(24px,4vw,36px)}
+body.pa .pa-why-story h3{font-size:clamp(32px,3.8vw,48px);margin:0 0 14px}
+.pa-why-story>p{max-width:85ch}
+.pa-why-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:24px}
+.pa-why-work,.pa-why-result{padding:clamp(16px,2.4vw,28px);border:1px solid var(--line-2);background:var(--wall);border-radius:12px}
+.pa-why-big{font:400 clamp(38px,4vw,58px)/1.08 var(--serif);color:var(--ivory);display:block;margin-bottom:8px}
+.pa-why-work>strong{display:block;color:var(--ivory);font-size:16px;margin-bottom:9px}
+.pa-why-expenses{margin:18px 0 0}
+.pa-why-expenses>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;border-top:1px solid var(--line-2);padding:11px 0}
+.pa-why-expenses dt{line-height:1.35;font-size:15px}
+.pa-why-expenses dd{margin:0;color:var(--ivory);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pa-why-expenses small{display:block;color:var(--stone);font-size:12px;margin-top:3px}
+.pa-why-expenses-total{font-weight:600}
+.pa-why-result h4{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ivory);margin:0 0 10px}
+.pa-why-living{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-2)}
+.pa-why-living p{font-size:14px;line-height:1.5;margin:0}
+.pa-why-result .pa-why-extra{margin-top:16px;padding-top:16px}
+.pa-why-result .pa-why-extra strong{font-size:clamp(28px,3vw,42px)}
+@media(max-width:780px){.pa-why-story-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="pa">
@@ -124,59 +145,92 @@ body.pa .pa-why-detail h3{font-size:30px;margin:20px 0 10px}
   <p class="pa-home-line"><a href="gallery/">Contemporary Irish art</a> <span aria-hidden="true">·</span> <a href="abstract-contemporary-art-ireland.html">Irish abstract art</a> <span aria-hidden="true">·</span> <a href="landscape-paintings-ireland/">Irish landscape paintings</a></p>
 </nav>
 
-<!-- pa-why-buy:begin · Artist-first campaign: no artist testimony until approved. -->
+<!-- pa-why-buy:begin · Artist-first campaign: illustrative example, no individual artist data. -->
 <section id="why-buy-from-plotart" class="pa-wrap" aria-labelledby="paWhyTitle">
   <div class="pa-why-shell">
     <div class="pa-why-top">
       <div>
         <p class="pa-why-kicker">Why buy from PlotArt?</p>
         <h2 id="paWhyTitle">More value.<br>More respect.<br>More for artists.</h2>
-        <p class="pa-why-lede">An original painting is more than paint and canvas. It is the work, skill, research and years of experience of a professional artist.</p>
+        <p class="pa-why-lede">Every original artwork has a story. Behind it are years of experience, creativity, exploration and dedication.</p>
+        <p>Buying original art is a wonderful way to bring something unique and meaningful into your life, while supporting the person who created it.</p>
         <p>Our standard commission is 15% on eligible completed sales. It helps fund PlotArt's running costs, promotion and support, while leaving 85% of the artwork price with the artist before their own costs.</p>
-        <p>We respect the prices artists set. PlotArt does not run discount campaigns on their work. If you have a smaller budget, find a work within it rather than asking an artist to reduce the value of their work.</p>
+        <p>We respect the prices artists place on their work. With original artworks available across a wide range of prices, there is something meaningful to discover at every budget.</p>
       </div>
-      <div class="pa-why-comparison" aria-label="Illustrative commission comparison for an artwork priced at 20,000 euro">
-        <p class="pa-why-example">A €20,000 artwork</p>
+      <div class="pa-why-comparison" aria-label="Illustrative commission comparison for an artwork priced at 12,000 euro">
+        <p class="pa-why-example">A €12,000 artwork</p>
         <div class="pa-why-row">
-          <div class="pa-why-label"><span>Commercial gallery example · 50%</span><strong>€10,000</strong></div>
+          <div class="pa-why-label"><span>Commercial gallery example · 50%</span><strong>€6,000</strong></div>
           <div class="pa-why-bar" aria-hidden="true"><span style="flex:50">50%</span><span style="flex:50">50%</span></div>
-          <span class="pa-sr">Artist share €10,000; gallery commission €10,000.</span>
+          <p class="pa-why-split">Artist's share €6,000 · Commission €6,000</p>
         </div>
         <div class="pa-why-row">
-          <div class="pa-why-label"><span>PlotArt · 15%</span><strong>€17,000</strong></div>
+          <div class="pa-why-label"><span>PlotArt · 15%</span><strong>€10,200</strong></div>
           <div class="pa-why-bar" aria-hidden="true"><span style="flex:85">85%</span><span style="flex:15">15%</span></div>
-          <span class="pa-sr">Artist share €17,000; PlotArt commission €3,000.</span>
+          <p class="pa-why-split">Artist's share €10,200 · Commission €1,800</p>
         </div>
         <p class="pa-why-legend"><span><i aria-hidden="true"></i> Artist's share</span><span><i aria-hidden="true"></i> Commission</span></p>
-        <div class="pa-why-extra"><strong>€7,000 more</strong><p>for the artist at the same selling price.</p></div>
-        <p class="pa-why-note">Illustration, not an actual sale. Visual Artists Ireland identifies a 50/50 commercial-gallery split as standard; individual agreements vary. Figures isolate commission on the same artwork price, excluding VAT, delivery, payment fees and other expenses. The artist remains the seller.</p>
+        <div class="pa-why-extra"><strong>€4,200 more</strong><p>for the artist at the same selling price.</p></div>
+        <p class="pa-why-note">Illustration, not an actual sale. Visual Artists Ireland describes a 50/50 commercial-gallery split as standard; individual agreements vary. Figures isolate commission on the same artwork price, excluding VAT, delivery, payment fees and artist expenses. The artist remains the seller.</p>
       </div>
     </div>
+    <div class="pa-why-story" aria-labelledby="paWhyStory">
+      <h3 id="paWhyStory">The story behind a €12,000 painting.</h3>
+      <p>What might go into creating one original work? This hypothetical example brings the time, craft and financial investment into focus. It is not the price breakdown of a particular painting or artist, nor a formula for valuing art.</p>
+      <div class="pa-why-story-grid">
+        <div class="pa-why-work">
+          <span class="pa-why-big">350 hours</span>
+          <strong>At the canvas, in our example</strong>
+          <p>Beyond those hours are research, location visits, experimentation, finishing and years of experience.</p>
+          <dl class="pa-why-expenses">
+            <div><dt>Canvas, paints, brushes and materials</dt><dd>€750</dd></div>
+            <div><dt>Professional framing</dt><dd>€250</dd></div>
+            <div><dt>Studio rent <small>(3 months allocated at €350/month)</small></dt><dd>€1,050</dd></div>
+            <div><dt>Travel, equipment and other costs</dt><dd>€250</dd></div>
+            <div class="pa-why-expenses-total"><dt>Illustrative business costs</dt><dd>€2,300</dd></div>
+          </dl>
+        </div>
+        <div class="pa-why-result">
+          <h4>What remains after these costs?</h4>
+          <dl class="pa-why-expenses">
+            <div><dt>Commercial gallery example <small>(€6,000 − €2,300)</small></dt><dd>€3,700</dd></div>
+            <div><dt>PlotArt <small>(€10,200 − €2,300)</small></dt><dd>€7,900</dd></div>
+          </dl>
+          <div class="pa-why-extra"><strong>€10.57 vs €22.57</strong><p>Equivalent per painting hour, using 350 hours.</p></div>
+          <p class="pa-why-note">Not wages or take-home pay. The calculation excludes additional unpaid work, other overheads, tax and any applicable payment charges.</p>
+          <div class="pa-why-living">
+            <h4>Supporting a life and a practice</h4>
+            <span class="pa-why-big">€605/week</span>
+            <p>A 2025 Irish minimum essential living-cost scenario for a single working-age adult in private rental accommodation in Dublin. Actual households vary. Living costs are not a painting expense: artists meet housing, food and bills from their overall income, alongside sustaining their practice.</p>
+          </div>
+        </div>
+      </div>
+      <p class="pa-why-note">All artwork inputs are illustrative. The studio assumption is comparable to published Patrick Street Studios rents (€250–€400/month). The living-cost benchmark comes from the Vincentian MESL Research Centre (2025), Table 2, p. 27, for its urban single-adult employment scenario; it is not artist-specific. Full source links below.</p>
+    </div>
     <details class="pa-why-detail">
-      <summary>What really goes into the price of an original artwork?</summary>
-      <h3>Behind the price</h3>
+      <summary>What else goes into the value of original art?</summary>
       <div class="pa-why-costs">
         <div><strong>Time and expertise</strong><p>Research, location visits, studies, preparation, making, reworking and finishing. The hours vary with the artist, medium and work.</p></div>
         <div><strong>Materials and production</strong><p>Paint, canvas or board, brushes, equipment, primers, varnish, framing and photography. For example, selected 37ml artist-grade oil colours were listed from €11.17 to €32.80 per tube in December 2026; this is a retail example, not a painting's materials bill.</p></div>
         <div><strong>Keeping a practice alive</strong><p>Studio rent, utilities, insurance, travel, administration and the time invested in work that may not sell. A sale helps sustain the next piece.</p></div>
       </div>
-      <h3>What is left after the sale?</h3>
-      <p>Imagine, purely for illustration, that a €20,000 artwork required 300 hours of labour and €2,000 in attributable expenses. At 50% commission, €8,000 remains after those expenses (€26.67 per hour); at PlotArt's standard 15%, €15,000 remains (€50 per hour). Neither is take-home pay: tax, payment fees and any further business costs still come out of it. These are hypothetical inputs, not an estimate of any artist's practice or the basis on which art must be priced.</p>
       <h3>Why fair pay matters</h3>
       <p>Irish research on the Basic Income for the Arts pilot (2025) found that recipients spent about 11 additional hours each week on creative practice and invested about €250 more per month in their practice than the comparison group. Supporting a sustainable livelihood can give artists more space to create.</p>
       <p>Commercial galleries provide valuable services and incur real costs, including exhibitions, staffing and premises. PlotArt offers a different model. Our aim is to connect buyers with original Irish art while helping artists retain more of its value.</p>
-      <!-- Future Behind the Painting case studies should be added here only after artist approval. No cost or time claims are attributed to individual artists at launch. -->
+      <!-- Future Behind the Painting case studies may be added after artists approve their publication and identifying details. -->
       <h3>Sources and further reading</h3>
       <ul class="pa-why-sources">
         <li><a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland, Artists, Commercial Galleries &amp; the International Art Market</a> (commercial-gallery benchmark and costs).</li>
         <li><a href="https://visualartists.ie/how-to-manual/budgeting-and-financing">Visual Artists Ireland, Budgeting and Financing</a> (practice overheads and materials).</li>
+        <li><a href="https://patrickstreetstudios.com/">Patrick Street Studios, studio rates</a> (published fees, checked 17 December 2026).</li>
+        <li><a href="https://budgeting.ie/wp-content/uploads/2025/11/MESL-2025.pdf">Vincentian MESL Research Centre (2025), Minimum Essential Standard of Living</a>, Table 2, p. 27; housing assumptions, p. 41.</li>
         <li><a href="https://artscouncil.ie/wp-content/uploads/2024/11/Paying-the-Artist-Policy.pdf">The Arts Council (2020), Paying the Artist</a> (fair and equitable remuneration).</li>
         <li><a href="https://assets.gov.ie/static/documents/25207450/2-year_report.pdf">Feldkircher &amp; O'Donnell (2025), Basic Income for the Arts: Impact Assessment (2 years)</a>, p. 3.</li>
         <li><a href="https://www.jacksonsart.com/en-ie/brands/winsor-newton/w-n-artist-oils">Jackson's Art, Winsor &amp; Newton Artist Oil colours</a> (selected retail prices checked 17 December 2026; prices may change).</li>
         <li><a href="join.html">PlotArt artist terms</a> (commission scope and applicable exclusions).</li>
       </ul>
     </details>
-    <div class="pa-why-links"><a class="pa-btn pa-btn--solid" href="artworks/" data-pa-track="home_why_buy_browse">Explore original Irish art <span aria-hidden="true">→</span></a><a href="original-art-under-500/" data-pa-track="home_why_buy_under_500">Art under €500</a></div>
+    <div class="pa-why-links"><a class="pa-btn pa-btn--solid" href="artworks/" data-pa-track="home_why_buy_browse">Discover original Irish art <span aria-hidden="true">→</span></a><a href="original-art-under-500/" data-pa-track="home_why_buy_under_500">Art under €500</a></div>
   </div>
 </section>
 <!-- pa-why-buy:end -->
