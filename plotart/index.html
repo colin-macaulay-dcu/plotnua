@@ -99,6 +99,23 @@ body.pa .pa-why-chart-title h3{font:600 clamp(16px,2vw,24px)/1.2 var(--sans);mar
 .pa-why-poster-sources p,.pa-why-poster-sources ul{margin:10px 0}
 @media(max-width:850px){.pa-why-poster-body{grid-template-columns:1fr;gap:24px}.pa-why-numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pa-why-hours{margin:0 0 8px!important}.pa-why-cost-panel{border-bottom:1px solid var(--pa-line);padding-bottom:20px}.pa-why-chart-title>span{font-size:13px}.pa-why-stacked span{font-size:clamp(14px,3vw,21px)}}
 @media(max-width:520px){.pa-why-poster-actions{flex-direction:column}.pa-why-poster h2{font-size:clamp(32px,8.5vw,45px)}.pa-why-chart-title>span{font-size:12px}.pa-why-stacked span{display:none}.pa-why-stacked{height:28px}.pa-why-chart-values{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:8px 0 0!important;font-size:12px;color:var(--pa-muted);line-height:1.45}.pa-why-legend{display:none}.pa-why-heading{gap:7px}.pa-why-mark{width:40px}}
+
+/* Refined campaign typography and direct segment labels. */
+.pa-why-heading{align-items:center}
+.pa-why-heading .pa-why-kicker{color:var(--pa-cyan);font-size:clamp(15px,1.8vw,22px);margin-bottom:14px!important}
+body.pa .pa-why-poster h2{font-size:clamp(32px,3.65vw,56px);line-height:1.04;margin:0}
+.pa-why-mark{width:clamp(66px,8.2vw,105px);height:auto}
+.pa-why-bar-labels{display:flex;align-items:end;margin:10px 0 7px;gap:0}
+.pa-why-bar-labels span{min-width:0;text-align:center;line-height:1.2;font-size:clamp(9px,1.2vw,15px);font-weight:600;white-space:nowrap}
+.pa-why-label-artist{color:var(--pa-neon)}
+.pa-why-label-cost{color:var(--pa-cyan)}
+.pa-why-label-commission{color:#cad0d2}
+.pa-why-stacked{height:clamp(45px,5.3vw,67px)}
+.pa-why-chart-row{margin:22px 0 26px}
+@media(min-width:1050px){body.pa .pa-why-poster h2{white-space:nowrap;font-size:clamp(36px,3.3vw,51px)}}
+@media(max-width:850px){.pa-why-mark{width:75px}.pa-why-bar-labels span{font-size:clamp(10px,1.7vw,15px)}}
+@media(max-width:520px){.pa-why-heading{align-items:flex-start}.pa-why-mark{width:54px}.pa-why-bar-labels{display:none}.pa-why-chart-values{font-size:13px}}
+@media(max-width:520px){.pa-why-chart-row{display:flex;flex-direction:column}.pa-why-chart-title{order:0}.pa-why-chart-values{order:1;display:flex;gap:4px 10px;flex-wrap:wrap;margin:2px 0 8px!important}.pa-why-chart-values span{font-weight:600}.pa-why-stacked{order:2}}
 </style>
 </head>
 <body class="pa">
@@ -142,19 +159,18 @@ body.pa .pa-why-chart-title h3{font:600 clamp(16px,2vw,24px)/1.2 var(--sans);mar
     <div class="pa-why-heading">
       <div>
         <p class="pa-why-kicker">Why buy from PlotArt?</p>
-        <h2 id="paWhyTitle">More value. More respect.<br><span>More for artists.</span></h2>
-        <p class="pa-why-intro">Original art brings something unique into your life.</p>
+        <h2 id="paWhyTitle">More value + More respect = <span>More for artists.</span></h2>
       </div>
-      <img class="pa-why-mark" src="/assets/brand/plotart-logo-stacked.svg" width="70" height="78" alt="PlotArt">
+      <img class="pa-why-mark" src="/assets/brand/plotart-logo-stacked.svg" width="105" height="117" alt="PlotArt">
     </div>
     <div class="pa-why-poster-body">
       <div class="pa-why-cost-panel">
         <p class="pa-why-kicker">The story behind the painting</p>
         <div class="pa-why-numbers">
-          <div><p class="pa-why-price">€12,000</p><p class="pa-why-muted">Illustrative painting price</p></div>
+          <div><p class="pa-why-price">€12,000</p><p class="pa-why-muted">Example painting price</p></div>
           <div><p class="pa-why-hours">350 hours</p><p class="pa-why-muted">At the canvas, plus research and preparation</p></div>
         </div>
-        <h3>Illustrative business costs</h3>
+        <h3>Business costs</h3>
         <dl class="pa-why-cost-list">
           <div><dt>Materials &amp; framing</dt><dd>€1,000</dd></div>
           <div><dt>Studio rent · 3 months</dt><dd>€1,050</dd></div>
@@ -166,32 +182,30 @@ body.pa .pa-why-chart-title h3{font:600 clamp(16px,2vw,24px)/1.2 var(--sans);mar
         <p class="pa-why-kicker">Where the €12,000 goes</p>
         <div class="pa-why-chart-row">
           <div class="pa-why-chart-title"><h3>Commercial gallery</h3><span>50% commission example</span></div>
+          <div class="pa-why-bar-labels" aria-hidden="true"><span style="flex:3700" class="pa-why-label-artist">Artist after costs</span><span style="flex:2300" class="pa-why-label-cost">Business costs</span><span style="flex:6000" class="pa-why-label-commission">Commission</span></div>
           <div class="pa-why-stacked" aria-hidden="true">
             <div class="pa-why-artist" style="flex:3700"><span>€3,700</span></div><div class="pa-why-cost" style="flex:2300"><span>€2,300</span></div><div class="pa-why-commission" style="flex:6000"><span>€6,000</span></div>
           </div>
-          <p class="pa-why-chart-values">Artist after stated costs €3,700 · Business costs €2,300 · Commission €6,000</p>
+          <p class="pa-why-chart-values"><span class="pa-why-label-artist">Artist after costs €3,700</span> <span class="pa-why-label-cost">Business costs €2,300</span> <span class="pa-why-label-commission">Commission €6,000</span></p>
         </div>
         <div class="pa-why-chart-row">
           <div class="pa-why-chart-title"><h3>PlotArt</h3><span>15% standard commission</span></div>
+          <div class="pa-why-bar-labels" aria-hidden="true"><span style="flex:7900" class="pa-why-label-artist">Artist after costs</span><span style="flex:2300" class="pa-why-label-cost">Business costs</span><span style="flex:1800" class="pa-why-label-commission">Commission</span></div>
           <div class="pa-why-stacked" aria-hidden="true">
             <div class="pa-why-artist" style="flex:7900"><span>€7,900</span></div><div class="pa-why-cost" style="flex:2300"><span>€2,300</span></div><div class="pa-why-commission" style="flex:1800"><span>€1,800</span></div>
           </div>
-          <p class="pa-why-chart-values">Artist after stated costs €7,900 · Business costs €2,300 · Commission €1,800</p>
+          <p class="pa-why-chart-values"><span class="pa-why-label-artist">Artist after costs €7,900</span> <span class="pa-why-label-cost">Business costs €2,300</span> <span class="pa-why-label-commission">Commission €1,800</span></p>
         </div>
-        <div class="pa-why-legend" aria-hidden="true"><span><i class="pa-why-artist"></i> Artist after stated costs</span><span><i class="pa-why-cost"></i> Business costs</span><span><i class="pa-why-commission"></i> Commission</span></div>
         <div class="pa-why-win"><strong>€4,200</strong><span>more for the artist.</span></div>
         <p class="pa-why-win-note">Same price. More to support the artist’s life and work.</p>
       </div>
     </div>
-    <div class="pa-why-foot">
-      <p>Illustrative time and costs, not an individual artist’s accounts. Remaining amounts are before tax, VAT, payment fees and additional expenses. 50% gallery benchmark: <a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market?seq_no=2">Visual Artists Ireland</a>; individual agreements vary.</p>
-      <p>PlotArt's 15% applies to eligible completed sales. It helps fund running costs, promotion and support.</p>
-    </div>
+
   </div>
   <div class="pa-why-poster-actions">
     <details class="pa-why-poster-sources">
       <summary>About the figures and sources</summary>
-      <p>The graphic illustrates a hypothetical artwork, not a quotation or pricing formula. The €2,300 allowance combines €750 for art materials, €250 for framing, three months at €350/month for studio rental, and €250 for travel, equipment and other costs. Time at the canvas is only part of an artist’s working life.</p>
+      <p>The graphic illustrates a hypothetical artwork, not a quotation, an individual artist’s accounts or a pricing formula. Remaining amounts are before tax, VAT, payment fees and additional expenses. PlotArt’s standard 15% commission applies to eligible completed sales and helps fund running costs, promotion and support. The €2,300 allowance combines €750 for art materials, €250 for framing, three months at €350/month for studio rental, and €250 for travel, equipment and other costs. Time at the canvas is only part of an artist’s working life.</p>
       <p>Commercial galleries provide valuable services and incur expenses; commission terms vary. Examples assume the same artwork selling price, with the artist receiving €6,000 or €10,200 before the stated business costs.</p>
       <p>Living costs are separate from the cost of making a painting. For context, the Vincentian MESL Research Centre (2025) reported €605 per week in its urban single-adult employment scenario, with private rental accommodation in Dublin. Household costs vary and the benchmark is not specific to artists.</p>
       <ul>
