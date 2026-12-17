@@ -40550,6 +40550,18 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 };
+  const PN_TRADITIONAL_ENTRY_CARD_IMAGES = {
+  "recVNmE92vIrF71er": {
+    "src": "assets/img/acd2f6dabca0fe89.webp",
+    "alt": "AI-generated concept illustration of a wide 6.4 m by 3.9 m low rectangular garden studio with Nordic thermowood external cladding, an EPDM roof, anthracite PVC double-glazed windows and door, and restrained steel guttering",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recwd3uklYw7vQtRA": {
+    "src": "assets/img/8bc60873d5b31261.webp",
+    "alt": "AI-generated concept illustration of a 5.9 m wide by 4 m deep natural timber log cabin, 45 mm horizontal interlocking log walls, 2.2 m eaves and shallow pitched roof with 2.6 m ridge, two modest white uPVC windows",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+};
   function pnSlCard(entry, idx, cardImages = null){
     const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
@@ -40780,7 +40792,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const style = decisionProfile?.appearancePreference;
     const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    const cardImages = midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null;
+    const showTraditionalEntryImages = style === 'traditional' && ['under-10k', '10k-20k'].includes(band?.key);
+    const cardImages = midBudget ? PN_MID_BUDGET_CARD_IMAGES
+      : showModernImages ? PN_MODERN_CARD_IMAGES
+      : showTraditionalEntryImages ? PN_TRADITIONAL_ENTRY_CARD_IMAGES
+      : null;
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';

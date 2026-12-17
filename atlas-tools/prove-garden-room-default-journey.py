@@ -57,6 +57,10 @@ MID_BUDGET_CONCEPTS = {
 AI_CARD_CAPTIONS.update(dict.fromkeys(MID_BUDGET_CONCEPTS,
     'AI concept illustration. Design details may vary. Supplier-approved imagery pending.'))
 
+TRADITIONAL_ENTRY_CONCEPTS = {'recVNmE92vIrF71er', 'recwd3uklYw7vQtRA'}
+AI_CARD_CAPTIONS.update(dict.fromkeys(TRADITIONAL_ENTRY_CONCEPTS,
+    'AI concept illustration. Design details may vary. Supplier-approved imagery pending.'))
+
 def verified_eur(p):
     return (isinstance(p.get('price'), (int, float)) and p['price'] > 0 and p.get('priceSafeForMatching') is True
             and p.get('currency') == 'EUR' and (not p.get('priceFreshUntil') or p['priceFreshUntil'] >= TODAY)
@@ -138,14 +142,17 @@ def main():
                         if len(set(ids)) != len(ids): F('a product appears twice')
                         if modern_mid and len(lower) != 3: F('expected three lower-priced comparison models')
                         expected_modern = (
-                            {c['id'] for c in lead + lower if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
+                            {c['id'] for c in lead + lower if c['id'] in AI_CARD_CAPTIONS and c['id'] not in TRADITIONAL_ENTRY_CONCEPTS and not BY[c['id']].get('imagery')}
                             if style == 'modern' and budget == '30k-plus' else set()
                         )
                         actual_modern = {c['id'] for c in lead + lower if c['ai']} - {'recQ5bWFXPQlaTVkN'}
                         expected_mid = {
                             c['id'] for c in lead + lower if c['id'] in MID_BUDGET_CONCEPTS and not BY[c['id']].get('imagery')
                         } if budget == '20k-30k' else set()
-                        if actual_modern != (expected_modern | expected_mid) - {'recQ5bWFXPQlaTVkN'}:
+                        expected_entry = {
+                            c['id'] for c in lead + lower if c['id'] in TRADITIONAL_ENTRY_CONCEPTS and not BY[c['id']].get('imagery')
+                        } if style == 'traditional' and budget in {'under-10k', '10k-20k'} else set()
+                        if actual_modern != (expected_modern | expected_mid | expected_entry) - {'recQ5bWFXPQlaTVkN'}:
                             F('shortlist AI image scope mismatch')
                         for c in lead + lower:
                             p = BY[c['id']]

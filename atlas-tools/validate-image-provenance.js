@@ -523,6 +523,20 @@ const FOUNDER_MID_BUDGET_CARDS = [
     "product_id": "recpYA6pQlRsFUfIm",
     "organisation": "Concept Modular",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "acd2f6dabca0fe899cdac6c917aaf21903789840303114077730c1d103d60e45",
+    "asset": "assets/img/acd2f6dabca0fe89.webp",
+    "product_id": "recVNmE92vIrF71er",
+    "organisation": "SIPS-House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8bc60873d5b31261efa7141d7cf1f4b76df7ffeca4af282caf65e64ef55c79d3",
+    "asset": "assets/img/8bc60873d5b31261.webp",
+    "product_id": "recwd3uklYw7vQtRA",
+    "organisation": "MyCabin.ie",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',

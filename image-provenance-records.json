@@ -50149,6 +50149,64 @@
       "permitted_surfaces": [
         "product-card"
       ]
+    },
+    {
+      "asset": "assets/img/acd2f6dabca0fe89.webp",
+      "sha256": "acd2f6dabca0fe899cdac6c917aaf21903789840303114077730c1d103d60e45",
+      "bytes": 218904,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: wide 6.4 m by 3.9 m low rectangular garden studio with Nordic thermowood external cladding, an EPDM roof, anthracite PVC double-glazed windows and door, and restrained steel guttering",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recVNmE92vIrF71er",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic concept for a traditional Irish garden room, wide 6.4 m by 3.9 m low rectangular garden studio with Nordic thermowood external cladding, an EPDM roof, anthracite PVC double-glazed windows and door, and restrained steel guttering. Entire building visible in a quiet garden, low-key daylight, horizontal 3:2, no people, no writing or signage. Invent the scene and viewpoint without any supplier image input. Details beyond the listed specs are illustrative. Save as aloe if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/8bc60873d5b31261.webp",
+      "sha256": "8bc60873d5b31261efa7141d7cf1f4b76df7ffeca4af282caf65e64ef55c79d3",
+      "bytes": 206074,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 5.9 m wide by 4 m deep natural timber log cabin, 45 mm horizontal interlocking log walls, 2.2 m eaves and shallow pitched roof with 2.6 m ridge, two modest white uPVC windows",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recwd3uklYw7vQtRA",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic concept for a traditional Irish garden room, 5.9 m wide by 4 m deep natural timber log cabin, 45 mm horizontal interlocking log walls, 2.2 m eaves and shallow pitched roof with 2.6 m ridge, two modest white uPVC windows. Entire building visible in a quiet garden, low-key daylight, horizontal 3:2, no people, no writing or signage. Invent the scene and viewpoint without any supplier image input. Details beyond the listed specs are illustrative. Save as longford if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [

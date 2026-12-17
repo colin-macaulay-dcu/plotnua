@@ -7,3 +7,5 @@ The exception is specific to the five recorded file fingerprints, the paired Atl
 The later authorised TeachNua addition uses a separate rendering of the empty steel-frame 20ft Garden Room from its published written specification. The same product-card controls apply.
 
 On 17 December Colin authorised four more original concepts from written specifications: East Coast Carpentry’s Premium Composite Garden Rooms in 5 × 3 m and 4 × 3 m, and Concept Modular’s Signature Office and Standard Office. These use the same pinned, captioned shortlist surface, including its lower-cost section. No supplier photograph was used as an input.
+
+The same 17 December rollout includes original specification-based concepts for the SIPS-House ALOE and MyCabin.ie Longford Log Cabin in the Traditional entry price bands. Their fingerprint, exact product, shortlist surface and visible concept caption are recorded individually.
