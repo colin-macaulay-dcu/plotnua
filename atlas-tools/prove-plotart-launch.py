@@ -203,7 +203,11 @@ if SERVICES_ON:
                                                   # DropBy, 25 Nov 2026 (supplier-supplied; ORG-DROPBY / IPO-DROPBY-20261125)
                                                   "dropby-logo-969.jpg", "dropby-logo-969.webp", "dropby-logo-800.webp",
                                                   # N.I. Couriers logo, 25 Nov 2026 (ORG-NICOURIERS / IPO-NICOURIERS-20261125)
-                                                  "nicouriers-logo.png")}
+                                                  "nicouriers-logo.png",
+                                                  # Irish Art Services, 17 Dec 2026 (provider's media pack; ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217)
+                                                  "ias-transport-1128.jpg", "ias-transport-1128.webp", "ias-transport-800.webp",
+                                                  "ias-logo.png",
+                                                  "ias-installation-1200.jpg", "ias-installation-1200.webp", "ias-installation-800.webp")}
     PAGES.append(SERVICES_PAGE)
 # Original Art. For Everyone. (founder brief 3 Dec 2026): the campaign teaser page, its stylesheet and the approved master
 # poster's web derivatives (image-provenance-records.json) exist ONLY while the launch switch oafe_page is on, and the one
