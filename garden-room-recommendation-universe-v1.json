@@ -32,7 +32,7 @@
  "quoteOnlyPriceCount": 15,
  "organisationCount": 66,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "91f423eadd7b0b56452a0bdb89bb799be18cf72ff01cde08c380500642628a36",
+ "governedDigest": "9f77b9eb30b32cd11c792648c39e2e54ce88a94998cff59980ec8eb3e5b48287",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -59769,7 +59769,7 @@
      "manufacturerAttribution": "unknown",
      "productUrl": "present",
      "contradiction": "none",
-     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
      "featureValueCount": 1,
      "pricingRecordCount": 1,
      "availabilityRecordCount": 1
@@ -59782,13 +59782,29 @@
     "currency": "EUR",
     "priceType": "    Standard Price",
     "status": "Verified",
-    "includesVat": "Unknown",
-    "evidenceScope": null,
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
     "adjudication": "adjudicated",
     "quoteOnly": false,
     "candidateCount": 1
    },
    "features": {
+    "electricalIncluded": {
+     "text": null,
+     "number": null,
+     "unit": null,
+     "evidenceScope": null,
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Adman Steel Sheds publishes free nationwide delivery and professional installation for its Multiroom Garden Rooms. Head office: Ballycanew Road, Gorey, Co. Wexford, Y25 XV29. Nothing inferred. Northern Ireland coverage is not established by this evidence.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
     "floorArea": {
      "text": null,
      "number": 9.11,
@@ -59814,40 +59830,6 @@
       }
      ]
     },
-    "electricalIncluded": {
-     "text": null,
-     "number": null,
-     "unit": null,
-     "evidenceScope": null,
-     "confirmationState": "Yes",
-     "status": "Verified"
-    },
-    "installationModel": {
-     "text": "TURNKEY INSTALLATION INCLUDED — FOUNDATION EXCLUDED. Recorded exactly as published: 'FREE Nationwide Delivery & Professional Installation – Expertly assembled by our experienced team, with no hidden costs'; a FREE site visit is offered first — 'We'll assess your space and help you choose the perfect garden room'. The published price table states each figure is 'including Delivery and Professional Assembly'. Certified electrical work is included: the building arrives 'fully wired with sockets and lights ready to be connected to mains electricity', with all electrical work certified by a registered electrician. This size is listed at EUR 9,995. Current delivery time 10 to 12 weeks. Nothing inferred. THE ONE EXCLUSION, and it is stated plainly by the supplier rather than buried: 'A rebated concrete base is required to ensure a strong, stable, and long-lasting installation.' The base is NOT included. Adman publishes separate base guidance and a concrete partners list precisely because the buyer must arrange it. HOMEOWNER IMPLICATION: the quoted price covers delivery, professional assembly and certified electrics with nothing further to arrange except the base and the final mains connection. That is a genuinely inclusive figure by the standards of this catalogue — but the concrete base is real work at real cost and must be budgeted and completed before the installation date.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Product-Specific"
-    },
-    "insulationRating": {
-     "text": "YEAR-ROUND INSULATED. Recorded exactly as published: 'Fully Insulated: 40mm insulation throughout walls and roof. 25mm floor insulation with OSB timber – ready for finished flooring'; 'High-performance insulated walls and roof panels provide year-round comfort, whatever the weather'; double-glazed PVC pedestrian and French doors with large and small window options; internal finish in heavy-duty tongue-and-grooved timber panelling 'ensuring a warm and cosy building'; PVC-coated maintenance-free exterior; PVC gutters and downpipes; certified electrical work, fully wired with sockets and lights ready for mains connection, certified by a registered electrician. This size is listed at EUR 9,995 including nationwide delivery and professional assembly. A rebated concrete base is required and is NOT included. Wall height 2.1 m. Nothing inferred. HOMEOWNER IMPLICATION: winter-capable as delivered, wired and lined, at the lowest entry price of any insulated building recorded in this layer. Two things to hold in view. The base is a separate cost the buyer must arrange, and the supplier publishes base guidance and a concrete partners list precisely because it is a real piece of work. And the structure is steel: 40 mm of insulation between steel skins performs well in the middle of a panel, but steel conducts heat readily at panel junctions and fixings, and Adman publishes no U-value, so the envelope is established as genuinely insulated without being quantified.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Product-Specific"
-    },
-    "irishAvailability": {
-     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Adman Steel Sheds publishes free nationwide delivery and professional installation for its Multiroom Garden Rooms. Head office: Ballycanew Road, Gorey, Co. Wexford, Y25 XV29. Nothing inferred. Northern Ireland coverage is not established by this evidence.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide",
-     "confirmationState": "Yes",
-     "status": "Verified"
-    },
-    "warranty": {
-     "text": "STRUCTURAL WARRANTY. DURATION: 15 years. Recorded exactly as published: Adman gives a '15 year anti-rust guarantee', with an expected lifespan stated as more than 30 years. The guarantee protects the galvanised steel structure against corrosion — on a steel building that is the material-failure cover, the direct equivalent of a rot guarantee on timber. Nothing inferred. VOCABULARY MAPPING RECORDED ONCE AS TECHNICAL DEBT: the approved Warranty vocabulary contains an Anti-Rot value but no anti-corrosion value. A rust guarantee on steel is not a rot guarantee on timber, so it is recorded here as Structural Warranty with the supplier's exact wording preserved. Do not read this as a general defects warranty. HOMEOWNER IMPLICATION: fifteen years is among the longest terms in this catalogue and it is the right cover for the right risk — rust is what kills a steel garden building. What it does not tell you is what happens if a door, a window or the electrical installation fails; those are not named in the guarantee and should be asked about separately.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide"
-    },
     "countryOfManufacture": {
      "text": "Ireland",
      "number": null,
@@ -59861,6 +59843,24 @@
      "unit": null,
      "evidenceScope": "Range-Level",
      "status": "Verified"
+    },
+    "insulationRating": {
+     "text": "YEAR-ROUND INSULATED. Recorded exactly as published: 'Fully Insulated: 40mm insulation throughout walls and roof. 25mm floor insulation with OSB timber – ready for finished flooring'; 'High-performance insulated walls and roof panels provide year-round comfort, whatever the weather'; double-glazed PVC pedestrian and French doors with large and small window options; internal finish in heavy-duty tongue-and-grooved timber panelling 'ensuring a warm and cosy building'; PVC-coated maintenance-free exterior; PVC gutters and downpipes; certified electrical work, fully wired with sockets and lights ready for mains connection, certified by a registered electrician. This size is listed at EUR 9,995 including nationwide delivery and professional assembly. A rebated concrete base is required and is NOT included. Wall height 2.1 m. Nothing inferred. HOMEOWNER IMPLICATION: winter-capable as delivered, wired and lined, at the lowest entry price of any insulated building recorded in this layer. Two things to hold in view. The base is a separate cost the buyer must arrange, and the supplier publishes base guidance and a concrete partners list precisely because it is a real piece of work. And the structure is steel: 40 mm of insulation between steel skins performs well in the middle of a panel, but steel conducts heat readily at panel junctions and fixings, and Adman publishes no U-value, so the envelope is established as genuinely insulated without being quantified.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
+    },
+    "installationModel": {
+     "text": "TURNKEY INSTALLATION INCLUDED — FOUNDATION EXCLUDED. Recorded exactly as published: 'FREE Nationwide Delivery & Professional Installation – Expertly assembled by our experienced team, with no hidden costs'; a FREE site visit is offered first — 'We'll assess your space and help you choose the perfect garden room'. The published price table states each figure is 'including Delivery and Professional Assembly'. Certified electrical work is included: the building arrives 'fully wired with sockets and lights ready to be connected to mains electricity', with all electrical work certified by a registered electrician. This size is listed at EUR 9,995. Current delivery time 10 to 12 weeks. Nothing inferred. THE ONE EXCLUSION, and it is stated plainly by the supplier rather than buried: 'A rebated concrete base is required to ensure a strong, stable, and long-lasting installation.' The base is NOT included. Adman publishes separate base guidance and a concrete partners list precisely because the buyer must arrange it. HOMEOWNER IMPLICATION: the quoted price covers delivery, professional assembly and certified electrics with nothing further to arrange except the base and the final mains connection. That is a genuinely inclusive figure by the standards of this catalogue — but the concrete base is real work at real cost and must be budgeted and completed before the installation date.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
+    },
+    "warranty": {
+     "text": "STRUCTURAL WARRANTY. DURATION: 15 years. Recorded exactly as published: Adman gives a '15 year anti-rust guarantee', with an expected lifespan stated as more than 30 years. The guarantee protects the galvanised steel structure against corrosion — on a steel building that is the material-failure cover, the direct equivalent of a rot guarantee on timber. Nothing inferred. VOCABULARY MAPPING RECORDED ONCE AS TECHNICAL DEBT: the approved Warranty vocabulary contains an Anti-Rot value but no anti-corrosion value. A rust guarantee on steel is not a rot guarantee on timber, so it is recorded here as Structural Warranty with the supplier's exact wording preserved. Do not read this as a general defects warranty. HOMEOWNER IMPLICATION: fifteen years is among the longest terms in this catalogue and it is the right cover for the right risk — rust is what kills a steel garden building. What it does not tell you is what happens if a door, a window or the electrical installation fails; those are not named in the guarantee and should be asked about separately.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
     }
    },
    "price": 9995,
@@ -59884,8 +59884,8 @@
    "priceRecordIdsAvailable": 1,
    "priceStatus": "Verified",
    "priceType": "Standard Price",
-   "priceScope": null,
-   "vatStatus": "Unknown",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
    "vatRate": null,
    "priceBasisAxes": {
     "erection": "INCLUDED",
@@ -59896,7 +59896,7 @@
    "priceBasisConfidence": "EXPLICIT",
    "priceIsRangeFloor": false,
    "priceSafeForMatching": true,
-   "priceFreshUntil": "2027-05-05",
+   "priceFreshUntil": "2027-06-15",
    "priceEvidenceRef": {
     "recordIds": [
      "recKTOf8hfKGLhwTG"
@@ -59905,8 +59905,8 @@
     "candidateCount": 1,
     "status": "Verified",
     "priceType": "Standard Price",
-    "evidenceScope": null,
-    "lastPriceCheck": "2026-11-06",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
