@@ -1660,6 +1660,55 @@
       "hold_reason": null
     },
     {
+      "organisation_record": "rec1Vrar0dJP3GBxu",
+      "organisation_code": "ORG-IRISHARTSERVICES",
+      "organisation_name": "Irish Art Services",
+      "permission_outcome": "Granted — Founder Confirmed",
+      "permitted_domain": "irishartservices.com",
+      "required_credit": "Photo: Irish Art Services",
+      "permitted_delivery_hosts": null,
+      "evidence": "Founder brief 'PlotArt — Add Irish Art Services to the Services Directory' (17 December 2026): Irish Art Services explicitly confirmed participation and supplied a dedicated PlotArt media pack (Irish_Art_Services_PlotArt_Media_Pack.zip: the company logo and four selected photographs given as links to their originals on irishartservices.com). Recorded in Atlas Image Permission Outreach IPO-IRISHARTSERVICES-20261217 (recbk1EE3u1GRS4RD) as Granted — Founder Confirmed. Correspondence dated 17 December 2026 held privately (evidence reference PN-EVID-RIGHTS-IPO-IRISHARTSERVICES-20261217).",
+      "conditions": [
+        "Only the images in the media pack: the Irish Art Services logo and the four photographs selected for PlotArt (Transport-2.jpg, crate.jpg, Installation-2.jpg, art-storage-1.jpg on irishartservices.com). Used: the logo and Transport-2.jpg (the provider's preferred main image), hosted on plotnua.ie as copies (logo: resized proportionally only; photograph: cropped to 3:2 so the vehicle registration plate is not shown, resized and recompressed, metadata stripped). No recolouring.",
+        "Only on Irish Art Services' listing on the PlotArt Art Services & Providers page; credit 'Photo: Irish Art Services' with the photograph.",
+        "No prices on the listing; Irish Art Services is not described as a PlotArt partner.",
+        "If Irish Art Services asks for any image to be changed or removed, PlotNua does so promptly."
+      ],
+      "note": "HOSTED, NOT HOTLINKED: the photograph was retrieved byte-exact from the link the provider supplied and hosted as a copy; the logo was supplied as a file. Copies and the originals' hashes are kept in atlas-tools/plotart-services/images/irish-art-services/ (image-copies.json); each published copy is declared in image-provenance-records.json as a SUPPLIER_IMAGE whose rights_ref is this record. The three selected photographs not used (crate, installation, storage) are within this grant but are not hosted. WITHDRAWAL: set permission_outcome to 'Withdrawn / Superseded' and regenerate; P4 then refuses every hosted copy.",
+      "atlas_permission_record": "recbk1EE3u1GRS4RD",
+      "atlas_permission_ref": "IPO-IRISHARTSERVICES-20261217",
+      "permission_date": "2026-12-17",
+      "permission": {
+        "state": "GRANTED",
+        "ref": "IPO-IRISHARTSERVICES-20261217",
+        "record": "recbk1EE3u1GRS4RD",
+        "date": "2026-12-17",
+        "scope": [
+          "feature",
+          "imagery",
+          "logo",
+          "hosting"
+        ],
+        "conditions": [
+          "credit",
+          "named-images-only",
+          "no-prices",
+          "remove-on-request"
+        ],
+        "asked": "Not asked by PlotNua: the provider supplied a dedicated PlotArt media pack for the listing (founder brief, 17 December 2026).",
+        "answered": "Irish Art Services confirmed participation and supplied the logo and four selected photograph links for the PlotArt listing (founder brief, 17 December 2026).",
+        "pre_live_review_requested": false
+      },
+      "listing_review": {
+        "state": "NOT_REQUIRED",
+        "requested_by": "founder",
+        "requested_in": "founder brief, 17 Dec 2026",
+        "note": "Details supplied by the provider through the founder's brief; the founder reviews the card before any release (development branch plotart/services-irish-art-services)."
+      },
+      "public_visibility": "PUBLISHABLE",
+      "hold_reason": null
+    },
+    {
       "organisation_record": "recsXQ0qtwzcGM2v5",
       "organisation_code": "ORG-DROPBY",
       "organisation_name": "DropBy",

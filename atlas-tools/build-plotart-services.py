@@ -102,13 +102,33 @@ PROVIDERS = [
                                       "packaging and handling requirements."),
                ("Watch this space", "An exciting new Irish delivery marketplace preparing for its official launch.")],
      "links": [("https://www.dropbycouriers.com/", "Discover DropBy", "services_dropby_web", True)]},
-    # Irish Art Services agreed to a directory listing by email on 22 Nov 2026.
+    # Irish Art Services agreed to a directory listing by email on 22 Nov 2026. Updated 17 Dec 2026 (founder brief): the
+    # company confirmed participation and supplied a dedicated PlotArt media pack; wording below is as supplied in the brief.
+    # images: the logo from the pack and its preferred photograph, Transport-2.jpg, retrieved byte-exact from the original
+    # link (image-rights-records.json ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217). Photograph 1128 px wide after the
+    # 3:2 crop that leaves out the registration plate: copies are never enlarged. Independent provider: no partner wording, no prices.
     {"key": "ias", "publish": True, "name": "Irish Art Services",
-     "what": "Specialist artwork transport and installation.",
-     "facts": [("Area", "Based in County Limerick, with nationwide delivery in Ireland and scheduled UK deliveries. Ask about other international destinations."),
-               ("Shared transport", "Ask about scheduled shared deliveries if your dates are flexible."),
-               ("Quotations", "Contact Irish Art Services directly for a quote based on the route and timing.")],
-     "links": [("https://www.irishartservices.com/", "Website", "services_irishartservices_web", True)]},
+     "photo": {"dir": "irish-art-services", "stem": "ias-transport", "big": 1128, "w": 1128, "h": 752, "credit": "Photo: Irish Art Services",
+               "alt": "A green Irish Art Services fine-art transport van parked on a gravel yard"},
+     "logo": {"dir": "irish-art-services", "file": "ias-logo.png", "w": 568, "h": 130, "alt": "Irish Art Services", "plaque": "white"},
+     "what": "Specialist fine art transport, packing and international shipping.",
+     "about": "Over 26 years of experience working with artists, private collectors, galleries, museums and national cultural institutions.",
+     # given particular prominence (founder brief): a highlighted panel above the facts
+     "feature": ("Shared transport", "Scheduled shared transport offers a more economical alternative to dedicated transport "
+                                     "for customers with flexible collection and delivery dates."),
+     "facts": [("Ireland", "Nationwide collections and deliveries throughout the Republic of Ireland, with regular services "
+                           "between Ireland and Northern Ireland."),
+               ("International", "Scheduled shared transport between Ireland and Great Britain, including London, England, "
+                                 "Scotland and Wales. Shared and dedicated transport throughout mainland Europe, subject to "
+                                 "scheduling and availability. International fine art shipping, including the USA and Canada, "
+                                 "by arrangement."),
+               ("Packing and protection", "Professional protective wrapping, specialist packing and bespoke crating where required."),
+               ("Insurance", "Transit insurance can be arranged separately upon request, based on the declared value of the artwork."),
+               ("Quotations", "Provide artwork dimensions, photographs, declared value, collection and delivery locations, and "
+                              "details of framing, glazing or particular fragility.")],
+     "links": [("https://www.irishartservices.com", "Visit Website / Request a Quote", "services_irishartservices_web", True),
+               ("mailto:info@irishartservices.com", "Email info@irishartservices.com", "services_irishartservices_email", False),
+               ("tel:+353868170151", "Call 086 817 0151", "services_irishartservices_phone", False)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
     # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
     # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
@@ -224,6 +244,10 @@ def row(p, prefix):
     else:
         media_logo = ""
     facts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(k), e(v)) for k, v in p["facts"])
+    # optional (17 Dec 2026, Irish Art Services): one service given particular prominence, in a highlighted panel above the
+    # facts; omitted for every other provider, so their markup is unchanged
+    if p.get("feature"):
+        facts = '<div class="pa-sv2-feature"><dt>%s</dt><dd>%s</dd></div>' % (e(p["feature"][0]), e(p["feature"][1])) + facts
     links = []
     for href, label, track, ext in p["links"]:
         attrs = ' rel="noopener" target="_blank"' if ext else ""

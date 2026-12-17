@@ -141,3 +141,9 @@ body.pa .pa-services .pa-sv2-directory .pa-sv2-row{
   body.pa .pa-services .pa-sv2-jump{ grid-template-columns:1fr; }
   body.pa .pa-services .pa-sv2-jump a{ min-height:108px; }
 }
+
+/* A provider's highlighted service (17 Dec 2026, Irish Art Services' shared transport): the first entry in its facts list,
+   across both columns, in a quiet ivory-ruled panel; used only where a listing sets "feature". */
+body.pa .pa-sv2-facts .pa-sv2-feature{ grid-column:1 / -1; padding:14px 18px; border-left:2px solid var(--ivory); background:rgba(237,235,231,.07); }
+body.pa .pa-sv2-facts .pa-sv2-feature dt{ color:var(--ivory); font-size:15px; letter-spacing:.01em; margin-bottom:4px; }
+body.pa .pa-sv2-facts .pa-sv2-feature dd{ font-size:16.5px; max-width:62ch; }
