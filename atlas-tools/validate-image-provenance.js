@@ -647,6 +647,34 @@ const FOUNDER_COVERAGE_CARDS = [
     "product_id": "recLFcbd91L8vYyeC",
     "organisation": "SIPS-House",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "6c07d2338c2c56683c64f199f4e3cef20a1030fd545e1f6446702f8adee65fb8",
+    "asset": "assets/img/6c07d2338c2c5668.webp",
+    "product_id": "recMoOtahhXPEK7xM",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
+    "asset": "assets/img/8825a222eaba85cf.webp",
+    "product_id": "recoyHTOe3a23d2xv",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "045ca6ce5ffeef80dd452dff0d71cb4d2cb4b65c4a7260d2796b10c9fefb41e2",
+    "asset": "assets/img/045ca6ce5ffeef80.webp",
+    "product_id": "recUpbnPlPJO7N2wa",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "e5afa88a36f7db775ab1f4e1de9258893685d7de982626c27c87efef16ac3c34",
+    "asset": "assets/img/e5afa88a36f7db77.webp",
+    "product_id": "recfFcnNP9ZV4BcVW",
+    "organisation": "Garden Rooms",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_COVERAGE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
