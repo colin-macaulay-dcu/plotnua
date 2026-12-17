@@ -812,9 +812,8 @@ need([k for k, _ in _tiles] == ["contemporary", "spaces", "being", "everyday"], 
 _stmt = ('<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n'
          '  <p class="pa-gx-line">%s</p>\n'
          '</div>\n'
-         '<!-- pa-why-buy:begin -->') % html.escape(GX.STATEMENT_LINE, quote=True)
-_explore = ('<!-- pa-why-buy:end -->\n'
-            '<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n'
+         '<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n') % html.escape(GX.STATEMENT_LINE, quote=True)
+_explore = ('<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n'
             '  <h2 class="pa-gx-explore-title" id="exploreGalleriesH">Explore our galleries.</h2>\n'
             '  <p class="pa-gx-explore-copy">Choose a gallery below, or use the gallery links at the top of the page.</p>\n'
             '  <p class="pa-gx-browse"><a class="pa-textlink" href="artworks/" data-pa-track="home_browse_all_artworks">Browse all artworks <span aria-hidden="true">→</span></a></p>\n'
@@ -822,7 +821,9 @@ _explore = ('<!-- pa-why-buy:end -->\n'
 need(home.count(_stmt) == 1 and GX.STATEMENT_LINE == "Independently curated. Artist-led. Rooted in Ireland." and home.count("<h1") == 1
      and home.count(_explore) == 1
      and GX.STATEMENT_TEXT not in home and "Original work by artists in Ireland" not in home,
-     "L21 the homepage must present its heading, Why Buy campaign, then the gallery navigation in that order")
+     "L21 the homepage must present its heading followed directly by gallery navigation")
+need(WHY_BUY_BEGIN not in home and WHY_BUY_END not in home and "pa-wb-banner" not in home,
+     "L21 Why Buy must remain gallery-only, with no homepage campaign")
 for _k, _t in _tiles:
     _g = GX.GALLERY[_k]
     need(("<h2>%s.</h2>" % _g["title"]) in _t and ("<p>%s</p>" % html.escape(_g["text"], quote=True)) in _t,
