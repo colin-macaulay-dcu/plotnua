@@ -48952,161 +48952,6 @@
     {
       "ai_involvement": "none",
       "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-600.webp",
-      "bytes": 56228,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "935b9a81e189dfa66ff1885448ff5b98692a2be4c4cca96bd8f549e03af52d93",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-1200.webp",
-      "bytes": 167500,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        900,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "7b779ea67577bf4e7b72e4d6adb14e1cb0296155916d02065ced6e830dbc5a53",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-1-2000.webp",
-      "bytes": 313268,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "sRGB (no embedded profile; treated as sRGB)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "38ae46df7ef1b065450f848f4a0c2180ae6feecfc4f7021bec6efa26dbbd326b",
-      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-2-600.webp",
-      "bytes": 104776,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "31bb755aedb86b000213b527eef3970cd18bc648443f69bd7b4b203f49492c09",
-      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
-      "asset": "plotart/artists/jane-belton/img/from-my-side-2-2000.webp",
-      "bytes": 937830,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-a098t1q52ef",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "60cc4a38f69d3e08063cf5b80bcb8785e69d48cf1dc3e09520f2ba4961f4d9b8",
-      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
-      "subject": "artwork",
-      "work_slug": "from-my-side"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/no-kaiser-no-crown-1-600.webp",
       "bytes": 78196,
       "class": "ARTIST_SUPPLIED_ARTWORK",
@@ -49382,6 +49227,161 @@
       "source_sha256": "3d732c2c8e8664018408104383a5e17e30ef90412e33023e71a48e2473a41740",
       "subject": "artwork",
       "work_slug": "no-kaiser-no-crown"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/from-my-side-1-600.webp",
+      "bytes": 56228,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "935b9a81e189dfa66ff1885448ff5b98692a2be4c4cca96bd8f549e03af52d93",
+      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
+      "subject": "artwork",
+      "work_slug": "from-my-side"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/from-my-side-1-1200.webp",
+      "bytes": 167500,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7b779ea67577bf4e7b72e4d6adb14e1cb0296155916d02065ced6e830dbc5a53",
+      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
+      "subject": "artwork",
+      "work_slug": "from-my-side"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/from-my-side-1-2000.webp",
+      "bytes": 313268,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "38ae46df7ef1b065450f848f4a0c2180ae6feecfc4f7021bec6efa26dbbd326b",
+      "source_sha256": "8e4a32a3851f1986369a0b4cd865e1af8240de43059ce57db5280c6218ef4f24",
+      "subject": "artwork",
+      "work_slug": "from-my-side"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/from-my-side-2-600.webp",
+      "bytes": 104776,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "31bb755aedb86b000213b527eef3970cd18bc648443f69bd7b4b203f49492c09",
+      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
+      "subject": "artwork",
+      "work_slug": "from-my-side"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jane-belton",
+      "asset": "plotart/artists/jane-belton/img/from-my-side-2-2000.webp",
+      "bytes": 937830,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a098t1q52ef",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "60cc4a38f69d3e08063cf5b80bcb8785e69d48cf1dc3e09520f2ba4961f4d9b8",
+      "source_sha256": "dc961930aba03800dd7fed72e68bf9055c07f72ffee9fc04e7229f8bd9769fc6",
+      "subject": "artwork",
+      "work_slug": "from-my-side"
     },
     {
       "ai_involvement": "none",
