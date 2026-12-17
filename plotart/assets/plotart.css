@@ -1113,11 +1113,14 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 @media (max-width:1100px){ .pa-foot--std .pa-wrap{ grid-template-columns:repeat(3, 1fr); } .pa-foot--std .pa-foot-brand{ grid-column:1 / -1; } }
 @media (max-width:600px){ .pa-foot--std .pa-wrap{ grid-template-columns:1fr 1fr; gap:28px 20px; } :where(body.pa) .pa-foot--std a{ display:inline-block; padding:3px 0; } }
 .pa-textlink{ color:var(--ivory); text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px; font-size:15px; }
-/* Homepage (design standard): heading, one line, the three gallery panels, the discreet availability link, Art for Hire and
-   Host Art, two short lines. The Contemporary panel shows its Studio-curated opening's first work (whole, never cropped). */
+/* Homepage story: identity first, Why Buy second, then the four gallery entrances. */
 .pa-gx.pa-gx--std{ padding:clamp(48px, 7vw, 96px) 0 0; }
 .pa-gx--std .pa-gx-h1{ font-size:clamp(46px, 6.4vw, 92px); line-height:1; margin:0; }
 .pa-gx-line{ font-family:var(--serif); font-size:clamp(22px, 2.2vw, 30px); color:var(--stone); margin:14px 0 0; }
+.pa-gx-intro{ padding-bottom:clamp(38px, 5vw, 68px); }
+.pa-gx-explore{ padding-top:clamp(44px, 6vw, 80px); }
+.pa-gx-explore-title{ font-size:clamp(38px, 4.5vw, 62px); line-height:1; margin:0; }
+.pa-gx-explore-copy{ color:var(--stone); font-size:clamp(17px, 1.5vw, 21px); line-height:1.55; margin:14px 0 0; max-width:60ch; }
 .pa-gx-browse{ margin:20px 0 0; }
 .pa-gx-browse .pa-textlink{ display:inline-block; min-height:32px; }
 .pa-gx-panels{ list-style:none; margin:clamp(26px, 3.4vw, 44px) 0 0; padding:0; display:grid; grid-template-columns:2fr 1fr; grid-template-rows:auto auto; gap:clamp(14px, 1.8vw, 24px); }
@@ -1266,7 +1269,7 @@ body.pa .pa-wb-banner,body.pa .pa-wb-pop{
   --wb-bg:#333537;--wb-pink:#ff63b8;--wb-green:#ccff47;--wb-cyan:#5ce0e3;--wb-grey:#686b6e;--wb-ivory:#f4f0eb;--wb-muted:#d0d0ce;--wb-line:#57595b;
   background:var(--wb-bg);color:var(--wb-ivory);font-family:var(--sans);line-height:1.25;
 }
-.pa-wb-banner{width:100%;margin:16px 0 24px;scroll-margin-top:96px;border-block:1px solid #57595b}
+.pa-wb-banner{width:100%;margin:0;scroll-margin-top:96px;border-block:1px solid #57595b}
 .pa-wb-layout{width:100%;max-width:1600px;margin:0 auto;padding:clamp(20px,2.4vw,36px) clamp(20px,4.2vw,64px) 18px;display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1fr);gap:24px clamp(24px,3vw,48px)}
 body.pa .pa-wb-layout p{margin:0}
 .pa-wb-story,.pa-wb-comparison{min-width:0;container-type:inline-size}
