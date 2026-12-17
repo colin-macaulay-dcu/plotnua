@@ -49642,6 +49642,151 @@
       "source_sha256": "25189a90f1f90ceee50ee9487694cff49022ac531caa2f0db1b0940aa104d0e9",
       "subject": "artwork",
       "work_slug": "network-of-the-new"
+    },
+    {
+      "asset": "assets/img/165482bcd2876c96.webp",
+      "sha256": "165482bcd2876c9663ef7d48e9b2763a22e769096ca51e305e91c438c586bece",
+      "bytes": 108812,
+      "pixels": [
+        501,
+        501
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: compact cedar-clad garden studio",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recS4ar9jaIFmsb8A",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: compact cedar-clad garden studio. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/3be906f44b9e53a2.webp",
+      "sha256": "3be906f44b9e53a221b8e5b3aa116affe2c0b0725f7a79a7bdd0a2a38f834922",
+      "bytes": 100848,
+      "pixels": [
+        501,
+        501
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: square timber log cabin with a pitched steel roof",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recvUQBsJHuZkZpKq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: square timber log cabin with a pitched steel roof. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/22dfd7de5b62fe52.webp",
+      "sha256": "22dfd7de5b62fe523651ec774472548d5df1c1ebc72dc69b8ea8832f077ac0c7",
+      "bytes": 435466,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: thermowood garden studio with a flat roof and grey glazing",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rec6pnA2GkdMzlmPf",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: thermowood garden studio with a flat roof and grey glazing. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/443e2ec35a73eb44.webp",
+      "sha256": "443e2ec35a73eb449681244397801859de85f57fbd3973a26bcb436a90b179d2",
+      "bytes": 88602,
+      "pixels": [
+        501,
+        501
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: long flat-roofed timber garden room",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recCeS3wKxXtuJ6Er",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: long flat-roofed timber garden room. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/3ef4a36116c07ce0.webp",
+      "sha256": "3ef4a36116c07ce0fda8c5e955dd2f6b9758305fba3fa47bff37ef76b387860b",
+      "bytes": 99546,
+      "pixels": [
+        501,
+        501
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: wide timber pavilion with a pitched roof",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recJ7l2wnNtqA81Di",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: wide timber pavilion with a pitched roof. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [

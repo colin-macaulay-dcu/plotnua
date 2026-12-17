@@ -40434,7 +40434,34 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       "caption": "AI illustration of this model. Supplier-approved imagery pending."
     }
   };
-  function pnSlCard(entry, idx, showModernImages = false){
+  const PN_MID_BUDGET_CARD_IMAGES = {
+  "recS4ar9jaIFmsb8A": {
+    "src": "assets/img/165482bcd2876c96.webp",
+    "alt": "AI-generated concept illustration of a compact cedar-clad garden studio",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recvUQBsJHuZkZpKq": {
+    "src": "assets/img/3be906f44b9e53a2.webp",
+    "alt": "AI-generated concept illustration of a square timber log cabin with a pitched steel roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec6pnA2GkdMzlmPf": {
+    "src": "assets/img/22dfd7de5b62fe52.webp",
+    "alt": "AI-generated concept illustration of a thermowood garden studio with a flat roof and grey glazing",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recCeS3wKxXtuJ6Er": {
+    "src": "assets/img/443e2ec35a73eb44.webp",
+    "alt": "AI-generated concept illustration of a long flat-roofed timber garden room",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recJ7l2wnNtqA81Di": {
+    "src": "assets/img/3ef4a36116c07ce0.webp",
+    "alt": "AI-generated concept illustration of a wide timber pavilion with a pitched roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+};
+  function pnSlCard(entry, idx, cardImages = null){
     const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
     li.setAttribute('data-product-id', p.id); li.setAttribute('data-role', 'shortlist');
@@ -40455,7 +40482,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       "src": "assets/img/517a9dfd577375f8.png",
       alt: 'AI-generated illustration of a compact charcoal garden room with oak slats and full-height glazing',
       caption: 'AI illustration of this model. Supplier-approved imagery pending.',
-    } : showModernImages ? PN_MODERN_CARD_IMAGES[p.id] : null;
+    } : cardImages?.[p.id];
     if (aiImage && !li.querySelector('.pn-sl-media')) {
       const fig = document.createElement('figure'); fig.className = 'pn-sl-media pn-sl-aicard';
       const img = document.createElement('img');
@@ -40655,10 +40682,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const lower = sel.lower.filter(entry => !wildcard || entry.product.organisation !== wildcard.product.organisation);
     const n = matches.length;
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, showModernImages)));
+    matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n, band));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
-    lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages)));
+    lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages ? PN_MODERN_CARD_IMAGES : null)));
     pnSlMarkLocal(sel, rows);
     const confirmed = matches.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
