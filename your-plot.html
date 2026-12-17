@@ -40302,6 +40302,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return out;
   }
   const PN_SL_EAST_COAST_STYLES = {
+    rec45XRwQ4qqGCQbv: 'modern', recMklMPlZN6DAmwc: 'modern',
     recN0bJ1hnq0gaZ2R: 'modern', rec8hgSQtX38xqHdZ: 'modern', rechrLK9CR0ukDXrY: 'modern',
     reclM4VYSSq9lsMtp: 'traditional', rec7SV0aGZjcDYmF7: 'traditional',
   };
@@ -40318,7 +40319,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const parts = address.split(',').map(part => part.trim());
     const covered = county ? ['Dublin', 'Wicklow'].includes(county)
       : parts.some(part => /^(?:Dublin(?: \d{1,2}[wW]?)?|Wicklow)$/i.test(part));
-    const amount = pnUsablePrice(product.price);
+    // The pool deliberately strips held prices. Only this regional reader
+    // can use the verified base amount after checking the address and terms.
+    const amount = pnUsablePrice(evidence.base);
     return covered && amount && (!product.priceFreshUntil || pnPriceIsCurrent(product))
       ? { amount, qualification: hold.qualification } : null;
   }
@@ -40394,7 +40397,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        €6,000 kit does. */
     const lowerAll = band.lo > 0 ? list.filter(e => pnSlBudgetFit(e.product, below) === 2 && reachable(e))
       .map((e, i) => ({ e, i })).sort((a, b) => ((b.e.tuple ? b.e.tuple[1] : 0) - (a.e.tuple ? a.e.tuple[1] : 0))
-        || (b.e.product.price - a.e.product.price) || (a.i - b.i)).map(x => x.e) : [];
+        || ((pnSlRegionalPrice(b.e.product)?.amount ?? b.e.product.price)
+          - (pnSlRegionalPrice(a.e.product)?.amount ?? a.e.product.price)) || (a.i - b.i)).map(x => x.e) : [];
     const seen = new Set();
     const picked = pnSlOnePerMaker(inBand, PN_SL_MAX, seen);
     picked.forEach(e => { e.pnSlSection = 'in-band'; });
@@ -40402,6 +40406,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        and fuller when nothing fits (it is then the useful answer). Makers
        already shown above are not repeated. */
     const lower = pnSlOnePerMaker(lowerAll, picked.length ? 3 : PN_SL_MAX, seen);
+    if (style === 'modern' && band.key === '20k-30k' && lower.length < 3) {
+      // Prefer additional makers first. Fill any spare comparison slots with
+      // distinct, verified lower-priced models, including makers listed above.
+      const shown = new Set([...picked, ...lower].map(entry => entry.product.id));
+      lower.push(...lowerAll.filter(entry => !shown.has(entry.product.id)).slice(0, 3 - lower.length));
+    }
     lower.forEach(e => { e.pnSlSection = 'lower'; });
     return Object.assign(base, { picked: picked, lower: lower, inBandTotal: inBand.length, lowerTotal: lowerAll.length,
       inBandMakers: new Set(inBand.map(e => e.product.organisation)).size,

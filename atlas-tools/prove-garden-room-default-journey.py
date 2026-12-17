@@ -13,7 +13,7 @@ of the page's own code:
   * if any such in-band product exists, the section is not empty; if none is
     shown, the page says so plainly;
   * no explicitly Out of Stock product, no product with no published Irish
-    route, no maker twice, no image card without cleared imagery;
+    route, maker diversity with distinct lower-cost comparison models, cleared imagery;
   * no page errors, no horizontal overflow, and the old glowing-P interstitial
     never appears on this path;
   * Plot Twist is rendered on the shortlist and the separate assessment control is gone.
@@ -66,7 +66,7 @@ def verified_dublin_price(p):
     hold = evidence.get('presentationHold') or {}
     return verified_eur(p) or (
         p['id'] in {'recN0bJ1hnq0gaZ2R', 'rec8hgSQtX38xqHdZ', 'rechrLK9CR0ukDXrY',
-                    'reclM4VYSSq9lsMtp', 'rec7SV0aGZjcDYmF7'}
+                    'reclM4VYSSq9lsMtp', 'rec7SV0aGZjcDYmF7', 'rec45XRwQ4qqGCQbv', 'recMklMPlZN6DAmwc'}
         and evidence.get('status') == 'Verified'
         and evidence.get('evidenceScope') == 'Product-Specific'
         and evidence.get('currency') == 'EUR'
@@ -130,8 +130,12 @@ def main():
                         if errs: F('page errors ' + '; '.join(errs[:2]))
                         if saw_old: F('the old glowing-P interstitial appeared')
                         if pg.evaluate('(()=>{const p=document.getElementById("pnShortlistPanel");return p.scrollWidth>p.clientWidth})()'): F('horizontal overflow')
-                        makers = [c['maker'] for c in lead + lower]
+                        modern_mid = style == 'modern' and budget == '20k-30k'
+                        makers = [c['maker'] for c in (lead if modern_mid else lead + lower)]
                         if len(set(makers)) != len(makers): F('a maker appears twice')
+                        ids = [c['id'] for c in lead + lower]
+                        if len(set(ids)) != len(ids): F('a product appears twice')
+                        if modern_mid and len(lower) != 3: F('expected three lower-priced comparison models')
                         expected_modern = (
                             {c['id'] for c in lead + lower if c['id'] in AI_CARD_CAPTIONS and not BY[c['id']].get('imagery')}
                             if style == 'modern' and budget == '30k-plus' else set()
