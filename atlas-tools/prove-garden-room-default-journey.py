@@ -61,6 +61,20 @@ def verified_eur(p):
             and p.get('currency') == 'EUR' and (not p.get('priceFreshUntil') or p['priceFreshUntil'] >= TODAY)
             and not ((p.get('priceEvidence') or {}).get('presentationHold')))
 
+def verified_dublin_price(p):
+    evidence = p.get('priceEvidence') or {}
+    hold = evidence.get('presentationHold') or {}
+    return verified_eur(p) or (
+        p['id'] in {'recN0bJ1hnq0gaZ2R', 'rec8hgSQtX38xqHdZ', 'rechrLK9CR0ukDXrY',
+                    'reclM4VYSSq9lsMtp', 'rec7SV0aGZjcDYmF7'}
+        and evidence.get('status') == 'Verified'
+        and evidence.get('evidenceScope') == 'Product-Specific'
+        and evidence.get('currency') == 'EUR'
+        and hold.get('vatBasis') == 'included'
+        and hold.get('region') == 'Dublin and Wicklow'
+    )
+
+
 def free_port():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close(); return port
 
@@ -141,10 +155,10 @@ def main():
                         if band:
                             for c in lead:
                                 p = BY[c['id']]
-                                if not (verified_eur(p) and band[0] <= p['price'] < band[1]): F('lead card not verified in band ' + c['id'])
+                                if not (verified_dublin_price(p) and band[0] <= p['price'] < band[1]): F('lead card not verified in band ' + c['id'])
                             for c in lower:
                                 p = BY[c['id']]
-                                if not (verified_eur(p) and p['price'] < band[0]): F('lower card not verified below band ' + c['id'])
+                                if not (verified_dublin_price(p) and p['price'] < band[0]): F('lower card not verified below band ' + c['id'])
                             exists = any(verified_eur(p) and band[0] <= p['price'] < band[1] and p.get('noPublishedIrishRoute') is not True
                                          and p.get('availabilityStatus') != 'Out of Stock' for p in U['products'])
                             if style == 'either' and exists and not lead: F('an in-band product exists but none leads')
@@ -158,6 +172,12 @@ def main():
                                 F('expected up to five style matches and one wildcard in the same grid')
                             if 'Wildcard' not in head: F('wildcard is missing from the results headline')
                         elif wildcard_id: F('wildcard shown outside its configured budget and style')
+                        if wildcard_id and 'excl. VAT' not in wildcard.inner_text():
+                            F('wildcard price does not disclose excluded VAT')
+                        if style == 'modern' and budget == '20k-30k' and not any(
+                            c['id'] in {'recN0bJ1hnq0gaZ2R', 'rec8hgSQtX38xqHdZ', 'rechrLK9CR0ukDXrY'}
+                            for c in lead
+                        ): F('confirmed Dublin regional price missing from Modern shortlist')
                         timber_exteriors = {'recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'}
                         if style == 'modern' and any(c['id'] in timber_exteriors for c in lead + lower):
                             F('timber exterior shown as a modern match')

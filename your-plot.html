@@ -40301,18 +40301,50 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
     return out;
   }
+  const PN_SL_EAST_COAST_STYLES = {
+    recN0bJ1hnq0gaZ2R: 'modern', rec8hgSQtX38xqHdZ: 'modern', rechrLK9CR0ukDXrY: 'modern',
+    reclM4VYSSq9lsMtp: 'traditional', rec7SV0aGZjcDYmF7: 'traditional',
+  };
+
+  function pnSlRegionalPrice(product){
+    const evidence = product.priceEvidence;
+    const hold = evidence?.presentationHold;
+    if (product.organisation !== 'East Coast Carpentry' || !PN_SL_EAST_COAST_STYLES[product.id]
+      || hold?.region !== 'Dublin and Wicklow' || hold.vatBasis !== 'included'
+      || evidence.status !== 'Verified' || evidence.evidenceScope !== 'Product-Specific'
+      || !pnPriceComparableToBudget(product)) return null;
+    const address = geocodedResult?.formattedAddress || '';
+    const county = pnHomeownerCounty();
+    const parts = address.split(',').map(part => part.trim());
+    const covered = county ? ['Dublin', 'Wicklow'].includes(county)
+      : parts.some(part => /^(?:Dublin(?: \d{1,2}[wW]?)?|Wicklow)$/i.test(part));
+    const amount = pnUsablePrice(product.price);
+    return covered && amount && (!product.priceFreshUntil || pnPriceIsCurrent(product))
+      ? { amount, qualification: hold.qualification } : null;
+  }
+
+  function pnSlBudgetFit(product, band){
+    if (product.id === 'recyc7vNON16NzYFD') return 1; // Published supply price excludes VAT.
+    const regional = pnSlRegionalPrice(product);
+    if (!band || !regional) return budgetFit(product, band);
+    return regional.amount >= band.lo && regional.amount < band.hi ? 2 : 0;
+  }
+
   function pnSlExteriorStyle(entry){
     const p = entry.product;
+    if (p.organisation === 'East Coast Carpentry' && PN_SL_EAST_COAST_STYLES[p.id]) return PN_SL_EAST_COAST_STYLES[p.id];
     const construction = p.features?.construction?.text || '';
     const cladding = p.features?.externalCladding?.text || p.features?.cladding?.text || '';
-    const form = [p.name, p.productType, p.designLanguage].filter(Boolean).join(' ');
+    const form = [p.name, p.productType, p.designLanguage, construction].filter(Boolean).join(' ');
     // These supplier exteriors were reviewed for the mid-budget shortlist.
     const timberExteriors = ['recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'];
-    const exterior = cladding + ' ' + construction;
-    const timber = /thermowood|thermo wood|log cabin construction|(?:timber|wood(?:en)?|cedar|larch|spruce)[ -](?:external )?cladding|cladding.{0,18}(?:timber|wood|cedar|larch|spruce)/i.test(exterior);
+    const exterior = cladding || construction;
+    const timber = /thermowood|thermo wood|log cabin construction|(?:timber|wood(?:en)?|cedar|larch|spruce)[ -](?:external )?cladding|cladding\s*(?::|in|of)\s*(?:timber|wood|cedar|larch|spruce)/i.test(exterior);
     const metal = /(?:alumini?um|steel|metal)(?: plate| panel)?[ -]cladding|(?:cladding|exterior).{0,18}(?:alumini?um|steel|metal)/i.test(exterior);
     if (timberExteriors.includes(p.id) || /\blog cabin\b|\bclassic range\b/i.test(form) || timber && !metal) return 'traditional';
     if (timber && metal) return null;
+    const modernComposite = /(?:anthracite|charcoal|black|navy|grey|gray)\s+(?:castellated\s+)?composite|composite[^.;]{0,20}(?:anthracite|charcoal|black|navy|grey|gray)/i.test(cladding);
+    if (modernComposite) return 'modern';
     if ((metal && /\b(?:modular|prefab|pod|container|modern|contemporary|studio)\b/i.test(form))
       || /\b(?:shipping container|container conversion|mirror(?:ed)? glass)\b/i.test(form)) return 'modern';
     if (entry.appearanceClass?.appearance === 'traditional') return 'traditional';
@@ -40348,7 +40380,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        in-band price is already verified (budgetFit === 2), so the scope is the
        only thing this compares: like is put before unlike, never re-scored. */
     const pnSlInstalledFirst = e => (e.pnSl.scope.kind === 'installed' ? 0 : 1);
-    const inBand = list.filter(e => budgetFit(e.product, band) === 2 && reachable(e))
+    const inBand = list.filter(e => pnSlBudgetFit(e.product, band) === 2 && reachable(e))
       .map((e, i) => ({ e, i }))
       .sort((a, b) => ((b.e.tuple ? b.e.tuple[1] : 0) - (a.e.tuple ? a.e.tuple[1] : 0))
         || (b.e.pnSl.score - a.e.pnSl.score)
@@ -40360,7 +40392,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        (a governed euro price, so the comparison is like with like), then the
        evidence order. A €28,000 room says more to a €30,000+ homeowner than a
        €6,000 kit does. */
-    const lowerAll = band.lo > 0 ? list.filter(e => budgetFit(e.product, below) === 2 && reachable(e))
+    const lowerAll = band.lo > 0 ? list.filter(e => pnSlBudgetFit(e.product, below) === 2 && reachable(e))
       .map((e, i) => ({ e, i })).sort((a, b) => ((b.e.tuple ? b.e.tuple[1] : 0) - (a.e.tuple ? a.e.tuple[1] : 0))
         || (b.e.product.price - a.e.product.price) || (a.i - b.i)).map(x => x.e) : [];
     const seen = new Set();
@@ -40524,10 +40556,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     body.append(maker, name);
     /* PRICE + WHAT IT BUYS, on one line. */
     let pv = null; try { pv = pnPriceView(p); } catch (e) {}
-    const priceText = (pv && pv.display) || 'Price not published';
+    const regional = pnSlRegionalPrice(p);
+    if (regional) pv = { known: true, display: regional.amount.toLocaleString('en-IE', {style:'currency', currency:'EUR', maximumFractionDigits:0}) };
+    const priceText = p.id === 'recyc7vNON16NzYFD' ? '€29,700 excl. VAT' : (pv && pv.display) || 'Price not published';
     const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
     if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
     body.appendChild(price);
+    if (regional) body.appendChild(pnSlLine('is-why', '', regional.qualification, ''));
     const googleLink = document.createElement('a');
     googleLink.className = 'pn-sl-google';
     googleLink.hidden = true;
@@ -40570,7 +40605,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       }
     });
 
-    const why = pnSlWhy(entry, ev, pv);
+    const why = p.id === 'recyc7vNON16NzYFD' ? '' : pnSlWhy(entry, ev, pv);
     if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
@@ -40669,7 +40704,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       pnSlLine('is-yes', '✓', 'Local option · Based in your county · ' + local.county, ''));
   }
 
-  function pnSlWildcardCard(entry, index, band){
+  function pnSlWildcardCard(entry, index){
     const card = pnSlCard(entry, index);
     card.classList.add('is-wildcard');
     const label = document.createElement('p');
@@ -40677,9 +40712,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     label.textContent = 'Wildcard';
     const body = card.querySelector('.pn-sl-body');
     body.prepend(label);
-    const priceNote = entry.product.price < band.lo
-      ? 'Its published supply price is below your selected range.'
-      : 'Its published supply price falls within your range. Installation is separate.';
+    const priceNote = 'The published supply price excludes VAT and installation.';
     body.insertBefore(pnSlLine('is-why', '', 'A mirrored glamping cabin for a different kind of outdoor retreat. ' + priceNote, ''),
       body.querySelector('.pn-sl-actions'));
     return card;
@@ -40703,8 +40736,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const wildcardPool = rows.__ordered || [];
     const wildcard = (midBudget || showModernImages) && wildcardPool.find(entry =>
       entry.product.id === 'recyc7vNON16NzYFD' && entry.availability.state === 'confirmed'
-      && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product)
-      && budgetFit(entry.product, midBudget ? band : { lo: 0, hi: band.lo }) === 2);
+      && !pnSlOutOfStock(entry.product) && pnResultPublishable(entry.product));
     const matches = wildcard
       ? sel.picked.filter(entry => entry.product.organisation !== wildcard.product.organisation).slice(0, PN_SL_MAX - 1)
       : sel.picked;
@@ -40714,7 +40746,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, midBudget ? PN_MID_BUDGET_CARD_IMAGES : showModernImages ? PN_MODERN_CARD_IMAGES : null)));
-    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n, band));
+    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, showModernImages ? PN_MODERN_CARD_IMAGES : null)));
     pnSlMarkLocal(sel, rows);
@@ -40743,9 +40775,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     }
     if (wildcard) {
       headline = n ? headline.slice(0, -1) + ', plus a Wildcard.' : headline + ' One Wildcard is available.';
-      sub += wildcard.product.price < band.lo
-        ? ' The pink Wildcard is a lower-cost glamping alternative.'
-        : ' The pink Wildcard is a glamping alternative with a supply-only price in your range.';
+      sub += ' The pink Wildcard is a glamping alternative. Its supply price excludes VAT and installation.';
       status += ' One Wildcard is also shown.';
     }
     pnSlText('pnSlHeadline', headline);
