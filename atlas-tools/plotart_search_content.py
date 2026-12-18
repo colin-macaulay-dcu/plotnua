@@ -610,8 +610,7 @@ def _subset(rows, keep, keep_pkg=None):
 
 def _home(f):
     # The homepage introduces PlotArt. Inventory figures and prices are generated for the catalogue.
-    return ("Explore Irish contemporary art at PlotArt, including original paintings, prints and "
-            "mixed-media works by artists based or working in Ireland.")
+    return "Buy original Irish art at PlotArt. Secure online checkout and free Republic of Ireland delivery on selected artworks; enquire directly about any work."
 
 
 def _artworks(f):
