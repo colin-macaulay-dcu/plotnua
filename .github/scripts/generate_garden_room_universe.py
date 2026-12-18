@@ -80,7 +80,7 @@ from atlas_common import (  # noqa: F401  — extracted verbatim, see atlas_comm
     IE_CONFIRMED, IE_UNAVAILABLE, IE_UNKNOWN, IE_NO_PUBLISHED_ROUTE,
     INTERNAL_LEAD_PHRASES,
     redact, fail, fetch_all, cell, links, txt, homeowner_text,
-    classify_irish_availability,
+    classify_irish_availability, supplier_price_deadlines,
 )
 
 # ── Atlas addressing ─────────────────────────────────────────────────────────
@@ -606,9 +606,11 @@ def price_fresh_until(checked):
     return (d + dt.timedelta(days=MATCHING_WINDOW_DAYS)).isoformat()
 
 
-def r_match(num, cur, adj_state, status, ptype, scope, checked, as_of=None):
+def r_match(num, cur, adj_state, status, ptype, scope, checked, as_of=None, supplier_until=None):
     """R-MATCH. Returns (eligible, priceFreshUntil or None)."""
     until = price_fresh_until(checked)
+    if until and supplier_until:
+        until = min(until, supplier_until)
     today = as_of or price_as_of()
     ok = bool(num is not None and cur and adj_state == "adjudicated"
               and status in SAFE_STATUSES
@@ -620,7 +622,7 @@ def r_match(num, cur, adj_state, status, ptype, scope, checked, as_of=None):
     return ok, (until if ok else None)
 
 
-def price_governance(pick, adj_state, candidates, price_rows, carried):
+def price_governance(pick, adj_state, candidates, price_rows, carried, pid=None):
     """The governed price contract. Structured evidence only -- no prose."""
     # PHASE 6D FIX. txt() returns "" for an absent cell, but match_price() --
     # which feeds the deprecated `priceBasis` alias -- returns the raw cell, so
@@ -664,7 +666,8 @@ def price_governance(pick, adj_state, candidates, price_rows, carried):
         basis_conf = "NO_PRICE"
 
     checked = txt(cell(pick, "Last Price Check")) if pick else None
-    safe, fresh_until = r_match(num, cur, adj_state, status, ptype, scope, checked)
+    safe, fresh_until = r_match(num, cur, adj_state, status, ptype, scope, checked,
+                                supplier_until=supplier_price_deadlines().get(pid))
     if num is not None and not safe and adj_state != "ambiguous":
         basis_conf = "UNSAFE" if basis_conf in ("EXPLICIT", "NO_BASIS_STATED",
                                                 "NOT_CONFIRMED") else basis_conf
@@ -1806,7 +1809,7 @@ def main():
             })
             # PHASE 6C — the governed price contract, additive.
             rec.update(price_governance(pick, adj_state, adj_candidates,
-                                        price_rows, carried))
+                                        price_rows, carried, pid))
             # NOOK Stage 3A (founder decision 6 Nov 2026): a held price is kept
             # but never matched, compared or shown without its qualification.
             apply_price_presentation_hold(rec, pid)
