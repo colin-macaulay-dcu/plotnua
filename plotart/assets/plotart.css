@@ -1078,16 +1078,26 @@ html.pa-lb-on{ overflow:hidden; }
 :where(body.pa) .pa-util a.pa-pill--out:hover{ background:#244536; color:#fff; }
 :where(body.pa) a.pa-ulogin{ color:var(--stone); font-size:14.5px; text-decoration:none; white-space:nowrap; }
 :where(body.pa) a.pa-ulogin:hover{ color:var(--ivory); text-decoration:underline; }
-/* two rows up to 1290px since the fourth gallery (Everyday, 15 Dec 2026): one row needs about 1,260px with four gallery links and
-   Art for Business; at the narrowest widths the second row may wrap rather than scroll */
-@media (max-width:1290px) and (min-width:721px){
+/* two rows up to 1340px (was 1290px; Everyday, 15 Dec 2026; Art Services, 17 Dec 2026): one row needs about 1,320px with four
+   gallery links, Art for Business, Art Services and the campaign link; at the narrowest widths the second row may wrap rather
+   than scroll. In one row the links sit a little closer (at most 22px apart, was 34px) so they always clear the PlotNua link. */
+@media (min-width:1341px){ .pa-head--std .pa-nav{ gap:clamp(16px, 1.5vw, 22px); } }
+@media (max-width:1340px) and (min-width:721px){
   .pa-head--std .pa-wrap{ flex-wrap:wrap; row-gap:0; }
   .pa-head--std .pa-nav{ order:3; flex-basis:100%; flex-wrap:wrap; row-gap:0; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
   .pa-head--std .pa-logo{ height:60px; }
 }
-@media (max-width:800px) and (min-width:721px){
+@media (max-width:960px) and (min-width:721px){   /* was 800px: from 17 Dec 2026 the second row also carries Art Services */
   .pa-head--std .pa-nav{ gap:14px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ margin-left:10px; }
+}
+/* 721-860px (17 Dec 2026, Art Services added): slightly smaller navigation text so the second row stays one line from 768px */
+@media (max-width:860px) and (min-width:721px){
+  .pa-head--std .pa-nav{ gap:10px; }
+  :where(body.pa) .pa-head--std .pa-nav a.pa-nav-g{ font-size:15.5px; }
+  :where(body.pa) .pa-head--std .pa-nav a.pa-nav-c, :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ font-size:14.5px; }
+  :where(body.pa) .pa-head--std .pa-nav a.pa-nav-c:first-of-type, :where(body.pa) .pa-head--std .pa-nav a.pa-nav-g + a.pa-nav-c{ margin-left:4px; }
+  :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ margin-left:6px; }
 }
 @media (max-width:720px){
   .pa-head--std .pa-nav, .pa-head--std .pa-util{ display:none; }
