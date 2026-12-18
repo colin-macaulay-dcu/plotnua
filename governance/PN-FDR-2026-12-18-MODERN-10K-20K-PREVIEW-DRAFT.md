@@ -1,28 +1,44 @@
 # Modern · €10,000–€20,000 Garden Room preview (DRAFT, not a founder decision)
 
-**Status: preview only. Not authorised for production.** Prepared 18 December 2026 from the handover archive `PlotNua-Modern-10k-20k.zip` (shortlist.md and six JPGs), which Colin asked to be passed straight to Claude.
+**Status: preview only. Not authorised for production.** This is the 18 December 2026 revision of draft PR #255.
 
-## What the preview does
+## Six cards
 
-- It runs only with `?preview=modern-10k-20k`, on the garden-room shortlist, for Modern + €10,000–€20,000. Without the parameter the journey is unchanged: four verified cards from Concept Modular, Steeltech, Adman and East Coast Carpentry.
-- It shows six curated cards. Five are modern options and the sixth is the Loghouse glamping pod in the existing pink card treatment, labelled "Plot Twist".
-- Every image carries an "AI illustration" chip on the image and a caption beneath it. Each caption names any material difference from the supplier's listed product.
-- Each card shows the published price and what that price buys, with a "Check before you budget" list of exclusions.
-- Only East Coast Carpentry's €18,950 is presented as an installed, VAT-inclusive price.
-- None of the six is presented as a verified budget match. The five makers not yet in Atlas have no Save or Details actions.
+The preview opens only with `?preview=modern-10k-20k`, for Modern + €10,000–€20,000. Without the parameter the journey is unchanged.
 
-## Six images: what is known and what is missing
+| Slot | Product | Basis |
+|---|---|---|
+| 1 | Adman Multiroom 3 m × 4.2 m (`recXi7u4Hv7tTcB80`) | Atlas price record `rec6P2loZeEV7cPAj`: €11,250, VAT included, Standard Price, Verified, checked 17 Dec. Installed. Base and mains connection excluded. |
+| 2 | Steeltech Home Office 3 m × 3 m grey (`recyZV6ZptbMTyXvC`) | Atlas `recQoUhNKE71GoREz`: €11,490, VAT included, Standard Price, Verified, checked 17 Dec. Concrete base required; installation scope not stated. |
+| 3 | East Coast Carpentry Premium Composite 4 m × 3 m (`recMklMPlZN6DAmwc`) | Atlas `recIszql4JDtqnQmH`: €18,950, VAT included, Standard Price, Verified. Installed. Dublin and Wicklow only; SWA connection separate. |
+| 4 | Shed Factory Ireland 16 × 10 ft Ultimate OMG | Published price, not an Atlas record, so not a budget match. |
+| 5 | SteelFrame Garden Room | Published price range, not an Atlas record, so not a budget match. |
+| Plot Twist | Loghouse 4 × 6 m glamping pod | Catalogue price with options, 2026 booklet p. 59. |
 
-| Card | Web asset | SHA-256 (WebP) | Source JPG SHA-256 |
-|---|---|---|---|
-| SteelFrame Garden Room | assets/img/73d06afe65d0c6fd.webp | 73d06afe65d0c6fdb593074a498fb78eeb11b5beab28de22e065e3d805ca7c4f | 267554848e5c5c2f46b57877f0534f696b2f14df804c9a20e0c722c5e0bc42e7 |
-| East Coast Carpentry 4 × 3 m Premium Composite | assets/img/e262c8dd3c456fce.webp | e262c8dd3c456fcec005c1287f2f40641d119a1db763a0b1a3e0557da7b63193 | 679ed2356beafef0b461dcf5726f6b41bfebbb44faa8f086f557db297ef855ab |
-| MyModular Moderno 8 | assets/img/564aef94faef4cfb.webp | 564aef94faef4cfbf1d7e1e2a3342f7d0e6730ed901194047b545e62b8889023 | 7ccd20b9fe23dc5230594adf5936d46bca8b6fb988f1f4592e6f6dd0f9e702b9 |
-| Future Gaff Florence 15 m² | assets/img/b4f62abc726bf865.webp | b4f62abc726bf865954e1acb3427b66d389851142f674c5d37bf7e385b18a6e3 | d903b2c88ea393ca2ebfa364ab2dcbda187fb1c0c0ba69cf8debd46e83c067a2 |
-| Shed Factory Ireland 16 × 10 Ultimate OMG | assets/img/72a1f2aefd17de23.webp | 72a1f2aefd17de239ace416612c80a66eea80a5f92fbab93188a903761dda64f | 38c879ab73ee3c72724335fa0c5bf8dc45553cfcc9fc94bc60675b26a13cdd70 |
-| Loghouse 4 × 6 m Glamping Pod (Plot Twist) | assets/img/24807af4be1b0a9b.webp | 24807af4be1b0a9bc436e6651d8dc38e60f36d72c86e367632cd733a7bbe5766 | 1819e9d77bcf6d2e898fdd3b5a6b39c0e972c610f30a9b36623f8abd19f2848e |
+Slots 1–3 are rendered by the standard shortlist card and use their founder-approved concept images:
+- Adman: `7a30f666bc424662`
+- Steeltech: `c42f5b222da8e843`
+- East Coast Carpentry: `c54ff25e413b6ae7`, prompt "one anthracite glazed entrance door and one separate window"
 
-- **Known.** The handover describes all six as "representative AI illustrations". On 18 Dec each was compared with the supplier's own product images, and none is a recreation of a supplier photograph. The scenes, viewpoints and settings all differ.
-- **Missing.** The handover gives no generator tool, generation date, prompt or reference inputs, and the JPGs carry no embedded metadata.
-- **Consequence.** The register's rule is "Establish what made the image, from real knowledge. If that is not available, do not declare it." So the six images are **not declared**, and `validate-image-provenance.js` fails P1 on this branch. That is the correct result.
-- **Before production:** record each image's tool, date, verbatim prompt and reference inputs, and make a founder decision for the product-card surface. That decision would be pinned by hash, as for PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS.
+**Removed from the first revision:**
+- Future Gaff Florence: its modern finish has no separate price.
+- MyModular Moderno 8: unit-only price, and the page contradicts itself on delivery.
+- The six handover JPGs: no generation record.
+
+**Excluded from the main slots:**
+- Concept Modular: its Atlas records are "Starting From" prices excluding VAT.
+- Loghouse Hybrid: Loghouse is already the Plot Twist maker.
+
+## New images (slots 4, 5 and Plot Twist)
+
+No supplier-approved image exists for these three makers. Each new image is a deterministic vector drawing, made from the supplier's published written specification only. The drawing script is `atlas-tools/draw-modern-10k-20k-spec-illustrations.py`, SHA-256 `0c485d146ea58e13a9624b15067ceed1691552a45f33e3fa7e9582accadcf377`. Claude (Anthropic, `claude-opus-5-5`) wrote the script on 18 Dec 2026 and ran it with Python and cairocffi; no image model was used. Reference inputs: none.
+
+| Asset | SHA-256 (WebP) | Drawn from |
+|---|---|---|
+| assets/img/ae21b3ecdfdb6885.webp | ae21b3ecdfdb6885926a22d1d08e3fd2f7f0ff49f146024d2e748b09dba95cf2 | Shed Factory listing: 4880 × 3050 mm, pent roof 2450 to 2300 mm, anthracite uPVC, one PVC double door, two windows, no decking |
+| assets/img/d6eca2ff58ce8dcf.webp | d6eca2ff58ce8dcf9587cebbfe1377d118f69cc0aa3771b372ca94ca6c4ee2a6 | SteelFrame listing: 4 × 3 m option, 40 mm panels, composite front, one half-glass PVC door, one large window |
+| assets/img/f2020b9335f411c2.webp | f2020b9335f411c2fdf293ffb71fe0a0de50146bb737bc88755d8c1f0524ada0 | Loghouse catalogue: curved shingle shell, timber end walls, double door, block-pad foundation option |
+
+The verbatim prompt (the written specification passed to the script) is recorded in `image-provenance-records.json` for each image.
+
+**Guard status:** the provenance guard refuses these three images on P5, P6 and P7. The records correctly say they show a named product on a product card and have no named human review. Release needs a founder decision, pinned by hash as for earlier batches.
