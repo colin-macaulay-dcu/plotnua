@@ -1397,10 +1397,10 @@ body.pa .pa-wb-close{position:sticky;float:right;top:8px;margin:8px 8px -44px 0;
   .pa-hf h2{ font-size:28px; }
   .pa-hf p{ font-size:14px; margin-top:4px; }
   .pa-hf-cta{ margin-top:8px; font-size:14px; }
-  .pa-hf-art{ padding:10px 10px 34px; }
+  .pa-hf-art{ padding:10px 10px 44px; }
   .pa-hf-art img{ max-height:92px; }
   .pa-hf-photo::after{ background:linear-gradient(90deg, rgba(27,28,30,.12) 0%, rgba(35,36,38,.45) 100%); }
   .pa-hf-credit{ left:6px; right:auto; bottom:6px; max-width:calc(38% - 12px); box-sizing:border-box; font-size:10px; line-height:1.25; }
-  .pa-hf--art-for-hire .pa-hf-credit{ text-align:left; }
+  .pa-hf--art-for-hire .pa-hf-credit{ text-align:left; left:10px; bottom:9px; max-width:calc(38% - 20px); }
 }
 @media (prefers-reduced-motion:reduce){ .pa-hf > a, .pa-hf-photo img{ transition:none; } .pa-hf > a:hover{ transform:none; } .pa-hf > a:hover .pa-hf-photo img{ transform:none; } }

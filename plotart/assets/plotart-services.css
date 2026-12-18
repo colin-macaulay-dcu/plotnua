@@ -218,7 +218,7 @@ body.pa #sv-transport:has(#sv-transport-dublin:target) .pa-sv2-chip[href="#sv-tr
 body.pa #sv-transport:has(#sv-transport-northern-ireland:target) .pa-sv2-chip[href="#sv-transport-northern-ireland"],
 body.pa #sv-transport:has(#sv-transport-shipping:target) .pa-sv2-chip[href="#sv-transport-shipping"],
 body.pa #sv-hanging:has(#sv-hanging-dublin:target) .pa-sv2-chip[href="#sv-hanging-dublin"],
-body.pa #sv-hanging:has(#sv-hanging-ireland:target) .pa-sv2-chip[href="#sv-hanging-ireland"]{ background:var(--ivory); color:#1B1C1E; border-color:var(--ivory); }
+body.pa #sv-hanging:has(#sv-hanging-elsewhere:target) .pa-sv2-chip[href="#sv-hanging-elsewhere"]{ background:var(--ivory); color:#1B1C1E; border-color:var(--ivory); }
 /* With every area shown, a provider already listed in full earlier in the category collapses to one line. */
 body.pa .pa-sv2-repeat{ display:none; margin:0; color:var(--stone); font-size:15.5px; }
 body.pa .pa-sv2-repeat strong{ color:var(--ivory); font-weight:500; }
@@ -227,3 +227,26 @@ body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat{ 
 body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat > :not(.pa-sv2-repeat){ display:none; }
 body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat > .pa-sv2-repeat{ display:block; }
 body.pa .pa-sv2-row[id]{ scroll-margin-top:110px; }
+
+/* ---- Provider listings (founder refinements 18 Dec 2026): PlotArt serif company names, understated rounded outline contact
+   buttons, softly rounded and shadowed provider cards, legible area headings with a coverage note. Logo sizes unchanged. ---- */
+body.pa .pa-services .pa-sv2-directory .pa-sv2-row{
+  border-radius:10px; border-color:#38393C; background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.018));
+  box-shadow:0 14px 34px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.2); margin-top:16px;
+}
+body.pa .pa-sv2-body h4, body.pa .pa-sv2-name h4{ font-family:var(--serif); font-weight:400; letter-spacing:-.01em; font-size:clamp(32px,2.8vw,42px); line-height:1.02; margin:0 0 10px; }
+body.pa .pa-sv2-contact{ gap:10px; margin-top:4px; }
+body.pa .pa-sv2-contact a{ display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border:1px solid rgba(237,235,231,.38); border-radius:999px;
+  font-size:14.5px; line-height:1.2; color:var(--ivory); text-decoration:none; background:transparent; transition:border-color .16s ease, background .16s ease; }
+body.pa .pa-sv2-contact a:hover, body.pa .pa-sv2-contact a:focus-visible{ border-color:var(--ivory); background:rgba(237,235,231,.07); }
+body.pa .pa-sv2-contact a:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }
+body.pa .pa-services .pa-sv2-directory .pa-sv2-area > h3{
+  font-family:var(--serif); font-weight:400; font-size:clamp(26px,2.3vw,32px); line-height:1.1; color:var(--ivory);
+  padding:0 0 8px; border-bottom:1px solid var(--line);
+}
+body.pa .pa-sv2-area-note{ margin:12px 0 4px; max-width:78ch; color:var(--stone); font-size:15px; line-height:1.55; }
+body.pa .pa-services .pa-sv2-directory .pa-sv2-area + .pa-sv2-area{ margin-top:clamp(40px,5vw,64px); }
+body.pa .pa-sv2-directory .pa-sv2-row.is-repeat{ border-radius:10px; }
+@media (max-width:820px){
+  body.pa .pa-sv2-contact a{ font-size:14px; padding:9px 14px; }
+}

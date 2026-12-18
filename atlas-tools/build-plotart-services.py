@@ -222,20 +222,32 @@ LISTED = [p for p in PROVIDERS if p["publish"]]
 # Coverage groups describe the routes visitors can enquire about, rather than a provider's office address.
 # Services redesign (founder brief 18 Dec 2026): two public categories. International shipping is part of Art Transport &
 # Delivery (its own area, so the geographical choice remains; the old #sv-shipping link opens that area). Framing has no
-# confirmed provider, so it is not public; its entry is kept for later. Each area: (slug, label, provider keys); the anchor
-# of an area is sv-<category>-<slug>. Coverage describes the routes visitors can enquire about, not office addresses.
+# confirmed provider, so it is not public; its entry is kept for later. Each area: (slug, label, provider keys, note); the
+# anchor of an area is sv-<category>-<slug>. Coverage describes the routes visitors can enquire about, not office addresses.
+# Each note says, from the providers' own listings, what is confirmed for that area and what a visitor must confirm with the
+# provider, so no area implies coverage a provider has not stated (founder brief 18 Dec 2026).
 GROUPS = [
     ("transport", "Art Transport &amp; Delivery",
      "Independent couriers and fine-art handlers for collection, delivery, packing and shipping, at home and abroad.", [
-        ("ireland", "Ireland-wide", ("mw", "ias", "fl")),
-        ("dublin", "Dublin", ("db",)),
-        ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias")),
-        ("shipping", "UK, Europe and international", ("mw", "ias")),
+        ("ireland", "Republic of Ireland", ("mw", "ias", "fl"),
+         "Irish Art Services lists nationwide collection and delivery throughout the Republic of Ireland. FastLane Couriers "
+         "serves Dublin first and arranges other destinations per booking. Maurice Ward Art Handling’s listing does not state "
+         "an area, so confirm your route when you ask for a quote."),
+        ("dublin", "Dublin", ("db",), "DropBy is launching first in Dublin."),
+        ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias"),
+         "Irish Art Services lists regular services between Ireland and Northern Ireland. N.I. Couriers is based in County "
+         "Antrim and has not confirmed cross-border routes, so ask about your destination."),
+        ("shipping", "UK, Europe and international", ("mw", "ias"),
+         "Irish Art Services lists scheduled services to Great Britain and mainland Europe, and international shipping by "
+         "arrangement. Maurice Ward Art Handling’s listing does not state its routes, so ask about yours."),
     ], True),
     ("hanging", "Art Hanging &amp; Installation",
      "Help hanging a single work or installing a collection, at home or at work.", [
-        ("dublin", "Dublin and nearby areas by arrangement", ("hi",)),
-        ("ireland", "Ireland-wide enquiries", ("mw", "ias")),
+        ("dublin", "Dublin and nearby areas by arrangement", ("hi",),
+         "Hang-It works mainly in Dublin. Other areas may be possible by arrangement."),
+        ("elsewhere", "Elsewhere in Ireland, by enquiry", ("mw", "ias"),
+         "Maurice Ward Art Handling and Irish Art Services both list artwork installation, but neither listing states an "
+         "installation area. Confirm that your location is covered before you book."),
     ], True),
     ("framing", "Framing", "Bespoke and conservation framing providers will appear here as listings are confirmed.", [], False),
 ]
@@ -313,7 +325,7 @@ DIRECTORY_BACK = '<a class="pa-sv2-back" href="#services">← All art services</
 def group(g):
     key, heading, description, areas, _public = g
     seen, sections, chips = {}, [], ['<a class="pa-sv2-chip is-all" href="#sv-%s">All areas</a>' % key]
-    for slug, area, keys in areas:
+    for slug, area, keys, note in areas:
         area_id = f"sv-{key}-{slug}"
         rows = []
         for k in keys:
@@ -325,7 +337,7 @@ def group(g):
             chips.append(f'<a class="pa-sv2-chip" href="#{area_id}">{area}</a>')
             sections.append(
                 f'<section class="pa-sv2-area" id="{area_id}" aria-labelledby="{area_id}-h">'
-                f'<h3 id="{area_id}-h">{area}</h3>' + "\n".join(rows) + '</section>'
+                f'<h3 id="{area_id}-h">{area}</h3><p class="pa-sv2-area-note">{note}</p>' + "\n".join(rows) + '</section>'
             )
     return (f'<section class="pa-sv2-sec pa-sv2-directory" id="sv-{key}" aria-labelledby="sv-{key}-title"><div class="pa-wrap">'
             + DIRECTORY_BACK +
@@ -334,8 +346,9 @@ def group(g):
             + "\n".join(sections) + '</div></section>')
 
 
-# The two feature cards (Services redesign, 18 Dec 2026): each provider photograph is an approved, credited listing image,
-# used here with the founder's confirmation of wider PlotArt use (recorded in Atlas before release).
+# The two feature cards (Services redesign, 18 Dec 2026): each provider photograph is a credited listing image. Its current
+# permission covers the provider's own listing only; this wider use needs the provider's written authorisation, recorded in
+# Atlas and image-rights-records.json, before release (founder, 18 Dec 2026).
 FEATURES = [
     ("transport", "Art Transport &amp; Delivery",
      ("Local collection and delivery", "Nationwide transport", "Northern Ireland and cross-border",
@@ -395,7 +408,7 @@ BODY = """
 </div></section>
 </div>
 """ % (SERVICE_LINKS, "\n\n".join(group(g) for g in PUBLIC_GROUPS), DIRECTORY_BACK)
-assert all(any(p["key"] in keys for g in PUBLIC_GROUPS for _, _, keys in g[3]) for p in LISTED)
+assert all(any(p["key"] in keys for g in PUBLIC_GROUPS for _, _, keys, _note in g[3]) for p in LISTED)
 
 
 FINE = ("Artworks in PlotArt galleries are offered by their artists: PlotArt introduces buyers; the artist is the seller. "
