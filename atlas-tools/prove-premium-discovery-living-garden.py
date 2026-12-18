@@ -64,6 +64,7 @@ REMOVED = [
     "A garden room →", "A garden home →",
 ]
 REMOVED_LINKS = ["#the-same-building", "#sg-track"]   # targets of the removed continue link and card; both ids remain
+LOGHOUSE_INDEX_LINK = ("#p-rec6hBlyxKfJEA6C5", "#p-recTtoSx6LPDVshuk")
 CORR = []
 ADDED = []          # new text blocks (chapter labels, approved new copy); populated below from ADDED_FILE
 ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "living-garden-added.json")
@@ -217,9 +218,13 @@ def check(src, base):
         bad.append("C undeclared text block (x%d): %s" % (n, t[:110]))
     # L
     links, imgs, ids = set(p.links), set(p.imgs), set(p.ids)
-    for l in base["links"]:
-        if l not in links and l not in REMOVED_LINKS: bad.append("L link lost: " + l)
-    for l in links - set(base["links"]) - set(ADDED_LINKS) - set(added_links()):
+    expected_links = set(base["links"]) - set(REMOVED_LINKS)
+    expected_links.discard(LOGHOUSE_INDEX_LINK[0])
+    expected_links.add(LOGHOUSE_INDEX_LINK[1])
+    for l in sorted(expected_links - links):
+        bad.append("L link lost: " + l)
+    allowed_links = set(base["links"]) | {LOGHOUSE_INDEX_LINK[1]} | set(ADDED_LINKS) | set(added_links())
+    for l in sorted(links - allowed_links):
         bad.append("L undeclared link: " + l)
     # Declared image replacements (2 Dec 2026, Powersheds customer photographs): an exact
     # old -> new pair for an image a governed builder swapped. The old image may then be

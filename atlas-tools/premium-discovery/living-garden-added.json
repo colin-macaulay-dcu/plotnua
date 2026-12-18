@@ -359,14 +359,19 @@
    "to": "Product images: Image: NOOK Prefab , Image: Powersheds, Image: The Pod Factory , Image: Yard Box, Photo: Powersheds, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs."
   },
   {
-   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "why": "18 Dec 2026: The scoped Atlas release adds 30 Loghouse configurations to the Maker Explorer and supplier gallery count.",
    "from": "Garden rooms 580",
-   "to": "Garden rooms 603"
+   "to": "Garden rooms 633"
   },
   {
-   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "why": "18 Dec 2026: The scoped Atlas release adds 30 Loghouse configurations to the Maker Explorer and supplier gallery count.",
    "from": "580 garden rooms",
-   "to": "603 garden rooms"
+   "to": "633 garden rooms"
+  },
+  {
+   "why": "18 Dec 2026: Loghouse now has 38 configurations in the directory. Irish delivery is confirmed for some of the products.",
+   "from": "Loghouse 8 garden rooms · Irish availability confirmed",
+   "to": "Loghouse 38 garden rooms · Irish availability confirmed for some products"
   },
   {
    "why": "17 Dec 2026: Eight Sprout Pod standard anthracite configurations added through the scoped Atlas exporter.",
@@ -456,8 +461,12 @@
   },
   {
    "why": "17 Dec 2026: Twelve verified Steeltech Home Office configurations added through the scoped Atlas exporter.",
-   "blocks": ["Steeltech Sheds 12 garden rooms · Irish availability confirmed"],
-   "links": ["#p-recyZV6ZptbMTyXvC"]
+   "blocks": [
+    "Steeltech Sheds 12 garden rooms · Irish availability confirmed"
+   ],
+   "links": [
+    "#p-recyZV6ZptbMTyXvC"
+   ]
   }
  ],
  "guideReferences": [
@@ -499,8 +508,8 @@
    "blocks": [
     "At a glance",
     "Garden rooms in Ireland, compared.",
-    "PlotNua lists 603 garden rooms from 68 makers; 302 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
-    "Browse all 603 in the Maker Explorer Compare published prices",
+    "PlotNua lists 633 garden rooms from 68 makers; 320 are confirmed as available in Ireland. These are the makers with a full PlotNua profile.",
+    "Browse all 633 in the Maker Explorer Compare published prices",
     "All 6 makers with a published PlotNua profile and garden rooms in the Maker Explorer, A to Z. Not a ranking: PlotNua has no agreed commercial arrangement with any maker listed here. Counts are the garden rooms PlotNua publishes, from its 7 October 2026 research snapshot as corrected since.",
     "Maker",
     "What they make",
@@ -538,7 +547,7 @@
     "Confirmed",
     "No published price; each pod is priced on enquiry.",
     "Images: © Don Modular Homes; © Garden Room Ireland; Image: Gardenhouse24 ; Image: The Pod Factory . Shown as supplied by each maker; a visualisation is computer-generated, not a photograph.",
-    "Every maker and all 603 garden rooms",
+    "Every maker and all 633 garden rooms",
     "Compare published prices: garden room prices in Ireland",
     "Working from home: garden offices in Ireland",
     "What the 2026 planning conditions say"
