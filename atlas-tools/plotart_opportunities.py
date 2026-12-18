@@ -280,7 +280,8 @@ BIZ_PAGE = "art-for-hire/index.html"
 BIZ_BEGIN, BIZ_END = "<!-- pa-business-art:begin -->", "<!-- pa-business-art:end -->"
 BIZ_REGION = re.compile(re.escape(BIZ_BEGIN) + r".*?" + re.escape(BIZ_END), re.S)
 BIZ_HERO, BIZ_FEATURED = 3, 5
-BIZ_PANELS = ("pink", "citrus", "cobalt", "ink", "citrus", "pink", "cobalt", "ink")
+# Neutral surrounds (founder, 18 Dec 2026): every artwork sits on the same subtle charcoal surround (PIGSY's presentation),
+# never a coloured panel, so each work keeps its own colours; the accent colours stay on buttons and information panels.
 
 
 def business_works(packages, choices=None):
@@ -323,10 +324,10 @@ def business_art(packages, choices=None, base="../"):
     """The Art for Business hero and selected work (inside BIZ_BEGIN/BIZ_END)."""
     ws = business_works(packages, choices)
     hero, feat = ws[:BIZ_HERO], ws[BIZ_HERO:BIZ_HERO + BIZ_FEATURED]
-    hero_figs = "".join(_biz_fig(p, w, im, base, "afb-hart afb-hart--%d afb-panel--%s" % (i + 1, BIZ_PANELS[i]),
+    hero_figs = "".join(_biz_fig(p, w, im, base, "afb-hart afb-hart--%d" % (i + 1),
                                  "(max-width:900px) 92vw, 34vw" if i == 0 else "(max-width:900px) 45vw, 18vw", eager=True)
                         for i, (p, w, im) in enumerate(hero))
-    feat_figs = "".join(_biz_fig(p, w, im, base, "afb-work afb-work--%d afb-panel--%s" % (i + 1, BIZ_PANELS[(i + 3) % len(BIZ_PANELS)]),
+    feat_figs = "".join(_biz_fig(p, w, im, base, "afb-work afb-work--%d" % (i + 1),
                                  "(max-width:900px) 92vw, 46vw" if i == 0 else "(max-width:900px) 92vw, 30vw")
                         for i, (p, w, im) in enumerate(feat))
     return """<section class="afb-hero2" aria-labelledby="afb-h"><div class="pa-wrap afb-hero2-grid">
