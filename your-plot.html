@@ -40990,7 +40990,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const tag = document.createElement('span'); tag.className = 'pn-sl-tag' + (c.tag === 'Installed price' ? ' is-installed' : ''); tag.textContent = c.tag;
     price.appendChild(tag); body.appendChild(price);
     body.appendChild(pnSlLine('is-install', '', c.priceNote, ''));
-    if (!c.twist) body.appendChild(pnSlLine('is-open', '!', 'Published price, not yet an Atlas record: not a verified budget match', ''));
+    if (!c.twist) body.appendChild(pnSlLine('is-open', '!', c.status || 'Published price, not yet an Atlas record: not a verified budget match', ''));
+    if (c.delivery) body.appendChild(pnSlLine('is-local', '→', c.delivery, ''));
     body.appendChild(pnSlLine('is-why', '', c.copy, ''));
     const ex = document.createElement('div'); ex.className = 'pn-sl-excl';
     const exh = document.createElement('p'); exh.className = 'pn-sl-excl-h'; exh.textContent = 'Check before you budget';
@@ -41059,6 +41060,75 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const h = pnSl('pnSlHeadline');
     if (h) try { h.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* MODERN €20,000–€30,000 (review preview, 18 Dec 2026; not live until the founder approves).
+     Atlas cards (East Coast, TeachNua, Concept Modular below budget, the ÖÖD Wildcard) come from the live pool
+     and are never fabricated. Sprout Pod and Loghouse rendered are curated cards that carry the recorded terms,
+     with every unverified detail stated, until their Atlas fields are updated. */
+  const PN_M2030_PLAN = [
+    { atlasId: 'recN0bJ1hnq0gaZ2R' },   // East Coast Carpentry Premium Composite 5 m × 3 m, €22,950 incl. VAT, installed
+    { atlasId: 'rectk6hnN6eQRZ0rZ' },   // TeachNua 20ft Garden Room, €25,465 incl. VAT & delivery (delivery area to verify)
+    { key: 'sprout-pod-5x3-anthracite', atlasRef: 'rec1IAgtmO6bsqnBv', maker: 'Sprout Pod', name: 'Garden Room 5.0 × 3.0 m, standard anthracite panel',
+      href: 'https://quote.sproutpod.ie/',
+      price: '€24,245', tag: 'Guide price incl. VAT',
+      priceNote: 'Guide price from Sprout Pod’s online planner for the standard anthracite panel (read 17 Dec 2026). Includes VAT, delivery and installation; no concrete foundations needed.',
+      status: 'Guide price, not a fixed quote: not yet a verified budget match',
+      delivery: 'Free turnkey delivery and installation nationwide (sproutpod.ie)',
+      copy: 'A steel-framed room with anthracite metal panels on the roof, walls and front.',
+      excl: ['Guide price only: confirm a fixed quote after the site survey', 'The planner’s default layout includes a dividing wall: ask for one open room if you want it', 'Door and window layout varies with the configuration you choose'],
+      placeholder: true },
+    { key: 'loghouse-eco-5x3-rendered', atlasRef: 'recZRWvTGx4FcQRz1', maker: 'Loghouse', name: 'ECO Garden Room 5.0 × 3.0 m, External Rendering finish',
+      href: 'https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/',
+      price: '€27,090', tag: 'Installed price',
+      priceNote: 'Published price incl. VAT for the External Rendering finish (Thermowood is €19,630). Fitting included, on ground screws and an insulated SIP base where ground conditions suit.',
+      status: 'Published price; not yet a verified budget match for this finish',
+      delivery: 'Free delivery in Leinster; elsewhere €1.70 per km from Rathcoole',
+      copy: 'Rendered walls under a grey insulated metal roof, with grey uPVC double-glazed windows and doors.',
+      excl: ['Electrics and plumbing not included', 'Internal and external painting not included', 'The product page lists a size of 5.2 × 3.4 m without saying what it measures: confirm the footprint'],
+      placeholder: true },
+  ];
+  const PN_M2030_LOWER = 'rec0lmoob3jo4FfNg';      // Concept Modular Signature Office, €19,900 ex VAT, supply only (VAT rate not published)
+  const PN_M2030_WILDCARD = 'recyc7vNON16NzYFD';   // ÖÖD Glämping House, pink Wildcard
+  function pnM2030Render(rows){
+    const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
+    const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES, ...PN_TRADITIONAL_ENTRY_CARD_IMAGES, ...PN_LOGHOUSE_CARD_IMAGES };
+    const pool = (rows && (rows.__ordered || rows)) || [];
+    const find = id => pool.find(e => e.product && e.product.id === id);
+    const fitBand = pnSlLast && pnSlLast.band;
+    let main = 0, matched = 0;
+    PN_M2030_PLAN.forEach((c, i) => {
+      if (c.atlasId) {
+        const entry = find(c.atlasId);
+        if (!entry) return;               /* never fabricate a verified card */
+        grid.appendChild(pnSlCard(Object.assign({}, entry, { pnSlSection: 'in-band' }), i, cardImages)); main++;
+        if (fitBand && budgetFit(entry.product, fitBand) === 2) matched++;
+      } else {
+        const card = pnM1020Card(c, i);
+        card.setAttribute('data-atlas', 'record-pending-update'); card.setAttribute('data-atlas-ref', c.atlasRef);
+        grid.appendChild(card); main++;
+      }
+    });
+    const wild = find(PN_M2030_WILDCARD);
+    const wildOk = wild && wild.availability && wild.availability.state === 'confirmed' && !pnSlOutOfStock(wild.product) && pnResultPublishable(wild.product);
+    if (wildOk) grid.appendChild(pnSlWildcardCard(wild, main));
+    const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
+    const low = find(PN_M2030_LOWER);
+    if (low) lowerGrid.appendChild(pnSlCard(Object.assign({}, low, { pnSlSection: 'lower' }), grid.children.length, cardImages));
+    const place = (els.localityLabel && els.localityLabel.textContent) || '';
+    pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
+    pnSlText('pnSlHeadline', main + ' modern garden rooms for a €20,000–€30,000 budget' + (wildOk ? ', plus a Wildcard.' : '.'));
+    pnSlText('pnSlSub', (matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
+      + 'Sprout Pod shows a guide price and Loghouse a published price, so check what each includes before you budget. '
+      + 'Prices say what they buy: an installed price, a kit or supply only.'
+      + (wildOk ? ' The pink Wildcard is a glamping alternative. Its supply price excludes VAT and installation.' : ''));
+    const leadH = pnSl('pnSlLeadH'); leadH.hidden = false; leadH.textContent = wildOk ? 'Modern options and Wildcard' : 'Modern options';
+    grid.hidden = false;
+    const lowerSec = pnSl('pnSlLower'); lowerSec.hidden = !low;
+    pnSlText('pnSlLowerH', 'Modern options below budget');
+    pnSlText('pnSlLowerSub', 'Concept Modular publishes €19,900 excluding VAT, supply only. It does not state the VAT rate, so the price with VAT is not confirmed.');
+    pnSlText('pnSlMethod', 'Budget matches require a current, verified euro price in Atlas. Guide and published prices are shown as published and are not budget matches. Images are AI illustrations, not photographs of the product, except the Wildcard photograph credited to its maker. Images do not affect the order.');
+    return 'Results ready. ' + main + ' modern garden rooms for your €20,000–€30,000 budget, ' + matched + ' with verified prices in it'
+      + (low ? ', one lower-cost option' : '') + (wildOk ? ', and one Wildcard.' : '.');
+  }
   function pnSlWildcardCard(entry, index){
     const card = pnSlCard(entry, index);
     card.classList.add('is-wildcard');
@@ -41090,6 +41160,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (m1020) {
       const m1020Status = pnM1020Render(rows);
       pnM1020Finish(m1020Status);
+      return;
+    }
+    if (decisionProfile?.appearancePreference === 'modern' && band?.key === '20k-30k') {
+      pnM1020Finish(pnM2030Render(rows));
       return;
     }
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
