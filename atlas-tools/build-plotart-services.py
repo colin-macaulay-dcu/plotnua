@@ -358,6 +358,9 @@ FEATURES = [
     ("hanging", "Art Hanging &amp; Installation",
      ("Professional artwork hanging", "Residential and commercial installation", "Specialist artwork installation"),
      "Explore hanging and installation"),
+    ("framing", "Framing Options",
+     ("Optional artist-led framing", "Already framed or supplied unframed", "Bespoke framing by enquiry"),
+     "Explore framing options"),
 ]
 
 
@@ -376,12 +379,22 @@ BODY = """
 <section class="pa-sv2-hero pa-sv3-hero" id="services" aria-labelledby="svH"><div class="pa-wrap">
   <p class="pa-sv3-eyebrow">Art Services &amp; Providers</p>
   <h1 id="svH">From the artist’s studio to your wall.</h1>
-  <p class="pa-lede">Discover independent specialists in artwork transport, delivery, packing and professional installation.</p>
+  <p class="pa-lede">Discover independent specialists in artwork transport, delivery and installation, plus optional framing offered by artists.</p>
   <nav class="pa-sv3-cards" aria-label="Browse art services">%s</nav>
   <p class="pa-sv2-quote-link"><a href="#sv-quote">Before you ask for a quote</a></p>
 </div></section>
 
 %s
+
+<section class="pa-sv2-sec pa-sv2-directory" id="sv-framing" aria-labelledby="sv-framing-title"><div class="pa-wrap"><a class="pa-sv2-back" href="#services">← All art services</a>
+  <div class="pa-sv2-head"><h2 id="sv-framing-title">Framing Options</h2><p>Some artists offer optional framing for their own artworks. Availability varies by artwork.</p></div>
+  <dl class="pa-sv2-facts">
+    <div><dt>Already framed or unframed</dt><dd>Where an artist has supplied this information, it appears in the artwork details.</dd></div>
+    <div><dt>Optional or bespoke framing</dt><dd>Look for “Framing available — enquire for options” on the artwork page. Use its existing enquiry option to discuss styles, materials, cost and timing directly with the artist.</dd></div>
+    <div><dt>Arranged with the artist</dt><dd>Framing is entirely voluntary. PlotArt does not supply or arrange frames; the artist confirms any additional charge separately from the artwork purchase.</dd></div>
+  </dl>
+  <p class="pa-sv2-contact"><a href="index.html">Explore our galleries →</a></p>
+</div></section>
 
 <section class="pa-sv2-sec pa-sv2-directory" id="sv-quote" aria-labelledby="sv-quote-title"><div class="pa-wrap">
   %s

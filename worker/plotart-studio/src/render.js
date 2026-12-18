@@ -117,6 +117,7 @@ export function artworkBody(p, w, prev, next) {
   if (w.materials) rows.push(['Materials', w.materials]);
   if (cm) rows.push(['Size', `${cm} (${inch})`]);
   if (w.year) rows.push(['Year', String(w.year)]);
+  if (w.framing_option === 'framed' || w.framing_option === 'unframed') rows.push(['Framing', w.framing_option === 'framed' ? 'Already framed' : 'Supplied unframed']);
   const dl = rows.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('');
   const views = imgs.length > 1 ? `<ul class="pa-aw-views" aria-label="More views">${imgs.slice(1).map(i =>
     `<li><a href="img/${E(pick(i).file)}"><img src="img/${E(pick(i).file)}" alt="${E(i.alt)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul>` : '';
@@ -138,7 +139,7 @@ export function artworkBody(p, w, prev, next) {
       <p class="pa-aw-artist"><a href="index.html">${E(a.display_name)}</a>${a.founding ? ' <span class="pa-gcard-badge">Founding Artist</span>' : ''}</p>
       <h1>${E(w.title)}</h1>
       <p class="pa-aw-price is-${av.replace(/_/g, '-')}">${E(priceLine(w))}</p>
-      <div class="pa-aw-cta">${cta}</div>
+      <div class="pa-aw-cta">${cta}</div>${['available', 'reserved'].includes(av) && ['optional', 'bespoke'].includes(w.framing_option) ? '<p class="pa-aw-cta-note"><strong>Framing available — enquire for options</strong>. Arranged directly with the artist at an agreed additional cost.</p>' : ''}
       <dl class="pa-aw-dl">${dl}</dl>
       ${w.description ? `<p class="pa-aw-desc">${E(w.description)}</p>` : ''}
       ${ai}
