@@ -1174,11 +1174,13 @@ if HIRE_ON:
     # Art for Business redesign (founder brief, 15 Dec 2026): the business headline and artwork first (the generated artwork
     # region, the same one the content pipeline writes), then #vat (what buying or hiring art could mean), #routes, the
     # project form #enquire, and #art-for-hire with #pricing and #status inside it, in that order.
-    _o = [_hp.find(x) for x in ('<h1 id="afb-h">Original Irish art for your business</h1>', 'id="vat"', 'id="routes"', 'id="enquire"', 'id="art-for-hire"', 'id="pricing"' if BUSINESS_ON else 'id="art-for-hire"')]
-    need(min(_o) >= 0 and _o == sorted(_o) and _hp.count(OPP.BIZ_BEGIN) == 1 and _hp.count(OPP.BIZ_END) == 1
-         and _hp.find(OPP.BIZ_BEGIN) < _o[0] < _hp.find(OPP.BIZ_END) < _o[1]
+    # 18 Dec 2026 (founder): Buy, commission or hire (#routes) sits directly below the hero, above Selected Work, inside the
+    # generated artwork region so the content pipeline keeps the order.
+    _o = [_hp.find(x) for x in ('<h1 id="afb-h">Original Irish art for your business</h1>', 'id="routes"', 'id="selected-work"', 'id="vat"', 'id="enquire"', 'id="art-for-hire"', 'id="pricing"' if BUSINESS_ON else 'id="art-for-hire"')]
+    need(min(_o) >= 0 and _o == sorted(_o) and _hp.count(OPP.BIZ_BEGIN) == 1 and _hp.count(OPP.BIZ_END) == 1 and _hp.count('id="routes"') == 1
+         and _hp.find(OPP.BIZ_BEGIN) < _o[0] < _o[1] < _o[2] < _hp.find(OPP.BIZ_END) < _o[3]
          and all(('data-interest="%s"' % k) in _hp for k in ("purchase", "project", "rental")) and 'href="../artworks/"' in _hp,
-         "L17 the Art for Business page is missing its headline, artwork region, #vat, #routes, #enquire or #art-for-hire, or they are out of order")
+         "L17 the Art for Business page is missing its headline, #routes, Selected Work, #vat, #enquire or #art-for-hire, or they are out of order (hero, then buy / commission / hire, then Selected Work)")
     _bz = _hp[_hp.find(OPP.BIZ_BEGIN):_hp.find(OPP.BIZ_END)]
     _figs = re.findall(r'<figure class="afb-(?:hart|work) .*?</figure>', _bz, re.S)
     need(len(_figs) >= 4 and all('class="afb-cap-artist"' in f and 'class="afb-cap-title"' in f for f in _figs),

@@ -320,6 +320,34 @@ def _biz_fig(p, w, im, base, cls, sizes, eager=False):
         E(a["display_name"]), href, E(w["title"]), ('<span class="afb-cap-what">%s</span>' % what) if what else "", credit)
 
 
+# Art Services (founder brief 17 Dec 2026, "Improve Art Services visibility"): one visible line under the buy, commission and
+# hire routes pointing to the independent providers directory. The providers are independent; PlotArt does not provide,
+# arrange, guarantee or insure their services, so the line only says where they are listed.
+ROUTES_SERVICES_NOTE = ('<p class="afb-routes-note">Moving, shipping or installing artwork? Independent providers of specialist artwork transport, international shipping and professional installation are listed in <a href="../services.html" data-pa-track="business_art_services">Art Services &amp; Providers</a>. Contact them directly.</p>')
+
+
+def business_routes():
+    """Buy, commission, hire (#routes): one sentence each, each opening the project form with its option selected. Hire is
+    registration of interest while bookings and the hire catalogue are closed (founder, 18 Dec 2026: directly below the
+    hero, above Selected Work, inside the generated artwork region so every rebuild and publication keeps that order)."""
+    hire_open = SEO.switches().get("art_for_hire_enquiry_form") is True   # the hire enquiry form's launch switch
+    hire = ("Rent original work for an agreed period, from artists who have approved it for hire." if hire_open else
+            "Rent original work for an agreed period. Bookings are not open yet, so for now you can register interest.")
+    hire_label = "Enquire about hire" if hire_open else "Register interest in hire"
+    row = lambda key, n, title, said, label, track, panel: (
+        '<li class="afb-route2 afb-route2--%s"><span class="afb-n">%s</span><h3>%s</h3><p>%s</p>'
+        '<p class="afb-acts"><a class="afb-btn afb-btn--small" href="#enquire" data-afb-enquire data-interest="%s" data-pa-track="%s">%s</a></p></li>'
+        % (panel, n, title, said, key, track, label))
+    return """<section class="afb-routes2" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
+  <h2 class="afb-h2" id="afb-routes-h">Buy, commission or hire</h2>
+  <ol class="afb-route2-list">%s%s%s</ol>
+  %s
+</div></section>""" % (
+        row("purchase", "01", "Buy original art", "Choose from available work, or ask us for a shortlist for a particular space.", "Enquire about buying", "business_buy", "pink"),
+        row("project", "02", "Commission a piece", "Original work made to your brief by a PlotArt artist.", "Enquire about a commission", "business_commission", "citrus"),
+        row("rental", "03", "Art for Hire", hire, hire_label, "business_hire_interest", "cobalt"), ROUTES_SERVICES_NOTE)
+
+
 def business_art(packages, choices=None, base="../"):
     """The Art for Business hero and selected work (inside BIZ_BEGIN/BIZ_END)."""
     ws = business_works(packages, choices)
@@ -339,7 +367,8 @@ def business_art(packages, choices=None, base="../"):
   </div>
   <div class="afb-hero2-art" aria-label="Work by PlotArt artists">%s</div>
 </div></section>
-%s""" % (hero_figs, ("""<section class="afb-feat" id="selected-work" aria-labelledby="afb-feat-h"><div class="pa-wrap">
+%s
+%s""" % (hero_figs, business_routes(), ("""<section class="afb-feat" id="selected-work" aria-labelledby="afb-feat-h"><div class="pa-wrap">
   <div class="afb-feat-head"><h2 class="afb-h2" id="afb-feat-h">Selected work, available now</h2><p>A few of the original works PlotArt artists have for sale today. Each links to its own page, with the price and the artist’s measurements.</p></div>
   <div class="afb-feat-grid">%s</div>
   <p class="afb-feat-more"><a href="%sartworks/" data-pa-track="business_buy_artworks">See every available work →</a></p>
