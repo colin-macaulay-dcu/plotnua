@@ -134,9 +134,10 @@ const imgRef = i => i && ({ id: i.id, sha256: i.sha256, role: i.role, alt: i.alt
    left out of the snapshot: it is never counted as a new artwork, never blocks a submission and is never published. A
    work that was ever published always has a main photograph (it can be replaced, never deleted), so a published work is
    never an empty draft. The record itself is kept; the artist can fill it in or discard it. */
+export const FRAMING_OPTIONS = ['framed', 'unframed', 'optional', 'bespoke'];
 export function isEmptyDraft(w, images) {
   return !w.title && w.year == null && !w.medium && !w.materials && w.h_cm == null && w.w_cm == null && w.d_cm == null &&
-    w.price_eur == null && !w.price_on_request && !w.description && !w.ai_involvement && !w.ai_note &&
+    w.price_eur == null && !w.price_on_request && !w.description && !w.ai_involvement && !w.ai_note && !w.framing_option &&
     !images.some(i => i.artwork_id === w.id && !i.deleted_at);
 }
 /* Exhibitions & Achievements (Phase C, 25 Nov 2026, after artist feedback): an optional section, separate from the
@@ -196,6 +197,7 @@ export function snapshot(artist, works, images) {
       h_cm: w.h_cm ?? null, w_cm: w.w_cm ?? null, d_cm: w.d_cm ?? null, price_eur: w.price_eur ?? null,
       price_on_request: !!w.price_on_request, availability: w.availability, description: w.description || null,
       ai_involvement: w.ai_involvement || null, ai_note: w.ai_note || null,
+      ...(w.framing_option ? { framing_option: w.framing_option } : {}),
       images: (byWork[w.id] || []).sort((a, b) => (a.role === 'main' ? -1 : 0) - (b.role === 'main' ? -1 : 0) || a.ord - b.ord).map(imgRef),
     })),
   };
@@ -203,7 +205,7 @@ export function snapshot(artist, works, images) {
 
 const FULL_ARTIST = ['display_name', 'statement', 'bio', 'practice', 'medium', 'exhibitions'];
 const LIGHT_ARTIST = ['county', 'county_public', 'website', 'instagram', 'location'];   // location: like the county
-const LIGHT_WORK = ['title', 'year', 'medium', 'materials', 'h_cm', 'w_cm', 'd_cm', 'description', 'price_eur', 'price_on_request'];
+const LIGHT_WORK = ['title', 'year', 'medium', 'materials', 'h_cm', 'w_cm', 'd_cm', 'description', 'price_eur', 'price_on_request', 'framing_option'];
 const FULL_WORK = ['ai_involvement', 'ai_note'];
 const LABEL = { display_name: 'name', bio: 'biography', exhibitions: 'Exhibitions & Achievements', h_cm: 'height', w_cm: 'width', d_cm: 'depth', price_eur: 'price', price_on_request: 'price on request',
   county_public: 'show county', location: 'where you’re based', open_for_commissions: 'open for commissions', ai_involvement: 'AI declaration', ai_note: 'AI disclosure' };
@@ -333,6 +335,7 @@ export function exportGallery(snap, { version, approvedAt, licenceVersion, licen
       id: w.id, slug: w.slug, title: w.title, year: w.year, medium: w.medium, materials: w.materials, h_cm: w.h_cm, w_cm: w.w_cm,
       d_cm: w.d_cm, price_eur: w.price_eur, price_on_request: w.price_on_request, availability: w.availability,
       description: w.description, order: i + 1, ai_involvement: w.ai_involvement, ai_note: w.ai_note,
+      ...(w.framing_option ? { framing_option: w.framing_option } : {}),
       ai_founder_decision: aiDecisions[w.id] || null,
       images: w.images.map(m => img(m, m.role)) })),
     publication: { state: 'approved', version: `v${version}`, approved_by: 'founder', approved_at: approvedAt,
