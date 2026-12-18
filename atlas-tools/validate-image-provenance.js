@@ -732,6 +732,13 @@ const FOUNDER_LOGHOUSE_CARDS = [
     "product_id": "reczbw97koaxirUiS",
     "organisation": "Loghouse",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "4114822b3f29d3d39f2144fadcbe8485e04a9fff9cbc81ea4e3c57f68caf9cb2",
+    "asset": "assets/img/4114822b3f29d3d3.webp",
+    "product_id": "recTtoSx6LPDVshuk",
+    "organisation": "Loghouse",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_LOGHOUSE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',

@@ -51875,6 +51875,36 @@
       "permitted_surfaces": [
         "product-card"
       ]
+    },
+    {
+      "asset": "assets/img/4114822b3f29d3d3.webp",
+      "sha256": "4114822b3f29d3d39f2144fadcbe8485e04a9fff9cbc81ea4e3c57f68caf9cb2",
+      "bytes": 137962,
+      "pixels": [
+        1000,
+        667
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: Anya Contemporary Log Cabin, 6 m × 4 m, with Thermowood cladding and anthracite uPVC",
+      "decision_ref": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
+      "atlas_product_id": "recTtoSx6LPDVshuk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one original model-specific garden-room concept illustration for the PlotNua comparison card for Loghouse Anya Contemporary Log Cabin 6 m wide by 4 m deep. Use only these verified characteristics: a broad rectangular timber log cabin, warm external Thermowood cladding, a steel roof and anthracite uPVC doors and windows. Use a simple low-profile roof and an original interpretation of window and door placement, front three-quarter view with the full building visible. Restrained Irish residential garden setting, soft overcast daylight, refined architectural visualisation with slightly illustrative material rendering, landscape 3:2 with room around the building. No supplier photograph references, no attempt to copy a supplier photograph, no logo, text, dimensions, watermark or people.",
+      "reference_inputs": [],
+      "specification_source": "https://www.loghouse.ie/product/anya-contemporary-log-cabin-6m-x-4m/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [
