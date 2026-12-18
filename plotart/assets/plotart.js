@@ -442,11 +442,11 @@
   function init() {
     if (!window.fetch) return;
     var checkout = 'https://plotart-checkout.colin-a41.workers.dev';
-    var cards = Array.from(document.querySelectorAll('.pa-ag-work.is-available, .pa-coll-work'));
+    var cards = Array.from(document.querySelectorAll('.pa-ag-work.is-available, .pa-coll-work, .pa-fa-item, .pa-op-item'));
     var cache = new Map(), pending = [], timer, busy = false, closed = false;
     function cardInfo(card) {
-      var link = card.querySelector('a.pa-ag-tile, a.pa-coll-art');
-      var price = card.querySelector('.pa-ag-status, .pa-coll-price');
+      var link = card.querySelector('a.pa-ag-tile, a.pa-coll-art, .pa-fa-work a');
+      var price = card.querySelector('.pa-ag-status, .pa-coll-price, .pa-fa-price');
       if (!link || !price) return null;
       var url = new URL(link.href, location.href);
       if (url.origin !== location.origin) return null;
