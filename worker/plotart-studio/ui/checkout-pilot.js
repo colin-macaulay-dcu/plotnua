@@ -292,9 +292,10 @@
     let out = null; try { out = await api('GET', '/api/admin/outcomes'); } catch { /* the section simply stays out */ }
     app.innerHTML = `<h1 class="st-h1">Basket readiness</h1><p class="st-muted">Each artist completes these steps themselves in Studio → Payment pilot. <a href="/admin/checkout">Open the Payment pilot page</a></p>`
       + (out ? outcomesCard(out) : '')
-      + (oj && oj.installed ? offerReviews(oj) : '')
+      + (oj && oj.installed ? offerReviews(oj) + deliveryPrices(oj) : '')
       + (bj && bj.installed ? basketFounder(bj, true) : `<p class="st-err" role="alert">${esc(err || 'The multi-artist basket is not installed.')}</p>`);
     wireOffers(oj);
+    wireDeliveryPrices(oj);
   }
   /* Commercial outcomes (Sprint 1, 26 Nov 2026): counts the server has confirmed, from records the Studio already keeps.
      No names, emails or messages: the endpoint returns counts and totals only. */
@@ -317,6 +318,28 @@
   /* Delivery offers to review (22 Nov 2026): an artwork can be bought online only once the founder has approved its exact
      current delivery offer. Any change by the artist is a new version and comes back here. */
   const PARTY_LABEL = x => String(x || '—').replace(/_/g, ' ');
+  function deliveryPrices(oj) {
+    const groups = oj?.price_groups || [];
+    if (!groups.length) return '';
+    return `<section class="st-card"><h2>Confirmed delivery-inclusive price updates</h2>
+      <p class="st-muted">These artists saved a new price and confirmed an included delivery allowance equal to the increase. Prepare only these prices for publication. Other Studio edits stay private.</p>
+      ${groups.map(g => `<form data-price-artist="${esc(g.artist_id)}" class="st-card"><h3>${esc(g.artist)}</h3>
+        <div class="st-scroll"><table class="st-table"><tr><th>Artwork</th><th>Published</th><th>Artist-confirmed</th><th>Included delivery</th></tr>
+        ${g.candidates.map(c => `<tr><td>${esc(c.title)}</td><td>${eur(c.old_price * 100)}</td><td>${eur(c.new_price * 100)}</td><td>${eur(c.delivery_cents)}</td></tr>`).join('')}</table></div>
+        <label><input type="checkbox" name="confirm" required> I approve only these artist-confirmed prices for publication.</label>
+        <p data-err class="st-err" role="alert" hidden></p><button type="submit">Prepare price updates</button>
+        </form>`).join('')}</section>`;
+  }
+  function wireDeliveryPrices(oj) {
+    app.querySelectorAll('form[data-price-artist]').forEach(form => form.addEventListener('submit', act(async e => {
+      const g = oj.price_groups.find(x => x.artist_id === form.dataset.priceArtist);
+      need(new FormData(form).get('confirm') === 'on', 'Confirm the displayed prices');
+      await api('POST', base + '/baskets/delivery-prices', { ...g, confirm: true });
+      form.innerHTML = '<p>Price updates prepared. <a href="/admin">Open the Review desk to publish them</a>. Prices and checkout availability will update only after publication succeeds.</p>';
+      say('Price changes prepared for publication');
+    })));
+  }
+
   function offerReviews(oj) {
     if (!oj.reviews_installed) return '<section class="st-card"><h2>Delivery offers to review</h2><p class="st-warn">Reviews are not installed (migration 0022): no artwork can be bought online.</p></section>';
     const card = o => { const d = o.delivery, st = o.review.state;
