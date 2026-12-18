@@ -51674,6 +51674,147 @@
       "permitted_surfaces": [
         "product-card"
       ]
+    },
+    {
+      "asset": "assets/img/25ed049c5822815b.webp",
+      "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c",
+      "bytes": 140134,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: Shed Factory Ireland 16x10 Ultimate OMG (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4.88 m wide by 3.05 m deep rectangular modern garden room, anthracite uPVC cladding, low single-slope pent roof. EXACTLY one central glazed PVC double door and one separate double-glazed rectangular window on EACH side of the door. Low stone path to lawn, no decking, no other openings visible. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "shed-factory.png",
+        "sha256": "72391ab39b9227252bf7bfe084593afc560bbfbd818f29b0bd276ac1fd500589",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "shed-factory-ultimate-omg-16x10",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained. The Shed Factory illustration is approved as shown, with horizontal cladding."
+      }
+    },
+    {
+      "asset": "assets/img/75351309b993a9bb.webp",
+      "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3",
+      "bytes": 158800,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: SteelFrame Garden Room (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4 m wide by 3 m deep contemporary rectangular steel-frame garden office with charcoal composite finished front, subdued grey metal side, low plain roof. EXACTLY one half-glass single PVC door with a solid lower panel on the left and one large rectangular window to the right, no other openings. Simple gravel step and shrubs. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "steelframe.png",
+        "sha256": "c4a010225ce3dc3f0a123374d5bbca5a4fbd604b372541faacd2f105bc2f2028",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "steelframe-garden-room",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
+      }
+    },
+    {
+      "asset": "assets/img/9f0efb134742832e.webp",
+      "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84",
+      "bytes": 197468,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: Loghouse 4x6 m glamping pod (Plot Twist) (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A 4 m wide by 6 m deep barrel-shaped garden retreat, dark charcoal shingles wrapping the curved roof and sides down low, warm natural horizontal timber end wall. EXACTLY one central pair of glazed double doors set into the otherwise solid timber front, no other front glazing. Room sits on discreet low block pads among ferns and wild grasses. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "loghouse.png",
+        "sha256": "a621b17ae9dffcb884b534e67a1a6d52f7caa7a2b4859444c800d39d1a4e4e5d",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "loghouse-glamping-pod-4x6",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
+      }
     }
   ],
   "legacy_undeclared": [
