@@ -55,6 +55,19 @@ def pages(mod, pkg, endpoint):
     return out
 
 
+
+def without_services_note(pkg, k, body):
+    """Art Services (founder brief 17 Dec 2026): an artwork page of a work that can be bought or reserved gains exactly one
+    declared addition, P.services_note(...) directly after the purchase options; any other page gains nothing. Removes exactly
+    that note; returns None (the comparison then fails) when it is missing, repeated or on a page that shouldn't carry it."""
+    if body is None or k == "index":
+        return body
+    av = {w["slug"]: w["availability"] for w in P.shown(pkg)}.get(k)
+    note = P.services_note(av)
+    if not note:
+        return body if P.SERVICES_NOTE not in body else None
+    return body.replace(note, "", 1) if body.count(note) == 1 else None
+
 def without_page_fixes(pkg, k, body):
     """The page fixes (27 Nov 2026, scratchpad 26-plotart-page-fix-list.md, fixes 5, 6, 9 and 10) add exactly these to a
     gallery or artwork page, computed by the renderer's own functions, and nothing else: the related-collections line
@@ -128,6 +141,9 @@ for f in pkgs:
         # page fixes (27 Nov 2026): the declared additions only (without_page_fixes), only while main's renderer predates them
         if not hasattr(M, "display_alt"):
             b = {k: without_page_fixes(pkg, k, v) for k, v in b.items()}
+        # Art Services note (17 Dec 2026): the declared addition only, only while main's renderer predates it
+        if not hasattr(M, "SERVICES_NOTE"):
+            b = {k: without_services_note(pkg, k, v) for k, v in b.items()}
         for k in a:
             # artist names keep each word together (1 Dec 2026): the profile heading's declared markup only, only while main's
             # renderer predates it (name_heading, name_words); the name's text is unchanged

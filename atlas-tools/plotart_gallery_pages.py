@@ -628,6 +628,20 @@ MORE_LINKS = ('<p class="pa-aw-cta-note"><a href="../../art-size-calculator.html
               ' with the PlotArt art size calculator, or see <a href="../../artworks/" data-pa-track="artwork_more_artworks">more original Irish art for sale</a>.</p>')
 
 
+# Art Services (founder brief 17 Dec 2026, "Improve Art Services visibility"): one discreet note directly under the purchase
+# and enquiry options of every work that can still be bought or reserved, pointing to the independent providers directory.
+# The providers are independent: the wording never says PlotArt provides, arranges, guarantees or insures their services.
+# Shown only while the launch switch services_page is on (the directory itself is behind the same switch).
+SERVICES_NOTE = ('<aside class="pa-aw-services" aria-label="Art services">'
+                 '<p class="pa-aw-services-h">Need help getting your artwork home?</p>'
+                 '<p>Discover independent artwork delivery, specialist packing, international shipping and professional installation services.</p>'
+                 '<p><a href="../../services.html" data-pa-track="artwork_art_services">Explore Art Services <span aria-hidden="true">→</span></a></p></aside>')
+
+
+def services_note(avail):
+    return SERVICES_NOTE if avail in ("available", "reserved") and SEO.switches().get("services_page") is True else ""
+
+
 def artwork_kind(medium):
     """Painting, Print, Mixed Media or Drawing, read from the artist's own medium wording (None when it says none of
     these). A printmaking process names a print even with added paint or collage (an intaglio with collage is still an
@@ -773,7 +787,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
       <p class="pa-aw-artist"><a href="index.html">%s</a>%s</p>
       <h1>%s</h1>
       <p class="pa-aw-price is-%s">%s</p>
-      %s<div class="pa-aw-cta">%s</div>
+      %s<div class="pa-aw-cta">%s</div>%s
       <dl class="pa-aw-dl">%s</dl>
       %s
       %s
@@ -785,7 +799,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
 %s""" % (E(a["display_name"]), E(w["title"]), E(d["file"]), E(srcset(im, "img/")), d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)), views,
        E(a["display_name"]), E(w["title"]), credit,
        E(a["display_name"]), ' <span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
-       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
+       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, services_note(avail) if not preview else "", dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
        ('<p class="pa-aw-desc">%s</p>' % E(w["description"])) if w.get("description") else "",
        ai, MORE_LINKS + (("\n      " + related_line(pkg, w)) if related_line(pkg, w) else ""), nav, more_by(pkg, w))
     return re.sub(r"(?m)^[ \t]+$", "", body)
