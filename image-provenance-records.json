@@ -51953,10 +51953,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic architectural concept image of Sprout Pod 5 m wide, 3 m deep, about 2.5 m high medium garden room in a real Irish garden. Flat slim fascia, all anthracite RAL7016 insulated metal panels with fine vertical micro-ribs, no timber. 2m glazed French doors and one wide fixed picture window (illustrative configuration), desk and small sofa visible. Low paved strip beside timber fence, soft overcast daylight, front-right eye-height. 3:2 landscape, building centred and filling about 60% of the width, roof and base inside middle 80% of height, no people, text, brands or watermarks.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://sproutpod.ie/products; Claude PR #270 planner configuration for 5 × 3",
@@ -52007,10 +52007,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic architectural concept image of Loghouse ECO External Rendering nominal 5m by 3m single room, light smooth off-white rendered exterior walls, low-profile grey insulated metal roof with grey gutters and downpipes, grey uPVC double-glazed doors and windows (illustrative layout and roof form), no timber cladding. Subtle low base, mature hedge behind, soft overcast Irish daylight, front-left eye-height. 3:2 landscape, building centred and filling about 60% of the width, roof and base inside middle 80% of height, no people, text, brands or watermarks.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "Claude PR #270 supplier product review, 18 Dec 2026; nominal size",
@@ -52061,10 +52061,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic architectural review illustration: Sprout Pod configured 3.0m x 2.0m, truly small single workspace on a lawn. Standard anthracite metal roof, walls and panel front, no timber, one glazed pedestrian door and one slim separate window as example configuration. Use neutral landscaping for scale. Natural outdoor Irish setting, three quarter eye level view, landscape 3:2, complete roof and base in middle 80% of frame. No branding or text.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://sproutpod.ie/products; Claude PR #270 planner configuration for 5 × 3",
@@ -52115,10 +52115,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic architectural review illustration: Modular House The Studio 25 square metres, select documented 5m x 5m square configuration, show two walls at about 45 degrees so the genuinely deep square footprint is obvious. Low roof, composite exterior cladding, anthracite grey double-glazed uPVC windows and doors. Building only, restrained finish, glazing arrangement illustrative. Natural outdoor Irish setting, three quarter eye level view, landscape 3:2, complete roof and base in middle 80% of frame. No branding or text.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://modularhouse.ie/garden-rooms/configure/studio-25",
@@ -52169,10 +52169,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: Shomera 14 3.0m x 4.2m from Contemporary Range, charcoal vertical cladding, deep overhanging canopy incorporated into block shape, a distinctive timber lined recessed glazed corner opening with side glazing and a sheltered step beneath the canopy. No surface level glass facade. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://www.shomera.ie/garden-rooms/contemporary-range/shomera-14",
@@ -52223,10 +52223,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic architectural review illustration: Concept Modular Cabin 17, 5.6m long 3m deep 3m tall. Match the existing card's distinctive softly rounded grey end shell, a small rectangular dark-framed end window, a narrow vertical light timber accent next to the long glazed front, black aluminium-framed full-height glazing and doors. Camera pulled back to show complete cabin including roof, base and door. Natural outdoor Irish setting, three quarter eye level view, landscape 3:2, complete roof and base in middle 80% of frame. No branding or text.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://www.conceptmodular.ie/showcase/cabin-17; existing PlotNua card visual",
@@ -52277,10 +52277,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: East Coast Carpentry Premium Composite 4m wide x 3m deep. Anthracite grey fine castellated composite cladding, a low roof, believable modest garden room, dark framed glazed door and window as sample layout only. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
@@ -52331,10 +52331,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: East Coast Carpentry Premium Composite 5m wide x 3m deep. Anthracite grey fine castellated composite cladding, low roof, clearly long narrow building, dark framed glazing as sample layout only. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
@@ -52385,10 +52385,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: East Coast Carpentry Premium Composite 5m wide x 5m deep. Anthracite grey fine castellated composite cladding, low roof, near equal deep side and frontage shown from diagonal camera position, dark framed glazing as sample layout only. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
@@ -52439,10 +52439,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: TeachNua 20ft Garden Room empty pod 5.8m long × 2.2m deep × 2.45m tall. Long narrow rectangular factory steel pod, black perimeter frame, dark aluminium-based exterior panels, black aluminium-framed wide glazed front looking into completely unfurnished empty shell. Show the narrow end clearly. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://infoteachnua.com/our-units/20ft-garden-room/",
@@ -52493,10 +52493,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: Steeltech standard Home Office in Grey, 3m x 3m, compact square footprint, light medium grey steel composite insulated panels, dark trim, single slope mono-pitch roof, one half-glazed PVC door and one large separate window, no glass wall. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://www.steeltechsheds.ie/products/home-offices/",
@@ -52547,10 +52547,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: Shed Factory 16ft x 10ft Ultimate OMG garden room in anthracite uPVC cladding, timber frame concealed, pent single-slope low EPDM roof, one PVC double door and exactly two separate PVC opening windows. Standard Ultimate OMG, no panoramic glazing. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://www.shedfactoryireland.ie/ie/16x10-ultimate-omg-garden-rooms-insulated.html",
@@ -52601,10 +52601,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Make one photorealistic architectural review illustration: SteelFrame Design & Build Garden Room, illustrative 4m x 3m size from its range. Composite-finished anthracite front, 40 mm insulated panel side, single half-glass PVC pedestrian door and one separate large window, understated compact low roof. Entire building shown front three-quarter angle, realistic scale and construction, simple Irish garden, landscape 3:2, whole silhouette fits inside central 80% of height, no logos or text. Do not add architectural upgrades. Natural light.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://steelframe.ie/product/steelframe-garden-room2/",
@@ -52655,10 +52655,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-18"
       },
-      "prompt_status": "UNAVAILABLE",
+      "prompt": "Photorealistic review illustration of the specific Loghouse 4m wide x 6m deep 1-room glamping pod based on supplier 2026 catalogue page 59. Genuinely barrel-arched profile, continuous dark shingle roof flows down both curved side walls, pale natural horizontal timber front end wall with centrally placed double glazed entry doors, small rectangular opening near base of front side. Show 4m arched front and part of long 6m side at a three-quarter angle. Simple paved patio in an Irish garden, subdued daylight, entire outline safely inside centered 16:9 crop of 3:2 landscape. No signage, no exterior extras attached, no people. No flat roof, no charcoal box.",
       "prompt_basis": {
-        "status": "TEXT_PROMPT_NOT_RETAINED",
-        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied by ChatGPT in generation-prompts.json (modern-garden-rooms-handoff, sha256 90452223886f62af7b98fcb7650f192099880e602e95e7eaef18925d4b1997b5), matched to this image by original PNG filename; the original's SHA-256 was verified against this record. Text prompt only, no image inputs. Relayed by Colin MacAulay (founder), 18 Dec 2026."
       },
       "reference_inputs": [],
       "specification_source": "https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=59",

@@ -769,9 +769,8 @@ const FOUNDER_STUDIO_SPROUT_CARDS = [
 }));
 /* PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS (Colin MacAulay, 18 Dec 2026): 14 OpenAI ImageGen illustrations for the
    Modern Garden Rooms cards across all five budget choices, generated in ChatGPT from TEXT PROMPTS ONLY (no image
-   inputs; confirmed by ChatGPT and relayed by the founder). The prompt texts were not retained, so the record carries
-   prompt_status UNAVAILABLE with a prompt_basis statement instead of a prompt; that is allowed for THESE 14 FILES ONLY.
-   Each card is pinned by the WebP's SHA-256, path, Atlas id or product key, the original PNG's SHA-256 (whose own C2PA
+   inputs). Each record carries its generation prompt from generation-prompts.json (matched by original filename) in
+   the standard recorded-prompt form for original concepts. Each card is pinned by the WebP's SHA-256, path, Atlas id or product key, the original PNG's SHA-256 (whose own C2PA
    credential records trainedAlgorithmicMedia), product-card on your-plot.html, exact caption, empty reference_inputs
    and supplier permission NOT_GRANTED. Not a way to declare future images.
    Record: governance/PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS.md. */
@@ -892,7 +891,7 @@ const FOUNDER_ALLBANDS_CARDS = [
 ].map(card => ({
   ...card, ...(card.product_key ? { product_id: null } : {}), decision: FOUNDER_ALLBANDS_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION];
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION];
 const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
@@ -900,9 +899,8 @@ const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MO
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (card.decision !== FOUNDER_ALLBANDS_DECISION
-    || ((r.original || {}).sha256 === card.original_sha256 && r.prompt_status === 'UNAVAILABLE' && !('prompt' in r)))
-  && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION, FOUNDER_ALLBANDS_DECISION].includes(card.decision)
+  && (card.decision !== FOUNDER_ALLBANDS_DECISION || (r.original || {}).sha256 === card.original_sha256)
+  && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
@@ -1407,18 +1405,6 @@ console.log('-'.repeat(74));
       continue;
     }
     if (origin) { problems.push(`${r.asset}: unknown origin basis ${origin.basis}`); continue; }
-    /* PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS: text-prompt-only originals whose prompt text was not retained.
-       Accepted ONLY when the record matches its pin exactly (file, original, product, surface, caption, empty
-       reference_inputs, permission) and states why there is no prompt. */
-    if (r.decision_ref === FOUNDER_ALLBANDS_DECISION) {
-      if (!founderCardException(r)) problems.push(`${r.asset}: claims ${r.decision_ref} but does not match its pin`);
-      if (!String((r.prompt_basis || {}).statement || '').trim()) problems.push(`${r.asset}: no prompt_basis statement`);
-      if (!/trainedAlgorithmicMedia/.test(String((r.original || {}).content_credentials || ''))) problems.push(`${r.asset}: original's AI credential not recorded`);
-      if ('reference_disclosure' in r || 'resemblance_review' in r) problems.push(`${r.asset}: mixes the attested form`);
-      const hr = r.human_review || {};
-      if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
-      continue;
-    }
     const attestedForm = 'prompt_status' in r || 'reference_disclosure' in r || 'resemblance_review' in r;
     if (pinned || attestedForm) {
       /* The one-image exception: all of it, or none of it. */
