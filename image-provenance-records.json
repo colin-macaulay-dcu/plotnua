@@ -46258,1928 +46258,6 @@
     },
     {
       "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/portrait-600.webp",
-      "bytes": 42732,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a3bae1d788d45a0bd7d6e0b93ca98e27ffe72fef72c0278ef820236104575167",
-      "source_sha256": "72ee5c7b57d0ae15150e9bf1e46be7d7aff18a854a25af4406af12f7c7f4ce31",
-      "subject": "portrait",
-      "work_slug": null
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-600.webp",
-      "bytes": 23314,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        480
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "57a5fd51bea336f2e1aa22c342f15bffe3ef224037f8eef857283bd339671fdd",
-      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-1200.webp",
-      "bytes": 79316,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        960
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "3da6ed53f82971d40779e3f8c3ce86f55ed41d6155de86492b24978b3abdb3b5",
-      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-2000.webp",
-      "bytes": 207310,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1601
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a7e132ee8a01dc41a0bdfb425044de8e8ae9af7be736f129c7713f9e8b7c039d",
-      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-2-600.webp",
-      "bytes": 12558,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ef49e4b9fd595f9a025ae6a9d676516bd7523014488cd3a984f7061a15010ed5",
-      "source_sha256": "69b871383d3b1b14573cdcb3add139cb63abd745f39c339a35a51eea964acf01",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-2-2000.webp",
-      "bytes": 100546,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "733a657ee83beba80d288012cb7565ee801758ec8c2b3a7c6a65fcd4c962638f",
-      "source_sha256": "69b871383d3b1b14573cdcb3add139cb63abd745f39c339a35a51eea964acf01",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-3-600.webp",
-      "bytes": 16052,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "11b5ba21fb8a4444cc9e0d7179915252530319c957f89c02047fe1561de93ea8",
-      "source_sha256": "4d793b8670b6e3e0ebd88429d4f6b0cace77946d04d6c1c54167a2d351c399a3",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/into-the-east-3-2000.webp",
-      "bytes": 109062,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "bc50c994f966eac9ded0bb962feb7bd2daff441306629f19ab74f0e387227cc7",
-      "source_sha256": "4d793b8670b6e3e0ebd88429d4f6b0cace77946d04d6c1c54167a2d351c399a3",
-      "subject": "artwork",
-      "work_slug": "into-the-east"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-600.webp",
-      "bytes": 16526,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        479
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2378d5eceeb963089ef1cc6e118ac160a61b46992ee1ab53041766c4e8c51f36",
-      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-1200.webp",
-      "bytes": 64726,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        957
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5318967a58343e31c8d571ac273ab36b67a440b2b9dfbaf0193413c4095555b3",
-      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-2000.webp",
-      "bytes": 181002,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1595
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5a5bb9cb253883514b390c114a8b0bb616401c6b5c8e554a393340fcf84187ef",
-      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-2-600.webp",
-      "bytes": 12994,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "03a2af0ae8a55b6f430172a231010e453b74c3927048fe2026e73c544b418eb3",
-      "source_sha256": "3f2883b1d9ab29bb71d66db23ae24cd8dc8311d9f366bdb27d222d7e46b5aea3",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-2-2000.webp",
-      "bytes": 133898,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c781f95ece47cfe2836f0441d8264c78a989a62adc3db70190d5435e1bf0dcf6",
-      "source_sha256": "3f2883b1d9ab29bb71d66db23ae24cd8dc8311d9f366bdb27d222d7e46b5aea3",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-3-600.webp",
-      "bytes": 12826,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "05900e1acf3881d5dfa921c41c420d1b707f86224dd7ca2351e847cf6a174839",
-      "source_sha256": "8543e3e32d237f8cdfa2e5305baf7e9f39622d1e74160fab07bc61d1a85f9aeb",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-3-2000.webp",
-      "bytes": 89142,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5767811ce6fd498de1c229f537c411d7b5e8fbeb64537eff739b86087c0bc2e6",
-      "source_sha256": "8543e3e32d237f8cdfa2e5305baf7e9f39622d1e74160fab07bc61d1a85f9aeb",
-      "subject": "artwork",
-      "work_slug": "reflections-dublin-bay"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-600.webp",
-      "bytes": 34298,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9b59d4e916abe19144a63297d00bdace64c6bd1a5c24de36de2f68a2a700c395",
-      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
-      "subject": "artwork",
-      "work_slug": "sunset-portmarnock-beach"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-1200.webp",
-      "bytes": 178630,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "b185216bcdeb6042d6aeca2e266201b6522717a42ac699b41047530fd7a06018",
-      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
-      "subject": "artwork",
-      "work_slug": "sunset-portmarnock-beach"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-2000.webp",
-      "bytes": 499538,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "49a90625ec09d28c367f09f2ef3a44ea167c7494ea80b111e3a287a416086c58",
-      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
-      "subject": "artwork",
-      "work_slug": "sunset-portmarnock-beach"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-2-600.webp",
-      "bytes": 45780,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2a453dea75676e6b58575e3171a3ff2d8aaac44d8c95891cf22802b7c224b682",
-      "source_sha256": "492fd8bf302dfbf932dde2fc821fbfb3677f69d3cc2dc7b3da4580dd84331d2c",
-      "subject": "artwork",
-      "work_slug": "sunset-portmarnock-beach"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-2-2000.webp",
-      "bytes": 669460,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c1c7167b684b72fd33bb69c4af283736c2741182cd0a5f9696563b52d2829aa0",
-      "source_sha256": "492fd8bf302dfbf932dde2fc821fbfb3677f69d3cc2dc7b3da4580dd84331d2c",
-      "subject": "artwork",
-      "work_slug": "sunset-portmarnock-beach"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-600.webp",
-      "bytes": 20062,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        595,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c82d58b59a2998bca822c09ab7c89e3425b84609d81e46916a31bad0a93f3670",
-      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
-      "subject": "artwork",
-      "work_slug": "red-sky-in-the-morning"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-1200.webp",
-      "bytes": 91482,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1190,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "33c0db2b21c6442589eb5d2b5ddaab7b21949d34b2c74a95b20e886722e3807e",
-      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
-      "subject": "artwork",
-      "work_slug": "red-sky-in-the-morning"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-2000.webp",
-      "bytes": 261252,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1984,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "6d4ef8f1ef64bf2379d8d214eb85f14556713f3bc23c7063a322da0921ad5148",
-      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
-      "subject": "artwork",
-      "work_slug": "red-sky-in-the-morning"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-2-600.webp",
-      "bytes": 38870,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "014f726abfa466a5bd61b37ae3f4b0ee917397bf52f2b3f74f991a678872b347",
-      "source_sha256": "c21c28f6bcb88e873999ccfcc5040f975bed6b6527d2d57cfa53a1dad231c666",
-      "subject": "artwork",
-      "work_slug": "red-sky-in-the-morning"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-2-2000.webp",
-      "bytes": 549774,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "255ee2723d42bf0bbf0f2d0012272aa1526642944ed1e181fca39a5b367bb0e7",
-      "source_sha256": "c21c28f6bcb88e873999ccfcc5040f975bed6b6527d2d57cfa53a1dad231c666",
-      "subject": "artwork",
-      "work_slug": "red-sky-in-the-morning"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-600.webp",
-      "bytes": 22868,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        598
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "13e7f12e70de7e6211dfaa2f6db5406d3823d05db063ea99f6370a7be9cb0578",
-      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
-      "subject": "artwork",
-      "work_slug": "moonrise"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-1200.webp",
-      "bytes": 95230,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1200,
-        1196
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e6e8b520958734721a4acfdf53d2159410cb6f54af7aa34e4d17550de57e5ec6",
-      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
-      "subject": "artwork",
-      "work_slug": "moonrise"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-2000.webp",
-      "bytes": 232740,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        1993
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f2b39fbcfffdfb07c3f949858e77040f6e58be0b1cd0dd7ec914e94c636cf9c3",
-      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
-      "subject": "artwork",
-      "work_slug": "moonrise"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/moonrise-2-600.webp",
-      "bytes": 34424,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        600,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "468a2e05fdd4bd2d575bf5278c503bd54577187fc88c7b8d4a47711a04378bd6",
-      "source_sha256": "acec3779e5e35a0cb84bef7b36ca4c31b583b18a80ae620a146f689728ab56e1",
-      "subject": "artwork",
-      "work_slug": "moonrise"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/moonrise-2-2000.webp",
-      "bytes": 380464,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        2000,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "1c38e35cd4b005f64d6e122403b28a3cb61476f591d6beb709e12e41364e6039",
-      "source_sha256": "acec3779e5e35a0cb84bef7b36ca4c31b583b18a80ae620a146f689728ab56e1",
-      "subject": "artwork",
-      "work_slug": "moonrise"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-600.webp",
-      "bytes": 58112,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        498,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "01517b8f0ba7b65e03bd7130643ac230cc196e8a03ea4e330709b43203beabe2",
-      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-1200.webp",
-      "bytes": 354596,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        995,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "422671df585d40ccd42960cb4d823f0a1129d4de12248dd929863ca6b7f17f34",
-      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-2000.webp",
-      "bytes": 973492,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1659,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d6565b259f027ce614fc601c48d2c8f52ae01d5404fa307a15e23e6507778234",
-      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-2-600.webp",
-      "bytes": 25586,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f44c147410d29e67f8702835e8be1494a3a5e8495d494cd097f010b82f58551a",
-      "source_sha256": "6140d605c286e7bd61e280d74eed84e223a6fa1f05cbcd8abaf3384ba6617ec8",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-2-2000.webp",
-      "bytes": 474402,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "9944b9eaa242456412aa37ad5eacd81dc6da5834ed9978c4d91680859f44de50",
-      "source_sha256": "6140d605c286e7bd61e280d74eed84e223a6fa1f05cbcd8abaf3384ba6617ec8",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-3-600.webp",
-      "bytes": 20410,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "d12236754ff832e1ae4d5b3fb2af417744655623214dd495126442b54f2a6f4a",
-      "source_sha256": "ed9395c1b5c66913bb6a20a728db9c04ddcce26cbde38cb789fb155468c47808",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-3-2000.webp",
-      "bytes": 336606,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e716f793c06286ffc52836982dbbf4f9480194b2e2ccb9ac96e97e3b57b4d72e",
-      "source_sha256": "ed9395c1b5c66913bb6a20a728db9c04ddcce26cbde38cb789fb155468c47808",
-      "subject": "artwork",
-      "work_slug": "golden-watermelon"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-600.webp",
-      "bytes": 104212,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        500,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "5e22355c959ecf3bf01298593281fdc8aec0c7e43f543f17da33f42b7e6062c5",
-      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-1200.webp",
-      "bytes": 482846,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        999,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c19d0a9aca984901cc2728d5a5f39ef414f6c529d57a4601e53160cac0e6a6da",
-      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-2000.webp",
-      "bytes": 1255384,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1665,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "03619a64911c3b689c42dfe99d36308808e54a2aaa5e8c3d8ddf939326947d8f",
-      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-2-600.webp",
-      "bytes": 26034,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "4a4db2de9657d2364fefac9e5afefc9831aa911d6fb71b5fbcaaaf15c8d68272",
-      "source_sha256": "a9fefceb82b934c5395ef9f8f16b962d8965edbd778215468f7b5e8019c3c658",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-2-2000.webp",
-      "bytes": 516780,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "a0e96b5adccdf5b6328ec363f63091f46aaf04e16976f994645602a6a730dbb2",
-      "source_sha256": "a9fefceb82b934c5395ef9f8f16b962d8965edbd778215468f7b5e8019c3c658",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-3-600.webp",
-      "bytes": 21300,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f155f11956c232352c1f425ff0a66b3b081a20b4e33a4a6e572f5364ec31d853",
-      "source_sha256": "390d98677a9e84def39a66bf2a96d2aa9356a67eaa2a4d9d0aea7034db8e9c63",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-3-2000.webp",
-      "bytes": 357940,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "923472ee058bec58f55a56f4d95500e85821c0ede9532d9f7e3ddf741e346ae7",
-      "source_sha256": "390d98677a9e84def39a66bf2a96d2aa9356a67eaa2a4d9d0aea7034db8e9c63",
-      "subject": "artwork",
-      "work_slug": "pet-portrait"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-600.webp",
-      "bytes": 75490,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        476,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "3ebe3d441c8dca5a0becb9180959ec4c30b733267c4e1245252fbbc7730584ea",
-      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-1200.webp",
-      "bytes": 267850,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        951,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "88951d3b51c2afa893d222401f44455dfff5e7fb944f925755ec54a208326c93",
-      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-2000.webp",
-      "bytes": 537968,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1586,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "c50e59cfbd0881e565baf7828df126fa1d8f4cd65ab45050f827ff11e912bcc9",
-      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-2-600.webp",
-      "bytes": 15236,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f54ac155f4629647525800bd21f430db0a9e8a514874c4505cc7cd5e43fd99bc",
-      "source_sha256": "34845f8c522e535b42981a32d921dd952a81b6e20d739d3ebf1020b36b04e0e3",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-2-2000.webp",
-      "bytes": 264166,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "413b0161e0bcae553e2b22b2502466ff5cd9cdd5026fb887006e5f154b3ad11f",
-      "source_sha256": "34845f8c522e535b42981a32d921dd952a81b6e20d739d3ebf1020b36b04e0e3",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-3-600.webp",
-      "bytes": 18658,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "03785e5c312de2a03e731b09b40184c071e7587e91eeb0b315f5e97dddbee563",
-      "source_sha256": "0a199dfaf5c41a0dcc9ed1620249f88442515ba2b90622593f562222105bc59d",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-3-2000.webp",
-      "bytes": 234534,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e7f4f989bc7920b4f8c3855cf4e5c079fb610a4a9f8a1b7e1bff866fb9b4f209",
-      "source_sha256": "0a199dfaf5c41a0dcc9ed1620249f88442515ba2b90622593f562222105bc59d",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-4-600.webp",
-      "bytes": 16484,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ed8d8fd8ccfcdbe9065190f4a42849fe8829b4c0f396649981d95989b7406034",
-      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-4-2000.webp",
-      "bytes": 225194,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "deda8a9cee5931325016e7dc709a6565db58a68401acdfb3533f282c939b1e0e",
-      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
-      "subject": "artwork",
-      "work_slug": "robin-series-5"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-600.webp",
-      "bytes": 41176,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        474,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "f40243855bde5895c0c767c88f83f95e059ef31937ee7ea93bcc9c1fd1bf7fff",
-      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-1200.webp",
-      "bytes": 197150,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        947,
-        1200
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "b6fe189c8355ec1dfc011afdcecb125e8864b3c0928bbcf947cbac2c649cf210",
-      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-2000.webp",
-      "bytes": 478204,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1579,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ea1734164d6804b6ff7138da3eb6aafa8aa7aaa83eab8fc0dec22b3960c8a44d",
-      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-2-600.webp",
-      "bytes": 8588,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "e00f5dc694bc52d682e7f712055a2829c668db9c6c78a0ac4d73aa108b08cdc3",
-      "source_sha256": "702b408018a2c07233ecd79362aea76dc7da2ae94e5bdc89204223e75a47d936",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-2-2000.webp",
-      "bytes": 164090,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "0ff97ff28eb81359bd74770d8dc9231e16f0ed3ace51893ea9950ff16a6e85c5",
-      "source_sha256": "702b408018a2c07233ecd79362aea76dc7da2ae94e5bdc89204223e75a47d936",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-3-600.webp",
-      "bytes": 10792,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "2e444c2fd9a09488b615e3285166a7a43e4a6b48895631a4eb6c5bb329b07cc9",
-      "source_sha256": "1b9544b38ad2a73df0b860b1fb337eea8f5529226af37a704ca0fca2270b0d32",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-3-2000.webp",
-      "bytes": 132562,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "082ce5d34038c95b09eb2457f062a871e1e1ecbc15a69e68cd63f59e7e004533",
-      "source_sha256": "1b9544b38ad2a73df0b860b1fb337eea8f5529226af37a704ca0fca2270b0d32",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-4-600.webp",
-      "bytes": 16484,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        450,
-        600
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "ed8d8fd8ccfcdbe9065190f4a42849fe8829b4c0f396649981d95989b7406034",
-      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
-      "artist_slug": "michelle-keogh",
-      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-4-2000.webp",
-      "bytes": 225194,
-      "class": "ARTIST_SUPPLIED_ARTWORK",
-      "colour": "converted to sRGB from the embedded profile (Display P3)",
-      "licence_version": "PA-GPIL-2026-11-R2",
-      "permission_ref": "PA-PERM-adip4ha81lz",
-      "permitted_surfaces": [
-        "plotart-artist-gallery",
-        "plotart-virtual-gallery"
-      ],
-      "photo_credit": null,
-      "photographer": "self",
-      "pixels": [
-        1500,
-        2000
-      ],
-      "processing": [
-        "camera rotation (EXIF orientation) applied",
-        "colour converted to sRGB where a profile was embedded",
-        "all metadata removed (EXIF, GPS, XMP, ICC)",
-        "never cropped or upscaled",
-        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
-      ],
-      "sha256": "deda8a9cee5931325016e7dc709a6565db58a68401acdfb3533f282c939b1e0e",
-      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
-      "subject": "artwork",
-      "work_slug": "robin-series-11"
-    },
-    {
-      "ai_involvement": "none",
       "artist_slug": "jane-belton",
       "asset": "plotart/artists/jane-belton/img/no-kaiser-no-crown-1-600.webp",
       "bytes": 78196,
@@ -52184,6 +50262,1928 @@
       "source_sha256": "6182157cfc3922d497fff055a6904d27887db827a6f56a2b0d933b828b1f0303",
       "subject": "artwork",
       "work_slug": "moonlit-drift"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/portrait-600.webp",
+      "bytes": 42732,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a3bae1d788d45a0bd7d6e0b93ca98e27ffe72fef72c0278ef820236104575167",
+      "source_sha256": "72ee5c7b57d0ae15150e9bf1e46be7d7aff18a854a25af4406af12f7c7f4ce31",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-600.webp",
+      "bytes": 23314,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        480
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "57a5fd51bea336f2e1aa22c342f15bffe3ef224037f8eef857283bd339671fdd",
+      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-1200.webp",
+      "bytes": 79316,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        960
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3da6ed53f82971d40779e3f8c3ce86f55ed41d6155de86492b24978b3abdb3b5",
+      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-1-2000.webp",
+      "bytes": 207310,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1601
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a7e132ee8a01dc41a0bdfb425044de8e8ae9af7be736f129c7713f9e8b7c039d",
+      "source_sha256": "84b283ccacae29784956fff4e80dd1388066edbdb0682a281f476beff7ac42a5",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-2-600.webp",
+      "bytes": 12558,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ef49e4b9fd595f9a025ae6a9d676516bd7523014488cd3a984f7061a15010ed5",
+      "source_sha256": "69b871383d3b1b14573cdcb3add139cb63abd745f39c339a35a51eea964acf01",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-2-2000.webp",
+      "bytes": 100546,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "733a657ee83beba80d288012cb7565ee801758ec8c2b3a7c6a65fcd4c962638f",
+      "source_sha256": "69b871383d3b1b14573cdcb3add139cb63abd745f39c339a35a51eea964acf01",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-3-600.webp",
+      "bytes": 16052,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "11b5ba21fb8a4444cc9e0d7179915252530319c957f89c02047fe1561de93ea8",
+      "source_sha256": "4d793b8670b6e3e0ebd88429d4f6b0cace77946d04d6c1c54167a2d351c399a3",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/into-the-east-3-2000.webp",
+      "bytes": 109062,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bc50c994f966eac9ded0bb962feb7bd2daff441306629f19ab74f0e387227cc7",
+      "source_sha256": "4d793b8670b6e3e0ebd88429d4f6b0cace77946d04d6c1c54167a2d351c399a3",
+      "subject": "artwork",
+      "work_slug": "into-the-east"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-600.webp",
+      "bytes": 16526,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        479
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2378d5eceeb963089ef1cc6e118ac160a61b46992ee1ab53041766c4e8c51f36",
+      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-1200.webp",
+      "bytes": 64726,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        957
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5318967a58343e31c8d571ac273ab36b67a440b2b9dfbaf0193413c4095555b3",
+      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-1-2000.webp",
+      "bytes": 181002,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1595
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5a5bb9cb253883514b390c114a8b0bb616401c6b5c8e554a393340fcf84187ef",
+      "source_sha256": "f42983b21107a25aced94b1bfcd9da67a6ba58e7f166d793457cd72fedd19b7d",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-2-600.webp",
+      "bytes": 12994,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "03a2af0ae8a55b6f430172a231010e453b74c3927048fe2026e73c544b418eb3",
+      "source_sha256": "3f2883b1d9ab29bb71d66db23ae24cd8dc8311d9f366bdb27d222d7e46b5aea3",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-2-2000.webp",
+      "bytes": 133898,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c781f95ece47cfe2836f0441d8264c78a989a62adc3db70190d5435e1bf0dcf6",
+      "source_sha256": "3f2883b1d9ab29bb71d66db23ae24cd8dc8311d9f366bdb27d222d7e46b5aea3",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-3-600.webp",
+      "bytes": 12826,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "05900e1acf3881d5dfa921c41c420d1b707f86224dd7ca2351e847cf6a174839",
+      "source_sha256": "8543e3e32d237f8cdfa2e5305baf7e9f39622d1e74160fab07bc61d1a85f9aeb",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/reflections-dublin-bay-3-2000.webp",
+      "bytes": 89142,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5767811ce6fd498de1c229f537c411d7b5e8fbeb64537eff739b86087c0bc2e6",
+      "source_sha256": "8543e3e32d237f8cdfa2e5305baf7e9f39622d1e74160fab07bc61d1a85f9aeb",
+      "subject": "artwork",
+      "work_slug": "reflections-dublin-bay"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-600.webp",
+      "bytes": 34298,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9b59d4e916abe19144a63297d00bdace64c6bd1a5c24de36de2f68a2a700c395",
+      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
+      "subject": "artwork",
+      "work_slug": "sunset-portmarnock-beach"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-1200.webp",
+      "bytes": 178630,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b185216bcdeb6042d6aeca2e266201b6522717a42ac699b41047530fd7a06018",
+      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
+      "subject": "artwork",
+      "work_slug": "sunset-portmarnock-beach"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-1-2000.webp",
+      "bytes": 499538,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "49a90625ec09d28c367f09f2ef3a44ea167c7494ea80b111e3a287a416086c58",
+      "source_sha256": "ab448a0e6252b3e1b8cd2114d6e96896ece0f320a0c406583de3bf749822709f",
+      "subject": "artwork",
+      "work_slug": "sunset-portmarnock-beach"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-2-600.webp",
+      "bytes": 45780,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2a453dea75676e6b58575e3171a3ff2d8aaac44d8c95891cf22802b7c224b682",
+      "source_sha256": "492fd8bf302dfbf932dde2fc821fbfb3677f69d3cc2dc7b3da4580dd84331d2c",
+      "subject": "artwork",
+      "work_slug": "sunset-portmarnock-beach"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/sunset-portmarnock-beach-2-2000.webp",
+      "bytes": 669460,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c1c7167b684b72fd33bb69c4af283736c2741182cd0a5f9696563b52d2829aa0",
+      "source_sha256": "492fd8bf302dfbf932dde2fc821fbfb3677f69d3cc2dc7b3da4580dd84331d2c",
+      "subject": "artwork",
+      "work_slug": "sunset-portmarnock-beach"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-600.webp",
+      "bytes": 20062,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        595,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c82d58b59a2998bca822c09ab7c89e3425b84609d81e46916a31bad0a93f3670",
+      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
+      "subject": "artwork",
+      "work_slug": "red-sky-in-the-morning"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-1200.webp",
+      "bytes": 91482,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1190,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "33c0db2b21c6442589eb5d2b5ddaab7b21949d34b2c74a95b20e886722e3807e",
+      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
+      "subject": "artwork",
+      "work_slug": "red-sky-in-the-morning"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-1-2000.webp",
+      "bytes": 261252,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1984,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6d4ef8f1ef64bf2379d8d214eb85f14556713f3bc23c7063a322da0921ad5148",
+      "source_sha256": "5f0040dfd5eb940045281e989f83478dd3f418cae2babd9e7ea17935fbdfba56",
+      "subject": "artwork",
+      "work_slug": "red-sky-in-the-morning"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-2-600.webp",
+      "bytes": 38870,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "014f726abfa466a5bd61b37ae3f4b0ee917397bf52f2b3f74f991a678872b347",
+      "source_sha256": "c21c28f6bcb88e873999ccfcc5040f975bed6b6527d2d57cfa53a1dad231c666",
+      "subject": "artwork",
+      "work_slug": "red-sky-in-the-morning"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/red-sky-in-the-morning-2-2000.webp",
+      "bytes": 549774,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "255ee2723d42bf0bbf0f2d0012272aa1526642944ed1e181fca39a5b367bb0e7",
+      "source_sha256": "c21c28f6bcb88e873999ccfcc5040f975bed6b6527d2d57cfa53a1dad231c666",
+      "subject": "artwork",
+      "work_slug": "red-sky-in-the-morning"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-600.webp",
+      "bytes": 22868,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        598
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13e7f12e70de7e6211dfaa2f6db5406d3823d05db063ea99f6370a7be9cb0578",
+      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
+      "subject": "artwork",
+      "work_slug": "moonrise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-1200.webp",
+      "bytes": 95230,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1196
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e6e8b520958734721a4acfdf53d2159410cb6f54af7aa34e4d17550de57e5ec6",
+      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
+      "subject": "artwork",
+      "work_slug": "moonrise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/moonrise-1-2000.webp",
+      "bytes": 232740,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1993
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f2b39fbcfffdfb07c3f949858e77040f6e58be0b1cd0dd7ec914e94c636cf9c3",
+      "source_sha256": "f2c625d6be6ac60d8559de880d9a7077fec66422307562ae7711c05d69917126",
+      "subject": "artwork",
+      "work_slug": "moonrise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/moonrise-2-600.webp",
+      "bytes": 34424,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "468a2e05fdd4bd2d575bf5278c503bd54577187fc88c7b8d4a47711a04378bd6",
+      "source_sha256": "acec3779e5e35a0cb84bef7b36ca4c31b583b18a80ae620a146f689728ab56e1",
+      "subject": "artwork",
+      "work_slug": "moonrise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/moonrise-2-2000.webp",
+      "bytes": 380464,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1c38e35cd4b005f64d6e122403b28a3cb61476f591d6beb709e12e41364e6039",
+      "source_sha256": "acec3779e5e35a0cb84bef7b36ca4c31b583b18a80ae620a146f689728ab56e1",
+      "subject": "artwork",
+      "work_slug": "moonrise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-600.webp",
+      "bytes": 58112,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        498,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "01517b8f0ba7b65e03bd7130643ac230cc196e8a03ea4e330709b43203beabe2",
+      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-1200.webp",
+      "bytes": 354596,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        995,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "422671df585d40ccd42960cb4d823f0a1129d4de12248dd929863ca6b7f17f34",
+      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-1-2000.webp",
+      "bytes": 973492,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1659,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d6565b259f027ce614fc601c48d2c8f52ae01d5404fa307a15e23e6507778234",
+      "source_sha256": "ccaf93250848060569f6c6688f504c679b76876d3d3d289c4130454773e39ae7",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-2-600.webp",
+      "bytes": 25586,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f44c147410d29e67f8702835e8be1494a3a5e8495d494cd097f010b82f58551a",
+      "source_sha256": "6140d605c286e7bd61e280d74eed84e223a6fa1f05cbcd8abaf3384ba6617ec8",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-2-2000.webp",
+      "bytes": 474402,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9944b9eaa242456412aa37ad5eacd81dc6da5834ed9978c4d91680859f44de50",
+      "source_sha256": "6140d605c286e7bd61e280d74eed84e223a6fa1f05cbcd8abaf3384ba6617ec8",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-3-600.webp",
+      "bytes": 20410,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d12236754ff832e1ae4d5b3fb2af417744655623214dd495126442b54f2a6f4a",
+      "source_sha256": "ed9395c1b5c66913bb6a20a728db9c04ddcce26cbde38cb789fb155468c47808",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/golden-watermelon-3-2000.webp",
+      "bytes": 336606,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e716f793c06286ffc52836982dbbf4f9480194b2e2ccb9ac96e97e3b57b4d72e",
+      "source_sha256": "ed9395c1b5c66913bb6a20a728db9c04ddcce26cbde38cb789fb155468c47808",
+      "subject": "artwork",
+      "work_slug": "golden-watermelon"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-600.webp",
+      "bytes": 104212,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        500,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5e22355c959ecf3bf01298593281fdc8aec0c7e43f543f17da33f42b7e6062c5",
+      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-1200.webp",
+      "bytes": 482846,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        999,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c19d0a9aca984901cc2728d5a5f39ef414f6c529d57a4601e53160cac0e6a6da",
+      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-1-2000.webp",
+      "bytes": 1255384,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1665,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "03619a64911c3b689c42dfe99d36308808e54a2aaa5e8c3d8ddf939326947d8f",
+      "source_sha256": "47e888eef9ffd9c79a758d5508f26ea913f08646aa45222b0ed23a4a778ecff7",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-2-600.webp",
+      "bytes": 26034,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4a4db2de9657d2364fefac9e5afefc9831aa911d6fb71b5fbcaaaf15c8d68272",
+      "source_sha256": "a9fefceb82b934c5395ef9f8f16b962d8965edbd778215468f7b5e8019c3c658",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-2-2000.webp",
+      "bytes": 516780,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0e96b5adccdf5b6328ec363f63091f46aaf04e16976f994645602a6a730dbb2",
+      "source_sha256": "a9fefceb82b934c5395ef9f8f16b962d8965edbd778215468f7b5e8019c3c658",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-3-600.webp",
+      "bytes": 21300,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f155f11956c232352c1f425ff0a66b3b081a20b4e33a4a6e572f5364ec31d853",
+      "source_sha256": "390d98677a9e84def39a66bf2a96d2aa9356a67eaa2a4d9d0aea7034db8e9c63",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/pet-portrait-3-2000.webp",
+      "bytes": 357940,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "923472ee058bec58f55a56f4d95500e85821c0ede9532d9f7e3ddf741e346ae7",
+      "source_sha256": "390d98677a9e84def39a66bf2a96d2aa9356a67eaa2a4d9d0aea7034db8e9c63",
+      "subject": "artwork",
+      "work_slug": "pet-portrait"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-600.webp",
+      "bytes": 75490,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        476,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3ebe3d441c8dca5a0becb9180959ec4c30b733267c4e1245252fbbc7730584ea",
+      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-1200.webp",
+      "bytes": 267850,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        951,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "88951d3b51c2afa893d222401f44455dfff5e7fb944f925755ec54a208326c93",
+      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-1-2000.webp",
+      "bytes": 537968,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1586,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c50e59cfbd0881e565baf7828df126fa1d8f4cd65ab45050f827ff11e912bcc9",
+      "source_sha256": "0d997bd2ae21eef4cf727406f835123fcd662ad80e3c775acbaa6ee14f85c414",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-2-600.webp",
+      "bytes": 15236,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f54ac155f4629647525800bd21f430db0a9e8a514874c4505cc7cd5e43fd99bc",
+      "source_sha256": "34845f8c522e535b42981a32d921dd952a81b6e20d739d3ebf1020b36b04e0e3",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-2-2000.webp",
+      "bytes": 264166,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "413b0161e0bcae553e2b22b2502466ff5cd9cdd5026fb887006e5f154b3ad11f",
+      "source_sha256": "34845f8c522e535b42981a32d921dd952a81b6e20d739d3ebf1020b36b04e0e3",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-3-600.webp",
+      "bytes": 18658,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "03785e5c312de2a03e731b09b40184c071e7587e91eeb0b315f5e97dddbee563",
+      "source_sha256": "0a199dfaf5c41a0dcc9ed1620249f88442515ba2b90622593f562222105bc59d",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-3-2000.webp",
+      "bytes": 234534,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e7f4f989bc7920b4f8c3855cf4e5c079fb610a4a9f8a1b7e1bff866fb9b4f209",
+      "source_sha256": "0a199dfaf5c41a0dcc9ed1620249f88442515ba2b90622593f562222105bc59d",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-4-600.webp",
+      "bytes": 16484,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ed8d8fd8ccfcdbe9065190f4a42849fe8829b4c0f396649981d95989b7406034",
+      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-5-4-2000.webp",
+      "bytes": 225194,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "deda8a9cee5931325016e7dc709a6565db58a68401acdfb3533f282c939b1e0e",
+      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+      "subject": "artwork",
+      "work_slug": "robin-series-5"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-600.webp",
+      "bytes": 41176,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        474,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f40243855bde5895c0c767c88f83f95e059ef31937ee7ea93bcc9c1fd1bf7fff",
+      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-1200.webp",
+      "bytes": 197150,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        947,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b6fe189c8355ec1dfc011afdcecb125e8864b3c0928bbcf947cbac2c649cf210",
+      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-1-2000.webp",
+      "bytes": 478204,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1579,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ea1734164d6804b6ff7138da3eb6aafa8aa7aaa83eab8fc0dec22b3960c8a44d",
+      "source_sha256": "f4fcf2541956e66172599368ff924b9dc1951794387371da45615894bf025a8b",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-2-600.webp",
+      "bytes": 8588,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e00f5dc694bc52d682e7f712055a2829c668db9c6c78a0ac4d73aa108b08cdc3",
+      "source_sha256": "702b408018a2c07233ecd79362aea76dc7da2ae94e5bdc89204223e75a47d936",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-2-2000.webp",
+      "bytes": 164090,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0ff97ff28eb81359bd74770d8dc9231e16f0ed3ace51893ea9950ff16a6e85c5",
+      "source_sha256": "702b408018a2c07233ecd79362aea76dc7da2ae94e5bdc89204223e75a47d936",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-3-600.webp",
+      "bytes": 10792,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2e444c2fd9a09488b615e3285166a7a43e4a6b48895631a4eb6c5bb329b07cc9",
+      "source_sha256": "1b9544b38ad2a73df0b860b1fb337eea8f5529226af37a704ca0fca2270b0d32",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-3-2000.webp",
+      "bytes": 132562,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "082ce5d34038c95b09eb2457f062a871e1e1ecbc15a69e68cd63f59e7e004533",
+      "source_sha256": "1b9544b38ad2a73df0b860b1fb337eea8f5529226af37a704ca0fca2270b0d32",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-4-600.webp",
+      "bytes": 16484,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ed8d8fd8ccfcdbe9065190f4a42849fe8829b4c0f396649981d95989b7406034",
+      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "michelle-keogh",
+      "asset": "plotart/artists/michelle-keogh/img/robin-series-11-4-2000.webp",
+      "bytes": 225194,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-adip4ha81lz",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "deda8a9cee5931325016e7dc709a6565db58a68401acdfb3533f282c939b1e0e",
+      "source_sha256": "7c1281eed99b65657d2e0e6946f92bf4d6efa902b1c06215e463926f7b47457d",
+      "subject": "artwork",
+      "work_slug": "robin-series-11"
     }
   ],
   "legacy_undeclared": [
