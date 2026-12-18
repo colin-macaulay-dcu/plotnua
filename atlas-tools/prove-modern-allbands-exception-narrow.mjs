@@ -38,7 +38,7 @@ try {
   mut('caption changed in a record', ({ recs: [r] }) => { r.visible_caption = 'Photograph.'; });
   mut('attested form mixed in', ({ recs: [r] }) => { r.reference_disclosure = { status: 'UNCERTAIN', statement: 'x', evidence: 'x' }; });
   mut('a fifteenth AI image claims the decision', ({ reg }) => {
-    const o = reg.records.find(x => x.asset === 'assets/img/6edf28bcf8c68a85.webp');
+    const o = reg.records.find(x => x.class === 'AI_ILLUSTRATION' && x.decision_ref && x.decision_ref !== DEC && Array.isArray(x.reference_inputs) && x.prompt);
     o.decision_ref = DEC; });
 } finally { writeFileSync(R, regOrig); writeFileSync(H, pageOrig); }
 console.log(fails ? `MODERN ALL-BANDS EXCEPTION · ${fails} FAILED`
