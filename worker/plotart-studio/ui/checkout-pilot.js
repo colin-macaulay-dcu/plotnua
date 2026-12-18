@@ -328,7 +328,7 @@
         ['Returns', `${d.return_method || '—'} · ${d.return_address || '—'} · ${d.return_cost_cents != null ? eur(d.return_cost_cents) : '—'} (${d.return_cost_basis || '—'}) · arranged by ${PARTY_LABEL(d.return_arranged_by)}`]];
       const hist = (o.history || []).map(h => `<li>${esc(h.at)} · ${esc(h.type === 'review' ? 'PlotArt ' + h.what : 'artist ' + h.what)} v${esc(h.version)}${h.note ? ' · ' + esc(h.note) : ''}</li>`).join('');
       return `<article class="st-card" data-offer="${esc(o.artwork_id)}" data-version="${esc(o.version)}" data-sha="${esc(o.sha256)}"><h3>${esc(o.title)} <small class="st-muted">by ${esc(o.artist)} · offer version ${esc(o.version)}</small></h3>
-        <p><strong>${st === 'approved' ? 'Approved' : st === 'returned' ? 'Returned to the artist' : 'Waiting for your review'}</strong>${o.review.previous ? ` <small class="st-muted">(earlier version ${esc(o.review.previous.version)} was ${esc(o.review.previous.decision)}; this version has not been reviewed)</small>` : ''}</p>
+        <p><strong>${st === 'approved' ? (o.review.by === 'system:delivery-validation' ? 'Automatically validated' : 'Approved') : st === 'returned' ? 'Returned to the artist' : 'Waiting for your review'}</strong>${o.review.previous ? ` <small class="st-muted">(earlier version ${esc(o.review.previous.version)} was ${esc(o.review.previous.decision)}; this version has not been reviewed)</small>` : ''}</p>
         ${o.problems.length ? `<p class="st-warn">${o.problems.map(esc).join('<br>')}</p>` : ''}
         <dl class="st-dl">${facts.map(([t, v]) => `<dt>${esc(t)}</dt><dd>${esc(v ?? '—')}</dd>`).join('')}</dl>
         ${st !== 'approved' && !o.problems.length ? step('offer-approve', 'Approve this delivery offer…', `<p>${tick(esc(oj.statement))}</p><p><label>Note (optional) <input name="note" maxlength="600"></label></p>`, 'Approve') : ''}
@@ -337,7 +337,7 @@
     const open = oj.offers.filter(o => !o.review.approved), done = oj.offers.filter(o => o.review.approved);
     const compact = o => `<details class="st-step" data-offer="${esc(o.artwork_id)}" data-version="${esc(o.version)}" data-sha="${esc(o.sha256)}"><summary>${esc(o.title)} · ${esc(o.artist)} · included delivery ${eur(o.delivery_cents)} · v${esc(o.version)}</summary>${card(o)}</details>`;
     return `<section class="st-card" id="offer-reviews"><h2>Included delivery to review <small class="st-muted">${oj.waiting} waiting</small></h2>
-      <p class="st-muted">The allowance is excluded from commission, while the buyer sees one total with insured delivery included. An artwork can be bought online only after you approve its exact current offer. Any change by the artist comes back here.</p>
+      <p class="st-muted">The allowance is excluded from commission, while the buyer sees one total with insured delivery included. Valid artist-confirmed offers are checked automatically. Review only exceptions or offers you have returned. Checkout still requires matching published prices and a ready artist payment account.</p>
       ${open.length ? open.map(card).join('') : '<p>Nothing waiting for review.</p>'}
       ${done.length ? `<details><summary>Approved offers (${done.length})</summary>${done.map(compact).join('')}</details>` : ''}</section>`;
   }
@@ -407,7 +407,7 @@
       </section>
       <section class="st-card st-os-art" aria-labelledby="os-art-h"><div class="st-ck-top"><h2 id="os-art-h">Your artworks</h2><span class="st-ck-count">${o.purchasable} of ${o.available} online</span></div>
       <p class="st-os-state">${o.available ? `${n(o.purchasable, 'artwork', 'artworks')} of ${o.available} available can be bought online` : 'No available artworks yet'}</p>
-      <p class="st-muted st-os-note" style="margin-top:4px">${r.ready ? 'An artwork can be bought online only with an insured delivery-included price that PlotArt has approved. For the others, buyers enquire.' : 'Artworks can be bought online once your account set-up is complete and an insured delivery-included price is approved by PlotArt.'}</p>
+      <p class="st-muted st-os-note" style="margin-top:4px">${r.ready ? 'An artwork can be bought online only with a validated insured delivery-included price. For the others, buyers enquire.' : 'Artworks can be bought online once your account set-up is complete and an insured delivery-included price is validated.'}</p>
       <ul class="st-os-dv">
         <li><span>Delivery included, approved</span><b>${d.fixed_approved}</b></li>
         ${d.fixed_waiting ? `<li><span>Delivery included, waiting for PlotArt</span><b>${d.fixed_waiting}</b></li>` : ''}
