@@ -10084,8 +10084,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-line .pn-sl-line-t{ flex:1 1 0; min-width:0; }
   .pn-sl-line.is-price .pn-sl-line-t{ flex:0 1 auto; }
   .pn-sl-aicard img{ object-fit:cover; }
-  /* Concept Modular Cabin 17 m²: the source frames a long blank side wall; zoom towards the entrance and glazing. */
-  .pn-sl-aicard.is-entrance-crop img{ transform:scale(1.16); transform-origin:82% 52%; }
+  /* Concept Modular Cabin 17 m²: on the narrow 16:9 phone crop, give the entrance and glazing more of the frame
+     (desktop keeps the full source framing, which already shows them). */
   .pn-sl-aicap{ margin:0; padding:8px 18px 0; font:400 12px/1.45 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-line-n{ flex-basis:100%; font:400 12.5px/1.45 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-line.is-price .pn-sl-line-t{ font:600 17px/1.3 var(--pj-sans,'Hanken Grotesk',sans-serif); }
@@ -10129,7 +10129,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   @media (max-width:600px){
     .pn-sl-grid{ grid-template-columns:1fr; gap:12px; }
     .pn-sl-card figure.pn-sl-media{ aspect-ratio:16/9; }
-    .pn-sl-aicard.is-entrance-crop img{ transform:scale(1.3); transform-origin:84% 50%; }
+    .pn-sl-aicard.is-entrance-crop img{ transform:scale(1.12); transform-origin:92% 55%; }
     .pn-sl-body{ padding:12px 14px 12px; gap:6px; }
     .pn-sl-name{ font-size:21px; margin:0 0 4px; }
     .pn-sl-line{ font-size:14px; }
