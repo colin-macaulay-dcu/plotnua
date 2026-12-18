@@ -40745,6 +40745,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       img.loading = idx < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { fig.remove(); cap.remove(); li.classList.add('is-text'); });
       fig.appendChild(img);
+      /* Every illustrative image is labelled on the image itself, not only in its caption. */
+      const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration';
+      fig.appendChild(chip);
       const cap = document.createElement('p'); cap.className = 'pn-sl-aicap';
       cap.textContent = aiImage.caption;
       li.append(fig, cap); li.setAttribute('data-image', 'ai-illustration');
@@ -41008,7 +41011,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         const card = pnSlCard(entry, i, cardImages);
         card.classList.add('pn-sl-m1020'); card.setAttribute('data-atlas', 'record');
         const fig = card.querySelector('figure.pn-sl-aicard');
-        if (fig) { const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration'; fig.appendChild(chip); }
+        if (fig && !fig.querySelector('.pn-sl-ai-chip')) { const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration'; fig.appendChild(chip); }
         grid.appendChild(card); verified++;
       } else grid.appendChild(pnM1020Card(c, i));
     });
