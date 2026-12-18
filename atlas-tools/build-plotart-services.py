@@ -348,33 +348,25 @@ def group(g):
             + "\n".join(sections) + '</div></section>')
 
 
-# The two feature cards (Services redesign, 18 Dec 2026): each provider photograph is a credited listing image. Its current
-# permission covers the provider's own listing only; this wider use needs the provider's written authorisation, recorded in
-# Atlas and image-rights-records.json, before release (founder, 18 Dec 2026).
+# The two feature cards (founder approval 18 Dec 2026): text-only pending written wider-use grants.
+# Existing supplier photographs remain in their individual listings; do not extend their grant by implication.
 FEATURES = [
     ("transport", "Art Transport &amp; Delivery",
      ("Local collection and delivery", "Nationwide transport", "Northern Ireland and cross-border",
       "International shipping", "Shared artwork transport", "Specialist packing and crating"),
-     "Explore transport and delivery", ("ias-transport", 1128, 1128, 752), "Photo: Irish Art Services",
-     "A green Irish Art Services fine-art transport van"),
+     "Explore transport and delivery"),
     ("hanging", "Art Hanging &amp; Installation",
      ("Professional artwork hanging", "Residential and commercial installation", "Specialist artwork installation"),
-     "Explore hanging and installation", ("hang-it-hung-wall", 1600, 1600, 900), "Photo: Hang-It",
-     "A row of framed photographs hung level along a living-room wall"),
+     "Explore hanging and installation"),
 ]
 
 
 def feature(f):
-    key, heading, items, cta, (stem, big, w, h), credit, alt = f
-    b = "assets/services/" + stem
-    return ('<a class="pa-sv3-card" href="#sv-%s" data-pa-track="services_choose_%s">'
-            '<span class="pa-sv3-photo"><picture><source type="image/webp" srcset="%s-800.webp 800w, %s-%d.webp %dw" sizes="(max-width:820px) 100vw, 50vw">'
-            '<img src="%s-%d.jpg" width="%d" height="%d" alt="%s" data-kind="Photograph" decoding="async"></picture>'
-            '<span class="pa-sv3-credit">%s</span></span>'
+    key, heading, items, cta = f
+    return ('<a class="pa-sv3-card pa-sv3-card--text" href="#sv-%s" data-pa-track="services_choose_%s">'
             '<span class="pa-sv3-text"><h2>%s</h2><span class="pa-sv3-list">%s</span>'
             '<span class="pa-sv3-cta">%s <span aria-hidden="true">→</span></span></span></a>'
-            % (key, key, b, b, big, big, b, big, w, h, alt, credit, heading,
-               "".join('<span>%s</span>' % i for i in items), cta))
+            % (key, key, heading, "".join('<span>%s</span>' % i for i in items), cta))
 
 
 SERVICE_LINKS = "".join(feature(f) for f in FEATURES)

@@ -432,11 +432,16 @@ home = open(os.path.join(PA, "index.html"), encoding="utf-8").read() if os.path.
 # entrance artwork of a gallery in preparation); no founder painting, illustration, campaign or interior is shown.
 _open_w = GX.opening_work(SITE, "contemporary")
 # Homepage feature cards (founder briefs 18 Dec 2026): their images are exactly the approved ones builder HOME_FEATURES names
-# (the hire catalogue work, shown uncropped, and Hang-It's credited listing photograph), and are counted apart from the
+# (the hire catalogue work, shown uncropped; the Services feature is text-only pending permission), and are counted apart from the
 # gallery artwork below; L21 checks the cards' place, links and words.
 _hf_block = re.search(r'<ul class="pa-hf-list[^"]*"[^>]*>.*?</ul>', home, re.S)
 _hf_imgs = re.findall(r"<img\b[^>]*>", _hf_block.group(0)) if _hf_block else []
-_hf_want = [re.search(r"<img\b[^>]*>", f[6]).group(0) for f in GX.HOME_FEATURES if SEO.switches().get(f[0]) is True]
+_hf_want = [m.group(0) for f in GX.HOME_FEATURES if f[0] == "art_for_hire_page" and SEO.switches().get(f[0]) is True for m in re.finditer(r"<img\b[^>]*>", f[6])]
+# Until the provider grants are extended, the category cards must contain no photographs.
+if SERVICES_ON:
+    _sv_doc = open(os.path.join(PA, SERVICES_PAGE), encoding="utf-8").read()
+    _sv_features = re.search(r'<nav class="pa-sv3-cards"[^>]*>.*?</nav>', _sv_doc, re.S)
+    need(bool(_sv_features) and not re.search(r"<(?:img|picture|source)\b", _sv_features.group(0), re.I), "L6 Services feature cards must be text-only pending wider image permission")
 need(_hf_imgs == _hf_want, "L6 the homepage feature cards must show only their approved images (founder briefs 18 Dec 2026)")
 _home_wo_hf = home.replace(_hf_block.group(0), "") if _hf_block else home
 _home_imgs = [i for i in re.findall(r"<img\b[^>]*>", _home_wo_hf) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
