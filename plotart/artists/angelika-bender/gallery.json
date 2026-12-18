@@ -68,10 +68,30 @@
    "dhash": "c3e0c9c549489811",
    "source_sha256": "7d11612f7902ded9036df300f9f16833a6ab03d91ad57b160845fd0770392d2b",
    "stem": "midnights-4"
+  },
+  {
+   "dhash": "0054c8e8e8ea1604",
+   "source_sha256": "bb3366be84f23dfa22acb9b2dcbc483c89f2e34e9239f16cd9ac4e293e6d1a22",
+   "stem": "moonlit-drift-1"
+  },
+  {
+   "dhash": "e6f8d88bc7d9eaf1",
+   "source_sha256": "4e6d838e561f5dc3abc4af60825f5ecc68d5656671effb12fb4a4291930a7b5b",
+   "stem": "moonlit-drift-2"
+  },
+  {
+   "dhash": "ccae901cb1bae870",
+   "source_sha256": "75dea858a302ddb1782a2d4763bb832f7533a482b56f257b15522923ba77a056",
+   "stem": "moonlit-drift-3"
+  },
+  {
+   "dhash": "0c9a78793c38b1b2",
+   "source_sha256": "6182157cfc3922d497fff055a6904d27887db827a6f56a2b0d933b828b1f0303",
+   "stem": "moonlit-drift-4"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-17T17:51:08.645Z",
+  "approved_at": "2026-12-18T10:57:25.393Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-14T18:48:51.835Z",
   "licence_accepted_at": "2026-12-14T18:38:33.019Z",
@@ -79,7 +99,7 @@
   "permission_ref": "PA-PERM-av9nhqsreuk",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -474,6 +494,146 @@
    "title": "Midnights",
    "w_cm": 100,
    "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "original artwork (2 x 75 x 100), sold as a two-piece series (Diptych), framed size approx. 81 x 155 x 4 cm; please contact me directly for framing options",
+   "h_cm": 100,
+   "id": "wg9jh7i28k8",
+   "images": [
+    {
+     "alt": "moonlit drift installation for scale",
+     "aspect": 1.6,
+     "derivatives": [
+      {
+       "file": "moonlit-drift-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        375
+       ]
+      },
+      {
+       "file": "moonlit-drift-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        750
+       ]
+      },
+      {
+       "file": "moonlit-drift-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1250
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3072,
+      1920
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "moonlit drift #1",
+     "aspect": 0.76128,
+     "derivatives": [
+      {
+       "file": "moonlit-drift-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        457,
+        600
+       ]
+      },
+      {
+       "file": "moonlit-drift-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1523,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1958,
+      2572
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "moonlit drift #2",
+     "aspect": 0.76516,
+     "derivatives": [
+      {
+       "file": "moonlit-drift-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        459,
+        600
+       ]
+      },
+      {
+       "file": "moonlit-drift-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1530,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      1994,
+      2606
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "moonlit drift detail shot",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "moonlit-drift-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "moonlit-drift-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4284,
+      5712
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Reclaimed netting, sand",
+   "medium": "Mixed Media",
+   "price_eur": 1855,
+   "price_on_request": false,
+   "slug": "moonlit-drift",
+   "title": "Moonlit Drift",
+   "w_cm": 150,
+   "year": 2026
   }
  ]
 }
