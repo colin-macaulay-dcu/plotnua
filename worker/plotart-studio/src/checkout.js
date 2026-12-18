@@ -276,6 +276,29 @@ async function move(env, order, to, actor, action, sets = {}, detail = null) {
 export const getOrder = (env, id) => one(env, 'SELECT * FROM checkout_orders WHERE id = ?', id);
 
 /* ---------------------------------------------------------------- artist pilot membership */
+// Keep the cached requirement names and a coarse provider status together. Older rows are arrays;
+// older UI versions safely fall back to their generic incomplete message if rolled back.
+export function stripeRequirementSnapshot(account) {
+  const r = account.requirements || {};
+  const names = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+  const pending = new Set(names(r.pending_verification));
+  const due = [...new Set([...names(r.currently_due), ...names(r.past_due)])];
+  const actionable = due.filter(x => !pending.has(x));
+  const hasErrors = Array.isArray(r.errors) && r.errors.length > 0;
+  let status = 'not_ready';
+  if (typeof r.disabled_reason === 'string' && (r.disabled_reason.startsWith('rejected.') || ['listed', 'platform_paused'].includes(r.disabled_reason))) status = 'not_ready';
+  else if (actionable.length || hasErrors) status = 'action_required';
+  else if (pending.size || ['requirements.pending_verification', 'under_review'].includes(r.disabled_reason)) status = 'under_review';
+  else if (!account.details_submitted && !r.disabled_reason) status = 'setup_incomplete';
+  return { due: (hasErrors ? due : actionable).slice(0, 40), status };
+}
+export function stripeDisplayStatus(mem) {
+  if (!mem.account) return 'not connected';
+  if (mem.ready && mem.account.payouts_enabled) return 'onboarded';
+  const labels = { action_required: 'action required', under_review: 'under review by Stripe', setup_incomplete: 'setup incomplete', not_ready: 'not ready — check Stripe' };
+  return labels[mem.account.verification_status] || 'status not confirmed — refresh Stripe';
+}
+
 export async function membership(env, artistId) {
   const ev = await one(env, "SELECT * FROM payment_pilot_events WHERE artist_id = ? AND kind IN ('opted_in', 'left') ORDER BY at DESC, rowid DESC LIMIT 1", artistId);
   const pc = await one(env, "SELECT * FROM payment_pilot_events WHERE artist_id = ? AND kind IN ('processing_consent', 'processing_consent_withdrawn') ORDER BY at DESC, rowid DESC LIMIT 1", artistId);
@@ -284,10 +307,13 @@ export async function membership(env, artistId) {
   // an account created in the other Stripe mode is never ready (a TEST account can never take a live payment, and vice versa)
   const sm = S.stripeMode(env), modeOk = !!acct && sm.ok && acct.livemode === (sm.live ? 1 : 0);
   const ready = !!acct && modeOk && acct.charges_enabled === 1 && acct.details_submitted === 1;
+  const saved = J(acct?.requirements_due);
+  const due = Array.isArray(saved) ? saved : Array.isArray(saved?.due) ? saved.due : [];
+  const verificationStatus = !modeOk ? 'not_ready' : Array.isArray(saved) ? null : saved?.status || null;
   return { opted_in: opted, addendum: opted ? ev.doc_id : null, opted_in_at: opted ? ev.at : null,
     processing_consent: opted && !!pc && pc.kind === 'processing_consent', processing_consent_at: pc && pc.kind === 'processing_consent' ? pc.at : null, account: acct ? { id: acct.account_id, country: acct.country,
     charges_enabled: !!acct.charges_enabled, payouts_enabled: !!acct.payouts_enabled, details_submitted: !!acct.details_submitted,
-    requirements_due: J(acct.requirements_due) || [], checked_at: acct.checked_at } : null, ready: opted && ready };
+    requirements_due: due, verification_status: verificationStatus, checked_at: acct.checked_at } : null, ready: opted && ready };
 }
 
 export async function artistView(env, artist) {
@@ -379,7 +405,7 @@ export async function onboarding(env, artist, origin, body = {}) {
   return { url: link.url, account: acct.account_id };
 }
 export async function applyAccount(env, a) {
-  const due = [...new Set([...((a.requirements && a.requirements.currently_due) || []), ...((a.requirements && a.requirements.past_due) || [])])].slice(0, 40);
+  const due = stripeRequirementSnapshot(a);
   await run(env, `UPDATE payment_accounts SET charges_enabled = ?, payouts_enabled = ?, details_submitted = ?, requirements_due = ?, checked_at = ?, updated_at = ? WHERE account_id = ?`,
     a.charges_enabled ? 1 : 0, a.payouts_enabled ? 1 : 0, a.details_submitted ? 1 : 0, JSON.stringify(due), now(), now(), a.id);
 }

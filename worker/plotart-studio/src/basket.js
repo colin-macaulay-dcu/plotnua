@@ -846,7 +846,7 @@ export async function artistReadiness(env, a) {
   const pay = await C.currentTerms(env, 'artist_payment_addendum');
   const offerRows = await all(env, 'SELECT * FROM artwork_delivery_offers WHERE artist_id = ? AND withdrawn_at IS NULL', a.id), offers = offerRows.length;
   let offers_approved = 0; for (const o of offerRows) if ((await offerReview(env, o)).approved) offers_approved++;
-  const stripe = !mem.account ? 'not connected' : mem.ready && mem.account.payouts_enabled ? 'onboarded' : 'onboarding incomplete';
+  const stripe = C.stripeDisplayStatus(mem);
   const steps = [
     { key: 'join', label: 'Join online sales (payment addendum)', founder: 'payment pilot', done: !!(mem.opted_in && pay && mem.addendum === pay.doc_id) },
     { key: 'seller', label: 'Add your seller information', founder: 'seller information', done: !!(prof && !C.sellerProblems(env, prof).length) },
