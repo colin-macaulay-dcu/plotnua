@@ -43203,55 +43203,6 @@
       "work_slug": "subversion-7"
     },
     {
-      "asset": "assets/img/517a9dfd577375f8.png",
-      "sha256": "517a9dfd577375f8b78d2031e360fadec8ed95316e28f2a18be8ab530f336e09",
-      "bytes": 1958973,
-      "pixels": [
-        1504,
-        1046
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Your Plot garden-room shortlist card image for Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), under founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD",
-      "decision_ref": "PN-FDR-2026-12-16-CABIN17-AI-CARD",
-      "atlas_product_id": "recQ5bWFXPQlaTVkN",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest, read with c2pa-python on 16 Dec 2026: issuer OpenAI OpCo, LLC (common name OpenAI Media Service), signed 2026-12-16T11:11:21Z, claim generator OpenAI Media Service API; actions c2pa.created by ChatGPT gpt-image with digital source type trainedAlgorithmicMedia, c2pa.converted, c2pa.watermarked.unbound; no ingredients recorded; validation Valid.",
-        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026), within founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD"
-      },
-      "generated": {
-        "tool": "ChatGPT (gpt-image), OpenAI, per the file's own signed C2PA credential",
-        "date": "2026-12-16"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "FOUNDER_STATED",
-        "statement": "The founder states the image was generated with the supplier's own image of this model as a visual reference: Atlas asset recIlZdLa4xYl01Y6 (Concept Modular, Cabin 17m2 hero, from the maker's Cabin 17 showcase page). The C2PA credential records no ingredients, so the file itself does not prove or disprove this. Visual comparison on 16 Dec 2026: the supplier's image is itself a render (grey and white pod on a lawn, portrait framing); this image differs in colourway (charcoal with oak slats), glazing layout, setting and camera angle."
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Concept Modular has not granted permission to use or adapt its imagery. Atlas outreach IPO-006 is unanswered (four outbound messages, 9 Sep to 15 Oct 2026). Published on the founder's own decision; this record grants nothing."
-      },
-      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      },
-      "human_review": {
-        "reviewer": "Colin (founder)",
-        "date": "2026-12-16",
-        "attests": "Founder supplied the finished file and approved its publication on this one card under PN-FDR-2026-12-16-CABIN17-AI-CARD."
-      },
-      "introduced": {
-        "date": "2026-12-16",
-        "subject": "Founder exception: AI illustration on the Concept Modular Cabin 17m2 card"
-      }
-    },
-    {
       "ai_involvement": "none",
       "artist_slug": "remy-szutran",
       "asset": "plotart/artists/remy-szutran/img/the-pink-that-knows-no-silence-1-600.webp",
@@ -43932,45 +43883,6 @@
       "source_sha256": "9fbf38988d6399dc6803c6b72cd22124a3f985ae9e38f182e3f490fd8f8af3f6",
       "subject": "artwork",
       "work_slug": "landfill-luckydip"
-    },
-    {
-      "asset": "assets/img/118100ec58737f81.png",
-      "sha256": "118100ec58737f81897ddacb583c11b5bbf987519ccce6d075f039d0a26c3c89",
-      "bytes": 3009560,
-      "pixels": [
-        1448,
-        1086
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shomera-14 shortlist card",
-      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-      "atlas_product_id": "recompzydsCVirAt1",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
-      },
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-16"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "FOUNDER_STATED",
-        "statement": "Supplier image used directly as generation reference: https://www.shomera.ie/Contemporary-M14.jpg"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
-      },
-      "visible_caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      }
     },
     {
       "asset": "assets/img/eed818ce0980202a.png",
@@ -44981,122 +44893,6 @@
         "date": "2026-12-17"
       },
       "prompt": "Original photoreal editorial garden-room concept from written specifications: wide timber pavilion with a pitched roof. Soft daylight, new composition, Irish residential garden.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/7e4b54e8b5782884.webp",
-      "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
-      "bytes": 447562,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: empty black steel-frame garden pod with a glazed front",
-      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photoreal editorial garden-room concept from written specifications: empty black steel-frame garden pod with a glazed front. Soft daylight, new composition, Irish residential garden.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/7322b40379a9217a.webp",
-      "sha256": "7322b40379a9217aed40942ad6634946dba695ac1cf13fec1b813f954e3cafee",
-      "bytes": 165692,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day",
-      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-5 if supported.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/c54ff25e413b6ae7.webp",
-      "sha256": "c54ff25e413b6ae72c4d5b1aeebf79db5724d9fdb7f19881cd8034461ae4877d",
-      "bytes": 147916,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light",
-      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-      "atlas_product_id": "recMklMPlZN6DAmwc",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-4 if supported.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/d56fece02d2a5a1f.webp",
-      "sha256": "d56fece02d2a5a1f91e92e510bb3ef3d1cd82d38285225eae5711ca510f4f4d4",
-      "bytes": 166940,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day",
-      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-      "atlas_product_id": "rec0lmoob3jo4FfNg",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as concept-signature if supported.",
       "reference_inputs": [],
       "supplier_permission": {
         "status": "NOT_GRANTED",
@@ -47427,35 +47223,6 @@
       "work_slug": "party-rings"
     },
     {
-      "asset": "assets/img/c42f5b222da8e843.webp",
-      "sha256": "c42f5b222da8e843ba11bdd5e92c1b9a7d7964b918fd5f48a1130d936f667674",
-      "bytes": 152674,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 3 metres wide by 3 metres deep, compact rectangular home office, grey 40mm insulated steel composite panels, glazed entry, understated roof",
-      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-      "atlas_product_id": "recyZV6ZptbMTyXvC",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3 metres wide by 3 metres deep, compact rectangular home office, grey 40mm insulated steel composite panels, glazed entry, understated roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
       "asset": "assets/img/88ffb05e3d2a484c.webp",
       "sha256": "88ffb05e3d2a484c346d6bd049d2710cd13a909eb78dd122758f9830ce86558d",
       "bytes": 191950,
@@ -47503,35 +47270,6 @@
         "date": "2026-12-17"
       },
       "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3 by 3 metre compact garden office, anthracite grey castellated composite cladding, dark framed glass door and window, shallow flat EPDM roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/739aa0c290bc4137.webp",
-      "sha256": "739aa0c290bc4137ed97db3e5698997b477c5ac90d7dc7c8d1809ccb7e1c90aa",
-      "bytes": 177728,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 5 by 5 metre premium square garden studio, anthracite grey castellated composite cladding, large glazed entrance and modern flat EPDM roof",
-      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-      "atlas_product_id": "rechrLK9CR0ukDXrY",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 5 by 5 metre premium square garden studio, anthracite grey castellated composite cladding, large glazed entrance and modern flat EPDM roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
       "reference_inputs": [],
       "supplier_permission": {
         "status": "NOT_GRANTED",
@@ -47862,35 +47600,6 @@
       ]
     },
     {
-      "asset": "assets/img/6c07d2338c2c5668.webp",
-      "sha256": "6c07d2338c2c56683c64f199f4e3cef20a1030fd545e1f6446702f8adee65fb8",
-      "bytes": 200088,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 6m wide by 3m deep grey steel composite insulated garden office and shed combination, rectangular modern form with separate storage access and glazed office entrance, understated roof",
-      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-      "atlas_product_id": "recMoOtahhXPEK7xM",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 6m wide by 3m deep grey steel composite insulated garden office and shed combination, rectangular modern form with separate storage access and glazed office entrance, understated roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
       "asset": "assets/img/8825a222eaba85cf.webp",
       "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
       "bytes": 204818,
@@ -47909,35 +47618,6 @@
         "date": "2026-12-17"
       },
       "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 6m wide by 3m deep woodgrain-effect steel composite insulated garden office and shed combination, simple rectangular form with separate storage access and glazed office entrance, understated roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/045ca6ce5ffeef80.webp",
-      "sha256": "045ca6ce5ffeef80dd452dff0d71cb4d2cb4b65c4a7260d2796b10c9fefb41e2",
-      "bytes": 203282,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 4m deep by 9.2m long contemporary steel-clad insulated multiroom garden building, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
-      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-      "atlas_product_id": "recUpbnPlPJO7N2wa",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 4m deep by 9.2m long contemporary steel-clad insulated multiroom garden building, modern rectangular volume, neutral charcoal exterior, modern glazed entrance. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
       "reference_inputs": [],
       "supplier_permission": {
         "status": "NOT_GRANTED",
@@ -47976,280 +47656,6 @@
       "permitted_surfaces": [
         "product-card"
       ]
-    },
-    {
-      "asset": "assets/img/7a30f666bc424662.webp",
-      "sha256": "7a30f666bc4246629213eeec4daa249cac314250b5e0c914f2b67fd4254b02cf",
-      "bytes": 154762,
-      "pixels": [
-        1067,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept: 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
-      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-      "atlas_product_id": "recXi7u4Hv7tTcB80",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-17"
-      },
-      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
-      "reference_inputs": [],
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ]
-    },
-    {
-      "asset": "assets/img/25ed049c5822815b.webp",
-      "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c",
-      "bytes": 140134,
-      "pixels": [
-        1200,
-        675
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept, Modern €10,000–€20,000: Shed Factory Ireland 16x10 Ultimate OMG (not an Atlas record)",
-      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-18"
-      },
-      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4.88 m wide by 3.05 m deep rectangular modern garden room, anthracite uPVC cladding, low single-slope pent roof. EXACTLY one central glazed PVC double door and one separate double-glazed rectangular window on EACH side of the door. Low stone path to lawn, no decking, no other openings visible. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
-      "reference_inputs": [],
-      "original": {
-        "filename": "shed-factory.png",
-        "sha256": "72391ab39b9227252bf7bfe084593afc560bbfbd818f29b0bd276ac1fd500589",
-        "pixels": [
-          1672,
-          941
-        ],
-        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
-      },
-      "derivative": {
-        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
-        "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "product_key": "shed-factory-ultimate-omg-16x10",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-18",
-        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained. The Shed Factory illustration is approved as shown, with horizontal cladding."
-      }
-    },
-    {
-      "asset": "assets/img/75351309b993a9bb.webp",
-      "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3",
-      "bytes": 158800,
-      "pixels": [
-        1200,
-        675
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept, Modern €10,000–€20,000: SteelFrame Garden Room (not an Atlas record)",
-      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-18"
-      },
-      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4 m wide by 3 m deep contemporary rectangular steel-frame garden office with charcoal composite finished front, subdued grey metal side, low plain roof. EXACTLY one half-glass single PVC door with a solid lower panel on the left and one large rectangular window to the right, no other openings. Simple gravel step and shrubs. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
-      "reference_inputs": [],
-      "original": {
-        "filename": "steelframe.png",
-        "sha256": "c4a010225ce3dc3f0a123374d5bbca5a4fbd604b372541faacd2f105bc2f2028",
-        "pixels": [
-          1672,
-          941
-        ],
-        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
-      },
-      "derivative": {
-        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
-        "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "product_key": "steelframe-garden-room",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-18",
-        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
-      }
-    },
-    {
-      "asset": "assets/img/9f0efb134742832e.webp",
-      "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84",
-      "bytes": 197468,
-      "pixels": [
-        1200,
-        675
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept, Modern €10,000–€20,000: Loghouse 4x6 m glamping pod (Plot Twist) (not an Atlas record)",
-      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-18"
-      },
-      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A 4 m wide by 6 m deep barrel-shaped garden retreat, dark charcoal shingles wrapping the curved roof and sides down low, warm natural horizontal timber end wall. EXACTLY one central pair of glazed double doors set into the otherwise solid timber front, no other front glazing. Room sits on discreet low block pads among ferns and wild grasses. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
-      "reference_inputs": [],
-      "original": {
-        "filename": "loghouse.png",
-        "sha256": "a621b17ae9dffcb884b534e67a1a6d52f7caa7a2b4859444c800d39d1a4e4e5d",
-        "pixels": [
-          1672,
-          941
-        ],
-        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
-      },
-      "derivative": {
-        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
-        "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "product_key": "loghouse-glamping-pod-4x6",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-18",
-        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
-      }
-    },
-    {
-      "asset": "assets/img/3af1e311f4391db4.webp",
-      "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6",
-      "bytes": 196294,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept, Modern Not sure: Sprout Pod Garden Room 3.0 x 2.0 m, standard anthracite metal panel (door and window arrangement illustrative)",
-      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
-      "atlas_product_id": "recJSRoTiZ7nXLGOq",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-18"
-      },
-      "prompt": "Photorealistic architectural concept image of a very compact modern garden room in a natural Irish back garden. Footprint exactly 3.0 m wide by 2.0 m deep, about 2.5 m tall: a genuinely small single-room pod, clearly smaller than a garden shed-office. Flat roof with a slim fascia. Roof, side walls, back and front are all anthracite grey (RAL 7016) insulated metal panels with fine vertical micro-ribs and crisp panel joints; no timber, no other cladding. On the 3.0 m front: one glazed anthracite-framed door and one narrow window (arrangement illustrative). Sits on a small paved pad on a lawn. Setting: an ordinary Irish suburban garden with a timber boundary fence, mature hedging, a few shrubs, soft overcast daylight with gentle shadows, damp-green grass. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, natural colour, no people. Composition for web cards: 3:2 landscape, building centred and filling about half the frame width, with generous garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
-      "prompt_basis": {
-        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
-        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
-      },
-      "reference_inputs": [],
-      "specification_source": "Atlas recJSRoTiZ7nXLGOq designLanguage: roof and panel walls anthracite as standard; standard (metal) panel front (Sprout Pod planner, quote.sproutpod.ie)",
-      "original": {
-        "filename": "sprout-pod.png",
-        "sha256": "40fc860fe36caac0f49cfd4b0e191681d3e5f848f0aa56108ee02888725b0dd0",
-        "pixels": [
-          1536,
-          1024
-        ],
-        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
-      },
-      "derivative": {
-        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
-        "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-18",
-        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6) as a labelled AI concept illustration for the Sprout Pod card in the Modern Not sure shortlist, with the AI illustration label and caption retained."
-      }
-    },
-    {
-      "asset": "assets/img/99033b3a0d445c17.webp",
-      "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b",
-      "bytes": 210540,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Shortlist concept, Modern EUR30,000+ and Not sure: Modular House, The Studio 25 m2, 5 x 5 m, composite cladding, uPVC glazing (glazing layout, roof form and finishes illustrative)",
-      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
-      "atlas_product_id": "recbwAaAUFUWj5OvT",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-18"
-      },
-      "prompt": "Photorealistic architectural concept image of a contemporary garden studio in a natural Irish back garden. Footprint exactly 5.0 m by 5.0 m (25 m² internal use), single storey, about 2.8 m tall, steel-framed. Exterior in composite cladding (colour and board direction illustrative, e.g. charcoal-grey horizontal composite boards), uPVC double-glazed windows and doors in anthracite frames. Front elevation with French doors and floor-to-ceiling side panels (glazing layout illustrative); flat roof with slim fascia (roof form illustrative). Through the glazing, show a believable usable studio: warm interior lighting, light oak-effect laminate floor, a desk with a chair and lamp, a bookshelf, a small sofa, plain white walls. Sits on a paved apron on a lawn. Setting: an ordinary Irish suburban garden with timber boundary fencing, mature trees and hedging, soft overcast daylight, natural colour. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, no people. Composition for web cards: 3:2 landscape, building centred and filling about 60% of the frame width, with garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
-      "prompt_basis": {
-        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
-        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
-      },
-      "reference_inputs": [],
-      "specification_source": "Atlas recbwAaAUFUWj5OvT: 25 m2; 5.0 m x 5.0 m or 6.0 m x 4.15 m; EN1090 steel frame; composite external cladding; double-glazed uPVC windows and doors (modularhouse.ie/garden-rooms)",
-      "original": {
-        "filename": "modular-house-studio.png",
-        "sha256": "8c3e8869c7df9bbe3d67e16c54be12d20a00d8b63d50164ce74474014032fc65",
-        "pixels": [
-          1536,
-          1024
-        ],
-        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
-      },
-      "derivative": {
-        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
-        "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-18",
-        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b) as a labelled AI concept illustration for the Modular House, The Studio 25 m2 card in the Modern EUR30,000+ and Not sure shortlists, with the AI illustration label and caption retained."
-      }
     },
     {
       "ai_involvement": "none",
@@ -52528,6 +51934,762 @@
       "source_sha256": "6182157cfc3922d497fff055a6904d27887db827a6f56a2b0d933b828b1f0303",
       "subject": "artwork",
       "work_slug": "moonlit-drift"
+    },
+    {
+      "asset": "assets/img/cf347e9ea80ed8ed.webp",
+      "sha256": "cf347e9ea80ed8ede0a879eb6595f0637751543d421d6caad4b4deb597c05ed7",
+      "bytes": 189414,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €20k–€30k: Sprout Pod Garden Room 5.0 × 3.0 m, standard anthracite panel (doors, windows and interior illustrative)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "product_key": "sprout-pod-5x3-anthracite",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://sproutpod.ie/products; Claude PR #270 planner configuration for 5 × 3",
+      "original": {
+        "filename": "sprout-pod-5x3.png",
+        "sha256": "e63cc99d737a08f43c1e4c15f5dbe8ce45fea93f94c990d02c148671fd52a00a",
+        "bytes": 2782134,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:43.227722+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "cf347e9ea80ed8ede0a879eb6595f0637751543d421d6caad4b4deb597c05ed7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/d9e39af47df588e1.webp",
+      "sha256": "d9e39af47df588e1a458ec277a748b615ca153b0882031993ccbaf3ba60a54c0",
+      "bytes": 185196,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €20k–€30k: Loghouse ECO Garden Room 5.0 × 3.0 m (nominal size), External Rendering finish",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "product_key": "loghouse-eco-5x3-rendered",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "Claude PR #270 supplier product review, 18 Dec 2026; nominal size",
+      "original": {
+        "filename": "loghouse-eco-rendered-5x3.png",
+        "sha256": "4cc804def545b8d4e67e1edaf3f8f729cf6ffdf6cf7c1d138e292f576b90ee8f",
+        "bytes": 2920834,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:20.194633+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "d9e39af47df588e1a458ec277a748b615ca153b0882031993ccbaf3ba60a54c0"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/b79b941c6b0d2b6a.webp",
+      "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7",
+      "bytes": 171036,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern Not sure: Sprout Pod Garden Room 3.0 × 2.0 m, anthracite panel",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recJSRoTiZ7nXLGOq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://sproutpod.ie/products; Claude PR #270 planner configuration for 5 × 3",
+      "original": {
+        "filename": "sprout-pod-3x2.png",
+        "sha256": "460c1cdd336378659a636c5dadfe7f5a214d1d062ef41f8ac592e2fcf79eb6b5",
+        "bytes": 2664714,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:26:47.182171+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/27f525ed54f402a0.webp",
+      "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0",
+      "bytes": 190334,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €30k+ and Not sure: Modular House, The Studio 25 m²",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://modularhouse.ie/garden-rooms/configure/studio-25",
+      "original": {
+        "filename": "modular-house-studio-25.png",
+        "sha256": "e5961a31107c0f56d8b5092cef514fb28726d82eb2acf5d8e0e12b612a659341",
+        "bytes": 2777906,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:43.443776+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/2a755767bf660740.webp",
+      "sha256": "2a755767bf660740e49f1d34c50b20dd90ae9108580e655470e84e392998f6af",
+      "bytes": 171586,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €30k+ and Not sure: Shomera Contemporary Range (Shomera 14 as the example model)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recompzydsCVirAt1",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.shomera.ie/garden-rooms/contemporary-range/shomera-14",
+      "original": {
+        "filename": "shomera-14.png",
+        "sha256": "709a8ace9b0993a0d0d584a9d7eb7868ed1639928a6d04c4cd373a6cf28683a8",
+        "bytes": 2635909,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:26:56.445902+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "2a755767bf660740e49f1d34c50b20dd90ae9108580e655470e84e392998f6af"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/7673a0789fcdfee0.webp",
+      "sha256": "7673a0789fcdfee0ac4e43a6bf5ec0275ffbbbb6df9d80c7e2c74cb1066e72c9",
+      "bytes": 179562,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €30k+: Concept Modular Cabin 17 m²",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recQ5bWFXPQlaTVkN",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.conceptmodular.ie/showcase/cabin-17; existing PlotNua card visual",
+      "original": {
+        "filename": "concept-cabin-17.png",
+        "sha256": "bec9468bb16a013c0ef6ad7ecb82891fdc854a994c2e0a47cbf2abc3af8cabf0",
+        "bytes": 2620337,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:08.268797+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "7673a0789fcdfee0ac4e43a6bf5ec0275ffbbbb6df9d80c7e2c74cb1066e72c9"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/0bd4230e09de779c.webp",
+      "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add",
+      "bytes": 164808,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k: East Coast Carpentry 4 × 3 m (bespoke build; example glazing layout)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recMklMPlZN6DAmwc",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "east-coast-4x3.png",
+        "sha256": "0393ae638c64a05657176773a7f9b689af33898a04a05635cdfe8ac36a7f410a",
+        "bytes": 2577284,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:26:40.522595+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/67de169af9ed90b1.webp",
+      "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba",
+      "bytes": 222086,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €20k–€30k: East Coast Carpentry 5 × 3 m (bespoke build; example glazing layout)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "east-coast-5x3.png",
+        "sha256": "e85d0820c3fe51a6b659a04b747923e0f561438e014bcdefe0bcfabefb65e7af",
+        "bytes": 3000357,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:26:25.613499+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/3855352c146bc79b.webp",
+      "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045",
+      "bytes": 222184,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €30k+ (below budget): East Coast Carpentry 5 × 5 m (bespoke build; example glazing layout)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "rechrLK9CR0ukDXrY",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "east-coast-5x5.png",
+        "sha256": "d17d5a3f35f12c47d5358334af45481a288307323903059575ce84e83e45893d",
+        "bytes": 2897443,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:34.368832+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/de3be07a3144e5e8.webp",
+      "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583",
+      "bytes": 201966,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €20k–€30k and €30k+ (below budget): TeachNua 20ft Garden Room",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://infoteachnua.com/our-units/20ft-garden-room/",
+      "original": {
+        "filename": "teachnua-20ft.png",
+        "sha256": "f0d46e70395582579382279f8b1de383dbe7010b7f59f39b92d05240fd9fead3",
+        "bytes": 2888731,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:49.568381+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/588161bf1408c905.webp",
+      "sha256": "588161bf1408c905857a5effff1734378666897a187d099604efb8615dd97e32",
+      "bytes": 167524,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k and Not sure: Steeltech Home Office 3 × 3 m, grey",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "atlas_product_id": "recyZV6ZptbMTyXvC",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.steeltechsheds.ie/products/home-offices/",
+      "original": {
+        "filename": "steeltech-home-office-3x3-grey.png",
+        "sha256": "b8476e39b08f6be08a7e62948a7f09304bde0feaa25d9658c748eccff42a8fc1",
+        "bytes": 2631533,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:27:15.023835+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "588161bf1408c905857a5effff1734378666897a187d099604efb8615dd97e32"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/8fdd4917a1128309.webp",
+      "sha256": "8fdd4917a112830983d5f9747d37c1f9ddae0d9852b40e629c52947dfffa36b4",
+      "bytes": 189102,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k: Shed Factory Ireland 16 × 10 ft Ultimate OMG, anthracite",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "product_key": "shed-factory-ultimate-omg-16x10",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.shedfactoryireland.ie/ie/16x10-ultimate-omg-garden-rooms-insulated.html",
+      "original": {
+        "filename": "shed-factory-ultimate-omg-16x10.png",
+        "sha256": "68a63ce0198f2a9e01c7678887b61eb4c5ed3680a40ed64c159d98fd24328052",
+        "bytes": 2809269,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:28:26.955397+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "8fdd4917a112830983d5f9747d37c1f9ddae0d9852b40e629c52947dfffa36b4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/86bde28ebad14031.webp",
+      "sha256": "86bde28ebad14031de062403493b650c1bc4a0a4769a773565d3d8f3b38b3394",
+      "bytes": 176670,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k: SteelFrame Garden Room (a 4 × 3 m example of the size range)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "product_key": "steelframe-garden-room",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://steelframe.ie/product/steelframe-garden-room2/",
+      "original": {
+        "filename": "steelframe-garden-room.png",
+        "sha256": "d4a040d95791cd82aa6b6e489b02a035ab4182a41a43a6f8c30ea9d9b70ebe95",
+        "bytes": 2674189,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:28:08.152573+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "86bde28ebad14031de062403493b650c1bc4a0a4769a773565d3d8f3b38b3394"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
+    },
+    {
+      "asset": "assets/img/b476191504a9c5b4.webp",
+      "sha256": "b476191504a9c5b4eea7c088753a56e394a1e0a1a7a8c5755c20fce36612da79",
+      "bytes": 204920,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k Plot Twist: Loghouse 4 × 6 m Glamping Pod",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+      "product_key": "loghouse-glamping-pod-4x6",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "prompt_basis": {
+        "status": "TEXT_PROMPT_NOT_RETAINED",
+        "statement": "Generated in ChatGPT from a text prompt only. Supplier pages, specifications and existing card descriptions informed the prompt where applicable. The prompt text was not retained or supplied, so none is recorded here. Provenance confirmed by ChatGPT and relayed by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=59",
+      "original": {
+        "filename": "loghouse-glamping-pod-4x6.png",
+        "sha256": "0b2f6cf1586304b9c45b7ff142f40ba8e956f33d1c84a8ac8f2ad43cb2a4cb73",
+        "bytes": 2911820,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-handoff/ (image-map.tsv and README.txt, supplied 18 Dec 2026); original hash matches image-map.tsv",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC, signed 2026-12-18T18:20:43.902907+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "b476191504a9c5b4eea7c088753a56e394a1e0a1a7a8c5755c20fce36612da79"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Instructed that these handoff files be applied to the Modern Garden Rooms cards and published through the release workflow (18 Dec 2026), subject to the configuration exceptions in README.txt; final production approval is given in the protected release workflow."
+      }
     }
   ],
   "legacy_undeclared": [
@@ -63366,6 +63528,680 @@
         "subject": "Modern EUR30,000+ shortlist card, Modular House, The Studio 25 m2 (PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS)"
       },
       "superseded": "Replaced on the Studio card by the founder-approved OpenAI ImageGen concept assets/img/99033b3a0d445c17.webp (PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS), 18 December 2026, PR #262; file removed from the branch."
+    },
+    {
+      "asset": "assets/img/517a9dfd577375f8.png",
+      "sha256": "517a9dfd577375f8b78d2031e360fadec8ed95316e28f2a18be8ab530f336e09",
+      "bytes": 1958973,
+      "pixels": [
+        1504,
+        1046
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Your Plot garden-room shortlist card image for Concept Modular Cabin 17m2 (Atlas product recQ5bWFXPQlaTVkN), under founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD",
+      "decision_ref": "PN-FDR-2026-12-16-CABIN17-AI-CARD",
+      "atlas_product_id": "recQ5bWFXPQlaTVkN",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python on 16 Dec 2026: issuer OpenAI OpCo, LLC (common name OpenAI Media Service), signed 2026-12-16T11:11:21Z, claim generator OpenAI Media Service API; actions c2pa.created by ChatGPT gpt-image with digital source type trainedAlgorithmicMedia, c2pa.converted, c2pa.watermarked.unbound; no ingredients recorded; validation Valid.",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026), within founder exception PN-FDR-2026-12-16-CABIN17-AI-CARD"
+      },
+      "generated": {
+        "tool": "ChatGPT (gpt-image), OpenAI, per the file's own signed C2PA credential",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "The founder states the image was generated with the supplier's own image of this model as a visual reference: Atlas asset recIlZdLa4xYl01Y6 (Concept Modular, Cabin 17m2 hero, from the maker's Cabin 17 showcase page). The C2PA credential records no ingredients, so the file itself does not prove or disprove this. Visual comparison on 16 Dec 2026: the supplier's image is itself a render (grey and white pod on a lawn, portrait framing); this image differs in colourway (charcoal with oak slats), glazing layout, setting and camera angle."
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Concept Modular has not granted permission to use or adapt its imagery. Atlas outreach IPO-006 is unanswered (four outbound messages, 9 Sep to 15 Oct 2026). Published on the founder's own decision; this record grants nothing."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "human_review": {
+        "reviewer": "Colin (founder)",
+        "date": "2026-12-16",
+        "attests": "Founder supplied the finished file and approved its publication on this one card under PN-FDR-2026-12-16-CABIN17-AI-CARD."
+      },
+      "introduced": {
+        "date": "2026-12-16",
+        "subject": "Founder exception: AI illustration on the Concept Modular Cabin 17m2 card"
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/118100ec58737f81.png",
+      "sha256": "118100ec58737f81897ddacb583c11b5bbf987519ccce6d075f039d0a26c3c89",
+      "bytes": 3009560,
+      "pixels": [
+        1448,
+        1086
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shomera-14 shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recompzydsCVirAt1",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://www.shomera.ie/Contemporary-M14.jpg"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/7e4b54e8b5782884.webp",
+      "sha256": "7e4b54e8b5782884ef7b5ce17224303f30a12dbcc4d31748f8ca3d1a171575dc",
+      "bytes": 447562,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: empty black steel-frame garden pod with a glazed front",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photoreal editorial garden-room concept from written specifications: empty black steel-frame garden pod with a glazed front. Soft daylight, new composition, Irish residential garden.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/7322b40379a9217a.webp",
+      "sha256": "7322b40379a9217aed40942ad6634946dba695ac1cf13fec1b813f954e3cafee",
+      "bytes": 165692,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 5 by 3 metre, anthracite grey castellated composite cladding, double anthracite glazed entrance doors and two windows, shallow flat EPDM roof, viewed from front-left on a cloudy day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-5 if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/c54ff25e413b6ae7.webp",
+      "sha256": "c54ff25e413b6ae72c4d5b1aeebf79db5724d9fdb7f19881cd8034461ae4877d",
+      "bytes": 147916,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "recMklMPlZN6DAmwc",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 4 by 3 metre, anthracite grey castellated composite cladding, one anthracite glazed entrance door and one separate window, shallow flat EPDM roof, straight front view, soft afternoon light. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as east-coast-4 if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/d56fece02d2a5a1f.webp",
+      "sha256": "d56fece02d2a5a1f91e92e510bb3ef3d1cd82d38285225eae5711ca510f4f4d4",
+      "bytes": 166940,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day",
+      "decision_ref": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
+      "atlas_product_id": "rec0lmoob3jo4FfNg",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3.5 by 2.15 metres, 2.45 metres tall compact galvanised steel modular office, dark matte aluminium plate cladding, aluminium framed double glazing, photographed from front right on a grey Irish day. Landscape 3:2, complete building in frame, understated realistic garden landscaping, natural materials and lighting, no people, no logos, no text. Compose from scratch without using or matching any supplier photography. Details beyond the listed specs are illustrative. Save as concept-signature if supported.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/c42f5b222da8e843.webp",
+      "sha256": "c42f5b222da8e843ba11bdd5e92c1b9a7d7964b918fd5f48a1130d936f667674",
+      "bytes": 152674,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3 metres wide by 3 metres deep, compact rectangular home office, grey 40mm insulated steel composite panels, glazed entry, understated roof",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "recyZV6ZptbMTyXvC",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3 metres wide by 3 metres deep, compact rectangular home office, grey 40mm insulated steel composite panels, glazed entry, understated roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/739aa0c290bc4137.webp",
+      "sha256": "739aa0c290bc4137ed97db3e5698997b477c5ac90d7dc7c8d1809ccb7e1c90aa",
+      "bytes": 177728,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 5 by 5 metre premium square garden studio, anthracite grey castellated composite cladding, large glazed entrance and modern flat EPDM roof",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "rechrLK9CR0ukDXrY",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 5 by 5 metre premium square garden studio, anthracite grey castellated composite cladding, large glazed entrance and modern flat EPDM roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/6c07d2338c2c5668.webp",
+      "sha256": "6c07d2338c2c56683c64f199f4e3cef20a1030fd545e1f6446702f8adee65fb8",
+      "bytes": 200088,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 6m wide by 3m deep grey steel composite insulated garden office and shed combination, rectangular modern form with separate storage access and glazed office entrance, understated roof",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "recMoOtahhXPEK7xM",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 6m wide by 3m deep grey steel composite insulated garden office and shed combination, rectangular modern form with separate storage access and glazed office entrance, understated roof. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/045ca6ce5ffeef80.webp",
+      "sha256": "045ca6ce5ffeef80dd452dff0d71cb4d2cb4b65c4a7260d2796b10c9fefb41e2",
+      "bytes": 203282,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 4m deep by 9.2m long contemporary steel-clad insulated multiroom garden building, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "recUpbnPlPJO7N2wa",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 4m deep by 9.2m long contemporary steel-clad insulated multiroom garden building, modern rectangular volume, neutral charcoal exterior, modern glazed entrance. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/7a30f666bc424662.webp",
+      "sha256": "7a30f666bc4246629213eeec4daa249cac314250b5e0c914f2b67fd4254b02cf",
+      "bytes": 154762,
+      "pixels": [
+        1067,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
+      "decision_ref": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
+      "atlas_product_id": "recXi7u4Hv7tTcB80",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-17"
+      },
+      "prompt": "Original photorealistic architectural concept illustration for a garden-room shortlist. 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance. Landscape 3:2, complete building in frame, understated realistic Irish garden landscaping, natural overcast daylight, editorial architecture photography, no people, no logos, no text. Compose from scratch without using or matching supplier photography; unverified opening layout and other details illustrative.",
+      "reference_inputs": [],
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/25ed049c5822815b.webp",
+      "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c",
+      "bytes": 140134,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: Shed Factory Ireland 16x10 Ultimate OMG (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4.88 m wide by 3.05 m deep rectangular modern garden room, anthracite uPVC cladding, low single-slope pent roof. EXACTLY one central glazed PVC double door and one separate double-glazed rectangular window on EACH side of the door. Low stone path to lawn, no decking, no other openings visible. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "shed-factory.png",
+        "sha256": "72391ab39b9227252bf7bfe084593afc560bbfbd818f29b0bd276ac1fd500589",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "shed-factory-ultimate-omg-16x10",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained. The Shed Factory illustration is approved as shown, with horizontal cladding."
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/75351309b993a9bb.webp",
+      "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3",
+      "bytes": 158800,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: SteelFrame Garden Room (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A compact 4 m wide by 3 m deep contemporary rectangular steel-frame garden office with charcoal composite finished front, subdued grey metal side, low plain roof. EXACTLY one half-glass single PVC door with a solid lower panel on the left and one large rectangular window to the right, no other openings. Simple gravel step and shrubs. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "steelframe.png",
+        "sha256": "c4a010225ce3dc3f0a123374d5bbca5a4fbd604b372541faacd2f105bc2f2028",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "steelframe-garden-room",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/9f0efb134742832e.webp",
+      "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84",
+      "bytes": 197468,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10,000–€20,000: Loghouse 4x6 m glamping pod (Plot Twist) (not an Atlas record)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one wide landscape, photorealistic architectural concept image for a modern Irish garden-room web card. A 4 m wide by 6 m deep barrel-shaped garden retreat, dark charcoal shingles wrapping the curved roof and sides down low, warm natural horizontal timber end wall. EXACTLY one central pair of glazed double doors set into the otherwise solid timber front, no other front glazing. Room sits on discreet low block pads among ferns and wild grasses. Show the entire small building at eye level from a shallow three-quarter front view, with all specified openings clear and generous crop-safe margin. Natural Irish suburban garden, softly overcast daylight, neutral colours, understated planting and realistic proportions, professional editorial architectural photography. No text, graphics, people, brand marks, or watermarks. Use the described configuration precisely and avoid extra architectural features.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "loghouse.png",
+        "sha256": "a621b17ae9dffcb884b534e67a1a6d52f7caa7a2b4859444c800d39d1a4e4e5d",
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "PlotNua-Modern-10k-20k-Images-v3.zip, image-provenance.json (supplied 18 Dec 2026)"
+      },
+      "derivative": {
+        "process": "Pillow: RGB, LANCZOS resize to 1200 px wide, WebP quality 84, method 6",
+        "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "product_key": "loghouse-glamping-pod-4x6",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/3af1e311f4391db4.webp",
+      "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6",
+      "bytes": 196294,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern Not sure: Sprout Pod Garden Room 3.0 x 2.0 m, standard anthracite metal panel (door and window arrangement illustrative)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
+      "atlas_product_id": "recJSRoTiZ7nXLGOq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Photorealistic architectural concept image of a very compact modern garden room in a natural Irish back garden. Footprint exactly 3.0 m wide by 2.0 m deep, about 2.5 m tall: a genuinely small single-room pod, clearly smaller than a garden shed-office. Flat roof with a slim fascia. Roof, side walls, back and front are all anthracite grey (RAL 7016) insulated metal panels with fine vertical micro-ribs and crisp panel joints; no timber, no other cladding. On the 3.0 m front: one glazed anthracite-framed door and one narrow window (arrangement illustrative). Sits on a small paved pad on a lawn. Setting: an ordinary Irish suburban garden with a timber boundary fence, mature hedging, a few shrubs, soft overcast daylight with gentle shadows, damp-green grass. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, natural colour, no people. Composition for web cards: 3:2 landscape, building centred and filling about half the frame width, with generous garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
+      "prompt_basis": {
+        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
+        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "Atlas recJSRoTiZ7nXLGOq designLanguage: roof and panel walls anthracite as standard; standard (metal) panel front (Sprout Pod planner, quote.sproutpod.ie)",
+      "original": {
+        "filename": "sprout-pod.png",
+        "sha256": "40fc860fe36caac0f49cfd4b0e191681d3e5f848f0aa56108ee02888725b0dd0",
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
+        "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6) as a labelled AI concept illustration for the Sprout Pod card in the Modern Not sure shortlist, with the AI illustration label and caption retained."
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
+    },
+    {
+      "asset": "assets/img/99033b3a0d445c17.webp",
+      "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b",
+      "bytes": 210540,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern EUR30,000+ and Not sure: Modular House, The Studio 25 m2, 5 x 5 m, composite cladding, uPVC glazing (glazing layout, roof form and finishes illustrative)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Photorealistic architectural concept image of a contemporary garden studio in a natural Irish back garden. Footprint exactly 5.0 m by 5.0 m (25 m² internal use), single storey, about 2.8 m tall, steel-framed. Exterior in composite cladding (colour and board direction illustrative, e.g. charcoal-grey horizontal composite boards), uPVC double-glazed windows and doors in anthracite frames. Front elevation with French doors and floor-to-ceiling side panels (glazing layout illustrative); flat roof with slim fascia (roof form illustrative). Through the glazing, show a believable usable studio: warm interior lighting, light oak-effect laminate floor, a desk with a chair and lamp, a bookshelf, a small sofa, plain white walls. Sits on a paved apron on a lawn. Setting: an ordinary Irish suburban garden with timber boundary fencing, mature trees and hedging, soft overcast daylight, natural colour. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, no people. Composition for web cards: 3:2 landscape, building centred and filling about 60% of the frame width, with garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
+      "prompt_basis": {
+        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
+        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "Atlas recbwAaAUFUWj5OvT: 25 m2; 5.0 m x 5.0 m or 6.0 m x 4.15 m; EN1090 steel frame; composite external cladding; double-glazed uPVC windows and doors (modularhouse.ie/garden-rooms)",
+      "original": {
+        "filename": "modular-house-studio.png",
+        "sha256": "8c3e8869c7df9bbe3d67e16c54be12d20a00d8b63d50164ce74474014032fc65",
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
+        "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b) as a labelled AI concept illustration for the Modular House, The Studio 25 m2 card in the Modern EUR30,000+ and Not sure shortlists, with the AI illustration label and caption retained."
+      },
+      "superseded": {
+        "date": "2026-12-18",
+        "by": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
+        "reason": "Replaced by a corrected 18 Dec illustration, or withdrawn pending a verified image (configuration unresolved). File removed from the site."
+      }
     }
   ]
 }

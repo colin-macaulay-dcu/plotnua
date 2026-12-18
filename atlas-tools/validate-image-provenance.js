@@ -767,15 +767,142 @@ const FOUNDER_STUDIO_SPROUT_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_STUDIO_SPROUT_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
+/* PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS (Colin MacAulay, 18 Dec 2026): 14 OpenAI ImageGen illustrations for the
+   Modern Garden Rooms cards across all five budget choices, generated in ChatGPT from TEXT PROMPTS ONLY (no image
+   inputs; confirmed by ChatGPT and relayed by the founder). The prompt texts were not retained, so the record carries
+   prompt_status UNAVAILABLE with a prompt_basis statement instead of a prompt; that is allowed for THESE 14 FILES ONLY.
+   Each card is pinned by the WebP's SHA-256, path, Atlas id or product key, the original PNG's SHA-256 (whose own C2PA
+   credential records trainedAlgorithmicMedia), product-card on your-plot.html, exact caption, empty reference_inputs
+   and supplier permission NOT_GRANTED. Not a way to declare future images.
+   Record: governance/PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS.md. */
+const FOUNDER_ALLBANDS_DECISION = "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS";
+const FOUNDER_ALLBANDS_CARDS = [
+  {
+    "sha256": "cf347e9ea80ed8ede0a879eb6595f0637751543d421d6caad4b4deb597c05ed7",
+    "asset": "assets/img/cf347e9ea80ed8ed.webp",
+    "original_sha256": "e63cc99d737a08f43c1e4c15f5dbe8ce45fea93f94c990d02c148671fd52a00a",
+    "product_key": "sprout-pod-5x3-anthracite",
+    "organisation": "Sprout Pod",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "d9e39af47df588e1a458ec277a748b615ca153b0882031993ccbaf3ba60a54c0",
+    "asset": "assets/img/d9e39af47df588e1.webp",
+    "original_sha256": "4cc804def545b8d4e67e1edaf3f8f729cf6ffdf6cf7c1d138e292f576b90ee8f",
+    "product_key": "loghouse-eco-5x3-rendered",
+    "organisation": "Loghouse",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7",
+    "asset": "assets/img/b79b941c6b0d2b6a.webp",
+    "original_sha256": "460c1cdd336378659a636c5dadfe7f5a214d1d062ef41f8ac592e2fcf79eb6b5",
+    "product_id": "recJSRoTiZ7nXLGOq",
+    "organisation": "Sprout Pod",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0",
+    "asset": "assets/img/27f525ed54f402a0.webp",
+    "original_sha256": "e5961a31107c0f56d8b5092cef514fb28726d82eb2acf5d8e0e12b612a659341",
+    "product_id": "recbwAaAUFUWj5OvT",
+    "organisation": "Modular House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "2a755767bf660740e49f1d34c50b20dd90ae9108580e655470e84e392998f6af",
+    "asset": "assets/img/2a755767bf660740.webp",
+    "original_sha256": "709a8ace9b0993a0d0d584a9d7eb7868ed1639928a6d04c4cd373a6cf28683a8",
+    "product_id": "recompzydsCVirAt1",
+    "organisation": "Shomera",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "7673a0789fcdfee0ac4e43a6bf5ec0275ffbbbb6df9d80c7e2c74cb1066e72c9",
+    "asset": "assets/img/7673a0789fcdfee0.webp",
+    "original_sha256": "bec9468bb16a013c0ef6ad7ecb82891fdc854a994c2e0a47cbf2abc3af8cabf0",
+    "product_id": "recQ5bWFXPQlaTVkN",
+    "organisation": "Concept Modular",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add",
+    "asset": "assets/img/0bd4230e09de779c.webp",
+    "original_sha256": "0393ae638c64a05657176773a7f9b689af33898a04a05635cdfe8ac36a7f410a",
+    "product_id": "recMklMPlZN6DAmwc",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba",
+    "asset": "assets/img/67de169af9ed90b1.webp",
+    "original_sha256": "e85d0820c3fe51a6b659a04b747923e0f561438e014bcdefe0bcfabefb65e7af",
+    "product_id": "recN0bJ1hnq0gaZ2R",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045",
+    "asset": "assets/img/3855352c146bc79b.webp",
+    "original_sha256": "d17d5a3f35f12c47d5358334af45481a288307323903059575ce84e83e45893d",
+    "product_id": "rechrLK9CR0ukDXrY",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583",
+    "asset": "assets/img/de3be07a3144e5e8.webp",
+    "original_sha256": "f0d46e70395582579382279f8b1de383dbe7010b7f59f39b92d05240fd9fead3",
+    "product_id": "rectk6hnN6eQRZ0rZ",
+    "organisation": "TeachNua Modular Living",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "588161bf1408c905857a5effff1734378666897a187d099604efb8615dd97e32",
+    "asset": "assets/img/588161bf1408c905.webp",
+    "original_sha256": "b8476e39b08f6be08a7e62948a7f09304bde0feaa25d9658c748eccff42a8fc1",
+    "product_id": "recyZV6ZptbMTyXvC",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8fdd4917a112830983d5f9747d37c1f9ddae0d9852b40e629c52947dfffa36b4",
+    "asset": "assets/img/8fdd4917a1128309.webp",
+    "original_sha256": "68a63ce0198f2a9e01c7678887b61eb4c5ed3680a40ed64c159d98fd24328052",
+    "product_key": "shed-factory-ultimate-omg-16x10",
+    "organisation": "Shed Factory Ireland",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "86bde28ebad14031de062403493b650c1bc4a0a4769a773565d3d8f3b38b3394",
+    "asset": "assets/img/86bde28ebad14031.webp",
+    "original_sha256": "d4a040d95791cd82aa6b6e489b02a035ab4182a41a43a6f8c30ea9d9b70ebe95",
+    "product_key": "steelframe-garden-room",
+    "organisation": "SteelFrame Design & Build",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "b476191504a9c5b4eea7c088753a56e394a1e0a1a7a8c5755c20fce36612da79",
+    "asset": "assets/img/b476191504a9c5b4.webp",
+    "original_sha256": "0b2f6cf1586304b9c45b7ff142f40ba8e956f33d1c84a8ac8f2ad43cb2a4cb73",
+    "product_key": "loghouse-glamping-pod-4x6",
+    "organisation": "Loghouse",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, ...(card.product_key ? { product_id: null } : {}), decision: FOUNDER_ALLBANDS_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS].find(card =>
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
+  && (card.decision !== FOUNDER_ALLBANDS_DECISION
+    || ((r.original || {}).sha256 === card.original_sha256 && r.prompt_status === 'UNAVAILABLE' && !('prompt' in r)))
+  && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION, FOUNDER_ALLBANDS_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
@@ -1280,6 +1407,18 @@ console.log('-'.repeat(74));
       continue;
     }
     if (origin) { problems.push(`${r.asset}: unknown origin basis ${origin.basis}`); continue; }
+    /* PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS: text-prompt-only originals whose prompt text was not retained.
+       Accepted ONLY when the record matches its pin exactly (file, original, product, surface, caption, empty
+       reference_inputs, permission) and states why there is no prompt. */
+    if (r.decision_ref === FOUNDER_ALLBANDS_DECISION) {
+      if (!founderCardException(r)) problems.push(`${r.asset}: claims ${r.decision_ref} but does not match its pin`);
+      if (!String((r.prompt_basis || {}).statement || '').trim()) problems.push(`${r.asset}: no prompt_basis statement`);
+      if (!/trainedAlgorithmicMedia/.test(String((r.original || {}).content_credentials || ''))) problems.push(`${r.asset}: original's AI credential not recorded`);
+      if ('reference_disclosure' in r || 'resemblance_review' in r) problems.push(`${r.asset}: mixes the attested form`);
+      const hr = r.human_review || {};
+      if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
+      continue;
+    }
     const attestedForm = 'prompt_status' in r || 'reference_disclosure' in r || 'resemblance_review' in r;
     if (pinned || attestedForm) {
       /* The one-image exception: all of it, or none of it. */
