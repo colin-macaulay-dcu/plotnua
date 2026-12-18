@@ -200,8 +200,8 @@ export function checkQuoteDestination(d) {
   return c;
 }
 /* Offshore islands of the Republic of Ireland with no road connection to the mainland (Achill and Valentia are bridged and
-   are mainland for delivery). A buyer states whether the address is on one; the address is also checked against these
-   names. Matching is on whole words, accents ignored. Extend only by founder decision. */
+   are mainland for delivery). The checkout checks address text against these names; older clients may also supply an
+   affirmative declaration. Matching is on whole words, accents ignored. Extend only by founder decision. */
 export const OFFSHORE_ISLANDS = ['Inis Mor', 'Inishmore', 'Inis Meain', 'Inishmaan', 'Inis Oirr', 'Inisheer', 'Aran Islands', 'Oileain Arann',
   'Arranmore', 'Arainn Mhor', 'Tory Island', 'Toraigh', 'Gola Island', 'Gabhla', 'Inishfree', 'Inis Fraoigh', 'Owey', 'Uaigh', 'Inishbofin', 'Inis Bo Finne',
   'Inishturk', 'Inis Toirc', 'Clare Island', 'Oilean Chliara', 'Inishbiggle', 'Inis Bigil', 'Cape Clear', 'Oilean Chleire', 'Sherkin', 'Inis Arcain',
