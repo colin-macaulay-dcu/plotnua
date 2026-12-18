@@ -251,6 +251,12 @@ def tax_section():
                        "r2": ext(REVENUE_WORKS_OF_ART, "VAT on works of art", "business_vat_revenue_works_of_art")}).replace("%(req)s", req)
 
 
+# Art Services (founder brief 17 Dec 2026, "Improve Art Services visibility"): one visible line under the buy, commission and
+# hire routes pointing to the independent providers directory. The providers are independent; PlotArt does not provide,
+# arrange, guarantee or insure their services, so the line only says where they are listed.
+ROUTES_SERVICES_NOTE = ('<p class="afb-routes-note">Moving, shipping or installing artwork? Independent providers of specialist artwork transport, international shipping and professional installation are listed in <a href="../services.html" data-pa-track="business_art_services">Art Services &amp; Providers</a>. Contact them directly.</p>')
+
+
 def routes(hire_open):
     """Buy, commission, hire: one sentence each, each opening the project form with its option selected. Hire is
     registration of interest while bookings and the hire catalogue are closed."""
@@ -264,10 +270,11 @@ def routes(hire_open):
     return """<section class="afb-routes2" id="routes" aria-labelledby="afb-routes-h"><div class="pa-wrap">
   <h2 class="afb-h2" id="afb-routes-h">Buy, commission or hire</h2>
   <ol class="afb-route2-list">%s%s%s</ol>
+  %s
 </div></section>""" % (
         row("purchase", "01", "Buy original art", "Choose from available work, or ask us for a shortlist for a particular space.", "Enquire about buying", "business_buy", "pink"),
         row("project", "02", "Commission a piece", "Original work made to your brief by a PlotArt artist.", "Enquire about a commission", "business_commission", "citrus"),
-        row("rental", "03", "Art for Hire", hire, hire_label, "business_hire_interest", "cobalt"))
+        row("rental", "03", "Art for Hire", hire, hire_label, "business_hire_interest", "cobalt"), ROUTES_SERVICES_NOTE)
 
 
 def enquiry_form(api):

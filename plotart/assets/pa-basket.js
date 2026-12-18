@@ -76,6 +76,16 @@
       if (enq) { enq.classList.remove('pa-btn--solid'); enq.classList.add('pa-btn--ghost'); }
       if (cta && cta.firstChild !== box) cta.insertBefore(box, cta.firstChild);
       box.hidden = false;
+      // Art Services note (17 Dec 2026, founder check 18 Dec): when this online offer already includes insured delivery in
+      // Ireland, the note under the purchase options must not suggest a separate delivery charge. It then points only to
+      // what the price doesn't cover (installation, delivery outside Ireland); the link is unchanged. Text only, never HTML.
+      if (typeof it.delivery_cents === 'number' && it.delivery_cents >= 0) {
+        var sv = document.querySelector('.pa-aw-services'), svp = sv ? sv.querySelectorAll('p') : [];
+        if (svp.length === 3) {
+          svp[0].textContent = 'Insured delivery in Ireland is included in the online price.';
+          svp[1].textContent = 'For professional installation, or for delivery outside Ireland, discover independent art service providers.';
+        }
+      }
     })
     .catch(function () { /* stays an enquiry page */ });
 })();

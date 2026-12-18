@@ -765,9 +765,13 @@ for name in PAGES + ([HIRE_PAGE] if HIRE_ON else []):
             need(False, "L11 " + str(_e))
         need(head is not None and head.group(0) == _want, "L11 %s does not carry the standard PlotArt header" % name)
         _labels = [html.unescape(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r'<a class="pa-nav-[gc]"[^>]*>(.*?)</a>', head.group(0) if head else "")]
-        need(_labels == ["Contemporary", "Spaces", "Being", "Everyday"] + ([SHELL.BUSINESS_LABEL] if HIRE_ON else []), "L11 %s navigation is %s" % (name, _labels))
+        # Art Services (founder brief 17 Dec 2026, "Improve Art Services visibility"): the one exception to "Services belongs
+        # in the footer": exactly "Art Services", straight after Art for Business, and only while services_page is on.
+        need(_labels == ["Contemporary", "Spaces", "Being", "Everyday"] + ([SHELL.BUSINESS_LABEL] if HIRE_ON else [])
+             + ([SHELL.NAV_SERVICES[2]] if SERVICES_ON else []), "L11 %s navigation is %s" % (name, _labels))
         hv = visible_text(head.group(0)) if head else ""
-        need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv,
+        hv_other = hv.replace(SHELL.NAV_SERVICES[2], "") if SERVICES_ON else hv
+        need("Founding 25" not in hv and "About" not in hv and "Discover PlotArt" not in hv and "Mobile Gallery" not in hv and "Services" not in hv_other,
              "L11 %s header offers a destination that belongs in the footer" % name)
 
 if not SERVICES_ON:

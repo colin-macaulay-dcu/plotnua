@@ -37,6 +37,8 @@ def current_for(rel, root=None):
         return "everyday"
     if rel == "living-gallery.html":
         return "lg"
+    if rel == "services.html":
+        return "services"
     if rel.startswith("art-for-hire/"):
         return "hire"
     if rel.startswith("original-art-for-everyone/"):

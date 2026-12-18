@@ -171,6 +171,10 @@ NAV_GALLERY_KEYS = {"contemporary": "contemporary", "vg": "contemporary", "space
                     "gallery:contemporary": "contemporary", "gallery:spaces": "spaces", "gallery:being": "being", "gallery:everyday": "everyday"}
 # Host Art / the Living Gallery retired as a PlotArt service (founder, 3 Dec 2026 17:26 and 17:43): no navigation item.
 NAV_COMMERCIAL = (("hire", "art-for-hire/", BUSINESS_LABEL, "nav_art_for_hire"),)   # Art for Business, 15 Dec 2026
+# Art Services (founder brief 17 Dec 2026, "Improve Art Services visibility"): the independent providers directory, straight
+# after Art for Business in the principal navigation and the phone Menu, labelled "Art Services" (not the generic "Services").
+# Shown only while the launch switch services_page is on, like the footer link, so no publication can show it by accident.
+NAV_SERVICES = ("services", "services.html", "Art Services", "nav_art_services")
 # Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,
 # shown only while the campaign teaser page is switched on (launch switch oafe_page).
 CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "Original Art. For Everyone.", "nav_original_art_for_everyone")
@@ -184,7 +188,7 @@ _MENU_ICON = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke
 
 def std_nav_current(current):
     """The principal-navigation key a page's 'current' marks: a gallery key, 'lg' (Host Art), 'hire' or None."""
-    return NAV_GALLERY_KEYS.get(current, current if current in ("lg", "hire", "oafe") else None)
+    return NAV_GALLERY_KEYS.get(current, current if current in ("lg", "hire", "services", "oafe") else None)
 
 
 def std_header(R, T, current=None, hire_nav=None):
@@ -200,6 +204,11 @@ def std_header(R, T, current=None, hire_nav=None):
     for key, href, label, track in NAV_COMMERCIAL:
         if key == "hire" and not hire_nav:
             continue
+        ac = ' aria-current="page"' if key == cur else ""
+        links.append('<a class="pa-nav-c" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
+        menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s</a>' % (R, href, ac, track, label))
+    if SEO.switches().get("services_page") is True:
+        key, href, label, track = NAV_SERVICES
         ac = ' aria-current="page"' if key == cur else ""
         links.append('<a class="pa-nav-c" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
         menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s</a>' % (R, href, ac, track, label))
@@ -228,7 +237,7 @@ def std_footer_columns(R, T):
               L(R + "abstract-contemporary-art-ireland.html", "Abstract and contemporary art"), L(R + "choose-art-for-living-room.html", "Art for a living room")]
     services = ([L(R + "art-for-hire/", BUSINESS_LABEL)] if sw.get("art_for_hire_page") is True else []) + [
         L(R + "commissions/", "Commissions"), L(R + "art-for-offices/", "Art for offices")] + (
-        [L(R + "services.html", "Art services")] if sw.get("services_page") is True else [])
+        [L(R + "services.html", "Art Services &amp; Providers", "footer_art_services")] if sw.get("services_page") is True else [])
     artists = ([L(R + "join.html", "Artist submissions", "footer_join")] if sw.get("gallery_application_state") == "open" else []) + [
         L(R + "for-artists.html", "How PlotArt works with artists", "footer_for_artists"), L(STUDIO, "Artist Studio", "footer_artist_studio"),
         L(R + "about.html", "About PlotArt")]
