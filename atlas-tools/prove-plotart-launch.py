@@ -431,7 +431,15 @@ home = open(os.path.join(PA, "index.html"), encoding="utf-8").read() if os.path.
 # Contemporary panel's image, which is the first work of the Studio-curated opening on gallery/ (and any authorised
 # entrance artwork of a gallery in preparation); no founder painting, illustration, campaign or interior is shown.
 _open_w = GX.opening_work(SITE, "contemporary")
-_home_imgs = [i for i in re.findall(r"<img\b[^>]*>", home) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
+# Homepage feature cards (founder briefs 18 Dec 2026): their images are exactly the approved ones builder HOME_FEATURES names
+# (the hire catalogue work, shown uncropped, and Hang-It's credited listing photograph), and are counted apart from the
+# gallery artwork below; L21 checks the cards' place, links and words.
+_hf_block = re.search(r'<ul class="pa-hf-list[^"]*"[^>]*>.*?</ul>', home, re.S)
+_hf_imgs = re.findall(r"<img\b[^>]*>", _hf_block.group(0)) if _hf_block else []
+_hf_want = [re.search(r"<img\b[^>]*>", f[6]).group(0) for f in GX.HOME_FEATURES if SEO.switches().get(f[0]) is True]
+need(_hf_imgs == _hf_want, "L6 the homepage feature cards must show only their approved images (founder briefs 18 Dec 2026)")
+_home_wo_hf = home.replace(_hf_block.group(0), "") if _hf_block else home
+_home_imgs = [i for i in re.findall(r"<img\b[^>]*>", _home_wo_hf) if 'class="pa-logo"' not in i and 'class="pa-pn-p"' not in i and "plotart-logo-stacked.svg" not in i]
 # Phase E (29 Nov 2026): an OPEN Spaces or Being panel adds exactly one image, the first work of its own curated opening (L21)
 _open_more = [GX.opening_work(SITE, _k) for _k in ("spaces", "being", "everyday") if SHELL.gallery_state(_k) == "open" and GX.opening_work(SITE, _k)]
 need(_open_w is not None and len(_home_imgs) == 1 + GX_ART_COUNT + len(_open_more) and ('src="%s"' % _open_w[0]) in _home_imgs[0]
@@ -815,7 +823,7 @@ _tiles = re.findall(r'<li class="pa-gxp[^"]*" data-pa-gallery="([a-z_]+)">(.*?)<
 need([k for k, _ in _tiles] == ["contemporary", "spaces", "being", "everyday"], "L21 the homepage must carry exactly the four gallery panels, in order")
 _stmt = ('<h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n'
          '  <p class="pa-gx-line">%s</p>\n'
-         '</div>\n'
+         '</div>\n' + GX.home_features() +
          '<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n') % html.escape(GX.STATEMENT_LINE, quote=True)
 _explore = ('<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n'
             '  <h2 class="pa-gx-explore-title" id="exploreGalleriesH">Explore our galleries.</h2>\n'
@@ -1007,19 +1015,23 @@ for _d, _, _fs in os.walk(PA):
         if _f.endswith(".html"):
             _t = open(os.path.join(_d, _f), encoding="utf-8").read()
             need(not _HOLD.search(_t), "L21 %s carries a former Living Gallery label or a retired Host Art navigation or footer link" % os.path.relpath(os.path.join(_d, _f), PA))
-# Art for Hire and Host Art on the homepage (design standard, founder approval 29 Nov 2026): one compact band after the
-# galleries, one sentence each, linking only to their own pages, keeping the approved distinction (Host Art is exposure,
-# discovery and sales; Art for Hire is the customer's own premises for an agreed rental period) and promising nothing.
+# Art for Hire and Art Services on the homepage (founder briefs 18 Dec 2026, superseding the 29 Nov band after the galleries):
+# two compact feature cards directly under the heading line and before "Explore our galleries", each card one link to its
+# own page and following that page's switch, Art for Hire keeping its approved words and nothing promising availability.
+# No Host Art promotion (retired 3 Dec 2026) and no second Art for Hire band.
 need("pa-beyond" not in home and "Beyond the Gallery" not in visible_text(home) and "pa-aah" not in home and "sizePromoH" not in home and "buyerGuideH" not in home,
      "L21 the homepage carries a section the design standard removed (Beyond the Gallery, guides, calculator, More from PlotArt, Art at Home)")
-_hsv = re.search(r'<!-- pa-home-services:begin.*?-->(.*?)<!-- pa-home-services:end -->', home, re.S)
-_hsvv = re.sub(r"\s+", " ", visible_text(_hsv.group(1))) if _hsv else ""
-need(_hsv is not None and home.index("<!-- pa-galleries:end -->") < home.index("<!-- pa-home-services:begin")
-     and re.findall(r'href="([^"]+)"', _hsv.group(1)) == (["art-for-hire/"] if HIRE_ON else [])
-     and (not HIRE_ON or "for an agreed rental period" in _hsvv) and "living-gallery" not in _hsv.group(1) and "Host Art" not in _hsvv,
-     "L21 the homepage must carry the Art for Hire band after the galleries, linking only to its own page, and no Host Art promotion (retired 3 Dec 2026)")
-need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirmed|no homes", _hsvv, re.I),
-     "L21 the homepage Art for Hire and Host Art band promises availability, a booking or free art")
+_hf = re.search(r'<ul class="pa-hf-list[^"]*"[^>]*>(.*?)</ul>', home, re.S)
+_hfv = re.sub(r"\s+", " ", visible_text(_hf.group(1))) if _hf else ""
+_want = (["art-for-hire/"] if HIRE_ON else []) + (["services.html"] if SERVICES_ON else [])
+need("pa-home-services" not in home and "pa-hsv" not in home, "L21 the homepage still carries the former Art for Hire band after the galleries")
+need((not _want and _hf is None) or (_hf is not None and home.index('id="homeH"') < _hf.start() < home.index('id="exploreGalleriesH"')
+     and re.findall(r'href="([^"]+)"', _hf.group(1)) == _want
+     and (not HIRE_ON or "Original art. For your space." in _hfv) and (not SERVICES_ON or "From the artist’s studio to your wall." in _hfv)
+     and "living-gallery" not in _hf.group(1) and "Host Art" not in _hfv),
+     "L21 the homepage feature cards must sit between the heading line and Explore our galleries, one link each to Art for Hire and Art Services (as switched on), and no Host Art promotion")
+need(not re.search(r"\bfree\b|available now|book (?:a|an|your)|guarantee|confirmed|no homes", _hfv, re.I),
+     "L21 the homepage feature cards promise availability, a booking or free art")
 _hv = re.sub(r"\s+", " ", visible_text(home))
 need(not re.search(r"Real art\. Real homes\.|displayed in real homes|appointments? (?:are|is) available", _hv),
      "L21 the homepage presents a programme in development as operational")

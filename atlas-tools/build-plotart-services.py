@@ -220,24 +220,32 @@ def card(p):
 
 LISTED = [p for p in PROVIDERS if p["publish"]]
 # Coverage groups describe the routes visitors can enquire about, rather than a provider's office address.
+# Services redesign (founder brief 18 Dec 2026): two public categories. International shipping is part of Art Transport &
+# Delivery (its own area, so the geographical choice remains; the old #sv-shipping link opens that area). Framing has no
+# confirmed provider, so it is not public; its entry is kept for later. Each area: (slug, label, provider keys); the anchor
+# of an area is sv-<category>-<slug>. Coverage describes the routes visitors can enquire about, not office addresses.
 GROUPS = [
-    ("transport", "Collection and delivery", "Find a courier or fine-art handler for an artwork moving within Ireland.", [
-        ("Ireland-wide", ("mw", "ias", "fl")),
-        ("Dublin", ("db",)),
-        ("Northern Ireland · County Antrim", ("ni",)),
-    ]),
-    ("shipping", "International shipping", "Ask about packing, customs and transit cover for an overseas shipment.", [
-        ("UK and international routes", ("mw", "ias")),
-    ]),
-    ("hanging", "Hanging and installation", "Find help hanging a single work or installing a collection.", [
-        ("Dublin and nearby areas by arrangement", ("hi",)),
-        ("Ireland-wide enquiries", ("mw", "ias")),
-    ]),
-    ("framing", "Framing", "Bespoke and conservation framing providers will appear here as listings are confirmed.", []),
+    ("transport", "Art Transport &amp; Delivery",
+     "Independent couriers and fine-art handlers for collection, delivery, packing and shipping, at home and abroad.", [
+        ("ireland", "Ireland-wide", ("mw", "ias", "fl")),
+        ("dublin", "Dublin", ("db",)),
+        ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias")),
+        ("shipping", "UK, Europe and international", ("mw", "ias")),
+    ], True),
+    ("hanging", "Art Hanging &amp; Installation",
+     "Help hanging a single work or installing a collection, at home or at work.", [
+        ("dublin", "Dublin and nearby areas by arrangement", ("hi",)),
+        ("ireland", "Ireland-wide enquiries", ("mw", "ias")),
+    ], True),
+    ("framing", "Framing", "Bespoke and conservation framing providers will appear here as listings are confirmed.", [], False),
 ]
+PUBLIC_GROUPS = [g for g in GROUPS if g[4]]
 
 
-def row(p, prefix):
+
+def row(p, prefix, repeat_of=None, cat=None):
+    """repeat_of: the id of this provider's first full listing in the same category (Services redesign, 18 Dec 2026). With
+    every area shown, a repeat collapses to one line pointing to that listing; with one area chosen, it shows in full."""
     e = lambda t: t.replace("&", "&amp;")
     hid = f"sv-{prefix}-{p['key']}"
     media = ""
@@ -291,50 +299,78 @@ def row(p, prefix):
     name = '%s<h4 id="%s">%s</h4>' % (status, hid, e(p["name"]))
     if not lead:   # no image or logo permission: the name stands in the left column (no placeholder panel)
         lead, name = '<div class="pa-sv2-name">%s</div>' % name, ""
-    return ('  <article class="pa-sv2-row" aria-labelledby="%s">\n    %s\n    <div class="pa-sv2-body">%s%s\n'
+    first_id = ' id="sv-%s-%s"' % (cat, p["key"]) if cat and not repeat_of else ""
+    repeat = ('\n    <p class="pa-sv2-repeat"><strong>%s</strong> also serves this area. <a href="#%s">See the full listing</a></p>'
+              % (e(p["name"]), repeat_of)) if repeat_of else ""
+    return ('  <article class="pa-sv2-row%s"%s aria-labelledby="%s">%s\n    %s\n    <div class="pa-sv2-body">%s%s\n'
             '    <p class="pa-sv2-what">%s%s</p>\n    <dl class="pa-sv2-facts">%s</dl>\n    <p class="pa-sv2-contact">%s</p>\n    </div>\n  </article>'
-            % (hid, lead, media_logo, name, e(p["what"]), about, facts, "".join(links)))
+            % (" is-repeat" if repeat_of else "", first_id, hid, repeat, lead, media_logo, name, e(p["what"]), about, facts, "".join(links)))
 
-
-DIRECTORY_DESCRIPTIONS = {
-    "transport": "Local and nationwide artwork delivery",
-    "shipping": "Artwork moving across borders",
-    "hanging": "Professional hanging at home or at work",
-    "framing": "Bespoke and conservation framing",
-}
 
 DIRECTORY_BACK = '<a class="pa-sv2-back" href="#services">← All art services</a>'
 
 
 def group(g):
-    key, heading, description, areas = g
-    sections = []
-    for index, (area, keys) in enumerate(areas):
-        area_id = f"sv-{key}-area-{index}"
-        rows = [row(p, area_id) for k in keys for p in LISTED if p["key"] == k]
+    key, heading, description, areas, _public = g
+    seen, sections, chips = {}, [], ['<a class="pa-sv2-chip is-all" href="#sv-%s">All areas</a>' % key]
+    for slug, area, keys in areas:
+        area_id = f"sv-{key}-{slug}"
+        rows = []
+        for k in keys:
+            for p in LISTED:
+                if p["key"] == k:
+                    rows.append(row(p, area_id, repeat_of=seen.get(k), cat=key))
+                    seen.setdefault(k, f"sv-{key}-{k}")
         if rows:
+            chips.append(f'<a class="pa-sv2-chip" href="#{area_id}">{area}</a>')
             sections.append(
-                f'<section class="pa-sv2-area" aria-labelledby="{area_id}">'
-                f'<h3 id="{area_id}">{area}</h3>' + "\n".join(rows) + '</section>'
+                f'<section class="pa-sv2-area" id="{area_id}" aria-labelledby="{area_id}-h">'
+                f'<h3 id="{area_id}-h">{area}</h3>' + "\n".join(rows) + '</section>'
             )
     return (f'<section class="pa-sv2-sec pa-sv2-directory" id="sv-{key}" aria-labelledby="sv-{key}-title"><div class="pa-wrap">'
             + DIRECTORY_BACK +
             f'<div class="pa-sv2-head"><h2 id="sv-{key}-title">{heading}</h2><p>{description}</p></div>'
+            f'<nav class="pa-sv2-areas" aria-label="Choose an area">' + "".join(chips) + '</nav>'
             + "\n".join(sections) + '</div></section>')
 
 
-SERVICE_LINKS = "".join(
-    f'<a href="#sv-{key}"><strong>{heading}</strong>'
-    f'<span>{DIRECTORY_DESCRIPTIONS[key]}</span><span class="pa-sv2-arrow" aria-hidden="true">↗</span></a>'
-    for key, heading, _, _ in GROUPS
-)
+# The two feature cards (Services redesign, 18 Dec 2026): each provider photograph is an approved, credited listing image,
+# used here with the founder's confirmation of wider PlotArt use (recorded in Atlas before release).
+FEATURES = [
+    ("transport", "Art Transport &amp; Delivery",
+     ("Local collection and delivery", "Nationwide transport", "Northern Ireland and cross-border",
+      "International shipping", "Shared artwork transport", "Specialist packing and crating"),
+     "Explore transport and delivery", ("ias-transport", 1128, 1128, 752), "Photo: Irish Art Services",
+     "A green Irish Art Services fine-art transport van"),
+    ("hanging", "Art Hanging &amp; Installation",
+     ("Professional artwork hanging", "Residential and commercial installation", "Specialist artwork installation"),
+     "Explore hanging and installation", ("hang-it-hung-wall", 1600, 1600, 900), "Photo: Hang-It",
+     "A row of framed photographs hung level along a living-room wall"),
+]
+
+
+def feature(f):
+    key, heading, items, cta, (stem, big, w, h), credit, alt = f
+    b = "assets/services/" + stem
+    return ('<a class="pa-sv3-card" href="#sv-%s" data-pa-track="services_choose_%s">'
+            '<span class="pa-sv3-photo"><picture><source type="image/webp" srcset="%s-800.webp 800w, %s-%d.webp %dw" sizes="(max-width:820px) 100vw, 50vw">'
+            '<img src="%s-%d.jpg" width="%d" height="%d" alt="%s" data-kind="Photograph" decoding="async"></picture>'
+            '<span class="pa-sv3-credit">%s</span></span>'
+            '<span class="pa-sv3-text"><h2>%s</h2><span class="pa-sv3-list">%s</span>'
+            '<span class="pa-sv3-cta">%s <span aria-hidden="true">→</span></span></span></a>'
+            % (key, key, b, b, big, big, b, big, w, h, alt, credit, heading,
+               "".join('<span>%s</span>' % i for i in items), cta))
+
+
+SERVICE_LINKS = "".join(feature(f) for f in FEATURES)
 
 BODY = """
 <div class="pa-services">
-<section class="pa-sv2-hero" id="services" aria-labelledby="svH"><div class="pa-wrap">
-  <h1 id="svH">Art Services &amp; Providers</h1>
-  <p class="pa-lede">Find independent art services by county, region or shipping route.</p>
-  <nav class="pa-sv2-jump" aria-label="Browse art services">%s</nav>
+<section class="pa-sv2-hero pa-sv3-hero" id="services" aria-labelledby="svH"><div class="pa-wrap">
+  <p class="pa-sv3-eyebrow">Art Services &amp; Providers</p>
+  <h1 id="svH">From the artist’s studio to your wall.</h1>
+  <p class="pa-lede">Discover independent specialists in artwork transport, delivery, packing and professional installation.</p>
+  <nav class="pa-sv3-cards" aria-label="Browse art services">%s</nav>
   <p class="pa-sv2-quote-link"><a href="#sv-quote">Before you ask for a quote</a></p>
 </div></section>
 
@@ -358,8 +394,8 @@ BODY = """
   <p>Details are as supplied by each provider and may change, so please confirm them directly. Listing a provider isn’t a recommendation for any particular job, and other providers may be listed in future.</p>
 </div></section>
 </div>
-""" % (SERVICE_LINKS, "\n\n".join(group(g) for g in GROUPS), DIRECTORY_BACK)
-assert all(any(p["key"] in keys for _, _, _, areas in GROUPS for _, keys in areas) for p in LISTED)
+""" % (SERVICE_LINKS, "\n\n".join(group(g) for g in PUBLIC_GROUPS), DIRECTORY_BACK)
+assert all(any(p["key"] in keys for g in PUBLIC_GROUPS for _, _, keys in g[3]) for p in LISTED)
 
 
 FINE = ("Artworks in PlotArt galleries are offered by their artists: PlotArt introduces buyers; the artist is the seller. "

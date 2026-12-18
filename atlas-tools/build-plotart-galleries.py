@@ -203,6 +203,36 @@ def statement():
     return '  <p class="pa-gx-line">%s</p>' % E(STATEMENT_LINE)
 
 
+# Homepage feature cards (founder briefs 18 Dec 2026): two compact landscape cards directly under the heading and its line,
+# before "Explore our galleries", each card one link. Art for Hire shows a work from the hire catalogue uncropped, as every
+# artwork on PlotArt (David King, Configuration Series - Red-Blue); Art Services shows Hang-It's approved, credited listing
+# photograph (wider PlotArt use confirmed by the founder, 18 Dec 2026, recorded in Atlas). Each card follows its page's
+# launch switch. They replace the former Art for Hire band after the galleries.
+HOME_FEATURES = (
+    ("art_for_hire_page", "art-for-hire/", "home_feature_art_for_hire", "Art for Hire", "Original art. For your space.",
+     "Explore Art for Hire",
+     '<span class="pa-hf-art"><img src="artists/david-king/img/configuration-series-red-blue-1-1200.webp" '
+     'srcset="artists/david-king/img/configuration-series-red-blue-1-600.webp 600w, artists/david-king/img/configuration-series-red-blue-1-1200.webp 1200w" '
+     'sizes="(max-width:720px) 34vw, 22vw" width="1200" height="900" alt="Configuration Series, Red-Blue, a geometric abstract painting by David King" '
+     'loading="lazy" decoding="async"></span>', "Configuration Series, Red-Blue, David King"),
+    ("services_page", "services.html", "home_feature_art_services", "Art Services", "From the artist’s studio to your wall.",
+     "Explore Art Services",
+     '<span class="pa-hf-photo"><picture><source type="image/webp" srcset="assets/services/hang-it-hung-wall-800.webp 800w, assets/services/hang-it-hung-wall-1600.webp 1600w" '
+     'sizes="(max-width:720px) 34vw, 50vw"><img src="assets/services/hang-it-hung-wall-1600.jpg" width="1600" height="900" '
+     'alt="A row of framed photographs hung level along a living-room wall" data-kind="Photograph" loading="lazy" decoding="async"></picture></span>',
+     "Photo: Hang-It"),
+)
+
+
+def home_features():
+    sw = SEO.switches()
+    cards = ['  <li class="pa-hf pa-hf--%s"><a href="%s" data-pa-track="%s">%s<span class="pa-hf-t"><h2>%s</h2><p>%s</p>'
+             '<span class="pa-hf-cta">%s <span aria-hidden="true">→</span></span></span><small class="pa-hf-credit">%s</small></a></li>\n'
+             % (href.split("/")[0].split(".")[0], href, track, media, h, line, cta, E(credit))
+             for switch, href, track, h, line, cta, media, credit in HOME_FEATURES if sw.get(switch) is True]
+    return ('<div class="pa-wrap pa-hf-wrap"><ul class="pa-hf-list n-%d" aria-label="More from PlotArt">\n%s</ul></div>\n' % (len(cards), "".join(cards))) if cards else ""
+
+
 def home_region(arts=None, avail=None, root=None):
     """avail: the homepage availability line's generated region (Commercial Conversion Sprint 1, founder approval 26 Nov
     2026): the discreet "Browse available artworks" link with its figures, directly after the gallery panels (design
@@ -219,7 +249,7 @@ def home_region(arts=None, avail=None, root=None):
     return (HOME_BEGIN + '\n<section class="pa-gx pa-gx--std" aria-labelledby="homeH">\n'
             '<div class="pa-wrap pa-gx-intro">\n'
             '  <h1 class="pa-gx-h1" id="homeH">A new home for Irish art.</h1>\n' + statement() + '\n'
-            '</div>\n'
+            '</div>\n' + home_features() +
             '<div class="pa-wrap pa-gx-explore" aria-labelledby="exploreGalleriesH">\n'
             '  <h2 class="pa-gx-explore-title" id="exploreGalleriesH">Explore our galleries.</h2>\n'
             '  <p class="pa-gx-explore-copy">Choose a gallery below, or use the gallery links at the top of the page.</p>\n'
