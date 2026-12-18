@@ -76,6 +76,24 @@
       if (enq) { enq.classList.remove('pa-btn--solid'); enq.classList.add('pa-btn--ghost'); }
       if (cta && cta.firstChild !== box) cta.insertBefore(box, cta.firstChild);
       box.hidden = false;
+      // The public price already includes the artist's delivery allowance; no surcharge is added.
+      // Show a price-adjacent label only for a confirmed, available online offer. Do not promise
+      // delivery for enquiry-only works or for addresses outside the offer's geographic scope.
+      if (Number.isInteger(it.delivery_cents) && it.delivery_cents >= 0) {
+        var price = document.querySelector('.pa-aw-price.is-available');
+        if (price && !price.querySelector('.pa-aw-delivery-badge')) {
+          var badge = document.createElement('span');
+          badge.className = 'pa-aw-delivery-badge';
+          badge.textContent = 'Ireland delivery included';
+          var scope = document.createElement('span');
+          scope.className = 'pa-aw-delivery-scope';
+          scope.textContent = it.delivery && it.delivery.islands === true
+            ? 'Insured delivery to the Republic of Ireland, including offshore islands.'
+            : 'Insured delivery to mainland Republic of Ireland. Offshore islands by enquiry.';
+          price.appendChild(badge);
+          price.appendChild(scope);
+        }
+      }
       // Art Services note (17 Dec 2026, founder check 18 Dec): when this online offer already includes insured delivery in
       // Ireland, the note under the purchase options must not suggest a separate delivery charge. It then points only to
       // what the price doesn't cover (installation, delivery outside Ireland); the link is unchanged. Text only, never HTML.
