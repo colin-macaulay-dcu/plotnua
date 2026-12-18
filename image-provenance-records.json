@@ -52861,6 +52861,56 @@
         "product-card"
       ],
       "review_status": "PREVIEW: awaiting founder review (18 Dec 2026)"
+    },
+    {
+      "asset": "assets/img/c24b39f4276e8b01.webp",
+      "sha256": "c24b39f4276e8b0172e7616b49c4c3eacd32a5e877fb879a7620c14678503594",
+      "bytes": 156006,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €20k–€30k (below budget) and Not sure: Concept Modular Signature Office (PREVIEW ONLY: exterior not verified)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS",
+      "atlas_product_id": "rec0lmoob3jo4FfNg",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-18"
+      },
+      "prompt": "Make one photorealistic architectural product illustration. Concept Modular Signature Office, an illustrative example based on its published written specification. Extremely compact cabin 3.5 m long, 2.15 m deep and 2.45 m tall. Galvanised steel frame concealed by smooth aluminium plate cladding with restrained seams, aluminium-framed low-E privacy glazing, faintly visible built-in desk and cabinetry. Use a simple low roof and modest scale, exterior finish and placement of openings illustrative. Do not copy the different Cabin 17 model. Camera at standing eye height, near-orthographic three quarter view with no wide-angle distortion. Entire roof and base fit inside the middle 78% of frame height, landscape 3:2. Simple natural Irish garden, no text, brands, people or watermarks.",
+      "prompt_basis": {
+        "status": "GENERATION_PROMPT_SUPPLIED",
+        "statement": "Generation prompt as supplied in generation-prompts.json (modern-garden-rooms-held-five, sha256 81984a39f7ff79790fcf79a8d98471dd2e141f31055e3e94e361d7fbade58d58), matched to this image by original PNG filename and card ID; the original's SHA-256 was verified against that file. Text prompt only, no image inputs."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.conceptmodular.ie/showcase/signature-office — Written exact model specifications verified. Supplier video could not be inspected. Roof, colour and openings are unverified. Preview only.",
+      "original": {
+        "filename": "concept-signature-office.png",
+        "sha256": "c22a0d4fe51b2120ce4f03243ec86d9d375a7a5116dedc17957793f5a70902f0",
+        "bytes": 2635029,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/modern-garden-rooms-held-five/ (generation-prompts.json, supplied 18 Dec 2026); original hash matches generation-prompts.json",
+        "content_credentials": "Embedded C2PA manifest (c2pa-python 0.39.1): issuer OpenAI OpCo, LLC, signed 18 Dec 2026; c2pa.created, digital source type trainedAlgorithmicMedia; no ingredients."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
+        "sha256": "c24b39f4276e8b0172e7616b49c4c3eacd32a5e877fb879a7620c14678503594"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "review_status": "PREVIEW: awaiting founder review (18 Dec 2026); exterior not verified, not for release"
     }
   ],
   "legacy_undeclared": [
