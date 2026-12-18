@@ -182,15 +182,29 @@ export async function setDeliveryOffer(env, artist, artworkId, b) {
   if (w.price_eur) R.checkBasketCover(d, w.price_eur * 100);
   const ret = R.returnProblems(d);
   if (ret.length) throw new Bad(`Give the return arrangements: ${ret.join('; ')}`, 400);
+  const auto = env.AUTO_DELIVERY_REVIEW === 'true';
+  if (auto && (!Number.isInteger(w.price_eur) || w.price_eur <= 0 || w.price_on_request || cents >= w.price_eur * 100))
+    throw new Bad('Set a valid displayed artwork price greater than the included delivery allowance first', 400);
   const t = now(), cur = await one(env, 'SELECT version FROM artwork_delivery_offers WHERE artwork_id = ?', w.id);
   await run(env, `INSERT INTO artwork_delivery_offers (artwork_id, artist_id, region, delivery_cents, delivery, version, approved_by, approved_at, withdrawn_at, created_at, updated_at)
     VALUES (?,?, 'IE', ?,?, 1, ?,?, NULL, ?,?) ON CONFLICT(artwork_id) DO UPDATE SET delivery_cents = excluded.delivery_cents, delivery = excluded.delivery,
     version = artwork_delivery_offers.version + 1, approved_by = excluded.approved_by, approved_at = excluded.approved_at, withdrawn_at = NULL, updated_at = excluded.updated_at`,
     w.id, artist.id, cents, JSON.stringify(d), 'artist:' + artist.email, t, t, t);
   const version = (cur ? cur.version : 0) + 1;
-  await offerEvent(env, { artwork_id: w.id, artist_id: artist.id, kind: 'saved', version, sha: await offerSha({ artwork_id: w.id, version, delivery_cents: cents, delivery: d }), actor: 'artist:' + artist.email });
-  // a new version is never approved: the founder reviews it before the artwork can be bought online (delivery safety, 22 Nov 2026)
-  return { artwork_id: w.id, delivery_cents: cents, version, review: 'awaiting_founder_review' };
+  const fingerprint = await offerSha({ artwork_id: w.id, version, delivery_cents: cents, delivery: d });
+  await offerEvent(env, { artwork_id: w.id, artist_id: artist.id, kind: 'saved', version, sha: fingerprint, actor: 'artist:' + artist.email });
+  // Only fully validated, artist-confirmed new versions qualify. A founder return stays an exception until a founder clears it.
+  // Record the system decision (never impersonate a founder); the existing exact-version/fingerprint and live-mode checks
+  // still gate checkout. Missing review schema fails closed and leaves the artwork enquiry-only.
+  let automaticallyApproved = false;
+  if (auto && await reviewsInstalled(env)) {
+    const result = await run(env, `INSERT INTO delivery_offer_reviews (id, artwork_id, artist_id, offer_version, offer_sha256, decision, note, reviewed_by, reviewed_at, livemode)
+      SELECT ?,?,?,?,?, 'approved', ?, 'system:delivery-validation', ?, ?
+      WHERE COALESCE((SELECT decision FROM delivery_offer_reviews WHERE artwork_id = ? ORDER BY reviewed_at DESC, rowid DESC LIMIT 1), '') <> 'returned'`,
+      rid('dr'), w.id, artist.id, version, fingerprint, 'Automatically validated artist-confirmed delivery offer; not a courier or insurance verification.', now(), env.ENVIRONMENT === 'production' ? 1 : 0, w.id);
+    automaticallyApproved = !!result.meta.changes;
+  }
+  return { artwork_id: w.id, delivery_cents: cents, version, review: automaticallyApproved ? 'approved' : 'awaiting_founder_review' };
 }
 export async function withdrawDeliveryOffer(env, artist, artworkId) {
   const r = await run(env, 'UPDATE artwork_delivery_offers SET withdrawn_at = ?, updated_at = ? WHERE artwork_id = ? AND artist_id = ? AND withdrawn_at IS NULL', now(), now(), artworkId, artist.id);
@@ -199,9 +213,9 @@ export async function withdrawDeliveryOffer(env, artist, artworkId) {
 }
 
 /* ---------------------------------------------------------------- delivery safety (22 Nov 2026): founder review of each delivery offer
-   An artwork is offered in the basket only while the founder's LATEST review of its delivery offer approves the CURRENT version
+   An artwork is offered in the basket only while the LATEST recorded review (system validation or founder) approves the CURRENT version
    and the exact content (a fingerprint of the charge and every delivery field). Any change the artist saves is a new version,
-   so an earlier approval stops counting until the founder reviews again. Reviews are append-only (migration 0022); without
+   so an earlier approval stops counting until the new version is validated or reviewed. Reviews are append-only (migration 0022); without
    that migration nothing is approved and every artwork stays enquiry-only. */
 export const DELIVERY_SCOPE = 'The displayed price includes insured delivery to addresses in the Republic of Ireland. Offshore islands are included only where the artwork’s offer says so. For delivery anywhere else, please enquire about the artwork.';
 export const REVIEW_STATEMENT = 'I have reviewed this exact delivery-included offer. The internal delivery allowance, promise of full-value transit cover, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork. The buyer will see one delivered price and no later delivery charge. The actual carrier, insurance confirmation and tracking will be recorded after purchase and before dispatch.';
@@ -225,7 +239,7 @@ export async function offerReview(env, o) {
   return { approved: true, state: 'approved', at: r.reviewed_at, by: r.reviewed_by, id: r.id, note: r.note };
 }
 const artistReviewView = r => ({ state: r.state, at: r.at || null, note: r.state === 'returned' ? r.note : null,
-  text: r.state === 'approved' ? 'Reviewed and approved by PlotArt' : r.state === 'returned' ? 'Returned by PlotArt: change the offer and save it again' : 'Waiting for PlotArt to review it' });
+  text: r.state === 'approved' ? (r.by === 'system:delivery-validation' ? 'Delivery details validated automatically' : 'Reviewed and approved by PlotArt') : r.state === 'returned' ? 'Returned by PlotArt: change the offer and save it again' : 'Waiting for PlotArt to review it' });
 async function offerEvent(env, { artwork_id, artist_id, kind, version, sha, actor }) {
   try { await run(env, 'INSERT INTO delivery_offer_events (id, artwork_id, artist_id, kind, offer_version, offer_sha256, actor, at) VALUES (?,?,?,?,?,?,?,?)', rid('de'), artwork_id, artist_id, kind, version, sha, actor, now()); }
   catch { /* migration 0022 not applied: the offer itself still records who approved it and when */ }
