@@ -13,6 +13,15 @@
    price, nothing personal. The link itself works exactly as before. */
 (function () {
   'use strict';
+  // International delivery is an enquiry route, not an online purchase promise.
+  var availablePrice = document.querySelector('.pa-aw-price.is-available');
+  if (availablePrice && !availablePrice.querySelector('.pa-aw-international')) {
+    var overseas = document.createElement('a');
+    overseas.className = 'pa-aw-international';
+    overseas.href = '../../buy-irish-art-from-abroad.html#how-to-enquire';
+    overseas.textContent = 'International delivery by enquiry';
+    availablePrice.appendChild(overseas);
+  }
   var box = document.querySelector('.pa-basket[data-pa-basket-origin][data-pa-artwork]');
   if (!box || !window.fetch) return;
   var origin = box.getAttribute('data-pa-basket-origin'), id = box.getAttribute('data-pa-artwork');
@@ -90,8 +99,9 @@
           scope.textContent = it.delivery && it.delivery.islands === true
             ? 'Insured delivery to the Republic of Ireland, including offshore islands.'
             : 'Insured delivery to mainland Republic of Ireland. Offshore islands by enquiry.';
-          price.appendChild(badge);
-          price.appendChild(scope);
+          var overseasLink = price.querySelector('.pa-aw-international');
+          price.insertBefore(badge, overseasLink);
+          price.insertBefore(scope, overseasLink);
         }
       }
       // Art Services note (17 Dec 2026, founder check 18 Dec): when this online offer already includes insured delivery in
