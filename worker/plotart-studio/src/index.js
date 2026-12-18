@@ -16,6 +16,7 @@ import * as GAR from './gallery-application-review.js';
 import { REVIEW_JS } from './application-review-ui.js';
 import * as H from './hire.js';
 import * as BK from './basket.js';
+import * as DP from './delivery-price.js';
 import * as BP from './basket-public.js';
 import * as BG from './basket-staging-gallery.js';     // multi-artist basket on the same checkout (development 21 Nov 2026): test mode only, off by default
 import * as CO from './checkout.js';   // managed checkout pilot (development 16 Nov 2026): test mode only, off by default
@@ -1817,7 +1818,12 @@ async function route(req, env) {
       if (p === '/api/admin/checkout/baskets' && m === 'GET') return json({ ok: true, ...(await BK.adminList(env)) });
       if (p === '/api/admin/checkout/baskets/artists' && m === 'GET') return json({ ok: true, ...(await BK.adminArtists(env)) });
       // delivery safety (22 Nov 2026): the founder reviews each exact delivery-offer version before it can be bought online
-      if (p === '/api/admin/checkout/baskets/offers' && m === 'GET') return json({ ok: true, ...(await BK.adminOffers(env)) });
+      if (p === '/api/admin/checkout/baskets/offers' && m === 'GET') {
+        const offers = await BK.adminOffers(env);
+        return json({ ok: true, ...offers, price_groups: await DP.deliveryPriceGroups(env, offers.offers, { one, all, latestVersion, liveVersion, isTest: T.isTest }) });
+      }
+      if (p === '/api/admin/checkout/baskets/delivery-prices' && m === 'POST')
+        return json({ ok: true, ...(await DP.prepareDeliveryPrices(env, me.email, await req.json().catch(() => null), { one, all, latestVersion, liveVersion, isTest: T.isTest, adminOffers: BK.adminOffers, Bad, changesOf: L.changes, tierOf: L.tierOf, now, rid })) });
       if ((mm = p.match(/^\/api\/admin\/checkout\/baskets\/offers\/([A-Za-z0-9_-]{1,64})\/review$/)) && m === 'POST') return json({ ok: true, ...(await BK.reviewOffer(env, me.email, mm[1], await req.json().catch(() => ({})))) });
       if (p === '/api/admin/checkout/baskets/eligibility' && m === 'GET') return json({ ok: true, ...(await BK.adminEligibility(env, String(url.searchParams.get('ids') || '').split(',').filter(Boolean))) });
       if ((mm = p.match(/^\/api\/admin\/checkout\/baskets\/(b[0-9a-z]+)(?:\/([a-z]+))?$/))) {
