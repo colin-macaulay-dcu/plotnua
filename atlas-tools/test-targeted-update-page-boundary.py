@@ -68,6 +68,17 @@ for nm, tg, og, exp in [("target organisation's A-Z state changes in place", {"r
     print("  %s  %s" % ("PASS" if ok else "FAIL", nm))
     if not ok:
         fails.append(nm)
+new_anchor = "recdDCBpXBKOa7leI"
+old_anchor = "recIy8ghdKxo7PTjP"
+relinked = PAGE.replace(hl, hl.replace(old_anchor, new_anchor), 1)
+for nm, anchors, exp in [
+        ("a new first product reanchors the verified maker index", {("Hansa24 Group", old_anchor, new_anchor)}, True),
+        ("an unverified maker anchor cannot be replaced", {("Other Maker", old_anchor, new_anchor)}, False)]:
+    got = G(PAGE, relinked, TGT, {"Hansa24 Group"}, anchors)
+    ok = (got is None) == exp
+    print("  %s  %s" % ("PASS" if ok else "FAIL", nm))
+    if not ok:
+        fails.append(nm)
 print("-" * 60)
 print("%s — %d failure(s)" % ("ALL PASS" if not fails else "FAILURES", len(fails)))
 sys.exit(1 if fails else 0)

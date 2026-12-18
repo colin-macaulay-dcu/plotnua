@@ -21166,6 +21166,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
 
   /* INSTALLATION — 22 distinct values, 435 rows, all of them shouted. */
   const PN_LABEL_INSTALL = {
+    'INSTALLED / ASSEMBLED INCLUDED \u2014 Supplier fitting or assembly is included in the published price.':
+      ['Installation included', 'Supplier fitting or assembly is included in the published price'],
     'TURNKEY INSTALLATION INCLUDED': ['Turnkey installation included', null],
     'DIY OR INSTALLED': ['DIY or installed', null],
     'DIY KIT ONLY': ['DIY kit only', null],
@@ -40696,6 +40698,18 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 };
+  const PN_LOGHOUSE_CARD_IMAGES = {
+    "recXLEgmjPEE8UIOP": {
+      "src": "assets/img/4dc6f3feb7534a39.webp",
+      "alt": "AI-generated concept illustration of the Ashford Contemporary Log Cabin, 4 m × 3 m, with Thermowood cladding and anthracite uPVC",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    "reczbw97koaxirUiS": {
+      "src": "assets/img/90321ecfbd739c04.webp",
+      "alt": "AI-generated concept illustration of the Studio ECO Garden Room, 6.2 m × 4.7 m, with Thermowood cladding and grey uPVC",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    }
+  };
   function pnSlCard(entry, idx, cardImages = null){
     const p = entry.product, ev = entry.pnSl || pnSlEvidence(entry);
     const li = document.createElement('li'); li.className = 'pn-sl-card';
@@ -41074,7 +41088,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     // The illustrations belong to a product, including when it appears in a different band.
     const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES,
-      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES };
+      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES, ...PN_LOGHOUSE_CARD_IMAGES };
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';

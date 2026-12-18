@@ -717,14 +717,34 @@ const FOUNDER_M1020_CARDS = [
 ].map(card => ({
   ...card, product_id: null, decision: FOUNDER_M1020_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS].find(card =>
+const FOUNDER_LOGHOUSE_DECISION = "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS";
+const FOUNDER_LOGHOUSE_CARDS = [
+  {
+    "sha256": "4dc6f3feb7534a396489256804bcc06308560fceff39a69612447e93fa355ffd",
+    "asset": "assets/img/4dc6f3feb7534a39.webp",
+    "product_id": "recXLEgmjPEE8UIOP",
+    "organisation": "Loghouse",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "90321ecfbd739c04492ef1917ed824d07ccbc42cb19623159599fb292b413467",
+    "asset": "assets/img/90321ecfbd739c04.webp",
+    "product_id": "reczbw97koaxirUiS",
+    "organisation": "Loghouse",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, decision: FOUNDER_LOGHOUSE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_M1020_DECISION].includes(card.decision)
+  && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
@@ -1246,7 +1266,7 @@ console.log('-'.repeat(74));
          question. An empty array is an assertion that nothing was fed in. */
       if (!Array.isArray(r.reference_inputs)) problems.push(`${r.asset}: reference_inputs absent, not []`);
     }
-    if ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION].includes(r.decision_ref) && founderCardException(r)) continue;
+    if (ORIGINAL_CONCEPT_DECISIONS.includes(r.decision_ref) && founderCardException(r)) continue;
     const hr = r.human_review || {};
     if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
   }

@@ -51815,6 +51815,66 @@
         "date": "2026-12-18",
         "attests": "Reviewed the desktop and mobile previews and approved this illustration, by its exact SHA-256, for use on its named product card in the Modern €10,000–€20,000 shortlist, with the AI illustration label and caption retained."
       }
+    },
+    {
+      "asset": "assets/img/4dc6f3feb7534a39.webp",
+      "sha256": "4dc6f3feb7534a396489256804bcc06308560fceff39a69612447e93fa355ffd",
+      "bytes": 132288,
+      "pixels": [
+        1000,
+        667
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: Ashford Contemporary Log Cabin, 4 m × 3 m, with Thermowood cladding and anthracite uPVC",
+      "decision_ref": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
+      "atlas_product_id": "recXLEgmjPEE8UIOP",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one original model-specific garden-room concept illustration for the PlotNua comparison card for Loghouse Ashford Contemporary Log Cabin 4 m wide by 3 m deep. Use only these verified characteristics: compact rectangular cabin footprint, warm external Thermowood timber cladding, an anthracite uPVC door and windows, low-profile steel roof. Show a restrained independent interpretation of door/window placement, front three-quarter view with full building in frame. A modest Irish back garden backdrop with soft overcast daylight. Refined architectural visualisation with slightly illustrative material rendering, landscape 3:2 crop with breathing room. No supplier photograph references, no attempt to copy a supplier photograph, no logo, text, dimensions, watermark, people or expensive unverified extras.",
+      "reference_inputs": [],
+      "specification_source": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-3m/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
+    },
+    {
+      "asset": "assets/img/90321ecfbd739c04.webp",
+      "sha256": "90321ecfbd739c04492ef1917ed824d07ccbc42cb19623159599fb292b413467",
+      "bytes": 114112,
+      "pixels": [
+        1000,
+        667
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept: Studio ECO Garden Room, 6.2 m × 4.7 m, with Thermowood cladding and grey uPVC",
+      "decision_ref": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
+      "atlas_product_id": "reczbw97koaxirUiS",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-18"
+      },
+      "prompt": "Create one original model-specific garden-room concept illustration for the PlotNua comparison card for Loghouse Studio ECO Garden Room 6.2 m wide by 4.7 m deep, the Thermowood variant. Use only verified defining characteristics: wide deep rectangular volume for a larger insulated SIP garden studio, unpainted warm external Thermowood cladding, grey uPVC double-glazed doors and windows. Use a simple low-profile roof and independent interpretation of opening placement, no cladding accents of a different material. Front three-quarter view with full building in frame from close garden level in understated suburban Irish planting with soft overcast daylight. Refined architectural visualisation with slightly illustrative material rendering, landscape 3:2 crop with breathing room. No supplier-photo references, no logo, no text, no watermark, no people, no annex.",
+      "reference_inputs": [],
+      "specification_source": "https://www.loghouse.ie/product/studio-eco-garden-room-6m-x-4m/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original concept generated without supplier image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ]
     }
   ],
   "legacy_undeclared": [

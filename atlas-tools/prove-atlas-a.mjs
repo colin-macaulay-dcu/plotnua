@@ -307,12 +307,13 @@ else {
        Product-Specific YEAR-ROUND USABILITY NOT ESTABLISHED, no longer an
        established read: -1 refused, +0 allowed. No other record moved. */
     // Two Jeszara Deluxe sizes add six scope-limited evidence reads.
-    refused === 1510 ? ok('1,510 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,510 scope-limited refusals, measured ' + refused);
+    // The 30 Loghouse configurations add ten scope-limited and 68 model-level reads.
+    refused === 1520 ? ok('1,520 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,520 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
     // Twelve Steeltech configurations add three model-level evidence reads each.
-    allowed === 638 ? ok('638 model-level established reads allowed')
-                    : bad('expected 638 model-level marks, measured ' + allowed);
+    allowed === 706 ? ok('706 model-level established reads allowed')
+                    : bad('expected 706 model-level marks, measured ' + allowed);
     const none = ['none', 'stated', 'deferred', 'negative', 'flat']
       .filter(s => marked({ state: s, scope: null, conflict: null }));
     none.length ? bad('states that must never be marked are: ' + none.join(', '))

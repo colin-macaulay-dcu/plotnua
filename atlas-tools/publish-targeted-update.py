@@ -342,7 +342,7 @@ AZ_TARGET_LINE = re.compile(r'^ {8}<li><a href="#p-(rec[A-Za-z0-9]{14})">([^<]+)
                                                 # Stage 3B D1(b) regional line (m.rg), nothing else
 
 
-def outside_text_change(rest_a, rest_b, targets, org_names):
+def outside_text_change(rest_a, rest_b, targets, org_names, anchor_changes=()):
     """None when page text outside the explorer config is unchanged except for numbers, or only
     GAINS A-Z index lines that link a target product and name a target organisation, or changes
     such a line's state in place; otherwise a short description of the first disallowed change.
@@ -367,7 +367,9 @@ def outside_text_change(rest_a, rest_b, targets, org_names):
                     # 12 Nov 2026 (release preparation, ISC Aran/Skellig removal): the line's first
                     # product link may move to ANOTHER TARGET product of the same organisation when
                     # its first product leaves the explorer; never to a non-target product.
-                    and ma.group(1) in targets and mb.group(1) in targets
+                    and mb.group(1) in targets
+                    and (ma.group(1) in targets
+                         or (html.unescape(ma.group(2)), ma.group(1), mb.group(1)) in anchor_changes)
                     and ma.group(2) == mb.group(2) and html.unescape(ma.group(2)) in org_names
                     for a, b in zip(oa[i1:i2], ob[j1:j2])):
                 continue
@@ -914,11 +916,16 @@ def boundary(root, wt, targets, org_names, rep):
         cb, mb = explorer_config(tb)
         if ca is None or cb is None:
             refuse("%s: maker explorer config not found" % page)
+        anchor_changes = set()
         for tab_a, tab_b in zip(ca["tabs"], cb["tabs"]):
             if tab_a.get("key") != tab_b.get("key"):
                 refuse("%s: explorer tabs changed" % page)
             ma_ = {x["m"]: x for x in tab_a.get("makers", [])}
             mb_ = {x["m"]: x for x in tab_b.get("makers", [])}
+            for name in org_names & ma_.keys() & mb_.keys():
+                # A new product can sort before the existing A-Z link target.
+                # Validate both anchors against the corresponding maker data.
+                anchor_changes.add((name, ma_[name]["p"][0][0], mb_[name]["p"][0][0]))
             for name in set(ma_) | set(mb_):
                 if name in org_names:
                     continue
@@ -933,7 +940,7 @@ def boundary(root, wt, targets, org_names, rep):
                     (page, tab_a.get("key"), tab_a.get("figures"), tab_b.get("figures")))
         rest_a = (ta[:ma.start(2)] + ta[ma.end(2):])
         rest_b = (tb[:mb.start(2)] + tb[mb.end(2):])
-        bad = outside_text_change(rest_a, rest_b, targets, org_names)
+        bad = outside_text_change(rest_a, rest_b, targets, org_names, anchor_changes)
         if bad:
             refuse("%s: page text outside the explorer figures would change: %s" % (page, bad))
     return moved

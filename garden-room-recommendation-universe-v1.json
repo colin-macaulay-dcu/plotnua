@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 615,
- "eligibleCount": 603,
- "highConfidenceCount": 190,
- "withCaveatCount": 413,
+ "sourceGardenRoomCount": 645,
+ "eligibleCount": 633,
+ "highConfidenceCount": 208,
+ "withCaveatCount": 425,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -17,14 +17,14 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 306,
- "unknownIrishAvailabilityCount": 309,
+ "confirmedIrishAvailabilityCount": 324,
+ "unknownIrishAvailabilityCount": 321,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 307,
+  "verified": 337,
   "present-unverified": 59,
   "quote-only": 15,
   "missing": 222
@@ -32,7 +32,7 @@
  "quoteOnlyPriceCount": 15,
  "organisationCount": 68,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "0e167337d04a556ab188a957d854492ed2a95f53ca050f6296867270c1e05e45",
+ "governedDigest": "b879130f8b7ba4c3713e0a7a6d65e3bb30f0461a8e5634eebb899a850836e273",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -555,6 +555,671 @@
      "presentationTier": "A"
     }
    ]
+  },
+  {
+   "id": "recTtoSx6LPDVshuk",
+   "name": "Anya Contemporary Log Cabin 6m × 4m",
+   "organisation": "Loghouse",
+   "productId": "recTtoSx6LPDVshuk",
+   "productCode": "PROD-001383",
+   "productName": "Anya Contemporary Log Cabin 6m × 4m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/anya-contemporary-log-cabin-6m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 23600,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 23600,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec0RPF8mhtCDA7hR"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec0RPF8mhtCDA7hR"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recXLEgmjPEE8UIOP",
+   "name": "Ashford Contemporary Log Cabin 4m × 3m",
+   "organisation": "Loghouse",
+   "productId": "recXLEgmjPEE8UIOP",
+   "productCode": "PROD-001385",
+   "productName": "Ashford Contemporary Log Cabin 4m × 3m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 14900,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 14900,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recCCACpUoz9B09e0"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recCCACpUoz9B09e0"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rechhovW3DNf2MNKu",
+   "name": "Ashford Contemporary Log Cabin 4m × 4m",
+   "organisation": "Loghouse",
+   "productId": "rechhovW3DNf2MNKu",
+   "productCode": "PROD-001384",
+   "productName": "Ashford Contemporary Log Cabin 4m × 4m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 16200,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 16200,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recEQVc1P519UmiYF"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recEQVc1P519UmiYF"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recc9Z4pbHa79a232",
+   "name": "Ava Contemporary Log Cabin 4m × 3m",
+   "organisation": "Loghouse",
+   "productId": "recc9Z4pbHa79a232",
+   "productCode": "PROD-001382",
+   "productName": "Ava Contemporary Log Cabin 4m × 3m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-4m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 16100,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 16100,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recmRlc0ekT018Rfz"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recmRlc0ekT018Rfz"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recio3vgWqV6E6nWP",
+   "name": "Ava Contemporary Log Cabin 5m × 3m",
+   "organisation": "Loghouse",
+   "productId": "recio3vgWqV6E6nWP",
+   "productCode": "PROD-001381",
+   "productName": "Ava Contemporary Log Cabin 5m × 3m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-5m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 17100,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 17100,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recY3Kq7kTe6sLRG9"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recY3Kq7kTe6sLRG9"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
   },
   {
    "id": "recD12mXzhW3zEo1K",
@@ -14640,6 +15305,134 @@
    "priceState": "eligible"
   },
   {
+   "id": "recGGEJJyaWnXwpfY",
+   "name": "ECO Garden Room 3.0m × 3.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recGGEJJyaWnXwpfY",
+   "productCode": "PROD-001367",
+   "productName": "ECO Garden Room 3.0m × 3.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-3-0m-x-3-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 19890,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 19890,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recCcDwq1FeoljrYa"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recCcDwq1FeoljrYa"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
    "id": "rech7TfmJLA8n4Jj9",
    "name": "ECO Garden Room 4.0m × 3.0m",
    "organisation": "Loghouse",
@@ -14808,6 +15601,134 @@
     "priceType": "Starting From",
     "evidenceScope": "Product-Specific",
     "lastPriceCheck": "2026-11-10",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recl5EAe5NeUxAbfW",
+   "name": "ECO Garden Room 4.0m × 3.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recl5EAe5NeUxAbfW",
+   "productCode": "PROD-001368",
+   "productName": "ECO Garden Room 4.0m × 3.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-3-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 22920,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 22920,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "rec5akiGwd2RJeSAe"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec5akiGwd2RJeSAe"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
    },
@@ -14988,6 +15909,134 @@
    "priceState": "eligible"
   },
   {
+   "id": "recsttJpvO8FKWGtk",
+   "name": "ECO Garden Room 4.0m × 4.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recsttJpvO8FKWGtk",
+   "productCode": "PROD-001369",
+   "productName": "ECO Garden Room 4.0m × 4.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-4-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 27090,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 27090,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "reco3JckybXeBiRzR"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reco3JckybXeBiRzR"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
    "id": "recr7HRb2CIqnyoAa",
    "name": "ECO Garden Room 5.0m × 3.0m",
    "organisation": "Loghouse",
@@ -15156,6 +16205,134 @@
     "priceType": "Starting From",
     "evidenceScope": null,
     "lastPriceCheck": "2026-11-10",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recZRWvTGx4FcQRz1",
+   "name": "ECO Garden Room 5.0m × 3.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recZRWvTGx4FcQRz1",
+   "productCode": "PROD-001370",
+   "productName": "ECO Garden Room 5.0m × 3.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 27090,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 27090,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recpao0l8D4DxCf1j"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recpao0l8D4DxCf1j"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
    },
@@ -15336,6 +16513,134 @@
    "priceState": "eligible"
   },
   {
+   "id": "recHgANkNQvioppT5",
+   "name": "ECO Garden Room 5.0m × 4.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recHgANkNQvioppT5",
+   "productCode": "PROD-001371",
+   "productName": "ECO Garden Room 5.0m × 4.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-4-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 31590,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 31590,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "reciJqtyBsnhz5DMr"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reciJqtyBsnhz5DMr"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
    "id": "rec6pnA2GkdMzlmPf",
    "name": "ECO Garden Room 6.0m × 3.0m",
    "organisation": "Loghouse",
@@ -15510,6 +16815,134 @@
    "priceState": "eligible"
   },
   {
+   "id": "rec0NykprX7IahOTA",
+   "name": "ECO Garden Room 6.0m × 3.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "rec0NykprX7IahOTA",
+   "productCode": "PROD-001372",
+   "productName": "ECO Garden Room 6.0m × 3.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-3-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 31240,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 31240,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recI44Oe7ieVbkaiX"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recI44Oe7ieVbkaiX"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
    "id": "recDHVxszqcxMTrXs",
    "name": "ECO Garden Room 6.0m × 4.0m",
    "organisation": "Loghouse",
@@ -15678,6 +17111,390 @@
     "priceType": "Starting From",
     "evidenceScope": "Product-Specific",
     "lastPriceCheck": "2026-11-10",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recnOQWknqfbXkNyJ",
+   "name": "ECO Garden Room 6.0m × 4.0m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recnOQWknqfbXkNyJ",
+   "productCode": "PROD-001373",
+   "productName": "ECO Garden Room 6.0m × 4.0m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-4-0m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 36420,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 36420,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "rec8dOGTeRTz2x3Wu"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec8dOGTeRTz2x3Wu"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recODrrEjdVVhjlIF",
+   "name": "ECO Garden Room 9.2m × 4.4m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recODrrEjdVVhjlIF",
+   "productCode": "PROD-001374",
+   "productName": "ECO Garden Room 9.2m × 4.4m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-9-2m-x-4-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 49610,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 49610,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recpHVQIujKzNoZhT"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recpHVQIujKzNoZhT"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "reczbwzic42zd7twf",
+   "name": "ECO Garden Room 9.2m × 4.4m — Thermowood finish",
+   "organisation": "Loghouse",
+   "productId": "reczbwzic42zd7twf",
+   "productCode": "PROD-001375",
+   "productName": "ECO Garden Room 9.2m × 4.4m — Thermowood finish",
+   "productType": "Turnkey insulated garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/eco-garden-room-9-2m-x-4-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 37480,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 37480,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recDiRVCKs4vZrI91"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recDiRVCKs4vZrI91"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
    },
@@ -49720,6 +51537,1469 @@
    "priceState": "not-verified"
   },
   {
+   "id": "recYDEfa3KQoMd5Sd",
+   "name": "Hybrid Log Cabin Aria 4m × 5m",
+   "organisation": "Loghouse",
+   "productId": "recYDEfa3KQoMd5Sd",
+   "productCode": "PROD-001449",
+   "productName": "Hybrid Log Cabin Aria 4m × 5m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-4m-x-5m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 24500,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 24500,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec619uXQedLSck4O"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec619uXQedLSck4O"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recBWMhvf0YnN3vlL",
+   "name": "Hybrid Log Cabin Aria 5m × 5m",
+   "organisation": "Loghouse",
+   "productId": "recBWMhvf0YnN3vlL",
+   "productCode": "PROD-001448",
+   "productName": "Hybrid Log Cabin Aria 5m × 5m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-5m-x-5m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Range-Level",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 27700,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — The supplier offers nationwide delivery for the range. Confirm the delivery charge for the site.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 27700,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec43O51XL1wo4znk"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec43O51XL1wo4znk"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recIHXPqRzpU4nrbD",
+   "name": "Hybrid Log Cabin Aria 6m × 5m",
+   "organisation": "Loghouse",
+   "productId": "recIHXPqRzpU4nrbD",
+   "productCode": "PROD-001447",
+   "productName": "Hybrid Log Cabin Aria 6m × 5m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-6m-x-5m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 31100,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 31100,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recgoyF83mxjXLsH2"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recgoyF83mxjXLsH2"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recnap1ZFZTEgZSdI",
+   "name": "Hybrid Log Cabin Nova 4m × 3m",
+   "organisation": "Loghouse",
+   "productId": "recnap1ZFZTEgZSdI",
+   "productCode": "PROD-001445",
+   "productName": "Hybrid Log Cabin Nova 4m × 3m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Range-Level",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 17600,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — The supplier offers nationwide delivery for the range. Confirm the delivery charge for the site.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 17600,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec4f76metboRmhKq"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec4f76metboRmhKq"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rec40GLrRzbq956q8",
+   "name": "Hybrid Log Cabin Nova 4m × 4m",
+   "organisation": "Loghouse",
+   "productId": "rec40GLrRzbq956q8",
+   "productCode": "PROD-001446",
+   "productName": "Hybrid Log Cabin Nova 4m × 4m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Range-Level",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 21000,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — The supplier offers nationwide delivery for the range. Confirm the delivery charge for the site.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 21000,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recJAexKkZeKtKUHQ"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recJAexKkZeKtKUHQ"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rec7IyEabywa7puy7",
+   "name": "Hybrid Log Cabin Nova 4m × 5m",
+   "organisation": "Loghouse",
+   "productId": "rec7IyEabywa7puy7",
+   "productCode": "PROD-001441",
+   "productName": "Hybrid Log Cabin Nova 4m × 5m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-5m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Range-Level",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 23700,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — The supplier offers nationwide delivery for the range. Confirm the delivery charge for the site.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    }
+   },
+   "price": 23700,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recXuOViqS8Ya6iGN"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recXuOViqS8Ya6iGN"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recK4nTiHYZ5mJ7o7",
+   "name": "Hybrid Log Cabin Nova 4m × 6m",
+   "organisation": "Loghouse",
+   "productId": "recK4nTiHYZ5mJ7o7",
+   "productCode": "PROD-001444",
+   "productName": "Hybrid Log Cabin Nova 4m × 6m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-6m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Range-Level",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 25700,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — The supplier offers nationwide delivery for the range. Confirm the delivery charge for the site.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 25700,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recwAELEn5IMQKQ3v"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recwAELEn5IMQKQ3v"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recuQImLOt9s9VJDu",
+   "name": "Hybrid Log Cabin Terra 4m × 4m",
+   "organisation": "Loghouse",
+   "productId": "recuQImLOt9s9VJDu",
+   "productCode": "PROD-001443",
+   "productName": "Hybrid Log Cabin Terra 4m × 4m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-4m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 19800,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 19800,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rechzzPf45jMNCs3I"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rechzzPf45jMNCs3I"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rect7v3hUmAWgWjWT",
+   "name": "Hybrid Log Cabin Terra 5m × 4m",
+   "organisation": "Loghouse",
+   "productId": "rect7v3hUmAWgWjWT",
+   "productCode": "PROD-001442",
+   "productName": "Hybrid Log Cabin Terra 5m × 4m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-5m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 22500,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 22500,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recSF3kvUCqB0L64a"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recSF3kvUCqB0L64a"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recq8nX17n2q49H2f",
+   "name": "Hybrid Log Cabin Terra 6m × 4m",
+   "organisation": "Loghouse",
+   "productId": "recq8nX17n2q49H2f",
+   "productCode": "PROD-001440",
+   "productName": "Hybrid Log Cabin Terra 6m × 4m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-6m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 24500,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 24500,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec7bmDwvk5G56oke"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec7bmDwvk5G56oke"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rec3f5ixmbUNppYkn",
+   "name": "Hybrid Studio Log Cabin 5.2m × 5.5m",
+   "organisation": "Loghouse",
+   "productId": "rec3f5ixmbUNppYkn",
+   "productCode": "PROD-001450",
+   "productName": "Hybrid Studio Log Cabin 5.2m × 5.5m",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/hybrid-log-cabin-5-2m-x-5-5m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 28800,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "Steel cladding on three sides with thermally treated pine cladding on the front",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 28800,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recFIPLOI5jJ1JKFm"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recFIPLOI5jJ1JKFm"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
    "id": "recl7aqko67sA8SGF",
    "name": "Igluoffice 1",
    "organisation": "Iglucraft",
@@ -56727,6 +60007,272 @@
     "basisLeadPhrase": "DIY KIT ONLY"
    },
    "priceState": "none"
+  },
+  {
+   "id": "rec8j5fyNSgYAbKVh",
+   "name": "Mila Contemporary Log Cabin 5m × 3m",
+   "organisation": "Loghouse",
+   "productId": "rec8j5fyNSgYAbKVh",
+   "productCode": "PROD-001380",
+   "productName": "Mila Contemporary Log Cabin 5m × 3m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-5m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 15900,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    }
+   },
+   "price": 15900,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "reccTF7W3wQ8hZyv4"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "reccTF7W3wQ8hZyv4"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recM0LKUQr7kCVIJm",
+   "name": "Mila Contemporary Log Cabin 6m × 3m",
+   "organisation": "Loghouse",
+   "productId": "recM0LKUQr7kCVIJm",
+   "productCode": "PROD-001379",
+   "productName": "Mila Contemporary Log Cabin 6m × 3m",
+   "productType": "Insulated timber garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-6m-x-3m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 18500,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "REPUBLIC OF IRELAND CONFIRMED — Delivery is free in Leinster. Outside Leinster, the supplier lists a charge of €1.70 per kilometre from Rathcoole.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 18500,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recZywSACm8JALz44"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recZywSACm8JALz44"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
   },
   {
    "id": "recBW2vBPcT0kOT1o",
@@ -84186,6 +87732,390 @@
     "priceType": "Starting From",
     "evidenceScope": null,
     "lastPriceCheck": "2026-11-10",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rece0evO5DNtEsGOP",
+   "name": "Studio ECO Garden Room 5.2m × 4.7m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "rece0evO5DNtEsGOP",
+   "productCode": "PROD-001376",
+   "productName": "Studio ECO Garden Room 5.2m × 4.7m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/studio-eco-garden-room-5m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 40775,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 40775,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recqVuLGQXQBzMKuY"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recqVuLGQXQBzMKuY"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recf9STcuWf7eHa29",
+   "name": "Studio ECO Garden Room 6.2m × 4.7m — External Rendering finish",
+   "organisation": "Loghouse",
+   "productId": "recf9STcuWf7eHa29",
+   "productCode": "PROD-001377",
+   "productName": "Studio ECO Garden Room 6.2m × 4.7m — External Rendering finish",
+   "productType": "Large modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/studio-eco-garden-room-6m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 46960,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "External rendering",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 46960,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "rechrIJfrO6D5Tta5"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rechrIJfrO6D5Tta5"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "reczbw97koaxirUiS",
+   "name": "Studio ECO Garden Room 6.2m × 4.7m — Thermowood finish",
+   "organisation": "Loghouse",
+   "productId": "reczbw97koaxirUiS",
+   "productCode": "PROD-001378",
+   "productName": "Studio ECO Garden Room 6.2m × 4.7m — Thermowood finish",
+   "productType": "Turnkey insulated garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recefOJGKHPwabRhV",
+     "name": "Loghouse"
+    }
+   ],
+   "productUrl": "https://www.loghouse.ie/product/studio-eco-garden-room-6m-x-4m/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Loghouse."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 35770,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "External Thermowood cladding",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLED / ASSEMBLED INCLUDED — Supplier fitting or assembly is included in the published price.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 35770,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "rec5BPbbsnwpNQxFS"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "INCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "ERECTED_SERVICES_UNKNOWN",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-16",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec5BPbbsnwpNQxFS"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-18",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "INSTALLED / ASSEMBLED INCLUDED"
    },
