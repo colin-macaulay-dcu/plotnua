@@ -96,9 +96,10 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
       form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
       hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
-  L27 Artwork browsing and header refinements (founder brief 8 Dec 2026): enlarged artwork views are one arrow-key and
-      on-screen-arrow carousel; previous/next artwork controls are copied beside the painting; the homepage and Contemporary
-      Klarna outlines fit their content; the standard-header Instagram control is visibly larger.
+  L27 Artwork browsing and header refinements (founder brief 8 Dec 2026; Contemporary Klarna placement 18 Dec 2026):
+      enlarged artwork views are one arrow-key and on-screen-arrow carousel; previous/next artwork controls are copied beside
+      the painting; the homepage Klarna outline fits its content; Contemporary uses a compact Klarna link beneath All artworks
+      in the right-hand hero action column; the standard-header Instagram control is visibly larger.
   L28 Klarna artwork marks and external artist websites (founder brief 10 Dec 2026): every artwork-card renderer uses the
       payment pilot's eligibility rule for one compact pink Klarna badge, and artist website links open in a new tab.
 """
@@ -1591,10 +1592,16 @@ need(all(x in _l27_js for x in ('pa-aw-stage', 'pa-aw-near-nav', 'pa-aw-near--',
      "L27 artwork pages must copy their real previous/next links into compact arrow-only controls midway beside the painting")
 _l27_home = open(os.path.join(PA, "index.html"), encoding="utf-8").read()
 _l27_gallery = open(os.path.join(PA, "gallery", "index.html"), encoding="utf-8").read()
-need('class="pa-wrap pa-klarna-top"' in _l27_home and 'class="pa-wrap pa-klarna-top"' in _l27_gallery
+need('class="pa-wrap pa-klarna-top"' in _l27_home
+     and 'class="pa-vg2-actions"' in _l27_gallery
+     and 'id="klarna" class="pa-klarna-mini"' in _l27_gallery
+     and '>Selected artworks</span></a>' in _l27_gallery
+     and 'Explore the works and payment options' not in _l27_gallery
      and re.search(r"\.pa-klarna-top\s*\{[^}]*display:\s*flex", _l27_css)
-     and re.search(r"\.pa-klarna-top \.pa-klarna\s*\{[^}]*width:\s*fit-content", _l27_css),
-     "L27 the homepage and Contemporary Klarna outlines must fit their content instead of spanning the page")
+     and re.search(r"\.pa-klarna-top \.pa-klarna\s*\{[^}]*width:\s*fit-content", _l27_css)
+     and re.search(r"\.pa-vg2-actions\s*\{[^}]*align-items:\s*flex-end", _l27_css)
+     and re.search(r"\.pa-klarna-mini\s*\{[^}]*width:\s*fit-content", _l27_css),
+     "L27 Klarna must stay compact on the homepage and sit beneath All artworks in the Contemporary action column")
 _l27_ig = re.findall(r"\.pa-head--std a\.pa-ig\s*\{([^}]*)", _l27_css)
 need(any('width:48px' in _r.replace(' ', '') and 'height:48px' in _r.replace(' ', '') for _r in _l27_ig)
      and re.search(r"\.pa-head--std a\.pa-ig svg\s*\{[^}]*width:\s*26px;[^}]*height:\s*26px", _l27_css),
