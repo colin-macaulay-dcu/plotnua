@@ -91,7 +91,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-18T10:57:25.393Z",
+  "approved_at": "2026-12-18T17:03:02.815Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-14T18:48:51.835Z",
   "licence_accepted_at": "2026-12-14T18:38:33.019Z",
@@ -99,7 +99,7 @@
   "permission_ref": "PA-PERM-av9nhqsreuk",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -110,6 +110,7 @@
    "availability": "available",
    "d_cm": 2,
    "description": "No place on earth as perfect to be\nas summer's splendour by the sea!\n\nPrice is unframed; please contact me for framing options",
+   "framing_option": "unframed",
    "h_cm": 76,
    "id": "wzmlsy2wuyg",
    "images": [
@@ -221,7 +222,8 @@
    "ai_note": null,
    "availability": "available",
    "d_cm": 2,
-   "description": "Sold as a three-piece series (triptych). 3x 50x70cm canvas, framed \n\nCold sea-spray drifting off the dark water\nmeets the warmth of wild lavender along the boardwalk.\nWhere salt air tangles with sun-warmed bloom,\nyou find the perfume of an Irish summer.",
+   "description": "Sold as a framed three-piece series (triptych). 3x 50x70cm canvas.\n\n\nCold sea-spray drifting off the dark water\nmeets the warmth of wild lavender along the boardwalk.\nWhere salt air tangles with sun-warmed bloom,\nyou find the perfume of an Irish summer.",
+   "framing_option": "framed",
    "h_cm": 75,
    "id": "wc66wfq3ucd",
    "images": [
@@ -362,6 +364,7 @@
    "availability": "available",
    "d_cm": 2,
    "description": "Framed original artwork.\n\n“The moon and the Pleiades have set,\nit is midnight,\ntime is passing,\nbut I sleep alone.”\n(Sappho)",
+   "framing_option": "framed",
    "h_cm": 75,
    "id": "wu3p5dljnhs",
    "images": [
@@ -502,6 +505,7 @@
    "availability": "available",
    "d_cm": 2,
    "description": "original artwork (2 x 75 x 100), sold as a two-piece series (Diptych), framed size approx. 81 x 155 x 4 cm; please contact me directly for framing options",
+   "framing_option": "optional",
    "h_cm": 100,
    "id": "wg9jh7i28k8",
    "images": [
