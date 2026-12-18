@@ -572,6 +572,7 @@ const WORK = {
   d_cm: v => L.num(v, 0.1, 2000, 'Depth (cm)', { optional: true }),
   price_eur: v => L.num(v, 1, 1000000, 'Price (€)', { optional: true, int: true }),
   price_on_request: v => (v ? 1 : 0),
+  framing_option: v => { if (v === null || v === '') return null; if (!L.FRAMING_OPTIONS.includes(v)) throw new Bad('Choose a framing option from the list'); return v; },
   description: v => L.text(v, 10, 1200, 'Description', { optional: true }),
   ai_involvement: v => { if (v && !L.AI.includes(v)) throw new Bad('Answer the AI question'); return v || null; },
   ai_note: v => L.text(v, 10, 400, 'AI disclosure', { optional: true }),

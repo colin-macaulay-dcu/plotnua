@@ -2073,3 +2073,6 @@ SELECT CASE WHEN (SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND na
   AND (SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name IN ('gallery_memberships_gallery', 'artwork_placements_artist', 'artwork_placements_gallery', 'image_use_requests_artist', 'image_use_consents_artist', 'gallery_display_choices_work')) = 6
   AND (SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'gallery_settings' AND sql LIKE '%gallery_id <> ''everyday'' OR status = ''open''%') = 1
   THEN 'migration 0041 complete' ELSE json('REFUSED: migration 0041 did not complete as declared') END AS closing_check;
+
+-- PlotArt Studio · migration 0042 · Optional artist-led framing, no existing records changed.
+ALTER TABLE artworks ADD COLUMN framing_option TEXT CHECK (framing_option IS NULL OR framing_option IN ('framed','unframed','optional','bespoke'));

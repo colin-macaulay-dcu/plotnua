@@ -640,6 +640,10 @@
         <div class="st-f"><label for="av">Availability</label><select id="av" data-avail>${Object.entries(AV).map(([k, v]) => `<option value="${k}"${w.availability === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div></div>
         <label class="st-check"><input type="checkbox" name="price_on_request"${w.price_on_request ? ' checked' : ''} style="accent-color:var(--terra);width:20px;height:20px"> Show “Price on request” instead</label>
       </section>
+      <section class="st-card"><h3>Framing options (optional)</h3>
+        <div class="st-f"><label for="framing_option">How is this artwork supplied?</label><select id="framing_option" name="framing_option">${Object.entries({ '': 'Not specified', framed: 'Artwork already framed', unframed: 'Artwork supplied unframed', optional: 'Optional framing available at an additional cost', bespoke: 'Bespoke framing available by enquiry' }).map(([k, v]) => `<option value="${k}"${(w.framing_option || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+        <p class="st-muted">You choose the framing style, materials and price. Collectors enquire through PlotArt and arrange framing directly with you. No change to your online checkout price.</p>
+      </section>
       <section class="st-card"><h3>Did AI play a meaningful part in making this work?</h3>
         <div class="st-radio">${[['none', 'No'], ['assisted', 'Yes: AI-assisted, made by me'], ['generated', 'Yes: generated entirely from prompts']].map(([k, v]) => `<label><input type="radio" name="ai_involvement" value="${k}"${w.ai_involvement === k ? ' checked' : ''}> ${v}</label>`).join('')}</div>
         <div id="ainote" ${w.ai_involvement && w.ai_involvement !== 'none' ? '' : 'hidden'}>${f('ai_note', 'Say briefly how (shown on the work’s page)', w.ai_note, { area: 1 })}</div>
