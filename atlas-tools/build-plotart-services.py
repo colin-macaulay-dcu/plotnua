@@ -233,7 +233,9 @@ GROUPS = [
          "Irish Art Services lists nationwide collection and delivery throughout the Republic of Ireland. FastLane Couriers "
          "serves Dublin first and arranges other destinations per booking. Maurice Ward Art Handling’s listing does not state "
          "an area, so confirm your route when you ask for a quote."),
-        ("dublin", "Dublin", ("db",), "DropBy is launching first in Dublin."),
+        ("dublin", "Dublin", ("fl", "db", "ias"),
+         "FastLane Couriers’ primary service area is Dublin. DropBy is launching first in Dublin. Irish Art Services lists "
+         "nationwide collection and delivery throughout the Republic of Ireland."),
         ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias"),
          "Irish Art Services lists regular services between Ireland and Northern Ireland. N.I. Couriers is based in County "
          "Antrim and has not confirmed cross-border routes, so ask about your destination."),
