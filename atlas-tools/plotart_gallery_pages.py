@@ -743,6 +743,8 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
     rows.append(("Size", "%s (%s)" % (cm, inch)))
     if w.get("year"):
         rows.append(("Year", str(w["year"])))
+    if w.get("framing_option") in ("framed", "unframed"):
+        rows.append(("Framing", "Already framed" if w["framing_option"] == "framed" else "Supplied unframed"))
     dl = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (E(k), E(v)) for k, v in rows)
     views = ""
     if len(imgs) > 1:
@@ -770,6 +772,8 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
     else:
         cta = '<a class="pa-btn pa-btn--ghost" href="%s" data-pa-track="artwork_enquiry_other"%s>Ask about %s\'s other work</a>%s' % (
             E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", E(a["display_name"]), enquiry_form(pkg, None, enquiry_endpoint))
+    framing = ('<p class="pa-aw-cta-note"><strong>Framing available — enquire for options</strong>. Arranged directly with the artist at an agreed additional cost.</p>'
+               if avail in ("available", "reserved") and w.get("framing_option") in ("optional", "bespoke") else "")
     ai = ""
     if w["ai_involvement"] != "none":
         ai = '<p class="pa-aw-ai"><strong>AI disclosure.</strong> %s</p>' % E(w["ai_note"])
@@ -799,7 +803,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
 %s""" % (E(a["display_name"]), E(w["title"]), E(d["file"]), E(srcset(im, "img/")), d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)), views,
        E(a["display_name"]), E(w["title"]), credit,
        E(a["display_name"]), ' <span class="pa-gcard-badge">Founding Artist</span>' if a.get("founding") else "",
-       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, services_note(avail) if not preview else "", dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
+       E(w["title"]), avail.replace("_", "-"), E(price_line(w)), klarna_notice, cta, framing + (services_note(avail) if not preview else ""), dl,   # the buttons directly under the price (Sprint 1, 26 Nov 2026)
        ('<p class="pa-aw-desc">%s</p>' % E(w["description"])) if w.get("description") else "",
        ai, MORE_LINKS + (("\n      " + related_line(pkg, w)) if related_line(pkg, w) else ""), nav, more_by(pkg, w))
     return re.sub(r"(?m)^[ \t]+$", "", body)
