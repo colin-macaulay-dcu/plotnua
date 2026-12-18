@@ -241,7 +241,7 @@ check('B3 ineligible works are refused with a buyer-friendly reason and never pr
 check('B4 the gallery (plotnua.ie) may read eligibility cross-origin; nothing else is exposed', r.h.get('Access-Control-Allow-Origin') === 'https://plotnua.ie');
 
 console.log('— buyer: open a basket (two artists, one card entry)');
-const BUYER = { name: 'Bríd Buyer', email: 'brid@example.test', address_line1: '7 Harbour Road', address_line2: '', town: 'Kinsale', county: 'Cork', eircode: 'P17 XY12', phone: '+353 21 555 0199', island: 'no' };
+const BUYER = { name: 'Bríd Buyer', email: 'brid@example.test', address_line1: '7 Harbour Road', address_line2: '', town: 'Kinsale', county: 'Cork', eircode: 'P17 XY12', phone: '+353 21 555 0199' };
 const basketReq = (artworks, extra = {}) => ({ artworks, accept_terms: 'PA-BBT-TEST-01', ...BUYER, ...extra });
 const SEEDB = [{ id: 'wagal1', img: 'https://plotnua.ie/plotart/artists/gale/img/g1.png' }, { id: 'wafnd1', img: 'https://plotnua.ie/plotart/artists/fia/img/g2.png' }, { id: 'wagal2', img: 'https://plotnua.ie/plotart/artists/gale/img/g3.png' }];
 await shot('1-basket-desktop', '/basket', { basket: SEEDB });
@@ -249,7 +249,7 @@ await shot('2-basket-mobile', '/basket', { basket: SEEDB, width: 390, height: 84
 r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1']), origin: 'https://evil.example' });
 check('B5 another origin cannot open a basket', r.s === 403);
 r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1'], { accept_terms: '' }) });
-check('B6 the purchase terms must be accepted', r.s === 400 && /terms/.test(r.j.error));
+check('B6 checkout must submit the current purchase terms version', r.s === 400 && /terms/.test(r.j.error));
 r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1'], { county: 'Antrim' }) });
 check('B7 delivery is to the Republic of Ireland only (county checked)', r.s === 400 && /Republic of Ireland/.test(r.j.error));
 r = await pub('POST', '/basket/checkout', { json: basketReq(['wagal1', 'wafnd1'], { expected_total_cents: 1 }) });
@@ -873,9 +873,9 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   check('DS15 a buyer who says the address is on an offshore island cannot buy an artwork whose offer does not cover islands: directed to enquire', r.s === 409 && /offshore island/.test(r.j.error) && /enquire/.test(r.j.error), r.j);
   r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], { ...ISL, island: 'no' }) });
   check('DS16 an address naming an offshore island (Inis Oírr) is treated as an island even if the box says no', r.s === 409 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], { island: undefined }) });
-  check('DS17 the buyer must answer the island question', r.s === 400 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds3'], { ...ISL, island: 'yes' }) });
+  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], ISL) });
+  check('DS17 an island address is automatically detected without any declaration', r.s === 409 && /offshore island/.test(r.j.error), r.j);
+  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds3'], ISL) });
   const ib = r.j && r.j.url ? await one("SELECT * FROM checkout_baskets ORDER BY created_at DESC, rowid DESC LIMIT 1") : null;
   const io = ib ? await one('SELECT delivery FROM checkout_orders WHERE enquiry_ref = ?', ib.reference) : null;
   check('DS18 an artwork whose founder-approved offer includes islands can be bought for an island address (recorded on the order)', r.s === 200 && !!r.j.url && /offshore island/.test(JSON.parse(io.delivery).destination) && JSON.parse(io.delivery).destination_country === 'IE', r.j);
@@ -886,6 +886,8 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   const iScope = bp.t.indexOf('includes insured delivery to addresses in the Republic of Ireland'), iForm = bp.t.indexOf('id="buy"');
   check('DS19 the basket page states insured delivery is included in Ireland before the buyer starts checkout, and the county field says Republic of Ireland',
     iScope > 0 && iScope < iForm && /County \(Republic of Ireland\)/.test(bp.t) && /offshore island/.test(bp.t), { iScope, iForm });
+  check('DS19a simple checkout has no island question or purchase-terms checkbox; purchase terms remain linked beside Buy now',
+    !/name="island"|name="accept"|I have read the/.test(bp.t) && /By selecting Buy now, you agree to the <a id="terms"/.test(bp.t) && /accept_terms:data.terms/.test(bp.t), bp.t.slice(0, 1000));
   const gp = readFileSync(HERE + '../../atlas-tools/plotart_gallery_pages.py', 'utf8');
   check('DS20 the artwork-page basket note (gallery generator) says online purchase delivers in the Republic of Ireland only', /Online purchase delivers in the Republic of Ireland only; for delivery elsewhere, please enquire/.test(gp));
 

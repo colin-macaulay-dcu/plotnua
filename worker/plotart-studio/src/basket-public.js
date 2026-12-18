@@ -118,10 +118,8 @@ function basketPage(env) {
 <label>County (Republic of Ireland)<select name="county" required><option value="">Choose…</option>${counties}</select></label></div>
 <div class="two"><label>Eircode<input type="text" name="eircode" autocomplete="postal-code" maxlength="8"></label>
 <label>Telephone (for delivery)<input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label></div>
-<fieldset class="isl"><legend>Is this address on an offshore island (not connected to the mainland by road)?</legend>
-<label class="check"><input type="radio" name="island" value="no" required><span>No</span></label><label class="check"><input type="radio" name="island" value="yes"><span>Yes</span></label>
-<p class="small muted" id="isl-note">Islands are delivered online only where an artwork’s delivery offer includes them. Otherwise, please enquire about the artwork.</p></fieldset></fieldset>
-<label class="check"><input type="checkbox" name="accept" id="accept" required><span>I have read the <a id="terms" target="_blank" rel="noopener">purchase terms</a>. Each artwork is sold by its artist.</span></label>
+</fieldset>
+<p class="nx" style="margin:18px 0 12px">By selecting Buy now, you agree to the <a id="terms" target="_blank" rel="noopener">purchase terms</a>. Each artwork is sold by its artist.</p>
 <p id="err" class="note err" role="alert" hidden></p><button class="btn" type="submit" id="pay">Buy now</button><p class="nx">Next, enter your card on Stripe’s secure page and select <strong>Save</strong> there to complete your purchase.</p></form>
 <p id="closed" class="note" hidden>Online purchase is not open at the moment. You can enquire about any artwork from its page.</p></aside></div>`;
   const script = `(function(){'use strict';
@@ -152,7 +150,7 @@ renderSellers(data.items.filter(function(i){return i.ok}));
 var ok=data.items.filter(function(i){return i.ok}),artists={};ok.forEach(function(i){artists[i.artist]=1});
 document.getElementById('t-tot').textContent=eur(data.totals.total_cents);
 var can=data.open&&ok.length>0&&ok.length===data.items.length;form.hidden=!data.open||!ok.length;document.getElementById('closed').hidden=data.open;
-document.getElementById('pay').disabled=!can;document.getElementById('pay').textContent=payLabel();if(data.terms){var t=document.getElementById('terms');t.href='/terms/'+data.terms.doc_id+'.html';t.textContent='purchase terms ('+data.terms.doc_id+')'}
+document.getElementById('pay').disabled=!can;document.getElementById('pay').textContent=payLabel();if(data.terms){var t=document.getElementById('terms');t.href='/terms/'+data.terms.doc_id+'.html';t.textContent='purchase terms'}
 if(ok.length!==data.items.length&&ok.length)showErr('Remove the artworks that are no longer available to continue.');else hideErr()}
 function renderSellers(ok){var box=document.getElementById('sellers');box.textContent='';var by={},order=[];
 ok.forEach(function(i){var k=i.artist_id||i.artist;if(!by[k]){by[k]={name:i.artist,info:i.seller_info||{},works:[]};order.push(k)}by[k].works.push(i)});
@@ -164,16 +162,14 @@ var ret=g.works.map(function(i){var r=i.returns||{};return el('p',{text:(g.works
 box.appendChild(el('details',{'class':'sri'},[el('summary',{text:'Seller and returns information · '+(g.name||'Artist')}),dl].concat(g.works.length>1?[el('p',{text:'Returns:'})]:[]).concat(ret)))})}
 function payLabel(){return data&&data.totals&&data.totals.total_cents?'Buy now · '+eur(data.totals.total_cents)+' total':'Buy now'}
 function showErr(m){var e=document.getElementById('err');e.textContent=m;e.hidden=false}function hideErr(){document.getElementById('err').hidden=true}
-function refresh(){if(!list.length){data=null;render();return}fetch('/api/basket/items?ids='+encodeURIComponent(list.map(function(x){return x.id}).join(',')),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){data=j;render()}).catch(function(){showErr('Your basket could not be loaded. Please try again.')})}
+function refresh(){if(!list.length){data=null;render();return Promise.resolve()}return fetch('/api/basket/items?ids='+encodeURIComponent(list.map(function(x){return x.id}).join(',')),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){data=j;render()}).catch(function(){showErr('Your basket could not be loaded. Please try again.')})}
 form.addEventListener('submit',function(e){e.preventDefault();hideErr();var f=form.elements;
-if(!document.getElementById('accept').checked){showErr('Please read and accept the purchase terms.');return}
-var isl=form.querySelector('input[name=island]:checked');if(!isl){showErr('Please say whether the delivery address is on an offshore island.');return}
-if(isl.value==='yes'){var no=data.items.filter(function(i){return i.ok&&!i.delivery.islands});if(no.length){showErr('“'+(no[0].title||'An artwork')+'” can’t be delivered to an offshore island through online purchase. Please remove it and enquire about it instead.');return}}
+if(!data||!data.open||!data.terms){showErr('Checkout is not available. Please refresh your basket.');return}
 var b={artworks:data.items.filter(function(i){return i.ok}).map(function(i){return i.id}),expected_total_cents:data.totals.total_cents,accept_terms:data.terms&&data.terms.doc_id,
-name:f.name.value,email:f.email.value,address_line1:f.address_line1.value,address_line2:f.address_line2.value,town:f.town.value,county:f.county.value,eircode:f.eircode.value,phone:f.phone.value,island:isl.value};
+name:f.name.value,email:f.email.value,address_line1:f.address_line1.value,address_line2:f.address_line2.value,town:f.town.value,county:f.county.value,eircode:f.eircode.value,phone:f.phone.value};
 var btn=document.getElementById('pay');btn.disabled=true;btn.textContent='Opening checkout…';
 fetch('/basket/checkout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-.then(function(r){if(r.ok&&r.j.url){location.href=r.j.url;return}btn.disabled=false;btn.textContent=payLabel();showErr(r.j.error||'Something went wrong. Please try again.');refresh()})
+.then(function(r){if(r.ok&&r.j.url){location.href=r.j.url;return}btn.disabled=false;btn.textContent=payLabel();var msg=r.j.error||'Something went wrong. Please try again.';showErr(msg);refresh().then(function(){showErr(msg)})})
 .catch(function(){btn.disabled=false;btn.textContent=payLabel();showErr('Something went wrong. Please try again.')})});
 refresh();})();`;
   return page(env, 'Your basket', body, { script });
