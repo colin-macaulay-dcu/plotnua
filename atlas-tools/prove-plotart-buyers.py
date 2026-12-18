@@ -51,16 +51,18 @@ for path in SEO.GUIDE_PATHS + SEO.EDITORIAL_PATHS:
     check(path + ': one H1 and unique IDs', parsed.h1 == 1 and len(parsed.ids) == len(set(parsed.ids)))
     if path in SEO.GENERATED_PATHS:
         check(path + ': exact approved generated region', C.update(doc, path, packages) == doc)
-    if path in SEO.EDITORIAL_PATHS:
+    if path in SEO.RECOMMEND_PATHS:
         # Sprint 1 (26 Nov 2026): the living-room guide carries ONE generated region (price-band recommendations);
         # outside it the page is exactly the editorial copy, which still never reads artist inventory
         check(path + ': editorial copy outside the one generated region never reads artist inventory', C.outside(doc) == C.outside(B['render'](path, [])))
+    if path in SEO.EDITORIAL_PATHS and path not in SEO.GENERATED_PATHS:
+        check(path + ': static guide never reads artist inventory', doc == B['render'](path, []))
     check(path + ': local links and anchors resolve', all(
         (ref[1:] in parsed.ids if ref.startswith('#') else (ROOT / 'plotart' / ref.split('#')[0] / ('index.html' if ref.endswith('/') else '')).exists())
         for ref in parsed.links if not ref.startswith(('https:', 'http:', 'mailto:', '/'))))
-    # the one approved purchasing sentence (Sprint 1, founder approval 26 Nov 2026) may name the secure checkout;
+    # the approved purchasing sentence (founder approval 18 Dec 2026) may name the secure checkout;
     # nothing else on a guide may (no form, no basket, no "buy now")
-    _approved = "Selected works can be bought online through PlotArt’s secure checkout, where you see the delivery cost, the seller’s details and the returns arrangements before you pay."
+    _approved = "Selected works can be bought online through PlotArt’s secure checkout, with insured delivery within the Republic of Ireland included in the displayed price; seller details and returns arrangements are shown before you pay."
     check(path + ': no checkout, new form or purchase claim beyond the approved sentence', not re.search(r'<form|add to cart|add to basket|buy now|checkout', doc.replace(_approved, ''), re.I))
     check(path + ': all images have alt text and explicit dimensions', all('alt' in i and i.get('width') and i.get('height') for i in parsed.images))
     check(path + ': no numeric price outside the generated region', '€' not in (C.outside(doc) if path in SEO.GENERATED_PATHS else doc))

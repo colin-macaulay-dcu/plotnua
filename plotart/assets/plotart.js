@@ -433,3 +433,95 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+// Live delivery labels on artwork cards. The current checkout response is the authority;
+// the public gallery exports only map an artwork URL to its stable ID. A missing, paused,
+// unavailable or mismatched offer never becomes a delivery promise. No customer data is sent.
+(function () {
+  'use strict';
+  function init() {
+    if (!window.fetch) return;
+    var checkout = 'https://plotart-checkout.colin-a41.workers.dev';
+    var cards = Array.from(document.querySelectorAll('.pa-ag-work.is-available, .pa-coll-work, .pa-fa-item, .pa-op-item'));
+    var cache = new Map(), pending = [], timer, busy = false, closed = false;
+    function cardInfo(card) {
+      var link = card.querySelector('a.pa-ag-tile, a.pa-coll-art, .pa-fa-work a');
+      var price = card.querySelector('.pa-ag-status, .pa-coll-price, .pa-fa-price');
+      if (!link || !price) return null;
+      var url = new URL(link.href, location.href);
+      if (url.origin !== location.origin) return null;
+      var match = url.pathname.match(/^(.*\/artists\/[a-z0-9-]+\/)([a-z0-9-]+)\.html$/);
+      if (!match || match[2] === 'index') return null;
+      return { price: price, gallery: match[1] + 'gallery.json', slug: match[2] };
+    }
+    function gallery(path) {
+      if (!cache.has(path)) cache.set(path, fetch(path, { credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (p) { return p && Array.isArray(p.works) ? p.works : []; })
+        .catch(function () { return []; }));
+      return cache.get(path);
+    }
+    function badge(info, item) {
+      if (!item || item.ok !== true || !Number.isInteger(item.delivery_cents) || item.delivery_cents < 0 ||
+          item.total_cents !== info.expectedCents || info.price.parentNode.querySelector('.pa-card-delivery-badge')) return;
+      var label = document.createElement('span');
+      label.className = 'pa-card-delivery-badge';
+      label.textContent = 'Ireland delivery included';
+      label.title = item.delivery && item.delivery.islands === true
+        ? 'Insured delivery to the Republic of Ireland, including offshore islands.'
+        : 'Insured delivery to mainland Republic of Ireland; offshore islands by enquiry.';
+      label.setAttribute('aria-label', label.textContent + '. ' + label.title);
+      info.price.insertAdjacentElement('afterend', label);
+    }
+    async function flush() {
+      if (busy) return;
+      busy = true;
+      try {
+        while (pending.length) {
+          var chunk = pending.splice(0, 10);
+          var infos = await Promise.all(chunk.map(async function (info) {
+            var works = await gallery(info.gallery);
+            var work = works.find(function (w) {
+              return w.slug === info.slug && w.availability === 'available' &&
+                !w.price_on_request && Number.isInteger(w.price_eur) && w.price_eur > 0 &&
+                /^[A-Za-z0-9_-]{1,64}$/.test(w.id || '');
+            });
+            if (!work) return null;
+            var shown = (info.price.textContent || '').match(/€\s*([\d,]+)(?:\.00)?/);
+            if (!shown || Number(shown[1].replace(/,/g, '')) !== work.price_eur) return null;
+            info.id = work.id;
+            info.expectedCents = work.price_eur * 100;
+            return info;
+          }));
+          infos = infos.filter(Boolean);
+          if (!infos.length) continue;
+          var ids = Array.from(new Set(infos.map(function (i) { return i.id; })));
+          var r = await fetch(checkout + '/api/basket/items?ids=' + encodeURIComponent(ids.join(',')),
+            { mode: 'cors', credentials: 'omit' }).catch(function () { return null; });
+          var data = r && r.ok ? await r.json().catch(function () { return null; }) : null;
+          if (data && data.open === false) { closed = true; pending.length = 0; break; }
+          if (!data || data.open !== true || !Array.isArray(data.items)) continue;
+          infos.forEach(function (info) { badge(info, data.items.find(function (item) { return item.id === info.id; })); });
+        }
+      } finally { busy = false; }
+    }
+    function queue(card) {
+      if (closed) return;
+      var info = cardInfo(card);
+      if (!info) return;
+      pending.push(info);
+      clearTimeout(timer);
+      timer = setTimeout(flush, 75);
+    }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { observer.unobserve(entry.target); queue(entry.target); }
+        });
+      }, { rootMargin: '600px 0px' });
+      cards.forEach(function (card) { observer.observe(card); });
+    } else cards.forEach(queue);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

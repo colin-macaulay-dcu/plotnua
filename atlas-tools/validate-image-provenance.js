@@ -743,8 +743,32 @@ const FOUNDER_LOGHOUSE_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_LOGHOUSE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS].find(card =>
+/* PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS (Colin MacAulay, 18 Dec 2026): two OpenAI ImageGen
+   concept illustrations for two Atlas product cards (Sprout Pod 3.0 x 2.0 m; Modular House, The Studio 25 m2),
+   approved by the exact SHA-256 of each WebP. Pinned like the other original-concept decisions: file, path,
+   Atlas product id, organisation, product-card on your-plot.html, exact caption, empty reference_inputs and
+   supplier permission NOT_GRANTED. Record: governance/PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS.md. */
+const FOUNDER_STUDIO_SPROUT_DECISION = "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS";
+const FOUNDER_STUDIO_SPROUT_CARDS = [
+  {
+    "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6",
+    "asset": "assets/img/3af1e311f4391db4.webp",
+    "product_id": "recJSRoTiZ7nXLGOq",
+    "organisation": "Sprout Pod",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b",
+    "asset": "assets/img/99033b3a0d445c17.webp",
+    "product_id": "recbwAaAUFUWj5OvT",
+    "organisation": "Modular House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, decision: FOUNDER_STUDIO_SPROUT_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id

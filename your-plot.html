@@ -10084,6 +10084,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   .pn-sl-line .pn-sl-line-t{ flex:1 1 0; min-width:0; }
   .pn-sl-line.is-price .pn-sl-line-t{ flex:0 1 auto; }
   .pn-sl-aicard img{ object-fit:cover; }
+  /* Concept Modular Cabin 17 m²: on the narrow 16:9 phone crop, give the entrance and glazing more of the frame
+     (desktop keeps the full source framing, which already shows them). */
   .pn-sl-aicap{ margin:0; padding:8px 18px 0; font:400 12px/1.45 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-line-n{ flex-basis:100%; font:400 12.5px/1.45 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
   .pn-sl-line.is-price .pn-sl-line-t{ font:600 17px/1.3 var(--pj-sans,'Hanken Grotesk',sans-serif); }
@@ -10127,6 +10129,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   @media (max-width:600px){
     .pn-sl-grid{ grid-template-columns:1fr; gap:12px; }
     .pn-sl-card figure.pn-sl-media{ aspect-ratio:16/9; }
+    .pn-sl-aicard.is-entrance-crop img{ transform:scale(1.12); transform-origin:92% 55%; }
     .pn-sl-body{ padding:12px 14px 12px; gap:6px; }
     .pn-sl-name{ font-size:21px; margin:0 0 4px; }
     .pn-sl-line{ font-size:14px; }
@@ -31769,8 +31772,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
      the imagery appears") is met by turning the governed credit chip into
      a link to that supplier's own site -- the linkBack apply_authorised_
      imagery.py writes from the canonical rights record. Garden Home
-     surfaces only (results cards, Option Detail, My Plot); Garden Room
-     keeps its shipped chip. No linkBack, or not https: the chip stays as
+     surfaces (results cards, Option Detail, My Plot) and, from 18 Dec 2026,
+     the Garden Room shortlist cards; other Garden Room surfaces keep their
+     shipped chip. No linkBack, or not https: the chip stays as
      plain text, exactly as before. Called only after pnAttachImageCredit()
      has painted a gated image, so it can never add a link to an image the
      gate refused. */
@@ -40509,9 +40513,14 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       "caption": "AI illustration of this model. Supplier-approved imagery pending."
     },
     "recbwAaAUFUWj5OvT": {
-      "src": "assets/img/b96c8bad092cfc38.png",
-      "alt": "AI-generated illustration. Ribbed metal garden studio with a glazed door",
-      "caption": "AI illustration of this model. Supplier-approved imagery pending."
+      "src": "assets/img/99033b3a0d445c17.webp",
+      "alt": "AI-generated concept illustration of a 5 by 5 metre contemporary garden studio with composite cladding and uPVC glazing",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    "recJSRoTiZ7nXLGOq": {
+      "src": "assets/img/3af1e311f4391db4.webp",
+      "alt": "AI-generated concept illustration of a compact 3.0 by 2.0 metre garden room in anthracite metal panels",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
     },
     "recnBe46LKTCzLJ3P": {
       "src": "assets/img/a6caf288f63c8547.png",
@@ -40728,6 +40737,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       img.addEventListener('error', () => pnSlToText(li));
       img.addEventListener('load', () => { if (img.naturalWidth < 120 || img.naturalHeight < 90) pnSlToText(li); else li.setAttribute('data-image', 'loaded'); });
       if (pnPaintGoverned(img, im, cap)) {
+        /* The grant's link back (e.g. IPO-007): the visible credit opens the maker's own site. */
+        pnHomeCreditLink(cap, im);
         if (/^visualisation/i.test(im.alt || '')) { const v = document.createElement('span'); v.className = 'pn-sl-kind'; v.textContent = 'Visualisation'; media.appendChild(v); }
         media.append(img, cap); li.appendChild(media); li.setAttribute('data-image', 'pending');
       }
@@ -40739,12 +40750,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     } : cardImages?.[p.id];
     if (aiImage && !li.querySelector('.pn-sl-media')) {
       const fig = document.createElement('figure'); fig.className = 'pn-sl-media pn-sl-aicard';
+      if (p.id === PN_AI_CARD_PRODUCT) fig.classList.add('is-entrance-crop');
       const img = document.createElement('img');
       img.src = aiImage.src;
       img.alt = aiImage.alt;
       img.loading = idx < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { fig.remove(); cap.remove(); li.classList.add('is-text'); });
       fig.appendChild(img);
+      /* Every illustrative image is labelled on the image itself, not only in its caption. */
+      const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration';
+      fig.appendChild(chip);
       const cap = document.createElement('p'); cap.className = 'pn-sl-aicap';
       cap.textContent = aiImage.caption;
       li.append(fig, cap); li.setAttribute('data-image', 'ai-illustration');
@@ -41008,7 +41023,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         const card = pnSlCard(entry, i, cardImages);
         card.classList.add('pn-sl-m1020'); card.setAttribute('data-atlas', 'record');
         const fig = card.querySelector('figure.pn-sl-aicard');
-        if (fig) { const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration'; fig.appendChild(chip); }
+        if (fig && !fig.querySelector('.pn-sl-ai-chip')) { const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration'; fig.appendChild(chip); }
         grid.appendChild(card); verified++;
       } else grid.appendChild(pnM1020Card(c, i));
     });

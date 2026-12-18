@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build/check the two PlotArt buyer pages from reviewed copy and approved public exports."""
+"""Build/check the PlotArt buyer pages from reviewed copy and approved public exports."""
 import html
 import re
 import sys
@@ -53,7 +53,7 @@ BUY = '''
 <p class="pa-eyebrow">Start with the artist</p><h2>Where can you buy original Irish art?</h2>
 <p>You can explore work through an artist’s own studio or website, a physical gallery, an exhibition or an online gallery. The useful starting point is a particular artist and a particular work: who made it, what it is, whether it is available and who will arrange the sale.</p>
 <p>PlotArt brings individual artists’ galleries together online. You can read their biographies, see each artwork in full and check its stated medium, dimensions, asking price and availability. When a piece interests you, send an enquiry through PlotArt to the artist.</p>
-<div class="pa-guide-callout"><h3>How buying through PlotArt works</h3><p>Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, where you see the delivery cost, the seller’s details and the returns arrangements before you pay. For any work, you can enquire with the artist and agree the sale directly, including collection or delivery. An enquiry is a way to ask questions; it is not a purchase or a reservation.</p></div>
+<div class="pa-guide-callout"><h3>How buying through PlotArt works</h3><p>Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, with insured delivery within the Republic of Ireland included in the displayed price; seller details and returns arrangements are shown before you pay. For any work, you can enquire with the artist and agree the sale directly, including collection or delivery. An enquiry is a way to ask questions; it is not a purchase or a reservation.</p></div>
 <p>For names you already know, use <a href="gallery/">the A–Z of artists in the Artists’ Gallery</a>. If you are beginning with a style, explore <a href="abstract-contemporary-art-ireland.html">abstract and contemporary Irish art</a>. To see every work currently on offer in one place, browse <a href="artworks/">all available artworks</a>.</p>
 </div></section>
 <section class="pa-guide-section" id="original-or-print"><div class="pa-wrap pa-guide-reading">
@@ -80,8 +80,9 @@ COLLECTION
 <ol><li><strong>Begin with your response.</strong> Spend time with the image and the artist’s description. Look for something you want to return to, beyond a colour match.</li><li><strong>Measure the space.</strong> Check the artwork’s actual dimensions and any frame dimensions. Mark the outline on the wall with removable paper to help judge the scale.</li><li><strong>Read the medium and support.</strong> A work on paper, a canvas and a sculptural object can need different display arrangements. Ask the artist about care, light and hanging.</li><li><strong>Look closely.</strong> Ask for additional photographs or details if surface, texture, condition or colour is important to your decision. A screen cannot show every quality of a physical work.</li><li><strong>Confirm the details.</strong> Availability can change. Ask about the exact piece, the total price and whether an in-person viewing can be arranged.</li></ol>
 </div></section>
 <section class="pa-guide-section" id="how-to-buy"><div class="pa-wrap pa-guide-reading">
-<h2>Ready to ask about a work?</h2><p>Open the artwork page and choose “Enquire to purchase”. Give the title and ask about the details that matter to you. PlotArt passes the enquiry to the artist so they can reply directly.</p>
+<h2>Ready to ask about a work?</h2><p>Open the artwork page. Where online purchase is available, you can add the work to your basket; otherwise choose “Enquire to purchase”. PlotArt passes enquiries to the artist so they can reply directly.</p>
 <div class="pa-guide-callout"><h3>A useful first enquiry</h3><p>Is this work still available? Could you confirm the total price, whether it is framed, the overall dimensions and the collection or delivery options? I would also like to know whether a viewing is possible.</p></div>
+<p>Buying from outside the Republic of Ireland? Read our <a href="buy-irish-art-from-abroad.html">guide to buying Irish art from abroad</a> for delivery enquiries and practical information.</p>
 <p>Take the time you need to understand the work and the arrangements. Each artist’s gallery is a starting point for that conversation.</p>
 </div></section>
 '''
@@ -118,7 +119,45 @@ COLLECTION
 
 import plotart_living_room_content as LIVING
 
+INTERNATIONAL = '''
+<section class="pa-guide-hero"><div class="pa-wrap">
+<p class="pa-eyebrow">PlotArt · International collectors</p>
+<h1>Buy Irish art<br>from abroad.</h1>
+<p class="pa-lede">Discover original art by artists based or working in Ireland, wherever you call home. From contemporary and abstract work to landscapes, portraits and everyday subjects, find a piece that speaks to you.</p>
+<div class="pa-guide-actions"><a class="pa-btn pa-btn--solid" href="artworks/">Browse available Irish art →</a><a class="pa-btn pa-btn--ghost" href="#how-to-enquire">Enquire about international delivery ↓</a></div>
+<nav class="pa-guide-jumps" aria-label="In this guide"><a href="#find-art">Explore the galleries</a><a href="#destinations">International destinations</a><a href="#delivery">Delivery and costs</a><a href="#how-to-enquire">How to enquire</a></nav>
+</div></section>
+<section class="pa-guide-section" id="find-art"><div class="pa-wrap pa-guide-reading">
+<h2>A connection to Ireland, wherever you live.</h2>
+<p>Whether Ireland is home, part of your heritage or somewhere that inspires you, there is more to discover than familiar landscapes. Explore the work of individual artists and their own interpretations of place, identity, colour and daily life.</p>
+<div class="pa-guide-actions"><a class="pa-btn pa-btn--ghost" href="gallery/">Contemporary →</a><a class="pa-btn pa-btn--ghost" href="spaces/">Spaces →</a><a class="pa-btn pa-btn--ghost" href="being/">Being →</a><a class="pa-btn pa-btn--ghost" href="everyday/">Everyday →</a></div>
+<p class="pa-guide-note">You can also browse <a href="landscape-paintings-ireland/">landscape paintings</a>, <a href="abstract-contemporary-art-ireland.html">abstract and contemporary art</a> or <a href="original-art-under-500/">original art for smaller budgets</a>.</p>
+</div></section>
+<section class="pa-guide-section" id="destinations"><div class="pa-wrap pa-guide-reading">
+<h2>Buying Irish art internationally</h2>
+<p>International delivery is by enquiry. The artist is the seller and must confirm whether delivery is possible for your chosen artwork and address. The Republic of Ireland online purchase option does not cover overseas delivery.</p>
+<h3>United States and Canada</h3><p>Include your destination and ZIP or postal code. Ask for a shipping quotation, the packed dimensions and any import costs that may apply. Artwork dimensions on PlotArt are given in centimetres where supplied.</p>
+<h3>United Kingdom</h3><p>Confirm whether the destination is Northern Ireland or Great Britain. Ask the artist to establish the delivery arrangements, costs and any customs documentation before you agree to buy.</p>
+<h3>Europe</h3><p>Tell the artist the exact destination country and postal code. Delivery options can differ according to the work, carrier and destination, including countries outside the European Union.</p>
+<h3>Australia and other destinations</h3><p>Ask whether the artist can arrange suitable transport and packing for your address, especially for large, glazed or particularly fragile pieces. Availability and timing must be confirmed individually.</p>
+</div></section>
+<section class="pa-guide-section" id="delivery"><div class="pa-wrap pa-guide-reading">
+<h2>What to confirm before buying</h2>
+<ul><li><strong>Total price:</strong> artwork, packing, transport and any associated charges. The listed Irish price does not establish an international delivered price.</li><li><strong>Currency:</strong> displayed prices are in euro. Check conversion and any payment-provider fees before paying.</li><li><strong>Artwork and packing:</strong> confirm the exact medium, dimensions, framing and appropriate packing.</li><li><strong>Insured transport:</strong> ask which carrier will be used, what transit cover is provided, delivery timing, and how to report damage.</li><li><strong>Import charges and returns:</strong> establish who is responsible for any customs, taxes or clearance charges, how returns would work and the cost of returning the artwork.</li></ul>
+<p>If specialist transport is needed, explore <a href="services.html">independent art services and providers</a>. Confirm the arrangements and total in writing with the artist before paying.</p>
+<div class="pa-guide-callout"><h3>Delivery in Ireland</h3><p>Selected artworks available for online purchase include insured Republic of Ireland delivery in the displayed price; check the artwork’s label for its geographic scope. Overseas orders require a separate enquiry and agreement.</p></div>
+</div></section>
+<section class="pa-guide-section" id="how-to-enquire"><div class="pa-wrap pa-guide-reading">
+<h2>Ask about an artwork</h2>
+<ol><li>Find the artwork you love in the collection.</li><li>Open its page and select “Enquire to purchase”.</li><li>Include your destination country and postal code, and ask whether delivery can be arranged. The artist will need to confirm the final price and arrangements before any payment.</li></ol>
+<div class="pa-guide-callout"><h3>Example enquiry</h3><p>I’m interested in this artwork and live in [country, postal code]. Would you be able to arrange delivery? Could you confirm the total price, insured transport options, estimated timing and any additional costs?</p></div>
+<div class="pa-guide-actions"><a class="pa-btn pa-btn--solid" href="artworks/">Find your artwork →</a><a class="pa-btn pa-btn--ghost" href="buy-original-art-ireland.html">Read our buying guide →</a></div>
+</div></section>
+'''
+
 PAGES = {
+    'buy-irish-art-from-abroad.html': ('Buy Irish Art from Abroad | Original Irish Art | PlotArt',
+        'Discover original Irish art from contemporary artists. Buying from the USA, UK, Europe, Canada or Australia? Enquire about international delivery with the artist.', INTERNATIONAL),
     LIVING.PATH: (LIVING.TITLE, LIVING.DESCRIPTION, LIVING.BODY),
     'buy-original-art-ireland.html': ('Buy Original Irish Art | Prices & Buying Guide | PlotArt',
         'Where to buy original Irish art, how artwork prices work and what to ask before buying. Explore live artist-supplied prices and enquire through PlotArt.', BUY),
@@ -152,7 +191,7 @@ def render(path, packages):
         body = body.replace('COLLECTION', C.BEGIN+'\n'+C.content(path,packages)+'\n'+C.END)
     if path == LIVING.PATH:
         head += '<style>.pa-living-example{margin:34px 0}.pa-living-example img{display:block;width:100%;height:auto}.pa-living-example figcaption{font-size:14px;line-height:1.65;max-width:820px;margin-top:16px;opacity:.85}</style>\n'
-    related = '<div class="pa-wrap pa-guide-related"><a class="pa-btn pa-btn--ghost" href="gallery/">Artist galleries →</a><a class="pa-btn pa-btn--ghost" href="'+('abstract-contemporary-art-ireland.html' if path.startswith('buy-') else 'buy-original-art-ireland.html')+'">'+('Abstract &amp; contemporary art →' if path.startswith('buy-') else 'Buying art &amp; prices →')+'</a></div>'
+    related = '<div class="pa-wrap pa-guide-related"><a class="pa-btn pa-btn--ghost" href="gallery/">Artist galleries →</a><a class="pa-btn pa-btn--ghost" href="'+('abstract-contemporary-art-ireland.html' if path == 'buy-original-art-ireland.html' else 'buy-original-art-ireland.html')+'">'+('Abstract &amp; contemporary art →' if path.startswith('buy-') else 'Buying art &amp; prices →')+'</a></div>'
     return '<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>'+head+'</head>\n<body class="pa">\n<a class="pa-skip" href="#main">Skip to content</a>\n'+header+'\n<main id="main" class="pa-guide">'+body+related+'</main>\n'+footer+'\n<script src="assets/plotart.js" defer></script>\n'+('<script src="'+SORT_JS+'" defer></script>\n<script src="'+COUNTY_JS+'" defer></script>\n' if price_sort else '')+'<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n'
 
 
@@ -163,9 +202,9 @@ def main():
     if '--check' in sys.argv:
         bad=[str(p.relative_to(ROOT)) for p,t in expected.items() if not p.exists() or p.read_text()!=t]
         if bad:raise SystemExit('BUYER GUIDES · differ from reviewed source: '+', '.join(bad))
-        print('BUYER GUIDES · OK — three pages and styles match reviewed copy and public collection; nothing written')
+        print('BUYER GUIDES · OK — pages and styles match reviewed copy and public collection; nothing written')
     else:
         for p,t in expected.items():p.write_text(t)
-        print('BUYER GUIDES · built three pages and styles')
+        print('BUYER GUIDES · built pages and styles')
 
 if __name__=='__main__':main()

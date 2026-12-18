@@ -13,6 +13,15 @@
    price, nothing personal. The link itself works exactly as before. */
 (function () {
   'use strict';
+  // International delivery is an enquiry route, not an online purchase promise.
+  var availablePrice = document.querySelector('.pa-aw-price.is-available');
+  if (availablePrice && !availablePrice.querySelector('.pa-aw-international')) {
+    var overseas = document.createElement('a');
+    overseas.className = 'pa-aw-international';
+    overseas.href = '../../buy-irish-art-from-abroad.html#how-to-enquire';
+    overseas.textContent = 'International delivery by enquiry';
+    availablePrice.appendChild(overseas);
+  }
   var box = document.querySelector('.pa-basket[data-pa-basket-origin][data-pa-artwork]');
   if (!box || !window.fetch) return;
   var origin = box.getAttribute('data-pa-basket-origin'), id = box.getAttribute('data-pa-artwork');
@@ -76,6 +85,25 @@
       if (enq) { enq.classList.remove('pa-btn--solid'); enq.classList.add('pa-btn--ghost'); }
       if (cta && cta.firstChild !== box) cta.insertBefore(box, cta.firstChild);
       box.hidden = false;
+      // The public price already includes the artist's delivery allowance; no surcharge is added.
+      // Show a price-adjacent label only for a confirmed, available online offer. Do not promise
+      // delivery for enquiry-only works or for addresses outside the offer's geographic scope.
+      if (Number.isInteger(it.delivery_cents) && it.delivery_cents >= 0) {
+        var price = document.querySelector('.pa-aw-price.is-available');
+        if (price && !price.querySelector('.pa-aw-delivery-badge')) {
+          var badge = document.createElement('span');
+          badge.className = 'pa-aw-delivery-badge';
+          badge.textContent = 'Ireland delivery included';
+          var scope = document.createElement('span');
+          scope.className = 'pa-aw-delivery-scope';
+          scope.textContent = it.delivery && it.delivery.islands === true
+            ? 'Insured delivery to the Republic of Ireland, including offshore islands.'
+            : 'Insured delivery to mainland Republic of Ireland. Offshore islands by enquiry.';
+          var overseasLink = price.querySelector('.pa-aw-international');
+          price.insertBefore(badge, overseasLink);
+          price.insertBefore(scope, overseasLink);
+        }
+      }
       // Art Services note (17 Dec 2026, founder check 18 Dec): when this online offer already includes insured delivery in
       // Ireland, the note under the purchase options must not suggest a separate delivery charge. It then points only to
       // what the price doesn't cover (installation, delivery outside Ireland); the link is unchanged. Text only, never HTML.
