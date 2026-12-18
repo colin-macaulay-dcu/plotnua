@@ -40732,7 +40732,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       img.addEventListener('error', () => pnSlToText(li));
       img.addEventListener('load', () => { if (img.naturalWidth < 120 || img.naturalHeight < 90) pnSlToText(li); else li.setAttribute('data-image', 'loaded'); });
       if (pnPaintGoverned(img, im, cap)) {
-        /* The grant's link back (e.g. IPO-007, ÖÖD House): the visible credit opens the maker's own site. */
+        /* The grant's link back (e.g. IPO-007): the visible credit opens the maker's own site. */
         pnHomeCreditLink(cap, im);
         if (/^visualisation/i.test(im.alt || '')) { const v = document.createElement('span'); v.className = 'pn-sl-kind'; v.textContent = 'Visualisation'; media.appendChild(v); }
         media.append(img, cap); li.appendChild(media); li.setAttribute('data-image', 'pending');
