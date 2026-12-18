@@ -1,6 +1,6 @@
-# Modern · €10,000–€20,000 Garden Room preview (DRAFT, not a founder decision)
+# Modern · €10,000–€20,000 Garden Room tier (DRAFT, not a founder decision)
 
-**Status: preview only. Not authorised for production.** This is the 18 December 2026 revision of draft PR #255.
+**Status: release candidate on PR #255, awaiting founder approval of the three image hashes below.** Colin directed on 18 Dec 2026 that this tier go live through the protected release workflow. The tier is now the default for Modern + €10,000–€20,000 on the branch. This is the 18 December 2026 revision of draft PR #255.
 
 ## Six cards
 
@@ -53,3 +53,19 @@ Checked against the written specifications on 18 Dec:
 Each card shows an "AI illustration" chip and the caption "AI illustration. Design details may vary. Supplier-approved imagery pending."
 
 **Gate:** the provenance guard declares all three and passes P1, P2 and P8. It refuses them on P5, P6 and P7 until a named human review and a hash-pinned founder decision for the product-card surface are recorded. Production stays gated.
+
+## Approval needed before the gate can pass
+
+The provenance guard refuses the three ChatGPT images on P5, P6 and P7, as it should.
+
+**The change that would clear it is a founder exception in `atlas-tools/validate-image-provenance.js`**, decision `PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS`. It would follow the same pattern as `PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS`. Each image would be pinned by:
+- the WebP SHA-256 and path;
+- a non-Atlas product key;
+- the organisation;
+- the product-card surface on `your-plot.html`;
+- the exact caption;
+- an empty reference-inputs list.
+
+Claude's session was blocked from making that edit. It needs Colin's explicit approval, or Colin can make the edit himself.
+
+**East Coast Carpentry correction: not made.** The Atlas price record `recIszql4JDtqnQmH` is Verified and includes VAT. However, the product record `recMklMPlZN6DAmwc` is Status "Researching", certification is "Blocked — Core Attribution or Evidence Missing" and Results eligibility is "Not Eligible — Gold Standard Not Achieved". Atlas therefore does not support marking it safe for matching. The card shows the published installed price, without a verified-match line.
