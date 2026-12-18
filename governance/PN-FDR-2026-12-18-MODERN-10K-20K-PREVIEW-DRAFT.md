@@ -29,8 +29,27 @@ Slots 1–3 are rendered by the standard shortlist card and use their founder-ap
 - Concept Modular: its Atlas records are "Starting From" prices excluding VAT.
 - Loghouse Hybrid: Loghouse is already the Plot Twist maker.
 
-## Images for slots 4, 5 and Plot Twist: neutral placeholders (Colin's direction, 18 Dec 2026)
+## Images for slots 4, 5 and Plot Twist (revision 4, 18 Dec 2026)
 
-The Shed Factory, SteelFrame and Loghouse Plot Twist cards show a neutral, same-size placeholder reading "Image to follow". It is CSS only, with no image file, so the image registers have nothing to declare.
+ChatGPT supplied three photorealistic AI illustrations in `PlotNua-Modern-10k-20k-Images-v3.zip`, with `image-provenance.json`:
+- Generator: OpenAI ImageGen.
+- Date: 18 Dec 2026.
+- Reference inputs: none.
+- Prompts: recorded verbatim in `image-provenance-records.json`.
 
-The spec drawings from revision 2 have been withdrawn: the assets, their provenance records and the drawing script were removed. ChatGPT will supply the three final photorealistic illustrations and their provenance separately. Each will need a register record and a hash-pinned founder decision before production.
+Each original's SHA-256 was checked against the supplied JSON. The WebP derivatives were made with Pillow: LANCZOS resize to 1200 px wide, WebP at quality 84.
+
+| Card | Original PNG SHA-256 (1672 × 941) | Web derivative | Derivative SHA-256 (1200 × 675) |
+|---|---|---|---|
+| Shed Factory Ultimate OMG | 72391ab39b9227252bf7bfe084593afc560bbfbd818f29b0bd276ac1fd500589 | assets/img/25ed049c5822815b.webp | 25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c |
+| SteelFrame Garden Room | c4a010225ce3dc3f0a123374d5bbca5a4fbd604b372541faacd2f105bc2f2028 | assets/img/75351309b993a9bb.webp | 75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3 |
+| Loghouse pod (Plot Twist) | a621b17ae9dffcb884b534e67a1a6d52f7caa7a2b4859444c800d39d1a4e4e5d | assets/img/9f0efb134742832e.webp | 9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84 |
+
+Checked against the written specifications on 18 Dec:
+- Shed Factory: one glazed double door with one window on each side, and no decking.
+- SteelFrame: one half-glass door and one large window.
+- Loghouse: timber end wall with one pair of glazed doors, on block pads.
+
+Each card shows an "AI illustration" chip and the caption "AI illustration. Design details may vary. Supplier-approved imagery pending."
+
+**Gate:** the provenance guard declares all three and passes P1, P2 and P8. It refuses them on P5, P6 and P7 until a named human review and a hash-pinned founder decision for the product-card surface are recorded. Production stays gated.
