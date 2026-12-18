@@ -52,7 +52,7 @@ ARTIST_KEYS = {"slug", "display_name", "founding", "practice", "medium", "county
                "location"}               # optional (where the artist is based, Phase C): the public view only; absent = none
 WORK_KEYS = {"id", "slug", "title", "year", "medium", "materials", "h_cm", "w_cm", "d_cm", "price_eur",
              "price_on_request", "availability", "description", "order", "ai_involvement", "ai_note",
-             "ai_founder_decision", "images"}
+             "ai_founder_decision", "images", "framing_option"}
 IMAGE_KEYS = {"file", "role", "alt", "photographer", "photo_credit"}
 PUB_KEYS = {"state", "version", "approved_by", "approved_at", "licence_version", "licence_accepted_at",
             "permission_ref", "test_note",
@@ -222,6 +222,8 @@ def validate_export(g):
             raise Refused("%s year must be a four-digit year" % w["slug"])
         if w.get("availability") not in AVAILABILITY:
             raise Refused("%s availability must be one of %s" % (w["slug"], ", ".join(AVAILABILITY)))
+        if "framing_option" in w and w["framing_option"] not in ("framed", "unframed", "optional", "bespoke"):
+            raise Refused("%s framing_option must be a recognised artist-selected option" % w["slug"])
         p = w.get("price_eur")
         if p is not None and not (isinstance(p, int) and 1 <= p <= 1_000_000):
             raise Refused("%s price must be whole euros, 1-1,000,000" % w["slug"])
