@@ -386,7 +386,7 @@ function cleanBuyer(b) {
   const phone = s('phone', 30);
   if (!/^[+0-9 ()-]{7,30}$/.test(phone)) throw new Bad('Please give a telephone number for the delivery', 400);
   const isl = String((b && b.island) || '');
-  if (!['yes', 'no'].includes(isl)) throw new Bad('Please say whether the delivery address is on an offshore island', 400);
+  // New checkout derives island eligibility from the address; retain older clients' affirmative declarations.
   const address = { line1: s('address_line1', 120), line2: s('address_line2', 120, false), town: s('town', 80), county, eircode: eircode ? eircode.toUpperCase() : null, phone };
   const named = R.islandMatch([address.line1, address.line2, address.town].filter(Boolean).join(' '));
   return { email, name: s('name', 120), address: { ...address, island: isl === 'yes' || !!named }, island: { declared: isl === 'yes', named } };
@@ -397,7 +397,7 @@ export async function openBasket(env, b) {
   await requireOpen(env);
   const terms = await currentDoc(env, 'buyer_basket_terms');
   if (!terms) throw new Bad('Online purchase is not open at the moment. Please enquire about the work instead.', 503);
-  if (!b || b.accept_terms !== terms.doc_id) throw new Bad('Please read and accept the purchase terms', 400);
+  if (!b || b.accept_terms !== terms.doc_id) throw new Bad('The purchase terms have changed. Please review your basket and try again.', 400);
   const ids = [...new Set((Array.isArray(b.artworks) ? b.artworks : []).map(String))];
   if (!ids.length) throw new Bad('Your basket is empty', 400);
   if (ids.length > MAX_LINES || !ids.every(x => /^[A-Za-z0-9_-]{1,64}$/.test(x))) throw new Bad(`A basket holds up to ${MAX_LINES} artworks`, 400);
