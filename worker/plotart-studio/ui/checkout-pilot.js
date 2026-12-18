@@ -5,6 +5,20 @@
   const base = founder ? '/api/admin/checkout' : '/api/checkout';
   const app = document.getElementById('app');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const stripeStatus = m => {
+    if (!m.account) return 'not connected yet';
+    if (m.ready && m.account.payouts_enabled) return 'ready';
+    return ({ action_required: 'action required', under_review: 'under review by Stripe', setup_incomplete: 'setup incomplete', not_ready: 'not ready — check Stripe' })[m.account.verification_status] || 'status not confirmed — refresh Stripe';
+  };
+  const stripeHelp = m => {
+    if (!m.account || (m.ready && m.account.payouts_enabled)) return '';
+    switch (m.account.verification_status) {
+      case 'under_review': return 'Stripe is reviewing submitted information. You do not need to resubmit it unless Stripe asks. Use Refresh status to check for an update.';
+      case 'action_required': return 'Stripe needs additional information. Continue onboarding to see what is required.';
+      case 'setup_incomplete': return 'Continue onboarding to complete your Stripe setup.';
+      default: return 'Refresh your Stripe status or check your Stripe account. Contact PlotArt if you are still unsure.';
+    }
+  };
   const eur = c => c == null ? '—' : '€' + (c / 100).toFixed(2);
   const api = async (method, path, body, timeoutMs = 0) => {
     const ctl = timeoutMs ? new AbortController() : null;
@@ -448,7 +462,7 @@
       if (doneA.length) h += `<details><summary>Resolved items (${doneA.length}${doneA.some(x => !x.read) ? `, ${doneA.filter(x => !x.read).length} unread` : ''})</summary><table class="st-table">${head}${doneA.map(rowA).join('')}</table></details>`;
       h += `</section>`;
       h += `<p>Addendum: ${esc(j.addendum || 'not issued')} · Buyer terms: ${esc(j.buyer_terms || 'not issued')}</p><h2>Artists who opted in</h2>`;
-      h += j.artists.length ? `<ul>${j.artists.map(a => `<li>${esc(a.display_name)} — ${a.membership.opted_in ? 'opted in' : 'left'} · Stripe ${a.membership.account ? (a.membership.ready ? 'ready' : 'onboarding incomplete') : 'not connected'}
+      h += j.artists.length ? `<ul>${j.artists.map(a => `<li>${esc(a.display_name)} — ${a.membership.opted_in ? 'opted in' : 'left'} · Stripe ${esc(stripeStatus(a.membership))}
         ${a.membership.account ? `<button data-refresh="${esc(a.id)}">Refresh</button>` : ''}</li>`).join('')}</ul>` : '<p class="st-muted">Nobody yet. Artists opt in themselves at /checkout-pilot.</p>';
       h += `<h2>New order from an enquiry</h2><form data-f="create"><label>Artist <select name="artist_id">${j.artists.filter(a => a.membership.opted_in).map(a => `<option value="${esc(a.id)}">${esc(a.display_name)}</option>`).join('')}</select></label>
         <label>Artwork id <input name="artwork_id" required></label><label>Enquiry reference <input name="enquiry_ref" required placeholder="PA-E-…"></label>
@@ -489,8 +503,9 @@
         if (j.pending_refunds.length) h += `<h2>A refund is waiting for your Stripe balance</h2>${j.pending_refunds.map(r => `<p class="st-warn">${esc(r.reference)}: ${eur(r.amount_cents)}, waiting ${r.days_pending} days. Stripe cancels it on ${esc(r.stripe_fails_it_by)} if still unfunded.</p>`).join('')}<ol>${j.pending_refunds[0].what_to_do.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
         h += m.processing_consent ? `<p>You have agreed that Stripe’s processing fees may be deducted on commission-free pilot orders (${esc(m.processing_consent_at)}). <button data-a2="withdraw-processing">Withdraw this consent</button></p>`
           : `<details><summary>Commission-free sales through the pilot (optional, separate consent)</summary><form data-f="processing"><label><input type="checkbox" name="accept" required> ${esc(j.processing_statement)}</label><button>Give this consent</button></form></details>`;
-        h += `<p id="pay-stripe">Stripe: ${m.account ? (m.ready ? (j.switches && j.switches.live ? 'ready to take payments' : 'ready to take test payments') : 'onboarding incomplete' + (m.account.requirements_due.length ? ' — Stripe still needs: ' + esc(m.account.requirements_due.join(', ')) : '')) : 'not connected yet'}.</p>
-          <p><button data-a2="onboard">${m.account ? 'Continue Stripe onboarding' : 'Connect a Stripe account'}</button> ${m.account ? '<button data-a2="refresh">Refresh status</button>' : ''}</p>`
+        h += `<p id="pay-stripe">Stripe: ${esc(stripeStatus(m) === 'ready' ? (j.switches && j.switches.live ? 'ready to take payments' : 'ready to take test payments') : stripeStatus(m))}.</p>
+          ${stripeHelp(m) ? `<p class="st-muted">${esc(stripeHelp(m))}</p>` : ''}
+          <p><button data-a2="onboard">${m.account ? (m.account.verification_status === 'under_review' ? 'Open Stripe if asked for more information' : 'Continue Stripe onboarding') : 'Connect a Stripe account'}</button> ${m.account ? '<button data-a2="refresh">Refresh status</button>' : ''}</p>`
           + step('leave', 'Stop online sales…', `<p class="st-muted">Unpaid quotes are cancelled; paid orders continue to completion. Your seller information is removed (each issued quote keeps its own copy). You keep selling directly, as now, and can join again later.</p>
             ${tick('Stop online sales.')}`, 'Stop online sales');
       }
