@@ -891,15 +891,55 @@ const FOUNDER_ALLBANDS_CARDS = [
 ].map(card => ({
   ...card, ...(card.product_key ? { product_id: null } : {}), decision: FOUNDER_ALLBANDS_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS].find(card =>
+/* PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS (Colin MacAulay, 18 Dec 2026): corrected OpenAI ImageGen illustrations
+   for the Modern cards held from the all-bands release, generated from TEXT PROMPTS ONLY (generation-prompts.json in
+   modern-garden-rooms-held-five). Pinned like FOUNDER_ALLBANDS_CARDS: WebP and original SHA-256, path, Atlas id,
+   product-card on your-plot.html, exact caption, empty reference_inputs, permission NOT_GRANTED.
+   Record: governance/PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS.md. */
+const FOUNDER_HELDFIVE_DECISION = "PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS";
+const FOUNDER_HELDFIVE_CARDS = [
+  {
+    "sha256": "b620cbca1f559f4d53c35ef7f5c7cc92a58b5ecd89a7228fc6e4f8e4c345a03f",
+    "asset": "assets/img/b620cbca1f559f4d.webp",
+    "original_sha256": "db84dc27348793ac7b27384e0344160b17b8f09f4a7917843794899704791b28",
+    "product_id": "recagT4dAtSxxdqv4",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "814376cef75bf8ac180468604a73713eb317248a196031a897211018a73b0441",
+    "asset": "assets/img/814376cef75bf8ac.webp",
+    "original_sha256": "fe1b9f7527af37fa66b2cbc80d9a347eb50dff50b7239f5ab531b69e0c9af9b0",
+    "product_id": "recXi7u4Hv7tTcB80",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8591e7dccae969a1c3f7522f9a44a4b4b9d973f4bbfed27ff403b07ed9e24387",
+    "asset": "assets/img/8591e7dccae969a1.webp",
+    "original_sha256": "62f8085a842dc898b93c80e63adf426b3622ef3f8e2aa4b074e83634b2f746c7",
+    "product_id": "recUpbnPlPJO7N2wa",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "03ecc78a0bc62de653eba92e22fce66811d0b9bb69fa8518b99d9ddeb17b169b",
+    "asset": "assets/img/03ecc78a0bc62de6.webp",
+    "original_sha256": "3254f4922368976e35929e238ee62dc408b3a22478ecee7c7d3105de015a5a37",
+    "product_id": "recMoOtahhXPEK7xM",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({ ...card, decision: FOUNDER_HELDFIVE_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (card.decision !== FOUNDER_ALLBANDS_DECISION || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
