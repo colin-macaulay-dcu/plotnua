@@ -10,6 +10,9 @@
 body.pa{
   --anth:#1B1C1E; --wall:#27282A; --wall-2:#2C2E30; --raised:#2E3033; --well:#2D2E31;
   --ivory:#EDEBE7; --lime:#D9D7D3; --stone:#B8B6B2; --mute:#A09F9B;
+  /* PlotArt neon accents: one permanent colour for each gallery. These same pink, aqua and acid-lime values are reused by
+     the Why Buy explanation below, so the colour language stays consistent throughout PlotArt. */
+  --pa-pink:#ff63b8; --pa-orange:#ff9d3f; --pa-aqua:#5ce0e3; --pa-acid:#ccff47;
   --terra:#D9D7D3; --terra-text:#EDEBE7; --terra-hover:#F7F4EF;
   --paper:#F4F0EB; --paper-2:#F7F4EF;   /* warm ivory (colour refinement, 19 Nov 2026): logo, buttons and other filled controls; never pure white */
   --bronze:#8E8C88; --bronze-text:#B8B6B2;
@@ -1069,9 +1072,30 @@ html.pa-lb-on{ overflow:hidden; }
 :where(body.pa) .pa-nav a{ text-decoration:none; white-space:nowrap; padding:8px 0; border-bottom:1px solid transparent; letter-spacing:.005em; }
 :where(body.pa) .pa-nav a.pa-nav-g{ color:var(--ivory); font-size:17px; font-weight:500; }
 :where(body.pa) .pa-nav a.pa-nav-c{ color:var(--stone); font-size:16px; }
-:where(body.pa) .pa-nav a.pa-nav-c:first-of-type, :where(body.pa) .pa-nav a.pa-nav-g + a.pa-nav-c{ margin-left:clamp(6px, 1.8vw, 26px); }
+:where(body.pa) .pa-nav a.pa-nav-c:first-of-type, :where(body.pa) .pa-nav a.pa-nav-g + a.pa-nav-c,
+:where(body.pa) .pa-nav .pa-nav-gallery-group + a.pa-nav-c{ margin-left:clamp(6px, 1.8vw, 26px); }
 :where(body.pa) .pa-nav a:hover{ color:var(--ivory); border-bottom-color:var(--line-2); }
 :where(body.pa) .pa-nav a[aria-current]{ color:var(--ivory); border-bottom-color:var(--ivory); }
+.pa-nav-gallery-group{ position:relative; display:flex; align-items:flex-end; gap:clamp(15px, 1.4vw, 22px); padding-top:13px; }
+.pa-nav-gallery-label{ position:absolute; top:-2px; left:0; color:var(--stone); font-size:10px; font-weight:700; line-height:1;
+  letter-spacing:.15em; text-transform:uppercase; white-space:nowrap; }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_contemporary"]{ color:var(--pa-pink); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_spaces"]{ color:var(--pa-orange); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_being"]{ color:var(--pa-aqua); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_everyday"]{ color:var(--pa-acid); }
+:where(body.pa) .pa-nav-gallery-group a:hover{ color:var(--gallery-accent, var(--ivory)); border-bottom-color:currentColor; }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_contemporary"]{ --gallery-accent:var(--pa-pink); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_spaces"]{ --gallery-accent:var(--pa-orange); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_being"]{ --gallery-accent:var(--pa-aqua); }
+:where(body.pa) .pa-nav-gallery-group a[data-pa-track="nav_gallery_everyday"]{ --gallery-accent:var(--pa-acid); }
+:where(body.pa) .pa-nav-gallery-group a[aria-current]{ color:var(--gallery-accent); border-bottom:2px solid var(--gallery-accent); }
+.pa-head--std .pn-sm-group-label{ display:block; padding:12px 16px 5px; color:var(--stone); font-size:11px; font-weight:700;
+  line-height:1.2; letter-spacing:.15em; text-transform:uppercase; }
+.pa-head--std .pn-sm-group-label--more{ margin-top:8px; border-top:1px solid var(--line); padding-top:16px; }
+:where(body.pa) .pa-head--std .pn-sm-link[data-pa-track="nav_gallery_contemporary_menu"]{ color:var(--pa-pink); }
+:where(body.pa) .pa-head--std .pn-sm-link[data-pa-track="nav_gallery_spaces_menu"]{ color:var(--pa-orange); }
+:where(body.pa) .pa-head--std .pn-sm-link[data-pa-track="nav_gallery_being_menu"]{ color:var(--pa-aqua); }
+:where(body.pa) .pa-head--std .pn-sm-link[data-pa-track="nav_gallery_everyday_menu"]{ color:var(--pa-acid); }
 .pa-util{ display:flex; align-items:center; gap:18px; margin-left:auto; flex:none; }
 :where(body.pa) .pa-util a.pa-pill--out{ display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 15px; border-radius:999px; font-size:14.5px;
   background:#1F3B2E; border:1px solid rgba(143,175,138,.30); color:#F2EFE6; text-decoration:none; }
@@ -1094,6 +1118,7 @@ html.pa-lb-on{ overflow:hidden; }
 /* 721-860px (17 Dec 2026, Art Services added): slightly smaller navigation text so the second row stays one line from 768px */
 @media (max-width:860px) and (min-width:721px){
   .pa-head--std .pa-nav{ gap:10px; }
+  .pa-head--std .pa-nav-gallery-group{ gap:10px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-g{ font-size:15.5px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-c, :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ font-size:14.5px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-c:first-of-type, :where(body.pa) .pa-head--std .pa-nav a.pa-nav-g + a.pa-nav-c{ margin-left:4px; }
@@ -1102,6 +1127,7 @@ html.pa-lb-on{ overflow:hidden; }
 /* 721-767px (founder check 18 Dec 2026): a touch smaller again so the second row never wraps (no orphaned divider) */
 @media (max-width:767px) and (min-width:721px){
   .pa-head--std .pa-nav{ gap:8px; }
+  .pa-head--std .pa-nav-gallery-group{ gap:8px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-g{ font-size:15px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-c, :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ font-size:14px; }
   :where(body.pa) .pa-head--std .pa-nav a.pa-nav-x{ margin-left:10px; }
@@ -1152,6 +1178,12 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 .pa-gxp > a{ display:flex; flex-direction:column; justify-content:flex-end; height:100%; box-sizing:border-box; text-decoration:none; color:var(--ivory);
   border:1px solid var(--line); border-radius:4px; padding:clamp(22px, 2.6vw, 34px); }
 .pa-gxp h2{ font-size:clamp(36px, 3.6vw, 52px); line-height:1; }
+.pa-gxp[data-pa-gallery="contemporary"]{ --gallery-accent:var(--pa-pink); }
+.pa-gxp[data-pa-gallery="spaces"]{ --gallery-accent:var(--pa-orange); }
+.pa-gxp[data-pa-gallery="being"]{ --gallery-accent:var(--pa-aqua); }
+.pa-gxp[data-pa-gallery="everyday"]{ --gallery-accent:var(--pa-acid); }
+.pa-gxp[data-pa-gallery] > a{ border-top:2px solid var(--gallery-accent); }
+.pa-gxp[data-pa-gallery] h2{ color:var(--gallery-accent); }
 .pa-gxp p{ color:var(--stone); margin:10px 0 0; }
 .pa-gxp small{ display:block; color:var(--mute); font-size:13.5px; margin-top:12px; }
 .pa-gxp > a:hover h2, .pa-gxp > a:focus-visible h2{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.12em; }
@@ -1224,6 +1256,12 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 /* Galleries: artist introductions are shortened to three lines; the full text is on each artist's page. */
 .pa-vg2-collection .pa-fa-intro{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .pa-vg2-hero .pa-textlink{ font-size:15px; }
+/* The same gallery accent follows visitors onto the gallery page. The artwork wall stays neutral; only the editorial title
+   carries the colour, preserving the gallery-after-dark feeling without competing with the work. */
+body.pa:has(.pa-nav-g[data-pa-track="nav_gallery_contemporary"][aria-current]) .pa-gt-h{ color:var(--pa-pink); }
+body.pa:has(.pa-nav-g[data-pa-track="nav_gallery_spaces"][aria-current]) .pa-gt-h{ color:var(--pa-orange); }
+body.pa:has(.pa-nav-g[data-pa-track="nav_gallery_being"][aria-current]) .pa-gt-h{ color:var(--pa-aqua); }
+body.pa:has(.pa-nav-g[data-pa-track="nav_gallery_everyday"][aria-current]) .pa-gt-h{ color:var(--pa-acid); }
 /* Art for Hire: one pricing section carries the prominent figures, the split and the table. */
 #pricing .afx-figs{ margin-top:clamp(24px, 3vw, 36px); }
 #pricing .afx-price{ margin-top:clamp(28px, 3vw, 40px); }
@@ -1287,9 +1325,9 @@ body.pa .pa-foot--std h2{ letter-spacing:.04em; text-transform:none; font-size:1
 
 
 /* Why buy from PlotArt? — artist-first campaign, 17 Dec 2026.
-   The palette is local to this campaign; no changes to artwork or checkout. */
+   Reuses PlotArt's shared neon pink, aqua and acid-lime; no changes to artwork or checkout. */
 body.pa .pa-wb-banner,body.pa .pa-wb-pop{
-  --wb-bg:#333537;--wb-pink:#ff63b8;--wb-green:#ccff47;--wb-cyan:#5ce0e3;--wb-grey:#686b6e;--wb-ivory:#f4f0eb;--wb-muted:#d0d0ce;--wb-line:#57595b;
+  --wb-bg:#333537;--wb-pink:var(--pa-pink);--wb-green:var(--pa-acid);--wb-cyan:var(--pa-aqua);--wb-grey:#686b6e;--wb-ivory:#f4f0eb;--wb-muted:#d0d0ce;--wb-line:#57595b;
   background:var(--wb-bg);color:var(--wb-ivory);font-family:var(--sans);line-height:1.25;
 }
 .pa-wb-banner{width:100%;margin:0;scroll-margin-top:96px;border-block:1px solid #57595b}

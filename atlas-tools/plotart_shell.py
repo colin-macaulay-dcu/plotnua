@@ -195,12 +195,17 @@ def std_header(R, T, current=None, hire_nav=None):
     """The one PlotArt header. R: relative path to plotart/; T: to the site root. current: see std_nav_current."""
     hire_nav = HIRE_NAV if hire_nav is None else hire_nav
     cur = std_nav_current(current)
-    links, menu = [], []
+    gallery_links, gallery_menu = [], []
     for key, href, label, track in GALLERIES:
         ac = (' aria-current="page"' if current == key else ' aria-current="true"') if key == cur else ""
-        links.append('<a class="pa-nav-g" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
-        menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s%s</a>' % (
+        gallery_links.append('<a class="pa-nav-g" href="%s%s"%s data-pa-track="%s">%s</a>' % (R, href, ac, track, label))
+        gallery_menu.append('<a class="pn-sm-link" href="%s%s"%s data-pa-track="%s_menu">%s%s</a>' % (
             R, href, ac, track, label, PREP_NOTE if gallery_state(key) == "in_preparation" else ""))
+    # The four named galleries are one distinct part of PlotArt, not four unrelated site links. The visible group label makes
+    # that hierarchy explicit; the permanent gallery accents in plotart.css reinforce it without asking colour to carry the
+    # meaning on its own. The phone Menu repeats the same hierarchy in text.
+    links = ['<span class="pa-nav-gallery-group"><span class="pa-nav-gallery-label">Galleries</span>%s</span>' % "".join(gallery_links)]
+    menu = ['<span class="pn-sm-group-label">Galleries</span>'] + gallery_menu + ['<span class="pn-sm-group-label pn-sm-group-label--more">More from PlotArt</span>']
     for key, href, label, track in NAV_COMMERCIAL:
         if key == "hire" and not hire_nav:
             continue
