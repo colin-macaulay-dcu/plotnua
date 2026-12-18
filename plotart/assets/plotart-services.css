@@ -222,7 +222,7 @@ body.pa #sv-hanging:has(#sv-hanging-elsewhere:target) .pa-sv2-chip[href="#sv-han
 /* With every area shown, a provider already listed in full earlier in the category collapses to one line. */
 body.pa .pa-sv2-repeat{ display:none; margin:0; color:var(--stone); font-size:15.5px; }
 body.pa .pa-sv2-repeat strong{ color:var(--ivory); font-weight:500; }
-body.pa .pa-sv2-repeat a{ color:var(--ivory); text-underline-offset:4px; }
+body.pa .pa-sv2-repeat a{ color:var(--ivory); text-underline-offset:4px; display:inline-block; white-space:nowrap; }
 body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat{ display:block; padding:16px clamp(18px,3vw,34px); }
 body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat > :not(.pa-sv2-repeat){ display:none; }
 body.pa .pa-sv2-directory:not(:has(.pa-sv2-area:target)) .pa-sv2-row.is-repeat > .pa-sv2-repeat{ display:block; }
