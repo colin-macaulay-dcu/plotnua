@@ -6,18 +6,20 @@ const marker='// Live delivery labels on artwork cards.';
 const source=script.slice(script.indexOf(marker));
 assert.ok(source.startsWith(marker));
 const base='https://plotart.ie';
-function mockCard(slug, works){
+function mockCard(slug, works, kind){
   const badges=[];
   const price={textContent:'€'+(works.find(w=>w.slug===slug)?.price_eur||900).toLocaleString('en-IE'),parentNode:{querySelector:()=>badges[0]||null},insertAdjacentElement:(where,el)=>{assert.equal(where,'afterend');badges.push(el);}};
-  return {badges,querySelector:s=>s.includes('a.pa-ag-tile')?{href:base+'/artists/pigsy/'+slug+'.html'}:price};
+  const linkSelector=kind==='featured'||kind==='opening'?'.pa-fa-work a':kind==='collection'?'a.pa-coll-art':'a.pa-ag-tile';
+  const priceSelector=kind==='featured'||kind==='opening'?'.pa-fa-price':kind==='collection'?'.pa-coll-price':'.pa-ag-status';
+  return {badges,querySelector:s=>s.includes(linkSelector)?{href:base+'/artists/pigsy/'+slug+'.html'}:s.includes(priceSelector)?price:null};
 }
-async function run(works,response,slugs=works.map(w=>w.slug)){
-  const cards=slugs.map(slug=>mockCard(slug,works)), calls=[];
+async function run(works,response,slugs=works.map(w=>w.slug),kind='artist'){
+  const cards=slugs.map(slug=>mockCard(slug,works,kind)), calls=[];
   const fetch=async (url,options)=>{
     calls.push(url);assert.equal(options.credentials,'omit');
     return {ok:true,json:async()=>url.endsWith('gallery.json')?{works}:response};
   };
-  const doc={readyState:'complete',querySelectorAll:()=>cards,createElement:()=>({setAttribute(k,v){this[k]=v;}})};
+  const doc={readyState:'complete',querySelectorAll:s=>s.includes(kind==='featured'?'.pa-fa-item':kind==='opening'?'.pa-op-item':kind==='collection'?'.pa-coll-work':'.pa-ag-work.is-available')?cards:[],createElement:()=>({setAttribute(k,v){this[k]=v;}})};
   runInNewContext(source,{window:{fetch},fetch,document:doc,location:{href:base+'/artists/pigsy/',origin:base},URL,Map,Set,Array,Number,clearTimeout,setTimeout});
   await new Promise(r=>setTimeout(r,150));
   return {cards,calls};
@@ -41,4 +43,9 @@ out=await run([{...eligible,price_on_request:true}],{open:true,items:[item]});as
 const many=Array.from({length:12},(_,i)=>({...eligible,id:'w'+i,slug:'work-'+i}));
 out=await run(many,{open:true,items:[]});assert.equal(out.calls.filter(u=>u.includes('/api/basket/items')).length,2);
 assert.ok(out.calls.filter(u=>u.includes('/api/basket/items')).every(u=>new URL(u).searchParams.get('ids').split(',').length<=10));
-console.log('PASS: eligible card, checkout closed, price mismatch, unavailable, price on request, invalid allowance, scope, cached gallery and batch limit');
+for (const kind of ['featured','opening','collection']) {
+  out=await run([eligible,second],{open:true,items:[item,{id:'w2',ok:false}]},undefined,kind);
+  assert.equal(out.cards[0].badges[0].textContent,'Ireland delivery included');
+  assert.equal(out.cards[1].badges.length,0);
+}
+console.log('PASS: featured, opening, collection, eligible card, checkout closed, price mismatch, unavailable, price on request, invalid allowance, scope, cached gallery and batch limit');
