@@ -105,6 +105,8 @@ def main(export_dir, root):
         ww = {k: w.get(k) for k in ("id", "slug", "title", "year", "medium", "materials", "h_cm", "w_cm", "d_cm",
                                      "price_eur", "price_on_request", "availability", "description",
                                      "ai_involvement", "ai_note", "ai_founder_decision")}
+        if "framing_option" in w:
+            ww["framing_option"] = w["framing_option"]
         ww["images"] = imgs
         if w["ai_involvement"] == "generated" and w.get("ai_founder_decision") != "approved":
             warns.append("%s: declared as entirely prompt-generated; needs your eligibility decision" % w["slug"])
