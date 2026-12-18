@@ -686,12 +686,45 @@ const FOUNDER_COVERAGE_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_COVERAGE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS].find(card =>
+/* PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS (Colin MacAulay, 18 Dec 2026): three OpenAI ImageGen
+   originals for the Modern €10,000–€20,000 shortlist, for makers that are not Atlas records. Pinned by
+   the WebP derivative's SHA-256, path, product key (never an Atlas id), organisation, surface, page and
+   caption, with an empty reference_inputs. Opens product-card to no other image.
+   Record: governance/PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS.md. */
+const FOUNDER_M1020_DECISION = "PN-FDR-2026-12-18-MODERN-10K-20K-CONCEPTS";
+const FOUNDER_M1020_CARDS = [
+  {
+    "sha256": "25ed049c5822815bd235e8d46a518ac65b6ce650fb5ed0b0a6fa7cfa967e416c",
+    "asset": "assets/img/25ed049c5822815b.webp",
+    "product_key": "shed-factory-ultimate-omg-16x10",
+    "organisation": "Shed Factory Ireland",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "75351309b993a9bb70b6b514fc83a06189792d419e78e1db7b45ed38fe8bbac3",
+    "asset": "assets/img/75351309b993a9bb.webp",
+    "product_key": "steelframe-garden-room",
+    "organisation": "SteelFrame Design & Build",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "9f0efb134742832e54f40cbf9a3e4f0bb62f911bad688258594868105ad2fa84",
+    "asset": "assets/img/9f0efb134742832e.webp",
+    "product_key": "loghouse-glamping-pod-4x6",
+    "organisation": "Loghouse",
+    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, product_id: null, decision: FOUNDER_M1020_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
-  && r.atlas_product_id === card.product_id
+  && (card.product_key
+    ? r.product_key === card.product_key && !r.atlas_product_id
+    : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION].includes(card.decision)
+  && ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_M1020_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
