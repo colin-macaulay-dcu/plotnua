@@ -40339,6 +40339,26 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const construction = p.features?.construction?.text || '';
     const cladding = p.features?.externalCladding?.text || p.features?.cladding?.text || '';
     const form = [p.name, p.productType, p.designLanguage, construction].filter(Boolean).join(' ');
+    // Supplier specifications checked 17 December 2026. Match only the
+    // reviewed products or the exact named range on the supplier's price list.
+    // https://admansteelsheds.com/sheds/garden-room/
+    if (p.organisation === 'Adman Steel Sheds' && /^Multiroom Garden Room \d/.test(p.name || '')) return 'modern';
+    // https://modularhouse.ie/garden-rooms — composite exterior included.
+    if (['recm4ShGKIAWDlgg9', 'recbwAaAUFUWj5OvT'].includes(p.id)) return 'modern';
+    // https://www.shomera.ie/garden-rooms/contemporary-range — grey composite option.
+    if (p.id === 'recompzydsCVirAt1') return 'modern';
+    // https://www.gardenrooms.ie/wp-content/uploads/2022/05/The-Cube-Collection-Brochure-2022.pdf
+    if (p.id === 'recfFcnNP9ZV4BcVW') return 'traditional';
+    // Steeltech's verified grey steel-composite and woodgrain variants.
+    if (p.organisation === 'Steeltech Sheds' && /^Steeltech Home Office /.test(p.name || '')) {
+      if (/^Modern — 40 mm steel composite/.test(p.designLanguage || '')) return 'modern';
+      if (/^Traditional — Woodgrain-effect steel composite/.test(p.designLanguage || '')) return 'traditional';
+    }
+    // Sprout planner records: exact anthracite metal-panel configuration.
+    if (p.organisation === 'Sprout Pod' && /^Sprout Pod Garden Room .* - standard anthracite panel$/.test(p.name || '')
+      && /^Modern — Planner: roof and panel walls anthracite/.test(p.designLanguage || '')) return 'modern';
+    // Jeszara Deluxe: supplier description and timber exterior reviewed 17 December.
+    if (['recAn8tKcQ79cym3o', 'recF4NhyAPpE9QisD'].includes(p.id)) return 'traditional';
     // These supplier exteriors were reviewed for the mid-budget shortlist.
     const timberExteriors = ['recS4ar9jaIFmsb8A', 'recvUQBsJHuZkZpKq', 'rec6pnA2GkdMzlmPf', 'recJ7l2wnNtqA81Di'];
     const exterior = cladding || construction;
@@ -40559,6 +40579,106 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   "recwd3uklYw7vQtRA": {
     "src": "assets/img/8bc60873d5b31261.webp",
     "alt": "AI-generated concept illustration of a 5.9 m wide by 4 m deep natural timber log cabin, 45 mm horizontal interlocking log walls, 2.2 m eaves and shallow pitched roof with 2.6 m ridge, two modest white uPVC windows",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recyZV6ZptbMTyXvC": {
+    "src": "assets/img/c42f5b222da8e843.webp",
+    "alt": "AI-generated concept illustration of 3 metres wide by 3 metres deep, compact rectangular home office, grey 40mm insulated steel composite panels, glazed entry, understated roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec6JXaajiwtnUdwY": {
+    "src": "assets/img/88ffb05e3d2a484c.webp",
+    "alt": "AI-generated concept illustration of 3 metres wide by 3 metres deep, compact rectangular home office, woodgrain-effect steel composite panels, glazed entrance, understated roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec45XRwQ4qqGCQbv": {
+    "src": "assets/img/e439d7a7e2bbde39.webp",
+    "alt": "AI-generated concept illustration of 3 by 3 metre compact garden office, anthracite grey castellated composite cladding, dark framed glass door and window, shallow flat EPDM roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rechrLK9CR0ukDXrY": {
+    "src": "assets/img/739aa0c290bc4137.webp",
+    "alt": "AI-generated concept illustration of 5 by 5 metre premium square garden studio, anthracite grey castellated composite cladding, large glazed entrance and modern flat EPDM roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recagT4dAtSxxdqv4": {
+    "src": "assets/img/6edf28bcf8c68a85.webp",
+    "alt": "AI-generated concept illustration of 3m by 3.2m insulated steel-clad garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recAn8tKcQ79cym3o": {
+    "src": "assets/img/49cc5c067efd0725.webp",
+    "alt": "AI-generated concept illustration of 10ft by 8ft compact timber garden room, simple timber cabin form, natural timber exterior and modest glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recuyH8VrmIzd3zxC": {
+    "src": "assets/img/ac8b3e5b50ba62a0.webp",
+    "alt": "AI-generated concept illustration of 7.5m x 3.5m traditional 44mm timber log single-room cabin kit, 2.45m ridge, four tall narrow windows 71cm x 152cm",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recTM01YMlTcsXklz": {
+    "src": "assets/img/ee5665033829fde0.webp",
+    "alt": "AI-generated concept illustration of 3m x 3m compact traditional 45mm interlocking log garden cabin, wood cladding, modest glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec8zBaDcwc4rl8Hs": {
+    "src": "assets/img/1a92d2bfca85328a.webp",
+    "alt": "AI-generated concept illustration of 4m square traditional interlocking timber log garden cabin, simple classic roof and modest windows",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "reccrnXRZotxAmCgb": {
+    "src": "assets/img/f9375027ff42d0c0.webp",
+    "alt": "AI-generated concept illustration of 6 metres wide by 4 metres deep traditional natural timber interlocking log garden cabin, conventional simple pitched roof, modest glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recz1fNk9SoCzF2QN": {
+    "src": "assets/img/0bc197659d07b49c.webp",
+    "alt": "AI-generated concept illustration of 5m by 5m traditional 44mm untreated timber log cabin kit with high 3.6m ridge, many modest windows of three sizes",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "rec4nfCU2DriX8FTw": {
+    "src": "assets/img/f17d8a856020da5e.webp",
+    "alt": "AI-generated concept illustration of traditional timber garden log cabin with sleeping loft, pitched roof and conventional timber cabin entrance, cozy loft form",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recF4NhyAPpE9QisD": {
+    "src": "assets/img/bacabcf8d07bfdd8.webp",
+    "alt": "AI-generated concept illustration of 8ft by 8ft compact insulated timber garden room, simple timber cabin form, natural timber exterior and modest glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recMEoBeFD3t9qknz": {
+    "src": "assets/img/cfc482f1e449ee22.webp",
+    "alt": "AI-generated concept illustration of 5.2m by 3.0m modest rectangular timber-clad garden office, natural pine exterior, anthracite PVC double glazed doors and windows, EPDM roof, steel gutter",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recLFcbd91L8vYyeC": {
+    "src": "assets/img/8d9c52ccb2dee954.webp",
+    "alt": "AI-generated concept illustration of 6.2m by 5m traditional timber-clad garden studio, natural larch exterior, anthracite PVC double glazed windows and entrance, EPDM roof, steel gutter",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recMoOtahhXPEK7xM": {
+    "src": "assets/img/6c07d2338c2c5668.webp",
+    "alt": "AI-generated concept illustration of 6m wide by 3m deep grey steel composite insulated garden office and shed combination, rectangular modern form with separate storage access and glazed office entrance, understated roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recoyHTOe3a23d2xv": {
+    "src": "assets/img/8825a222eaba85cf.webp",
+    "alt": "AI-generated concept illustration of 6m wide by 3m deep woodgrain-effect steel composite insulated garden office and shed combination, simple rectangular form with separate storage access and glazed office entrance, understated roof",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recUpbnPlPJO7N2wa": {
+    "src": "assets/img/045ca6ce5ffeef80.webp",
+    "alt": "AI-generated concept illustration of 4m deep by 9.2m long contemporary steel-clad insulated multiroom garden building, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recfFcnNP9ZV4BcVW": {
+    "src": "assets/img/e5afa88a36f7db77.webp",
+    "alt": "AI-generated concept illustration of original premium timber-clad cube-style garden studio, clean simple rectangular volume with warm timber external cladding, large glazed opening and understated roof; representative range concept only",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  "recXi7u4Hv7tTcB80": {
+    "src": "assets/img/7a30f666bc424662.webp",
+    "alt": "AI-generated concept illustration of 3m deep by 4.2m wide insulated steel-clad contemporary garden office, modern rectangular volume, neutral charcoal exterior, modern glazed entrance",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 };
@@ -40792,11 +40912,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const style = decisionProfile?.appearancePreference;
     const styledRoom = style === 'modern' || style === 'traditional' ? style + ' garden room' : 'garden room';
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    const showTraditionalEntryImages = style === 'traditional' && ['under-10k', '10k-20k'].includes(band?.key);
-    const cardImages = midBudget ? PN_MID_BUDGET_CARD_IMAGES
-      : showModernImages ? PN_MODERN_CARD_IMAGES
-      : showTraditionalEntryImages ? PN_TRADITIONAL_ENTRY_CARD_IMAGES
-      : null;
+    // The illustrations belong to a product, including when it appears in a different band.
+    const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES,
+      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES };
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';

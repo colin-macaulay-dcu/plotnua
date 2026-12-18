@@ -5,7 +5,7 @@
   "categories": [
     "suppliers"
   ],
-  "productCount": 65,
+  "productCount": 66,
   "products": {
     "rec0E8ongSL0hZnZR": {
       "name": "Lasita Maja",
@@ -1262,6 +1262,20 @@
       },
       "organisationType": "Manufacturer",
       "lastReviewed": "2026-12-17"
+    },
+    "recgiDJsKoWt1mDNO": {
+      "name": "Steeltech Sheds",
+      "locality": {
+        "installationModel": "Not published as a county list",
+        "irishPresence": "Irish-owned manufacturer with Irish head office, Irish manufacturing and a multi-branch Irish showroom network",
+        "deliveryCoverage": "Not published as a county list",
+        "manufacturingLocation": "Tuam, Co. Galway \u2014 a 40,000 sq ft former Coca-Cola factory operated by the supplier",
+        "jurisdiction": "Republic of Ireland",
+        "evidenceTier": "B",
+        "evidenceScope": "Organisation-Wide"
+      },
+      "organisationType": "Manufacturer",
+      "lastReviewed": "2026-08-28"
     }
   }
 }

@@ -541,12 +541,157 @@ const FOUNDER_MID_BUDGET_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS].find(card =>
+const FOUNDER_COVERAGE_DECISION = "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS";
+const FOUNDER_COVERAGE_CARDS = [
+  {
+    "sha256": "c42f5b222da8e843ba11bdd5e92c1b9a7d7964b918fd5f48a1130d936f667674",
+    "asset": "assets/img/c42f5b222da8e843.webp",
+    "product_id": "recyZV6ZptbMTyXvC",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "88ffb05e3d2a484c346d6bd049d2710cd13a909eb78dd122758f9830ce86558d",
+    "asset": "assets/img/88ffb05e3d2a484c.webp",
+    "product_id": "rec6JXaajiwtnUdwY",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "e439d7a7e2bbde39fed3702ca3590e8769622859c9c2e9f117ab3d00778b175b",
+    "asset": "assets/img/e439d7a7e2bbde39.webp",
+    "product_id": "rec45XRwQ4qqGCQbv",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "739aa0c290bc4137ed97db3e5698997b477c5ac90d7dc7c8d1809ccb7e1c90aa",
+    "asset": "assets/img/739aa0c290bc4137.webp",
+    "product_id": "rechrLK9CR0ukDXrY",
+    "organisation": "East Coast Carpentry",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "6edf28bcf8c68a85205eb0ba46f4fe34ad42a66f0dfe3ee74891168ca5658a88",
+    "asset": "assets/img/6edf28bcf8c68a85.webp",
+    "product_id": "recagT4dAtSxxdqv4",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "49cc5c067efd07257a8e637c65fa23d08bd0b5194aecf1faaa0409d94d91ac40",
+    "asset": "assets/img/49cc5c067efd0725.webp",
+    "product_id": "recAn8tKcQ79cym3o",
+    "organisation": "Jeszara Farm & Timber Products",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "ac8b3e5b50ba62a023222952b0aac7c9e1af3df7f299159f70cf0437d05565b1",
+    "asset": "assets/img/ac8b3e5b50ba62a0.webp",
+    "product_id": "recuyH8VrmIzd3zxC",
+    "organisation": "All In One Cabins",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "ee5665033829fde08aab685d03c1a88be4d3b8dbcee2aecc178bb6471929512b",
+    "asset": "assets/img/ee5665033829fde0.webp",
+    "product_id": "recTM01YMlTcsXklz",
+    "organisation": "MyCabin.ie",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "1a92d2bfca85328a100524f5c13d0ae04017944de92f2f94c41b495fd3d7e487",
+    "asset": "assets/img/1a92d2bfca85328a.webp",
+    "product_id": "rec8zBaDcwc4rl8Hs",
+    "organisation": "Irish Log Cabins",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "f9375027ff42d0c0b63005c9972bddb1acc84c2afe9efb0f0e26f404e823b298",
+    "asset": "assets/img/f9375027ff42d0c0.webp",
+    "product_id": "reccrnXRZotxAmCgb",
+    "organisation": "Irish Log Cabins",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "0bc197659d07b49c13eff25d11d077abc54d37d4d095be856b7601c3dcb74ae0",
+    "asset": "assets/img/0bc197659d07b49c.webp",
+    "product_id": "recz1fNk9SoCzF2QN",
+    "organisation": "All In One Cabins",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "f17d8a856020da5ef8ddabef2f0331b277500e65fe99c25dfa57175b28adef86",
+    "asset": "assets/img/f17d8a856020da5e.webp",
+    "product_id": "rec4nfCU2DriX8FTw",
+    "organisation": "Hansa24 Group",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "bacabcf8d07bfdd8bb3d60f85e796ecbf2f2c71e984886ce93323ea8c3969c1f",
+    "asset": "assets/img/bacabcf8d07bfdd8.webp",
+    "product_id": "recF4NhyAPpE9QisD",
+    "organisation": "Jeszara Farm & Timber Products",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "cfc482f1e449ee22f77ed67d7861048125f6a189def3c8a75479bad7a80a297f",
+    "asset": "assets/img/cfc482f1e449ee22.webp",
+    "product_id": "recMEoBeFD3t9qknz",
+    "organisation": "SIPS-House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8d9c52ccb2dee9543ee9eef36fe6cc6550c5e8273bbab6aeb4261ca637686d17",
+    "asset": "assets/img/8d9c52ccb2dee954.webp",
+    "product_id": "recLFcbd91L8vYyeC",
+    "organisation": "SIPS-House",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "6c07d2338c2c56683c64f199f4e3cef20a1030fd545e1f6446702f8adee65fb8",
+    "asset": "assets/img/6c07d2338c2c5668.webp",
+    "product_id": "recMoOtahhXPEK7xM",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
+    "asset": "assets/img/8825a222eaba85cf.webp",
+    "product_id": "recoyHTOe3a23d2xv",
+    "organisation": "Steeltech Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "045ca6ce5ffeef80dd452dff0d71cb4d2cb4b65c4a7260d2796b10c9fefb41e2",
+    "asset": "assets/img/045ca6ce5ffeef80.webp",
+    "product_id": "recUpbnPlPJO7N2wa",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "e5afa88a36f7db775ab1f4e1de9258893685d7de982626c27c87efef16ac3c34",
+    "asset": "assets/img/e5afa88a36f7db77.webp",
+    "product_id": "recfFcnNP9ZV4BcVW",
+    "organisation": "Garden Rooms",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "7a30f666bc4246629213eeec4daa249cac314250b5e0c914f2b67fd4254b02cf",
+    "asset": "assets/img/7a30f666bc424662.webp",
+    "product_id": "recXi7u4Hv7tTcB80",
+    "organisation": "Adman Steel Sheds",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, decision: FOUNDER_COVERAGE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && r.atlas_product_id === card.product_id
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (card.decision === FOUNDER_MID_BUDGET_DECISION
+  && ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
@@ -1068,7 +1213,7 @@ console.log('-'.repeat(74));
          question. An empty array is an assertion that nothing was fed in. */
       if (!Array.isArray(r.reference_inputs)) problems.push(`${r.asset}: reference_inputs absent, not []`);
     }
-    if (r.decision_ref === FOUNDER_MID_BUDGET_DECISION && founderCardException(r)) continue;
+    if ([FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION].includes(r.decision_ref) && founderCardException(r)) continue;
     const hr = r.human_review || {};
     if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
   }

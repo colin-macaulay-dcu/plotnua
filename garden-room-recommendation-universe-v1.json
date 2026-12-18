@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 603,
- "eligibleCount": 591,
- "highConfidenceCount": 178,
+ "sourceGardenRoomCount": 615,
+ "eligibleCount": 603,
+ "highConfidenceCount": 190,
  "withCaveatCount": 413,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,22 +17,22 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 294,
+ "confirmedIrishAvailabilityCount": 306,
  "unknownIrishAvailabilityCount": 309,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 295,
+  "verified": 307,
   "present-unverified": 59,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 67,
+ "organisationCount": 68,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "9d2553463de093f57846a710dce659372bead5b3d902fe1c5a453a1aedc8fdad",
+ "governedDigest": "0e167337d04a556ab188a957d854492ed2a95f53ca050f6296867270c1e05e45",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -82420,6 +82420,1602 @@
     "basisLeadPhrase": null
    },
    "priceState": "not-verified"
+  },
+  {
+   "id": "recyZV6ZptbMTyXvC",
+   "name": "Steeltech Home Office 3 m x 3 m - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "recyZV6ZptbMTyXvC",
+   "productCode": "",
+   "productName": "Steeltech Home Office 3 m x 3 m - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 11490,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 11490,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recQoUhNKE71GoREz"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recQoUhNKE71GoREz"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rec6JXaajiwtnUdwY",
+   "name": "Steeltech Home Office 3 m x 3 m - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "rec6JXaajiwtnUdwY",
+   "productCode": "",
+   "productName": "Steeltech Home Office 3 m x 3 m - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 12165,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€675); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 12165,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€675); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recIqE6krhV7S7kmC"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recIqE6krhV7S7kmC"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recjgqTDUHFpSLnQd",
+   "name": "Steeltech Home Office 4 m x 3 m - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "recjgqTDUHFpSLnQd",
+   "productCode": "",
+   "productName": "Steeltech Home Office 4 m x 3 m - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 12950,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 12950,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recQLRL23VB4KzhMc"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recQLRL23VB4KzhMc"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recF5h6dy0Aa4h2o9",
+   "name": "Steeltech Home Office 4 m x 3 m - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "recF5h6dy0Aa4h2o9",
+   "productCode": "",
+   "productName": "Steeltech Home Office 4 m x 3 m - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 13705,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€755); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 13705,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€755); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rec6aTXLwCXrIje59"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec6aTXLwCXrIje59"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recLnwgY1hYQ7RoFZ",
+   "name": "Steeltech Home Office 5 m x 3 m - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "recLnwgY1hYQ7RoFZ",
+   "productCode": "",
+   "productName": "Steeltech Home Office 5 m x 3 m - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 13950,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 13950,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recqIyxoy1YjfWo4i"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recqIyxoy1YjfWo4i"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recdwhLA4peghJDCp",
+   "name": "Steeltech Home Office 5 m x 3 m - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "recdwhLA4peghJDCp",
+   "productCode": "",
+   "productName": "Steeltech Home Office 5 m x 3 m - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 14770,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€820); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 14770,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€820); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recvprktXsr7tOwhJ"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recvprktXsr7tOwhJ"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recUKmP4ZlYiDeVLd",
+   "name": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "recUKmP4ZlYiDeVLd",
+   "productCode": "",
+   "productName": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 15690,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 15690,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recS1HBzV7mXSOzam"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recS1HBzV7mXSOzam"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recW7uUuoy4Wfm9q5",
+   "name": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "recW7uUuoy4Wfm9q5",
+   "productCode": "",
+   "productName": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 16510,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€820); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 16510,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€820); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "rectPP92WMkleQ0wK"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rectPP92WMkleQ0wK"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "rec5fNhz7DqBLYWCj",
+   "name": "Steeltech Home Office 6 m x 3 m - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "rec5fNhz7DqBLYWCj",
+   "productCode": "",
+   "productName": "Steeltech Home Office 6 m x 3 m - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 14500,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 14500,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recVTzkOrG7ptxUcN"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recVTzkOrG7ptxUcN"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recuWKnbVWYbEhrK3",
+   "name": "Steeltech Home Office 6 m x 3 m - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "recuWKnbVWYbEhrK3",
+   "productCode": "",
+   "productName": "Steeltech Home Office 6 m x 3 m - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 15375,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€875); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 15375,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€875); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recadf2FU28Eoy0Kv"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recadf2FU28Eoy0Kv"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recMoOtahhXPEK7xM",
+   "name": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - grey",
+   "organisation": "Steeltech Sheds",
+   "productId": "recMoOtahhXPEK7xM",
+   "productCode": "",
+   "productName": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - grey",
+   "productType": "Modern garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 15990,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Modern — 40 mm steel composite insulated panel in grey",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 15990,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Modern — 40 mm steel composite insulated panel in grey",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recalEH4RAMLWX3TQ"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recalEH4RAMLWX3TQ"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recoyHTOe3a23d2xv",
+   "name": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - woodgrain composite",
+   "organisation": "Steeltech Sheds",
+   "productId": "recoyHTOe3a23d2xv",
+   "productCode": "",
+   "productName": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - woodgrain composite",
+   "productType": "Garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recgiDJsKoWt1mDNO",
+     "name": "Steeltech Sheds"
+    }
+   ],
+   "productUrl": "https://www.steeltechsheds.ie/products/home-offices/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Steeltech Sheds."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "Confirmation State: Yes",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "not assessed",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 16865,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Homepage: free delivery to all 32 counties; T&C cl. 4.2: costs of constructing and delivery included unless stated otherwise",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "confirmationState": "Yes",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION INCLUDED. Erected by Steeltech (T&C 4.2); page: delivered fully wired, 'Plug & Play', done in less than one day",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "designLanguage": {
+     "text": "Traditional — Woodgrain-effect steel composite (upgrade +€875); timber-effect, classed Traditional - Medium confidence",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 16865,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": "Traditional — Woodgrain-effect steel composite (upgrade +€875); timber-effect, classed Traditional - Medium confidence",
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recZ5IWNFmavib18G"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NOT_CONFIRMED",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2026-12-31",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recZ5IWNFmavib18G"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-17",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "eligible"
   },
   {
    "id": "recJ3HPVMPrYzaXvH",
