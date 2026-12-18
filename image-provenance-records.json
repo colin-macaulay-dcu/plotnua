@@ -45035,45 +45035,6 @@
       }
     },
     {
-      "asset": "assets/img/b96c8bad092cfc38.png",
-      "sha256": "b96c8bad092cfc38b3106615cfb26a40a2b17d08f859e3fd52eba2ede51151f4",
-      "bytes": 2630540,
-      "pixels": [
-        1561,
-        1008
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Modular-House-Studio-25m2 shortlist card",
-      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-      "atlas_product_id": "recbwAaAUFUWj5OvT",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
-      },
-      "generated": {
-        "tool": "ChatGPT image generation",
-        "date": "2026-12-16"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "FOUNDER_STATED",
-        "statement": "Supplier image used directly as generation reference: https://modularhouse.ie/resource/garden-room/garden-room1.png"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
-      },
-      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "product-card"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      }
-    },
-    {
       "asset": "assets/img/a6caf288f63c8547.png",
       "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
       "bytes": 3159698,
@@ -52184,6 +52145,110 @@
       "source_sha256": "6182157cfc3922d497fff055a6904d27887db827a6f56a2b0d933b828b1f0303",
       "subject": "artwork",
       "work_slug": "moonlit-drift"
+    },
+    {
+      "asset": "assets/img/3af1e311f4391db4.webp",
+      "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6",
+      "bytes": 196294,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern Not sure: Sprout Pod Garden Room 3.0 x 2.0 m, standard anthracite metal panel (door and window arrangement illustrative)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
+      "atlas_product_id": "recJSRoTiZ7nXLGOq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Photorealistic architectural concept image of a very compact modern garden room in a natural Irish back garden. Footprint exactly 3.0 m wide by 2.0 m deep, about 2.5 m tall: a genuinely small single-room pod, clearly smaller than a garden shed-office. Flat roof with a slim fascia. Roof, side walls, back and front are all anthracite grey (RAL 7016) insulated metal panels with fine vertical micro-ribs and crisp panel joints; no timber, no other cladding. On the 3.0 m front: one glazed anthracite-framed door and one narrow window (arrangement illustrative). Sits on a small paved pad on a lawn. Setting: an ordinary Irish suburban garden with a timber boundary fence, mature hedging, a few shrubs, soft overcast daylight with gentle shadows, damp-green grass. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, natural colour, no people. Composition for web cards: 3:2 landscape, building centred and filling about half the frame width, with generous garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
+      "prompt_basis": {
+        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
+        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "Atlas recJSRoTiZ7nXLGOq designLanguage: roof and panel walls anthracite as standard; standard (metal) panel front (Sprout Pod planner, quote.sproutpod.ie)",
+      "original": {
+        "filename": "sprout-pod.png",
+        "sha256": "40fc860fe36caac0f49cfd4b0e191681d3e5f848f0aa56108ee02888725b0dd0",
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
+        "sha256": "3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 3af1e311f4391db49679a882801c941cd02e162dc79dd23ad718c1eb7eb741a6) as a labelled AI concept illustration for the Sprout Pod card in the Modern Not sure shortlist, with the AI illustration label and caption retained."
+      }
+    },
+    {
+      "asset": "assets/img/99033b3a0d445c17.webp",
+      "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b",
+      "bytes": 210540,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern EUR30,000+ and Not sure: Modular House, The Studio 25 m2, 5 x 5 m, composite cladding, uPVC glazing (glazing layout, roof form and finishes illustrative)",
+      "decision_ref": "PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-18"
+      },
+      "prompt": "Photorealistic architectural concept image of a contemporary garden studio in a natural Irish back garden. Footprint exactly 5.0 m by 5.0 m (25 m² internal use), single storey, about 2.8 m tall, steel-framed. Exterior in composite cladding (colour and board direction illustrative, e.g. charcoal-grey horizontal composite boards), uPVC double-glazed windows and doors in anthracite frames. Front elevation with French doors and floor-to-ceiling side panels (glazing layout illustrative); flat roof with slim fascia (roof form illustrative). Through the glazing, show a believable usable studio: warm interior lighting, light oak-effect laminate floor, a desk with a chair and lamp, a bookshelf, a small sofa, plain white walls. Sits on a paved apron on a lawn. Setting: an ordinary Irish suburban garden with timber boundary fencing, mature trees and hedging, soft overcast daylight, natural colour. Camera at standing eye height, three-quarter view from the front-left, 35 mm lens, no people. Composition for web cards: 3:2 landscape, building centred and filling about 60% of the frame width, with garden around it, the whole roof and base well inside the middle 80% of the frame height so a 16:9 crop keeps the full building. No text, logos, signage, brand marks or watermarks.",
+      "prompt_basis": {
+        "status": "DRAFTED_PROMPT_SHORTENED_BY_CHATGPT",
+        "statement": "The prompt recorded here is the full prompt drafted for this image and given to ChatGPT. ChatGPT generated the image from its own shortened version of this prompt; the exact shortened text was not retained, so it is not recorded and is not represented here as the verbatim generation prompt. Reported by Colin MacAulay (founder), 18 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "Atlas recbwAaAUFUWj5OvT: 25 m2; 5.0 m x 5.0 m or 6.0 m x 4.15 m; EN1090 steel frame; composite external cladding; double-glazed uPVC windows and doors (modularhouse.ie/garden-rooms)",
+      "original": {
+        "filename": "modular-house-studio.png",
+        "sha256": "8c3e8869c7df9bbe3d67e16c54be12d20a00d8b63d50164ce74474014032fc65",
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "modern-garden-room-concepts.zip (sha256 3221d4f9e744d4aa605e2e6a4e122a12a9586838f995817836f6a8824eba9758), provenance.txt (supplied 18 Dec 2026); original hash matches provenance.txt"
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit",
+        "sha256": "99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a written specification with no reference inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-18",
+        "attests": "Reviewed the desktop and mobile card previews and approved this exact WebP (SHA-256 99033b3a0d445c1779606c6f96b97d49ff466452daadb30d82375d66e1dcd95b) as a labelled AI concept illustration for the Modular House, The Studio 25 m2 card in the Modern EUR30,000+ and Not sure shortlists, with the AI illustration label and caption retained."
+      }
     }
   ],
   "legacy_undeclared": [
@@ -62978,6 +63043,50 @@
         "brand"
       ],
       "superseded": "Replaced by the stacked composition plotart-logo-stacked.svg (founder brief \"Final Logo Composition and Colour Refinement\", 19 Nov 2026): the side-by-side P and wordmark read as \"P PlotArt\"."
+    },
+    {
+      "asset": "assets/img/b96c8bad092cfc38.png",
+      "sha256": "b96c8bad092cfc38b3106615cfb26a40a2b17d08f859e3fd52eba2ede51151f4",
+      "bytes": 2630540,
+      "pixels": [
+        1561,
+        1008
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Modular-House-Studio-25m2 shortlist card",
+      "decision_ref": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest contains trainedAlgorithmicMedia. Generated in ChatGPT."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation",
+        "date": "2026-12-16"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "FOUNDER_STATED",
+        "statement": "Supplier image used directly as generation reference: https://modularhouse.ie/resource/garden-room/garden-room1.png"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier permission recorded. Published under the founder project-policy exception."
+      },
+      "visible_caption": "AI illustration of this model. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "introduced": {
+        "date": "2026-12-16",
+        "subject": "Modern EUR30,000+ shortlist card, Modular House, The Studio 25 m2 (PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS)"
+      },
+      "superseded": "Replaced on the Studio card by the founder-approved OpenAI ImageGen concept assets/img/99033b3a0d445c17.webp (PN-FDR-2026-12-18-MODERN-STUDIO-SPROUT-CONCEPTS), 18 December 2026, PR #262; file removed from the branch."
     }
   ]
 }
