@@ -10109,6 +10109,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     --pj-bronze-text:#37202c; --pj-terra-text:#37202c; --pj-lime:#21121a;
   }
   .pn-sl-card.is-wildcard .pn-sl-actions { border-color:rgba(33,18,26,.35); }
+  /* Preview-only Modern €10k–€20k tier (?preview=modern-10k-20k). */
+  .pn-sl-ai-chip{ left:12px; right:auto; background:rgba(27,28,30,.82); color:#F2EBE0; }
+  .pn-sl-maker-link{ display:inline-block; padding:6px 0; margin:-6px 0; text-decoration:none; }
+  .pn-sl-maker-link:hover, .pn-sl-maker-link:focus-visible{ text-decoration:underline; text-underline-offset:3px; }
+  .pn-sl-twist-label{ font-weight:700; letter-spacing:.16em; margin-bottom:-2px; }
+  .pn-sl-excl{ margin:4px 0 0; padding:10px 12px; border-radius:3px; background:rgba(194,189,181,.08); }
+  .pn-sl-card.is-wildcard .pn-sl-excl{ background:rgba(33,18,26,.08); }
+  .pn-sl-excl-h{ margin:0 0 4px; font:600 10.5px/1.3 var(--pj-sans,'Hanken Grotesk',sans-serif); letter-spacing:.12em; text-transform:uppercase; color:var(--pj-meta,#ABA59C); }
+  .pn-sl-excl ul{ margin:0; padding-left:18px; font:400 13.5px/1.5 var(--pj-sans,'Hanken Grotesk',sans-serif); color:var(--pj-stone,#C2BDB5); }
+  .pn-sl-m1020 .pn-sl-actions .pn-sl-detail{ text-decoration:underline; }
   .pn-sl-card.is-text .pn-sl-body{ padding-top:18px; }
   @media (max-width:600px){
     .pn-sl-grid{ grid-template-columns:1fr; gap:12px; }
@@ -40871,6 +40881,138 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       pnSlLine('is-yes', '✓', 'Local option · Based in your county · ' + local.county, ''));
   }
 
+  /* PREVIEW ONLY (18 Dec 2026): Modern · €10,000–€20,000 curated tier.
+     Opens only with ?preview=modern-10k-20k on the garden-room shortlist, for
+     Modern + €10,000–€20,000. The default journey is unchanged. Five of the six
+     makers are not yet Atlas records, so these cards carry no Save or Details
+     actions and are never described as verified budget matches. Every image is
+     an AI illustration and is labelled on the image and beneath it. Prices and
+     exclusions were checked on the suppliers' own pages on 18 Dec 2026. */
+  const PN_PREVIEW_M1020 = (() => { try { return new URLSearchParams(location.search).get('preview') === 'modern-10k-20k'; } catch (e) { return false; } })();
+  const PN_M1020_CARDS = [
+    { key: 'steelframe-garden-room', maker: 'SteelFrame Design & Build', name: 'SteelFrame Garden Room',
+      href: 'https://steelframe.ie/product/steelframe-garden-room2/',
+      price: '€10,500–€15,100', tag: 'Price depends on size',
+      priceNote: '3 × 3 m €10,500 · 4 × 3 m €10,850 · 5 × 3 m €11,700 · 6 × 3 m €13,500 · 4 × 4 m €14,300 · 6 × 4 m €15,100. VAT basis not stated.',
+      copy: 'A compact garden workspace in 40 mm insulated panels with a composite front. Anthracite or black reads as modern; a woodgrain front is also offered.',
+      excl: ['Steel or concrete base not included', 'Installation not stated on the product page: confirm in the quote', 'Delivery free in Leinster, €250 elsewhere'],
+      img: { "src": "assets/img/73d06afe65d0c6fd.webp", alt: 'AI illustration of a charcoal garden office with glazed doors in a planted garden',
+        caption: 'AI illustration. Representative only; door and window layout may differ.' } },
+    { key: 'recMklMPlZN6DAmwc', atlasId: 'recMklMPlZN6DAmwc', maker: 'East Coast Carpentry', name: '4 × 3 m Premium Composite Garden Room',
+      href: 'https://eastcoastcarpentry.ie/services/garden-rooms/',
+      price: '€18,950', tag: 'Installed price',
+      priceNote: 'Includes 13.5% VAT, delivery, installation and concrete-pier foundations in Dublin and Wicklow.',
+      copy: 'A 12 m² room in anthracite castellated composite cladding, for working, making or exercising.',
+      excl: ['Price applies in Dublin and Wicklow only', 'Mains (SWA) electrical connection quoted separately', 'Standard 4 × 3 m spec is a uPVC door and one window'],
+      img: { "src": "assets/img/e262c8dd3c456fce.webp", alt: 'AI illustration of a dark composite garden room with wide glazed doors',
+        caption: 'AI illustration. The wide glazing shown is illustrative; the standard 4 × 3 m room has a single door and one window.' } },
+    { key: 'mymodular-moderno-8', maker: 'MyModular', name: 'Moderno 8',
+      href: 'https://mymodular.ie/models/moderno-8',
+      price: 'From €14,950', tag: 'Unit only',
+      priceNote: 'Price for the unit, excluding groundworks, delivery and installation. VAT basis not stated.',
+      copy: 'An approximately 8 m² steel-framed room (4.0 × 2.2 m) with full-width glazing across the front.',
+      excl: ['Groundworks and base extra (priced after site inspection)', 'Installation extra; confirm delivery in the site quote', 'Final electrical connection by your electrician'],
+      img: { "src": "assets/img/564aef94faef4cfb.webp", alt: 'AI illustration of a pale modular studio with wide front glazing',
+        caption: 'AI illustration. Representative only; the supplier’s Moderno renders show rounded corners.' } },
+    { key: 'future-gaff-florence-15', maker: 'Future Gaff', name: 'Florence Garden Office 15 m²',
+      href: 'https://futuregaff.ie/product/florence-garden-office-15m/',
+      price: '€8,500–€19,500', tag: 'Price depends on package',
+      priceNote: 'SIP kit packages, from kit only to complete exterior and partial interior. VAT basis not stated.',
+      copy: 'A 5 × 3 m workspace with triple-glazed Veka windows. Standard cladding is natural wood; Ruukki metal or Cerasit render are listed exterior options.',
+      excl: ['Foundation not included', 'Delivery and assembly included only in Cavan, Monaghan, Meath, Louth, Longford and Dublin', 'Confirm the price of a rendered or metal exterior'],
+      img: { "src": "assets/img/b4f62abc726bf865.webp", alt: 'AI illustration of a low rendered studio with dark-framed glazing',
+        caption: 'AI illustration of the rendered option. The supplier pictures this model in natural wood.' } },
+    { key: 'shed-factory-ultimate-omg-16x10', maker: 'Shed Factory Ireland', name: '16 × 10 ft Ultimate OMG, anthracite',
+      href: 'https://www.shedfactoryireland.ie/ie/16x10-ultimate-omg-garden-rooms-insulated.html',
+      price: '€14,687.40', tag: 'Installation included',
+      priceNote: 'Regular listed price with free installation and delivery. Listed at €13,975 in the sale on 18 Dec 2026. VAT basis not stated.',
+      copy: 'Anthracite uPVC cladding on a timber frame, a low pent roof and a PVC double door with two double-glazed windows.',
+      excl: ['Base not mentioned: confirm before ordering', 'No electrics listed', 'Insulation is a 50 mm AirTec cavity layer'],
+      img: { "src": "assets/img/72a1f2aefd17de23.webp", alt: 'AI illustration of a dark garden retreat with broad glazing and a low deck',
+        caption: 'AI illustration. The decking and wide glazing shown are illustrative; the listed room has a double door and two windows.' } },
+    { key: 'loghouse-glamping-pod-4x6', maker: 'Loghouse', name: '4 × 6 m single-room Glamping Pod', twist: true,
+      href: 'https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=59',
+      price: '€15,360', tag: 'Catalogue price with options',
+      priceNote: '€11,500 for the pod, plus €2,400 assembly and €1,460 timber frame and block-pad foundation (2026 catalogue, p. 59).',
+      copy: 'A curved shell with shingle roof tiles: a garden reading room or creative retreat with a different shape.',
+      excl: ['Laminate flooring (€935) and other fit-out extra', '50 mm floor insulation listed; wall and roof insulation not listed', 'Free delivery in Leinster; VAT basis not stated on the catalogue page'],
+      img: { "src": "assets/img/24807af4be1b0a9b.webp", alt: 'AI illustration of a curved dark garden room with a glazed front among ferns',
+        caption: 'AI illustration. Representative only; the catalogue pod has timber ends with a double door.' } },
+  ];
+  function pnM1020Card(c, idx){
+    const li = document.createElement('li');
+    li.className = 'pn-sl-card pn-sl-m1020' + (c.twist ? ' is-wildcard' : '');
+    li.setAttribute('data-product-id', c.atlasId || c.key); li.setAttribute('data-role', c.twist ? 'plot-twist' : 'preview-shortlist');
+    li.setAttribute('data-atlas', c.atlasId ? 'record' : 'not-in-atlas');
+    const fig = document.createElement('figure'); fig.className = 'pn-sl-media pn-sl-aicard';
+    const img = document.createElement('img'); img.src = c.img.src; img.alt = c.img.alt;
+    img.loading = idx < 2 ? 'eager' : 'lazy'; img.decoding = 'async';
+    const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration';
+    fig.append(img, chip);
+    const cap = document.createElement('p'); cap.className = 'pn-sl-aicap'; cap.textContent = c.img.caption;
+    img.addEventListener('error', () => { fig.remove(); cap.remove(); li.classList.add('is-text'); });
+    li.append(fig, cap); li.setAttribute('data-image', 'ai-illustration');
+    const body = document.createElement('div'); body.className = 'pn-sl-body';
+    if (c.twist) { const t = document.createElement('p'); t.className = 'pn-sl-maker pn-sl-twist-label'; t.textContent = 'Plot Twist'; body.appendChild(t); }
+    const maker = document.createElement('a'); maker.className = 'pn-sl-maker pn-sl-maker-link';
+    maker.href = c.href; maker.target = '_blank'; maker.rel = 'noopener noreferrer';
+    maker.textContent = c.maker + ' ↗'; maker.setAttribute('aria-label', c.maker + ': see the product on the supplier’s site (opens in a new tab)');
+    const name = document.createElement('h3'); name.className = 'pn-sl-name'; name.textContent = c.name;
+    body.append(maker, name);
+    const price = pnSlLine('is-price', '', c.price, '');
+    const tag = document.createElement('span'); tag.className = 'pn-sl-tag' + (c.tag === 'Installed price' ? ' is-installed' : ''); tag.textContent = c.tag;
+    price.appendChild(tag); body.appendChild(price);
+    body.appendChild(pnSlLine('is-install', '', c.priceNote, ''));
+    body.appendChild(pnSlLine('is-why', '', c.copy, ''));
+    const ex = document.createElement('div'); ex.className = 'pn-sl-excl';
+    const exh = document.createElement('p'); exh.className = 'pn-sl-excl-h'; exh.textContent = 'Check before you budget';
+    const ul = document.createElement('ul');
+    c.excl.forEach(x => { const i = document.createElement('li'); i.textContent = x; ul.appendChild(i); });
+    ex.append(exh, ul); body.appendChild(ex);
+    const actions = document.createElement('div'); actions.className = 'pn-sl-actions';
+    const go = document.createElement('a'); go.className = 'pn-sl-detail'; go.href = c.href; go.target = '_blank'; go.rel = 'noopener noreferrer';
+    go.textContent = 'See it on the supplier’s site ↗';
+    actions.appendChild(go);
+    if (c.atlasId) {
+      const det = document.createElement('button'); det.type = 'button'; det.className = 'pn-sl-detail';
+      det.textContent = 'Details →'; det.setAttribute('aria-label', 'Details and evidence for ' + c.name);
+      det.addEventListener('click', () => openProductDetail(c.atlasId, els.matchResultsScreen));
+      actions.appendChild(det);
+    }
+    body.appendChild(actions);
+    li.appendChild(body);
+    return li;
+  }
+  function pnM1020Render(){
+    const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
+    PN_M1020_CARDS.forEach((c, i) => grid.appendChild(pnM1020Card(c, i)));
+    pnSl('pnSlLowerGrid').innerHTML = '';
+    const place = (els.localityLabel && els.localityLabel.textContent) || '';
+    pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : '') + ' · Preview');
+    pnSlText('pnSlHeadline', '5 modern garden rooms for a €10,000–€20,000 budget, plus a Plot Twist.');
+    pnSlText('pnSlSub', 'Published guide prices, checked 18 December 2026. Only East Coast Carpentry’s price is installed and VAT-inclusive; the others depend on size, package or site work, so each card lists what to check before you budget. The pink Plot Twist is a curved glamping pod.');
+    const leadH = pnSl('pnSlLeadH'); leadH.hidden = false; leadH.textContent = 'Modern options and Plot Twist';
+    grid.hidden = false;
+    pnSl('pnSlLower').hidden = true;
+    pnSlText('pnSlMethod', 'Preview tier for review. Five of these six makers are not yet Atlas records, so the cards are not verified budget matches and cannot be saved to My Plot. Every image is an AI illustration, not a photograph of the product. Images do not affect the order.');
+    return 'Results ready. Preview: 5 modern garden rooms for a €10,000–€20,000 budget, and one Plot Twist.';
+  }
+
+  function pnM1020Finish(status){
+    pnSl('pnSl3DNote').hidden = true;
+    pnSl('pnShortlistIntake').hidden = true;
+    document.body.classList.add('pn-sl-on');
+    els.matchResultsPanel.hidden = true;
+    pnSl('pnShortlistPanel').hidden = false;
+    els.matchResultsScreen.classList.add('pn-sl-showing');
+    pnSlLoading(false);
+    showScreen(els.matchResultsScreen);
+    pnSl('pnShortlistPanel').scrollTop = 0;
+    pnSlText('pnSlStatus', '');
+    setTimeout(() => { pnSlText('pnSlStatus', status); }, 60);
+    const h = pnSl('pnSlHeadline');
+    if (h) try { h.focus({ preventScroll: true }); } catch (e) {}
+  }
   function pnSlWildcardCard(entry, index){
     const card = pnSlCard(entry, index);
     card.classList.add('is-wildcard');
@@ -40898,6 +41040,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const sel = pnSlSelect(rows);
     pnSlLast = sel;
     const band = sel.band;
+    const m1020 = PN_PREVIEW_M1020 && decisionProfile?.appearancePreference === 'modern' && band?.key === '10k-20k';
+    if (m1020) {
+      const m1020Status = pnM1020Render();
+      pnM1020Finish(m1020Status);
+      return;
+    }
     const showModernImages = matchState.appearancePreference === 'modern' && matchState.budgetConstraint === '30k-plus';
     const midBudget = band?.key === '20k-30k';
     const wildcardPool = rows.__ordered || [];
