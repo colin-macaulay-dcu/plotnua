@@ -53233,6 +53233,285 @@
       "source_sha256": "9063ddf1be73dc86639f026a583fddd274fdc26571c693736375fc825ada6c74",
       "subject": "artwork",
       "work_slug": "we-returned-to-a-place-we"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-1-600.webp",
+      "bytes": 24894,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        534,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a15f8673aa6504b6f78bdc45ec4aa2aa4b8644f9e9c645350114da4e37f97687",
+      "source_sha256": "ca17a981bdf55c31637a57e23c19ed5f94a6f70e5982877ddb5896ba6597f332",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-1-1200.webp",
+      "bytes": 119286,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1069,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b3a5a9fffffbd1c596aff55af8e409de1acf0459edc24d22ab8956cdc577cbd0",
+      "source_sha256": "ca17a981bdf55c31637a57e23c19ed5f94a6f70e5982877ddb5896ba6597f332",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-1-2000.webp",
+      "bytes": 393302,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1781,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6f981b5241033ffe2bd364affaf5484761a16e44d2c332f94eccdcaf87e1cf61",
+      "source_sha256": "ca17a981bdf55c31637a57e23c19ed5f94a6f70e5982877ddb5896ba6597f332",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-2-600.webp",
+      "bytes": 69786,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        590
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a262cdca0bf5acefb2d3c9e060418d73262730cdb04a93440aade4bc0e01ce69",
+      "source_sha256": "2e9f04d7a25e050e98412c7999f1737b639590b8a2a70c0fcada8895e3af4ad9",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-2-2000.webp",
+      "bytes": 534624,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1967
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0d52edd8000dc42388d355492a4bf9720c9bbd00306333671b45c4a0b5a39116",
+      "source_sha256": "2e9f04d7a25e050e98412c7999f1737b639590b8a2a70c0fcada8895e3af4ad9",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-3-600.webp",
+      "bytes": 35178,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        400,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ab25d073d280f92b53f95023bdc62c35be338b23d4b2edc12d05dcc467b8d0f8",
+      "source_sha256": "5f11c784b5b4ec98fa72f746d4894a27338a6252119d6c8f6a9792eb472a8e0f",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-3-2000.webp",
+      "bytes": 436606,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Adobe RGB (1998))",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1333,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e13a2c933b4dac473bdb6d18adc0bb8b70aa9fe3814466121d7678529de661dc",
+      "source_sha256": "5f11c784b5b4ec98fa72f746d4894a27338a6252119d6c8f6a9792eb472a8e0f",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-4-600.webp",
+      "bytes": 16940,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        414,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "218efe444cfded6f05cd2291b92cddb23b57a8a7a8df4073be18a04c65b44ab6",
+      "source_sha256": "a9d108a7133bd245443bb160449cd40d2ca0a1a05ac61abd0286c7faf73b524a",
+      "subject": "artwork",
+      "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "jonathan-dickson",
+      "asset": "plotart/artists/jonathan-dickson/img/home-4-2000.webp",
+      "bytes": 94998,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-a1zec0s3fxi",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1381,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e93c3dd4ea1cd1b84dcb3dc3073aaea4916cb520105afbc95dbc860eb9977cc3",
+      "source_sha256": "a9d108a7133bd245443bb160449cd40d2ca0a1a05ac61abd0286c7faf73b524a",
+      "subject": "artwork",
+      "work_slug": "home"
     }
   ],
   "legacy_undeclared": [
