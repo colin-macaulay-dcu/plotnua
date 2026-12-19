@@ -537,7 +537,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
       const body = await bp2.locator('details.sri').first().textContent(), wide = await bp2.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       const vat = await bp2.locator('details.sri dt', { hasText: 'VAT number' }).count();
       const btnTxt = (await bp2.locator('#pay').textContent()).trim(), tot = (await bp2.locator('#t-tot').textContent()).trim();
-      check(`U7 buyer basket (${name}): the button reads “Buy now · <total> total” and the next step (Stripe’s Save completes the purchase) is stated`, btnTxt === `Buy now · ${tot} total` && /select Save there to complete your purchase/.test(await bp2.locator('.nx').textContent()), { btnTxt, tot });
+      check(`U7 buyer basket (${name}): the button reads “Buy now · <total> total” and the next step (Stripe’s Save completes the purchase) is stated`, btnTxt === `Buy now · ${tot} total` && /select Save there to complete your purchase/.test(await bp2.locator('.nx').filter({ hasText: 'Next, enter your card' }).textContent()), { btnTxt, tot });
       check(`U6 buyer basket (${name}): one collapsed “Seller and returns information” per artist (${pick.length} works, 2 artists), with seller, address, email, telephone and returns; no VAT line when not registered; no sideways scroll`,
         pick.length === 3 && n === 2 && open0 === 0 && sum.every(t => /^Seller and returns information · /.test(t)) && /Seller/.test(body) && /Address/.test(body) && /Email/.test(body) && /Telephone/.test(body) && /Same courier, insured/.test(body) && vat === 0 && !wide,
         { n, open0, sum, body: body.slice(0, 400), wide, pick });
