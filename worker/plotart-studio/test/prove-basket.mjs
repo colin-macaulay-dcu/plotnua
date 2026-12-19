@@ -444,8 +444,11 @@ check('G6 an unknown basket link reveals nothing', r.s === 404 && !/PA-B-/.test(
 console.log('— in a real browser: the artist’s and founder’s basket controls, and the buyer’s seller and returns information');
 {
   const { createRequire } = await import('node:module');
-  let pw = null; try { pw = createRequire(process.env.PLAYWRIGHT_FROM || '/tmp/claude-0/studio-tools/package.json')('playwright'); } catch { pw = null; }
-  check('U0 a real browser is available for the screen checks', !!pw);
+  let pw = null;
+  if (process.env.BASKET_API_ONLY !== '1') {
+    try { pw = createRequire(process.env.PLAYWRIGHT_FROM || '/tmp/claude-0/studio-tools/package.json')('playwright'); } catch { pw = null; }
+    check('U0 a real browser is available for the screen checks', !!pw);
+  } else console.log('  SKIP browser screen checks: API-only regression requested');
   if (pw) {
     BR = BR || await pw.chromium.launch();
     const UISHOT = process.env.BASKET_UI_SHOTS || null;
