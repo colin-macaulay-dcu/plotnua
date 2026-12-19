@@ -866,20 +866,17 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   await call('PUT', '/api/checkout/basket/offers/wds3', FND, { confirm: true, delivery_cents: 9000, delivery: { ...DELIVERY, offshore_islands: true } });
   await approveOffers(['wds2', 'wds3']);
   const items = (await pub('GET', '/api/basket/items?ids=wds2,wds3')).j;
-  check('DS14 the basket items say, per artwork, whether offshore islands are covered, and carry the Ireland delivery-included scope',
-    items.items.find(i => i.id === 'wds2').delivery.islands === false && items.items.find(i => i.id === 'wds3').delivery.islands === true && /includes insured delivery to addresses in the Republic of Ireland/.test(items.delivery_scope), items);
+  check('DS14 both offers include island delivery for buyers; PlotArt coordinates additional arrangements only when needed',
+    items.items.find(i => i.id === 'wds2').delivery.islands === true && items.items.find(i => i.id === 'wds2').delivery.plotart_island_support === true && items.items.find(i => i.id === 'wds3').delivery.plotart_island_support === false && /includes insured delivery to addresses in the Republic of Ireland/.test(items.delivery_scope), items);
   const ISL = { address_line1: 'Teach na Trá', town: 'Inis Oírr', county: 'Galway', eircode: '' };
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2', 'wds3'], { island: 'yes' }) });
-  check('DS15 a buyer who says the address is on an offshore island cannot buy an artwork whose offer does not cover islands: directed to enquire', r.s === 409 && /offshore island/.test(r.j.error) && /enquire/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], { ...ISL, island: 'no' }) });
-  check('DS16 an address naming an offshore island (Inis Oírr) is treated as an island even if the box says no', r.s === 409 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], ISL) });
-  check('DS17 an island address is automatically detected without any declaration', r.s === 409 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds3'], ISL) });
+  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2', 'wds3'], ISL) });
   const ib = r.j && r.j.url ? await one("SELECT * FROM checkout_baskets ORDER BY created_at DESC, rowid DESC LIMIT 1") : null;
-  const io = ib ? await one('SELECT delivery FROM checkout_orders WHERE enquiry_ref = ?', ib.reference) : null;
-  check('DS18 an artwork whose founder-approved offer includes islands can be bought for an island address (recorded on the order)', r.s === 200 && !!r.j.url && /offshore island/.test(JSON.parse(io.delivery).destination) && JSON.parse(io.delivery).destination_country === 'IE', r.j);
-  if (ib) { const tk = new URL(r.j.url).pathname; await db.prepare("UPDATE checkout_baskets SET status = status WHERE id = ?").bind(ib.id).run(); }
+  const io = ib ? await q('SELECT artwork_id, delivery, artwork_cents, delivery_cents FROM checkout_orders WHERE enquiry_ref = ?', ib.reference) : [];
+  const assisted = io.find(o => o.artwork_id === 'wds2'), direct = io.find(o => o.artwork_id === 'wds3');
+  check('DS15 a mixed basket can be bought for a detected island address, keeping the price unchanged', r.s === 200 && io.length === 2 && io.reduce((sum,o) => sum + o.artwork_cents + o.delivery_cents, 0) === items.totals.total_cents, r.j);
+  check('DS16 PlotArt support is recorded without altering the approved artist delivery offer', assisted && JSON.parse(assisted.delivery).plotart_island_support === true && JSON.parse(assisted.delivery).offshore_islands === false && /offshore island/.test(JSON.parse(assisted.delivery).destination), assisted);
+  check('DS17 an artist whose original offer covers islands retains their own delivery arrangement', direct && !JSON.parse(direct.delivery).plotart_island_support && JSON.parse(direct.delivery).offshore_islands === true && JSON.parse(direct.delivery).destination_country === 'IE', direct);
+  if (ib) await db.prepare("UPDATE checkout_baskets SET status = status WHERE id = ?").bind(ib.id).run();
 
   // Ireland-only shown before checkout
   const bp = await pub('GET', '/basket');
