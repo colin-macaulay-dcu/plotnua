@@ -402,7 +402,12 @@ export async function merchantFeed(env) {
     if (!catalogue.has(slug)) {
       let data;
       try {
-        const response = await fetch(directory + 'gallery.json', { redirect: 'error' });
+        const response = await env.PUBLIC_CATALOGUE.fetch(new Request(directory + 'gallery.json'));
+        if (response.status === 404) {
+          // A work without a public gallery cannot be advertised.
+          catalogue.set(slug, null);
+          continue;
+        }
         if (!response.ok) throw new Error('Public gallery request failed');
         data = await response.json();
       } catch {
@@ -412,7 +417,7 @@ export async function merchantFeed(env) {
         throw new Bad('Shopping feed temporarily unavailable (catalogue format)', 503);
       catalogue.set(slug, data);
     }
-    const work = catalogue.get(slug).works.find(w => w.id === artwork_id);
+    const work = catalogue.get(slug)?.works.find(w => w.id === artwork_id);
     // A gallery can be between releases. Omit a mismatched item rather than advertise an old price or URL.
     if (!work || work.availability !== 'available' || work.price_eur * 100 !== line.money.total_cents || work.slug !== line.work.slug) continue;
     const images = work.images?.find(i => i.role === 'main')?.derivatives || [];
