@@ -773,7 +773,9 @@ const FOUNDER_STUDIO_SPROUT_CARDS = [
    the standard recorded-prompt form for original concepts. Each card is pinned by the WebP's SHA-256, path, Atlas id or product key, the original PNG's SHA-256 (whose own C2PA
    credential records trainedAlgorithmicMedia), product-card on your-plot.html, exact caption, empty reference_inputs
    and supplier permission NOT_GRANTED. Not a way to declare future images.
-   Record: governance/PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS.md. */
+   Record: governance/PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS.md.
+   19 Dec 2026: 13 remain. loghouse-eco-5x3-rendered was withdrawn by the founder (it showed a pitched roof; the
+   supplier's photographs show a flat roof): governance/PN-FDR-2026-12-19-LOGHOUSE-5X3-WITHDRAWN.md. */
 const FOUNDER_ALLBANDS_DECISION = "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS";
 const FOUNDER_ALLBANDS_CARDS = [
   {
@@ -782,14 +784,6 @@ const FOUNDER_ALLBANDS_CARDS = [
     "original_sha256": "e63cc99d737a08f43c1e4c15f5dbe8ce45fea93f94c990d02c148671fd52a00a",
     "product_key": "sprout-pod-5x3-anthracite",
     "organisation": "Sprout Pod",
-    "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "d9e39af47df588e1a458ec277a748b615ca153b0882031993ccbaf3ba60a54c0",
-    "asset": "assets/img/d9e39af47df588e1.webp",
-    "original_sha256": "4cc804def545b8d4e67e1edaf3f8f729cf6ffdf6cf7c1d138e292f576b90ee8f",
-    "product_key": "loghouse-eco-5x3-rendered",
-    "organisation": "Loghouse",
     "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {

@@ -141,6 +141,12 @@ def assess(r, loc, band, tag, fresh='recorded'):
         expect = region == 'inside' or band == '30k-plus'
         check(within == expect, p + 'Loghouse ' + ('counted' if expect else 'not counted') + ' as a match')
         if region != 'inside': check('€1.70 per km' in c['text'], p + 'Loghouse delivery charge shown outside Leinster')
+        if region != 'inside' and band == '30k-plus':
+            check('Includes fitting · delivery extra' in c['price'] and 'Delivered total not confirmed' in c['text'],
+                  p + 'Loghouse €30k+ price says fitting included, delivery extra, delivered total not confirmed')
+        if '5.0 × 3.0 m' in c['name']:
+            check(not c['img'] or not c['img'].get('src') or 'd9e39af47df588e1' not in c['img']['src'], p + 'withdrawn pitched-roof illustration not used')
+            check('Image to follow' in c['text'] or 'IMAGE TO FOLLOW' in c['text'].upper(), p + 'Loghouse 5 × 3 m shows the image placeholder')
     if band == '30k-plus':
         for c in r['cards']:
             if any(m in c['name'] for m in ('Shomera Contemporary', 'Cabin 17', 'Studio 25')):

@@ -29,6 +29,8 @@ Apply the Modern Garden Rooms image handoff (`modern-garden-rooms-handoff/`, `im
 | steelframe-garden-room.png | steelframe-garden-room | `d4a040d95791cd82aa6b6e489b02a035ab4182a41a43a6f8c30ea9d9b70ebe95` | `assets/img/86bde28ebad14031.webp` | `86bde28ebad14031de062403493b650c1bc4a0a4769a773565d3d8f3b38b3394` |
 | loghouse-glamping-pod-4x6.png | loghouse-glamping-pod-4x6 | `0b2f6cf1586304b9c45b7ff142f40ba8e956f33d1c84a8ac8f2ad43cb2a4cb73` | `assets/img/b476191504a9c5b4.webp` | `b476191504a9c5b4eea7c088753a56e394a1e0a1a7a8c5755c20fce36612da79` |
 
+**Amendment, 19 Dec 2026:** `loghouse-eco-5x3-rendered` (`assets/img/d9e39af47df588e1.webp`) has been withdrawn. It showed a pitched roof, but the supplier's photographs show a flat roof. 13 files remain published. See `PN-FDR-2026-12-19-LOGHOUSE-5X3-WITHDRAWN.md`.
+
 ## Not published (held)
 
 | File | Card | Reason |

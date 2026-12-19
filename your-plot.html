@@ -40254,7 +40254,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (pnSlRegionalHold(p)) return { kind: 'regional', tag: '', answer: 'The published installed price applies only in Dublin and Wicklow', note: '' };
     if (PN_SL_LOGHOUSE_RENDER.has(p.id)) return pnSlLeinsterStatus() === 'inside'
       ? { kind: 'installed', tag: 'Installed price', answer: 'Fitting and delivery included in Leinster', note: 'Electrics, plumbing and painting are extra.' }
-      : { kind: 'installed', tag: 'Installed price, delivery extra', answer: 'Fitting included. Delivery outside Leinster is added at €1.70 per km from Rathcoole', note: 'Electrics, plumbing and painting are extra.' };
+      : { kind: 'installed', tag: 'Includes fitting · delivery extra', answer: 'Delivered total not confirmed: delivery outside Leinster is added at €1.70 per km from Rathcoole', note: 'Electrics, plumbing and painting are extra.' };
     let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
     const a = (r && r.answer) || '';
     const note = pnSlFirstSentence((r && r.caption) || '', 110);
@@ -40588,7 +40588,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   function pnSlWhy(entry, ev, pv){
     const band = pnSlBand();
     if (!band || !pv || !pv.known) return '';
-    const buys = ev.scope.kind === 'installed' ? 'installed price' : ev.scope.kind === 'kit' ? 'kit price'
+    const lhOut = PN_SL_LOGHOUSE_RENDER.has(entry.product.id) && pnSlLeinsterStatus() !== 'inside';
+    const buys = lhOut ? 'price includes fitting; delivery extra' : ev.scope.kind === 'installed' ? 'installed price' : ev.scope.kind === 'kit' ? 'kit price'
       : ev.scope.kind === 'supply' ? 'supply-only price' : 'published price';
     const pref = decisionProfile?.appearancePreference;
     const style = (pref === 'modern' || pref === 'traditional') && pnSlExteriorStyle(entry) === pref
@@ -40947,7 +40948,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
     else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
     else body.appendChild(pnSlLine('is-open', '?', 'Delivery to Ireland not yet confirmed', ''));
-    if (ev.county && !regional) body.appendChild(pnSlLine('is-check', '→', 'Check delivery and installation for your county', ''));
+    if (ev.county && !regional && !PN_SL_LOGHOUSE_RENDER.has(p.id)) body.appendChild(pnSlLine('is-check', '→', 'Check delivery and installation for your county', ''));
     if (ev.hospModel || ev.hospMaker) body.appendChild(pnSlLine('is-open', '!', ev.hospModel ? 'Published for hospitality use, not as a domestic garden room' : 'Maker positions its range for hospitality use', ''));
     const actions = document.createElement('div'); actions.className = 'pn-sl-actions';
     const det = document.createElement('button'); det.type = 'button'; det.className = 'pn-sl-detail';
@@ -41223,7 +41224,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       delivery: 'Free delivery in Leinster; elsewhere €1.70 per km from Rathcoole',
       copy: 'Rendered walls under a grey insulated metal roof, with grey uPVC double-glazed windows and doors.',
       excl: ['Electrics and plumbing not included', 'Internal and external painting not included', 'The product page lists a size of 5.2 × 3.4 m without saying what it measures: confirm the footprint'],
-      img: { "src": "assets/img/d9e39af47df588e1.webp", alt: 'AI illustration of a nominal 5 by 3 metre garden room with light rendered walls, a grey metal roof and grey uPVC double doors and windows', caption: 'AI illustration. Design details may vary. Supplier-approved imagery pending.' } },
+      /* 19 DEC 2026 (founder): the AI illustration showed a pitched gable roof; Loghouse's own photographs show a
+         flat-roofed box. Withdrawn — placeholder until a verified image exists. */
+      placeholder: true },
   ];
   const PN_M2030_LOWER = 'rec0lmoob3jo4FfNg';      // Concept Modular Signature Office, €19,900 ex VAT, supply only (VAT rate not published)
   const PN_M2030_WILDCARD = 'recyc7vNON16NzYFD';   // ÖÖD Glämping House, pink Wildcard
@@ -41249,7 +41252,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         const fits = !!(ref && fitBand && pnSlBudgetFit(ref.product, fitBand) === 2);
         const shown = !c.verifyAtlas ? c : Object.assign({}, c, fits
           ? { status: 'Within your €20,000–€30,000 budget (installed price, delivery free in Leinster)', statusOk: true }
-          : { status: 'Installed price; delivery to your county is added at €1.70 per km from Rathcoole, so the total is not published' });
+          : { tag: 'Includes fitting · delivery extra', status: 'Delivered total not confirmed: delivery to your county is added at €1.70 per km from Rathcoole' });
         const card = pnM1020Card(shown, i);
         card.setAttribute('data-atlas', c.verifyAtlas ? (fits ? 'verified-match' : 'verified-price-not-matched') : 'record-pending-update');
         card.setAttribute('data-atlas-ref', c.atlasRef);
