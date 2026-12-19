@@ -297,11 +297,11 @@ const PUBLIC_REASON = {
   enquire: 'This artwork can’t be bought online. Please enquire about it instead.',
   price: 'The price of this artwork is being updated. Please try again later.',
 };
-async function lineFor(env, artworkId, at) {
+async function lineFor(env, artworkId, at, shared = (_key, read) => read()) {
   const no = (code, why) => ({ ok: false, code, reason: PUBLIC_REASON[code], why });
   const w = await one(env, 'SELECT * FROM artworks WHERE id = ?', artworkId);
   if (!w || w.archived) return no('unavailable', 'unknown or archived');
-  const artist = await one(env, 'SELECT * FROM artists WHERE id = ?', w.artist_id);
+  const artist = await shared(`artist:${w.artist_id}`, () => one(env, 'SELECT * FROM artists WHERE id = ?', w.artist_id));
   if (!artist || artist.account_status !== 'active') return no('unavailable', 'artist not active');
   const pw = await C.publishedWork(env, artist.id, w.id);
   if (!pw || pw.availability !== 'available' || w.availability !== 'available') return no('unavailable', 'not published as available');
@@ -312,12 +312,13 @@ async function lineFor(env, artworkId, at) {
   if (artworkCents > R.MAX_ARTWORK_CENTS) return no('enquire', 'above the pilot price limit');
   if (await one(env, 'SELECT 1 AS x FROM artwork_reservations WHERE artwork_id = ? AND expires_at > ?', w.id, at)) return no('busy', 'reserved');
   if (await one(env, `SELECT 1 AS x FROM checkout_orders WHERE artwork_id = ? AND status IN ('quoted','checkout_open','payment_failed') AND quote_expires_at > ?`, w.id, at)) return no('busy', 'an issued quote is open');
-  const mem = await C.membership(env, artist.id), bm = await artistMembership(env, artist.id);
-  const add = await C.currentTerms(env, 'artist_payment_addendum');
+  const mem = await shared(`membership:${artist.id}`, () => C.membership(env, artist.id));
+  const bm = await shared(`basket-membership:${artist.id}`, () => artistMembership(env, artist.id));
+  const add = await shared('payment-addendum', () => C.currentTerms(env, 'artist_payment_addendum'));
   if (!mem.ready || !add || mem.addendum !== add.doc_id || !bm.current) return no('enquire', 'artist not ready for online purchase');
   // completed Stripe onboarding in THIS mode (mem.ready checks the mode, charges and details): payouts too
   if (!mem.account || !mem.account.payouts_enabled) return no('enquire', 'Stripe onboarding incomplete (payouts)');
-  const prof = await C.sellerProfile(env, artist.id);
+  const prof = await shared(`seller:${artist.id}`, () => C.sellerProfile(env, artist.id));
   if (C.sellerProblems(env, prof).length) return no('enquire', 'seller information incomplete');
   if (!bm.seller_disclosure.valid) return no('enquire', bm.seller_disclosure.changed_since ? 'seller information changed since the artist confirmed it may be shown' : 'artist has not confirmed seller information may be shown before payment');
   const offer = await one(env, 'SELECT * FROM artwork_delivery_offers WHERE artwork_id = ? AND withdrawn_at IS NULL', w.id);
@@ -331,7 +332,7 @@ async function lineFor(env, artworkId, at) {
   if (!review.approved) return no('enquire', review.state === 'returned' ? 'delivery offer returned by the founder' : 'delivery offer awaiting founder approval');
   const f = foundingAt(artist, at);
   const intro = { reference: null, route: 'online_basket', introduced_at: at, founding: f.founding, founding_year_end: f.year_end };
-  const e = await R.entitlementForIntro(env, { artist, intro, at });
+  const e = await shared(`entitlement:${artist.id}`, () => R.entitlementForIntro(env, { artist, intro, at }));
   if (!e.ok) return no('enquire', e.reason);
   if (e.bp === 0 && commissionFreePolicy(env) !== 'with_processing_consent') return no('enquire', 'commission-free: direct payment (policy)');
   if (e.bp === 0 && !bm.processing_consent.valid) return no('enquire', 'commission-free: no valid processing-fee consent');
@@ -375,32 +376,48 @@ export async function preview(env, ids) {
 export async function merchantFeed(env) {
   if (!live(env) || !await installed(env) || !enabled(env) || (await C.pauseState(env)).paused || !await currentDoc(env, 'buyer_basket_terms'))
     throw new Bad('Shopping feed temporarily unavailable', 503);
-  const candidates = await all(env, 'SELECT artwork_id FROM artwork_delivery_offers WHERE withdrawn_at IS NULL ORDER BY artwork_id');
-  const catalogue = new Map(), rows = [];
+  const candidates = await all(env, `SELECT o.artwork_id FROM artwork_delivery_offers o
+    JOIN artworks w ON w.id = o.artwork_id JOIN artists a ON a.id = w.artist_id
+    WHERE o.withdrawn_at IS NULL AND w.archived = 0 AND w.availability = 'available'
+      AND a.account_status = 'active' AND w.price_eur > 0 AND w.price_eur * 100 <= ?
+      AND EXISTS (SELECT 1 FROM delivery_offer_reviews r WHERE r.artwork_id = o.artwork_id AND r.decision = 'approved' AND r.offer_version = o.version)
+    ORDER BY o.artwork_id`, R.MAX_ARTWORK_CENTS);
+  const catalogue = new Map(), rows = [], artistReads = new Map();
+  // Artist authorisations are shared only within this read-only feed request. Checkout still reads live for every line.
+  const shared = (key, read) => {
+    if (!artistReads.has(key)) artistReads.set(key, read());
+    return artistReads.get(key);
+  };
   const clean = value => String(value ?? '').replace(/[\t\r\n]+/g, ' ').trim();
   const header = ['id','title','description','link','image_link','availability','price','condition','brand','identifier_exists','product_type','included_destination','excluded_destination','shipping_label'];
   const at = now();
   for (const { artwork_id } of candidates) {
-    const line = await lineFor(env, artwork_id, at);
+    let line;
+    try { line = await lineFor(env, artwork_id, at, shared); }
+    catch { throw new Bad('Shopping feed temporarily unavailable (eligibility check)', 503); }
     if (!line.ok) continue;
     const slug = line.artist.slug;
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Bad('Shopping feed temporarily unavailable', 503);
     const directory = 'https://plotart.ie/artists/' + slug + '/';
     if (!catalogue.has(slug)) {
-      const response = await fetch(directory + 'gallery.json', { redirect: 'error' });
-      if (!response.ok) throw new Bad('Shopping feed temporarily unavailable', 503);
-      const data = await response.json();
+      let data;
+      try {
+        const response = await fetch(directory + 'gallery.json', { redirect: 'error' });
+        if (!response.ok) throw new Error('Public gallery request failed');
+        data = await response.json();
+      } catch {
+        throw new Bad('Shopping feed temporarily unavailable (catalogue fetch)', 503);
+      }
       if (data.publication?.state !== 'approved' || data.artist?.slug !== slug || !Array.isArray(data.works))
-        throw new Bad('Shopping feed temporarily unavailable', 503);
+        throw new Bad('Shopping feed temporarily unavailable (catalogue format)', 503);
       catalogue.set(slug, data);
     }
     const work = catalogue.get(slug).works.find(w => w.id === artwork_id);
-    if (!work || work.availability !== 'available' || work.price_eur * 100 !== line.money.total_cents || work.slug !== line.work.slug)
-      throw new Bad('Shopping feed temporarily unavailable', 503);
+    // A gallery can be between releases. Omit a mismatched item rather than advertise an old price or URL.
+    if (!work || work.availability !== 'available' || work.price_eur * 100 !== line.money.total_cents || work.slug !== line.work.slug) continue;
     const images = work.images?.find(i => i.role === 'main')?.derivatives || [];
     const image = images.slice().sort((a,b) => b.long_edge - a.long_edge)[0];
-    if (!image || !/^[a-zA-Z0-9_-]+\.(?:webp|jpg|jpeg|png)$/.test(image.file))
-      throw new Bad('Shopping feed temporarily unavailable', 503);
+    if (!image || !/^[a-zA-Z0-9_-]+\.(?:webp|jpg|jpeg|png)$/.test(image.file)) continue;
     const artist = catalogue.get(slug).artist.display_name;
     const size = [work.h_cm, work.w_cm, work.d_cm].filter(v => v != null).join(' × ');
     const description = [`Original artwork by ${artist}${work.year ? ' (' + work.year + ')' : ''}.`, work.medium ? work.medium + '.' : '', size ? 'Dimensions: ' + size + ' cm.' : '', work.description, 'Insured delivery included throughout the Republic of Ireland, including offshore islands.'].filter(Boolean).join(' ');
