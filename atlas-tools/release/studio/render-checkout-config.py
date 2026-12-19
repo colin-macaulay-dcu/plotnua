@@ -91,12 +91,15 @@ if TARGET == "production":
         pk = need("CHECKOUT_LIVE_PUBLISHABLE_KEY", r"pk_live_[A-Za-z0-9]+")
         out = insert_var(out, "CHECKOUT_PILOT_ENABLED", "BASKET_ENABLED", "true", "wrangler.checkout.toml")
         out = insert_var(out, "BASKET_ENABLED", "STRIPE_PUBLISHABLE_KEY", pk, "wrangler.checkout.toml")
+        # Read published gallery JSON directly from the public site Worker. Only the live feed needs this binding.
+        out += '\n[[services]]\nbinding = "PUBLIC_CATALOGUE"\nservice = "plotart-site"\n'
     cfg = tomllib.loads(out)
     v = cfg["vars"]
     assert "STAGING_GALLERY" not in v and "BASKET_COMMISSION_FREE" not in v and "STRIPE_API_BASE" not in v, "no staging or test-only switch in production"
     assert v.get("BASKET_ENABLED", "false") == ("true" if basket == "true" else "false")
     assert cfg["name"] == "plotart-checkout" and v["ENVIRONMENT"] == "production" and "SANDBOX" not in v
     assert cfg["d1_databases"][0]["database_name"] == "plotart-studio" and "STRIPE_API_BASE" not in v
+    assert cfg.get("services", []) == ([{"binding": "PUBLIC_CATALOGUE", "service": "plotart-site"}] if basket == "true" else [])
     assert v["CHECKOUT_PILOT_ENABLED"] == ("true" if live else "false") and v.get("CHECKOUT_LIVE", "false") == ("true" if live else "false")
     assert "CHECKOUT_MAIL_TEST_RECIPIENTS" not in v and "CHECKOUT_MAIL_SANDBOX_TEST" not in v
     open(os.path.join(W, "wrangler.checkout.production.toml"), "w").write(out)
