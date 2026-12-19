@@ -876,7 +876,12 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   check('DS15 a mixed basket can be bought for a detected island address, keeping the price unchanged', r.s === 200 && io.length === 2 && io.reduce((sum,o) => sum + o.artwork_cents + o.delivery_cents, 0) === items.totals.total_cents, r.j);
   check('DS16 PlotArt support is recorded without altering the approved artist delivery offer', assisted && JSON.parse(assisted.delivery).plotart_island_support === true && JSON.parse(assisted.delivery).offshore_islands === false && /offshore island/.test(JSON.parse(assisted.delivery).destination), assisted);
   check('DS17 an artist whose original offer covers islands retains their own delivery arrangement', direct && !JSON.parse(direct.delivery).plotart_island_support && JSON.parse(direct.delivery).offshore_islands === true && JSON.parse(direct.delivery).destination_country === 'IE', direct);
-  if (ib) await db.prepare("UPDATE checkout_baskets SET status = status WHERE id = ?").bind(ib.id).run();
+  if (ib) {
+    const session = Object.values(M.sessions).at(-1);
+    session.status = 'expired';
+    await db.prepare('UPDATE checkout_baskets SET expires_at = ? WHERE id = ?').bind(ago(0.01), ib.id).run();
+    await CW.scheduled({ scheduledTime: Date.now(), cron: '*/5 * * * *' });
+  }
 
   // Ireland-only shown before checkout
   const bp = await pub('GET', '/basket');
