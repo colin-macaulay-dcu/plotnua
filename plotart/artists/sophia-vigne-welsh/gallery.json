@@ -9,10 +9,7 @@
   "open_for_commissions": true,
   "open_to": [
    "exhibitions",
-   "living_gallery",
-   "art_for_hire",
    "mobile_gallery",
-   "venues",
    "commissions",
    "talks"
   ],
@@ -94,7 +91,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-09T09:50:56.833Z",
+  "approved_at": "2026-12-19T09:29:25.010Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -102,7 +99,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v4"
+  "version": "v5"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
