@@ -141,7 +141,7 @@ var info=el('div',null,[el('h3',null,[it.url?el('a',{href:it.url,text:it.title||
 el('p',{'class':'by',text:it.artist?('by '+it.artist):''}),
 it.ok?el('p',{'class':'meta',text:[it.medium,it.size,it.year].filter(Boolean).join(' · ')}):null,
 it.ok?el('p',{'class':'meta',text:it.delivery.window+' · '+it.delivery.method+' · full-value transit cover arranged before dispatch'}):null,
-it.ok?el('p',{'class':'meta',text:'Delivery in the Republic of Ireland'+(it.delivery.islands?', including offshore islands':' (mainland; offshore islands by enquiry)')}):null,
+it.ok?el('p',{'class':'meta',text:'Delivery in the Republic of Ireland, including offshore islands'+(it.delivery.plotart_island_support?' (additional island transport coordinated by PlotArt)':'')}):null,
 it.ok?el('p',{'class':'meta',text:it.delivery.returns}):null,
 !it.ok?el('p',{'class':'why',text:it.reason}):null,rm]);
 var price=it.ok?el('div',{'class':'price'},[document.createTextNode(eur(it.total_cents)),el('span',{'class':'d',text:'insured delivery included'})]):el('div',{'class':'price'});
