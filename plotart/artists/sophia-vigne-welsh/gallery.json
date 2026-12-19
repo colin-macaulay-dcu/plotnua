@@ -91,7 +91,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-19T09:29:25.010Z",
+  "approved_at": "2026-12-19T09:55:51.823Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -99,7 +99,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -601,7 +601,7 @@
    "materials": null,
    "medium": "Acrylic, flashe, oil pastel, pigment, pencil, canvas on unprimed canvas",
    "price_eur": 7000,
-   "price_on_request": true,
+   "price_on_request": false,
    "slug": "boards-of-paradise",
    "title": "Boards of Paradise",
    "w_cm": 200,
