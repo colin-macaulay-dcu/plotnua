@@ -217,7 +217,7 @@ export async function withdrawDeliveryOffer(env, artist, artworkId) {
    and the exact content (a fingerprint of the charge and every delivery field). Any change the artist saves is a new version,
    so an earlier approval stops counting until the new version is validated or reviewed. Reviews are append-only (migration 0022); without
    that migration nothing is approved and every artwork stays enquiry-only. */
-export const DELIVERY_SCOPE = 'The displayed price includes insured delivery to addresses in the Republic of Ireland. Offshore islands are included only where the artwork’s offer says so. For delivery anywhere else, please enquire about the artwork.';
+export const DELIVERY_SCOPE = 'The displayed price includes insured delivery to addresses in the Republic of Ireland. Offshore islands are included, with PlotArt coordinating any extra delivery arrangements at no additional cost to the buyer. For delivery anywhere else, please enquire about the artwork.';
 export const REVIEW_STATEMENT = 'I have reviewed this exact delivery-included offer. The internal delivery allowance, promise of full-value transit cover, dispatch and delivery deadlines and return arrangements are complete and realistic for this artwork. The buyer will see one delivered price and no later delivery charge. The actual carrier, insurance confirmation and tracking will be recorded after purchase and before dispatch.';
 const canon = v => Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',')}}` : JSON.stringify(v ?? null);
 export async function offerSha(o) {
@@ -341,7 +341,7 @@ async function lineFor(env, artworkId, at) {
   return { ok: true, artist, work: w, pw, prof, mem, bm, offer, delivery, review, entitlement: e, money };
 }
 const artworkUrl = (env, artist, w) => env.STAGING_GALLERY === 'true' && ['staging', 'test', 'local'].includes(env.ENVIRONMENT) ? `${env.STAGING_GALLERY_URL || '/gallery'}/${w.id}` : `${String(env.PUBLIC_GALLERY_URL || `${env.GALLERY_ORIGIN || 'https://plotnua.ie'}/plotart`).replace(/\/$/, '')}/artists/${artist.slug}/${w.slug}.html`;
-const deliverySummary = d => ({ islands: d.offshore_islands === true, dispatch_days: d.dispatch_days, delivery_days: d.delivery_days,
+const deliverySummary = d => ({ islands: true, plotart_island_support: d.offshore_islands !== true, dispatch_days: d.dispatch_days, delivery_days: d.delivery_days,
   window: d.delivery_window || `Dispatch within ${d.dispatch_days} days; delivery within ${d.delivery_days} days after payment`,
   method: d.delivery_method || d.transporter_name || 'Insured carrier selected after purchase',
   cover: d.cover_commitment === true ? 'Full artwork value; arranged before dispatch' : `${d.cover_provider}, up to €${(d.covered_value_cents / 100).toFixed(2)}`,
@@ -408,11 +408,6 @@ export async function openBasket(env, b) {
     if (!l.ok) { const e = new Bad(l.reason, 409); e.artwork = id; throw e; }
     lines.push(l);
   }
-  // offshore islands (delivery safety, 22 Nov 2026): only artworks whose founder-approved offer covers islands can go there
-  if (buyer.address.island) {
-    const not = lines.find(l => l.delivery.offshore_islands !== true);
-    if (not) { const e = new Bad(`${not.work.title} can’t be delivered to an offshore island through online purchase. Please remove it and enquire about it instead.`, 409); e.artwork = not.work.id; e.code = 'island'; throw e; }
-  }
   // the client's view of the price must match the server's (a price that changed while the page was open is shown again)
   if (Number.isInteger(b.expected_total_cents) && b.expected_total_cents !== lines.reduce((a, l) => a + l.money.total_cents, 0))
     throw new Bad('A price in your basket has changed. Please review your basket before paying.', 409);
@@ -441,7 +436,9 @@ export async function openBasket(env, b) {
     const seller = { name: l.artist.display_name, legal_name: l.prof.legal_name, trading_name: l.prof.trading_name, address: l.prof.address, returns_address: l.prof.returns_address || l.prof.address,
       email: l.prof.email, phone: l.prof.phone, trader_status: l.prof.trader_status, vat_number: l.prof.vat_number, role: 'Seller (the artist)', stripe_account_country: l.mem.account.country,
       platform: 'PlotArt (PlotNua, Colin Macaulay) introduces and coordinates this sale. PlotArt is not the seller.', contact: 'hello@plotnua.ie' };
-    const delivery = { ...l.delivery, destination_country: 'IE', destination: addressLine(buyer.address) + (buyer.address.island ? ' (offshore island)' : '') };
+    const islandSupport = buyer.address.island && l.delivery.offshore_islands !== true;
+    const delivery = { ...l.delivery, destination_country: 'IE', destination: addressLine(buyer.address) + (buyer.address.island ? ' (offshore island)' : ''),
+      ...(islandSupport ? { plotart_island_support: true, delivery_method: `${l.delivery.delivery_method || l.delivery.transporter_name || 'Insured carrier selected after purchase'}. PlotArt will coordinate the additional offshore transport and transit cover at no extra cost to the buyer.` } : {}) };
     const art = { title: l.work.title, year: l.work.year, medium: l.work.medium, materials: l.work.materials, h_cm: l.work.h_cm, w_cm: l.work.w_cm, d_cm: l.work.d_cm, listed_price_eur: l.work.price_eur };
     const snapshot = JSON.stringify({ schema: 1, reference: oref, basket: reference, quote_version: 1, issued_at: t, expires_at: hold, currency: 'EUR', seller, artwork: art,
       amounts: { artwork_cents: l.money.artwork_cents, delivery_cents: l.money.delivery_cents, total_cents: l.money.total_cents }, delivery: C.buyerDelivery(delivery), terms: { doc_id: terms.doc_id, html_sha256: terms.html_sha256 } });

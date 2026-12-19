@@ -505,6 +505,7 @@ const ALERT_REASON = {
   owed_overdue: 'Amount owed to the artist is overdue', owed_start_for_review: 'For review: start date of an amount owed rests on the pilot’s own record',
   refund_pending: 'Buyer refund waiting for the artist’s Stripe balance', refund_pending_overdue: 'Buyer refund still unfunded after 7 days',
   refund_pending_urgent: 'Buyer refund still unfunded after 30 days (Stripe cancels at 45)', refund_failed: 'Buyer refund failed at Stripe', founder_digest: 'Daily digest (sent manually)',
+  island_delivery: 'Arrange insured offshore island delivery',
   dispatch_overdue: 'Paid artwork not dispatched by its agreed date', delivery_overdue: 'Paid artwork not delivered by its agreed date',
 };
 async function alertItem(env, o, kind) {
@@ -522,6 +523,10 @@ async function alertItem(env, o, kind) {
     const due = w ? (w.due_basis_date ? dublinDate(Date.parse(w.due_at) - 1) : w.due_at.slice(0, 10)) : null;
     return { state: out > 0 ? 'open' : 'resolved', amount_cents: out, amount_label: out > 0 ? `${eur(out)} still owed to the artist` : 'Nothing outstanding: paid',
       due_date: due, due_label: due ? `by the end of ${longDate(due)} (Irish time)${Date.parse(w.due_at) <= Date.now() ? ' · OVERDUE' : ''}` : '—' };
+  }
+  if (kind === 'island_delivery') {
+    const open = o.status === 'paid' && !['dispatched', 'delivered'].includes(o.fulfilment_status);
+    return { state: open ? 'open' : 'resolved', amount_cents: null, amount_label: 'PlotArt covers additional island delivery costs', due_date: null, due_label: 'Before dispatch' };
   }
   if (kind === 'dispatch_overdue' || kind === 'delivery_overdue') {
     const dl = overdueState(o), x = dl[kind === 'dispatch_overdue' ? 'dispatch' : 'delivery'];
@@ -950,7 +955,7 @@ export function buyerDelivery(d) {
     signed_receipt: d.signed_receipt, condition_photos: d.condition_photos,
     return_method: d.return_method, return_address: d.return_address, return_cost_cents: d.return_cost_cents, return_cost_basis: d.return_cost_basis, return_arranged_by: d.return_arranged_by,
     destination_country: d.destination_country ?? null, dispatch_days: d.dispatch_days ?? null, delivery_days: d.delivery_days ?? null, offshore_islands: d.offshore_islands ?? null,
-    delivery_method: d.delivery_method ?? null, cover_commitment: d.cover_commitment === true };
+    delivery_method: d.delivery_method ?? null, plotart_island_support: d.plotart_island_support === true, cover_commitment: d.cover_commitment === true };
 }
 async function quoteSnapshot(env, o) {
   const r = await one(env, 'SELECT snapshot, sha256 FROM quote_snapshots WHERE order_id = ? AND quote_version = ?', o.id, o.quote_version);
@@ -1261,6 +1266,7 @@ export async function recordPaid(env, o, s, eventId, eventCreated = null) {
     if (ch) await run(env, 'UPDATE checkout_orders SET charge_id = COALESCE(charge_id, ?), application_fee_id = COALESCE(application_fee_id, ?), updated_at = ? WHERE id = ?',
       ch.id, typeof ch.application_fee === 'string' ? ch.application_fee : ch.application_fee && ch.application_fee.id || null, now(), o.id);
   } catch { /* fetched again at refund time */ }
+  try { await islandDeliveryAlert(env, await getOrder(env, o.id)); } catch { /* the sweep retries */ }
   // the buyer's purchase confirmation (test sink in test mode); the sweep retries if this fails
   try { await prepareConfirmation(env, await getOrder(env, o.id)); } catch { /* the sweep retries */ }
   // Model B: reimburse Stripe's processing cost as soon as Stripe has recorded it (usually seconds later: the sweep retries)
@@ -2166,6 +2172,15 @@ async function retryMessages(env) {
   }
   return retried;
 }
+async function islandDeliveryAlert(env, o) {
+  const d = J(o.delivery) || {};
+  if (!d.plotart_island_support || o.payment_status !== 'paid' || o.status !== 'paid') return;
+  if (await one(env, "SELECT 1 AS x FROM checkout_mail_sink WHERE order_id = ? AND kind = 'island_delivery' AND to_role = 'founder'", o.id)) return;
+  const art = J(o.artwork_snapshot) || {}, seller = J(o.seller) || {};
+  const text = `Arrange insured offshore delivery for paid order ${o.reference}: ${art.title || o.artwork_id} by ${seller.name || o.artist_id}. Contact the artist before dispatch to coordinate collection, onward transport and full-value transit cover. PlotArt covers any additional cost. Buyer pays the original delivered price. Destination: ${d.destination}. Delivery window: ${d.delivery_window}.`;
+  if (env.CHECKOUT_NOTIFY_EMAIL) await notify(env, o, 'island_delivery', text, { founderOnly: true });
+  else await run(env, 'INSERT INTO checkout_mail_sink (at, order_id, kind, to_role, to_sha256, subject, body, delivery, delivery_detail) VALUES (?,?,?,?,?,?,?,?,?)', now(), o.id, 'island_delivery', 'founder', await sha256(''), `PlotArt · ${o.reference} · Arrange insured offshore delivery`, text, 'failed', 'No founder notification address configured');
+}
 export async function prepareConfirmation(env, o) {
   const have = await one(env, "SELECT * FROM order_messages WHERE order_id = ? AND kind = 'buyer_confirmation' AND item_key = ''", o.id);
   if (have) return have;
@@ -2219,6 +2234,10 @@ export async function sweep(env) {
   for (const o of await all(env, `SELECT * FROM checkout_orders WHERE payment_intent IS NOT NULL AND commission_cents > 0
       AND (processing IS NULL OR json_extract(processing, '$.status') IN ('awaiting_fee','outstanding')) ORDER BY paid_at LIMIT 25`)) {
     try { const r = await reconcileProcessing(env, o); if (!['awaiting_fee', 'outstanding'].includes(r.status)) processing_reconciled++; } catch { /* next sweep */ }
+  }
+  for (const o of await all(env, `SELECT o.* FROM checkout_orders o WHERE o.status = 'paid' AND json_extract(o.delivery, '$.plotart_island_support') = 1
+    AND NOT EXISTS (SELECT 1 FROM checkout_mail_sink m WHERE m.order_id = o.id AND m.kind = 'island_delivery' AND m.to_role = 'founder') LIMIT 25`)) {
+    try { await islandDeliveryAlert(env, o); } catch { /* next sweep */ }
   }
   let confirmations = 0;
   for (const o of await all(env, `SELECT o.* FROM checkout_orders o JOIN artwork_sales s ON s.order_id = o.id

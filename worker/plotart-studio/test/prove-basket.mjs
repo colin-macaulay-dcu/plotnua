@@ -444,8 +444,11 @@ check('G6 an unknown basket link reveals nothing', r.s === 404 && !/PA-B-/.test(
 console.log('— in a real browser: the artist’s and founder’s basket controls, and the buyer’s seller and returns information');
 {
   const { createRequire } = await import('node:module');
-  let pw = null; try { pw = createRequire(process.env.PLAYWRIGHT_FROM || '/tmp/claude-0/studio-tools/package.json')('playwright'); } catch { pw = null; }
-  check('U0 a real browser is available for the screen checks', !!pw);
+  let pw = null;
+  if (process.env.BASKET_API_ONLY !== '1') {
+    try { pw = createRequire(process.env.PLAYWRIGHT_FROM || '/tmp/claude-0/studio-tools/package.json')('playwright'); } catch { pw = null; }
+    check('U0 a real browser is available for the screen checks', !!pw);
+  } else console.log('  SKIP browser screen checks: API-only regression requested');
   if (pw) {
     BR = BR || await pw.chromium.launch();
     const UISHOT = process.env.BASKET_UI_SHOTS || null;
@@ -537,7 +540,7 @@ console.log('— in a real browser: the artist’s and founder’s basket contro
       const body = await bp2.locator('details.sri').first().textContent(), wide = await bp2.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       const vat = await bp2.locator('details.sri dt', { hasText: 'VAT number' }).count();
       const btnTxt = (await bp2.locator('#pay').textContent()).trim(), tot = (await bp2.locator('#t-tot').textContent()).trim();
-      check(`U7 buyer basket (${name}): the button reads “Buy now · <total> total” and the next step (Stripe’s Save completes the purchase) is stated`, btnTxt === `Buy now · ${tot} total` && /select Save there to complete your purchase/.test(await bp2.locator('.nx').textContent()), { btnTxt, tot });
+      check(`U7 buyer basket (${name}): the button reads “Buy now · <total> total” and the next step (Stripe’s Save completes the purchase) is stated`, btnTxt === `Buy now · ${tot} total` && /select Save there to complete your purchase/.test(await bp2.locator('.nx').filter({ hasText: 'Next, enter your card' }).textContent()), { btnTxt, tot });
       check(`U6 buyer basket (${name}): one collapsed “Seller and returns information” per artist (${pick.length} works, 2 artists), with seller, address, email, telephone and returns; no VAT line when not registered; no sideways scroll`,
         pick.length === 3 && n === 2 && open0 === 0 && sum.every(t => /^Seller and returns information · /.test(t)) && /Seller/.test(body) && /Address/.test(body) && /Email/.test(body) && /Telephone/.test(body) && /Same courier, insured/.test(body) && vat === 0 && !wide,
         { n, open0, sum, body: body.slice(0, 400), wide, pick });
@@ -866,20 +869,22 @@ console.log('— delivery safety: founder review of delivery offers, deadlines, 
   await call('PUT', '/api/checkout/basket/offers/wds3', FND, { confirm: true, delivery_cents: 9000, delivery: { ...DELIVERY, offshore_islands: true } });
   await approveOffers(['wds2', 'wds3']);
   const items = (await pub('GET', '/api/basket/items?ids=wds2,wds3')).j;
-  check('DS14 the basket items say, per artwork, whether offshore islands are covered, and carry the Ireland delivery-included scope',
-    items.items.find(i => i.id === 'wds2').delivery.islands === false && items.items.find(i => i.id === 'wds3').delivery.islands === true && /includes insured delivery to addresses in the Republic of Ireland/.test(items.delivery_scope), items);
+  check('DS14 both offers include island delivery for buyers; PlotArt coordinates additional arrangements only when needed',
+    items.items.find(i => i.id === 'wds2').delivery.islands === true && items.items.find(i => i.id === 'wds2').delivery.plotart_island_support === true && items.items.find(i => i.id === 'wds3').delivery.plotart_island_support === false && /includes insured delivery to addresses in the Republic of Ireland/.test(items.delivery_scope), items);
   const ISL = { address_line1: 'Teach na Trá', town: 'Inis Oírr', county: 'Galway', eircode: '' };
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2', 'wds3'], { island: 'yes' }) });
-  check('DS15 a buyer who says the address is on an offshore island cannot buy an artwork whose offer does not cover islands: directed to enquire', r.s === 409 && /offshore island/.test(r.j.error) && /enquire/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], { ...ISL, island: 'no' }) });
-  check('DS16 an address naming an offshore island (Inis Oírr) is treated as an island even if the box says no', r.s === 409 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2'], ISL) });
-  check('DS17 an island address is automatically detected without any declaration', r.s === 409 && /offshore island/.test(r.j.error), r.j);
-  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds3'], ISL) });
+  r = await pub('POST', '/basket/checkout', { json: basketReq(['wds2', 'wds3'], ISL) });
   const ib = r.j && r.j.url ? await one("SELECT * FROM checkout_baskets ORDER BY created_at DESC, rowid DESC LIMIT 1") : null;
-  const io = ib ? await one('SELECT delivery FROM checkout_orders WHERE enquiry_ref = ?', ib.reference) : null;
-  check('DS18 an artwork whose founder-approved offer includes islands can be bought for an island address (recorded on the order)', r.s === 200 && !!r.j.url && /offshore island/.test(JSON.parse(io.delivery).destination) && JSON.parse(io.delivery).destination_country === 'IE', r.j);
-  if (ib) { const tk = new URL(r.j.url).pathname; await db.prepare("UPDATE checkout_baskets SET status = status WHERE id = ?").bind(ib.id).run(); }
+  const io = ib ? await q('SELECT artwork_id, delivery, artwork_cents, delivery_cents FROM checkout_orders WHERE enquiry_ref = ?', ib.reference) : [];
+  const assisted = io.find(o => o.artwork_id === 'wds2'), direct = io.find(o => o.artwork_id === 'wds3');
+  check('DS15 a mixed basket can be bought for a detected island address, keeping the price unchanged', r.s === 200 && io.length === 2 && io.reduce((sum,o) => sum + o.artwork_cents + o.delivery_cents, 0) === items.totals.total_cents, r.j);
+  check('DS16 PlotArt support is recorded without altering the approved artist delivery offer', assisted && JSON.parse(assisted.delivery).plotart_island_support === true && JSON.parse(assisted.delivery).offshore_islands === false && /offshore island/.test(JSON.parse(assisted.delivery).destination), assisted);
+  check('DS17 an artist whose original offer covers islands retains their own delivery arrangement', direct && !JSON.parse(direct.delivery).plotart_island_support && JSON.parse(direct.delivery).offshore_islands === true && JSON.parse(direct.delivery).destination_country === 'IE', direct);
+  if (ib) {
+    const session = Object.values(M.sessions).at(-1);
+    session.status = 'expired';
+    await db.prepare('UPDATE checkout_baskets SET expires_at = ? WHERE id = ?').bind(ago(0.01), ib.id).run();
+    await CW.scheduled({ scheduledTime: Date.now(), cron: '*/5 * * * *' });
+  }
 
   // Ireland-only shown before checkout
   const bp = await pub('GET', '/basket');
