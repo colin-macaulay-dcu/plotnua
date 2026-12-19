@@ -88,10 +88,15 @@
    "dhash": "fee6e6e6a6948ad6",
    "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
    "stem": "boards-of-paradise-1"
+  },
+  {
+   "dhash": "f8d0b0e6ecbc7860",
+   "source_sha256": "5e9d39e84e044aeb955d155d656424eadbda91527e5116b04744bc949451b644",
+   "stem": "glimpses-of-weightlessness-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-19T09:55:51.823Z",
+  "approved_at": "2026-12-19T10:15:35.234Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-08T10:32:22.301Z",
   "licence_accepted_at": "2026-12-08T08:09:03.437Z",
@@ -99,7 +104,7 @@
   "permission_ref": "PA-PERM-ajzakfnqfp5",
   "state": "approved",
   "test_note": null,
-  "version": "v6"
+  "version": "v7"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -606,6 +611,63 @@
    "title": "Boards of Paradise",
    "w_cm": 200,
    "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "One of the first action paintings I made in early 2025 using my body and textiles to transfer paint to canvas.",
+   "framing_option": "unframed",
+   "h_cm": 70,
+   "id": "wkfpereqc4h",
+   "images": [
+    {
+     "alt": "Gestural abstract painting",
+     "aspect": 0.85366,
+     "derivatives": [
+      {
+       "file": "glimpses-of-weightlessness-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        512,
+        600
+       ]
+      },
+      {
+       "file": "glimpses-of-weightlessness-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1024,
+        1200
+       ]
+      },
+      {
+       "file": "glimpses-of-weightlessness-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1707,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2170,
+      2542
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic, oil pastel on unprimed canvas",
+   "price_eur": 1200,
+   "price_on_request": false,
+   "slug": "glimpses-of-weightlessness",
+   "title": "Glimpses of Weightlessness",
+   "w_cm": 50,
+   "year": 2025
   }
  ]
 }
