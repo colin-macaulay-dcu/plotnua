@@ -1006,6 +1006,22 @@ def price_presentation_holds():
                 if fg != "withheld":
                     fail("price-presentation hold %s: figure must be 'withheld'" % r["productId"])
                 extra["figure"] = fg
+            # 19 Dec 2026 (founder, PR #274): a regional hold may record the date its price was
+            # last checked. The existing R-MATCH window applies to it unchanged: freshUntil =
+            # checked + MATCHING_WINDOW_DAYS. The browser counts a regional price as a verified
+            # budget match only until that day; with no date it never does.
+            ck = r.get("checked")
+            if ck is not None:
+                try:
+                    ckd = dt.date.fromisoformat(str(ck).strip())
+                except ValueError:
+                    fail("price-presentation hold %s: checked must be an ISO date" % r["productId"])
+                if not r.get("region"):
+                    fail("price-presentation hold %s: checked applies only to a regional hold" % r["productId"])
+                if ckd > price_as_of():
+                    fail("price-presentation hold %s: checked %s is in the future" % (r["productId"], ckd))
+                extra["checked"] = ckd.isoformat()
+                extra["freshUntil"] = price_fresh_until(ckd.isoformat())
             vb = r.get("vatBasis")
             if vb is not None:
                 if vb not in ("included", "excluded"):
