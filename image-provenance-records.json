@@ -53512,6 +53512,471 @@
       "source_sha256": "a9d108a7133bd245443bb160449cd40d2ca0a1a05ac61abd0286c7faf73b524a",
       "subject": "artwork",
       "work_slug": "home"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/mystique-1-600.webp",
+      "bytes": 90096,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        596
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "414cdd7bbd69cd8de4a1a5a20f6883ac5cc69c8a0617e139773ad5b85838e1a9",
+      "source_sha256": "f2a749b6c538c122bc1399b4f0d3a34c13b6d7864a464a637b3ffc1bf3ce2ec0",
+      "subject": "artwork",
+      "work_slug": "mystique"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/mystique-1-1200.webp",
+      "bytes": 337496,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1192
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "338b3111c42be3d130c78b2c4ad976a96ae50ae35aa8e1bf27a5428494381328",
+      "source_sha256": "f2a749b6c538c122bc1399b4f0d3a34c13b6d7864a464a637b3ffc1bf3ce2ec0",
+      "subject": "artwork",
+      "work_slug": "mystique"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/mystique-1-2000.webp",
+      "bytes": 802500,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1987
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fa7d34381bb0e9a58ec944b1e14270fbd6eda1b21569107717a8082af353b0e9",
+      "source_sha256": "f2a749b6c538c122bc1399b4f0d3a34c13b6d7864a464a637b3ffc1bf3ce2ec0",
+      "subject": "artwork",
+      "work_slug": "mystique"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/flamboyance-1-600.webp",
+      "bytes": 52934,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        487
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da6f368a1785ee51fc0011cb82cebde19160c3e89b0da20036d4dc4d5c24343d",
+      "source_sha256": "74b21a9088e37b68d4963b9c59b1949efaa6c56bbcd02263ae2bf14f71793eeb",
+      "subject": "artwork",
+      "work_slug": "flamboyance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/flamboyance-1-1200.webp",
+      "bytes": 206110,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        974
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8dd65982ec14e6c062d5dc62a83c37522c609e00841fce8dbdea25987933c30a",
+      "source_sha256": "74b21a9088e37b68d4963b9c59b1949efaa6c56bbcd02263ae2bf14f71793eeb",
+      "subject": "artwork",
+      "work_slug": "flamboyance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/flamboyance-1-2000.webp",
+      "bytes": 561046,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1624
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "41a980c76b782c5583d8d59f7832e1b3fe9f59062a63614edccc5ba111bb0370",
+      "source_sha256": "74b21a9088e37b68d4963b9c59b1949efaa6c56bbcd02263ae2bf14f71793eeb",
+      "subject": "artwork",
+      "work_slug": "flamboyance"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/observer-1-600.webp",
+      "bytes": 110356,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5c867c40294e3532f5af91e9eea6718486c8f0f8fb40fa27190d8f9f48a93781",
+      "source_sha256": "deefe5fe67807b1031b8b8bcc9ae8dc0c8306198fb128d6cfc03ba9b8c5d7a95",
+      "subject": "artwork",
+      "work_slug": "observer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/observer-1-1200.webp",
+      "bytes": 378196,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "13bea1ede12d56df8c30afaabc1483a192b53d539cb92132757f4731b2302c6a",
+      "source_sha256": "deefe5fe67807b1031b8b8bcc9ae8dc0c8306198fb128d6cfc03ba9b8c5d7a95",
+      "subject": "artwork",
+      "work_slug": "observer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/observer-1-2000.webp",
+      "bytes": 778770,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1999
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "67a5e9e6f9db6ac6899c8f0fb134ea494845e0ab59c43b447ef94631b3804a6c",
+      "source_sha256": "deefe5fe67807b1031b8b8bcc9ae8dc0c8306198fb128d6cfc03ba9b8c5d7a95",
+      "subject": "artwork",
+      "work_slug": "observer"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/sheep-1-600.webp",
+      "bytes": 80580,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        599
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "be9e1e3772fde31ecab859baf91588d36f11a41faf02aeb8aa91257742c27924",
+      "source_sha256": "5af6a35d3e51a7544abcc10060f85bcfc0895d5cda0c3ec4bf3748e20631939a",
+      "subject": "artwork",
+      "work_slug": "sheep"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/sheep-1-1200.webp",
+      "bytes": 251892,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1198
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f44117fc21a00d1950f4caf0b32a9fec939a700df050f55260ec18da6f252693",
+      "source_sha256": "5af6a35d3e51a7544abcc10060f85bcfc0895d5cda0c3ec4bf3748e20631939a",
+      "subject": "artwork",
+      "work_slug": "sheep"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/sheep-1-2000.webp",
+      "bytes": 553320,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1996
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9d2df73e1e8938954f95b7f61de2cc83b5a5d80595c6f804449577e65e9e17df",
+      "source_sha256": "5af6a35d3e51a7544abcc10060f85bcfc0895d5cda0c3ec4bf3748e20631939a",
+      "subject": "artwork",
+      "work_slug": "sheep"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/belief-1-600.webp",
+      "bytes": 109840,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        589
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cfef95bfa30833f06bc93bf990f5de93a1385b2aac2b96ee581fd6dd7d5ea1c9",
+      "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
+      "subject": "artwork",
+      "work_slug": "belief"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/belief-1-1200.webp",
+      "bytes": 357666,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1177
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a6171d7789abdbb5a243ce6e9ebea5d6e78b21bd897a237a810f140cd85bcd40",
+      "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
+      "subject": "artwork",
+      "work_slug": "belief"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "karen-feeley",
+      "asset": "plotart/artists/karen-feeley/img/belief-1-2000.webp",
+      "bytes": 762214,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-anugf55tyx9",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1962
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "03831441dec5f3fe95db822ba5a82a777558b201e775df89bb00d694d8aae3b2",
+      "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
+      "subject": "artwork",
+      "work_slug": "belief"
     }
   ],
   "legacy_undeclared": [
