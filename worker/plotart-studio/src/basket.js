@@ -371,6 +371,48 @@ export async function preview(env, ids) {
     terms: terms ? { doc_id: terms.doc_id, title: terms.title } : null };
 }
 
+/* Google Shopping uses the same server-side eligibility as checkout, and only public catalogue data. */
+export async function merchantFeed(env) {
+  if (!live(env) || !await installed(env) || !enabled(env) || (await C.pauseState(env)).paused || !await currentDoc(env, 'buyer_basket_terms'))
+    throw new Bad('Shopping feed temporarily unavailable', 503);
+  const candidates = await all(env, 'SELECT artwork_id FROM artwork_delivery_offers WHERE withdrawn_at IS NULL ORDER BY artwork_id');
+  const catalogue = new Map(), rows = [];
+  const clean = value => String(value ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+  const header = ['id','title','description','link','image_link','availability','price','condition','brand','identifier_exists','product_type','included_destination','excluded_destination','shipping_label'];
+  const at = now();
+  for (const { artwork_id } of candidates) {
+    const line = await lineFor(env, artwork_id, at);
+    if (!line.ok) continue;
+    const slug = line.artist.slug;
+    if (!/^[a-z0-9-]+$/.test(slug)) throw new Bad('Shopping feed temporarily unavailable', 503);
+    const directory = 'https://plotart.ie/artists/' + slug + '/';
+    if (!catalogue.has(slug)) {
+      const response = await fetch(directory + 'gallery.json', { redirect: 'error' });
+      if (!response.ok) throw new Bad('Shopping feed temporarily unavailable', 503);
+      const data = await response.json();
+      if (data.publication?.state !== 'approved' || data.artist?.slug !== slug || !Array.isArray(data.works))
+        throw new Bad('Shopping feed temporarily unavailable', 503);
+      catalogue.set(slug, data);
+    }
+    const work = catalogue.get(slug).works.find(w => w.id === artwork_id);
+    if (!work || work.availability !== 'available' || work.price_eur * 100 !== line.money.total_cents || work.slug !== line.work.slug)
+      throw new Bad('Shopping feed temporarily unavailable', 503);
+    const images = work.images?.find(i => i.role === 'main')?.derivatives || [];
+    const image = images.slice().sort((a,b) => b.long_edge - a.long_edge)[0];
+    if (!image || !/^[a-zA-Z0-9_-]+\.(?:webp|jpg|jpeg|png)$/.test(image.file))
+      throw new Bad('Shopping feed temporarily unavailable', 503);
+    const artist = catalogue.get(slug).artist.display_name;
+    const size = [work.h_cm, work.w_cm, work.d_cm].filter(v => v != null).join(' × ');
+    const description = [`Original artwork by ${artist}${work.year ? ' (' + work.year + ')' : ''}.`, work.medium ? work.medium + '.' : '', size ? 'Dimensions: ' + size + ' cm.' : '', work.description, 'Insured delivery included throughout the Republic of Ireland, including offshore islands.'].filter(Boolean).join(' ');
+    // Keep the original Merchant Center ID of the manually entered PIGSY artwork.
+    const id = artwork_id === 'w1yt3pkcsxk' ? 'pigsy-as-i-say-it' : artwork_id;
+    rows.push([id, clean(work.title + ' – Original artwork by ' + artist).slice(0,150), clean(description).slice(0,5000),
+      artworkUrl(env, line.artist, line.work), directory+'img/'+image.file, 'in_stock', (line.money.total_cents/100).toFixed(2)+' EUR',
+      'new', artist, 'no', 'Art > Original paintings', 'Free_listings', 'Shopping_ads', 'ireland-delivery-included'].map(clean).join('\t'));
+  }
+  return [header.join('\t'), ...rows].join('\n')+'\n';
+}
+
 /* ---------------------------------------------------------------- buyer: open a basket (atomic) and the hosted card page */
 const COUNTIES = ['Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny', 'Laois', 'Leitrim', 'Limerick', 'Longford', 'Louth', 'Mayo',
   'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo', 'Tipperary', 'Waterford', 'Westmeath', 'Wexford', 'Wicklow'];
