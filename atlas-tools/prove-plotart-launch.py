@@ -953,7 +953,7 @@ _GX_TAGLINES = {"contemporary": "Original Irish contemporary art, with a focus o
                 "everyday": "Original Irish art celebrating animals, objects and the character of ordinary life."}
 _GX_SEARCH_TITLES = {"spaces": "Irish Landscape & Seascape Art | Spaces | PlotArt",
                      "being": "Irish Figurative Art & Portraiture | Being | PlotArt",
-                     "everyday": "Everyday | Animal, Still Life & Boat Art | PlotArt"}
+                     "everyday": "Animal, Still Life & Boat Art in Ireland | PlotArt"}
 _GX_LINKS = {"contemporary": ("../abstract-contemporary-art-ireland.html", "Browse abstract art"),
              "spaces": ("../landscape-paintings-ireland/", "Browse landscape paintings"),
              "being": ("../figurative-art-ireland/", "Browse figurative art"),

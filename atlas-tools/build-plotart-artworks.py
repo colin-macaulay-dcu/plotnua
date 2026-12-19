@@ -87,11 +87,11 @@ BODY = '''
 <p class="pa-coll-how">Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, with delivery and returns shown before you pay; for any work, you can enquire with the artist.</p>
 <div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a></div>
 <nav class="pa-coll-actions" aria-label="Browse by style">
-<a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Abstract art →</a>
-<a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Landscape paintings →</a>
-<a class="pa-btn pa-btn--ghost" href="../coastal-art-ireland/">Coastal &amp; seascape art →</a>
-<a class="pa-btn pa-btn--ghost" href="../figurative-art-ireland/">Figurative art &amp; portraits →</a>
-<a class="pa-btn pa-btn--ghost" href="../everyday/">Everyday gallery →</a>
+<a class="pa-btn pa-btn--ghost" href="../abstract-contemporary-art-ireland.html">Irish abstract art →</a>
+<a class="pa-btn pa-btn--ghost" href="../landscape-paintings-ireland/">Irish landscape paintings →</a>
+<a class="pa-btn pa-btn--ghost" href="../coastal-art-ireland/">Irish coastal &amp; seascape art →</a>
+<a class="pa-btn pa-btn--ghost" href="../figurative-art-ireland/">Irish figurative art &amp; portraits →</a>
+<a class="pa-btn pa-btn--ghost" href="../everyday/">Animal, still life &amp; boat art →</a>
 </nav>
 <nav class="pa-coll-actions" aria-label="Browse by medium">
 <a class="pa-btn pa-btn--ghost" href="../oil-paintings-ireland/">Oil paintings →</a>
@@ -474,6 +474,8 @@ def render(packages, path=PATH):
     if county_filter:
         head += '<link rel="stylesheet" href="../' + COUNTY_CSS + '">\n'
     body = body_copy.replace("SPACES_NOTE", spaces_note()).replace("BEING_NOTE", being_note()).replace("COLLECTION", C.BEGIN + "\n" + C.content(path, packages) + "\n" + C.END)
+    before, end = body.rsplit("</div></section>", 1)
+    body = before + '<p class="pa-coll-browse">Explore the galleries: <a href="../gallery/">Contemporary Irish art</a> · <a href="../spaces/">Irish landscape &amp; seascape art</a> · <a href="../being/">Irish figurative art &amp; portraiture</a> · <a href="../everyday/">Animal, still life &amp; boat art</a></p>\n' + "</div></section>" + end
     return ('<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>' + head + '</head>\n<body class="pa">\n'
             '<a class="pa-skip" href="#main">Skip to content</a>\n' + relink(header) + '\n<main id="main" class="pa-coll">' + body + '</main>\n'
             + relink(footer) + '\n<script src="../assets/plotart.js" defer></script>\n'

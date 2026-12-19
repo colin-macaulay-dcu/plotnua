@@ -134,7 +134,7 @@ try:
     check("Z2 its search state is open and indexable: index, canonical, approved title, in the sitemap switches",
           sw.get("everyday_gallery_state") == "open" and sw.get("everyday_indexable") is True and sw.get("everyday_in_sitemap") is True
           and '<meta name="robots" content="index, follow">' in d and '<link rel="canonical" href="https://plotnua.ie/plotart/everyday/">' in d
-          and "<title>Everyday | Animal, Still Life &amp; Boat Art | PlotArt</title>" in d)
+          and "<title>Animal, Still Life &amp; Boat Art in Ireland | PlotArt</title>" in d)
     changed = publish(studio([]))
     check("Z3 a publication with an empty Everyday in Studio changes nothing (the note stays; no task)", changed == [] and read(EV) == d)
     # status: the Studio's status for Everyday never moves the public switch

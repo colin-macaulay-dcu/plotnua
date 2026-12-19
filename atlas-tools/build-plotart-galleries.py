@@ -62,7 +62,7 @@ GALLERY = {
     "spaces": {"title": "Spaces", "text": "The spaces we inhabit, encounter and imagine.",
                "tagline": "Original Irish landscape and seascape art, from woodland and coast to abstract views of place.",
                "search_title": "Irish Landscape & Seascape Art | Spaces | PlotArt",
-               "search_description": "Explore contemporary Irish landscape and seascape art, from woodland and rivers to coastal paintings and abstract landscapes.",
+               "search_description": "Browse contemporary Irish landscape paintings, abstract landscapes, seascapes and coastal art. Discover original artworks for sale with sizes and prices.",
                "intro": None,
                "desc": "Spaces at PlotArt: original Irish art exploring the spaces we inhabit, encounter and imagine.",
                "artists": "PlotArt welcomes expressions of interest from artists whose work explores the world around us: natural landscapes and "
@@ -73,7 +73,7 @@ GALLERY = {
     "being": {"title": "Being", "text": "Life, identity, emotion and existence.",
               "tagline": "Original Irish figurative art and portraiture exploring people, identity and emotion.",
               "search_title": "Irish Figurative Art & Portraiture | Being | PlotArt",
-              "search_description": "Explore Irish figurative paintings, expressive portraits and mixed-media work about people, identity and emotion.",
+              "search_description": "Browse Irish figurative paintings, expressive portraits and mixed-media art for sale. Explore original works by artists based or working in Ireland.",
               "intro": None,
               "desc": "Being at PlotArt, in preparation: original Irish art exploring life, identity, emotion and existence.",
               "artists": "PlotArt welcomes expressions of interest from artists whose work explores what it means to exist: portraiture, "
@@ -85,8 +85,8 @@ GALLERY = {
     # Contemporary. Placement is the founder's decision in PlotArt Studio, never inferred from titles or keywords.
     "everyday": {"title": "Everyday", "text": "Animals, objects and the character of ordinary life.",
                  "tagline": "Original Irish art celebrating animals, objects and the character of ordinary life.",
-                 "search_title": "Everyday | Animal, Still Life & Boat Art | PlotArt",
-                 "search_description": "Original Irish art of animals, still life, flowers, domestic objects, boats and recognisable scenes of daily life, at PlotArt.",
+                 "search_title": "Animal, Still Life & Boat Art in Ireland | PlotArt",
+                 "search_description": "Buy original animal and wildlife art, still life paintings, flower art and boat paintings by artists in Ireland. Explore prices and sizes in Everyday.",
                  "intro": "Everyday is PlotArt’s gallery for original art of animals and wildlife, still life and flowers, domestic objects, "
                           "boats and working harbours, and recognisable scenes of daily life.",
                  "desc": "Everyday at PlotArt: original Irish art celebrating animals, objects and the character of ordinary life.",
