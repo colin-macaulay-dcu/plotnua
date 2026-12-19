@@ -40252,6 +40252,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (pnSlRegionalPrice(p)) return { kind: 'installed', tag: 'Installed price', answer: 'Installation included in Dublin and Wicklow', note: '' };
     /* Outside the area, or with no confirmed address: the published installed price is not a match. */
     if (pnSlRegionalHold(p)) return { kind: 'regional', tag: '', answer: 'The published installed price applies only in Dublin and Wicklow', note: '' };
+    if (PN_SL_LOGHOUSE_RENDER.has(p.id)) return pnSlLeinsterStatus() === 'inside'
+      ? { kind: 'installed', tag: 'Installed price', answer: 'Fitting and delivery included in Leinster', note: 'Electrics, plumbing and painting are extra.' }
+      : { kind: 'installed', tag: 'Installed price, delivery extra', answer: 'Fitting included. Delivery outside Leinster is added at €1.70 per km from Rathcoole', note: 'Electrics, plumbing and painting are extra.' };
     let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
     const a = (r && r.answer) || '';
     const note = pnSlFirstSentence((r && r.caption) || '', 110);
@@ -40262,8 +40265,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return { kind: 'other', tag: '', answer: a, note };
   }
   function pnSlEvidence(entry){
-    const p = entry.product, st = entry.availability && entry.availability.state;
-    const region = pnRegionOnly(p);
+    const p = entry.product;
+    const st = PN_SL_LOGHOUSE_RENDER.has(p.id) ? 'confirmed' : entry.availability && entry.availability.state;
+    const region = PN_SL_LOGHOUSE_RENDER.has(p.id) ? 'Delivers nationwide: free in Leinster, €1.70 per km elsewhere' : pnRegionOnly(p);
     const caveats = (p.qualificationCaveats || []).join(' ');
     const all = pnSlFeatureText(p);
     const scope = pnSlScope(p);
@@ -40333,6 +40337,34 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     reclM4VYSSq9lsMtp: 'traditional', rec7SV0aGZjcDYmF7: 'traditional',
   };
 
+  /* 19 DEC 2026 (founder batch) — Loghouse ECO "Internal Plasterboard + External Rendering" finish.
+     Rechecked on loghouse.ie on 19 Dec 2026 (product variation prices) and in Atlas Product Availability
+     (records verified 18 Dec): the published price includes VAT and fitting, with free delivery in
+     Leinster; outside Leinster delivery is charged at €1.70 per km from the Rathcoole warehouse, so the
+     published figure is the full installed price only within Leinster. Rendered walls are not timber:
+     Modern under the founder's 18 Dec rule. */
+  const PN_SL_LOGHOUSE_RENDER = new Set(['recGGEJJyaWnXwpfY', 'recl5EAe5NeUxAbfW', 'recsttJpvO8FKWGtk', 'recZRWvTGx4FcQRz1',
+    'rec0NykprX7IahOTA', 'recHgANkNQvioppT5', 'recnOQWknqfbXkNyJ', 'recODrrEjdVVhjlIF', 'rece0evO5DNtEsGOP', 'recf9STcuWf7eHa29']);
+  const PN_SL_LEINSTER = ['Carlow', 'Dublin', 'Kildare', 'Kilkenny', 'Laois', 'Longford', 'Louth', 'Meath', 'Offaly', 'Westmeath', 'Wexford', 'Wicklow'];
+  function pnSlLeinsterStatus(){
+    const county = pnHomeownerCounty();
+    if (county) return PN_SL_LEINSTER.includes(county) ? 'inside' : 'outside';
+    const parts = (geocodedResult?.formattedAddress || '').split(',').map(part => part.trim());
+    return parts.some(part => /^Dublin(?: \d{1,2}[wW]?)?$/i.test(part)) ? 'inside' : 'unknown';
+  }
+  /* A Modern budget match needs a VAT-inclusive, fixed price. An ex-VAT, VAT-unknown or "from" figure stays
+     visible with its own label, but is never called a verified match (19 Dec 2026, founder). */
+  function pnSlVat(p){ try { return pnVatPosition(p).state; } catch (e) { return 'unknown'; } }
+  function pnSlFromPrice(p){ return /starting\s+from/i.test(String((p.priceEvidence || {}).priceType || p.priceType || '')); }
+  function pnSlStrictPrice(p){ return pnSlVat(p) === 'included' && !pnSlFromPrice(p); }
+  function pnSlLooseReason(p){
+    const vat = pnSlVat(p), from = pnSlFromPrice(p);
+    if (vat === 'excluded') return from ? 'a “from” price that excludes VAT' : 'a price that excludes VAT';
+    if (vat !== 'included') return from ? 'a “from” price that does not say whether VAT is included' : 'a price that does not say whether VAT is included';
+    return from ? 'a “from” price' : '';
+  }
+  function pnSlIsModern(p){ try { return pnSlExteriorStyle({ product: p }) === 'modern'; } catch (e) { return false; } }
+
   /* The verified East Coast regional terms (Atlas presentationHold), before any address check. */
   function pnSlRegionalHold(product){
     const evidence = product.priceEvidence;
@@ -40375,6 +40407,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
 
   function pnSlBudgetFit(product, band){
     if (product.id === 'recyc7vNON16NzYFD') return 1; // Published supply price excludes VAT.
+    if (band && PN_SL_LOGHOUSE_RENDER.has(product.id)) {
+      const f = budgetFit(product, band);
+      if (pnSlLeinsterStatus() === 'inside') return f;
+      /* Outside Leinster delivery is added at €1.70 per km, so the total is not published: it can only be
+         proven inside an open-ended band, and never proven below one. */
+      if (f === 2 && band.hi === Infinity) return 2;
+      return f === 0 && product.price >= band.hi ? 0 : 1;
+    }
+    if (band && !pnSlRegionalHold(product) && !pnSlStrictPrice(product) && pnSlIsModern(product)) return 1;
     const regional = pnSlRegionalPrice(product);
     if (!band || !regional) return budgetFit(product, band);
     return regional.amount >= band.lo && regional.amount < band.hi ? 2 : 0;
@@ -40383,6 +40424,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   function pnSlExteriorStyle(entry){
     const p = entry.product;
     if (p.organisation === 'East Coast Carpentry' && PN_SL_EAST_COAST_STYLES[p.id]) return PN_SL_EAST_COAST_STYLES[p.id];
+    if (PN_SL_LOGHOUSE_RENDER.has(p.id)) return 'modern';
     const construction = p.features?.construction?.text || '';
     const cladding = p.features?.externalCladding?.text || p.features?.cladding?.text || '';
     const form = [p.name, p.productType, p.designLanguage, construction].filter(Boolean).join(' ');
@@ -40483,6 +40525,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const seen = new Set();
     const picked = pnSlOnePerMaker(inBand, PN_SL_MAX, seen);
     picked.forEach(e => { e.pnSlSection = 'in-band'; });
+    /* 19 DEC 2026 (founder) — Modern published prices that are ex VAT, VAT-unknown or "from": shown after the
+       verified matches with their own wording, never counted. Placed in a band only when the figure is in it
+       whatever the VAT rate (13.5% or 23%), so no VAT-inclusive price is assumed. */
+    const published = style === 'modern' ? pnSlOnePerMaker(list.filter(e => reachable(e) && !picked.includes(e)
+      && !pnSlStrictPrice(e.product) && !pnSlRegionalHold(e.product) && budgetFit(e.product, band) === 2
+      && (pnSlVat(e.product) === 'included' || e.product.price * 1.23 < band.hi)), PN_SL_MAX - picked.length, seen) : [];
+    published.forEach(e => { e.pnSlSection = 'published'; });
     /* The secondary section is smaller when matches exist (it is an aside),
        and fuller when nothing fits (it is then the useful answer). Makers
        already shown above are not repeated. */
@@ -40500,7 +40549,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       lower.push(...lowerAll.filter(entry => !shown.has(entry.product.id)).slice(0, 3 - lower.length));
     }
     lower.forEach(e => { e.pnSlSection = 'lower'; });
-    return Object.assign(base, { picked: picked, lower: lower, lowerGuide: m30 ? [PN_M30_SPROUT_GUIDE] : [], inBandTotal: inBand.length, lowerTotal: lowerAll.length,
+    return Object.assign(base, { picked: picked, published: published, lower: lower, lowerGuide: m30 ? [PN_M30_SPROUT_GUIDE] : [], inBandTotal: inBand.length, lowerTotal: lowerAll.length,
       inBandMakers: new Set(inBand.map(e => e.product.organisation)).size,
       unpricedTotal: list.filter(e => budgetFit(e.product, band) === 1).length });
   }
@@ -40544,6 +40593,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const pref = decisionProfile?.appearancePreference;
     const style = (pref === 'modern' || pref === 'traditional') && pnSlExteriorStyle(entry) === pref
       ? ' · ' + (pref === 'modern' ? 'Modern exterior' : 'Traditional exterior') : '';
+    const loose = pnSlIsModern(entry.product) && !pnSlRegionalHold(entry.product) && pnSlLooseReason(entry.product);
+    if (entry.pnSlSection === 'published' || (loose && entry.pnSlSection === 'lower'))
+      return 'Published as ' + loose + ', so we cannot confirm it against your ' + band.label + ' budget' + style;
     if (entry.pnSlSection === 'in-band') return 'Within your ' + band.label + ' budget (' + buys + ')' + style;
     if (entry.pnSlSection === 'lower') return 'Below your ' + band.label + ' budget (' + buys + ')' + style;
     return '';
@@ -40836,7 +40888,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     let pv = null; try { pv = pnPriceView(p); } catch (e) {}
     const regional = pnSlRegionalPrice(p);
     if (regional) pv = { known: true, display: regional.amount.toLocaleString('en-IE', {style:'currency', currency:'EUR', maximumFractionDigits:0}) };
-    const priceText = p.id === 'recyc7vNON16NzYFD' ? '€29,700 excl. VAT' : (pv && pv.display) || 'Price not published';
+    let priceText = p.id === 'recyc7vNON16NzYFD' ? '€29,700 excl. VAT' : (pv && pv.display) || 'Price not published';
+    if (!regional && pv && pv.known && p.id !== 'recyc7vNON16NzYFD' && pnSlIsModern(p)) {
+      const vat = pnSlVat(p);
+      if (vat === 'excluded' && !/excl\. VAT/.test(priceText)) priceText += ' excl. VAT';
+      else if (vat !== 'included' && vat !== 'excluded') priceText += ' · VAT not stated';
+    }
     const price = pnSlLine('is-price' + (pv && pv.known ? '' : ' is-muted'), '', priceText, '');
     if (ev.scope.tag && pv && pv.known) { const t = document.createElement('span'); t.className = 'pn-sl-tag is-' + ev.scope.kind; t.textContent = ev.scope.tag; price.appendChild(t); }
     body.appendChild(price);
@@ -41016,6 +41073,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       copy: 'A 4.88 × 3.05 m pent-roof room in anthracite uPVC cladding on a timber frame, with a PVC double door and two double-glazed PVC windows.',
       excl: ['Base not mentioned: confirm before ordering', 'No electrics listed', 'Insulation is a 50 mm AirTec cavity layer'],
       img: { "src": "assets/img/8fdd4917a1128309.webp", alt: 'AI illustration of an anthracite pent-roof garden room with a glazed double door between two top-opening windows', caption: 'AI illustration. Design details may vary. Supplier-approved imagery pending.' } },
+    /* 19 DEC 2026 (founder batch): Loghouse ECO 3 × 3 m, External Rendering finish, €19,890 incl. VAT and fitting
+       (loghouse.ie variation price read 19 Dec). A verified budget match only within Leinster, where delivery is free. */
+    { atlasId: 'recGGEJJyaWnXwpfY' },
     { key: 'steelframe-garden-room', maker: 'SteelFrame Design & Build', name: 'SteelFrame Garden Room',
       href: 'https://steelframe.ie/product/steelframe-garden-room2/',
       price: '€10,500–€15,100', tag: 'Price depends on size',
@@ -41065,7 +41125,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const tag = document.createElement('span'); tag.className = 'pn-sl-tag' + (c.tag === 'Installed price' ? ' is-installed' : ''); tag.textContent = c.tag;
     price.appendChild(tag); body.appendChild(price);
     body.appendChild(pnSlLine('is-install', '', c.priceNote, ''));
-    if (!c.twist) body.appendChild(pnSlLine('is-open', '!', c.status || 'Published price, not yet an Atlas record: not a verified budget match', ''));
+    if (!c.twist) body.appendChild(c.statusOk ? pnSlLine('is-yes', '✓', c.status, '')
+      : pnSlLine('is-open', '!', c.status || 'Published price, not yet an Atlas record: not a verified budget match', ''));
     if (c.delivery) body.appendChild(pnSlLine('is-local', '→', c.delivery, ''));
     body.appendChild(pnSlLine('is-why', '', c.copy, ''));
     const ex = document.createElement('div'); ex.className = 'pn-sl-excl';
@@ -41157,8 +41218,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     { key: 'loghouse-eco-5x3-rendered', atlasRef: 'recZRWvTGx4FcQRz1', maker: 'Loghouse', name: 'ECO Garden Room 5.0 × 3.0 m, External Rendering finish',
       href: 'https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/',
       price: '€27,090', tag: 'Installed price',
-      priceNote: 'Published price incl. VAT for the External Rendering finish (Thermowood is €19,630). Fitting included, on ground screws and an insulated SIP base where ground conditions suit.',
-      status: 'Published price; not yet a verified budget match for this finish',
+      priceNote: 'Price incl. VAT for the External Rendering finish, read on loghouse.ie on 19 Dec 2026 (Thermowood is €19,630). Fitting included, on ground screws and an insulated SIP base where ground conditions suit.',
+      status: 'Published price; not yet a verified budget match for this finish', verifyAtlas: true,
       delivery: 'Free delivery in Leinster; elsewhere €1.70 per km from Rathcoole',
       copy: 'Rendered walls under a grey insulated metal roof, with grey uPVC double-glazed windows and doors.',
       excl: ['Electrics and plumbing not included', 'Internal and external painting not included', 'The product page lists a size of 5.2 × 3.4 m without saying what it measures: confirm the footprint'],
@@ -41182,9 +41243,18 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         grid.appendChild(pnSlCard(Object.assign({}, entry, { pnSlSection: fits ? 'in-band' : 'curated' }), i, cardImages)); main++;
         if (fits) matched++;
       } else {
-        const card = pnM1020Card(c, i);
-        card.setAttribute('data-atlas', 'record-pending-update'); card.setAttribute('data-atlas-ref', c.atlasRef);
+        /* 19 DEC 2026 — the rendered Loghouse card keeps its approved illustration (pinned to its card key) and
+           is counted only when its own Atlas record proves the fit for this address. */
+        const ref = c.verifyAtlas && find(c.atlasRef);
+        const fits = !!(ref && fitBand && pnSlBudgetFit(ref.product, fitBand) === 2);
+        const shown = !c.verifyAtlas ? c : Object.assign({}, c, fits
+          ? { status: 'Within your €20,000–€30,000 budget (installed price, delivery free in Leinster)', statusOk: true }
+          : { status: 'Installed price; delivery to your county is added at €1.70 per km from Rathcoole, so the total is not published' });
+        const card = pnM1020Card(shown, i);
+        card.setAttribute('data-atlas', c.verifyAtlas ? (fits ? 'verified-match' : 'verified-price-not-matched') : 'record-pending-update');
+        card.setAttribute('data-atlas-ref', c.atlasRef);
         grid.appendChild(card); main++;
+        if (fits) matched++;
       }
     });
     const wild = find(PN_M2030_WILDCARD);
@@ -41197,14 +41267,14 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
     pnSlText('pnSlHeadline', main + ' modern garden rooms for a €20,000–€30,000 budget' + (wildOk ? ', plus a Wildcard.' : '.'));
     pnSlText('pnSlSub', (matched === 0 ? 'None has a current, verified Atlas price' : matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
-      + 'Sprout Pod shows a guide price and Loghouse a published price, so check what each includes before you budget. '
+      + 'Sprout Pod shows a guide price, so check what it includes before you budget. Loghouse’s installed price counts in Leinster, where delivery is free. '
       + 'Prices say what they buy: an installed price, a kit or supply only.'
       + (wildOk ? ' The pink Wildcard is a glamping alternative. Its supply price excludes VAT and installation.' : ''));
     const leadH = pnSl('pnSlLeadH'); leadH.hidden = false; leadH.textContent = wildOk ? 'Modern options and Wildcard' : 'Modern options';
     grid.hidden = false;
     const lowerSec = pnSl('pnSlLower'); lowerSec.hidden = !low;
-    pnSlText('pnSlLowerH', 'Modern options below budget');
-    pnSlText('pnSlLowerSub', 'Concept Modular publishes €19,900 excluding VAT, supply only. It does not state the VAT rate, so the price with VAT is not confirmed.');
+    pnSlText('pnSlLowerH', 'Another modern option to check');
+    pnSlText('pnSlLowerSub', 'Concept Modular publishes a “from” price of €19,900 excluding VAT, supply only. It does not state the VAT rate, so we cannot say whether it fits your budget.');
     pnSlText('pnSlMethod', 'Budget matches require a current, verified euro price in Atlas. Guide and published prices are shown as published and are not budget matches. Images are AI illustrations, not photographs of the product, except the Wildcard photograph credited to its maker. A card marked “Image pending verification” links to the maker’s own photos instead. Images do not affect the order.');
     return 'Results ready. ' + main + ' modern garden rooms for your €20,000–€30,000 budget, ' + matched + ' with verified prices in it'
       + (low ? ', one lower-cost option' : '') + (wildOk ? ', and one Wildcard.' : '.');
@@ -41264,7 +41334,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES,
       ...PN_TRADITIONAL_ENTRY_CARD_IMAGES, ...PN_LOGHOUSE_CARD_IMAGES };
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
-    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
+    const pub = (sel.published || []).filter(e => !wildcard || e.product.organisation !== wildcard.product.organisation)
+      .slice(0, Math.max(0, PN_SL_MAX - n - (wildcard ? 1 : 0)));
+    pub.forEach((e, i) => grid.appendChild(pnSlCard(e, n + i, cardImages)));
+    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n + pub.length));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, cardImages)));
     const guides = sel.lowerGuide || [];
@@ -41283,13 +41356,17 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       sub = n ? deliveryLine + ' ' + buysLine : 'Try a different style.';
       status = n ? 'Results ready. ' + n + ' garden rooms.' : 'Results ready. No eligible garden rooms for these answers.';
     } else if (n) {
-      headline = (n === 1 ? 'One ' + styledRoom : n + ' ' + styledRoom + 's') + ' within your ' + band.label + ' budget.';
-      sub = 'Each has a current, verified price inside your budget. ' + buysLine + ' ' + deliveryLine;
+      headline = (n === 1 ? 'One ' + styledRoom : n + ' ' + styledRoom + 's') + ' within your ' + band.label + ' budget'
+        + (pub.length ? ', plus ' + pub.length + ' published ' + (pub.length === 1 ? 'price' : 'prices') + ' to check.' : '.');
+      sub = (!pub.length ? 'Each has' : n === 1 ? 'The first has' : 'The first ' + n + ' have') + ' a current, verified price inside your budget. '
+        + (pub.length ? (pub.length === 1 ? 'The next is published' : 'The next ' + pub.length + ' are published') + ' without VAT, without saying whether VAT is included, or as a “from” price, so they are not budget matches. ' : '')
+        + buysLine + ' ' + deliveryLine;
       status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
         + (lowerShown ? ', and ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
-      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget.';
+      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget' + (pub.length ? ', but ' + pub.length + ' published ' + (pub.length === 1 ? 'price is' : 'prices are') + ' worth checking.' : '.');
       sub = 'No ' + styledRoom + ' with a verified price in this band meets the shortlist criteria.'
+        + (pub.length ? ' The rooms shown are published without VAT, without saying whether VAT is included, or as a “from” price.' : '')
         + (lowerShown ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
         + (lowerShown ? '. ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option is' : 'options are') + ' listed.' : '.');
@@ -41302,9 +41379,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlText('pnSlHeadline', headline);
     pnSlText('pnSlSub', sub);
     const leadH = pnSl('pnSlLeadH');
-    leadH.hidden = !(band && n);
+    leadH.hidden = !(band && (n || pub.length));
     leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
-    grid.hidden = !n && !wildcard;
+    grid.hidden = !n && !wildcard && !pub.length;
     const lowerSec = pnSl('pnSlLower');
     lowerSec.hidden = !lowerShown;
     pnSlText('pnSlLowerH', style === 'modern' || style === 'traditional'

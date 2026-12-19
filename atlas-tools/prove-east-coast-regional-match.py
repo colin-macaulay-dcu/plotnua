@@ -120,7 +120,7 @@ def journey(pg, state, loc, band):
         except Exception: pass
     return pg.evaluate(READ)
 
-EXPECT_MAIN = {('10k-20k', True): 5, ('10k-20k', False): 4, ('20k-30k', True): 4, ('20k-30k', False): 3}
+EXPECT_MAIN = {('10k-20k', True): 6, ('10k-20k', False): 5, ('20k-30k', True): 4, ('20k-30k', False): 3}
 def assess(r, loc, band, tag, fresh='recorded'):
     region = {'dublin': 'inside', 'wicklow': 'inside', 'cork': 'outside', 'unset': 'unknown'}[loc]
     match = region == 'inside' and fresh == 'recorded'
@@ -133,6 +133,19 @@ def assess(r, loc, band, tag, fresh='recorded'):
         check(bool(c['img'] and c['img']['ok']), p + c['name'] + ' image loaded ' + str((c['img'] or {}).get('src', ''))[-28:])
     if region == 'outside':
         check(not ec_cards, p + 'East Coast hidden (confirmed county outside Dublin and Wicklow)')
+    # Loghouse rendered rooms: a budget match only where delivery is free (Leinster), or in the open-ended €30k+ band.
+    lh = [c for c in r['cards'] if 'External Rend' in c['name']]
+    check(bool(lh), p + 'a Loghouse rendered room is shown')
+    for c in lh:
+        within = 'Within your' in c['text']
+        expect = region == 'inside' or band == '30k-plus'
+        check(within == expect, p + 'Loghouse ' + ('counted' if expect else 'not counted') + ' as a match')
+        if region != 'inside': check('€1.70 per km' in c['text'], p + 'Loghouse delivery charge shown outside Leinster')
+    if band == '30k-plus':
+        for c in r['cards']:
+            if any(m in c['name'] for m in ('Shomera Contemporary', 'Cabin 17', 'Studio 25')):
+                check('Within your' not in c['text'] and ('excl. VAT' in c['price'] or 'VAT not stated' in c['price']),
+                      p + c['name'][:24] + ' labelled as a published price, not a match')
     if band in EC:
         check(r['main'] == EXPECT_MAIN[(band, region != 'outside')], p + 'main cards %d' % r['main'])
         name, amount = EC[band]
@@ -144,12 +157,14 @@ def assess(r, loc, band, tag, fresh='recorded'):
             check(amount in card['price'] and 'Installed price' in card['price'], p + 'installed price ' + amount + ' shown')
             check('Within your' in card['text'], p + 'labelled within budget')
             check('Installation included in Dublin and Wicklow' in card['text'], p + 'scope: installation included in Dublin and Wicklow')
-            check(r['sub'].startswith('2 have current, verified'), p + 'verified count is 2 (' + r['sub'][:40] + ')')
+            # 19 Dec batch: Loghouse's rendered room also counts in Leinster (free delivery there).
+            check(r['sub'].startswith('3 have current, verified'), p + 'verified count is 3 (' + r['sub'][:40] + ')')
         else:
             check(amount not in card['price'] and 'Dublin and Wicklow price only' in card['price'], p + 'no budget price claimed')
             check('Within your' not in card['text'], p + 'no verified-match label')
             check('The published installed price applies only in Dublin and Wicklow' in card['text'], p + 'regional wording kept')
-            check(r['sub'].startswith('One has a current, verified'), p + 'verified count is 1 (' + r['sub'][:40] + ')')
+            want = '2 have current, verified' if region == 'inside' else 'One has a current, verified'
+            check(r['sub'].startswith(want), p + 'verified count (' + r['sub'][:40] + ')')
     else:
         below = [c for c in r['cards'] if c['below']]
         ec = next((c for c in below if c['name'] == EC55), None)
