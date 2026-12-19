@@ -939,8 +939,8 @@ ARTIST_META = {
     # bio: "Best known for his appearances on MasterChef Ireland and Hell's Kitchen ... working alongside ... Marco Pierre
     # White"; "Today, Nick channels his creativity into painting". Search Console: most "nick munier" searches are about the
     # restaurateur and TV figure, so the title says plainly that this page is his painting.
-    "nick-munier": ("Nick Munier | From MasterChef Ireland to Painting | PlotArt",
-                    "Nick Munier, of MasterChef Ireland and Hell’s Kitchen, worked alongside Marco Pierre White. Now he paints: see {works}{from_price} and enquire."),
+    "nick-munier": ("Nick Munier Art | Original Paintings for Sale | PlotArt",
+                    "Explore {works}{from_price} by Nick Munier, artist and former MasterChef Ireland judge. View artwork sizes, prices and enquire through PlotArt."),
     # bio: "Dublin-based contemporary artist originally from Cahirciveen, Co. Kerry"; "painting, printmaking, photography and
     # collage"; "Inspired by the Irish landscape, coastal settings"; "vibrant, layered artworks"
     # SEO Phase 2 (founder approval 1 Dec 2026; Search Console: "carolyn walsh art" ~position 5, no clicks): the searched phrase
@@ -977,8 +977,8 @@ ARTIST_META = {
     # bio: "self-taught Irish artist"; "known for bold, colour-driven abstract works and distinctive figurative
     # paintings". The published works named here are computed by the gallery build, and the page remains the source of
     # their availability and enquiry route.
-    "kevin-sharkey": ("Kevin Sharkey | Irish Contemporary Artist | PlotArt",
-                       "Discover original abstract and figurative works by Irish artist Kevin Sharkey. See Black Magic, Twilight and Happy Couple, and enquire through PlotArt."),
+    "kevin-sharkey": ("Kevin Sharkey Art | Original Paintings for Sale | PlotArt",
+                       "Explore original abstract and figurative paintings by Irish artist Kevin Sharkey, including Black Magic, Twilight and Happy Couple. View works and enquire."),
 }
 TITLE_LIMIT, DESCRIPTION_LIMIT = 60, 160
 
