@@ -142,8 +142,8 @@ PROVIDERS = [
                ("tel:+353868170151", "Call 086 817 0151 (mobile)", "services_irishartservices_phone", False),
                ("tel:+3536384951", "Call 063 84951 (landline)", "services_irishartservices_landline", False)]},
     # N.I. Couriers, added 25 Nov 2026 (founder brief): the owner authorised the listing by email the same day
-    # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Text-only: no image
-    # permission yet. Website, telephone, coverage and imagery requested; add them when supplied. Overnight parcel
+    # (held privately, PN-EVID-RIGHTS-IPO-NICOURIERS-20261125) — Atlas Organisation ORG-NICOURIERS (recIy6hMan7ytOVz8). Logo permission recorded; no photograph.
+    # Website not supplied. Coverage and preferred phone/email confirmed by provider on 7 Dec 2026. Overnight parcel
     # services are discontinued — never advertise them. No insurance, art-handling experience, nationwide availability or prices.
     {"key": "ni", "publish": True, "name": "N.I. Couriers",
      "placeholder": "Dedicated same-day delivery",
@@ -151,13 +151,14 @@ PROVIDERS = [
      # with it (image-rights-records.json ORG-NICOURIERS / IPO-NICOURIERS-20261125); no photograph yet
      "logo": {"dir": "nicouriers", "file": "nicouriers-logo.png", "w": 461, "h": 130, "alt": "N.I. Couriers", "plaque": "white"},
      "what": "Dedicated same-day, direct-drive and time-critical delivery services.",
-     "facts": [("Area", "Based in County Antrim, Northern Ireland. Contact N.I. Couriers directly to discuss delivery "
-                        "destinations and geographical coverage."),
+     "facts": [("Area", "Based in County Antrim, Northern Ireland, with daily deliveries to Dublin and daily services from Northern Ireland "
+                        "to Great Britain. Confirm your collection and delivery locations directly."),
                ("Delivery services", "Dedicated same-day, direct-drive transport for time-critical deliveries."),
                ("Artwork deliveries", "Contact N.I. Couriers directly to discuss artwork transport and individual "
                                       "handling requirements."),
-               ("Quotations", "Contact N.I. Couriers directly for a quotation.")],
-     "links": [("mailto:michael@nicouriers.com", "Email michael@nicouriers.com", "services_nicouriers_email", False)]},
+               ("Quotations", "Each delivery is quoted individually.")],
+     "links": [("mailto:info@nicouriers.com", "Email info@nicouriers.com", "services_nicouriers_email", False),
+               ("tel:+447891632809", "Call +44 7891 632809", "services_nicouriers_phone", False)]},
 ]
 
 
@@ -233,15 +234,15 @@ GROUPS = [
          "Irish Art Services lists nationwide collection and delivery throughout the Republic of Ireland. FastLane Couriers "
          "serves Dublin first and arranges other destinations per booking. Maurice Ward Art Handling’s listing does not state "
          "an area, so confirm your route when you ask for a quote."),
-        ("dublin", "Dublin", ("fl", "db", "ias"),
+        ("dublin", "Dublin", ("fl", "db", "ias", "ni"),
          "FastLane Couriers’ primary service area is Dublin. DropBy is launching first in Dublin. Irish Art Services lists "
-         "nationwide collection and delivery throughout the Republic of Ireland."),
+         "nationwide collection and delivery throughout the Republic of Ireland. N.I. Couriers delivers daily to Dublin from Northern Ireland; confirm collection locations."),
         ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias"),
          "Irish Art Services lists regular services between Ireland and Northern Ireland. N.I. Couriers is based in County "
-         "Antrim and has not confirmed cross-border routes, so ask about your destination."),
-        ("shipping", "UK, Europe and international", ("mw", "ias"),
+         "Antrim and delivers daily to Dublin."),
+        ("shipping", "UK, Europe and international", ("mw", "ias", "ni"),
          "Irish Art Services lists scheduled services to Great Britain and mainland Europe, and international shipping by "
-         "arrangement. Maurice Ward Art Handling’s listing does not state its routes, so ask about yours."),
+         "arrangement. N.I. Couriers runs daily services from Northern Ireland to Great Britain. Maurice Ward Art Handling’s listing does not state its routes, so ask about yours."),
     ], True),
     ("hanging", "Art Hanging &amp; Installation",
      "Help hanging a single work or installing a collection, at home or at work.", [
