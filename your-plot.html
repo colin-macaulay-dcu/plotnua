@@ -40246,6 +40246,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return (pnSlMakerHosp = s);
   }
   function pnSlScope(p){
+    /* 19 DEC 2026 — East Coast Carpentry's verified regional terms (Atlas presentationHold, read through
+       pnSlRegionalPrice) state that VAT, delivery and installation are included in Dublin and Wicklow, with the
+       mains connection quoted separately. That full sentence prints on the card; this only names the price type. */
+    if (pnSlRegionalPrice(p)) return { kind: 'installed', tag: 'Installed price', answer: 'Installation included in Dublin and Wicklow', note: '' };
     let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
     const a = (r && r.answer) || '';
     const note = pnSlFirstSentence((r && r.caption) || '', 110);
@@ -40838,7 +40842,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
     else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
     else body.appendChild(pnSlLine('is-open', '?', 'Delivery to Ireland not yet confirmed', ''));
-    if (ev.county) body.appendChild(pnSlLine('is-check', '→', 'Check delivery and installation for your county', ''));
+    if (ev.county && !regional) body.appendChild(pnSlLine('is-check', '→', 'Check delivery and installation for your county', ''));
     if (ev.hospModel || ev.hospMaker) body.appendChild(pnSlLine('is-open', '!', ev.hospModel ? 'Published for hospitality use, not as a domestic garden room' : 'Maker positions its range for hospitality use', ''));
     const actions = document.createElement('div'); actions.className = 'pn-sl-actions';
     const det = document.createElement('button'); det.type = 'button'; det.className = 'pn-sl-detail';
@@ -41028,12 +41032,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES, ...PN_TRADITIONAL_ENTRY_CARD_IMAGES };
     const pool = (rows && (rows.__ordered || rows)) || [];
+    const fitBand = pnSlLast && pnSlLast.band;
     let verified = 0;
     PN_M1020_PLAN.forEach((c, i) => {
       if (c.atlasId) {
         const entry = pool.find(e => e.product && e.product.id === c.atlasId);
         if (!entry) return;               /* never fabricate a verified card */
-        const card = pnSlCard(entry, i, cardImages);
+        /* "Within your budget" only for a governed match (pnSlBudgetFit also reads regional prices). */
+        const fits = !!fitBand && pnSlBudgetFit(entry.product, fitBand) === 2;
+        const card = pnSlCard(Object.assign({}, entry, { pnSlSection: fits ? 'in-band' : 'curated' }), i, cardImages);
         card.classList.add('pn-sl-m1020'); card.setAttribute('data-atlas', 'record');
         const fig = card.querySelector('figure.pn-sl-aicard');
         if (fig && !fig.querySelector('.pn-sl-ai-chip')) { const chip = document.createElement('span'); chip.className = 'pn-sl-kind pn-sl-ai-chip'; chip.textContent = 'AI illustration'; fig.appendChild(chip); }
@@ -41045,9 +41052,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
     pnSlText('pnSlHeadline', main + ' modern garden rooms for a €10,000–€20,000 budget, plus a Plot Twist.');
-    const fitBand = pnSlLast && pnSlLast.band;
     const matched = PN_M1020_PLAN.filter(c => c.atlasId && pool.some(e => e.product && e.product.id === c.atlasId
-      && fitBand && budgetFit(e.product, fitBand) === 2)).length;
+      && fitBand && pnSlBudgetFit(e.product, fitBand) === 2)).length;
     pnSlText('pnSlSub', (matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
       + 'The others show the maker’s published price, so check what it includes before you budget. '
       + 'Prices say what they buy: an installed price, a kit or supply only. The pink Plot Twist is a curved glamping pod.');
@@ -41111,8 +41117,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       if (c.atlasId) {
         const entry = find(c.atlasId);
         if (!entry) return;               /* never fabricate a verified card */
-        grid.appendChild(pnSlCard(Object.assign({}, entry, { pnSlSection: 'in-band' }), i, cardImages)); main++;
-        if (fitBand && budgetFit(entry.product, fitBand) === 2) matched++;
+        const fits = !!fitBand && pnSlBudgetFit(entry.product, fitBand) === 2;
+        grid.appendChild(pnSlCard(Object.assign({}, entry, { pnSlSection: fits ? 'in-band' : 'curated' }), i, cardImages)); main++;
+        if (fits) matched++;
       } else {
         const card = pnM1020Card(c, i);
         card.setAttribute('data-atlas', 'record-pending-update'); card.setAttribute('data-atlas-ref', c.atlasRef);
