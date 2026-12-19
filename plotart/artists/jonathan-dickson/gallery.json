@@ -127,10 +127,30 @@
    "dhash": "1d8c7646c6961d0c",
    "source_sha256": "89ea45d22394ecf0d3a48a16be55191b6e10d67741bf0298dedaf31ee3be28a3",
    "stem": "a-day-like-this-day-4"
+  },
+  {
+   "dhash": "1b1b999a5b59314b",
+   "source_sha256": "155f2a239b00d2621e0414bd9a3ae90b72ffa96b5e8130dc8341573078908f15",
+   "stem": "we-returned-to-a-place-we-1"
+  },
+  {
+   "dhash": "fc1b19c8abb8767d",
+   "source_sha256": "61ffa21b32261f39b7fbdffc5ad9508a0a0408a6a27c792ae0d894f13ffda73d",
+   "stem": "we-returned-to-a-place-we-2"
+  },
+  {
+   "dhash": "1b3b7bf66c6dd8db",
+   "source_sha256": "c79bcf2e31a8a3e8f9a10bf8ba922a058af065a5ecac378155962ed7c6754563",
+   "stem": "we-returned-to-a-place-we-3"
+  },
+  {
+   "dhash": "6878f4f470f07070",
+   "source_sha256": "9063ddf1be73dc86639f026a583fddd274fdc26571c693736375fc825ada6c74",
+   "stem": "we-returned-to-a-place-we-4"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-18T17:13:36.784Z",
+  "approved_at": "2026-12-19T13:06:22.342Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-01T20:10:45.504Z",
   "licence_accepted_at": "2026-12-01T16:43:05.320Z",
@@ -138,7 +158,7 @@
   "permission_ref": "PA-PERM-a1zec0s3fxi",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -785,6 +805,146 @@
    "title": "A day like this day",
    "w_cm": 66,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": "This painting is set in Donadea Forest Park, Kildare, in a place I’ve spent a lot of time in with my young family over the years. Painted at sundown on the winter solstice, the scene marks a turning point of new beginnings and leaving the past behind, something we must all do, sometimes gladly, sometimes regrettably.\n\nThese memories often create strong emotional attachments to the places where they were formed. Returning here floods my head with cherished memories, and the trees act almost as sentinels to this headspace. Visiting the same spot years apart can have a profound, consciousness-altering effect.\n\nThis work is part of an ongoing project using landscape as a metaphor for the human condition in the Northern Romantic tradition. For the past few years, I’ve been returning to three locations I have a strong personal attachment to at winter solstice sundown. These repeated visits and paintings are forming their own narrative, a way of documenting and dealing with the ever-changing landscape of experience and memory.",
+   "h_cm": 107,
+   "id": "w0flu04kukw",
+   "images": [
+    {
+     "alt": "Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "we-returned-to-a-place-we-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "we-returned-to-a-place-we-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "we-returned-to-a-place-we-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4843,
+      4843
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Photo for scale:  Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.13131,
+     "derivatives": [
+      {
+       "file": "we-returned-to-a-place-we-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        530
+       ]
+      },
+      {
+       "file": "we-returned-to-a-place-we-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1768
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      5557,
+      4912
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Detail photo of: Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.49802,
+     "derivatives": [
+      {
+       "file": "we-returned-to-a-place-we-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        401
+       ]
+      },
+      {
+       "file": "we-returned-to-a-place-we-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1335
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4906,
+      3275
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Detail photo of: Figurative forest landscape at sundown during winter solstice.",
+     "aspect": 1.49802,
+     "derivatives": [
+      {
+       "file": "we-returned-to-a-place-we-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        401
+       ]
+      },
+      {
+       "file": "we-returned-to-a-place-we-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1335
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4906,
+      3275
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "we-returned-to-a-place-we",
+   "title": "We returned to a place we could never leave",
+   "w_cm": 107,
+   "year": 2023
   }
  ]
 }
