@@ -227,8 +227,10 @@ export async function handle(req, env, url) {
   if (p === '/merchant-feed.tsv' && m === 'GET') {
     try {
       return new Response(await B.merchantFeed(env), { headers: { 'Content-Type': 'text/tab-separated-values; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-    } catch {
-      return new Response('Shopping feed temporarily unavailable', { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '900' } });
+    } catch (error) {
+      const safe = ['Shopping feed temporarily unavailable (catalogue fetch)', 'Shopping feed temporarily unavailable (catalogue format)', 'Shopping feed temporarily unavailable (eligibility check)'];
+      const message = safe.includes(error?.message) ? error.message : 'Shopping feed temporarily unavailable';
+      return new Response(message, { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '900' } });
     }
   }
   if (p === '/api/basket/items' && m === 'GET') {
