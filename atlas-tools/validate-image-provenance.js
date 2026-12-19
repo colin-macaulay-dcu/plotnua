@@ -929,6 +929,14 @@ const FOUNDER_HELDFIVE_CARDS = [
     "product_id": "recMoOtahhXPEK7xM",
     "organisation": "Steeltech Sheds",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "c24b39f4276e8b0172e7616b49c4c3eacd32a5e877fb879a7620c14678503594",
+    "asset": "assets/img/c24b39f4276e8b01.webp",
+    "original_sha256": "c22a0d4fe51b2120ce4f03243ec86d9d375a7a5116dedc17957793f5a70902f0",
+    "product_id": "rec0lmoob3jo4FfNg",
+    "organisation": "Concept Modular",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({ ...card, decision: FOUNDER_HELDFIVE_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION];
