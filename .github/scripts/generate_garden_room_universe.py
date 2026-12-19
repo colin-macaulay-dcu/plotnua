@@ -1018,10 +1018,10 @@ def price_presentation_holds():
                     fail("price-presentation hold %s: checked must be an ISO date" % r["productId"])
                 if not r.get("region"):
                     fail("price-presentation hold %s: checked applies only to a regional hold" % r["productId"])
-                if ckd > price_as_of():
-                    fail("price-presentation hold %s: checked %s is in the future" % (r["productId"], ckd))
-                extra["checked"] = ckd.isoformat()
-                extra["freshUntil"] = price_fresh_until(ckd.isoformat())
+                # As R-MATCH: a check dated after the run's as-of day does not count yet.
+                if ckd <= price_as_of():
+                    extra["checked"] = ckd.isoformat()
+                    extra["freshUntil"] = price_fresh_until(ckd.isoformat())
             vb = r.get("vatBasis")
             if vb is not None:
                 if vb not in ("included", "excluded"):

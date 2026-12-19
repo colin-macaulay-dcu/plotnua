@@ -7,17 +7,21 @@ Eircode is typed and the actual Find button (#findPlotBtn) is clicked. The
 geocoder is replaced by recorded responses from the PlotNua geocode Worker, so
 no live service is called. Nothing else leaves the machine.
 
-Checked, desktop and mobile:
-  * Dublin (D01 F5P2) and Wicklow (A67 FW96): the 4 x 3 m (EUR 18,950) and
-    5 x 3 m (EUR 22,950) cards show the installed price, count as verified
-    budget matches, and say installation is included in Dublin and Wicklow.
-    In EUR 30k+ the 5 x 5 m (EUR 28,450) is listed below budget.
-  * Cork (T12 T997) and an unset locality: no budget match is claimed, the
-    card says the published installed price applies only in Dublin and
-    Wicklow, and "Installation scope not stated" never appears. The 5 x 5 m is
-    not listed.
+Checked, desktop and mobile (founder rules of 19 Dec 2026):
+  * Dublin (D01 F5P2) and Wicklow (A67 FW96), with the price check recorded
+    (hold.freshUntil 2027-06-17): the 4 x 3 m (EUR 18,950) and 5 x 3 m
+    (EUR 22,950) cards show the installed price, count as verified budget
+    matches, say installation is included in Dublin and Wicklow, and their
+    image loads. In EUR 30k+ the 5 x 5 m (EUR 28,450) is listed below budget.
+  * Cork (T12 T997), a confirmed county elsewhere: East Coast is not on the
+    shortlist at all, and the counts drop accordingly.
+  * Unknown locality (no county in the address): the card stays, with the
+    regional wording, and no verified-match label or count.
+  * Dublin with the regional price undated, or expired (freshUntil
+    2026-12-18): the card stays with the regional wording and is not counted
+    as a verified match (PlotNua's R-MATCH freshness policy).
   * Dublin, then "Try another location", then Cork in the same page: the Cork
-    result shows no stale Dublin price or count.
+    result has no East Coast card and no stale Dublin count.
   * EUR 30k+ (all locations): the Sprout Pod 6 x 3 m is labelled as a guide
     price and no Shed/Office Combo is listed below budget.
 
@@ -40,10 +44,12 @@ EC = {'10k-20k': ('Premium Composite Garden Room 4m × 3m', '€18,950'),
 EC55 = 'Premium Composite Garden Room 5m × 5m'
 READ = '''() => ({
   sub: document.querySelector('#pnSlSub').textContent.trim(),
+  main: document.querySelectorAll('#pnSlGrid .pn-sl-card:not(.is-wildcard)').length,
   cards: [...document.querySelectorAll('#pnSlGrid .pn-sl-card, #pnSlLowerGrid .pn-sl-card')].map(c => ({
     below: !!c.closest('#pnSlLowerGrid'), name: c.querySelector('h3').textContent.trim(),
     price: (c.querySelector('.is-price') || {}).textContent || '',
-    text: c.textContent.replace(/\\s+/g, ' ') })),
+    text: c.textContent.replace(/\\s+/g, ' '),
+    img: (() => { const i = c.querySelector('img'); return i ? { ok: i.complete && i.naturalWidth > 0, src: i.currentSrc || i.src } : null; })() })),
   overflow: document.documentElement.scrollWidth > innerWidth + 1 })'''
 
 failures, passes = [], 0
@@ -61,7 +67,19 @@ def serve():
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, 'http://127.0.0.1:%d/your-plot.html' % httpd.server_address[1]
 
-def page(browser, url, state, mobile):
+UNI = os.path.join(ROOT, 'garden-room-recommendation-universe-v1.json')
+EC_IDS = {'rec45XRwQ4qqGCQbv', 'recMklMPlZN6DAmwc', 'recN0bJ1hnq0gaZ2R', 'rec8hgSQtX38xqHdZ', 'rechrLK9CR0ukDXrY'}
+def universe(fresh):
+    """The published universe, or a copy whose East Coast regional dates are removed or expired."""
+    d = json.load(open(UNI, encoding='utf-8'))
+    for p in d['products']:
+        h = (p.get('priceEvidence') or {}).get('presentationHold')
+        if p['id'] in EC_IDS and h:
+            if fresh == 'undated': h.pop('freshUntil', None); h.pop('checked', None)
+            elif fresh == 'expired': h['freshUntil'] = '2026-12-18'
+    return json.dumps(d)
+
+def page(browser, url, state, mobile, fresh='recorded'):
     ctx = browser.new_context(viewport={'width': 390, 'height': 844} if mobile else {'width': 1366, 'height': 900},
                               is_mobile=mobile, has_touch=mobile)
     pg = ctx.new_page(); pg._errs = []
@@ -75,6 +93,10 @@ def page(browser, url, state, mobile):
             return r.fulfill(status=200, content_type='application/json', headers=h, body=json.dumps(GEO[state['loc']][1]))
         return r.abort()
     pg.route('**/*', route)
+    if fresh != 'recorded':
+        body = universe(fresh)
+        pg.route('**/garden-room-recommendation-universe-v1.json',
+                 lambda r: r.fulfill(status=200, content_type='application/json', body=body))
     pg.goto(url)
     try: pg.get_by_role('button', name='Reject optional').click(timeout=4000)
     except Exception: pass
@@ -91,33 +113,47 @@ def journey(pg, state, loc, band):
     b.wait_for(state='visible', timeout=10000); b.click()
     pg.locator('#pnSlHeadline').wait_for(state='visible', timeout=30000)
     time.sleep(0.8)
+    # Bring each East Coast card into view so its lazy image is requested, then wait for it.
+    for el in pg.locator('.pn-sl-card', has_text='Premium Composite Garden Room').all():
+        el.scroll_into_view_if_needed()
+        try: el.locator('img').first.evaluate("i => i.complete && i.naturalWidth ? 1 : new Promise(r => { i.onload = r; i.onerror = r; setTimeout(r, 8000); })")
+        except Exception: pass
     return pg.evaluate(READ)
 
-def assess(r, loc, band, tag):
-    inside = loc in ('dublin', 'wicklow')
-    p = '%s %s %s: ' % (tag, loc, band)
-    check('Installation scope not stated' not in ' '.join(c['text'] for c in r['cards'] if 'Premium Composite' in c['name']),
+EXPECT_MAIN = {('10k-20k', True): 5, ('10k-20k', False): 4, ('20k-30k', True): 4, ('20k-30k', False): 3}
+def assess(r, loc, band, tag, fresh='recorded'):
+    region = {'dublin': 'inside', 'wicklow': 'inside', 'cork': 'outside', 'unset': 'unknown'}[loc]
+    match = region == 'inside' and fresh == 'recorded'
+    p = '%s %s %s%s: ' % (tag, loc, band, '' if fresh == 'recorded' else ' (' + fresh + ')')
+    ec_cards = [c for c in r['cards'] if 'Premium Composite' in c['name']]
+    check('Installation scope not stated' not in ' '.join(c['text'] for c in ec_cards),
           p + 'no "Installation scope not stated" on East Coast cards')
     check(not r['overflow'], p + 'no horizontal overflow')
+    for c in ec_cards:
+        check(bool(c['img'] and c['img']['ok']), p + c['name'] + ' image loaded ' + str((c['img'] or {}).get('src', ''))[-28:])
+    if region == 'outside':
+        check(not ec_cards, p + 'East Coast hidden (confirmed county outside Dublin and Wicklow)')
     if band in EC:
+        check(r['main'] == EXPECT_MAIN[(band, region != 'outside')], p + 'main cards %d' % r['main'])
         name, amount = EC[band]
         card = next((c for c in r['cards'] if c['name'] == name), None)
+        if region == 'outside': return
         check(card is not None, p + 'East Coast card present')
         if not card: return
-        if inside:
+        if match:
             check(amount in card['price'] and 'Installed price' in card['price'], p + 'installed price ' + amount + ' shown')
             check('Within your' in card['text'], p + 'labelled within budget')
             check('Installation included in Dublin and Wicklow' in card['text'], p + 'scope: installation included in Dublin and Wicklow')
             check(r['sub'].startswith('2 have current, verified'), p + 'verified count is 2 (' + r['sub'][:40] + ')')
         else:
             check(amount not in card['price'] and 'Dublin and Wicklow price only' in card['price'], p + 'no budget price claimed')
-            check('Within your' not in card['text'], p + 'not labelled within budget')
-            check('The published installed price applies only in Dublin and Wicklow' in card['text'], p + 'out-of-area scope wording')
+            check('Within your' not in card['text'], p + 'no verified-match label')
+            check('The published installed price applies only in Dublin and Wicklow' in card['text'], p + 'regional wording kept')
             check(r['sub'].startswith('One has a current, verified'), p + 'verified count is 1 (' + r['sub'][:40] + ')')
     else:
         below = [c for c in r['cards'] if c['below']]
         ec = next((c for c in below if c['name'] == EC55), None)
-        check((ec is not None) == inside, p + ('5 x 5 m listed below budget' if inside else '5 x 5 m not listed'))
+        check((ec is not None) == match, p + ('5 x 5 m listed below budget' if match else '5 x 5 m not listed'))
         if ec: check('€28,450' in ec['price'] and 'Below your' in ec['text'], p + '5 x 5 m at €28,450, below budget')
         sp = next((c for c in below if 'Garden Room 6.0 × 3.0 m' in c['name']), None)
         check(sp is not None and 'Guide price incl. VAT' in sp['price'] and 'not a verified price' in sp['text'], p + 'Sprout 6 x 3 m labelled as a guide price')
@@ -135,6 +171,13 @@ def main():
                     pg = page(browser, url, state, mobile)
                     assess(journey(pg, state, loc, band), loc, band, tag)
                     check(not pg._errs, '%s %s %s: no page errors %s' % (tag, loc, band, pg._errs[:1]))
+                    pg.context.close()
+            for fresh in ('undated', 'expired'):
+                for band in BUDGET:
+                    state = {'loc': 'dublin'}
+                    pg = page(browser, url, state, mobile, fresh)
+                    assess(journey(pg, state, 'dublin', band), 'dublin', band, tag, fresh)
+                    check(not pg._errs, '%s dublin %s (%s): no page errors %s' % (tag, band, fresh, pg._errs[:1]))
                     pg.context.close()
             for band in ('10k-20k', '20k-30k', '30k-plus'):
                 state = {'loc': 'dublin'}

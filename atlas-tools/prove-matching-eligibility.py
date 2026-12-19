@@ -31,6 +31,7 @@ BASE = "959d24a"     # production before Stage 3D-D2
 UNI, IDX = "garden-room-recommendation-universe-v1.json", "search-index-v1.json"
 LITG, GUIDE = "discovery-living-in-the-garden.html", "garden-room-prices-ireland.html"
 HOLDS = "atlas-tools/price-presentation-holds.json"
+EC_CHECK_2026_12_19 = ("rec45XRwQ4qqGCQbv", "recMklMPlZN6DAmwc", "recN0bJ1hnq0gaZ2R", "rec8hgSQtX38xqHdZ", "rechrLK9CR0ukDXrY")
 PROTECTED = {"recDa5vihxcYG9xoH": "NOOK 1", "rectQX4XpBbD6H3LU": "NOOK 2", "rec45XRwQ4qqGCQbv": "ECC 1",
              "recCF6Fdi2i1Qo04Z": "ECC 2", "recDIcUb7S6pP8JCx": "Rayco", "recej5DFaBD76ODlv": "PREMIUM S"}
 RAYCO_NOTE = ("Rayco Modular Homes describes its garden rooms as installed, with foundations and site works "
@@ -301,6 +302,15 @@ def check_tree(S, tmp):
         fail("E7 the guide's freshness statement changed")
     # E8 holds and VAT
     cur_h = json.loads(S["holds"]); cur_h.pop("decision_2026_11_11", None); cur_h.pop("decision_2026_11_13", None)
+    # 19 Dec 2026 (founder, PR #274): the East Coast price check is recorded on exactly the five Modern regional
+    # holds, and nothing else moves. The recorded date is checked here, then set aside for the baseline comparison.
+    cur_h.pop("decision_2026_12_19", None)
+    dated = sorted(h["productId"] for h in cur_h["holds"] if "checked" in h or "checkedEvidence" in h)
+    if dated and (dated != sorted(EC_CHECK_2026_12_19) or any(h.get("checked") != "2026-12-19"
+                  for h in cur_h["holds"] if h["productId"] in EC_CHECK_2026_12_19)):
+        fail("E8 a regional price check is recorded beyond the five approved 19 Dec 2026 East Coast holds", dated)
+    for h in cur_h["holds"]:
+        h.pop("checked", None); h.pop("checkedEvidence", None)
     added = [h for h in cur_h["holds"] if h["productId"] in HOLDS_2026_11_11]
     added13 = [h for h in cur_h["holds"] if h["productId"] in HOLDS_2026_11_13]
     cur_h["holds"] = [h for h in cur_h["holds"] if h["productId"] not in HOLDS_2026_11_11
@@ -324,6 +334,10 @@ def check_tree(S, tmp):
         a, b = copy.deepcopy(U.get(pid) or {}), copy.deepcopy(bU.get(pid) or {})
         for k in ("priceState", "priceFreshUntil"):
             a.pop(k, None)
+        if pid in EC_CHECK_2026_12_19:
+            ah = (a.get("priceEvidence") or {}).get("presentationHold") or {}
+            if (ah.pop("checked", None), ah.pop("freshUntil", None)) != ("2026-12-19", "2027-06-17"):
+                fail("E8 %s (%s) does not carry the 19 Dec 2026 check and its R-MATCH day" % (pid, name))
         if a != b:
             fail("E8 %s (%s) record changed beyond its price state" % (pid, name))
         if U[pid].get("priceState") != "held" or U[pid].get("priceSafeForMatching") or \

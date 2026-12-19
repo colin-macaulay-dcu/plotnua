@@ -40344,23 +40344,33 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return hold;
   }
 
+  /* Where the confirmed location sits against East Coast's Dublin and Wicklow terms:
+     'inside', 'outside' (a confirmed county elsewhere) or 'unknown' (no county could be read). */
+  function pnSlRegionStatus(){
+    const county = pnHomeownerCounty();
+    if (county) return ['Dublin', 'Wicklow'].includes(county) ? 'inside' : 'outside';
+    const parts = (geocodedResult?.formattedAddress || '').split(',').map(part => part.trim());
+    return parts.some(part => /^(?:Dublin(?: \d{1,2}[wW]?)?|Wicklow)$/i.test(part)) ? 'inside' : 'unknown';
+  }
+  /* 19 Dec 2026 (founder): East Coast is left out of the curated shortlist when the confirmed location is outside Dublin and Wicklow. */
+  function pnSlRegionHidden(product){
+    return !!pnSlRegionalHold(product) && pnSlRegionStatus() === 'outside';
+  }
+  /* PlotNua's freshness policy (R-MATCH): a regional price counts only until hold.freshUntil, which the
+     generator stamps as the recorded price check + 180 days. An undated or expired regional price never counts. */
+  function pnSlRegionalFresh(hold){
+    return typeof hold?.freshUntil === 'string' && !!hold.freshUntil && pnPriceToday() <= hold.freshUntil;
+  }
+
   function pnSlRegionalPrice(product){
     const evidence = product.priceEvidence;
     const hold = pnSlRegionalHold(product);
     if (!hold) return null;
-    const address = geocodedResult?.formattedAddress || '';
-    const county = pnHomeownerCounty();
-    const parts = address.split(',').map(part => part.trim());
-    const covered = county ? ['Dublin', 'Wicklow'].includes(county)
-      : parts.some(part => /^(?:Dublin(?: \d{1,2}[wW]?)?|Wicklow)$/i.test(part));
     // The pool deliberately strips held prices. Only this regional reader
-    // can use the verified base amount after checking the address and terms.
+    // can use the verified base amount after checking the address, terms and freshness.
     const amount = pnUsablePrice(evidence.base);
-    /* Freshness: a recorded priceFreshUntil is honoured directly. (pnPriceIsCurrent() refuses every held price,
-       so using it here would switch this match off the day Atlas adds a date.) With no date recorded the
-       verified price is used as it stands; East Coast's rates were rechecked on its own page on 19 Dec 2026. */
-    const fresh = !product.priceFreshUntil || pnPriceToday() <= product.priceFreshUntil;
-    return covered && amount && fresh ? { amount, qualification: hold.qualification } : null;
+    return pnSlRegionStatus() === 'inside' && amount && pnSlRegionalFresh(hold)
+      ? { amount, qualification: hold.qualification } : null;
   }
 
   function pnSlBudgetFit(product, band){
@@ -40438,7 +40448,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     keyed.sort((a, b) => { for (let j = 0; j < 3; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; });
     const style = decisionProfile?.appearancePreference;
     const list = keyed.map(x => x.e).filter(entry =>
-      !style || style === 'either' || pnSlExteriorStyle(entry) === style);
+      (!style || style === 'either' || pnSlExteriorStyle(entry) === style) && !pnSlRegionHidden(entry.product));
     const reachable = e => e.pnSl.st !== 'no-published-irish-route';
     const base = { pool: ordered.length, outOfStock: outOfStock, band: band,
       makers: new Set(ordered.map(e => e.product.organisation)).size,
@@ -41087,6 +41097,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       if (c.atlasId) {
         const entry = pool.find(e => e.product && e.product.id === c.atlasId);
         if (!entry) return;               /* never fabricate a verified card */
+        if (pnSlRegionHidden(entry.product)) return;
         /* "Within your budget" only for a governed match (pnSlBudgetFit also reads regional prices). */
         const fits = !!fitBand && pnSlBudgetFit(entry.product, fitBand) === 2;
         const card = pnSlCard(Object.assign({}, entry, { pnSlSection: fits ? 'in-band' : 'curated' }), i, cardImages);
@@ -41103,7 +41114,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlText('pnSlHeadline', main + ' modern garden rooms for a €10,000–€20,000 budget, plus a Plot Twist.');
     const matched = PN_M1020_PLAN.filter(c => c.atlasId && pool.some(e => e.product && e.product.id === c.atlasId
       && fitBand && pnSlBudgetFit(e.product, fitBand) === 2)).length;
-    pnSlText('pnSlSub', (matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
+    pnSlText('pnSlSub', (matched === 0 ? 'None has a current, verified Atlas price' : matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
       + 'The others show the maker’s published price, so check what it includes before you budget. '
       + 'Prices say what they buy: an installed price, a kit or supply only. The pink Plot Twist is a curved glamping pod.');
     const leadH = pnSl('pnSlLeadH'); leadH.hidden = false; leadH.textContent = 'Modern options and Plot Twist';
@@ -41166,6 +41177,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       if (c.atlasId) {
         const entry = find(c.atlasId);
         if (!entry) return;               /* never fabricate a verified card */
+        if (pnSlRegionHidden(entry.product)) return;
         const fits = !!fitBand && pnSlBudgetFit(entry.product, fitBand) === 2;
         grid.appendChild(pnSlCard(Object.assign({}, entry, { pnSlSection: fits ? 'in-band' : 'curated' }), i, cardImages)); main++;
         if (fits) matched++;
@@ -41184,7 +41196,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
     pnSlText('pnSlHeadline', main + ' modern garden rooms for a €20,000–€30,000 budget' + (wildOk ? ', plus a Wildcard.' : '.'));
-    pnSlText('pnSlSub', (matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
+    pnSlText('pnSlSub', (matched === 0 ? 'None has a current, verified Atlas price' : matched === 1 ? 'One has a current, verified Atlas price' : matched + ' have current, verified Atlas prices') + ' inside your budget. '
       + 'Sprout Pod shows a guide price and Loghouse a published price, so check what each includes before you budget. '
       + 'Prices say what they buy: an installed price, a kit or supply only.'
       + (wildOk ? ' The pink Wildcard is a glamping alternative. Its supply price excludes VAT and installation.' : ''));
