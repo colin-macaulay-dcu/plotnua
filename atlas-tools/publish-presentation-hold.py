@@ -18,7 +18,11 @@ Refuses unless, for every target product:
   * no other product record changes, and in the header only governedDigest.
 
   python3 atlas-tools/publish-presentation-hold.py --product recX [--product ...] \
-      [--dry-run | --apply] [--report FILE]
+      [--refresh-existing] [--dry-run | --apply] [--report FILE]
+
+  --refresh-existing (19 Dec 2026): a product that already carries a hold has its
+  presentationHold re-derived from the register (for example a recorded price check).
+  The same refusals apply: only the allowed fields may move.
 """
 from __future__ import annotations
 
@@ -39,6 +43,7 @@ def main(argv=None):
     ap.add_argument("--product", action="append", required=True)
     ap.add_argument("--root")
     ap.add_argument("--report")
+    ap.add_argument("--refresh-existing", action="store_true")
     m = ap.add_mutually_exclusive_group(required=True)
     m.add_argument("--dry-run", action="store_true")
     m.add_argument("--apply", action="store_true")
@@ -70,15 +75,18 @@ def run(a):
         if pid not in holds:
             tu.refuse("%s is not in the price-presentation hold register" % pid)
         if (p.get("priceEvidence") or {}).get("presentationHold"):
-            tu.refuse("%s already carries a presentation hold" % pid)
+            if not a.refresh_existing:
+                tu.refuse("%s already carries a presentation hold" % pid)
         old = copy.deepcopy(p)
+        if a.refresh_existing and isinstance(p.get("priceEvidence"), dict):
+            p["priceEvidence"].pop("presentationHold", None)
         g.apply_price_presentation_hold(p, pid)
         g.finalise_price_state(p)
         changed = {k for k in set(old) | set(p) if old.get(k) != p.get(k)}
         if not changed or changed - ALLOWED:
             tu.refuse("%s: the hold would change %s" % (pid, sorted(changed - ALLOWED) or "nothing"))
         pe0 = dict(old.get("priceEvidence") or {}); pe1 = dict(p.get("priceEvidence") or {})
-        pe1.pop("presentationHold", None)
+        pe0.pop("presentationHold", None); pe1.pop("presentationHold", None)
         if pe0 != pe1:
             tu.refuse("%s: priceEvidence would change beyond presentationHold" % pid)
         org_names.add(p["organisation"])
