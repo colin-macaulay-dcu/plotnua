@@ -71368,6 +71368,8 @@
      "label": "Dublin and Wicklow price only",
      "reason": "This price applies in Dublin and Wicklow only, so PlotNua does not compare it with your budget until it can check your area.",
      "region": "Dublin and Wicklow",
+     "checked": "2026-12-19",
+     "freshUntil": "2027-06-17",
      "vatBasis": "included"
     }
    },
@@ -71571,6 +71573,8 @@
      "label": "Dublin and Wicklow price only",
      "reason": "This price applies in Dublin and Wicklow only, so PlotNua does not compare it with your budget until it can check your area.",
      "region": "Dublin and Wicklow",
+     "checked": "2026-12-19",
+     "freshUntil": "2027-06-17",
      "vatBasis": "included"
     }
    },
@@ -71774,6 +71778,8 @@
      "label": "Dublin and Wicklow price only",
      "reason": "This price applies in Dublin and Wicklow only, so PlotNua does not compare it with your budget until it can check your area.",
      "region": "Dublin and Wicklow",
+     "checked": "2026-12-19",
+     "freshUntil": "2027-06-17",
      "vatBasis": "included"
     }
    },
@@ -71977,6 +71983,8 @@
      "label": "Dublin and Wicklow price only",
      "reason": "This price applies in Dublin and Wicklow only, so PlotNua does not compare it with your budget until it can check your area.",
      "region": "Dublin and Wicklow",
+     "checked": "2026-12-19",
+     "freshUntil": "2027-06-17",
      "vatBasis": "included"
     }
    },
@@ -72180,6 +72188,8 @@
      "label": "Dublin and Wicklow price only",
      "reason": "This price applies in Dublin and Wicklow only, so PlotNua does not compare it with your budget until it can check your area.",
      "region": "Dublin and Wicklow",
+     "checked": "2026-12-19",
+     "freshUntil": "2027-06-17",
      "vatBasis": "included"
     }
    },
