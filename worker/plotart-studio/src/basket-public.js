@@ -224,6 +224,13 @@ export async function handle(req, env, url) {
     if (!(await B.installed(env))) return page(env, 'Not available', '<h1>Not available</h1><p>Online purchase is not available.</p>', { status: 404 });
     return basketPage(env);
   }
+  if (p === '/merchant-feed.tsv' && m === 'GET') {
+    try {
+      return new Response(await B.merchantFeed(env), { headers: { 'Content-Type': 'text/tab-separated-values; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+    } catch {
+      return new Response('Shopping feed temporarily unavailable', { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '900' } });
+    }
+  }
   if (p === '/api/basket/items' && m === 'GET') {
     const ids = String(url.searchParams.get('ids') || '').split(',').filter(Boolean);
     const out = await B.preview(env, ids);
