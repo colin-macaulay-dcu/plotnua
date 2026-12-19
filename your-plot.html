@@ -40250,6 +40250,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        pnSlRegionalPrice) state that VAT, delivery and installation are included in Dublin and Wicklow, with the
        mains connection quoted separately. That full sentence prints on the card; this only names the price type. */
     if (pnSlRegionalPrice(p)) return { kind: 'installed', tag: 'Installed price', answer: 'Installation included in Dublin and Wicklow', note: '' };
+    /* Outside the area, or with no confirmed address: the published installed price is not a match. */
+    if (pnSlRegionalHold(p)) return { kind: 'regional', tag: '', answer: 'The published installed price applies only in Dublin and Wicklow', note: '' };
     let r = null; try { r = pnAssessRead(p, 'installationModel', 'Installation'); } catch (e) {}
     const a = (r && r.answer) || '';
     const note = pnSlFirstSentence((r && r.caption) || '', 110);
@@ -40331,13 +40333,21 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     reclM4VYSSq9lsMtp: 'traditional', rec7SV0aGZjcDYmF7: 'traditional',
   };
 
-  function pnSlRegionalPrice(product){
+  /* The verified East Coast regional terms (Atlas presentationHold), before any address check. */
+  function pnSlRegionalHold(product){
     const evidence = product.priceEvidence;
     const hold = evidence?.presentationHold;
     if (product.organisation !== 'East Coast Carpentry' || !PN_SL_EAST_COAST_STYLES[product.id]
       || hold?.region !== 'Dublin and Wicklow' || hold.vatBasis !== 'included'
       || evidence.status !== 'Verified' || evidence.evidenceScope !== 'Product-Specific'
       || !pnPriceComparableToBudget(product)) return null;
+    return hold;
+  }
+
+  function pnSlRegionalPrice(product){
+    const evidence = product.priceEvidence;
+    const hold = pnSlRegionalHold(product);
+    if (!hold) return null;
     const address = geocodedResult?.formattedAddress || '';
     const county = pnHomeownerCounty();
     const parts = address.split(',').map(part => part.trim());
@@ -40346,8 +40356,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // The pool deliberately strips held prices. Only this regional reader
     // can use the verified base amount after checking the address and terms.
     const amount = pnUsablePrice(evidence.base);
-    return covered && amount && (!product.priceFreshUntil || pnPriceIsCurrent(product))
-      ? { amount, qualification: hold.qualification } : null;
+    /* Freshness: a recorded priceFreshUntil is honoured directly. (pnPriceIsCurrent() refuses every held price,
+       so using it here would switch this match off the day Atlas adds a date.) With no date recorded the
+       verified price is used as it stands; East Coast's rates were rechecked on its own page on 19 Dec 2026. */
+    const fresh = !product.priceFreshUntil || pnPriceToday() <= product.priceFreshUntil;
+    return covered && amount && fresh ? { amount, qualification: hold.qualification } : null;
   }
 
   function pnSlBudgetFit(product, band){
@@ -40398,6 +40411,20 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return null;
   }
 
+  /* Steel storage-led or pitched multiroom models that read as sheds next to a garden room. */
+  const PN_SL_SHED_IDS = new Set(['recMoOtahhXPEK7xM', 'recUpbnPlPJO7N2wa']);
+  const pnSlShedLike = p => PN_SL_SHED_IDS.has(p.id) || /shed\/office combo/i.test(p.name || '');
+  /* Guide price read from Sprout Pod's planner on 19 Dec 2026, default configuration:
+     shell €24,624.00 + 2 m French door €1,804.65 = €26,428.65 incl. VAT 13.5%. */
+  const PN_M30_SPROUT_GUIDE = { key: 'sprout-pod-6x3-anthracite', atlasRef: 'rec65Ty3MUeC4ymAn', maker: 'Sprout Pod',
+    name: 'Garden Room 6.0 × 3.0 m, standard anthracite panel', href: 'https://quote.sproutpod.ie/',
+    price: '€26,429', tag: 'Guide price incl. VAT',
+    priceNote: 'Guide price from Sprout Pod’s online planner for the standard anthracite panel with a 2 m French door (read 19 Dec 2026). Includes VAT, delivery and installation; no concrete foundations needed.',
+    status: 'Guide price below your budget, not a fixed quote: not a verified price',
+    delivery: 'Free turnkey delivery and installation nationwide (sproutpod.ie)',
+    copy: 'A steel-framed room with anthracite metal panels on the roof, walls and front, and a white metal panel interior.',
+    excl: ['Guide price only: confirm a fixed quote after the site survey', 'A plasterboard interior or a dividing wall adds to the price in the planner', 'Door and window layout varies with the configuration you choose'],
+    placeholder: true };
   function pnSlSelect(rows){
     const all = (rows && rows.__ordered) || [];
     const ordered = all.filter(e => !pnSlOutOfStock(e.product));
@@ -40449,7 +40476,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     /* The secondary section is smaller when matches exist (it is an aside),
        and fuller when nothing fits (it is then the useful answer). Makers
        already shown above are not repeated. */
-    const lower = pnSlOnePerMaker(lowerAll, picked.length ? 3 : PN_SL_MAX, seen);
+    /* 19 DEC 2026 (founder batch) — Modern €30k+: shed-like models go behind the
+       garden rooms in the below-budget list, and one slot is kept for a labelled
+       guide price (Sprout Pod 6 × 3 m), which is never counted as verified. */
+    const m30 = style === 'modern' && band.key === '30k-plus';
+    if (m30) lowerAll.sort((a, b) => (pnSlShedLike(a.product) ? 1 : 0) - (pnSlShedLike(b.product) ? 1 : 0));
+    const lower = pnSlOnePerMaker(lowerAll.filter(e => !m30 || e.product.organisation !== 'Sprout Pod'),
+      m30 ? 2 : picked.length ? 3 : PN_SL_MAX, seen);
     if (style === 'modern' && band.key === '20k-30k' && lower.length < 3) {
       // Prefer additional makers first. Fill any spare comparison slots with
       // distinct, verified lower-priced models, including makers listed above.
@@ -40457,7 +40490,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       lower.push(...lowerAll.filter(entry => !shown.has(entry.product.id)).slice(0, 3 - lower.length));
     }
     lower.forEach(e => { e.pnSlSection = 'lower'; });
-    return Object.assign(base, { picked: picked, lower: lower, inBandTotal: inBand.length, lowerTotal: lowerAll.length,
+    return Object.assign(base, { picked: picked, lower: lower, lowerGuide: m30 ? [PN_M30_SPROUT_GUIDE] : [], inBandTotal: inBand.length, lowerTotal: lowerAll.length,
       inBandMakers: new Set(inBand.map(e => e.product.organisation)).size,
       unpricedTotal: list.filter(e => budgetFit(e.product, band) === 1).length });
   }
@@ -40726,6 +40759,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   /* IMAGE PENDING VERIFICATION (18 Dec 2026). These cards' illustrations were withdrawn because their exact
      configuration is unresolved (proportions, elevation or exterior not confirmed against the maker's build).
      Until a verified image exists the card shows a neutral panel and links to the maker's own photographs. */
+  /* Plain notes on the building's form where it differs from what the chosen style suggests (19 Dec 2026). */
+  const PN_SL_FORM_NOTES = {
+    recagT4dAtSxxdqv4: 'Pitched roof: a tile-effect gable roof over ribbed steel walls, not a flat modern roof line.',
+  };
   const PN_IMAGE_PENDING = {
     rec0lmoob3jo4FfNg: 'https://www.conceptmodular.ie/showcase/signature-office',
   };
@@ -40839,6 +40876,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const why = p.id === 'recyc7vNON16NzYFD' ? '' : pnSlWhy(entry, ev, pv);
     if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
+    if (PN_SL_FORM_NOTES[p.id]) body.appendChild(pnSlLine('is-form', '', PN_SL_FORM_NOTES[p.id], ''));
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
     else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
     else body.appendChild(pnSlLine('is-open', '?', 'Delivery to Ireland not yet confirmed', ''));
@@ -40947,7 +40985,18 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
      basis. Slots 4-5 are published supplier prices that are not Atlas records
      and are never described as budget matches. */
   const PN_M1020_PLAN = [
-    { atlasId: 'recXi7u4Hv7tTcB80' },   // Adman Multiroom 3 m x 4.2 m, €11,250 incl. VAT, installed (Atlas price record rec6P2loZeEV7cPAj)
+    /* 19 DEC 2026 (founder batch): Sprout Pod 3 × 3 m replaces the Adman Multiroom 3 m x 4.2 m (pitched,
+       shed-like roof line). Guide price read from Sprout Pod's planner on 19 Dec 2026 with the default
+       configuration: shell €15,540.03 + 2 m French door €1,804.65 = €17,344.68 incl. VAT 13.5%. */
+    { key: 'sprout-pod-3x3-anthracite', atlasRef: 'recOBCPZVp10Sih6d', maker: 'Sprout Pod', name: 'Garden Room 3.0 × 3.0 m, standard anthracite panel',
+      href: 'https://quote.sproutpod.ie/',
+      price: '€17,345', tag: 'Guide price incl. VAT',
+      priceNote: 'Guide price from Sprout Pod’s online planner for the standard anthracite panel with a 2 m French door (read 19 Dec 2026). Includes VAT, delivery and installation; no concrete foundations needed.',
+      status: 'Guide price, not a fixed quote: not yet a verified budget match',
+      delivery: 'Free turnkey delivery and installation nationwide (sproutpod.ie)',
+      copy: 'A steel-framed room with anthracite metal panels on the roof, walls and front, and a white metal panel interior.',
+      excl: ['Guide price only: confirm a fixed quote after the site survey', 'A plasterboard interior or a dividing wall adds to the price in the planner', 'Door and window layout varies with the configuration you choose'],
+      placeholder: true },
     { atlasId: 'recyZV6ZptbMTyXvC' },   // Steeltech Home Office 3 m x 3 m grey, €11,490 incl. VAT (recQoUhNKE71GoREz)
     { atlasId: 'recMklMPlZN6DAmwc' },   // East Coast Carpentry Premium Composite 4 m x 3 m, €18,950 incl. VAT, installed (recIszql4JDtqnQmH)
     { key: 'shed-factory-ultimate-omg-16x10', maker: 'Shed Factory Ireland', name: '16 × 10 ft Ultimate OMG, anthracite',
@@ -41092,7 +41141,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       status: 'Guide price, not a fixed quote: not yet a verified budget match',
       delivery: 'Free turnkey delivery and installation nationwide (sproutpod.ie)',
       copy: 'A steel-framed room with anthracite metal panels on the roof, walls and front.',
-      excl: ['Guide price only: confirm a fixed quote after the site survey', 'The planner’s default layout includes a dividing wall: ask for one open room if you want it', 'Door and window layout varies with the configuration you choose'],
+      excl: ['Guide price only: confirm a fixed quote after the site survey', 'A plasterboard interior or a dividing wall adds to the price in the planner', 'Door and window layout varies with the configuration you choose'],
       img: { "src": "assets/img/cf347e9ea80ed8ed.webp", alt: 'AI illustration of a 5 by 3 metre anthracite metal-panel garden room with glazed double doors and a wide window (arrangement illustrative)', caption: 'AI illustration. Design details may vary. Supplier-approved imagery pending.' } },
     { key: 'loghouse-eco-5x3-rendered', atlasRef: 'recZRWvTGx4FcQRz1', maker: 'Loghouse', name: 'ECO Garden Room 5.0 × 3.0 m, External Rendering finish',
       href: 'https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/',
@@ -41206,6 +41255,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, cardImages)));
+    const guides = sel.lowerGuide || [];
+    guides.forEach((c, i) => lowerGrid.appendChild(pnM1020Card(c, grid.children.length + lower.length + i)));
+    const lowerShown = lower.length + guides.length;
     pnSlMarkLocal(sel, rows);
     const confirmed = matches.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
@@ -41222,13 +41274,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       headline = (n === 1 ? 'One ' + styledRoom : n + ' ' + styledRoom + 's') + ' within your ' + band.label + ' budget.';
       sub = 'Each has a current, verified price inside your budget. ' + buysLine + ' ' + deliveryLine;
       status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
-        + (lower.length ? ', and ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option' : 'options') + ' listed separately.' : '.');
+        + (lowerShown ? ', and ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
       headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget.';
       sub = 'No ' + styledRoom + ' with a verified price in this band meets the shortlist criteria.'
-        + (lower.length ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
+        + (lowerShown ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
-        + (lower.length ? '. ' + lower.length + ' lower-cost ' + (lower.length === 1 ? 'option is' : 'options are') + ' listed.' : '.');
+        + (lowerShown ? '. ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option is' : 'options are') + ' listed.' : '.');
     }
     if (wildcard) {
       headline = n ? headline.slice(0, -1) + ', plus a Wildcard.' : headline + ' One Wildcard is available.';
@@ -41242,10 +41294,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
     grid.hidden = !n && !wildcard;
     const lowerSec = pnSl('pnSlLower');
-    lowerSec.hidden = !lower.length;
+    lowerSec.hidden = !lowerShown;
     pnSlText('pnSlLowerH', style === 'modern' || style === 'traditional'
       ? style[0].toUpperCase() + style.slice(1) + ' options below budget' : 'Lower-cost options');
-    pnSlText('pnSlLowerSub', band ? 'Verified prices below your ' + band.label + ' range.' : '');
+    pnSlText('pnSlLowerSub', band ? 'Verified prices below your ' + band.label + ' range'
+      + (guides.length ? ', plus ' + (guides.length === 1 ? 'one guide price, marked as such.' : guides.length + ' guide prices, marked as such.') : '.') : '');
     pnSlText('pnSlMethod',
       'Atlas considered ' + sel.pool + ' garden rooms from ' + sel.makers + ' makers. '
       + 'Chosen styles filter by recorded exterior evidence. Images do not affect ranking.'
