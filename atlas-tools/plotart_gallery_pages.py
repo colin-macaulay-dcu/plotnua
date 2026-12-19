@@ -496,6 +496,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "anna-matykiewicz": "portrait-600.webp",
     "carmel-marrinan": "over-the-river-1-600.webp",
     "jane-belton": "fable-1-600.webp",
+    "jane-prendergast": "portrait-600.webp",
     "karen-ebbs": "portrait-600.webp",
     "lena-fawaz": "portrait-600.webp",
     "louise-shearer": "portrait-600.webp",
