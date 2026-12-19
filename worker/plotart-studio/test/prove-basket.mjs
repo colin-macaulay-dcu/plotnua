@@ -441,6 +441,9 @@ check('G8 a basket key of the other mode (live with test) is refused before any 
 r = await pub('GET', `/b/${'q'.repeat(48)}`);
 check('G6 an unknown basket link reveals nothing', r.s === 404 && !/PA-B-/.test(r.t));
 
+const merchantTest = await pub('GET', '/merchant-feed.tsv');
+check('Merchant feed refuses publication from the synthetic checkout environment', merchantTest.s === 503 && /temporarily unavailable/.test(merchantTest.t), merchantTest.t);
+
 console.log('— in a real browser: the artist’s and founder’s basket controls, and the buyer’s seller and returns information');
 {
   const { createRequire } = await import('node:module');
