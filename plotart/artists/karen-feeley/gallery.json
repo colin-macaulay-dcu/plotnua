@@ -1,0 +1,337 @@
+{
+ "artist": {
+  "bio": "Karen Feeley is a visual artist living in Dublin, Ireland.\nKaren has an honours degree in Graphic Design and Illustration and worked as a graphic designer for many years.\nHer work celebrates the beauty of the natural world. She has always been enchanted by nature and loves the challenge of capturing it’s beauty. Her fascination lies with colour, texture and pattern in nature. She has been exploring these elements in wildlife and landscapes for the last few years.\nKaren has a particular interest in owls. She also have a passion for the Irish Landscape, exploring the amazing colours, texture and light.\nHer more recent works explore the movement between abstraction and representation, combining the two to bring a more fluid, emotive interpretation of her subjects.\nKaren has exhibited her work around the Island of Ireland and has collectors worldwide.\nShe is a huge animal lover and paints pet portraits on commission.",
+  "county": "Dublin",
+  "display_name": "Karen Feeley",
+  "founding": false,
+  "instagram": "karenfeeleyart",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": null,
+  "practice": "Painter",
+  "slug": "karen-feeley",
+  "statement": null,
+  "website": "https://www.karenfeeleyart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "21258989acd0c0c1",
+   "source_sha256": "f2a749b6c538c122bc1399b4f0d3a34c13b6d7864a464a637b3ffc1bf3ce2ec0",
+   "stem": "mystique-1"
+  },
+  {
+   "dhash": "8e2a2e26273f6342",
+   "source_sha256": "74b21a9088e37b68d4963b9c59b1949efaa6c56bbcd02263ae2bf14f71793eeb",
+   "stem": "flamboyance-1"
+  },
+  {
+   "dhash": "590b37131b0b1326",
+   "source_sha256": "deefe5fe67807b1031b8b8bcc9ae8dc0c8306198fb128d6cfc03ba9b8c5d7a95",
+   "stem": "observer-1"
+  },
+  {
+   "dhash": "a797dcdc0cecf0f0",
+   "source_sha256": "5af6a35d3e51a7544abcc10060f85bcfc0895d5cda0c3ec4bf3748e20631939a",
+   "stem": "sheep-1"
+  },
+  {
+   "dhash": "93a638321659377e",
+   "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
+   "stem": "belief-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-19T16:28:48.637Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-19T16:28:48.637Z",
+  "licence_accepted_at": "2026-12-17T13:18:00.792Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-anugf55tyx9",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 43,
+   "id": "w3tngaidalf",
+   "images": [
+    {
+     "alt": "Painting of an owl",
+     "aspect": 1.00669,
+     "derivatives": [
+      {
+       "file": "mystique-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        596
+       ]
+      },
+      {
+       "file": "mystique-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1192
+       ]
+      },
+      {
+       "file": "mystique-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1987
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2861,
+      2842
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas, Framed",
+   "price_eur": 450,
+   "price_on_request": false,
+   "slug": "mystique",
+   "title": "Mystique",
+   "w_cm": 43,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": null,
+   "h_cm": 43,
+   "id": "wqp1os2b5av",
+   "images": [
+    {
+     "alt": "Painting of a group of flamingos by a lake.",
+     "aspect": 1.23176,
+     "derivatives": [
+      {
+       "file": "flamboyance-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        487
+       ]
+      },
+      {
+       "file": "flamboyance-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        974
+       ]
+      },
+      {
+       "file": "flamboyance-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1624
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3460,
+      2809
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas, Framed",
+   "price_eur": 470,
+   "price_on_request": false,
+   "slug": "flamboyance",
+   "title": "Flamboyance",
+   "w_cm": 53,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 15,
+   "id": "wvp0d5y5h9a",
+   "images": [
+    {
+     "alt": "Portrait of an owl",
+     "aspect": 1.00041,
+     "derivatives": [
+      {
+       "file": "observer-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "observer-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "observer-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1999
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2443,
+      2442
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 120,
+   "price_on_request": false,
+   "slug": "observer",
+   "title": "Observer",
+   "w_cm": 15,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 15,
+   "id": "wjpkf7qso0o",
+   "images": [
+    {
+     "alt": "A portrait of a sheep",
+     "aspect": 1.00195,
+     "derivatives": [
+      {
+       "file": "sheep-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        599
+       ]
+      },
+      {
+       "file": "sheep-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1198
+       ]
+      },
+      {
+       "file": "sheep-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1996
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2565,
+      2560
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 120,
+   "price_on_request": false,
+   "slug": "sheep",
+   "title": "Sheep",
+   "w_cm": 15,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": null,
+   "h_cm": 15,
+   "id": "wb92eojsm7t",
+   "images": [
+    {
+     "alt": "A portrait of an owl.",
+     "aspect": 1.01932,
+     "derivatives": [
+      {
+       "file": "belief-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        589
+       ]
+      },
+      {
+       "file": "belief-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1177
+       ]
+      },
+      {
+       "file": "belief-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1962
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2796,
+      2743
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Cradled Panel",
+   "price_eur": 120,
+   "price_on_request": false,
+   "slug": "belief",
+   "title": "Belief",
+   "w_cm": 15,
+   "year": 2026
+  }
+ ]
+}

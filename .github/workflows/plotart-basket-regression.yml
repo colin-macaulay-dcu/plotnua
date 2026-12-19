@@ -1,0 +1,22 @@
+name: PlotArt basket API regression
+on:
+  pull_request:
+    paths:
+      - 'worker/plotart-studio/src/**'
+      - 'worker/plotart-studio/test/**'
+      - '.github/workflows/plotart-basket-regression.yml'
+permissions:
+  contents: read
+jobs:
+  basket-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/plotart-test-tools" --no-audit --no-fund miniflare@4.20260730.0
+      - run: BASKET_API_ONLY=1 MINIFLARE_FROM="$RUNNER_TEMP/plotart-test-tools/package.json" node worker/plotart-studio/test/prove-basket.mjs
