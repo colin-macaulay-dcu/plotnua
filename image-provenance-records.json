@@ -52861,6 +52861,99 @@
       "source_sha256": "cee4b5c29a88b327a80256a34092c8e1b0bb93c2394f7b85c46c2b0e2a040416",
       "subject": "artwork",
       "work_slug": "boards-of-paradise"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/glimpses-of-weightlessness-1-600.webp",
+      "bytes": 60914,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        512,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e27191f13cb92a8cb2e461a9183aae809be73acc10dd5687baf5f1c4c0c80663",
+      "source_sha256": "5e9d39e84e044aeb955d155d656424eadbda91527e5116b04744bc949451b644",
+      "subject": "artwork",
+      "work_slug": "glimpses-of-weightlessness"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/glimpses-of-weightlessness-1-1200.webp",
+      "bytes": 261404,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1024,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9a19b6f792019327d7b4fc566a4ce4708fd7560cc9c7af9b4fe9ec31ec9abc23",
+      "source_sha256": "5e9d39e84e044aeb955d155d656424eadbda91527e5116b04744bc949451b644",
+      "subject": "artwork",
+      "work_slug": "glimpses-of-weightlessness"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "sophia-vigne-welsh",
+      "asset": "plotart/artists/sophia-vigne-welsh/img/glimpses-of-weightlessness-1-2000.webp",
+      "bytes": 678278,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11",
+      "permission_ref": "PA-PERM-ajzakfnqfp5",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1707,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "339089e7ed45ea63f658b4878fab7b48fdad16b16352cdae81bae63cbfe85618",
+      "source_sha256": "5e9d39e84e044aeb955d155d656424eadbda91527e5116b04744bc949451b644",
+      "subject": "artwork",
+      "work_slug": "glimpses-of-weightlessness"
     }
   ],
   "legacy_undeclared": [
