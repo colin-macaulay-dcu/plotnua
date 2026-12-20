@@ -51,7 +51,7 @@
     /* Images: the required label on the image, the caption or credit beneath; one quiet fallback for anything missing. */
     function media(it, links){
       const im = it.img;
-      if (!im || !im.src) return '<figure class="dg-media dg-none" role="img" aria-label="No image yet"><span>Image to follow</span></figure>';
+      if (!im || !im.src) return '';                         /* no image: the tile becomes a compact text tile */
       const chip = im.kind === 'ai' ? 'AI illustration' : im.kind === 'visualisation' ? 'Visualisation' : '';
       let cap = '';
       if (im.kind === 'ai' && im.caption) cap = '<p class="dg-cap">' + esc(im.caption) + '</p>';
@@ -61,11 +61,15 @@
     }
     root.addEventListener('error', e => {
       const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.dg-media')) return;
-      const fig = img.closest('.dg-media'), cap = fig.nextElementSibling;
+      const fig = img.closest('.dg-media'), cap = fig.nextElementSibling, tile = fig.closest('.dg-tile'), det = fig.closest('.dg-detail');
       if (cap && cap.classList.contains('dg-cap')) cap.remove();
-      fig.className = 'dg-media dg-none'; fig.setAttribute('role', 'img'); fig.setAttribute('aria-label', 'No image yet'); fig.innerHTML = '<span>Image to follow</span>';
+      fig.remove();
+      if (tile) tile.classList.add('is-text');
+      if (det) { det.classList.add('is-noimg'); const col = det.firstElementChild; if (col && !col.children.length) col.remove(); }
     }, true);
-    const priceHtml = p => p ? '<span class="dg-fig' + (p.muted ? ' is-muted' : '') + '">' + esc(p.fig) + '</span>' + (p.scope ? '<span class="dg-scope">' + esc(p.scope) + '</span>' : '') : '';
+    const priceHtml = p => p ? '<span class="dg-fig' + (p.muted ? ' is-muted' : '') + '">' + esc(p.fig) + '</span>' + (p.scope ? '<span class="dg-scope">' + esc(p.scope) + '</span>' : '')
+      + (p.extra ? '<span class="dg-extra">+ ' + esc(p.extra) + '</span>' : '') : '';
+    const hasImg = it => !!(it.img && it.img.src);
 
     function filterBar(s){
       const sel = (f, cls) => {
@@ -96,7 +100,7 @@
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
         (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
           const v = C.tile(t.rep, t.g, s);
-          return '<li><a class="dg-tile" data-group="' + esc(t.g.key) + '" href="#/g/' + esc(t.g.key) + query(s, { sel: t.rep.id }) + '">' + media(t.rep) +
+          return '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="#/g/' + esc(t.g.key) + query(s, { sel: t.rep.id }) + '">' + media(t.rep) +
             '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '') +
             '<span class="dg-link">' + esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span></span></a></li>';
@@ -118,7 +122,7 @@
         '<h1 class="dg-h1">' + esc(g.name) + '</h1><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
-          return '<li><a class="dg-tile' + (off ? ' is-dim' : '') + '" href="#/g/' + esc(g.key) + '/' + esc(it.id) + q + '">' + media(it) +
+          return '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="#/g/' + esc(g.key) + '/' + esc(it.id) + q + '">' + media(it) +
             '<h2 class="dg-name">' + esc(v.itemName) + '</h2><div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             (C.rangeNote ? C.rangeNote(it, s, off) : '') + '</a></li>';
         }).join('') + '</ul></div>';
@@ -130,7 +134,7 @@
       const s = st.s, q = query(s), ids = g.items, i = ids.indexOf(it.id);
       const prev = i > 0 ? items.get(ids[i - 1]) : null, next = i < ids.length - 1 ? items.get(ids[i + 1]) : null;
       root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="#/' + q + '">' + esc(C.words.allLink) + '</a> / <a href="#/g/' + esc(g.key) + query(s, { sel: it.id }) + '">' + esc(g.name) + '</a></nav>' +
-        '<div class="dg-detail"><div>' + media(it, true) + '</div><div>' + C.detail(it, g, s) +
+        '<div class="dg-detail' + (hasImg(it) ? '' : ' is-noimg') + '">' + (hasImg(it) ? '<div>' + media(it, true) + '</div>' : '') + '<div>' + C.detail(it, g, s) +
         '<div class="dg-pn">' + (prev ? '<a href="#/g/' + esc(g.key) + '/' + esc(prev.id) + q + '">\u2190 ' + esc(prev.name) + '</a>' : '<span></span>') +
         (next ? '<a href="#/g/' + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
     }

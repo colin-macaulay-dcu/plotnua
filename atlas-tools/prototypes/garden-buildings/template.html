@@ -34,21 +34,21 @@
   const priceLine = p => p.lines.find(l => l.c.includes('is-price')) || { p: [''], c: '' };
   function price(p, s){
     const e = eff(p, s);
-    if (e.reg) return { fig: money(p.reg.amt), scope: p.reg.tag + ' \u00B7 Dublin and Wicklow' };
+    if (e.reg) return { fig: money(p.reg.amt), scope: p.reg.tag + ' \u00B7 Dublin and Wicklow', extra: p.cost.tileExtra };
     const l = priceLine(p), main = l.p[0] || '', tag = l.p[1] || '';
     const muted = l.c.includes('is-muted');
-    return { fig: muted && main.length > 40 ? main.split('.')[0] : main, scope: tag, muted };
+    return { fig: muted && main.length > 40 ? main.split('.')[0] : main, scope: tag, muted, extra: p.cost.tileExtra };
   }
-  /* Under a chosen budget a price says what it is: only an installed price is an installed total. */
-  function budgetNote(p, s){
-    if (s.budget === 'any') return '';
+  /* With a price range chosen, a figure says what it buys: only an installed price is an installed total.
+     Required extras (a base the maker says is needed and not included) are shown on every tile, filtered or not. */
+  function priceNote(p, s){
+    if (s.price === 'any') return '';
     const e = eff(p, s); if (e.reg) return 'Installed price, VAT included';
     const k = p.scope && p.scope.kind, tag = (priceLine(p).p[1] || '').toLowerCase(), c = p.cost;
-    const base = c.add.includes('Base or foundation') ? '; base extra' : c.ns.includes('Base or foundation') ? '; base not stated' : '';
-    if (k === 'supply') return 'Supply-only price, not an installed total' + base;
-    if (k === 'kit') return 'Kit price, not an installed total' + base;
-    if (tag.includes('delivery extra')) return 'Includes fitting; delivery extra outside Leinster' + base;
-    if (c.inc.includes('Installation')) return base ? 'Installation included' + base : '';
+    if (k === 'supply') return 'Supply-only price, not an installed total';
+    if (k === 'kit') return 'Kit price, not an installed total';
+    if (tag.includes('delivery extra')) return 'Includes fitting; delivery extra outside Leinster';
+    if (c.inc.includes('Installation')) return c.base === 'excluded' ? 'Base not included' : c.base === 'ns' ? 'Installation included; base not stated' : '';
     return 'Installation not stated: not an installed total';
   }
   function inBudget(p, key, s){
@@ -66,7 +66,8 @@
     groups: D.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
     items: D.products.map(p => Object.assign(p, { group: p.m })),
     filters: [
-      { key: 'budget', label: 'Budget', primary: true, options: s => opt('any', 'Budget', s.budget) + D.bands.map(b => opt(b[0], b[1].replace(/,000/g, 'k'), s.budget)).join(''),
+      /* Price filters by the advertised figure, whatever it buys (installed, kit or supply only); the scope stays beside it. */
+      { key: 'price', label: 'Price', primary: true, options: s => opt('any', 'Price', s.price) + D.bands.map(b => opt(b[0], b[1].replace(/,000/g, 'k'), s.price)).join(''),
         match: (p, v, s) => inBudget(p, v, s) },
       { key: 'county', label: 'Delivery to', primary: true, options: s => opt('any', 'Delivery to', s.county) + D.roi.map(c => opt(c, county(c), s.county)).join(''),
         match: (p, v) => p.cov === 'all' || (Array.isArray(p.cov) && p.cov.includes(v)) },
@@ -85,31 +86,31 @@
     pick: (list, s) => list.slice().sort((a, b) => s.sort !== 'az'
         ? sortValue(a, s) - sortValue(b, s) || a.name.localeCompare(b.name)
         : ((b.img && b.img.src) ? 1 : 0) - ((a.img && a.img.src) ? 1 : 0) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0],
-    tile: (p, g, s) => ({ itemName: p.name, price: price(p, s), note: esc(budgetNote(p, s)) }),
+    tile: (p, g, s) => ({ itemName: p.name, price: price(p, s), note: esc(priceNote(p, s)) }),
     rangeFacts: (g) => {
       const m = M.get(g.key);
       return '<span>' + g.items.length + (g.items.length === 1 ? ' building' : ' buildings') + '</span><span><b>Based in</b>' + esc(m.loc.display) + '</span>' +
         '<span><b>Delivery</b>' + esc(m.coverage) + '</span>' +
         (m.website ? '<a class="dg-site" href="' + esc(m.website) + '" target="_blank" rel="noopener noreferrer">' + esc(m.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')) + ' \u2197</a>' : '');
     },
-    rangeNote: (p, s, off) => off ? '<p class="dg-note">Outside your filters</p>' : (budgetNote(p, s) ? '<p class="dg-note">' + esc(budgetNote(p, s)) + '</p>' : ''),
+    rangeNote: (p, s, off) => off ? '<p class="dg-note">Outside your filters</p>' : (priceNote(p, s) ? '<p class="dg-note">' + esc(priceNote(p, s)) + '</p>' : ''),
     detail: (p, g, s) => {
       const pr = price(p, s), c = p.cost;
-      const list = (h, xs, sub) => xs.length ? '<div class="dg-sec"><h2>' + h + '</h2><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (sub || '') + '</div>' : '';
+      const sec = (h, body) => '<div class="dg-sec"><h2>' + h + '</h2>' + body + '</div>';
       const status = p.lines.filter(l => /is-yes|is-open/.test(l.c)).map(l => l.p[l.p.length > 1 && l.p[0].length <= 2 ? 1 : 0]).join(' ');
-      const ev = Object.entries(p.ev).filter(([, v]) => v).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
+      const ev = (p.excl ? '<dt>Known exclusions (Atlas price record)</dt><dd style="white-space:pre-line">' + esc(p.excl) + '</dd>' : '') +
+        Object.entries(p.ev).filter(([, v]) => v).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
       return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h1 class="dg-dname">' + esc(p.name) + '</h1>' +
         '<p class="dg-dprice">' + esc(pr.fig) + '</p>' + (pr.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(pr.scope) + '</p>' : '') +
-        list('Price includes', c.inc) +
-        list('Additional costs', c.add, c.notes.length ? '<ul>' + c.notes.map(n => '<li><span>' + esc(n) + '</span></li>').join('') + '</ul>' : '') +
-        list('Not stated by the maker', c.ns, '<ul><li><span>Confirm before comparing totals.</span></li></ul>') +
-        (status ? '<div class="dg-sec"><h2>Delivery to Ireland</h2><p>' + esc(status) + '</p></div>' : '') +
-        (p.excl ? '<div class="dg-sec"><h2>Known exclusions</h2><p>' + esc(p.excl) + '</p></div>' : '') +
+        (c.inc.length ? sec('Price includes', '<ul>' + c.inc.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '') +
+        (c.add.length ? sec('Additional costs', '<ul>' + c.add.map(x => '<li>' + esc(x.l) + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</li>').join('') + '</ul>') : '') +
+        (c.ns.length ? sec('Not stated by the maker', '<ul>' + c.ns.map(x => '<li>' + esc(x) + '</li>').join('') + '<li><span>Confirm before comparing totals.</span></li></ul>') : '') +
+        (status ? sec('Delivery to Ireland', '<p>' + esc(status) + '</p>') : '') +
         (ev ? '<div class="dg-sec"><details class="dg-ev"><summary>What Atlas records</summary><dl>' + ev + '</dl></details></div>' : '') +
         '<div class="dg-acts">' + (p.url ? '<a class="dg-btn is-solid" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(g.name) + '\u2019s website \u2197</a>' : '') +
         '<a class="dg-btn" href="your-plot.html?product=' + esc(p.id) + '">Open in Your Plot</a></div>';
     },
-    foot: () => 'Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them, with what the price covers beside it. A price published without VAT, or without saying, must fit a budget even at 23%; buildings without a shown euro price appear only under \u201CAny budget\u201D.',
+    foot: () => 'Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them, with what the price covers beside it. The Price filter uses each advertised figure, whether installed, kit or supply only, and the scope is shown beside it. A figure published without VAT, or without saying, must fit the range even at 23%; buildings without a shown euro price appear only when no price range is chosen.',
   });
 })();
 </script>

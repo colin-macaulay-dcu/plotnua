@@ -110,48 +110,74 @@ EXTRA_INSTALL = ('DIY KIT ONLY', 'SUPPLY ONLY', 'INSTALLATION AVAILABLE')
 
 def costs(c, u, excl):
     """What the shown price includes, what costs extra, and what the evidence does not state. Every line comes from
-    a recorded value: the card's VAT position and scope, the Atlas Installation Model, Delivery Basis and Foundation /
-    Base Requirement lead phrases, the price record's Known Exclusions, and the card's own exclusion lines. Nothing
-    is inferred from silence: an aspect with no recorded value is listed under 'Not stated'."""
+    a recorded value for THIS product: the card's VAT position and scope, the Atlas Installation Model, Delivery Basis
+    and Foundation / Base Requirement, the price record's Known Exclusions, and the card's own exclusion lines.
+    Nothing is inferred from silence. A base is 'required' only where the product's own record says one is needed and
+    not included; 'excluded' where the price leaves it out but the maker has not said whether one is needed."""
     f = u.get('features') or {}
     ft = lambda k: (((f.get(k) or {}).get('text')) or '').strip() if isinstance(f.get(k), dict) else ''
-    inst, deliv, base = ft('installationModel'), ft('deliveryBasis'), ft('foundationBaseRequirement')
-    iu, du, X = inst.upper(), deliv.upper(), (excl or '').upper()
+    inst, deliv, base, irl = ft('installationModel'), ft('deliveryBasis'), ft('foundationBaseRequirement'), ft('irishAvailability')
+    iu, du, bu, X = inst.upper(), deliv.upper(), base.upper(), (excl or '').upper()
     tag = ''.join(l['parts'][1] for l in c['lines'] if 'is-price' in l['cls'] and len(l['parts']) > 1)
-    card = ' '.join(l['text'] for l in c['lines'])
+    card_notes = [(l['parts'][-1] if l['parts'] else l['text']).lstrip('\u2192!').strip() for l in c['lines']
+                  if any(k in l['cls'] for k in ('is-check', 'is-local', 'pn-sl-excludes'))]
+    card = ' '.join(card_notes)
     inc, add, ns = [], [], []
     vat = c['price'].get('vat')
-    (inc if vat == 'included' else add if vat == 'excluded' else ns).append('VAT')
+    if vat == 'included': inc.append('VAT')
+    elif vat == 'excluded': add.append({'l': 'VAT', 'd': 'The price is shown without VAT.'})
+    else: ns.append('VAT')
     scope = c['scope'].get('kind')
-    if any(iu.startswith(k) for k in INCLUDED_INSTALL) or scope == 'installed':
-        inc.append('Installation')
-    elif any(iu.startswith(k) for k in EXTRA_INSTALL) or scope in ('kit', 'supply') or 'ASSEMBLY' in X and 'NOT INCLUDED' in X:
-        add.append('Installation')
-    else:
-        ns.append('Installation')
-    if 'delivery extra' in tag.lower():
-        add.append('Delivery outside Leinster (free within Leinster)' if c['org'] == 'Loghouse' else 'Delivery')
+    # installation
+    if any(iu.startswith(k) for k in INCLUDED_INSTALL) or scope == 'installed': inst_s = 'inc'
+    elif any(iu.startswith(k) for k in EXTRA_INSTALL) or scope in ('kit', 'supply'): inst_s = 'add'
+    else: inst_s = 'ns'
+    # delivery
+    loghouse_out = 'delivery extra' in tag.lower()
+    if loghouse_out: del_s = 'add'
     elif re.match(r'(INCLUDED|DELIVERY INCLUDED|FREE DELIVERY)', du):
-        q = ' within Dublin and Wicklow' if 'DUBLIN AND WICKLOW' in du[:60] else ' in Leinster' if 'LEINSTER' in du[:40] else ''
-        inc.append('Delivery' + q)
+        del_s = 'inc'; dq = ' within Dublin and Wicklow' if 'DUBLIN AND WICKLOW' in du[:60] else ' in Leinster' if 'LEINSTER' in du[:40] else ''
     elif du.startswith('NOT INCLUDED') or re.search(r'DELIVERY( AND FITTING)?: NOT INCLUDED', X) or 'Delivery, assembly and any base are not in this price' in card:
-        add.append('Delivery')
+        del_s = 'add'
     elif re.search(r'FREE (NATIONWIDE )?DELIVERY|DELIVERY AND (PROFESSIONAL )?INSTALLATION (ARE )?INCLUDED|INCLUDING DELIVERY', iu) \
-            or re.search(r'FREE DELIVERY TO ALL 32 COUNTIES|DELIVERY INCLUDED UNLESS STATED', ft('irishAvailability').upper()):
-        inc.append('Delivery')
+            or re.search(r'FREE DELIVERY TO ALL 32 COUNTIES|DELIVERY INCLUDED UNLESS STATED', irl.upper()):
+        del_s = 'inc'; dq = ''
+    else: del_s = 'ns'
+    if inst_s == 'inc': inc.append('Installation')
+    if del_s == 'inc': inc.append('Delivery' + dq)
+    priced = next((n for n in card_notes if '\u20ac' in n and re.search(r'deliver|install', n, re.I)), '')
+    unpriced = 'Available at an extra cost the maker does not publish.' if re.search(r'NOT PRICED|ADDITIONAL COST', X + ' ' + du + ' ' + iu) else ''
+    if inst_s == 'add' and del_s == 'add' and not loghouse_out:
+        add.append({'l': 'Delivery and installation', 'd': priced or unpriced})
     else:
-        ns.append('Delivery')
-    bu = base.upper()
+        if inst_s == 'add':
+            add.append({'l': 'Assembly or installation' if scope == 'kit' else 'Installation', 'd': priced or unpriced})
+        if del_s == 'add':
+            add.append({'l': 'Delivery', 'd': 'Free in Leinster; outside Leinster the maker charges by distance.' if c['org'] == 'Loghouse' and loghouse_out else priced or unpriced})
+    if inst_s == 'ns': ns.append('Installation')
+    if del_s == 'ns': ns.append('Delivery')
+    # base or foundation
+    req_src = next((n for n in card_notes if re.search(r'base required', n, re.I)), '')
+    m_inst = re.search(r'[^.]*\b(concrete base (is )?required|base required and not included|BASE IS REQUIRED AND EXCLUDED)[^.]*\.', inst, re.I)
     if re.match(r'(INCLUDED|CONCRETE BASE AND RADON BARRIER ARE PROVIDED|FOUNDATION IS INCLUDED|100MM SOLID BLOCK)', bu):
-        inc.append('Base or foundation')
-    elif re.match(r'(NOT INCLUDED|SEPARATE BASE COST|REQUIRES|MUST BE INSTALLED ON)', bu) or 'FOUNDATION EXCLUDED' in iu or 'BASE REQUIRED AND NOT INCLUDED' in iu \
-            or 'Concrete base required and not included' in card or 'Delivery, assembly and any base are not in this price' in card:
-        add.append('Base or foundation')
+        base_s = 'inc'; inc.append('Base or foundation'); tile_extra = ''
+    elif req_src or m_inst or re.match(r'(REQUIRES|MUST BE INSTALLED ON|SEPARATE BASE COST)', bu) or re.search(r'\b(BUYER|CUSTOMER|CLIENT) (MUST|MAY SUPPLY)', bu):
+        base_s = 'required'
+        if req_src: d = req_src.split('. ')[0].rstrip('.') + '.'
+        elif bu.startswith('SEPARATE BASE COST'): d = next((n for n in card_notes if n.lower().startswith('base extra')), base.split('\u2014', 1)[-1].strip())
+        elif m_inst: d = m_inst.group(0).strip()
+        else: d = base.split('. ')[0].rstrip('.') + '.'
+        concrete = 'concrete' in (req_src + ' ' + (m_inst.group(0) if m_inst else '') + ' ' + base).lower() and not bu.startswith('SEPARATE BASE COST')
+        add.append({'l': 'Base or foundation (required)', 'd': d})
+        tile_extra = ('Concrete base' if concrete else 'Base') + ' required, not included'
+    elif bu.startswith('NOT INCLUDED') or 'any base are not in this price' in card or re.search(r'BASE: [^\n]*NOT (INCLUDED|PUBLISHED)', X):
+        base_s = 'excluded'; tile_extra = ''
+        add.append({'l': 'Base or foundation', 'd': 'Not included in the price. The maker has not confirmed whether one is needed.'})
     else:
-        ns.append('Base or foundation')
-    notes = [l['parts'][-1] if l['parts'] else l['text'] for l in c['lines'] if any(k in l['cls'] for k in ('is-check', 'is-local', 'pn-sl-excludes'))
-             and re.search(r'€|extra|not in this price|not included|charge|cost', l['text'], re.I)]
-    return {'inc': inc, 'add': add, 'ns': ns, 'notes': [n.lstrip('→!').strip() for n in notes]}
+        base_s = 'ns'; tile_extra = ''; ns.append('Base or foundation')
+    if re.search(r'mains[^.]{0,40}(extra|quoted separately|not included)', card + ' ' + inst, re.I):
+        add.append({'l': 'Mains electrical connection', 'd': 'Quoted separately.'})
+    return {'inc': inc, 'add': add, 'ns': ns, 'base': base_s, 'tileExtra': tile_extra}
 
 
 def main():
