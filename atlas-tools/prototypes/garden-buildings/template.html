@@ -60,9 +60,9 @@
   const opt = (v, t, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>';
   const county = c => c === 'Dublin' ? 'Dublin' : 'Co. ' + c;
 
-  PNDiscoveryGallery.mount(document.getElementById('dg'), {
-    title: 'Garden Buildings',
-    words: { group: 'range', groups: 'ranges', item: 'building', items: 'buildings', viewRange: 'View range', allLink: 'All garden buildings' },
+  const ROOMS = {
+    title: 'Garden Rooms', crumb: { href: '#/', text: 'Garden Buildings' },
+    words: { group: 'range', groups: 'ranges', item: 'building', items: 'buildings', viewRange: 'View range', allLink: 'All garden rooms' },
     groups: D.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
     items: D.products.map(p => Object.assign(p, { group: p.m })),
     filters: [
@@ -99,7 +99,7 @@
       const sec = (h, body) => '<div class="dg-sec"><h2>' + h + '</h2>' + body + '</div>';
       const status = p.lines.filter(l => /is-yes|is-open/.test(l.c)).map(l => l.p[l.p.length > 1 && l.p[0].length <= 2 ? 1 : 0]).join(' ');
       const ev = (p.excl ? '<dt>Known exclusions (Atlas price record)</dt><dd style="white-space:pre-line">' + esc(p.excl) + '</dd>' : '') +
-        Object.entries(p.ev).filter(([, v]) => v).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
+        Object.entries(p.ev).map(([k, v]) => '<dt>' + esc(k) + '</dt>' + ['f', 'm', 'l'].filter(x => v[x]).map(x => '<dd>' + esc(v[x]) + '</dd>').join('')).join('');
       return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h1 class="dg-dname">' + esc(p.name) + '</h1>' +
         '<p class="dg-dprice">' + esc(pr.fig) + '</p>' + (pr.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(pr.scope) + '</p>' : '') +
         (c.inc.length ? sec('Price includes', '<ul>' + c.inc.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '') +
@@ -111,6 +111,63 @@
         '<a class="dg-btn" href="your-plot.html?product=' + esc(p.id) + '">Open in Your Plot</a></div>';
     },
     foot: () => 'Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them, with what the price covers beside it. The Price filter uses each advertised figure, whether installed, kit or supply only, and the scope is shown beside it. A figure published without VAT, or without saying, must fit the range even at 23%; buildings without a shown euro price appear only when no price range is chosen.',
+  };
+
+  /* GARDEN HOMES: Atlas's Additional Home category, published and eligible only (habitation and Irish availability
+     confirmed), exactly the set Your Plot's residential route shows. Atlas records no installation scope for these
+     prices, so none is claimed. */
+  const H = D.homes, HM = new Map(H.makers.map(m => [m.key, m]));
+  const hband = k => H.bands.find(b => b[0] === k);
+  const hInBudget = (p, key) => { const pr = p.price; if (pr.lo == null) return false;
+    const [, , lo, hi] = hband(key), top = pr.vat === 'included' ? pr.hi : pr.hi * 1.23; return pr.lo >= lo && (hi == null || top < hi); };
+  const hSort = (p, s) => p.price.lo == null ? Infinity : (s.sort === 'desc' ? -p.price.hi : p.price.lo);
+  const hNote = (p, s) => s.price === 'any' || p.price.lo == null ? '' : 'What the price covers is not recorded: not an installed total';
+  const HOMES = {
+    title: 'Garden Homes', crumb: { href: '#/', text: 'Garden Buildings' },
+    words: { group: 'range', groups: 'ranges', item: 'home', items: 'homes', viewRange: 'View range', allLink: 'All garden homes' },
+    groups: H.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
+    items: H.products.map(p => Object.assign(p, { group: p.m })),
+    filters: [
+      { key: 'price', label: 'Price', primary: true, options: s => opt('any', 'Price', s.price) + H.bands.map(b => opt(b[0], b[1].replace(/,000/g, 'k'), s.price)).join(''),
+        match: (p, v) => hInBudget(p, v) },
+      { key: 'county', label: 'Delivery to', primary: true, options: s => opt('any', 'Delivery to', s.county) + D.roi.map(c => opt(c, county(c), s.county)).join(''),
+        match: (p, v) => p.cov === 'all' || (Array.isArray(p.cov) && p.cov.includes(v)) },
+      { key: 'loc', label: 'Maker based in', options: s => {
+          const cs = [...new Set(H.makers.filter(m => m.loc.group === 'roi').map(m => m.loc.county))].sort();
+          const gs = [['ni', 'Northern Ireland'], ['gb', 'Great Britain'], ['eu', 'Elsewhere in Europe'], ['other', 'Outside Europe'], ['unknown', 'Not published']].filter(([g]) => H.makers.some(m => m.loc.group === g));
+          return opt('any', 'Anywhere', s.loc) + '<optgroup label="Republic of Ireland">' + cs.map(c => opt('co:' + c, county(c), s.loc)).join('') + '</optgroup><optgroup label="Elsewhere">' + gs.map(([v, t]) => opt(v, t, s.loc)).join('') + '</optgroup>';
+        }, match: (p, v) => { const m = HM.get(p.m); return v.startsWith('co:') ? m.loc.group === 'roi' && m.loc.county === v.slice(3) : m.loc.group === v; } },
+    ],
+    sorts: [['az', 'Sort A\u2013Z'], ['asc', 'Lowest price'], ['desc', 'Highest price']],
+    sortValue: hSort,
+    pick: (list, s) => list.slice().sort((a, b) => s.sort !== 'az'
+        ? hSort(a, s) - hSort(b, s) || a.name.localeCompare(b.name)
+        : ((b.img && b.img.src) ? 1 : 0) - ((a.img && a.img.src) ? 1 : 0) || hSort(a, { sort: 'asc' }) - hSort(b, { sort: 'asc' }) || a.name.localeCompare(b.name))[0],
+    tile: (p, g, s) => ({ itemName: p.name, price: { fig: p.price.fig, scope: p.price.scope, muted: p.price.muted }, note: esc(hNote(p, s)) }),
+    rangeFacts: (g) => {
+      const m = HM.get(g.key);
+      return '<span>' + g.items.length + (g.items.length === 1 ? ' home' : ' homes') + '</span><span><b>Based in</b>' + esc(m.loc.display) + '</span>' +
+        '<span><b>Delivery</b>' + esc(m.coverage) + '</span>' +
+        (m.website ? '<a class="dg-site" href="' + esc(m.website) + '" target="_blank" rel="noopener noreferrer">' + esc(m.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')) + ' \u2197</a>' : '');
+    },
+    rangeNote: (p, s, off) => off ? '<p class="dg-note">Outside your filters</p>' : (hNote(p, s) ? '<p class="dg-note">' + esc(hNote(p, s)) + '</p>' : ''),
+    detail: (p, g) => {
+      const sec = (h, body) => '<div class="dg-sec"><h2>' + h + '</h2>' + body + '</div>';
+      const rd = r => r ? ['f', 'm', 'l'].filter(x => r[x]).map(x => '<p>' + esc(r[x]) + '</p>').join('') : '';
+      return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h1 class="dg-dname">' + esc(p.name) + '</h1>' +
+        '<p class="dg-dprice">' + esc(p.price.fig) + '</p>' + (p.price.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(p.price.scope) + '</p>' : '') +
+        (p.signals.length ? sec('Recorded as a home', '<ul>' + p.signals.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '') +
+        sec('What the price covers', '<p>Not recorded for this home. Confirm delivery, installation, base and connections with the maker before comparing totals.</p>') +
+        (p.area || p.areaNote ? sec('Floor area', p.area ? '<p>' + esc(p.area) + '</p>' : rd(p.areaNote)) : '') +
+        (p.irish ? sec('Delivery to Ireland', rd(p.irish)) : '') +
+        (p.desc ? sec('About this home', '<p>' + esc(p.desc) + '</p>') : '') +
+        '<div class="dg-acts">' + (p.url ? '<a class="dg-btn is-solid" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(g.name) + '\u2019s website \u2197</a>' : '') + '</div>';
+    },
+    foot: () => 'Garden homes are the buildings Atlas records as self-contained homes, with habitation and delivery to Ireland confirmed. Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them. A figure published without VAT, or without saying, must fit the range even at 23%; homes without a shown euro price appear only when no price range is chosen.',
+  };
+
+  PNDiscoveryGallery.mountChoices(document.getElementById('dg'), {
+    title: 'Garden Buildings', choices: D.choices, collections: { rooms: ROOMS, homes: HOMES }, legacy: 'rooms'
   });
 })();
 </script>

@@ -108,6 +108,62 @@ INCLUDED_INSTALL = ('TURNKEY INSTALLATION INCLUDED', 'INSTALLED / ASSEMBLED INCL
 EXTRA_INSTALL = ('DIY KIT ONLY', 'SUPPLY ONLY', 'INSTALLATION AVAILABLE')
 
 
+# READING ATLAS'S OWN WORDS — a faithful port of Your Plot's atlasFeatureRead / pnEvSegment / pnEvTrim
+# (your-plot.html, "ISSUE 005 PIECE C"). Only Atlas's opening finding, its HOMEOWNER IMPLICATION and its
+# LIMITATION (or NOT ESTABLISHED) are shown, each a verbatim slice trimmed at a whole word. Internal notes
+# (research commentary, tiers, catalogue notes, comparisons with other makers) are withheld, as on Your Plot.
+PN_EV_LABELS = ['HOMEOWNER IMPLICATION', 'LIMITATION', 'NOT ESTABLISHED', 'RECORD NOTE', 'INTEGRITY', 'TECHNICAL DEBT',
+                'CATALOGUE ISSUE', 'VOCABULARY LIMITATION', 'SUPPLIER COMPLETION', 'EVIDENCE TIER', 'PLANNING',
+                'DO NOT RANK', 'NOT FOR', 'RANGE NOTE']
+
+
+def ev_segment(text, label):
+    i = text.find(label + ':')
+    if i < 0:
+        return None
+    cut = len(text)
+    for lab in PN_EV_LABELS:
+        j = text.find(lab, i + len(label) + 1)
+        if j > -1 and j < cut:
+            cut = j
+    seg = text[i + len(label) + 1:cut].strip()
+    return seg or None
+
+
+def ev_trim(s, mx):
+    if not s:
+        return None
+    clean = re.sub(r'\s+', ' ', str(s)).strip()
+    if len(clean) <= mx:
+        return clean
+    cut = clean[:mx]
+    sp = cut.rfind(' ')
+    return re.sub(r'[,;:\-—]$', '', cut[:sp] if sp > mx * 0.6 else cut) + '…'
+
+
+def ev_read(text):
+    text = (text or '').strip()
+    if not text:
+        return None
+    finding = None
+    m = re.match(r"^([A-Z][A-Z0-9 ,'’\-—/&\.\(\)%]{8,160}?)\.\s", text)
+    if m and len(re.findall(r'[A-Z]', m.group(1))) >= 8:
+        finding = m.group(1).strip()
+    if not finding:
+        m = re.match(r'^(.{10,150}?)\.\s', text, re.S)
+        if m:
+            finding = m.group(1).strip()
+    if not finding and len(text) <= 150:
+        finding = re.sub(r'\.$', '', text)
+    if finding and any(lab in finding for lab in PN_EV_LABELS):
+        finding = None
+    meaning = ev_trim(ev_segment(text, 'HOMEOWNER IMPLICATION'), 260)
+    limitation = ev_trim(ev_segment(text, 'LIMITATION') or ev_segment(text, 'NOT ESTABLISHED'), 200)
+    if not finding and not meaning and not limitation:
+        return None
+    return {k: v for k, v in {'f': ev_trim(finding, 150), 'm': meaning, 'l': limitation}.items() if v}
+
+
 def costs(c, u, excl):
     """What the shown price includes, what costs extra, and what the evidence does not state. Every line comes from
     a recorded value for THIS product: the card's VAT position and scope, the Atlas Installation Model, Delivery Basis
@@ -180,11 +236,72 @@ def costs(c, u, excl):
     return {'inc': inc, 'add': add, 'ns': ns, 'base': base_s, 'tileExtra': tile_extra}
 
 
+# GARDEN HOMES (20 Dec 2026). The same governed set Your Plot's residential route publishes: Atlas's Additional Home
+# category (additional-home-universe-v1.json), PUBLISHABLE and ELIGIBLE only (habitation and Irish availability
+# confirmed; your-plot.html pnAhEnsure). Garden Rooms stay the published Garden Room universe. A building is never
+# moved between the two here: the category is Atlas's.
+AH_SIGNALS = {'KITCHEN': 'Kitchen', 'BATHROOM': 'Bathroom', 'SLEEPING_ACCOMMODATION': 'Sleeping accommodation'}
+AH_VAT = {'INCLUDES_VAT': 'included', 'EXCLUDES_VAT': 'excluded'}
+HOME_BANDS = [('u30', 'Under €30,000', 0, 30000), ('30-60', '€30,000–€60,000', 30000, 60000),
+              ('60-100', '€60,000–€100,000', 60000, 100000), ('100p', '€100,000+', 100000, None)]
+
+
+def image_ok(im):
+    """Your Plot's pnImageRightsOk: url, credit, supplier, rights record and permitted prefix, https, inside the prefix."""
+    return bool(im and im.get('url') and im.get('credit') and im.get('supplier') and im.get('rightsRecord')
+                and im.get('permittedPrefix') and im['url'].startswith(im['permittedPrefix']) and im['url'].startswith('https://'))
+
+
+def home_price(p):
+    pr = p.get('price') or {}
+    st, amt, typ = pr.get('state'), pr.get('amount'), pr.get('priceType') or ''
+    vat = AH_VAT.get(pr.get('basis') or '', 'unknown')
+    if st == 'VERIFIED_NUMERIC_PRICE' and isinstance(amt, (int, float)):
+        fig = ('From ' if typ == 'Starting From' else '') + '\u20ac{:,.0f}'.format(amt)
+        scope = {'Starting From': 'Starting price', 'Standard Price': 'Published price', 'Estimated Price': 'Estimated price'}.get(typ, 'Published price')
+        scope += {'included': ' \u00b7 VAT included', 'excluded': ' \u00b7 excl. VAT', 'unknown': ''}[vat]
+        return {'fig': fig, 'scope': scope, 'lo': amt, 'hi': amt, 'vat': vat, 'muted': False}
+    if st == 'EVIDENCED_POA_QUOTE':
+        return {'fig': 'Price on request', 'scope': '', 'lo': None, 'hi': None, 'vat': vat, 'muted': True}
+    return {'fig': 'Price not published', 'scope': '', 'lo': None, 'hi': None, 'vat': vat, 'muted': True}
+
+
+def homes_data(path, orgs_by_name):
+    u = json.load(open(path, encoding='utf-8'))
+    E = [p for p in u['products'] if p.get('publicVisibility') == 'PUBLISHABLE' and (p.get('qualification') or {}).get('state') == 'ELIGIBLE']
+    makers, products = {}, []
+    for p in E:
+        key = slug(p['organisation'])
+        if key not in makers:
+            of = orgs_by_name.get(p['organisation'], {})
+            grp, county, disp, full = location(of.get('Headquarters'))
+            makers[key] = {'key': key, 'name': p['organisation'], 'website': of.get('Website') or '',
+                           'loc': {'group': grp, 'county': county, 'display': disp, 'full': full}, 'coverage': None, 'products': []}
+        im = p.get('imagery')
+        img = {'src': im['url'], 'alt': im.get('alt') or '', 'kind': 'photo', 'credit': im['credit'],
+               'creditLink': im.get('linkBack') or None, 'caption': None} if image_ok(im) else None
+        irish = p.get('irish') or {}
+        area = p.get('area') or {}
+        area_t = ('%s m\u00b2' % ('{:g}'.format(area['number']))) if isinstance(area.get('number'), (int, float)) else None
+        products.append({'id': p['id'], 'm': key, 'name': p['productName'], 'url': p.get('productUrl') or '', 'img': img,
+                         'price': home_price(p), 'cov': 'all' if irish.get('state') == 'CONFIRMED' else [],
+                         'signals': [AH_SIGNALS.get(x, x.replace('_', ' ').capitalize()) for x in (p.get('habitation') or {}).get('signals') or []],
+                         'area': area_t, 'areaNote': ev_read(area.get('text') or '') if not area_t else None,
+                         'irish': ev_read(irish.get('basis') or ''), 'desc': ev_trim(p.get('description') or '', 420)})
+        makers[key]['products'].append(p['id'])
+    for m in makers.values():
+        ps = [p for p in products if p['m'] == m['key']]
+        m['coverage'] = 'Delivers across Ireland.' if all(p['cov'] == 'all' for p in ps) else 'Delivery to Ireland not yet confirmed.'
+    return {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products, 'bands': HOME_BANDS,
+            'counts': {'category': u.get('sourceCategoryCount'), 'eligible': len(E), 'held': u.get('heldCount')}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cards', required=True)
     ap.add_argument('--snapshot', required=True)
     ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
+    ap.add_argument('--homes', default=str(ROOT / 'additional-home-universe-v1.json'))
     a = ap.parse_args()
     cards = json.load(open(a.cards, encoding='utf-8'))
     uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
@@ -228,8 +345,8 @@ def main():
         prod = {'id': c['id'], 'reg': reg, 'cost': cst, 'scope': c['scope'], 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
                 'url': c['url'], 'st': c['st'], 'lo': lo, 'hi': hi, 'vat': vat, 'img': c['image'], 'lines': lines,
                 'excl': excl, 'cov': 'all' if cov == ROI else cov,
-                'ev': {k: v[:900] for k, v in {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
-                       'Base or foundation': ft('foundationBaseRequirement'), 'Irish availability': ft('irishAvailability')}.items()}}
+                'ev': {k: v for k, v in {k: ev_read(v) for k, v in {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
+                       'Base or foundation': ft('foundationBaseRequirement'), 'Irish availability': ft('irishAvailability')}.items()}.items() if v}}
         products.append(prod)
         makers[key]['products'].append(c['id'])
     for m in makers.values():
@@ -239,8 +356,31 @@ def main():
         m['coverage'] = (reg[1] if reg else ('Delivers across Ireland. ' + NATIONAL_NOTES.get(m['name'], '')).strip()) if conf else \
             ('Delivery to Ireland not confirmed: published delivery covers the UK only.' if all(p['st'] == 'no-published-irish-route' for p in ps)
              else 'Delivery to Ireland not yet confirmed.')
+    orgs_by_name = {(f.get('Organisation Name') or '').strip(): f for f in orgs.values()}
+    reg = json.load(open(ROOT / 'image-provenance-records.json', encoding='utf-8'))
+    ai_label = reg['labels']['AI_ILLUSTRATION']
+    rights = json.load(open(ROOT / 'image-rights-manifest.json', encoding='utf-8'))
+    rrows = rights if isinstance(rights, list) else next(v for v in rights.values() if isinstance(v, list) and v and isinstance(v[0], dict))
+    bb = next(r for r in rrows if r['organisation_name'] == 'BIOBUILDS')
+    # The two opening choices. Garden Rooms: DISC-008's generic AI illustration (no maker, no product); the master is the
+    # <img src> and its recorded 480w/960w derivatives are offered in srcset (P12: a derivative is shown with its source).
+    # Garden Homes: a BIOBUILDS Wanderlust photograph supplied under the 2 Dec 2026 supplied-media grant (scope
+    # "plotnua.ie publication"), with that grant's credit and credit link. Both are page-level image uses that still need
+    # the founder's approval on this page: the provenance guard currently pins the hosted Wanderlust files to
+    # discovery-living-in-the-garden.html and DISC-008 to discovery and library-card surfaces.
+    choices = [
+        {'key': 'rooms', 'title': 'Garden Rooms', 'desc': 'Offices, studios and extra space for everyday use.', 'action': 'Browse garden rooms',
+         'img': {'src': 'assets/disc008/img/DISC-008-POSSIBLE-20261111.webp',
+                 'srcset': 'assets/disc008/img/DISC-008-POSSIBLE-480w-20261111.webp 480w, assets/disc008/img/DISC-008-POSSIBLE-960w-20261111.webp 960w, assets/disc008/img/DISC-008-POSSIBLE-20261111.webp 1672w',
+                 'sizes': '(max-width: 720px) 100vw, 50vw', 'width': 1672, 'height': 941, 'kind': 'ai', 'label': ai_label, 'caption': ai_label,
+                 'alt': 'AI-generated illustration: a contemporary charcoal-timber garden room at the end of an Irish back garden.'}},
+        {'key': 'homes', 'title': 'Garden Homes', 'desc': 'Self-contained buildings designed for living.', 'action': 'Browse garden homes',
+         'img': {'src': 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-05.jpg', 'width': 2000, 'height': 1500, 'kind': 'photo',
+                 'credit': bb['wanderlust_supplied_media']['photo_credit'], 'creditLink': bb['wanderlust_supplied_media']['credit_url'],
+                 'alt': 'The BIOBUILDS Wanderlust, a dark timber-clad single-storey home on a timber deck.'}},
+    ]
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
-            'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026'}
+            'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name)}
     tpl = (pathlib.Path(__file__).parent / 'template.html').read_text(encoding='utf-8')
     import sys
     sys.path.insert(0, str(ROOT / 'atlas-tools'))
@@ -251,7 +391,8 @@ def main():
              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     OUT.write_text(out, encoding='utf-8')
     n_img = sum(1 for m in makers.values() if any((p['img'] or {}).get('src') for p in products if p['m'] == m['key']))
-    print('wrote %s: %d makers (%d with an approved image), %d buildings, %d bytes' % (OUT.name, len(makers), n_img, len(products), len(out)))
+    print('wrote %s: %d makers (%d with an approved image), %d buildings; homes %d makers, %d buildings; %d bytes' % (OUT.name, len(makers), n_img, len(products),
+          len(data['homes']['makers']), len(data['homes']['products']), len(out)))
 
 
 if __name__ == '__main__':

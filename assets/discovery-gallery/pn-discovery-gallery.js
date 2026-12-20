@@ -21,19 +21,30 @@
      rangeFacts: (group, items, state) => html,  compact facts under the group title
      rangeNote: (item, state) => html,           small line under a range thumbnail
      detail: (item, group, state) => html,       the right-hand column of the detail view
-     foot: (state) => html                       a short note under the gallery (optional)
-   } */
+     foot: (state) => html,                      a short note under the gallery (optional)
+     crumb: { href, text }                       a link above the gallery heading (optional)
+   }
+
+   COLLECTIONS (20 Dec 2026). PNDiscoveryGallery.mountChoices(root, { title, choices, collections, legacy }) puts
+   an opening view of equally weighted choice cards under the page's single heading, each opening its own
+   collection directly: #/KEY/ is that collection's gallery, #/KEY/g/… its ranges and details. Each collection is an
+   ordinary config, mounted with its own route prefix and its own filters. A choice is
+   { key, title, desc, action, img:{src,alt,kind,label,caption,credit,creditLink,width,height} }. `legacy` names the
+   collection that old #/g/… addresses belong to. */
 (function(){
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-  function mount(root, C){
+  function mount(root, C, o){
+    o = o || {};
+    const base = o.base || '', H = p => '#' + base + p, LAST = 'dg-last' + base, MORE = 'dg-more' + base;
     const items = new Map(C.items.map(i => [i.id, i])), groups = new Map(C.groups.map(g => [g.key, g]));
     const keys = C.filters.map(f => f.key).concat(['sort']);
     const DEF = Object.fromEntries(C.filters.map(f => [f.key, f.any || 'any']).concat([['sort', C.sorts[0][0]]]));
 
     function parse(){
-      const h = location.hash.replace(/^#/, '') || '/';
+      let h = location.hash.replace(/^#/, '') || '/';
+      if (base && h.indexOf(base) === 0) h = h.slice(base.length) || '/';
       const [path, q] = h.split('?'); const qs = new URLSearchParams(q || '');
       const s = Object.assign({}, DEF); keys.forEach(k => { if (qs.get(k)) s[k] = qs.get(k); });
       const p = path.split('/').filter(Boolean);
@@ -81,13 +92,13 @@
       const nMore = more.filter(f => s[f.key] !== DEF[f.key]).length;
       const sortSel = '<select class="dg-sel" data-k="sort" aria-label="Sort">' + C.sorts.map(([v, t]) => '<option value="' + v + '"' + (v === s.sort ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>';
       return '<div class="dg-bar" role="group" aria-label="Filter and sort">' + prim.map(f => sel(f)).join('') + sortSel +
-        (more.length ? '<details class="dg-more"' + (nMore || sessionStorage.getItem('dg-more') === '1' ? ' open' : '') + '><summary>More filters' + (nMore ? ' (' + nMore + ')' : '') + '</summary><div class="dg-more-panel">' +
+        (more.length ? '<details class="dg-more"' + (nMore || sessionStorage.getItem(MORE) === '1' ? ' open' : '') + '><summary>More filters' + (nMore ? ' (' + nMore + ')' : '') + '</summary><div class="dg-more-panel">' +
           more.map(f => '<label>' + esc(f.label) + sel(f) + '</label>').join('') + '</div></details>' : '') + '</div>';
     }
     function bind(s){
-      root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => { location.hash = '#/' + query(Object.assign({}, s, { [el.dataset.k]: el.value })); }));
-      const m = root.querySelector('.dg-more'); if (m) m.addEventListener('toggle', () => sessionStorage.setItem('dg-more', m.open ? '1' : '0'));
-      const c = root.querySelector('.dg-clear'); if (c) c.addEventListener('click', () => { location.hash = '#/' + query(Object.assign({}, DEF, { sort: s.sort })); });
+      root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => { location.hash = H('/') + query(Object.assign({}, s, { [el.dataset.k]: el.value })); }));
+      const m = root.querySelector('.dg-more'); if (m) m.addEventListener('toggle', () => sessionStorage.setItem(MORE, m.open ? '1' : '0'));
+      const c = root.querySelector('.dg-clear'); if (c) c.addEventListener('click', () => { location.hash = H('/') + query(Object.assign({}, DEF, { sort: s.sort })); });
     }
 
     function gallery(st){
@@ -96,33 +107,34 @@
       const tiles = [...by.entries()].map(([k, list]) => ({ g: groups.get(k), list, rep: C.pick(list, s) }));
       if (s.sort !== DEF.sort) tiles.sort((a, b) => C.sortValue(a.rep, s) - C.sortValue(b.rep, s) || a.g.name.localeCompare(b.g.name));
       else tiles.sort((a, b) => a.g.name.localeCompare(b.g.name));
-      root.innerHTML = '<h1 class="dg-h1">' + esc(C.title) + '</h1>' + filterBar(s) +
+      root.innerHTML = (C.crumb ? '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + esc(C.crumb.href) + '">\u2190 ' + esc(C.crumb.text) + '</a></nav>' : '') +
+        '<h1 class="dg-h1">' + esc(C.title) + '</h1>' + filterBar(s) +
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
         (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
           const v = C.tile(t.rep, t.g, s);
-          return '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="#/g/' + esc(t.g.key) + query(s, { sel: t.rep.id }) + '">' + media(t.rep) +
+          return '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="' + H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }) + '">' + media(t.rep) +
             '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '') +
             '<span class="dg-link">' + esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span></span></a></li>';
         }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
         (C.foot ? '<div class="dg-foot">' + C.foot(s) + '</div>' : '');
       bind(s);
-      const last = sessionStorage.getItem('dg-last');
-      if (last) { sessionStorage.removeItem('dg-last'); const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) t.scrollIntoView({ block: 'center' }); }
+      const last = sessionStorage.getItem(LAST);
+      if (last) { sessionStorage.removeItem(LAST); const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) t.scrollIntoView({ block: 'center' }); }
     }
 
     function range(st){
-      const g = groups.get(st.group); if (!g) { location.hash = '#/'; return; }
+      const g = groups.get(st.group); if (!g) { location.replace(H('/')); return; }
       const s = st.s, q = query(s);
       let list = g.items.map(id => items.get(id));
       const sel = st.sel && items.get(st.sel) && items.get(st.sel).group === g.key ? st.sel : null;
       if (sel) list = [items.get(sel)].concat(list.filter(i => i.id !== sel));
-      sessionStorage.setItem('dg-last', g.key);
-      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="#/' + q + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
+      sessionStorage.setItem(LAST, g.key);
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
         '<h1 class="dg-h1">' + esc(g.name) + '</h1><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
-          return '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="#/g/' + esc(g.key) + '/' + esc(it.id) + q + '">' + media(it) +
+          return '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + H('/g/') + esc(g.key) + '/' + esc(it.id) + q + '">' + media(it) +
             '<h2 class="dg-name">' + esc(v.itemName) + '</h2><div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             (C.rangeNote ? C.rangeNote(it, s, off) : '') + '</a></li>';
         }).join('') + '</ul></div>';
@@ -130,13 +142,13 @@
 
     function detail(st){
       const g = groups.get(st.group), it = items.get(st.item);
-      if (!g || !it || it.group !== g.key) { location.hash = '#/'; return; }
+      if (!g || !it || it.group !== g.key) { location.replace(H('/')); return; }
       const s = st.s, q = query(s), ids = g.items, i = ids.indexOf(it.id);
       const prev = i > 0 ? items.get(ids[i - 1]) : null, next = i < ids.length - 1 ? items.get(ids[i + 1]) : null;
-      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="#/' + q + '">' + esc(C.words.allLink) + '</a> / <a href="#/g/' + esc(g.key) + query(s, { sel: it.id }) + '">' + esc(g.name) + '</a></nav>' +
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">' + esc(C.words.allLink) + '</a> / <a href="' + H('/g/') + esc(g.key) + query(s, { sel: it.id }) + '">' + esc(g.name) + '</a></nav>' +
         '<div class="dg-detail' + (hasImg(it) ? '' : ' is-noimg') + '">' + (hasImg(it) ? '<div>' + media(it, true) + '</div>' : '') + '<div>' + C.detail(it, g, s) +
-        '<div class="dg-pn">' + (prev ? '<a href="#/g/' + esc(g.key) + '/' + esc(prev.id) + q + '">\u2190 ' + esc(prev.name) + '</a>' : '<span></span>') +
-        (next ? '<a href="#/g/' + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
+        '<div class="dg-pn">' + (prev ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(prev.id) + q + '">\u2190 ' + esc(prev.name) + '</a>' : '<span></span>') +
+        (next ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
     }
 
     function render(){
@@ -144,8 +156,39 @@
       if (st.item) detail(st); else if (st.group) range(st); else gallery(st);
       if (st.group) window.scrollTo(0, 0);
     }
+    if (!o.controlled) { window.addEventListener('hashchange', render); render(); }
+    return { render };
+  }
+
+  /* The opening view: equally weighted choices, each a whole-card link straight into its collection. A credit link
+     a supplier's grant requires sits above the card's own link, so it stays a separate, working link. */
+  function mountChoices(root, X){
+    const ctl = {};
+    Object.entries(X.collections).forEach(([k, C]) => { ctl[k] = mount(root, C, { base: '/' + k, controlled: true }); });
+    let was = null;
+    function choices(){
+      root.innerHTML = '<h1 class="dg-h1">' + esc(X.title) + '</h1><ul class="dg-choices">' + X.choices.map(c => {
+        const im = c.img || {}, chip = im.kind === 'ai' ? (im.label || 'AI illustration') : '';
+        const cap = im.kind === 'ai' && im.caption ? esc(im.caption)
+          : im.credit ? (im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) : '';
+        return '<li class="dg-choice dg-choice--' + esc(c.key) + '"><figure class="dg-choice-media">' +
+          (im.src ? '<img src="' + esc(im.src) + '"' + (im.srcset ? ' srcset="' + esc(im.srcset) + '" sizes="' + esc(im.sizes || '100vw') + '"' : '') + ' alt="' + esc(im.alt) + '"' + (im.width ? ' width="' + im.width + '" height="' + im.height + '"' : '') + ' decoding="async" fetchpriority="high">' : '') +
+          (chip ? '<span class="dg-chip">' + esc(chip) + '</span>' : '') + '</figure>' +
+          '<div class="dg-choice-body"><h2 class="dg-choice-t">' + esc(c.title) + '</h2><p class="dg-choice-d">' + esc(c.desc) + '</p>' +
+          '<a class="dg-choice-go" href="#/' + esc(c.key) + '/">' + esc(c.action) + ' <span aria-hidden="true">\u2192</span></a>' +
+          (cap ? '<p class="dg-choice-cap">' + cap + '</p>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+    }
+    function render(){
+      const h = location.hash || '#/';
+      if (X.legacy && /^#\/g\//.test(h)) { location.replace('#/' + X.legacy + h.slice(1)); return; }
+      const m = h.match(/^#\/([a-z0-9-]+)(?=\/|\?|$)/), k = m && ctl[m[1]] ? m[1] : null;
+      if (k) ctl[k].render(); else choices();
+      const now = k || '';
+      if (now !== was) { window.scrollTo(0, 0); was = now; }
+    }
     window.addEventListener('hashchange', render);
     render();
   }
-  window.PNDiscoveryGallery = { mount, esc };
+  window.PNDiscoveryGallery = { mount, mountChoices, esc };
 })();

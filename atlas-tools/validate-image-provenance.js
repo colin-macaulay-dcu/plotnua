@@ -1852,6 +1852,68 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
 }
 
 /* ── P10 · no AI illustration shares a surface with a supplier name ───── */
+/* WHAT COUNTS AS "BESIDE" (20 Dec 2026). In ordinary markup, the text within 1,200 characters either side of EVERY
+   reference to the asset (previously only the first). Inside a <script type="application/json"> data block that a
+   page renders from, character distance means nothing: the record before or after the image's own record is a
+   different building, and is not shown with the image. There the association is the record that holds the image
+   (the outermost array element that contains it) PLUS every object in the same block that the record refers to by key or id
+   and that carries a name -- its maker, for example -- because those are what a renderer puts beside it. That is
+   never narrower than what is on screen with the image: a record that names another supplier, or that points at
+   another supplier's maker entry, is still caught. A data block that does not parse falls back to the window. */
+function associationText(html, asset) {
+  const blocks = [];
+  const re = /<script\b[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  for (let m; (m = re.exec(html));) {
+    const s = m.index + m[0].indexOf('>') + 1;
+    blocks.push({ s, e: s + m[1].length, body: m[1] });
+  }
+  const parts = [];
+  const doneBlocks = new Set();
+  for (let i = html.indexOf(asset); i !== -1; i = html.indexOf(asset, i + asset.length)) {
+    const b = blocks.find(x => i >= x.s && i < x.e);
+    if (b) {
+      if (doneBlocks.has(b)) continue;
+      let data = null;
+      try { data = JSON.parse(b.body); } catch { data = null; }
+      if (data !== null) {
+        doneBlocks.add(b);
+        const named = new Map();               // key/id value -> object carrying a name
+        const recs = [];
+        const walk = (o, rec) => {
+          if (Array.isArray(o)) { for (const v of o) walk(v, rec || ((v && typeof v === 'object') ? v : null)); return; }
+          if (o && typeof o === 'object') {
+            for (const k of ['key', 'id', 'slug']) {
+              if (typeof o[k] === 'string' && (typeof o.name === 'string' || typeof o.title === 'string')) {
+                named.set(o[k], o);
+              }
+            }
+            for (const v of Object.values(o)) walk(v, rec);
+            return;
+          }
+          if (typeof o === 'string' && o.includes(asset)) recs.push(rec || data);
+        };
+        walk(data, null);
+        const strings = o => {
+          const out = [];
+          const w = x => { if (Array.isArray(x)) x.forEach(w);
+                           else if (x && typeof x === 'object') Object.values(x).forEach(w);
+                           else if (typeof x === 'string') out.push(x); };
+          w(o); return out;
+        };
+        for (const rec of recs) {
+          parts.push(JSON.stringify(rec));
+          for (const v of strings(rec)) {
+            const ref = named.get(v);
+            if (ref && ref !== rec) parts.push(JSON.stringify(ref));
+          }
+        }
+        continue;
+      }
+    }
+    parts.push(html.slice(Math.max(0, i - 1200), i + 1200));
+  }
+  return parts.length ? parts.join('\n') : null;
+}
 {
   const ai = records.filter(r => r.class === 'AI_ILLUSTRATION');
   if (!ai.length) {
@@ -1876,9 +1938,8 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         /* The same <figure>, caption or card as a supplier's name. Scoped to
            a window around the asset reference rather than the whole page, so
            a supplier mentioned elsewhere on a long page is not a violation. */
-        const i = html.indexOf(r.asset);
-        if (i === -1) continue;
-        const win = html.slice(Math.max(0, i - 1200), i + 1200);
+        const win = associationText(html, r.asset);
+        if (win === null) continue;
         /* The licensed-photography exception: the bound organisation's name
            may appear ONLY inside its exact required credit, and that credit
            must then be there. Every other organisation is refused as before. */
@@ -1899,7 +1960,10 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
             for (const credit of credits) seen = seen.split(credit).join(' ');
             if (lab.ok) seen = seen.split(lab.disclosure).join(' ');
           }
-          if (seen.includes(o)) {
+          /* A whole name, not letters inside a longer one: "Nua Modular" is not beside an image captioned for
+             "TeachNua Modular Living". A name followed by a possessive or punctuation still matches. */
+          const esc = o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (new RegExp('(?<![\\p{L}\\p{N}])' + esc + '(?![\\p{L}\\p{N}])', 'u').test(seen)) {
             problems.push(`${r.asset} on ${page} sits beside ${o}`);
           }
         }
