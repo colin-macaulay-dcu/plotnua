@@ -1,0 +1,405 @@
+{
+  "schema": "plotnua.proposed-atlas-updates.v1",
+  "date": "2026-12-20",
+  "status": "DRAFT — not written to Atlas. For founder review.",
+  "base": "appoLZFWesvoPhZGR",
+  "scope": "Display corrections for the eight Modern under-€10k products imported on 20 Dec 2026. No product, price or availability record changes; no price Status is promoted; Adman (recagT4dAtSxxdqv4) untouched; the conditional Modular Solutions 2.2 × 3 m office stays out.",
+  "unchanged": {
+    "Garden Room 6.2 primary price recn7u77oVFxM7MSj": "€4,950 incl. VAT, Starting From, Verified, Primary — unchanged",
+    "Garden Room 6.2 installed record recaWLqsuBUVGY8kt": "€6,450–€6,700, VAT Unknown, Partially Verified, not primary — unchanged and never promoted",
+    "Seven supply-only price records": "Partially Verified — unchanged"
+  },
+  "creates": [
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Garden Room 6.2 — Irish Availability",
+        "Product": [
+          "recjCt5vi3lQI51az"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster (a €250 regional supplement). Base and site works are separate.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://mymodular.ie/models/garden-room-6-2 configurator (delivery region options), read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Garden Room 6.2 — External Finish",
+        "Product": [
+          "recjCt5vi3lQI51az"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "STEEL CLADDING — white or grey with a black frame; every colour at no extra cost. The grey option is the Modern exterior. Hot-dip galvanised, powder-coated steel frame.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://mymodular.ie/models/garden-room-6-2 specification ('Exterior cladding: Steel — white or grey with black frame'; 'All colours are included at no extra cost'), read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Garden Room 15 — Irish Availability",
+        "Product": [
+          "recq454i8b37nHj3J"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://mymodular.ie/models/garden-room-15 configurator, read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Garden Room 15 — External Finish",
+        "Product": [
+          "recq454i8b37nHj3J"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "STEEL CLADDING — anthracite with an anthracite frame.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://mymodular.ie/models/garden-room-15 specification ('Exterior cladding: Steel — anthracite with anthracite frame'), read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "2.2 × 2.9 m Garden Room — Irish Availability",
+        "Product": [
+          "recSy28REoWPQ2Qa4"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+        "Evidence Scope": "Organisation-Wide",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/delivery-information/ and the Shed.ie product pages, rechecked 20 Dec 2026. (The earlier nationwide statement on /product/2200x3900-garden-room/ now redirects to the 2 × 4 m page.)"
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "2.2 × 2.9 m Garden Room — External Finish",
+        "Product": [
+          "recSy28REoWPQ2Qa4"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "PROFILED STEEL WALL PANELS — anthracite and silver-grey, on an anthracite galvanised steel frame, with anthracite uPVC windows and door.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/product/2-2x2-9m-garden-room/, reviewed 19–20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "2 × 4 m Garden Room (3.9 × 2.2 m) — Irish Availability",
+        "Product": [
+          "rec1hwUPmBOpE720N"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+        "Evidence Scope": "Organisation-Wide",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/delivery-information/ and the Shed.ie product pages, rechecked 20 Dec 2026. (The earlier nationwide statement on /product/2200x3900-garden-room/ now redirects to the 2 × 4 m page.)"
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "2 × 4 m Garden Room (3.9 × 2.2 m) — External Finish",
+        "Product": [
+          "rec1hwUPmBOpE720N"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "WOOD-EFFECT COMPOSITE CLADDING — on a galvanised steel frame. The cladding colour is not stated.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/product/2x4m-garden-room/ ('Wood-effect composite exterior cladding'), read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "1.9 × 2 m Garden Room (2.2 × 1.9 m) — Irish Availability",
+        "Product": [
+          "recrZuGDCLuEY9w70"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+        "Evidence Scope": "Organisation-Wide",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/delivery-information/ and the Shed.ie product pages, rechecked 20 Dec 2026. (The earlier nationwide statement on /product/2200x3900-garden-room/ now redirects to the 2 × 4 m page.)"
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "1.9 × 2 m Garden Room (2.2 × 1.9 m) — External Finish",
+        "Product": [
+          "recrZuGDCLuEY9w70"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "WOOD-EFFECT COMPOSITE CLADDING — on an anthracite galvanised steel frame, with anthracite uPVC windows and door.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Verified",
+        "Source Notes": "https://shed.ie/product/1-9x2m-garden-room/ ('Wood-effect composite exterior cladding'), read 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Premium Insulated Modular Office 4 × 2.3 m — Irish Availability",
+        "Product": [
+          "rec5JjZcCvvHUER5p"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Delivery can be arranged nationwide'. Delivery cost is not published.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal dealer listing 42338608 (Modular Solutions, New Ross), rechecked 20 Dec 2026. Marketplace evidence."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Premium Insulated Modular Office 4 × 2.3 m — External Finish",
+        "Product": [
+          "rec5JjZcCvvHUER5p"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "STEEL SANDWICH PANEL EXTERIOR — 'Modern anthracite exterior finish' (RAL 7016), steel-framed, with a steel access door.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal dealer listing 42338608, rechecked 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Site / Portable Office Cabin 6 × 2.3 m — Irish Availability",
+        "Product": [
+          "recKMy1t1NZCWrbjG"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Nationwide delivery available, quoted separately depending on location', with crane or HIAB lifting where required.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal dealer listing 42346391 (Modular Solutions, New Ross), rechecked 20 Dec 2026. Marketplace evidence."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Site / Portable Office Cabin 6 × 2.3 m — External Finish",
+        "Product": [
+          "recKMy1t1NZCWrbjG"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "STEEL SANDWICH PANEL EXTERIOR — Anthracite Grey RAL 7016, hot-dip galvanised and powder-coated steel, with a guttered roof.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal dealer listing 42346391, rechecked 20 Dec 2026."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Home Office 20 ft × 8 ft — Irish Availability",
+        "Product": [
+          "recerG20eefrISl2y"
+        ],
+        "Feature": [
+          "reca3fzZcpdCqLXUv"
+        ],
+        "Value Text": "AVAILABLE ACROSS IRELAND — the trader listing states 'Nationwide delivery available at an additional cost'; collection from Kilmallock, Co. Limerick, is also offered.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal trader listing 36662852 (Contain Yourself), rechecked 20 Dec 2026. Marketplace evidence."
+      }
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "fields": {
+        "Product Feature Value Name": "Home Office 20 ft × 8 ft — External Finish",
+        "Product": [
+          "recerG20eefrISl2y"
+        ],
+        "Feature": [
+          "recYyUhIDzGjcOhuh"
+        ],
+        "Value Text": "STEEL MODULAR UNIT — the exterior colour is not stated.",
+        "Evidence Scope": "Product-Specific",
+        "Status": "Partially Verified",
+        "Source Notes": "DoneDeal trader listing 36662852, rechecked 20 Dec 2026."
+      }
+    }
+  ],
+  "updates": [
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "recQUXxRXuXQI4IQJ",
+      "name": "Site / Portable Office Cabin 6 × 2.3 m — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION UNKNOWN — SUPPLY-ONLY price. The listing describes a panelised, fast-assembly unit that needs no specialist tools; who assembles it, and at what cost, is not stated."
+      },
+      "proposed": {
+        "Value Text": "SUPPLY ONLY. The published price is for the unit only. The listing describes a panelised, fast-assembly unit that needs no specialist tools, but does not say who assembles it or what assembly costs. Delivery is quoted separately."
+      },
+      "why": "The price record is supply-only. The old lead phrase INSTALLATION UNKNOWN reads as \"scope not stated\" on Your Plot, so the supply-only scope never showed."
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "rec4mHA4lYPZFqXj1",
+      "name": "Home Office 20 ft × 8 ft — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION UNKNOWN — SUPPLY-ONLY price. The unit is supplied fully assembled for collection in Limerick; delivery and placement on site cost extra (quote)."
+      },
+      "proposed": {
+        "Value Text": "SUPPLY ONLY. The published price is for the unit, supplied fully assembled for collection in Kilmallock, Co. Limerick. Delivery and placement on site cost extra (quote)."
+      },
+      "why": "As above: the unit price is supply-only, and INSTALLATION UNKNOWN hid that scope."
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "recFqUqcYpdIlnIGL",
+      "name": "2.2 × 2.9 m Garden Room — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price. 'Delivery and assembly are available at an additional cost'; the cost is not published."
+      },
+      "proposed": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only."
+      },
+      "why": "Same meaning, reworded only so Your Plot can read the lead phrase. With the current wording the card printed the raw heading \"INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price\" instead of \"Installation available as an option\", and the product could not be recognised as supply-only."
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "recVCyo3cYdAt7tZ4",
+      "name": "2 × 4 m Garden Room (3.9 × 2.2 m) — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price. 'Delivery and assembly are available at an additional cost'; the cost is not published."
+      },
+      "proposed": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only."
+      },
+      "why": "Same meaning, reworded only so Your Plot can read the lead phrase. With the current wording the card printed the raw heading \"INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price\" instead of \"Installation available as an option\", and the product could not be recognised as supply-only."
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "recUCNB0jWl0Ztxdd",
+      "name": "1.9 × 2 m Garden Room (2.2 × 1.9 m) — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price. 'Delivery and assembly are available at an additional cost'; the cost is not published."
+      },
+      "proposed": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only."
+      },
+      "why": "Same meaning, reworded only so Your Plot can read the lead phrase. With the current wording the card printed the raw heading \"INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price\" instead of \"Installation available as an option\", and the product could not be recognised as supply-only."
+    },
+    {
+      "table": "Product Feature Values",
+      "tableId": "tbl7wGyTgJ2mzjdOh",
+      "recordId": "rec1zEXSiqJyDVgpm",
+      "name": "Premium Insulated Modular Office 4 × 2.3 m — Installation Model",
+      "current": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price. The listing says 'Ready for immediate delivery and installation' but publishes no delivery or installation price; electrics are included but fitted to order."
+      },
+      "proposed": {
+        "Value Text": "INSTALLATION AVAILABLE (OPTIONAL). The listing says it is ready for immediate delivery and installation but publishes no price for either, so the published price is supply only. Electrics are included but fitted to order."
+      },
+      "why": "Same meaning, reworded only so Your Plot can read the lead phrase. With the current wording the card printed the raw heading \"INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price\" instead of \"Installation available as an option\", and the product could not be recognised as supply-only."
+    },
+    {
+      "table": "Products",
+      "tableId": "tblMiUcO4OT9ia2aE",
+      "recordId": "recjCt5vi3lQI51az",
+      "name": "Garden Room 6.2 — Notes (correction)",
+      "current": {
+        "Notes (excerpt)": "Installed total excluding base: €6,450 Leinster / €6,700 elsewhere, so this is the one INSTALLED budget match under €10k in this import."
+      },
+      "proposed": {
+        "Notes (replace excerpt)": "Indicative totals with MyModular's delivery-and-installation add-on, before the base and any VAT on the add-on: €6,450 Leinster / €6,700 elsewhere. These are NOT a verified installed price and NOT an installed budget match. The verified €4,950 'from' price is supply-only (unit only)."
+      },
+      "why": "Founder correction, 20 Dec 2026: the verified €4,950 starting price is supply-only; the indicative installed totals stay outside verified installed-budget matches."
+    },
+    {
+      "table": "Product Pricing",
+      "tableId": "tblqsjmkTrwSct7gv",
+      "recordId": "recaWLqsuBUVGY8kt",
+      "name": "Garden Room 6.2 — unit plus delivery and installation, base excluded — Notes (correction)",
+      "current": {
+        "Notes (excerpt)": "This is the installed budget-match evidence for the under-€10k Modern batch."
+      },
+      "proposed": {
+        "Notes (replace excerpt)": "Indicative only: unit plus MyModular's delivery-and-installation add-on, before the base and any VAT on the add-on. Not a verified installed price and not a budget match; it stays non-primary and Partially Verified."
+      },
+      "why": "As above."
+    },
+    {
+      "table": "Product Pricing",
+      "tableId": "tblqsjmkTrwSct7gv",
+      "recordId": "recn7u77oVFxM7MSj",
+      "name": "Garden Room 6.2 — unit 'from' price — Price Record Name (correction)",
+      "current": {
+        "Price Record Name": "Garden Room 6.2 — unit 'from' price"
+      },
+      "proposed": {
+        "Price Record Name": "Garden Room 6.2 — unit 'from' price (supply-only)"
+      },
+      "why": "Name the scope on the verified record, as on the other seven."
+    }
+  ]
+}
