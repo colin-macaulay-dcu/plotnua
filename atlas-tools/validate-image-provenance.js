@@ -967,15 +967,30 @@ const FOUNDER_SHEDIE_COMPACT_CARDS = [
     "ai_inputs": ["exec-f8c23c68-58b6-4ad8-a9c2-b862d843ad33.png (AI-generated prior draft by PlotNua, sha256 0930a49f3b0ce565f348cc15fc347d7f38fb465c1742cb4c9f21cc7004832fe2; not a supplier photograph)"]
   }
 ].map(card => ({ ...card, decision: FOUNDER_SHEDIE_COMPACT_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS].find(card =>
+/* PN-FDR-2026-12-20-MYMODULAR-GARDEN-ROOM-6-2 (Colin MacAulay, 20 Dec 2026): founder-approved OpenAI ImageGen illustration for the MyModular
+   Garden Room 6.2 card only (Atlas recjCt5vi3lQI51az), an edit of PlotNua's own AI draft (ai_inputs). Pinned like
+   FOUNDER_SHEDIE_COMPACT_CARDS. Record: governance/PN-FDR-2026-12-20-MYMODULAR-GARDEN-ROOM-6-2.md. */
+const FOUNDER_MYMODULAR_62_DECISION = "PN-FDR-2026-12-20-MYMODULAR-GARDEN-ROOM-6-2";
+const FOUNDER_MYMODULAR_62_CARDS = [
+  {
+    "sha256": "fcb8dc9c8a8b868259286da756b8255632b3cea02f02e5f00084b35afaf56487",
+    "asset": "assets/img/fcb8dc9c8a8b8682.webp",
+    "original_sha256": "6cef8df4c7659810665e0a464ba413add53a841e3c4b784f8b8a34be083dcdaf",
+    "product_id": "recjCt5vi3lQI51az",
+    "organisation": "MyModular",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+    "ai_inputs": ["exec-33f19604-5419-4f9c-bd82-566df535818d.png (AI-generated prior draft by PlotNua, sha256 a13d49032ded78731681c90a0bba0a0db2e5b7bc5f8dc48d3d420472a2ae09ee; not a supplier photograph)"]
+  }
+].map(card => ({ ...card, decision: FOUNDER_MYMODULAR_62_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
