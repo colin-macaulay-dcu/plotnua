@@ -4,6 +4,12 @@
   "reviewed": "2026-11-27",
   "contacts": [
     {
+      "address": "info@cprtransport.ie",
+      "kind": "public-business-contact",
+      "published_on": "https://www.cprtransport.ie/contact/; plotart/services.html (CPR Transport listing)",
+      "reason": "Public business enquiry address on the provider website; listing authorised 20 December 2026."
+    },
+    {
       "address": "movingart@mauriceward.com",
       "kind": "public-business-contact",
       "published_on": "plotart/services.html (Maurice Ward Art Handling listing)",

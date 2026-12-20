@@ -1,0 +1,24 @@
+{
+  "what": "CPR Transport official website logo; downloaded byte-exact on 20 December 2026. Listing-only permission recorded.",
+  "rights": "image-rights-records.json ORG-CPRTRANSPORT / IPO-CPRTRANSPORT-20261220",
+  "originals": {
+    "logo": {
+      "supplied_as": "https://www.cprtransport.ie/wp-content/uploads/2019/07/cpr-new-logo.png",
+      "sha256": "ec53168d0f9057b8f416f9d9b313bc90a736697a479a898b62343ca54c3c2741",
+      "pixels": [
+        369,
+        133
+      ]
+    }
+  },
+  "copies": {
+    "cprtransport-logo.png": {
+      "sha256": "ec53168d0f9057b8f416f9d9b313bc90a736697a479a898b62343ca54c3c2741",
+      "bytes": 21206,
+      "pixels": [
+        369,
+        133
+      ]
+    }
+  }
+}

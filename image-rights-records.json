@@ -1833,6 +1833,46 @@
       "listing_review": {
         "state": "NOT_REQUIRED"
       }
+    },
+    {
+      "organisation_record": "recAeMSOnPcAaSPFg",
+      "organisation_code": "ORG-CPRTRANSPORT",
+      "organisation_name": "CPR Transport Ltd",
+      "permission_outcome": "Granted — Founder Confirmed",
+      "permitted_domain": "cprtransport.ie",
+      "required_credit": null,
+      "permitted_delivery_hosts": null,
+      "evidence": "Founder supplied confirmation of CPR Transport's email permission on 20 December 2026 for website logo and vehicle photograph on its PlotArt listing. Private evidence reference PN-EVID-RIGHTS-IPO-CPRTRANSPORT-20261220; Atlas Image Permission Outreach IPO-CPRTRANSPORT-20261220 (recBz9RMlGHvLpKnu).",
+      "conditions": [],
+      "note": "Only the official logo from https://www.cprtransport.ie/wp-content/uploads/2019/07/cpr-new-logo.png is published. Hosted byte-exact copy, not hotlinked; no company vehicle photograph identified. On CPR Transport's own listing only; remove on request. No partnership or endorsement implied.",
+      "atlas_permission_record": "recBz9RMlGHvLpKnu",
+      "atlas_permission_ref": "IPO-CPRTRANSPORT-20261220",
+      "permission_date": "2026-12-20",
+      "permission": {
+        "state": "GRANTED",
+        "ref": "IPO-CPRTRANSPORT-20261220",
+        "record": "recBz9RMlGHvLpKnu",
+        "date": "2026-12-20",
+        "scope": [
+          "feature",
+          "imagery",
+          "logo",
+          "hosting"
+        ],
+        "conditions": [
+          "named-images-only",
+          "remove-on-request"
+        ],
+        "pre_live_review_requested": false
+      },
+      "listing_review": {
+        "state": "CONFIRMED",
+        "confirmed_at": "2026-12-20",
+        "requested_by": "founder",
+        "note": "Provider gave explicit permission for listing and imagery. Founder instructed proceeding without a further preview round."
+      },
+      "public_visibility": "PUBLISHABLE",
+      "hold_reason": null
     }
   ]
 }
