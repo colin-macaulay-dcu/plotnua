@@ -12,7 +12,7 @@
     "typicalHomeowner",
     "sources"
   ],
-  "productCount": 456,
+  "productCount": 458,
   "recordCounts": {
     "alternatives": 416,
     "bestFor": 416,
@@ -20,7 +20,7 @@
     "planningConsiderations": 416,
     "strengths": 416,
     "typicalHomeowner": 416,
-    "sources": 346
+    "sources": 348
   },
   "products": {
     "recrZuGDCLuEY9w70": {
@@ -8888,6 +8888,12 @@
         "status": "Verified"
       }
     },
+    "rec5JjZcCvvHUER5p": {
+      "sources": {
+        "text": "DoneDeal dealer listing 42338608 (Modular Solutions, Wexford), state Published, price \u20ac6,250, rechecked live 20 Dec 2026. Marketplace evidence, not a first-party page.",
+        "evidenceScope": null
+      }
+    },
     "recyqFWqZEX7pnIiv": {
       "sources": {
         "text": "https://boothsgardenstudios.co.uk/garden-gyms",
@@ -9712,6 +9718,12 @@
       "strengths": {
         "text": "VENTILATION IS THE FEATURE THAT SEPARATES A REAL GYM ROOM FROM A CONVERTED SHED, and this product is designed with it in mind. Sustained exercise generates heat and moisture that a standard sealed garden office handles badly, and a supplier designing around that requirement is solving the problem most home gyms actually run into. SHOMERA IS AN ESTABLISHED IRISH SUPPLIER, so specification and installation happen under Irish conditions. NOT ESTABLISHED: no floor area, dimensions, height, ventilation specification, U-value, warranty or price is published \u2014 the design intent is recorded, the performance is not.",
         "evidenceScope": "Product-Specific"
+      }
+    },
+    "recKMy1t1NZCWrbjG": {
+      "sources": {
+        "text": "DoneDeal dealer listing 42346391 (Modular Solutions, Wexford), state Published, 'Price: \u20ac7,500 + VAT / \u20ac9,225 including VAT', rechecked live 20 Dec 2026. Marketplace evidence, not a first-party page.",
+        "evidenceScope": null
       }
     },
     "rec2si77KhUCXZugl": {

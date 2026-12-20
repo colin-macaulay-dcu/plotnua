@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 650,
- "eligibleCount": 638,
- "highConfidenceCount": 213,
+ "sourceGardenRoomCount": 652,
+ "eligibleCount": 640,
+ "highConfidenceCount": 215,
  "withCaveatCount": 425,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,7 +17,7 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 329,
+ "confirmedIrishAvailabilityCount": 331,
  "unknownIrishAvailabilityCount": 321,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
@@ -25,14 +25,14 @@
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
   "verified": 338,
-  "present-unverified": 63,
+  "present-unverified": 65,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 70,
+ "organisationCount": 71,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "8cfa9a96ecf48008976a01234b4ea30078356fdae6154c0cf5e755d9d2f4093e",
+ "governedDigest": "eec9d75ac6c6d049cc5550a9ddb89fdf494723dc164bcfda1b23283665cd6fc2",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -73073,6 +73073,155 @@
    "priceState": "held"
   },
   {
+   "id": "rec5JjZcCvvHUER5p",
+   "name": "Premium Insulated Modular Office 4 × 2.3 m (RAL 7016)",
+   "organisation": "Modular Solutions",
+   "productId": "rec5JjZcCvvHUER5p",
+   "productCode": "",
+   "productName": "Premium Insulated Modular Office 4 × 2.3 m (RAL 7016)",
+   "productType": "Prefabricated garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec0XnaK0sUugLG1p",
+     "name": "Modular Solutions"
+    }
+   ],
+   "productUrl": "https://www.donedeal.ie/gardensheds-for-sale/premium-insulated-modular-office-4m-x-2-3m-7016/42338608",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Modular Solutions."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Delivery can be arranged nationwide'. Delivery cost is not published.",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 6250,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Partially Verified",
+    "includesVat": "Unknown",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Delivery can be arranged nationwide'. Delivery cost is not published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). The listing says it is ready for immediate delivery and installation but publishes no price for either, so the published price is supply only. Electrics are included but fitted to order.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "cladding": {
+     "text": "STEEL SANDWICH PANEL EXTERIOR — 'Modern anthracite exterior finish' (RAL 7016), steel-framed, with a steel access door.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "NOT STATED — no base specification or base cost published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "deliveryBasis": {
+     "text": "NOT INCLUDED IN ANY STATED PRICE — 'Delivery can be arranged nationwide'. Not priced.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    }
+   },
+   "price": 6250,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "recX5O8hQ3lCKvEwS"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recX5O8hQ3lCKvEwS"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
+  },
+  {
    "id": "recyqFWqZEX7pnIiv",
    "name": "QC8 Gym",
    "organisation": "Booths Garden Studios",
@@ -78289,6 +78438,155 @@
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
    "priceState": "on-request"
+  },
+  {
+   "id": "recKMy1t1NZCWrbjG",
+   "name": "Site / Portable Office Cabin 6 × 2.3 m (RAL 7016)",
+   "organisation": "Modular Solutions",
+   "productId": "recKMy1t1NZCWrbjG",
+   "productCode": "",
+   "productName": "Site / Portable Office Cabin 6 × 2.3 m (RAL 7016)",
+   "productType": "Prefabricated garden office",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec0XnaK0sUugLG1p",
+     "name": "Modular Solutions"
+    }
+   ],
+   "productUrl": "https://www.donedeal.ie/plantmachinery-for-sale/6m-x-2-3m-site-office-portable-office-cabin/42346391",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Modular Solutions."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Nationwide delivery available, quoted separately depending on location', with crane or HIAB lifting where required.",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 9225,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Partially Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "STEEL SANDWICH PANEL EXTERIOR — Anthracite Grey RAL 7016, hot-dip galvanised and powder-coated steel, with a guttered roof.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "installationModel": {
+     "text": "SUPPLY ONLY. The published price is for the unit only. The listing describes a panelised, fast-assembly unit that needs no specialist tools, but does not say who assembles it or what assembly costs. Delivery is quoted separately.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "NOT STATED — no base specification or base cost published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — the dealer listing states 'Nationwide delivery available, quoted separately depending on location', with crane or HIAB lifting where required.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    },
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — nationwide delivery quoted separately by location; can include crane/HIAB lifting into place.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Partially Verified"
+    }
+   },
+   "price": 9225,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "rec9vesuWWoxkFU3B"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec9vesuWWoxkFU3B"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
   },
   {
    "id": "rec2si77KhUCXZugl",
