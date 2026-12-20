@@ -54249,6 +54249,83 @@
         "product-card"
       ],
       "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, for Atlas record rec5JjZcCvvHUER5p only (shown with €6,250 supply-only, VAT not stated); staged in draft PR #285; publication through the release workflow only"
+    },
+    {
+      "asset": "assets/img/838b248ba8757459.webp",
+      "sha256": "838b248ba8757459f72bd5e4c587f71eda4a7dbfec59f5f6b912128f35727986",
+      "bytes": 152214,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern under €10k (supply-only, €7,400 excl. VAT): Contain Yourself Home Office 20 ft × 8 ft (new), pale grey",
+      "decision_ref": "PN-FDR-2026-12-20-CONTAIN-YOURSELF-20X8",
+      "atlas_product_id": "recerG20eefrISl2y",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-20"
+      },
+      "prompt": "Edit the supplied AI illustration of the specific pale grey Contain Yourself 20 × 8 ft office. Preserve proportions, pale grey subtle vertical steel cladding, off-white structural frame and fascia, flat roof, integrated corner lifting apertures and garden setting. Make five exact changes: (1) Move the camera to the opposite side of the entrance end, a front-left three-quarter angle. The blank LONG elevation recedes into the LEFT half of the frame, and the SHORT entrance end faces us on the RIGHT. Do not mirror the openings: on that entrance end facing the viewer the solid grey door is on the LEFT and the single white-framed portrait window is on its RIGHT. (2) Seen from outside, the single door handle is on the LEFT edge of the door and hinges are on the RIGHT edge nearer the window. (3) Lower the whole window so its top is clearly below the top of the door. (4) Remove both forklift holes from the short entrance chassis rail so it is one continuous solid pale rail; retain two small existing forklift openings on the visible LEFT long side rail only. Retain the integrated lifting apertures up at the corner blocks. (5) Pull the same 3:2 camera back 20–25 percent, with generous clear space all around the entire building for responsive cropping. No new openings or details. No lettering or overlay.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 20 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its image input was the AI-generated prior draft named in reference_inputs. DoneDeal listing 36662852 (gallery image 1) was used for research and independent review only; no seller image was supplied to the generator."
+      },
+      "reference_inputs": [
+        "exec-aabcdbbb-41c3-4b6d-98df-252ef34259cb.png (AI-generated prior draft by PlotNua, sha256 4ed799580fb4621088eddca148592feb7824c3268220dcdff5d17e9f71229834; not a supplier photograph)"
+      ],
+      "ai_generated_inputs": [
+        {
+          "filename": "exec-aabcdbbb-41c3-4b6d-98df-252ef34259cb.png",
+          "sha256": "4ed799580fb4621088eddca148592feb7824c3268220dcdff5d17e9f71229834",
+          "bytes": 2342665,
+          "pixels": [
+            1536,
+            1024
+          ],
+          "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-aabcdbbb-41c3-4b6d-98df-252ef34259cb.png (hash verified in the build workspace, 20 Dec 2026)",
+          "kind": "AI-generated prior draft (OpenAI ImageGen in ChatGPT), founder-stated as the image input to the final call",
+          "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-20T17:12:39.569775+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+          "supplier_photograph": false
+        }
+      ],
+      "research_sources": [
+        "DoneDeal listing 36662852, gallery image 1 (research and independent review only; not an image input)"
+      ],
+      "specification_source": "DoneDeal listing 36662852 (Contain Yourself): new 20 ft × 8 ft home office, €7,400 plus VAT, supply-only; not used as an image input",
+      "original": {
+        "filename": "exec-dd93a974-8e5a-47b5-b682-0b42fcfc2436.png",
+        "sha256": "6732c410fc57944da76eea14ea4d3e9a5bf9d11ae7716a89fc36b08e7e5449e1",
+        "bytes": 2507815,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-dd93a974-8e5a-47b5-b682-0b42fcfc2436.png; hash verified in the build workspace",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-20T17:15:29.045404+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+        "credential_review": {
+          "status": "DISCREPANCY_RECORDED",
+          "finding": "The output credential (signed 2026-12-20T17:15:29Z) records c2pa.created with digital source type trainedAlgorithmicMedia and 0 ingredients, so it does not show the image input the founder reports for the final call (exec-aabcdbbb).",
+          "investigation": "The stated input exists, is 1536 x 1024 like the output, and its own OpenAI credential (signed 2026-12-20T17:12:39Z) predates the output and also records only c2pa.created with 0 ingredients. Side-by-side review shows the output is an edit of that input (same pale grey unit, off-white frame, flat roof, corner lifting apertures and garden). The credential is treated as silent on image inputs, not as evidence that none were used. Generation history is recorded as the founder stated it; the credential result is preserved unchanged.",
+          "reviewed": "2026-12-20"
+        }
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "838b248ba8757459f72bd5e4c587f71eda4a7dbfec59f5f6b912128f35727986"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any seller image as an input. Supplier-approved imagery pending."
+      },
+      "approval_scope": "Approval applies to the pictured configuration (solid grey door on the left and one white-framed portrait window on the right of the entrance end; blank long elevation). The window sits slightly lower than on the listing; the founder accepted this as a minor difference.",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, for Atlas record recerG20eefrISl2y only (shown with €7,400 excl. VAT, supply-only); staged in draft PR #285; publication through the release workflow only"
     }
   ],
   "legacy_undeclared": [

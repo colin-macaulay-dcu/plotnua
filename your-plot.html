@@ -40910,6 +40910,14 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   /* 20 DEC 2026 (draft, founder-approved, PN-FDR-2026-12-20-SHEDIE-COMPACT-1-9X2): Shed.ie 1.9 × 2 m (2.2 × 1.9 m) only.
      Original exec-63c8810c (sha256 7d34f3c0…0783). The Shed.ie 2 × 4 m illustration belongs to its own model and is not used here. */
   const PN_U10_CARD_IMAGES = {
+    /* 20 DEC 2026 (draft, founder-approved, PN-FDR-2026-12-20-CONTAIN-YOURSELF-20X8): Contain Yourself 20 × 8 ft office only. Original exec-dd93a974
+       (sha256 6732c410…49e1), an edit of PlotNua's own AI draft exec-aabcdbbb. DoneDeal listing 36662852 was research only. Approval covers the
+       pictured configuration; the slightly lower window was accepted as a minor difference. */
+    "recerG20eefrISl2y": {
+      "src": "assets/img/838b248ba8757459.webp",
+      "alt": "AI concept illustration of a 20 by 8 foot pale grey steel office with fine vertical cladding, an off-white frame, a flat roof, a solid grey door and one white-framed window on the end, on a gravel pad in a garden",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
     /* 20 DEC 2026 (draft, founder-approved, PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3): Modular Solutions 4 × 2.3 m office only. Original exec-0f958be6
        (sha256 7a885a58…df8e), an edit of PlotNua's own AI draft exec-e52730bb. DoneDeal listing 42338608 was research only. */
     "rec5JjZcCvvHUER5p": {
@@ -41523,6 +41531,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const supLine = sup.length ? (sup.length === 1 ? 'One more is a supply-only price' : sup.length + ' more are supply-only prices')
       + ' published by the seller and not yet verified in Atlas, so ' + (sup.length === 1 ? 'it is not a budget match. ' : 'they are not budget matches. ') : '';
     const supHead = sup.length ? sup.length + ' supply-only ' + (sup.length === 1 ? 'price' : 'prices') : '';
+    const pnSlAllSupply = !wildcard && (pub.length + sup.length) > 0 && pub.concat(sup).every(e => pnSlScope(e.product).kind === 'supply');
     if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n + pub.length + sup.length));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, cardImages)));
@@ -41553,11 +41562,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
         + (lowerShown ? ', and ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
       const shownTotal = pub.length + sup.length;
-      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget' + (shownTotal ? ', but ' + shownTotal + ' published ' + (shownTotal === 1 ? 'price is' : 'prices are') + ' worth checking.' : '.');
+      /* 20 DEC 2026 (draft): when every room shown is priced supply-only, say so and say what the unit price leaves out. */
+      const supOnlyShown = pnSlAllSupply;
+      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget' + (shownTotal ? ', but ' + shownTotal + ' published '
+        + (supOnlyShown ? 'supply-only ' + (shownTotal === 1 ? 'price is' : 'prices are') : (shownTotal === 1 ? 'price is' : 'prices are')) + ' worth checking.' : '.');
       sub = 'No ' + styledRoom + ' with a verified price in this band meets the shortlist criteria.'
         + (pub.length ? (sup.length ? (pub.length === 1 ? ' The first room shown is' : ' The first ' + pub.length + ' rooms shown are') : ' The rooms shown are')
           + ' published without VAT, without saying whether VAT is included, or as a “from” price.' : '')
         + (sup.length ? ' ' + (pub.length ? supLine.trim() : supLine.trim().replace(/^(One more is|\d+ more are)/, m => m.startsWith('One') ? 'It is' : 'They are')) : '')
+        + (supOnlyShown ? ' ' + (shownTotal === 1 ? 'It is a unit price' : 'All ' + shownTotal + ' are unit prices') + ': delivery, fitting, the base and any applicable VAT can affect the total.' : '')
         + (lowerShown ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
         + (lowerShown ? '. ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option is' : 'options are') + ' listed.' : '.');
@@ -41571,7 +41584,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlText('pnSlSub', sub);
     const leadH = pnSl('pnSlLeadH');
     leadH.hidden = !(band && (n || pub.length || sup.length));
-    leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
+    /* 20 DEC 2026 (draft): "Within your budget" only above verified matches. With none, the cards are published prices, not matches. */
+    leadH.textContent = wildcard ? 'Budget matches and Wildcard' : !band ? ''
+      : n ? 'Within your budget' : pnSlAllSupply ? 'Published supply-only prices' : 'Published prices to check';
     grid.hidden = !n && !wildcard && !pub.length && !sup.length;
     const lowerSec = pnSl('pnSlLower');
     lowerSec.hidden = !lowerShown;
