@@ -952,17 +952,33 @@ const FOUNDER_BATCH1_CARDS = [
 ].map(card => ({
   ...card, ...(card.product_key ? { product_id: null } : {}), decision: FOUNDER_BATCH1_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS].find(card =>
+/* PN-FDR-2026-12-20-SHED-FACTORY-OMG-VERTICAL (Colin MacAulay, 20 Dec 2026): founder-approved OpenAI ImageGen
+   illustration for the Shed Factory Ultimate OMG 16 x 10 ft card (vertical anthracite cladding), replacing 8fdd4917.
+   Pinned like FOUNDER_BATCH1_CARDS. Record: governance/PN-FDR-2026-12-20-SHED-FACTORY-OMG-VERTICAL.md. */
+const FOUNDER_OMG_VERTICAL_DECISION = "PN-FDR-2026-12-20-SHED-FACTORY-OMG-VERTICAL";
+const FOUNDER_OMG_VERTICAL_CARDS = [
+  {
+    "sha256": "8685b0972f404fc3aaf7efb3246b3f2497d477d9b73c28efb98e51f5d383c39e",
+    "asset": "assets/img/8685b0972f404fc3.webp",
+    "original_sha256": "490dc75a40a09e7df338cbf73737c18405fc21961d19231438c985592f20a50f",
+    "product_key": "shed-factory-ultimate-omg-16x10",
+    "organisation": "Shed Factory Ireland",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+    "ai_inputs": ["exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png (AI-generated prior draft by PlotNua, sha256 fffbfa5dfba22ed529622f73648203ee5dee0bec10d1d9448173f70e6c0821b1; not a supplier photograph)"]
+  }
+].map(card => ({ ...card, product_id: null, decision: FOUNDER_OMG_VERTICAL_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_OMG_VERTICAL_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_OMG_VERTICAL_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_OMG_VERTICAL_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
-    ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
+    /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
+    ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
   && (r.supplier_permission || {}).status === 'NOT_GRANTED');
