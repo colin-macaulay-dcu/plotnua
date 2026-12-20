@@ -6,9 +6,9 @@
   "categories": [
     "sources"
   ],
-  "productCount": 341,
+  "productCount": 343,
   "recordCounts": {
-    "sources": 341
+    "sources": 343
   },
   "products": {
     "recMYX68xsyrwVoR1": {
@@ -734,6 +734,18 @@
     "recUnUAWq0TWkNO5C": {
       "sources": {
         "text": "https://gardenofficesolutions.ie/garden-room-cost/",
+        "evidenceScope": null
+      }
+    },
+    "recq454i8b37nHj3J": {
+      "sources": {
+        "text": "https://mymodular.ie/models/garden-room-15 (product page and configurator, read 20 Dec 2026); https://mymodular.ie/ (homepage VAT statement, read 20 Dec 2026).",
+        "evidenceScope": null
+      }
+    },
+    "recjCt5vi3lQI51az": {
+      "sources": {
+        "text": "https://mymodular.ie/models/garden-room-6-2 (product page and configurator, read 20 Dec 2026); https://mymodular.ie/ (homepage: 'All prices are \"from\" prices including VAT', read 20 Dec 2026).",
         "evidenceScope": null
       }
     },

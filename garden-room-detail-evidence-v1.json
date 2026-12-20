@@ -12,7 +12,7 @@
     "typicalHomeowner",
     "sources"
   ],
-  "productCount": 451,
+  "productCount": 453,
   "recordCounts": {
     "alternatives": 416,
     "bestFor": 416,
@@ -20,7 +20,7 @@
     "planningConsiderations": 416,
     "strengths": 416,
     "typicalHomeowner": 416,
-    "sources": 341
+    "sources": 343
   },
   "products": {
     "recD12mXzhW3zEo1K": {
@@ -3995,6 +3995,18 @@
       "typicalHomeowner": {
         "text": "An Irish homeowner in Kildare or a neighbouring county with a completely clear back garden and a requirement that genuinely needs the extra metre \u2014 a large studio, a multi-room layout, a practice with a waiting area. Budget is not the constraint; specification and finish are what they are buying, and they want the building erected by the supplier's own team with the electrics fitted, the interior painted and the foundations inside the price. They are the buyer who most needs to do two things before signing: establish in writing whether the published 26.4 m2 is the EXTERNAL footprint, because the 3.6 m2 planning margin depends entirely on that answer, and ask what the EUR 6,100 step over the 25 m2 model actually buys, since no published specification difference explains it. NOT THIS BUYER: anyone with any existing structure in the garden; anyone outside the regional footprint; anyone for whom the 25 m2 model would do, which on the published evidence is most people considering this size.",
         "evidenceScope": "Product-Specific"
+      }
+    },
+    "recq454i8b37nHj3J": {
+      "sources": {
+        "text": "https://mymodular.ie/models/garden-room-15 (product page and configurator, read 20 Dec 2026); https://mymodular.ie/ (homepage VAT statement, read 20 Dec 2026).",
+        "evidenceScope": null
+      }
+    },
+    "recjCt5vi3lQI51az": {
+      "sources": {
+        "text": "https://mymodular.ie/models/garden-room-6-2 (product page and configurator, read 20 Dec 2026); https://mymodular.ie/ (homepage: 'All prices are \"from\" prices including VAT', read 20 Dec 2026).",
+        "evidenceScope": null
       }
     },
     "rec4Ze6W85ZIfsAMp": {

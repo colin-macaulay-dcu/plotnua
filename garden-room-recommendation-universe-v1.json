@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 645,
- "eligibleCount": 633,
- "highConfidenceCount": 208,
+ "sourceGardenRoomCount": 647,
+ "eligibleCount": 635,
+ "highConfidenceCount": 210,
  "withCaveatCount": 425,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,22 +17,22 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 324,
+ "confirmedIrishAvailabilityCount": 326,
  "unknownIrishAvailabilityCount": 321,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
-  "verified": 337,
-  "present-unverified": 59,
+  "verified": 338,
+  "present-unverified": 60,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 68,
+ "organisationCount": 69,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "b879130f8b7ba4c3713e0a7a6d65e3bb30f0461a8e5634eebb899a850836e273",
+ "governedDigest": "223bf6e6b233d82a82683b7bcbedc404235abe1961d34f8b06544619f72707d7",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -30465,6 +30465,303 @@
     "lastPriceCheck": "2026-10-26",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "DIY OR INSTALLED"
+   },
+   "priceState": "eligible"
+  },
+  {
+   "id": "recq454i8b37nHj3J",
+   "name": "Garden Room 15",
+   "organisation": "MyModular",
+   "productId": "recq454i8b37nHj3J",
+   "productCode": "",
+   "productName": "Garden Room 15",
+   "productType": "Insulated steel garden room configuration",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFOSrPpRgTkJmFd",
+     "name": "MyModular"
+    }
+   ],
+   "productUrl": "https://mymodular.ie/models/garden-room-15",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: MyModular."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster.",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 8950,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Starting From",
+    "status": "Partially Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — delivery is bundled with installation as one add-on: +€1,500 Leinster; +€250 more outside Leinster.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "STEEL CLADDING — anthracite with an anthracite frame.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "SEPARATE BASE COST — not included. MyModular offers own base, basic pads (+€795), hardcore base and pads (+€1,950) or concrete base (+€2,450) as estimates, finalised after site inspection.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level",
+     "status": "Partially Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL) — priced add-on +€1,500 Leinster, +€1,750 elsewhere. The €8,950 'from' price is the unit only (supply-only); installed total €10,450 / €10,700 excluding base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 8950,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "recFwiBpNlpiV0QqK"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Starting From",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": true,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recFwiBpNlpiV0QqK"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Starting From",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recjCt5vi3lQI51az",
+   "name": "Garden Room 6.2",
+   "organisation": "MyModular",
+   "productId": "recjCt5vi3lQI51az",
+   "productCode": "",
+   "productName": "Garden Room 6.2",
+   "productType": "Insulated steel garden room configuration",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recFOSrPpRgTkJmFd",
+     "name": "MyModular"
+    }
+   ],
+   "productUrl": "https://mymodular.ie/models/garden-room-6-2",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "verified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: MyModular."
+    ],
+    "caveats": [],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster (a €250 regional supplement)",
+     "irishAvailabilityScope": "Product-Specific",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 2,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 4950,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Starting From",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 2
+   },
+   "features": {
+    "foundationBaseRequirement": {
+     "text": "SEPARATE BASE COST — not included. Options: own base; basic pads +€795; hardcore base and pads +€1,950; concrete base +€2,450. Supplier: base prices are estimates finalised after site inspection.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "STEEL CLADDING — white or grey with a black frame; every colour at no extra cost. The grey option is the Modern exterior. Hot-dip galvanised, powder-coated steel frame.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — MyModular's configurator offers delivery and installation in all four provinces: +€1,500 in Leinster, and +€1,750 in Munster, Connacht or Ulster (a €250 regional supplement). Base and site works are separate.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL) — priced add-on: delivery and installation +€1,500 Leinster, +€1,750 elsewhere. The €4,950 'from' price is the unit only; installed total €6,450 / €6,700 excluding base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — delivery is bundled with installation as one add-on: +€1,500 Leinster; Munster, Connacht and Ulster +€250 more (+€1,750). VAT basis of the add-on not separately stated.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 4950,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [],
+   "priceRecordIds": [
+    "recaWLqsuBUVGY8kt",
+    "recn7u77oVFxM7MSj"
+   ],
+   "priceRecordIdsAvailable": 2,
+   "priceStatus": "Verified",
+   "priceType": "Starting From",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "EXPLICIT",
+   "priceIsRangeFloor": true,
+   "priceSafeForMatching": true,
+   "priceFreshUntil": "2027-06-18",
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recaWLqsuBUVGY8kt",
+     "recn7u77oVFxM7MSj"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 2,
+    "status": "Verified",
+    "priceType": "Starting From",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
    },
    "priceState": "eligible"
   },
