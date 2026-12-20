@@ -47,7 +47,6 @@ BODY = """<div class="oafe">
     <div class="oafe-intro">
       <p class="oafe-statement">%s</p>
       <p class="oafe-explainer">Through Original Art. For Everyone., we are inviting an individual or business to sponsor the purchase of an original work by a practising Irish artist at their full agreed price. PlotArt would help the artwork find a home with someone who might otherwise struggle to afford original art.</p>
-      <p class="oafe-meta">A new initiative from PlotArt.</p>
     </div>
   </section>
   <section class="oafe-benefits" aria-labelledby="oafe-benefits-h">
@@ -56,6 +55,16 @@ BODY = """<div class="oafe">
       <div><h3>For the artist</h3><p>A full-price sale, recognition for their creative work and the opportunity to reach new audiences.</p></div>
       <div><h3>For the recipient</h3><p>The opportunity to own an original Irish artwork and enjoy it as part of everyday life.</p></div>
       <div><h3>For the sponsor</h3><p>A meaningful way to support Irish creativity, demonstrate generosity, connect with new audiences and receive recognition for making art more accessible.</p></div>
+    </div>
+  </section>
+  <section class="oafe-people" aria-labelledby="oafe-people-h">
+    <h2 id="oafe-people-h">The people behind the initiative</h2>
+    <p class="oafe-people-note">To be announced as the initiative develops.</p>
+    <div class="oafe-people-grid">
+      <div class="oafe-person"><div class="oafe-person-space" aria-hidden="true"></div><h3>Patrons</h3></div>
+      <div class="oafe-person"><div class="oafe-person-space" aria-hidden="true"></div><h3>Sponsors</h3></div>
+      <div class="oafe-person"><div class="oafe-person-space" aria-hidden="true"></div><h3>Artists</h3></div>
+      <div class="oafe-person"><div class="oafe-person-space" aria-hidden="true"></div><h3>Recipients</h3></div>
     </div>
   </section>
   <section class="oafe-partner" aria-labelledby="oafe-partner-h">
