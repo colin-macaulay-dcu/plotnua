@@ -40535,6 +40535,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   const PN_SL_PRICE_EXCLUDES = {
     recagT4dAtSxxdqv4: 'Concrete base required and not included in the €9,995 (an upstand concrete base you arrange). Connection to the mains supply is also extra.',
   };
+  const PN_SL_BASE_REQUIRED = { recagT4dAtSxxdqv4: 'concrete base' };
   function pnSlSupplyOnlyFigure(p){
     const e = (p && p.priceEvidence) || {};
     if (p.price !== undefined && p.price !== null) return null;          /* a usable price takes the normal path */
@@ -40695,6 +40696,12 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       return 'Supply-only price published by the seller and not yet verified in Atlas: not counted as a match for your ' + band.label + ' budget' + style;
     if (entry.pnSlSection === 'published' || (loose && entry.pnSlSection === 'lower'))
       return 'Published as ' + loose + ', so we cannot confirm it against your ' + band.label + ' budget' + style;
+    /* 20 DEC 2026 (draft, founder) — a required base outside the price: the budget line says so. */
+    const baseReq = PN_SL_BASE_REQUIRED[entry.product.id];
+    if (entry.pnSlSection === 'in-band' && baseReq)
+      return 'The ' + buys + ' is within your ' + band.label + ' budget, but the required ' + baseReq + ' is extra and can take your total above it' + style;
+    if (entry.pnSlSection === 'lower' && baseReq)
+      return 'Below your ' + band.label + ' budget (' + buys + ', before the required ' + baseReq + ')' + style;
     if (entry.pnSlSection === 'in-band') return 'Within your ' + band.label + ' budget (' + buys + ')' + style;
     if (entry.pnSlSection === 'lower') return 'Below your ' + band.label + ' budget (' + buys + ')' + style;
     return '';
