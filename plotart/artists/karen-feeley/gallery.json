@@ -38,10 +38,15 @@
    "dhash": "93a638321659377e",
    "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
    "stem": "belief-1"
+  },
+  {
+   "dhash": "8e173539397b730b",
+   "source_sha256": "ac2a529c05fff27d949a7eb2665967f1c0ad355a1fa27cc45fd585ac2a3a22d7",
+   "stem": "pet-portrait-example-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-19T16:28:48.637Z",
+  "approved_at": "2026-12-20T21:06:03.181Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-19T16:28:48.637Z",
   "licence_accepted_at": "2026-12-17T13:18:00.792Z",
@@ -49,7 +54,7 @@
   "permission_ref": "PA-PERM-anugf55tyx9",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -331,6 +336,63 @@
    "slug": "belief",
    "title": "Belief",
    "w_cm": 15,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "not_for_sale",
+   "d_cm": null,
+   "description": null,
+   "framing_option": "bespoke",
+   "h_cm": 20,
+   "id": "wzzcbt3i207",
+   "images": [
+    {
+     "alt": "Example of a Pet Portrait",
+     "aspect": 0.77662,
+     "derivatives": [
+      {
+       "file": "pet-portrait-example-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        466,
+        600
+       ]
+      },
+      {
+       "file": "pet-portrait-example-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        932,
+        1200
+       ]
+      },
+      {
+       "file": "pet-portrait-example-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1553,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2990,
+      3850
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Pastel on Pastelmat",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "pet-portrait-example",
+   "title": "Pet Portrait Example",
+   "w_cm": 25,
    "year": 2026
   }
  ]
