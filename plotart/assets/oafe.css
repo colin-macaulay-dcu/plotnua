@@ -1,5 +1,5 @@
 /* Original Art. For Everyone. (founder brief, 3 Dec 2026): the campaign teaser's own identity inside PlotArt.
-   Ivory #F4F0EB throughout; anthracite #27282A for type and fine lines only. No dark panels, gradients or cards.
+   Ivory #F4F0EB throughout; anthracite #27282A for type and fine lines, with neutral holding frames for participants.
    The standard PlotArt header and footer markup is unchanged (guard L24); only their colours follow the page here.
    The approved master poster is shown whole, unaltered, never cropped or redrawn. */
 body.pa-oafe{
@@ -38,7 +38,6 @@ body.pa-oafe :where(a):focus-visible{ outline:2px solid var(--oafe-anth); outlin
 .oafe-intro{ order:1; padding-bottom:clamp(8px, 2vw, 32px); max-width:34rem; }
 .oafe-statement{ font-family:var(--sans); font-weight:300; font-size:clamp(28px, 3.1vw, 44px); line-height:1.2; letter-spacing:-.012em;
   color:var(--oafe-anth); margin:0; text-wrap:balance; }
-.oafe-meta{ margin:clamp(28px, 3vw, 44px) 0 0; padding-top:18px; border-top:1px solid var(--oafe-hair); font-size:16px; line-height:1.6; color:var(--oafe-anth-2); }
 .oafe-explainer{ margin:24px 0 0; font-size:18px; line-height:1.6; color:var(--oafe-anth-2); }
 
 .oafe-benefits{ margin-top:clamp(64px, 8vw, 112px); padding-top:clamp(28px, 3vw, 40px); border-top:1px solid var(--oafe-anth); }
@@ -47,6 +46,14 @@ body.pa-oafe .oafe-benefits h2{ font-family:var(--sans); font-weight:400; font-s
 body.pa-oafe .oafe-benefit-grid h3{ font-family:var(--sans); font-weight:500; font-size:21px; line-height:1.25; color:var(--oafe-anth); margin:0 0 12px; }
 .oafe-benefit-grid p{ margin:0; font-size:18px; line-height:1.6; color:var(--oafe-anth-2); }
 @media (max-width:720px){ .oafe-benefit-grid{ grid-template-columns:1fr; gap:28px; } }
+
+.oafe-people{ margin-top:clamp(64px, 8vw, 112px); padding-top:clamp(28px, 3vw, 40px); border-top:1px solid var(--oafe-anth); }
+body.pa-oafe .oafe-people h2{ font-family:var(--sans); font-weight:400; font-size:clamp(24px, 2.2vw, 32px); line-height:1.25; color:var(--oafe-anth); margin:0 0 8px; }
+body.pa-oafe .oafe-people-note{ font-size:17px; color:var(--oafe-anth-2); margin:0 0 28px; }
+.oafe-people-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px, 2.5vw, 32px); }
+.oafe-person-space{ aspect-ratio:4 / 3; background:rgba(39,40,42,.025); border:1px solid var(--oafe-hair); }
+body.pa-oafe .oafe-person h3{ font-family:var(--sans); font-size:clamp(17px, 1.7vw, 22px); font-weight:500; line-height:1.25; color:var(--oafe-anth); margin:12px 0 0; }
+@media (max-width:720px){ .oafe-people-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; } }
 
 .oafe-partner{ margin-top:clamp(72px, 10vw, 152px); padding-top:clamp(28px, 3vw, 40px); border-top:1px solid var(--oafe-anth);
   display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); gap:clamp(24px, 7vw, 120px); align-items:start; }
