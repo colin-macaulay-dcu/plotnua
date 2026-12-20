@@ -35,11 +35,14 @@ CSS_LINE = '<link rel="stylesheet" href="%s"><!-- PN-JOURNEY-CTA v1 css -->' % C
 # page -> (kicker, line, [(label, href, primary?)])
 # Every href below is copied from the page's own closing journey section.
 PAGES = {
+    # Garden Buildings entry (founder instruction, 20 Dec 2026, draft PR #289): the two browse routes replace the old
+    # Eircode entry and open each gallery directly. The page's bridge carries the same two links; the labelled
+    # Eircode checks ("Let PlotNua do the homework", chapter 06 Route B) are unchanged.
     "discovery-living-in-the-garden.html": (
-        "Your garden",
-        "See what your own garden could take: a garden room, or a garden home.",
-        [("Check for a garden room", "your-plot.html?discovery=garden-room", True),
-         ("Check for a garden home", "your-plot.html?discovery=residential", True)]),
+        "Browse the makers",
+        "Garden Buildings",
+        [("Browse garden rooms", "prototype-garden-buildings.html#/rooms/", True),
+         ("Browse garden homes", "prototype-garden-buildings.html#/homes/", True)]),
     "discovery-a-home-for-art.html": (
         "Your home",
         "Two short, private checks. No address or personal details required.",
@@ -124,7 +127,7 @@ def main():
         p = ROOT / name
         s = p.read_text(encoding="utf-8")
         for _, href, _ in spec[2]:
-            target = (ROOT / href.split("?")[0])
+            target = (ROOT / re.split(r"[?#]", href)[0])
             if not target.exists():
                 raise SystemExit("journey missing for %s: %s" % (name, href))
         if mode == "--revert":

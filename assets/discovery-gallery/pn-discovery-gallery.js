@@ -39,6 +39,14 @@
   function mount(root, C, o){
     o = o || {};
     const base = o.base || '', H = p => '#' + base + p, LAST = 'dg-last' + base, MORE = 'dg-more' + base;
+    /* RETURNING TO A GALLERY. Filters live in the address; the scroll position of each gallery view (one address,
+       filters included) is kept in sessionStorage when the visitor leaves it, by opening a range, using Back from
+       another page or leaving the page, and put back when that exact view is shown again. */
+    const SPOS = 'dg-scroll';
+    const spos = () => { try { return JSON.parse(sessionStorage.getItem(SPOS) || '{}'); } catch (e) { return {}; } };
+    const keep = (hash, y) => { try { const m = spos(); m[hash] = Math.round(y); sessionStorage.setItem(SPOS, JSON.stringify(m)); } catch (e) {} };
+    let shown = null;                                    /* the gallery address currently on screen, or null */
+    if (!o.controlled) window.addEventListener('pagehide', () => { if (shown) keep(shown, window.scrollY); });
     const items = new Map(C.items.map(i => [i.id, i])), groups = new Map(C.groups.map(g => [g.key, g]));
     const keys = C.filters.map(f => f.key).concat(['sort']);
     const DEF = Object.fromEntries(C.filters.map(f => [f.key, f.any || 'any']).concat([['sort', C.sorts[0][0]]]));
@@ -132,8 +140,11 @@
         }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
         (C.foot ? '<div class="dg-foot">' + C.foot(s) + '</div>' : '');
       bind(s);
-      const last = sessionStorage.getItem(LAST);
-      if (last) { sessionStorage.removeItem(LAST); const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) t.scrollIntoView({ block: 'center' }); }
+      const last = sessionStorage.getItem(LAST), saved = spos()[location.hash || H('/')];
+      if (last) sessionStorage.removeItem(LAST);
+      if (saved != null) { window.scrollTo(0, saved); return true; }
+      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center' }); return true; } }
+      return false;
     }
 
     function range(st){
@@ -166,12 +177,18 @@
     }
 
     function render(){
+      if (shown && shown !== location.hash) keep(shown, window.scrollY);   /* leaving a gallery view: remember where */
+      shown = null;
       const st = parse();
-      if (st.item) detail(st); else if (st.group) range(st); else gallery(st);
+      let placed = false;
+      if (st.item) detail(st); else if (st.group) range(st); else { placed = gallery(st); shown = location.hash || H('/'); }
       if (st.group) window.scrollTo(0, 0);
+      return placed;
     }
+    /* Leaving this collection for another view of the same page (the opening choices): remember the gallery's place. */
+    function leave(){ if (shown) keep(shown, window.scrollY); shown = null; }
     if (!o.controlled) { window.addEventListener('hashchange', render); render(); }
-    return { render };
+    return { render, leave };
   }
 
   /* The opening view: equally weighted choices, each a whole-card link straight into its collection. A credit link
@@ -193,14 +210,18 @@
           (cap ? '<p class="dg-choice-cap' + (im.kind === 'ai' && im.caption === chip ? ' is-dup' : ' is-credit') + '">' + cap + '</p>' : '') + '</div></li>';
       }).join('') + '</ul>';
     }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   /* the engine puts each view back itself */
     function render(){
       const h = location.hash || '#/';
       if (X.legacy && /^#\/g\//.test(h)) { location.replace('#/' + X.legacy + h.slice(1)); return; }
       const m = h.match(/^#\/([a-z0-9-]+)(?=\/|\?|$)/), k = m && ctl[m[1]] ? m[1] : null;
-      if (k) ctl[k].render(); else choices();
+      if (was && was !== k && ctl[was]) ctl[was].leave();
+      const placed = k ? ctl[k].render() : (choices(), false);
       const now = k || '';
-      if (now !== was) { window.scrollTo(0, 0); was = now; }
+      if (now !== was && !placed) window.scrollTo(0, 0);
+      was = now;
     }
+    window.addEventListener('pagehide', () => { if (was && ctl[was]) ctl[was].leave(); });
     window.addEventListener('hashchange', render);
     render();
   }
