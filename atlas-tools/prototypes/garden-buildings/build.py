@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""PLOTNUA · Garden Buildings gallery: REVIEW PROTOTYPE (20 Dec 2026, not for release).
+"""PLOTNUA · Garden Buildings gallery: release candidate (20 Dec 2026; draft PR #289, not yet released).
 
-Builds prototype-garden-buildings.html, the first page on the reusable Discovery Gallery pattern
+Builds garden-buildings.html, the first page on the reusable Discovery Gallery pattern
 (assets/discovery-gallery/): one tile per maker, a range page per maker, and a details view per building,
 modelled on PlotArt's Contemporary gallery and artist pages.
 
@@ -22,7 +22,7 @@ availability evidence: confirmed Irish delivery counts as nationwide unless the 
 import argparse, html, json, re, unicodedata, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-OUT = ROOT / 'prototype-garden-buildings.html'
+OUT = ROOT / 'garden-buildings.html'   # the production page (founder decision, 20 Dec 2026)
 
 ROI = ['Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny', 'Laois',
        'Leitrim', 'Limerick', 'Longford', 'Louth', 'Mayo', 'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo',
@@ -401,7 +401,7 @@ def main():
     import sys
     sys.path.insert(0, str(ROOT / 'atlas-tools'))
     import pn_header
-    page = 'prototype-garden-buildings.html'
+    page = 'garden-buildings.html'
     out = tpl.replace('<!--HEAD-->', pn_header.head_block(page)).replace('<!--BAR-->', pn_header.bar(page, False, False)) \
              .replace('<!--ROW-->', pn_header.row(page)) \
              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
