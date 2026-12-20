@@ -498,6 +498,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "jane-belton": "fable-1-600.webp",
     "jane-prendergast": "portrait-600.webp",
     "karen-ebbs": "portrait-600.webp",
+    "leah-ward": "portrait-600.webp",
     "lena-fawaz": "portrait-600.webp",
     "louise-shearer": "portrait-600.webp",
     "mark-kavanagh-rasher": "portrait-600.webp",
