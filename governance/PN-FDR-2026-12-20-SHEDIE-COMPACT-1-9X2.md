@@ -15,5 +15,5 @@
 ## Generation history (founder-supplied, 20 Dec 2026)
 
 - **Final call:** an edit. Image input: `exec-f8c23c68-58b6-4ad8-a9c2-b862d843ad33.png` (AI-generated prior draft, SHA-256 `0930a49f3b0ce565f348cc15fc347d7f38fb465c1742cb4c9f21cc7004832fe2`). No supplier photograph was an image input.
-- **Exact prompt:** recorded verbatim in `image-provenance-records.json` (`prompt`).
+- **Exact prompt:** stored word for word in `image-provenance-records.json` (`prompt`).
 - **Content credential:** the output's OpenAI C2PA result is unchanged (0 ingredients). It does not show the image input; the input's own credential also lists 0 ingredients and predates the output. Recorded as a discrepancy (`original.credential_review`), not rewritten.
