@@ -361,6 +361,45 @@
         "Value Text": "INSTALLATION AVAILABLE (OPTIONAL). The listing says it is ready for immediate delivery and installation but publishes no price for either, so the published price is supply only. Electrics are included but fitted to order."
       },
       "why": "Same meaning, reworded only so Your Plot can read the lead phrase. With the current wording the card printed the raw heading \"INSTALLATION AVAILABLE (OPTIONAL) — SUPPLY-ONLY price\" instead of \"Installation available as an option\", and the product could not be recognised as supply-only."
+    },
+    {
+      "table": "Products",
+      "tableId": "tblMiUcO4OT9ia2aE",
+      "recordId": "recjCt5vi3lQI51az",
+      "name": "Garden Room 6.2 — Notes (correction)",
+      "current": {
+        "Notes (excerpt)": "Installed total excluding base: €6,450 Leinster / €6,700 elsewhere, so this is the one INSTALLED budget match under €10k in this import."
+      },
+      "proposed": {
+        "Notes (replace excerpt)": "Indicative totals with MyModular's delivery-and-installation add-on, before the base and any VAT on the add-on: €6,450 Leinster / €6,700 elsewhere. These are NOT a verified installed price and NOT an installed budget match. The verified €4,950 'from' price is supply-only (unit only)."
+      },
+      "why": "Founder correction, 20 Dec 2026: the verified €4,950 starting price is supply-only; the indicative installed totals stay outside verified installed-budget matches."
+    },
+    {
+      "table": "Product Pricing",
+      "tableId": "tblqsjmkTrwSct7gv",
+      "recordId": "recaWLqsuBUVGY8kt",
+      "name": "Garden Room 6.2 — unit plus delivery and installation, base excluded — Notes (correction)",
+      "current": {
+        "Notes (excerpt)": "This is the installed budget-match evidence for the under-€10k Modern batch."
+      },
+      "proposed": {
+        "Notes (replace excerpt)": "Indicative only: unit plus MyModular's delivery-and-installation add-on, before the base and any VAT on the add-on. Not a verified installed price and not a budget match; it stays non-primary and Partially Verified."
+      },
+      "why": "As above."
+    },
+    {
+      "table": "Product Pricing",
+      "tableId": "tblqsjmkTrwSct7gv",
+      "recordId": "recn7u77oVFxM7MSj",
+      "name": "Garden Room 6.2 — unit 'from' price — Price Record Name (correction)",
+      "current": {
+        "Price Record Name": "Garden Room 6.2 — unit 'from' price"
+      },
+      "proposed": {
+        "Price Record Name": "Garden Room 6.2 — unit 'from' price (supply-only)"
+      },
+      "why": "Name the scope on the verified record, as on the other seven."
     }
   ]
 }
