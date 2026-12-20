@@ -7040,43 +7040,35 @@
     },
     {
       "asset": "assets/brand/plotart-favicon-32.png",
-      "sha256": "6e8b135f824f85da29fdeb2cf984fe56d502eda09ae33a92aec6a60cd7603ae1",
-      "bytes": 1598,
+      "sha256": "6192576c714fb2930fb27b13f5c77d4a5ea45b8b91e5b67a3bf29245576a47f1",
+      "bytes": 2072,
       "pixels": [
         32,
         32
       ],
       "class": "BRAND_MARK",
-      "what": "The PlotArt Organic P, simplified for small sizes: the same traced P with its lines thickened, warm ivory #F4F0EB on an anthracite #27282A rounded square; used for: PlotArt pages' browser-tab icon",
+      "what": "PlotArt Organic P in dark charcoal on the founder's ivory background, cropped to the mark for the website icon.",
       "brand": {
         "name": "PlotArt Organic P logo",
-        "master_file": "6BA70520-15A0-488F-9D76-B49FA53824B0.png (founder's Mac, PlotNua/04 Brand/New PlotArt P; unchanged): the Organic P, off-white lines on black",
-        "master_sha256": "01ea16f70dfda1fa9875e63b11758fa73413dfd5d39b2ba85b2d64cf4614a9a5",
+        "master_file": "PlotArt-Instagram-Ivory.jpg (founder's supplied ivory lockup)",
+        "master_sha256": "bca526b73700b19e351495e1421df7d7f52537510897ac132481cee1a5af6456",
         "master_pixels": [
-          1254,
-          1254
-        ],
-        "lockup_reference": "P - final White on Black.png (same folder; sha256 bd6c966f…): proportions of the P above the wordmark; the wordmark itself is typeset, not traced"
+          1080,
+          1350
+        ]
       },
       "origin": {
-        "method": "Supplied by the founder as the approved PlotArt Organic P reference artwork (19 Nov 2026); how the master was made is not recorded here",
-        "date": "2026-11-19",
-        "c2pa_evidence": {
-          "read_with": "PNG chunk inspection, 19 Nov 2026",
-          "result": "none present: the supplied masters carry no C2PA manifest (only an eXIf chunk)"
-        }
+        "method": "Founder supplied ivory PlotArt reference artwork and requested its P mark as the icon.",
+        "date": "2026-12-20"
       },
       "processing": [
-        "Organic P traced from the master as vector paths (potrace via potracer, Claude build session, 19 Nov 2026; no generative model involved); the lower ends of the vertical lines fade out with a vector gradient mask as in the master",
-        "Simplified favicon: the traced lines thickened (morphological stroke) so the P and its sweep stay legible at 16-32 px",
-        "Rendered to 32 x 32 PNG (Chromium), metadata-free",
-        "Colour refinement (founder brief 'Warm Ivory, Anthracite and E-Ink Aesthetic', 19 Nov 2026): the lines and wordmark recoloured from off-white #EDEBE7 to warm ivory #F4F0EB; geometry unchanged"
+        "Cropped a square around the P mark without the wordmark; resized with macOS sips to 32 x 32 PNG."
       ],
-      "visible_label": "none: a brand logo depicts no real place, product or person (class BRAND_MARK)",
+      "visible_label": "none: brand logo (class BRAND_MARK)",
       "human_review": {
         "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-11-19",
-        "attests": "Supplied the Organic P reference images and asked for them to be implemented as the PlotArt identity (Organic P Brand Identity Update, Phase 1, 19 Nov 2026). Preview only: production use awaits the founder's release approval."
+        "date": "2026-12-20",
+        "attests": "Requested the ivory P for the PlotArt website icon."
       },
       "permitted_surfaces": [
         "brand"
@@ -7084,43 +7076,35 @@
     },
     {
       "asset": "assets/brand/plotart-apple-touch-180.png",
-      "sha256": "99ae49600acc9eadf8bc4a53d55468872d0735f529cc87e64b3b0a70e3b08ccd",
-      "bytes": 19222,
+      "sha256": "fdbf0808347cbc9b7747bf39ecfa9429c18e6ad15fe199498a18f8588b393f4b",
+      "bytes": 36170,
       "pixels": [
         180,
         180
       ],
       "class": "BRAND_MARK",
-      "what": "The PlotArt Organic P, full lines, warm ivory #F4F0EB on an anthracite #27282A square; used for: PlotArt pages' home-screen icon and the PlotArt Studio sign-in screens",
+      "what": "PlotArt Organic P in dark charcoal on the founder's ivory background, cropped to the mark for the website icon.",
       "brand": {
         "name": "PlotArt Organic P logo",
-        "master_file": "6BA70520-15A0-488F-9D76-B49FA53824B0.png (founder's Mac, PlotNua/04 Brand/New PlotArt P; unchanged): the Organic P, off-white lines on black",
-        "master_sha256": "01ea16f70dfda1fa9875e63b11758fa73413dfd5d39b2ba85b2d64cf4614a9a5",
+        "master_file": "PlotArt-Instagram-Ivory.jpg (founder's supplied ivory lockup)",
+        "master_sha256": "bca526b73700b19e351495e1421df7d7f52537510897ac132481cee1a5af6456",
         "master_pixels": [
-          1254,
-          1254
-        ],
-        "lockup_reference": "P - final White on Black.png (same folder; sha256 bd6c966f…): proportions of the P above the wordmark; the wordmark itself is typeset, not traced"
+          1080,
+          1350
+        ]
       },
       "origin": {
-        "method": "Supplied by the founder as the approved PlotArt Organic P reference artwork (19 Nov 2026); how the master was made is not recorded here",
-        "date": "2026-11-19",
-        "c2pa_evidence": {
-          "read_with": "PNG chunk inspection, 19 Nov 2026",
-          "result": "none present: the supplied masters carry no C2PA manifest (only an eXIf chunk)"
-        }
+        "method": "Founder supplied ivory PlotArt reference artwork and requested its P mark as the icon.",
+        "date": "2026-12-20"
       },
       "processing": [
-        "Organic P traced from the master as vector paths (potrace via potracer, Claude build session, 19 Nov 2026; no generative model involved); the lower ends of the vertical lines fade out with a vector gradient mask as in the master",
-        "Centred on a full-bleed anthracite square (the device rounds the corners)",
-        "Rendered to 180 x 180 PNG (Chromium), metadata-free",
-        "Colour refinement (founder brief 'Warm Ivory, Anthracite and E-Ink Aesthetic', 19 Nov 2026): the lines and wordmark recoloured from off-white #EDEBE7 to warm ivory #F4F0EB; geometry unchanged"
+        "Cropped a square around the P mark without the wordmark; resized with macOS sips to 180 x 180 PNG."
       ],
-      "visible_label": "none: a brand logo depicts no real place, product or person (class BRAND_MARK)",
+      "visible_label": "none: brand logo (class BRAND_MARK)",
       "human_review": {
         "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-11-19",
-        "attests": "Supplied the Organic P reference images and asked for them to be implemented as the PlotArt identity (Organic P Brand Identity Update, Phase 1, 19 Nov 2026). Preview only: production use awaits the founder's release approval."
+        "date": "2026-12-20",
+        "attests": "Requested the ivory P for the PlotArt website icon."
       },
       "permitted_surfaces": [
         "brand"
@@ -65569,6 +65553,96 @@
         "by": "PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS",
         "reason": "Replaced by the corrected text-prompt illustration. File removed from the site."
       }
+    },
+    {
+      "asset": "assets/brand/plotart-favicon-32.png",
+      "sha256": "6e8b135f824f85da29fdeb2cf984fe56d502eda09ae33a92aec6a60cd7603ae1",
+      "bytes": 1598,
+      "pixels": [
+        32,
+        32
+      ],
+      "class": "BRAND_MARK",
+      "what": "The PlotArt Organic P, simplified for small sizes: the same traced P with its lines thickened, warm ivory #F4F0EB on an anthracite #27282A rounded square; used for: PlotArt pages' browser-tab icon",
+      "brand": {
+        "name": "PlotArt Organic P logo",
+        "master_file": "6BA70520-15A0-488F-9D76-B49FA53824B0.png (founder's Mac, PlotNua/04 Brand/New PlotArt P; unchanged): the Organic P, off-white lines on black",
+        "master_sha256": "01ea16f70dfda1fa9875e63b11758fa73413dfd5d39b2ba85b2d64cf4614a9a5",
+        "master_pixels": [
+          1254,
+          1254
+        ],
+        "lockup_reference": "P - final White on Black.png (same folder; sha256 bd6c966f…): proportions of the P above the wordmark; the wordmark itself is typeset, not traced"
+      },
+      "origin": {
+        "method": "Supplied by the founder as the approved PlotArt Organic P reference artwork (19 Nov 2026); how the master was made is not recorded here",
+        "date": "2026-11-19",
+        "c2pa_evidence": {
+          "read_with": "PNG chunk inspection, 19 Nov 2026",
+          "result": "none present: the supplied masters carry no C2PA manifest (only an eXIf chunk)"
+        }
+      },
+      "processing": [
+        "Organic P traced from the master as vector paths (potrace via potracer, Claude build session, 19 Nov 2026; no generative model involved); the lower ends of the vertical lines fade out with a vector gradient mask as in the master",
+        "Simplified favicon: the traced lines thickened (morphological stroke) so the P and its sweep stay legible at 16-32 px",
+        "Rendered to 32 x 32 PNG (Chromium), metadata-free",
+        "Colour refinement (founder brief 'Warm Ivory, Anthracite and E-Ink Aesthetic', 19 Nov 2026): the lines and wordmark recoloured from off-white #EDEBE7 to warm ivory #F4F0EB; geometry unchanged"
+      ],
+      "visible_label": "none: a brand logo depicts no real place, product or person (class BRAND_MARK)",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-11-19",
+        "attests": "Supplied the Organic P reference images and asked for them to be implemented as the PlotArt identity (Organic P Brand Identity Update, Phase 1, 19 Nov 2026). Preview only: production use awaits the founder's release approval."
+      },
+      "permitted_surfaces": [
+        "brand"
+      ],
+      "superseded": "Replaced in place by the founder-requested ivory P on 20 December 2026."
+    },
+    {
+      "asset": "assets/brand/plotart-apple-touch-180.png",
+      "sha256": "99ae49600acc9eadf8bc4a53d55468872d0735f529cc87e64b3b0a70e3b08ccd",
+      "bytes": 19222,
+      "pixels": [
+        180,
+        180
+      ],
+      "class": "BRAND_MARK",
+      "what": "The PlotArt Organic P, full lines, warm ivory #F4F0EB on an anthracite #27282A square; used for: PlotArt pages' home-screen icon and the PlotArt Studio sign-in screens",
+      "brand": {
+        "name": "PlotArt Organic P logo",
+        "master_file": "6BA70520-15A0-488F-9D76-B49FA53824B0.png (founder's Mac, PlotNua/04 Brand/New PlotArt P; unchanged): the Organic P, off-white lines on black",
+        "master_sha256": "01ea16f70dfda1fa9875e63b11758fa73413dfd5d39b2ba85b2d64cf4614a9a5",
+        "master_pixels": [
+          1254,
+          1254
+        ],
+        "lockup_reference": "P - final White on Black.png (same folder; sha256 bd6c966f…): proportions of the P above the wordmark; the wordmark itself is typeset, not traced"
+      },
+      "origin": {
+        "method": "Supplied by the founder as the approved PlotArt Organic P reference artwork (19 Nov 2026); how the master was made is not recorded here",
+        "date": "2026-11-19",
+        "c2pa_evidence": {
+          "read_with": "PNG chunk inspection, 19 Nov 2026",
+          "result": "none present: the supplied masters carry no C2PA manifest (only an eXIf chunk)"
+        }
+      },
+      "processing": [
+        "Organic P traced from the master as vector paths (potrace via potracer, Claude build session, 19 Nov 2026; no generative model involved); the lower ends of the vertical lines fade out with a vector gradient mask as in the master",
+        "Centred on a full-bleed anthracite square (the device rounds the corners)",
+        "Rendered to 180 x 180 PNG (Chromium), metadata-free",
+        "Colour refinement (founder brief 'Warm Ivory, Anthracite and E-Ink Aesthetic', 19 Nov 2026): the lines and wordmark recoloured from off-white #EDEBE7 to warm ivory #F4F0EB; geometry unchanged"
+      ],
+      "visible_label": "none: a brand logo depicts no real place, product or person (class BRAND_MARK)",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-11-19",
+        "attests": "Supplied the Organic P reference images and asked for them to be implemented as the PlotArt identity (Organic P Brand Identity Update, Phase 1, 19 Nov 2026). Preview only: production use awaits the founder's release approval."
+      },
+      "permitted_surfaces": [
+        "brand"
+      ],
+      "superseded": "Replaced in place by the founder-requested ivory P on 20 December 2026."
     }
   ]
 }
