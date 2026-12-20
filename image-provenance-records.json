@@ -54173,6 +54173,82 @@
         "product-card"
       ],
       "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, for Atlas record recjCt5vi3lQI51az only; staged in draft PR #285; publication through the release workflow only"
+    },
+    {
+      "asset": "assets/img/0efb467d202d3f26.webp",
+      "sha256": "0efb467d202d3f26f303f88f973c06cd8c6e0fad90680bc22ea29c0f241eabac",
+      "bytes": 198684,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern under €10k (supply-only, VAT not stated): Modular Solutions Premium Insulated Modular Office 4 × 2.3 m, RAL 7016",
+      "decision_ref": "PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3",
+      "atlas_product_id": "rec5JjZcCvvHUER5p",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-20"
+      },
+      "prompt": "Precisely edit this existing AI illustration of the Modular Solutions RAL 7016 portable office 4 × 2.3 m. Make only five changes. First, replace the current grooves with close-spaced finely embossed vertical steel micro-ribs, noticeably finer and shallower with much less shadow, same anthracite tone. Second, make the door and both windows use slim flush perimeter trim, remove projecting caps and sill extensions while preserving exact openings and positions. Third, retain roof lifting eyes at the same corners but make each loop about half its present height and width. Fourth, make the two front rectangular forklift openings narrower and lower, cut directly flush into the chassis face, with no external collars or welded boxes. Fifth, zoom out 20–25% in the same 3:2 landscape aspect, same viewing angle, same quiet Irish garden and gravel pad, with generous clear space on all sides and the complete roof hardware and chassis within the central 70% of the image. Preserve the same solid door, the two small portrait windows, matching frame and visible corner fasteners, flat roof and original proportions. No new architectural or scene elements, no labels.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 20 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its image input was the AI-generated prior draft named in reference_inputs. The dealer listing (DoneDeal 42338608) was used for research and independent review only; no seller photo was supplied to the generator."
+      },
+      "reference_inputs": [
+        "exec-e52730bb-fe81-439d-85dd-64dce237737b.png (AI-generated prior draft by PlotNua, sha256 b9dc47b789fdd2e83b60cb574edd7cd4139848b65e50e02b308a80a69cc78890; not a supplier photograph)"
+      ],
+      "ai_generated_inputs": [
+        {
+          "filename": "exec-e52730bb-fe81-439d-85dd-64dce237737b.png",
+          "sha256": "b9dc47b789fdd2e83b60cb574edd7cd4139848b65e50e02b308a80a69cc78890",
+          "bytes": 2596686,
+          "pixels": [
+            1536,
+            1024
+          ],
+          "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-e52730bb-fe81-439d-85dd-64dce237737b.png (hash verified in the build workspace, 20 Dec 2026)",
+          "kind": "AI-generated prior draft (OpenAI ImageGen in ChatGPT), founder-stated as the image input to the final call",
+          "content_credentials": "Embedded C2PA manifest read with c2pa-python: OpenAI Media Service API, signed 2026-12-20T16:38:46.656601+00:00; actions c2pa.created (trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+          "supplier_photograph": false
+        }
+      ],
+      "research_sources": [
+        "DoneDeal dealer listing 42338608 (research and independent review only; not an image input)"
+      ],
+      "specification_source": "DoneDeal listing 42338608 (Modular Solutions): 3.92 × 2.32 × 2.51 m, 50 mm insulated sandwich panels, modern anthracite exterior (RAL 7016), double-glazed window, steel access door; not used as an image input",
+      "original": {
+        "filename": "exec-0f958be6-ff37-4217-a44b-84ec126f9c52.png",
+        "sha256": "7a885a58d024c1bdaa345f0b37219cb1fea5d4e00544d1718c3d4c1a9b53df8e",
+        "bytes": 2822619,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-0f958be6-ff37-4217-a44b-84ec126f9c52.png (created 20 Dec 2026 16:44); hash verified in the build workspace",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-20T16:44:55.051410+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+        "credential_review": {
+          "status": "DISCREPANCY_RECORDED",
+          "finding": "The output credential (signed 2026-12-20T16:44:55Z) records c2pa.created with digital source type trainedAlgorithmicMedia and 0 ingredients, so it does not show the image input the founder reports for the final call (exec-e52730bb).",
+          "investigation": "The stated input exists, is 1536 x 1024 like the output, and its own OpenAI credential (signed 2026-12-20T16:38:46Z) predates the output and also records only c2pa.created with 0 ingredients. Side-by-side review shows the output is an edit of that input (same unit, door, two portrait windows, corner fasteners, lifting eyes and garden; finer ribs, flush trim, smaller eyes, flush forklift openings and a wider frame, as the prompt asks). The credential is treated as silent on image inputs, not as evidence that none were used. Generation history is recorded as the founder stated it; the credential result is preserved unchanged.",
+          "reviewed": "2026-12-20"
+        }
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "0efb467d202d3f26f303f88f973c06cd8c6e0fad90680bc22ea29c0f241eabac"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any seller photo as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, for Atlas record rec5JjZcCvvHUER5p only (shown with €6,250 supply-only, VAT not stated); staged in draft PR #285; publication through the release workflow only"
     }
   ],
   "legacy_undeclared": [

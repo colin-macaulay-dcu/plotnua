@@ -982,15 +982,30 @@ const FOUNDER_MYMODULAR_62_CARDS = [
     "ai_inputs": ["exec-33f19604-5419-4f9c-bd82-566df535818d.png (AI-generated prior draft by PlotNua, sha256 a13d49032ded78731681c90a0bba0a0db2e5b7bc5f8dc48d3d420472a2ae09ee; not a supplier photograph)"]
   }
 ].map(card => ({ ...card, decision: FOUNDER_MYMODULAR_62_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS].find(card =>
+/* PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3 (Colin MacAulay, 20 Dec 2026): founder-approved OpenAI ImageGen illustration for the Modular
+   Solutions 4 x 2.3 m office card only (Atlas rec5JjZcCvvHUER5p), an edit of PlotNua's own AI draft (ai_inputs).
+   Record: governance/PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3.md. */
+const FOUNDER_MODSOL_4X23_DECISION = "PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3";
+const FOUNDER_MODSOL_4X23_CARDS = [
+  {
+    "sha256": "0efb467d202d3f26f303f88f973c06cd8c6e0fad90680bc22ea29c0f241eabac",
+    "asset": "assets/img/0efb467d202d3f26.webp",
+    "original_sha256": "7a885a58d024c1bdaa345f0b37219cb1fea5d4e00544d1718c3d4c1a9b53df8e",
+    "product_id": "rec5JjZcCvvHUER5p",
+    "organisation": "Modular Solutions",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+    "ai_inputs": ["exec-e52730bb-fe81-439d-85dd-64dce237737b.png (AI-generated prior draft by PlotNua, sha256 b9dc47b789fdd2e83b60cb574edd7cd4139848b65e50e02b308a80a69cc78890; not a supplier photograph)"]
+  }
+].map(card => ({ ...card, decision: FOUNDER_MODSOL_4X23_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
