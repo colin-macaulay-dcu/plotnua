@@ -40907,6 +40907,15 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
 };
+  /* 20 DEC 2026 (draft, founder-approved, PN-FDR-2026-12-20-SHEDIE-COMPACT-1-9X2): Shed.ie 1.9 × 2 m (2.2 × 1.9 m) only.
+     Original exec-63c8810c (sha256 7d34f3c0…0783). The Shed.ie 2 × 4 m illustration belongs to its own model and is not used here. */
+  const PN_U10_CARD_IMAGES = {
+    "recrZuGDCLuEY9w70": {
+      "src": "assets/img/d3ad6d7506b63cd2.webp",
+      "alt": "AI concept illustration of a compact 2.2 by 1.9 metre garden room with wood-effect composite cladding on an anthracite steel frame, a flat roof edge, a glazed door and a tall window, standing on a steel chassis",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    }
+  };
   const PN_LOGHOUSE_CARD_IMAGES = {
     /* 20 DEC 2026 (founder, image batch 1, PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1): ECO Garden Room 3.0 × 3.0 m,
        External Rendering finish. Text-prompt-only original exec-e4603aaf (sha256 446c107c…d1ed). */
@@ -41487,7 +41496,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
     // The illustrations belong to a product, including when it appears in a different band.
     const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES,
-      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES, ...PN_LOGHOUSE_CARD_IMAGES };
+      ...PN_TRADITIONAL_ENTRY_CARD_IMAGES, ...PN_LOGHOUSE_CARD_IMAGES, ...PN_U10_CARD_IMAGES };
     matches.forEach((e, i) => grid.appendChild(pnSlCard(e, i, cardImages)));
     const pub = (sel.published || []).filter(e => !wildcard || e.product.organisation !== wildcard.product.organisation)
       .slice(0, Math.max(0, PN_SL_MAX - n - (wildcard ? 1 : 0)));
