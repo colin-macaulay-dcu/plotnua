@@ -50,11 +50,12 @@ BODY = """<div class="oafe">
     </div>
   </section>
   <section class="oafe-benefits" aria-labelledby="oafe-benefits-h">
-    <h2 id="oafe-benefits-h">One artwork. Three benefits.</h2>
+    <h2 id="oafe-benefits-h">One artwork. Four benefits.</h2>
     <div class="oafe-benefit-grid">
+      <div><h3>For the patron</h3><p>An opportunity to champion Irish creativity, help widen access to art and lend their voice to a lasting cultural initiative.</p></div>
+      <div><h3>For the sponsor</h3><p>A meaningful way to support Irish creativity, demonstrate generosity, connect with new audiences and receive recognition for making art more accessible.</p></div>
       <div><h3>For the artist</h3><p>A full-price sale, recognition for their creative work and the opportunity to reach new audiences.</p></div>
       <div><h3>For the recipient</h3><p>The opportunity to own an original Irish artwork and enjoy it as part of everyday life.</p></div>
-      <div><h3>For the sponsor</h3><p>A meaningful way to support Irish creativity, demonstrate generosity, connect with new audiences and receive recognition for making art more accessible.</p></div>
     </div>
   </section>
   <section class="oafe-people" aria-labelledby="oafe-people-h">
