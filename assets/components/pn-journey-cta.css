@@ -60,11 +60,3 @@ body aside.pn-jcta a.pn-jcta-btn:focus-visible{ outline:2px solid var(--jc-terra
   body aside.pn-jcta p.pn-jcta-t{ font-size:24px; }
 }
 @media (prefers-reduced-motion:reduce){ .pn-jcta .pn-jcta-btn{ transition:none; } }
-
-/* The fixed "Back" pill (bottom-left, .pn-return) on a desktop Discovery: the band sits directly below the hero, so on
-   arrival it is exactly where the pill floats. Its content starts clear of the pill's footprint (22px + about 100px),
-   so the pill never lies on the band's text or buttons. Phones and touch screens dock the pill in its own bar
-   (pn-identity-discovery.css section 9), so nothing changes there. (20 Dec 2026) */
-@media (min-width:721px) and (hover:hover) and (pointer:fine){
-  body:has(> .pn-return) aside.pn-jcta .pn-jcta-in{ padding-left:max(150px, calc((100vw - 1248px) / 2)); }
-}
