@@ -53988,11 +53988,29 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-20"
       },
+      "prompt": "Precisely edit this attached photograph, preserving original scene, angle, crop, lighting, roof, building geometry, centered pair of doors, cladding, masonry and landscaping. Change ONLY the two windows to tall narrow portrait slit windows, each about 2.6 times as tall as it is wide and about 70 percent of the adjacent door height. Each window is closed and is one uninterrupted single rectangular sheet of glass with a restrained dark perimeter frame, no bars, no horizontal line, no horizontal split, no top light, no transom, no separate sash. One left of and one right of the doors, on respective existing horizontal centres. Patch with original vertical cladding around each new narrower opening. Slightly deepen the existing charcoal base trim along front and visible right side with a modest slim plinth about 1.5 times the existing visible height, preserving threshold. Photorealistic surgical local edit.",
       "prompt_basis": {
-        "status": "PROMPT_PENDING_FROM_FOUNDER",
-        "statement": "The original carries an OpenAI C2PA credential with 0 ingredients (text generation, no image inputs), but the generation prompt was not supplied with the file and is not in the credential. The verbatim prompt must be added here before release; no prompt has been reconstructed or invented."
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 20 Dec 2026 and recorded verbatim. The final call was an edit: its image input was the AI-generated prior draft named in reference_inputs. No supplier photograph was an image input to this call. The words \"attached photograph\" are part of the verbatim prompt. The image actually attached was the earlier AI illustration exec-419fbc47 (an AI-generated image, not a photograph and not a supplier photo)."
       },
-      "reference_inputs": [],
+      "reference_inputs": [
+        "exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png (AI-generated prior draft by PlotNua, sha256 fffbfa5dfba22ed529622f73648203ee5dee0bec10d1d9448173f70e6c0821b1; not a supplier photograph)"
+      ],
+      "ai_generated_inputs": [
+        {
+          "filename": "exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png",
+          "sha256": "fffbfa5dfba22ed529622f73648203ee5dee0bec10d1d9448173f70e6c0821b1",
+          "bytes": 2476525,
+          "pixels": [
+            1536,
+            1024
+          ],
+          "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png (hash verified in the build workspace, 20 Dec 2026)",
+          "kind": "AI-generated prior draft (OpenAI ImageGen in ChatGPT), founder-stated as the image input to the final call",
+          "content_credentials": "Embedded C2PA manifest read with c2pa-python: OpenAI Media Service API, signed 2026-12-20T11:26:35.501865+00:00; actions c2pa.created (trainedAlgorithmicMedia, ChatGPT gpt-image), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+          "supplier_photograph": false
+        }
+      ],
       "specification_source": "https://www.shedfactoryireland.ie/ie/16x10-ultimate-omg-garden-rooms-insulated.html (supplier photographs show vertical boards; not used as an input)",
       "original": {
         "filename": "exec-01b2b242-95ee-4f59-b0b3-dbb481637df6.png",
@@ -54003,7 +54021,13 @@
           1024
         ],
         "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-01b2b242-95ee-4f59-b0b3-dbb481637df6.png (created 20 Dec 2026 11:57); hash verified on the founder's Mac and in the build workspace",
-        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-20T11:57:22.669022+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-20T11:57:22.669022+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted).",
+        "credential_review": {
+          "status": "DISCREPANCY_RECORDED",
+          "finding": "The output credential (signed 2026-12-20T11:57:22.669022+00:00) records c2pa.created with digital source type trainedAlgorithmicMedia and 0 ingredients, so it does not show the image input the founder reports for the final call (exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png).",
+          "investigation": "The stated input exists, is 1536 x 1024 like the output, and its own OpenAI credential (signed 2026-12-20T11:26:35.501865+00:00) predates the output and also records only c2pa.created with 0 ingredients. Side-by-side review shows the output is a local edit of that input (same scene, camera and building; only the changes the prompt asks for differ). The credential is therefore treated as silent on image inputs, not as evidence that none were used. Generation history is recorded as the founder stated it; the credential result is preserved unchanged.",
+          "reviewed": "2026-12-20"
+        }
       },
       "derivative": {
         "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",

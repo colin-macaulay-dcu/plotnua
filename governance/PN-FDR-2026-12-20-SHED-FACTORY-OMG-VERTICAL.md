@@ -25,3 +25,9 @@ The card keeps its visible "AI illustration" label and uses the caption "AI conc
 | Supplier permission | NOT_GRANTED |
 
 **Open item:** the generation prompt was not supplied with the file and is not in the credential. It must be added verbatim to the record before release. The provenance guard refuses the record on P5 until then, and nothing has been reconstructed.
+
+## Generation history (founder-supplied, 20 Dec 2026)
+
+- **Final call:** an edit. Image input: `exec-419fbc47-525a-4b54-bb43-22f9d9467f6f.png` (AI-generated prior draft, SHA-256 `fffbfa5dfba22ed529622f73648203ee5dee0bec10d1d9448173f70e6c0821b1`). No supplier photograph was an image input.
+- **Exact prompt:** recorded verbatim in `image-provenance-records.json` (`prompt`). The words "attached photograph" are part of the verbatim prompt. The image actually attached was the earlier AI illustration exec-419fbc47 (an AI-generated image, not a photograph and not a supplier photo).
+- **Content credential:** the output's OpenAI C2PA result is unchanged (0 ingredients). It does not show the image input; the input's own credential also lists 0 ingredients and predates the output. Recorded as a discrepancy (`original.credential_review`), not rewritten.
