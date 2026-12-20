@@ -387,21 +387,6 @@
    "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "All 65 garden room makers and 10 garden home makers, A to Z",
    "to": "All 72 garden room makers and 10 garden home makers, A to Z"
-  },
-  {
-   "why": "20 Dec 2026, founder instruction (draft PR #289, Garden Buildings entry): the bridge's old Eircode entry ('Check for a garden room / Check for a garden home') becomes the two Garden Buildings browse routes, matching the journey band below the hero. The labelled Eircode checks ('Let PlotNua do the homework' and chapter 06 Route B) are unchanged.",
-   "from": "Ready to check your garden?",
-   "to": "Ready to see what is available?"
-  },
-  {
-   "why": "20 Dec 2026, founder instruction (draft PR #289, Garden Buildings entry): the bridge's old Eircode entry ('Check for a garden room / Check for a garden home') becomes the two Garden Buildings browse routes, matching the journey band below the hero. The labelled Eircode checks ('Let PlotNua do the homework' and chapter 06 Route B) are unchanged.",
-   "from": "Free for homeowners. PlotNua checks what may be possible at your address in about a minute.",
-   "to": "Browse garden rooms and garden homes from a wide range of makers, with prices as each maker publishes them."
-  },
-  {
-   "why": "20 Dec 2026, founder instruction (draft PR #289, Garden Buildings entry): the bridge's old Eircode entry ('Check for a garden room / Check for a garden home') becomes the two Garden Buildings browse routes, matching the journey band below the hero. The labelled Eircode checks ('Let PlotNua do the homework' and chapter 06 Route B) are unchanged.",
-   "from": "Check for a garden room Check for a garden home",
-   "to": "Browse garden rooms Browse garden homes"
   }
  ],
  "homeownerImprovement": {
@@ -422,7 +407,11 @@
   "See what may be possible at your address now.",
   "Before you can tell whether one garden room is dearer than another, you have to know what each price covers. Most of the time, it is not published.",
   "So we are not going to tell you what a garden room costs in Ireland, and we are certainly not going to tell you what a garden home costs: the market has not published enough for anyone to say honestly. What we can tell you is what to ask.",
-  "Explore the makers"
+  "Explore the makers",
+  "Ready to check your garden?",
+  "Free for homeowners. PlotNua checks what may be possible at your address in about a minute.",
+  "Check for a garden room Check for a garden home",
+  "Or explore the makers"
  ],
  "removedIds": [
   "maker-guides-title"
@@ -555,15 +544,6 @@
     "garden-offices-ireland.html",
     "#explore-makers"
    ]
-  },
-  {
-   "guide": "Garden Buildings (prototype-garden-buildings.html)",
-   "declared": "20 Dec 2026, founder instruction (draft PR #289, Garden Buildings entry): the bridge's old Eircode entry ('Check for a garden room / Check for a garden home') becomes the two Garden Buildings browse routes, matching the journey band below the hero. The labelled Eircode checks ('Let PlotNua do the homework' and chapter 06 Route B) are unchanged. The two links open the Garden Rooms and Garden Homes galleries directly; no text block is added.",
-   "blocks": [],
-   "links": [
-    "prototype-garden-buildings.html#/rooms/",
-    "prototype-garden-buildings.html#/homes/"
-   ]
   }
  ],
  "atAGlance": [
@@ -650,5 +630,8 @@
    "from": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/1610PALCTIMWDDW_d5c78ede-b4ff-441b-926e-8198c72f4ce4.png",
    "to": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg"
   }
+ ],
+ "removedBlocksWhy": [
+  "20 Dec 2026, founder instruction (draft PR #289): the bridge's 'Check for a garden room / Check for a garden home' entry and its 'Or explore the makers' link are removed, so the Discovery carries one pair of Garden Buildings browse buttons, in the hero directly below the title. The labelled Eircode checks ('Let PlotNua do the homework', chapter 06 Route B) and every #explore-makers link elsewhere are unchanged."
  ]
 }

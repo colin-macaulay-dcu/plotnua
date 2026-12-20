@@ -35,14 +35,8 @@ CSS_LINE = '<link rel="stylesheet" href="%s"><!-- PN-JOURNEY-CTA v1 css -->' % C
 # page -> (kicker, line, [(label, href, primary?)])
 # Every href below is copied from the page's own closing journey section.
 PAGES = {
-    # Garden Buildings entry (founder instruction, 20 Dec 2026, draft PR #289): the two browse routes replace the old
-    # Eircode entry and open each gallery directly. The page's bridge carries the same two links; the labelled
-    # Eircode checks ("Let PlotNua do the homework", chapter 06 Route B) are unchanged.
-    "discovery-living-in-the-garden.html": (
-        "Browse the makers",
-        "Garden Buildings",
-        [("Browse garden rooms", "prototype-garden-buildings.html#/rooms/", True),
-         ("Browse garden homes", "prototype-garden-buildings.html#/homes/", True)]),
+    # discovery-living-in-the-garden.html: no band since 20 Dec 2026 (founder instruction, draft PR #289). Its Garden
+    # Buildings browse pair sits in the hero, directly below the title; see that page.
     "discovery-a-home-for-art.html": (
         "Your home",
         "Two short, private checks. No address or personal details required.",
