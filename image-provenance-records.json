@@ -53923,6 +53923,106 @@
       "source_sha256": "ebbeb910d7a7ef526c94fc5a0d173207555dcaabd88dd0cb1c686f35742ae653",
       "subject": "artwork",
       "work_slug": "belief"
+    },
+    {
+      "asset": "assets/img/d9556d177f20e1d7.webp",
+      "sha256": "d9556d177f20e1d707ae5d091299c5cdb3a4baf9f2ef5bb6d3069f623479f9ab",
+      "bytes": 197572,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €10k–€20k: Loghouse ECO Garden Room 3.0 × 3.0 m, External Rendering finish",
+      "decision_ref": "PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1",
+      "atlas_product_id": "recGGEJJyaWnXwpfY",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-20"
+      },
+      "prompt": "Photorealistic lifestyle photograph of a small modern rendered garden room in a lived-in Irish back garden. The building is a compact box about 3.0 m wide and 3.3 m deep, single storey. Walls finished in smooth off-white render on all sides. Very low mono-pitch roof that rises slightly towards the front, with a thin dark charcoal-grey metal roof edge. The front wall is set back behind a deep picture-frame surround formed by the rendered side walls and roof projecting forward about 30 cm; the underside of that projecting roof (the soffit) and a narrow threshold strip along the base of the front are warm natural timber. In the centre of the front wall: one pair of full-height glazed French doors with dark charcoal-grey uPVC frames. On the left side wall only, near the front corner and set high: one small square two-pane window with dark charcoal-grey frame. No other windows or doors. Camera at standing eye height, front-left three-quarter view showing the front and the left side wall. Setting: paved patio, lawn, mixed planting, a garden wall behind, soft overcast Irish daylight. Landscape 3:2; the whole building including roof edge and base sits within the central 80% of the frame height and is not cropped. No people, no text, no logos, no signage, no decking, no extra windows, no skylights, no canopy, no cladding other than render and the timber soffit and threshold.",
+      "prompt_basis": {
+        "status": "PREPARED_PROMPT_TEXT_FOUNDER_PASTED",
+        "statement": "Prompt text verbatim from the batch prompt file prompts_1.json (PN-IMG-B1-2026-12-19 revision 1, sha256 d612f90919135058dce8be18b9251597eaa97657c1feb5f3d342f976f55213e7), the text given to the founder to paste into ChatGPT. The founder generated the image in ChatGPT from text only; ChatGPT's own copy of the submitted prompt was not exported, so an exact character match with what was submitted is not independently confirmed. The image itself was reviewed against the product evidence and approved by the founder on 20 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://www.loghouse.ie/product/eco-garden-room-3-0m-x-3-0m/ (External Rendering variation and gallery image ECO-GARDEN-ROOM-3_0m-x-3_3m-N_ex1.jpg, viewed 19 Dec 2026, not used as an input)",
+      "original": {
+        "filename": "exec-e4603aaf-dece-42f1-ac13-e08ae069c464.png",
+        "sha256": "446c107ce951f9adf56119f8759eaad56ae7c09ef0526d79890573d34326d1ed",
+        "bytes": 3017455,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-e4603aaf-dece-42f1-ac13-e08ae069c464.png (generated 20 Dec 2026); hash verified on the founder's Mac and in the build workspace",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-20T00:07:48.063962+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "d9556d177f20e1d707ae5d091299c5cdb3a4baf9f2ef5bb6d3069f623479f9ab"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, after review against the product evidence (image batch 1 review, 20 Dec 2026); publication through the release workflow only"
+    },
+    {
+      "asset": "assets/img/8115c15e8df0b17f.webp",
+      "sha256": "8115c15e8df0b17f0e57f2b7a8264a9206c738d15f9700b7f1ff6e818cd67173",
+      "bytes": 171372,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shortlist concept, Modern €30k+ (lower-cost guide card): Sprout Pod Garden Room 6.0 × 3.0 m, standard anthracite panel (Atlas ref rec65Ty3MUeC4ymAn)",
+      "decision_ref": "PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1",
+      "product_key": "sprout-pod-6x3-anthracite",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-20"
+      },
+      "prompt": "Photorealistic lifestyle photograph of a long steel-framed garden room in an Irish back garden. Footprint 6.0 m wide by 3.0 m deep. Walls and roof are anthracite grey insulated metal panels with fine vertical ribs, no timber anywhere. Low mono-pitch roof about 2.6 m high at the back rising to about 2.8 m at the front, with a deep 0.6 m roof overhang on the front only and a slim overhang on the sides. Front wall: one pair of glazed French doors, 2.0 m wide and 2.28 m high, slim black frames, positioned 0.5 m in from the left front corner; the remaining 3.5 m of the front wall to the right of the doors is plain panel with no glazing. Two small black up-and-down wall lights on the front wall, one each side of the doors. No windows on any wall. Sits slightly raised on low concrete supports. Camera at standing eye height, front three-quarter view from the front-left so the doors and the long plain front are both clear. Setting: lawn, gravel strip, planted border and fence, soft overcast daylight. Landscape 3:2; whole building within the central 80% of frame height and 85% of width. No people, no text, no logos, no decking, no windows, no glass wall.",
+      "prompt_basis": {
+        "status": "PREPARED_PROMPT_TEXT_FOUNDER_PASTED",
+        "statement": "Prompt text verbatim from the batch prompt file prompts_1.json (PN-IMG-B1-2026-12-19 revision 1, sha256 d612f90919135058dce8be18b9251597eaa97657c1feb5f3d342f976f55213e7), the text given to the founder to paste into ChatGPT. The founder generated the image in ChatGPT from text only; ChatGPT's own copy of the submitted prompt was not exported, so an exact character match with what was submitted is not independently confirmed. The image itself was reviewed against the product evidence and approved by the founder on 20 Dec 2026."
+      },
+      "reference_inputs": [],
+      "specification_source": "https://quote.sproutpod.ie/ default 6 × 3 configuration read 19 Dec 2026: one 2 m French door 0.5 m from the left, no windows, two up/down wall lights, anthracite panel, front overhang 0.6 m",
+      "original": {
+        "filename": "exec-8809be0c-e291-4b5e-9abe-f90cd2eba682.png",
+        "sha256": "b6d580460b85a0fe7d5689c8df7ef51005fdb9afe9dcb028a764e89fb09f33e7",
+        "bytes": 2616607,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-8809be0c-e291-4b5e-9abe-f90cd2eba682.png (generated 20 Dec 2026); hash verified on the founder's Mac and in the build workspace",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-20T00:08:26.510806+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: RGB, LANCZOS resize 1536x1024 to 1200x800, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "8115c15e8df0b17f0e57f2b7a8264a9206c738d15f9700b7f1ff6e818cd67173"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation from a text prompt with no image inputs. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "product-card"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, after review against the product evidence (image batch 1 review, 20 Dec 2026); publication through the release workflow only"
     }
   ],
   "legacy_undeclared": [

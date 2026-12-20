@@ -40476,7 +40476,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     delivery: 'Free turnkey delivery and installation nationwide (sproutpod.ie)',
     copy: 'A steel-framed room with anthracite metal panels on the roof, walls and front, and a white metal panel interior.',
     excl: ['Guide price only: confirm a fixed quote after the site survey', 'A plasterboard interior or a dividing wall adds to the price in the planner', 'Door and window layout varies with the configuration you choose'],
-    placeholder: true };
+    /* 20 DEC 2026 (founder, image batch 1, PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1): text-prompt-only original
+       exec-8809be0c (sha256 b6d58046…f33e7) replaces "Image to follow". */
+    img: { "src": "assets/img/8115c15e8df0b17f.webp", alt: 'AI concept illustration of a 6 by 3 metre anthracite metal-panel garden room with a pair of glazed French doors near the left corner, a plain panel front to the right and two wall lights', caption: 'AI concept illustration. Design details may vary. Supplier-approved imagery pending.' } };
   function pnSlSelect(rows){
     const all = (rows && rows.__ordered) || [];
     const ordered = all.filter(e => !pnSlOutOfStock(e.product));
@@ -40803,6 +40805,13 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   },
 };
   const PN_LOGHOUSE_CARD_IMAGES = {
+    /* 20 DEC 2026 (founder, image batch 1, PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1): ECO Garden Room 3.0 × 3.0 m,
+       External Rendering finish. Text-prompt-only original exec-e4603aaf (sha256 446c107c…d1ed). */
+    "recGGEJJyaWnXwpfY": {
+      "src": "assets/img/d9556d177f20e1d7.webp",
+      "alt": "AI-generated concept illustration of the ECO Garden Room 3.0 m × 3.0 m in the External Rendering finish: an off-white rendered box with a dark roof edge, timber soffit and threshold, centred glazed French doors and one small side window",
+      "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
     "recXLEgmjPEE8UIOP": {
       "src": "assets/img/4dc6f3feb7534a39.webp",
       "alt": "AI-generated concept illustration of the Ashford Contemporary Log Cabin, 4 m × 3 m, with Thermowood cladding and anthracite uPVC",
@@ -41151,7 +41160,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   }
   function pnM1020Render(rows){
     const grid = pnSl('pnSlGrid'); grid.innerHTML = '';
-    const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES, ...PN_TRADITIONAL_ENTRY_CARD_IMAGES };
+    /* 20 Dec 2026 (image batch 1): only the rendered Loghouse ECO 3 × 3 m illustration joins this band's set. */
+    const cardImages = { ...PN_MODERN_CARD_IMAGES, ...PN_MID_BUDGET_CARD_IMAGES, ...PN_TRADITIONAL_ENTRY_CARD_IMAGES,
+      recGGEJJyaWnXwpfY: PN_LOGHOUSE_CARD_IMAGES.recGGEJJyaWnXwpfY };
     const pool = (rows && (rows.__ordered || rows)) || [];
     const fitBand = pnSlLast && pnSlLast.band;
     let verified = 0;

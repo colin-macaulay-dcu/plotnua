@@ -925,15 +925,42 @@ const FOUNDER_HELDFIVE_CARDS = [
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({ ...card, decision: FOUNDER_HELDFIVE_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS].find(card =>
+/* PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1 (Colin MacAulay, 20 Dec 2026): OpenAI ImageGen illustrations from image
+   batch 1, generated from TEXT PROMPTS ONLY (prompts_1.json) and approved after review against the product evidence.
+   Pinned like FOUNDER_HELDFIVE_CARDS: WebP and original SHA-256, path, Atlas id or card key, product-card on
+   your-plot.html, exact caption, empty reference_inputs, permission NOT_GRANTED. The compact Sprout Pod original
+   (exec-26eae1cc) is NOT pinned: its prompt (3 x 3 or 3 x 2) is unconfirmed.
+   Record: governance/PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1.md. */
+const FOUNDER_BATCH1_DECISION = "PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1";
+const FOUNDER_BATCH1_CARDS = [
+  {
+    "sha256": "d9556d177f20e1d707ae5d091299c5cdb3a4baf9f2ef5bb6d3069f623479f9ab",
+    "asset": "assets/img/d9556d177f20e1d7.webp",
+    "original_sha256": "446c107ce951f9adf56119f8759eaad56ae7c09ef0526d79890573d34326d1ed",
+    "product_id": "recGGEJJyaWnXwpfY",
+    "organisation": "Loghouse",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  },
+  {
+    "sha256": "8115c15e8df0b17f0e57f2b7a8264a9206c738d15f9700b7f1ff6e818cd67173",
+    "asset": "assets/img/8115c15e8df0b17f.webp",
+    "original_sha256": "b6d580460b85a0fe7d5689c8df7ef51005fdb9afe9dcb028a764e89fb09f33e7",
+    "product_key": "sprout-pod-6x3-anthracite",
+    "organisation": "Sprout Pod",
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+  }
+].map(card => ({
+  ...card, ...(card.product_key ? { product_id: null } : {}), decision: FOUNDER_BATCH1_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
+}));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
