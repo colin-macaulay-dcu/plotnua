@@ -15,7 +15,8 @@
      words: { group, groups, item, items, viewRange, allLink },
      groups: [{ key, name, items:[ids] }],  items: [{ id, group, img:{src,alt,kind:'ai'|'photo'|'visualisation',caption,credit,creditLink} }],
      filters: [{ key, label, any, primary, options:[[value, text]] | (state) => html, match:(item, value, state) => bool }],
-     sorts: [[key, text]],  sortValue: (item, state) => number (lower first),
+     sorts: [[key, text]],  sortValue: (item, state) => number (lower first); 'az' always means by name,
+     photosFirst: true                           the untouched default view leads with ranges that have an image (optional),
      pick: (items, state) => item,               which matching item represents its group
      tile: (item, group, state) => ({ itemName, price:{fig, scope, muted}, note }),
      rangeFacts: (group, items, state) => html,  compact facts under the group title
@@ -105,8 +106,14 @@
       const s = st.s, live = C.items.filter(it => matches(it, s)), by = new Map();
       live.forEach(it => { if (!by.has(it.group)) by.set(it.group, []); by.get(it.group).push(it); });
       const tiles = [...by.entries()].map(([k, list]) => ({ g: groups.get(k), list, rep: C.pick(list, s) }));
-      if (s.sort !== DEF.sort) tiles.sort((a, b) => C.sortValue(a.rep, s) - C.sortValue(b.rep, s) || a.g.name.localeCompare(b.g.name));
-      else tiles.sort((a, b) => a.g.name.localeCompare(b.g.name));
+      /* A sort the visitor chooses is always followed. Only the untouched default view may lead with ranges whose
+         representative has a working image (C.photosFirst), and only while no filter is set; within each part, A-Z. */
+      const byName = (a, b) => a.g.name.localeCompare(b.g.name);
+      if (s.sort === DEF.sort) {
+        tiles.sort(byName);
+        if (C.photosFirst && !active(s)) tiles.sort((a, b) => (hasImg(b.rep) ? 1 : 0) - (hasImg(a.rep) ? 1 : 0) || byName(a, b));
+      } else if (s.sort === 'az') tiles.sort(byName);
+      else tiles.sort((a, b) => C.sortValue(a.rep, s) - C.sortValue(b.rep, s) || byName(a, b));
       root.innerHTML = (C.crumb ? '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + esc(C.crumb.href) + '">\u2190 ' + esc(C.crumb.text) + '</a></nav>' : '') +
         '<h1 class="dg-h1">' + esc(C.title) + '</h1>' + filterBar(s) +
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
@@ -176,7 +183,7 @@
           (chip ? '<span class="dg-chip">' + esc(chip) + '</span>' : '') + '</figure>' +
           '<div class="dg-choice-body"><h2 class="dg-choice-t">' + esc(c.title) + '</h2><p class="dg-choice-d">' + esc(c.desc) + '</p>' +
           '<a class="dg-choice-go" href="#/' + esc(c.key) + '/">' + esc(c.action) + ' <span aria-hidden="true">\u2192</span></a>' +
-          (cap ? '<p class="dg-choice-cap">' + cap + '</p>' : '') + '</div></li>';
+          (cap ? '<p class="dg-choice-cap' + (im.kind === 'ai' && im.caption === chip ? ' is-dup' : ' is-credit') + '">' + cap + '</p>' : '') + '</div></li>';
       }).join('') + '</ul>';
     }
     function render(){

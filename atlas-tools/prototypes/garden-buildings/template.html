@@ -138,9 +138,12 @@
           return opt('any', 'Anywhere', s.loc) + '<optgroup label="Republic of Ireland">' + cs.map(c => opt('co:' + c, county(c), s.loc)).join('') + '</optgroup><optgroup label="Elsewhere">' + gs.map(([v, t]) => opt(v, t, s.loc)).join('') + '</optgroup>';
         }, match: (p, v) => { const m = HM.get(p.m); return v.startsWith('co:') ? m.loc.group === 'roi' && m.loc.county === v.slice(3) : m.loc.group === v; } },
     ],
-    sorts: [['az', 'Sort A\u2013Z'], ['asc', 'Lowest price'], ['desc', 'Highest price']],
+    /* Default ('rec', shown as "Sort"): ranges with cleared, working photography first, then A-Z. Choosing A-Z,
+       Lowest or Highest price replaces it with exactly that order. */
+    sorts: [['rec', 'Sort'], ['az', 'A\u2013Z'], ['asc', 'Lowest price'], ['desc', 'Highest price']],
+    photosFirst: true,
     sortValue: hSort,
-    pick: (list, s) => list.slice().sort((a, b) => s.sort !== 'az'
+    pick: (list, s) => list.slice().sort((a, b) => (s.sort === 'asc' || s.sort === 'desc')
         ? hSort(a, s) - hSort(b, s) || a.name.localeCompare(b.name)
         : ((b.img && b.img.src) ? 1 : 0) - ((a.img && a.img.src) ? 1 : 0) || hSort(a, { sort: 'asc' }) - hSort(b, { sort: 'asc' }) || a.name.localeCompare(b.name))[0],
     tile: (p, g, s) => ({ itemName: p.name, price: { fig: p.price.fig, scope: p.price.scope, muted: p.price.muted }, note: esc(hNote(p, s)) }),

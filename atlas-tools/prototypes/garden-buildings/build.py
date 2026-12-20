@@ -266,7 +266,17 @@ def home_price(p):
     return {'fig': 'Price not published', 'scope': '', 'lo': None, 'hi': None, 'vat': vat, 'muted': True}
 
 
-def homes_data(path, orgs_by_name):
+# Hotlinked images verified NOT loading in a real browser (plotnua.ie origin, 20 Dec 2026; HTTP 410 from the maker's
+# server). A cleared image that does not load is not shown: the building takes the compact text tile instead.
+FAILED_REMOTE = {
+    'https://www.biobuilds.com/_next/static/immutable/media/wanderlust-catalog.3-furbv0o-vtc.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/serenity-catalog.2xcd8x45pacpa.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/sanctuary-yakisugi.1d2u4sny4bcpk.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/bloom-yakisugi.0160b2ky8hgph.jpg',
+}
+
+
+def homes_data(path, orgs_by_name, supplied=None):
     u = json.load(open(path, encoding='utf-8'))
     E = [p for p in u['products'] if p.get('publicVisibility') == 'PUBLISHABLE' and (p.get('qualification') or {}).get('state') == 'ELIGIBLE']
     makers, products = {}, []
@@ -279,7 +289,13 @@ def homes_data(path, orgs_by_name):
                            'loc': {'group': grp, 'county': county, 'display': disp, 'full': full}, 'coverage': None, 'products': []}
         im = p.get('imagery')
         img = {'src': im['url'], 'alt': im.get('alt') or '', 'kind': 'photo', 'credit': im['credit'],
-               'creditLink': im.get('linkBack') or None, 'caption': None} if image_ok(im) else None
+               'creditLink': im.get('linkBack') or None, 'caption': None} if image_ok(im) and im['url'] not in FAILED_REMOTE else None
+        # BIOBUILDS supplied the Wanderlust files themselves (supplied-media grant, 2 Dec 2026, scope "plotnua.ie
+        # publication", product PROD-000523); PlotNua hosts them. That grant's credit and credit link go with them.
+        if supplied and p.get('productCode') == supplied['product_code']:
+            img = {'src': 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-04.jpg', 'kind': 'photo',
+                   'alt': 'The BIOBUILDS Wanderlust from outside: a black timber-clad single-storey home among trees.',
+                   'credit': supplied['photo_credit'], 'creditLink': supplied['credit_url'], 'caption': None}
         irish = p.get('irish') or {}
         area = p.get('area') or {}
         area_t = ('%s m\u00b2' % ('{:g}'.format(area['number']))) if isinstance(area.get('number'), (int, float)) else None
@@ -380,7 +396,7 @@ def main():
                  'alt': 'The BIOBUILDS Wanderlust, a dark timber-clad single-storey home on a timber deck.'}},
     ]
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
-            'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name)}
+            'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
     tpl = (pathlib.Path(__file__).parent / 'template.html').read_text(encoding='utf-8')
     import sys
     sys.path.insert(0, str(ROOT / 'atlas-tools'))

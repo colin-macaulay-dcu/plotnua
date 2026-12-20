@@ -116,7 +116,16 @@
 .pn-dg .dg-choice:hover .dg-choice-go{ text-decoration:underline; text-underline-offset:4px; }
 .pn-dg .dg-choice-cap{ position:relative; z-index:2; font-size:12px; line-height:1.4; color:var(--p4-stone, #C2BDB5); margin:14px 0 0; }
 .pn-dg .dg-choice-cap a{ color:inherit; }
+/* Mobile: compact cards with a short crop, so both choices (labels and links) sit on the first screen at 360 and 390 px.
+   A required credit stays visible on the image; an AI caption that repeats the on-image label is not shown twice. */
 @media (max-width:720px){
-  .pn-dg .dg-choices{ grid-template-columns:minmax(0, 1fr); }
-  .pn-dg .dg-choice-media{ aspect-ratio:16/9; }
+  .pn-dg .dg-choices{ --dg-ch:clamp(92px, calc(50svh - 230px), 150px); grid-template-columns:minmax(0, 1fr); grid-auto-rows:1fr; gap:12px; margin-top:4px; }
+  .pn-dg .dg-choice-media{ aspect-ratio:auto; height:var(--dg-ch); }
+  .pn-dg .dg-choice-media .dg-chip{ left:8px; top:8px; font-size:10px; padding:3px 8px; }
+  .pn-dg .dg-choice-body{ padding:12px 14px 13px; }
+  .pn-dg .dg-choice-t{ font-size:28px; margin:0 0 4px; }
+  .pn-dg .dg-choice-d{ font-size:14px; line-height:1.4; margin:0 0 9px; }
+  .pn-dg .dg-choice-go{ font-size:15px; }
+  .pn-dg .dg-choice-cap.is-dup{ display:none; }
+  .pn-dg .dg-choice-cap.is-credit{ position:absolute; top:calc(var(--dg-ch) - 28px); right:8px; margin:0; padding:3px 8px; font-size:11px; background:rgba(27,28,30,.82); color:var(--p4-ivory, #F2EBE0); border-radius:999px; }
 }
