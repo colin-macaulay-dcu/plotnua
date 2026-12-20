@@ -12,7 +12,7 @@
     "typicalHomeowner",
     "sources"
   ],
-  "productCount": 453,
+  "productCount": 456,
   "recordCounts": {
     "alternatives": 416,
     "bestFor": 416,
@@ -20,9 +20,27 @@
     "planningConsiderations": 416,
     "strengths": 416,
     "typicalHomeowner": 416,
-    "sources": 343
+    "sources": 346
   },
   "products": {
+    "recrZuGDCLuEY9w70": {
+      "sources": {
+        "text": "https://shed.ie/product/1-9x2m-garden-room/ (read 20 Dec 2026: \u20ac6,490.00, 'Price includes VAT (Delivery and assembly are available at an additional cost)', 2 in stock). Insulation detail from Shed.ie's own DoneDeal ads.",
+        "evidenceScope": null
+      }
+    },
+    "rec1hwUPmBOpE720N": {
+      "sources": {
+        "text": "https://shed.ie/product/2x4m-garden-room/ (read 20 Dec 2026: \u20ac8,850.00, 'Price includes VAT (Delivery and assembly are available at an additional cost)', 2 in stock). Insulation detail from Shed.ie's own DoneDeal ads.",
+        "evidenceScope": null
+      }
+    },
+    "recSy28REoWPQ2Qa4": {
+      "sources": {
+        "text": "https://shed.ie/product/2-2x2-9m-garden-room/ (read 20 Dec 2026: \u20ac7,490.00, 'Price includes VAT (Delivery and assembly are available at an additional cost)'). Insulation detail from Shed.ie's own DoneDeal ads.",
+        "evidenceScope": null
+      }
+    },
     "recD12mXzhW3zEo1K": {
       "bestFor": {
         "text": "CANNOT BE DETERMINED \u2014 THE RECORD IDENTIFIES A PRODUCT TYPE, NOT A PRODUCT. 'Ballyfree Garden Sheds \u2014 Garden Room' carries no model name, no size, no specification and no price in Atlas, and the certified AM-001 and AM-006 layers both record that no floor area, dimensions or height are published, with nothing estimated. A record at this level of generality cannot be matched to a homeowner's requirement, because there is no requirement it can be tested against. HOMEOWNER IMPLICATION: this is a supplier-level entry rather than a buyable product. If Ballyfree is on your list, contact them for their actual model range and sizes, then compare those against the specified products in this catalogue \u2014 do not treat this single record as representing what the company can build.",

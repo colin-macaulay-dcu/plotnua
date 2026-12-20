@@ -5,9 +5,9 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 647,
- "eligibleCount": 635,
- "highConfidenceCount": 210,
+ "sourceGardenRoomCount": 650,
+ "eligibleCount": 638,
+ "highConfidenceCount": 213,
  "withCaveatCount": 425,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
@@ -17,7 +17,7 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 326,
+ "confirmedIrishAvailabilityCount": 329,
  "unknownIrishAvailabilityCount": 321,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
@@ -25,17 +25,166 @@
  "missingPriceCount": 222,
  "priceEvidenceSummary": {
   "verified": 338,
-  "present-unverified": 60,
+  "present-unverified": 63,
   "quote-only": 15,
   "missing": 222
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 69,
+ "organisationCount": 70,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "223bf6e6b233d82a82683b7bcbedc404235abe1961d34f8b06544619f72707d7",
+ "governedDigest": "8cfa9a96ecf48008976a01234b4ea30078356fdae6154c0cf5e755d9d2f4093e",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
+  {
+   "id": "recrZuGDCLuEY9w70",
+   "name": "1.9 × 2 m Garden Room (2.2 × 1.9 m, 4.2 m² footprint)",
+   "organisation": "Shed.ie",
+   "productId": "recrZuGDCLuEY9w70",
+   "productCode": "",
+   "productName": "1.9 × 2 m Garden Room (2.2 × 1.9 m, 4.2 m² footprint)",
+   "productType": "Insulated steel garden room configuration",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec6l9HCwKjMS1bBe",
+     "name": "Shed.ie"
+    }
+   ],
+   "productUrl": "https://shed.ie/product/1-9x2m-garden-room/",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Shed.ie."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days).",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 6490,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Partially Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "cladding": {
+     "text": "WOOD-EFFECT COMPOSITE CLADDING — on an anthracite galvanised steel frame, with anthracite uPVC windows and door.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — nationwide delivery and assembly available at an additional cost depending on location and site access. Not priced.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "NOT STATED — no base requirement or base cost published; the unit sits on a galvanised steel chassis. Confirm with the supplier before treating as no-base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Partially Verified"
+    }
+   },
+   "price": 6490,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "In Stock",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "rec9yTZmTQOF4FQ0Z"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec9yTZmTQOF4FQ0Z"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
+  },
   {
    "id": "recLcmGihJ0mrfdwV",
    "name": "12x12 Apex Classic Log Cabin",
@@ -555,6 +704,304 @@
      "presentationTier": "A"
     }
    ]
+  },
+  {
+   "id": "rec1hwUPmBOpE720N",
+   "name": "2 × 4 m Garden Room (3.9 × 2.2 m)",
+   "organisation": "Shed.ie",
+   "productId": "rec1hwUPmBOpE720N",
+   "productCode": "",
+   "productName": "2 × 4 m Garden Room (3.9 × 2.2 m)",
+   "productType": "Insulated steel garden room configuration",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec6l9HCwKjMS1bBe",
+     "name": "Shed.ie"
+    }
+   ],
+   "productUrl": "https://shed.ie/product/2x4m-garden-room/",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Shed.ie."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days).",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 8850,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Partially Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — nationwide delivery and assembly available at an additional cost depending on location and site access. Not priced.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "WOOD-EFFECT COMPOSITE CLADDING — on a galvanised steel frame. The cladding colour is not stated.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "NOT STATED — no base requirement or base cost published; the unit sits on a galvanised steel chassis. Confirm with the supplier before treating as no-base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Partially Verified"
+    }
+   },
+   "price": 8850,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "In Stock",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "recuitZvOtnHSOByA"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recuitZvOtnHSOByA"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recSy28REoWPQ2Qa4",
+   "name": "2.2 × 2.9 m Garden Room",
+   "organisation": "Shed.ie",
+   "productId": "recSy28REoWPQ2Qa4",
+   "productCode": "",
+   "productName": "2.2 × 2.9 m Garden Room",
+   "productType": "Insulated steel garden room configuration",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec6l9HCwKjMS1bBe",
+     "name": "Shed.ie"
+    }
+   ],
+   "productUrl": "https://shed.ie/product/2-2x2-9m-garden-room/",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — HIGH CONFIDENCE",
+    "confidenceTier": "HIGH_CONFIDENCE",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Shed.ie."
+    ],
+    "caveats": [
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days).",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 1
+    }
+   },
+   "priceEvidence": {
+    "base": 7490,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Standard Price",
+    "status": "Partially Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {
+    "deliveryBasis": {
+     "text": "NOT INCLUDED — nationwide delivery and assembly available at an additional cost depending on location and site access. Not priced.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "installationModel": {
+     "text": "INSTALLATION AVAILABLE (OPTIONAL). Delivery and assembly are available at an additional cost that is not published, so the published price is supply only.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    },
+    "foundationBaseRequirement": {
+     "text": "NOT STATED — no base requirement or base cost published; the unit sits on a galvanised steel chassis. Confirm with the supplier before treating as no-base.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Partially Verified"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE ACROSS IRELAND — Shed.ie's delivery information page states delivery to customers all across Ireland, with an additional delivery charge calculated by location (allow up to 15 working days). Product pages state that delivery and assembly are available at an additional cost. Neither charge is published.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide",
+     "status": "Verified"
+    },
+    "cladding": {
+     "text": "PROFILED STEEL WALL PANELS — anthracite and silver-grey, on an anthracite galvanised steel frame, with anthracite uPVC windows and door.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
+    }
+   },
+   "price": 7490,
+   "currency": "EUR",
+   "priceBasis": "Partially Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": "Available to Order",
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "HIGH_CONFIDENCE",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "recMVQgTdBQ0q7QIt"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Partially Verified",
+   "priceType": "Standard Price",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "EXCLUDED",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "KIT_SELF_ASSEMBLY",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recMVQgTdBQ0q7QIt"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Partially Verified",
+    "priceType": "Standard Price",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-20",
+    "basisSource": "installationModel.leadPhrase",
+    "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
   },
   {
    "id": "recTtoSx6LPDVshuk",
