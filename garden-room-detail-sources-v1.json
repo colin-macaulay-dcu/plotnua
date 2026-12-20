@@ -6,9 +6,9 @@
   "categories": [
     "sources"
   ],
-  "productCount": 348,
+  "productCount": 349,
   "recordCounts": {
-    "sources": 348
+    "sources": 349
   },
   "products": {
     "recrZuGDCLuEY9w70": {
@@ -1208,6 +1208,12 @@
     "rec3GvJzP3GvAZYPk": {
       "sources": {
         "text": "https://timberliving.ie/product/havana-garden-office-cabin/",
+        "evidenceScope": null
+      }
+    },
+    "recerG20eefrISl2y": {
+      "sources": {
+        "text": "DoneDeal trader listing 36662852 (Contain Yourself, Limerick), state Published, '\u20ac7,400 + VAT', rechecked live 20 Dec 2026. Marketplace evidence, not a first-party page.",
         "evidenceScope": null
       }
     },

@@ -12,7 +12,7 @@
     "typicalHomeowner",
     "sources"
   ],
-  "productCount": 458,
+  "productCount": 459,
   "recordCounts": {
     "alternatives": 416,
     "bestFor": 416,
@@ -20,7 +20,7 @@
     "planningConsiderations": 416,
     "strengths": 416,
     "typicalHomeowner": 416,
-    "sources": 348
+    "sources": 349
   },
   "products": {
     "recrZuGDCLuEY9w70": {
@@ -6259,6 +6259,12 @@
       "considerations": {
         "text": "THE ONE OPEN QUESTION IS WHAT THE 18 m2 ACTUALLY MEASURES. The certified AM-001 layer records that Home Modular does not say whether the figure is the internal floor, the external footprint or a nominal size, and publishes no dimensions against which it could be checked. At 18 m2 the 12 m2 margin absorbs that uncertainty for the planning test, so it is not a live risk here \u2014 but it does mean the product cannot be ranked fairly against suppliers who publish usable internal area, and a buyer comparing floor space is not comparing like with like. SECOND, THE SPECIFICATION IS ABSENT: no wall or roof build-up, no insulation value, no glazing detail, no warranty term and no installation scope are held, so nothing can be said about year-round comfort or what the price covers. THIRD, NO PRICE IS HELD, so no cost per square metre is available. HOMEOWNER IMPLICATION: ask two questions in writing \u2014 is 18 m2 internal or external, and what is the wall build-up.",
         "evidenceScope": "Product-Specific"
+      }
+    },
+    "recerG20eefrISl2y": {
+      "sources": {
+        "text": "DoneDeal trader listing 36662852 (Contain Yourself, Limerick), state Published, '\u20ac7,400 + VAT', rechecked live 20 Dec 2026. Marketplace evidence, not a first-party page.",
+        "evidenceScope": null
       }
     },
     "recl7aqko67sA8SGF": {
