@@ -963,7 +963,8 @@ const FOUNDER_SHEDIE_COMPACT_CARDS = [
     "original_sha256": "7d34f3c06fba966e2d1ed4ec4c3a5991ddbd3772ff721063353c125739aa0783",
     "product_id": "recrZuGDCLuEY9w70",
     "organisation": "Shed.ie",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+    "ai_inputs": ["exec-f8c23c68-58b6-4ad8-a9c2-b862d843ad33.png (AI-generated prior draft by PlotNua, sha256 0930a49f3b0ce565f348cc15fc347d7f38fb465c1742cb4c9f21cc7004832fe2; not a supplier photograph)"]
   }
 ].map(card => ({ ...card, decision: FOUNDER_SHEDIE_COMPACT_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION];
@@ -976,7 +977,8 @@ const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MO
   && r.visible_caption === card.caption
   && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
-    ? Array.isArray(r.reference_inputs) && r.reference_inputs.length === 0
+    /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
+    ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
     : (r.reference_disclosure || {}).status === 'FOUNDER_STATED'
       && String((r.reference_disclosure || {}).statement || '').includes(card.reference_asset))
   && (r.supplier_permission || {}).status === 'NOT_GRANTED');
