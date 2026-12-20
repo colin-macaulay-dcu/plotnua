@@ -1,0 +1,264 @@
+{
+ "schema": "plotnua.proposed-atlas-updates.v1",
+ "date": "2026-12-20",
+ "status": "DRAFT — NOT WRITTEN. For founder review; nothing in Atlas, the website or supplier correspondence has been changed.",
+ "base": "appoLZFWesvoPhZGR",
+ "scope": "Modern garden rooms under €10,000 (founder Modern rule: steel, composite, render, aluminium or mirror exterior)",
+ "duplicateCheck": "Atlas searched 20 Dec 2026 (Organisations: MyModular, Shed.ie, Modular Solutions, Irish Plant Sales, Shanette; Products: Shanette, MyModular, Adman, 'Garden Office', 'Studio'). Only MyModular (organisation recFOSrPpRgTkJmFd, no products) and Shanette (two Gold Range products, 5.2×6 and 6.2×4, unpriced) exist. No proposed product duplicates an Atlas product.",
+ "countRule": "Installed budget match only where evidence supports an installed total under €10,000. Supply-only units under €10,000 are tracked as supply-only.",
+ "anchor": {
+  "atlas_id": "recagT4dAtSxxdqv4",
+  "name": "Adman Multiroom Garden Room 3m x 3.2m",
+  "price": "€9,995 incl. VAT (price record recKTOf8hfKGLhwTG, Adman ROI brochure Oct 2026 pp. 14–16)",
+  "exclusions": "Concrete base; mains connection",
+  "status": "Existing verified installed match (anchor; not duplicated)"
+ },
+ "organisations": [
+  {
+   "key": "ORG-NEW-SHEDIE",
+   "existing": null,
+   "Organisation Name": "Shed.ie",
+   "Website": "https://shed.ie/",
+   "Headquarters": "Not stated on site; DoneDeal seller listings in Carlow and Wexford",
+   "Organisation Type": "Manufacturer/Retailer (to confirm)",
+   "Notes": "Not in Atlas (search 20 Dec 2026). Sells steel-frame insulated garden rooms and steel storage sheds; only the garden rooms are proposed. Contact Permission NOT set; no outreach."
+  },
+  {
+   "key": "ORG-NEW-MODSOL",
+   "existing": null,
+   "Organisation Name": "Modular Solutions",
+   "Website": "https://modularsolutions.ie/",
+   "Headquarters": "Dunmain, New Ross, Co. Wexford",
+   "Organisation Type": "Dealer",
+   "Notes": "Not in Atlas (search 20 Dec 2026). First-party site lists no prices; prices are on its DoneDeal dealer listings (marketplace evidence). Contact Permission NOT set; no outreach."
+  },
+  {
+   "key": "ORG-MYMODULAR",
+   "existing": "recFOSrPpRgTkJmFd",
+   "Organisation Name": "MyModular",
+   "Notes": "Already in Atlas (created 19 Dec 2026; Contact Permission 'OK to contact'; Relationship 'Not contacted'). No new organisation record."
+  }
+ ],
+ "products": [
+  {
+   "id": "U10-01",
+   "org": "ORG-MYMODULAR",
+   "name": "MyModular Garden Room 6.2",
+   "url": "https://mymodular.ie/models/garden-room-6-2",
+   "ext_m": "2.90 × 2.46 × 2.43 m (internal approx. 6.2 m²)",
+   "exterior": "Steel cladding, white or grey with black frame; 2 PVC sliding double-glazed windows with security bars; 1 steel entrance door",
+   "insulated": "Yes: 50 mm EPS sandwich walls, 50 mm insulated roof, MgO insulated floor panel (75 mm upgrade offered)",
+   "price_eur": 4950,
+   "price_basis": "Unit only, 'from' price; VAT wording absent on page",
+   "vat": "Unknown",
+   "delivery_install": "Delivery and installation +€1,500 Leinster; +€1,750 Munster, Connacht or Ulster (configurator, 20 Dec 2026)",
+   "installed_total": "€6,450 Leinster / €6,700 elsewhere, excluding base; ≤ €8,241 even if 23% VAT is added",
+   "base": "Not included: own base, or by MyModular as estimates: pads +€795, hardcore and pads +€1,950, concrete +€2,450 (finalised after site inspection)",
+   "irish": "Delivered and installed across Ireland (first-party; region surcharge shown in configurator)",
+   "status": "QUALIFIES · installed budget match (installed total under €10k on any VAT basis; base excluded)",
+   "flags": "Shed-like / security-cabin form (steel door, window security bars); site lists 'security cabin' among uses. VAT basis to confirm. 'Grey' option needed for Modern display.",
+   "images": "https://mymodular.ie/__l5e/assets-v1/4d91fc1a-e862-4c7e-beb9-c9a8f79ebb59/garden-room-11.png ; https://mymodular.ie/__l5e/assets-v1/87139c7b-6d36-4f1b-98a2-1d2c73fc6d70/garden-room-11-grey.png ; https://mymodular.ie/__l5e/assets-v1/479ba58c-0cb6-4e04-8d0f-0c12cbf59c79/garden-room-6-2-spec.png",
+   "vb": {
+    "if_vat_included": 6450,
+    "if_13_5_added": 7320.75,
+    "if_23_added": 7933.5
+   }
+  },
+  {
+   "id": "U10-02",
+   "org": "ORG-MYMODULAR",
+   "name": "MyModular Garden Room 15",
+   "url": "https://mymodular.ie/models/garden-room-15",
+   "ext_m": "5.00 × 3.00 × 2.43 m (internal 4.84 × 2.86 m, approx. 15 m²)",
+   "exterior": "Steel cladding, anthracite with anthracite frame; 2 PVC double-glazed windows; 1 steel entrance door; outside wall lights",
+   "insulated": "Yes: 50 mm EPS sandwich walls, 50 mm insulated roof, MgO insulated floor panel",
+   "price_eur": 8950,
+   "price_basis": "Unit only, 'from' price; VAT wording absent",
+   "vat": "Unknown",
+   "delivery_install": "Delivery and installation +€1,500 Leinster (+€250 other provinces)",
+   "installed_total": "€10,450 Leinster / €10,700 elsewhere (excl. base) → over €10k; not an installed match",
+   "base": "Not included (same base options as Garden Room 6.2)",
+   "irish": "Delivered and installed across Ireland (first-party)",
+   "status": "CONDITIONAL · supply-only under €10k ONLY if €8,950 includes VAT (€10,158 at 13.5%)",
+   "flags": "VAT basis decides the band. Steel entrance door (shed-like flag). Lists 'security cabin' among uses.",
+   "images": "https://mymodular.ie/__l5e/assets-v1/90a23dc0-c797-4853-9328-e6cb8041ebff/garden-room-15-v3.jpg",
+   "vb": {
+    "if_vat_included": 8950,
+    "if_13_5_added": 10158.25,
+    "if_23_added": 11008.5
+   }
+  },
+  {
+   "id": "U10-03",
+   "org": "ORG-NEW-SHEDIE",
+   "name": "Shed.ie 2.2 × 2.9 m Garden Room",
+   "url": "https://shed.ie/product/2-2x2-9m-garden-room/",
+   "ext_m": "2.90 × 2.20 × 2.40 m (external)",
+   "exterior": "Galvanised steel frame in anthracite grey; profiled steel wall panels in anthracite and silver-grey; anthracite uPVC double-glazed windows and fully glazed door with fixed side panel; tilt-and-turn vent window",
+   "insulated": "Yes: 'insulated steel sandwich panel walls and roof'; insulated floor on galvanised chassis (thickness not stated)",
+   "price_eur": 7490,
+   "price_basis": "'Price includes VAT' on product page (20 Dec 2026); rate not stated",
+   "vat": "Yes",
+   "delivery_install": "Delivery and assembly 'available at an additional cost' (not priced)",
+   "installed_total": "Not evidenced (delivery and assembly unpriced) → supply-only",
+   "base": "Not stated",
+   "irish": "Nationwide: 'Delivery And Assemble Available Nationwide With Extra Cost!' (shed.ie/product/2200x3900-garden-room/, first-party); not priced",
+   "status": "QUALIFIES · supply-only under €10k (VAT-inclusive)",
+   "flags": "Tagged also 'site office'/'security cabin' on the site. Earlier listing (shed.ie tag page) showed the 2.9 m unit at €6,750 + VAT; current page shows €7,490 incl. VAT.",
+   "images": "https://shed.ie/wp-content/uploads/20250829_0951361.jpg ; https://shed.ie/wp-content/uploads/20250829_0952071.jpg (10 gallery images, 20250829_095*)",
+   "stock": "not stated",
+   "vb": null
+  },
+  {
+   "id": "U10-04",
+   "org": "ORG-NEW-SHEDIE",
+   "name": "Shed.ie 2 × 4 m Garden Room (3.9 × 2.2 m)",
+   "url": "https://shed.ie/product/2x4m-garden-room/",
+   "ext_m": "3.90 × 2.20 × 2.40 m (external)",
+   "exterior": "Wood-effect composite cladding (colour not stated) on galvanised steel frame; double-glazed windows and glazed door with fixed side panel",
+   "insulated": "Yes: 'insulated steel sandwich panel walls and roof'; insulated floor on galvanised chassis (thickness not stated)",
+   "price_eur": 8850,
+   "price_basis": "'Price includes VAT' on product page (20 Dec 2026); rate not stated",
+   "vat": "Yes",
+   "delivery_install": "Delivery and assembly 'available at an additional cost' (not priced)",
+   "installed_total": "Not evidenced (delivery and assembly unpriced) → supply-only",
+   "base": "Not stated",
+   "irish": "Nationwide: 'Delivery And Assemble Available Nationwide With Extra Cost!' (shed.ie/product/2200x3900-garden-room/, first-party); not priced",
+   "status": "QUALIFIES · supply-only under €10k (VAT-inclusive)",
+   "flags": "Tagged also 'site office'/'security cabin' on the site. Earlier listing (shed.ie tag page) showed the 2.9 m unit at €6,750 + VAT; current page shows €7,490 incl. VAT. Composite exterior = Modern under the founder rule; colour to confirm.",
+   "images": "https://shed.ie/wp-content/uploads/20250829_0926091.jpg ; https://shed.ie/wp-content/uploads/20250829_0925571.jpg (10 gallery images, 20250829_092*)",
+   "stock": "2 in stock",
+   "vb": null
+  },
+  {
+   "id": "U10-05",
+   "org": "ORG-NEW-SHEDIE",
+   "name": "Shed.ie 1.9 × 2 m Garden Room (2.2 × 1.9 m)",
+   "url": "https://shed.ie/product/1-9x2m-garden-room/",
+   "ext_m": "2.20 × 1.90 × 2.40 m (external, approx. 4.2 m² footprint)",
+   "exterior": "Wood-effect composite cladding on anthracite galvanised steel frame; anthracite uPVC double-glazed windows and door",
+   "insulated": "Yes: 'insulated steel sandwich panel walls and roof'; insulated floor on galvanised chassis (thickness not stated)",
+   "price_eur": 6490,
+   "price_basis": "'Price includes VAT' on product page (20 Dec 2026); rate not stated",
+   "vat": "Yes",
+   "delivery_install": "Delivery and assembly 'available at an additional cost' (not priced)",
+   "installed_total": "Not evidenced (delivery and assembly unpriced) → supply-only",
+   "base": "Not stated",
+   "irish": "Nationwide: 'Delivery And Assemble Available Nationwide With Extra Cost!' (shed.ie/product/2200x3900-garden-room/, first-party); not priced",
+   "status": "QUALIFIES · supply-only under €10k (VAT-inclusive)",
+   "flags": "Very small (approx. 4.2 m²): founder to confirm it counts as a garden room. Tagged also 'site office'/'security cabin' on the site. Earlier listing (shed.ie tag page) showed the 2.9 m unit at €6,750 + VAT; current page shows €7,490 incl. VAT. Composite exterior = Modern under the founder rule; colour to confirm.",
+   "images": "https://shed.ie/wp-content/uploads/shed.ie_15.webp ; https://shed.ie/wp-content/uploads/20250829_0916221.jpg (10 gallery images)",
+   "stock": "2 in stock",
+   "vb": null
+  },
+  {
+   "id": "U10-06",
+   "org": "ORG-NEW-MODSOL",
+   "name": "Modular Solutions Premium Insulated Modular Office 4 × 2.3 m (RAL 7016)",
+   "url": "https://www.donedeal.ie/gardensheds-for-sale/premium-insulated-modular-office-4m-x-2-3m-7016/42338608",
+   "ext_m": "3.92 × 2.32 × 2.51 m (internal 3.68 × 2.10 × 2.31 m)",
+   "exterior": "Anthracite RAL 7016 exterior; steel access door; double-glazed opening window (frame material not stated)",
+   "insulated": "Yes: 50 mm insulated sandwich panels",
+   "price_eur": 6250,
+   "price_basis": "DoneDeal dealer listing, 39 days old on 20 Dec 2026; VAT not stated on this ad (the dealer's other ads say '+ VAT')",
+   "vat": "Unknown",
+   "delivery_install": "'Delivery can be arranged nationwide'; delivery and installation cost not published; electrics included but not pre-installed",
+   "installed_total": "Not evidenced → supply-only",
+   "base": "Not stated (100 mm floor height; plywood floor)",
+   "irish": "Nationwide delivery offered (dealer, New Ross)",
+   "status": "QUALIFIES · supply-only under €10k on any VAT basis (≤ €7,687.50 at 23%)",
+   "flags": "Site-cabin form (steel access door). Marketplace listing, not a first-party page: recheck before import; listing can be withdrawn.",
+   "images": "DoneDeal listing photos (media.donedeal.ie; 10 images) — use the listing URL for photo research",
+   "vb": {
+    "if_vat_included": 6250,
+    "if_13_5_added": 7093.75,
+    "if_23_added": 7687.5
+   }
+  },
+  {
+   "id": "U10-07",
+   "org": "ORG-NEW-MODSOL",
+   "name": "Modular Solutions Site/Portable Office Cabin 6 × 2.3 m (RAL 7016)",
+   "url": "https://www.donedeal.ie/plantmachinery-for-sale/6m-x-2-3m-site-office-portable-office-cabin/42346391",
+   "ext_m": "5.92 × 2.31 × 2.51 m (internal 5.74 × 2.10 × 2.31 m)",
+   "exterior": "Anthracite grey RAL 7016, hot-dip galvanised and powder-coated steel, guttered roof; single access door; 2 uPVC double-glazed windows",
+   "insulated": "Yes: 50 mm insulated sandwich panels",
+   "price_eur": 9225,
+   "price_basis": "'€7,500 + VAT, €9,225 including VAT' (DoneDeal dealer listing, 53 days old on 20 Dec 2026)",
+   "vat": "Yes (stated inc-VAT figure)",
+   "delivery_install": "Nationwide delivery quoted separately by location (crane/HIAB where needed)",
+   "installed_total": "Not evidenced → supply-only",
+   "base": "Not stated",
+   "irish": "Nationwide delivery offered (dealer, New Ross)",
+   "status": "QUALIFIES · supply-only under €10k (€9,225 incl. VAT)",
+   "flags": "Site-office form, marketed as site office. Delivery would likely push the delivered total above €10k. Marketplace listing: recheck before import.",
+   "images": "DoneDeal listing photos (media.donedeal.ie) — use the listing URL",
+   "vb": null
+  }
+ ],
+ "proposedWrites": {
+  "Organisations": "2 new (Shed.ie, Modular Solutions); Contact Permission left unset",
+  "Products": "7 new (Product Category Garden Rooms; Status Draft until founder approval)",
+  "Product Pricing": "7 (Price Type 'Starting From' for MyModular and 'Standard Price' for the rest; Price Includes VAT per row; Evidence Scope Product-Specific; Last Price Check 2026-12-20)",
+  "Product Availability": "7 (Availability 'Available to Order' or 'In Stock' where stated; Last Availability Check 2026-12-20)",
+  "Assets / imagery": "None. Image permission: NOT_GRANTED / not requested for every row; no supplier image may be published."
+ },
+ "excludedOrUnverified": [
+  {
+   "lead": "Modular Solutions 5 × 2.3 m Portable Office Cabin (wired)",
+   "source": "https://www.donedeal.ie/otherbusiness-for-sale/5mx2-3m-portable-office-cabin-site-officewired/43164731",
+   "reason": "€5,950 + VAT; exterior colour/finish not stated, so the Modern exterior cannot be verified; page shows 'Closed' near dealer details"
+  },
+  {
+   "lead": "Modular Solutions 3 × 3 m Garden Room / Home Office",
+   "source": "https://www.donedeal.ie/homeoffice-for-sale/3mx3m-garden-room-home-officepremium-insulated/42503563",
+   "reason": "€9,500 + VAT = €10,783 (13.5%) / €11,685 (23%): over €10k; timber frame with wood cladding (Mixed); listing condition 'used'"
+  },
+  {
+   "lead": "Irish Plant Sales 18 × 8 ft anthracite studio",
+   "source": "https://www.donedeal.ie/dealer/irish-plant-sales",
+   "reason": "Not found on 20 Dec 2026. The dealer's cabins found are site/welfare offices or used stock (e.g. 20 × 8 office unit €2,250 'Excellent condition'); none with a verified insulated Modern garden-room spec"
+  },
+  {
+   "lead": "Shanette Gold Range 3.2 × 3 m and 4.2 × 3 m",
+   "source": "https://shanettesheds.ie/service/home-offices/",
+   "reason": "No current price on site ('call for latest offers'); 2024 price list treated as historical. Structure only: customer arranges concrete base, electrics and fit-out. Flat-panel colours Golden Oak / Goosewing Grey / Olive Green with anthracite roof; steel 10-pt door standard. CRM follow-up limit reached"
+  },
+  {
+   "lead": "ContainExperts New 20ft Basic Line Office Cabin",
+   "source": "https://www.containexperts.ie/office-unit-special-offer/",
+   "reason": "€7,500 + 23% VAT (€9,225); exterior and insulation not stated; offer page images dated Feb 2023"
+  },
+  {
+   "lead": "PortAMod New 12 × 10 ft Cabin",
+   "source": "https://www.donedeal.ie/storage-for-sale/new-12ft-x-10ft-cabin/42155924",
+   "reason": "€7,660 + VAT; insulation not mentioned; metadata says 'used' while text says new; listed under Storage"
+  },
+  {
+   "lead": "Meegan Plant 'Modern Garden Room / Portable Site Office' 3.9 × 2.2 m",
+   "source": "https://www.donedeal.ie/plantmachinery-for-sale/modern-garden-room-portable-site-office-1302/43156925",
+   "reason": "€5,750 + VAT; used one-off stock; insulation not mentioned"
+  },
+  {
+   "lead": "MyModular Moderno 8 (4.00 × 2.20 m, glazed façade)",
+   "source": "https://mymodular.ie/models",
+   "reason": "From €14,950 unit only: over €10k"
+  },
+  {
+   "lead": "Malone / Steel Garden Sheds garden rooms",
+   "source": "https://steelgardensheds.ie/garden-rooms/",
+   "reason": "Made to order; no models or prices published"
+  },
+  {
+   "lead": "Telluria Luminato / Eleganto steel garden rooms",
+   "source": "https://www.greenhousestores.co.uk/Telluria-Metal-Garden-Buildings/",
+   "reason": "Double-walled steel, not insulated; UK delivery only"
+  },
+  {
+   "lead": "C & S Sheds / O'Riordan's insulated steel sheds",
+   "source": "https://candssheds.ie/garden-sheds/insulated-garden-sheds-garages/",
+   "reason": "Marketed as insulated garden sheds and garages (storage sheds), not garden rooms"
+  }
+ ],
+ "imagePermission": "No Image Permission Outreach record exists for Shed.ie, Modular Solutions or MyModular. Every image URL above is for photo research only; publication needs a live grant."
+}
