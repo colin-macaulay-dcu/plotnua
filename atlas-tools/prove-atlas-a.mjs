@@ -308,12 +308,14 @@ else {
        established read: -1 refused, +0 allowed. No other record moved. */
     // Two Jeszara Deluxe sizes add six scope-limited evidence reads.
     // The 30 Loghouse configurations add ten scope-limited and 68 model-level reads.
-    refused === 1520 ? ok('1,520 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,520 scope-limited refusals, measured ' + refused);
+    // 20 Dec 2026: the eight Modern under-€10,000 records (MyModular, Shed.ie, Modular Solutions,
+    // Contain Yourself) add seven scope-limited and 27 model-level reads. No other record moved.
+    refused === 1527 ? ok('1,527 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,527 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
     // Twelve Steeltech configurations add three model-level evidence reads each.
-    allowed === 706 ? ok('706 model-level established reads allowed')
-                    : bad('expected 706 model-level marks, measured ' + allowed);
+    allowed === 733 ? ok('733 model-level established reads allowed')
+                    : bad('expected 733 model-level marks, measured ' + allowed);
     const none = ['none', 'stated', 'deferred', 'negative', 'flat']
       .filter(s => marked({ state: s, scope: null, conflict: null }));
     none.length ? bad('states that must never be marked are: ' + none.join(', '))
