@@ -82,6 +82,9 @@
     const priceHtml = p => p ? '<span class="dg-fig' + (p.muted ? ' is-muted' : '') + '">' + esc(p.fig) + '</span>' + (p.scope ? '<span class="dg-scope">' + esc(p.scope) + '</span>' : '')
       + (p.extra ? '<span class="dg-extra">+ ' + esc(p.extra) + '</span>' : '') : '';
     const hasImg = it => !!(it.img && it.img.src);
+    /* A credit that must link back to its source (a condition of the supplier's grant) cannot sit inside a tile that is
+       itself a link. Such a tile is a plain block with one stretched link over it; the credit link sits above it. */
+    const linkedCredit = it => !!(it.img && it.img.src && it.img.credit && it.img.creditLink);
 
     function filterBar(s){
       const sel = (f, cls) => {
@@ -119,10 +122,13 @@
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
         (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
           const v = C.tile(t.rep, t.g, s);
-          return '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="' + H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }) + '">' + media(t.rep) +
-            '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
-            '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '') +
-            '<span class="dg-link">' + esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span></span></a></li>';
+          const href = H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }), lc = linkedCredit(t.rep);
+          const body = '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
+            '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
+          const go = esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span>';
+          return lc
+            ? '<li><div class="dg-tile is-credited" data-group="' + esc(t.g.key) + '">' + media(t.rep, true) + body + '<a class="dg-link dg-stretch" href="' + href + '">' + go + '</a></div></li>'
+            : '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="' + href + '">' + media(t.rep) + body + '<span class="dg-link">' + go + '</span></a></li>';
         }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
         (C.foot ? '<div class="dg-foot">' + C.foot(s) + '</div>' : '');
       bind(s);
@@ -141,9 +147,10 @@
         '<h1 class="dg-h1">' + esc(g.name) + '</h1><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
-          return '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + H('/g/') + esc(g.key) + '/' + esc(it.id) + q + '">' + media(it) +
-            '<h2 class="dg-name">' + esc(v.itemName) + '</h2><div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
-            (C.rangeNote ? C.rangeNote(it, s, off) : '') + '</a></li>';
+          const href = H('/g/') + esc(g.key) + '/' + esc(it.id) + q, rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
+          return linkedCredit(it)
+            ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<h2 class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></h2>' + rest + '</div></li>'
+            : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<h2 class="dg-name">' + esc(v.itemName) + '</h2>' + rest + '</a></li>';
         }).join('') + '</ul></div>';
     }
 

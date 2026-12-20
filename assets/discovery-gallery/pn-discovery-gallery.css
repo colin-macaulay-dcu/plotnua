@@ -129,3 +129,11 @@
   .pn-dg .dg-choice-cap.is-dup{ display:none; }
   .pn-dg .dg-choice-cap.is-credit{ position:absolute; top:calc(var(--dg-ch) - 28px); right:8px; margin:0; padding:3px 8px; font-size:11px; background:rgba(27,28,30,.82); color:var(--p4-ivory, #F2EBE0); border-radius:999px; }
 }
+
+/* A tile whose image credit must link back (supplier grant): one stretched link over the tile, the credit link above it. */
+.pn-dg .dg-tile.is-credited{ position:relative; }
+.pn-dg .dg-stretch{ color:inherit; text-decoration:none; }
+.pn-dg .dg-link.dg-stretch{ color:var(--p4-terra-text, #CF8566); }
+.pn-dg .dg-stretch::after{ content:''; position:absolute; inset:0; z-index:1; }
+.pn-dg .dg-stretch:focus-visible{ outline:2px solid var(--p4-terra-text, #CF8566); outline-offset:3px; }
+.pn-dg .dg-tile.is-credited .dg-cap a{ position:relative; z-index:2; color:inherit; }
