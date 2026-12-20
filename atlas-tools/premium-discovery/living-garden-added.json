@@ -359,14 +359,14 @@
    "to": "Product images: Image: NOOK Prefab , Image: Powersheds, Image: The Pod Factory , Image: Yard Box, Photo: Powersheds, © Don Modular Homes, © Garden Room Ireland, ÖÖD House , shown as supplied by each maker. Images labelled “Visualisation” are computer-generated, not photographs."
   },
   {
-   "why": "18 Dec 2026: The scoped Atlas release adds 30 Loghouse configurations to the Maker Explorer and supplier gallery count.",
+   "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "Garden rooms 580",
-   "to": "Garden rooms 633"
+   "to": "Garden rooms 641"
   },
   {
-   "why": "18 Dec 2026: The scoped Atlas release adds 30 Loghouse configurations to the Maker Explorer and supplier gallery count.",
+   "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "580 garden rooms",
-   "to": "633 garden rooms"
+   "to": "641 garden rooms"
   },
   {
    "why": "18 Dec 2026: Loghouse now has 38 configurations in the directory. Irish delivery is confirmed for some of the products.",
@@ -379,14 +379,14 @@
    "to": "Sprout Pod 33 garden rooms · Irish availability confirmed"
   },
   {
-   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "76 makers researched",
-   "to": "79 makers researched"
+   "to": "83 makers researched"
   },
   {
-   "why": "17 Dec 2026: TeachNua 20ft Garden Room added via the scoped Atlas exporter. Maker Explorer and supplier gallery counts follow the published data.",
+   "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "All 65 garden room makers and 10 garden home makers, A to Z",
-   "to": "All 68 garden room makers and 10 garden home makers, A to Z"
+   "to": "All 72 garden room makers and 10 garden home makers, A to Z"
   }
  ],
  "homeownerImprovement": {
@@ -466,6 +466,46 @@
    ],
    "links": [
     "#p-recyZV6ZptbMTyXvC"
+   ]
+  },
+  {
+   "maker": "MyModular",
+   "declared": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data. The A-Z entry is built by atlas-tools/build-maker-explorer.py from the universe.",
+   "blocks": [
+    "MyModular 2 garden rooms · Irish availability confirmed"
+   ],
+   "links": [
+    "#p-recq454i8b37nHj3J"
+   ]
+  },
+  {
+   "maker": "Shed.ie",
+   "declared": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data. The A-Z entry is built by atlas-tools/build-maker-explorer.py from the universe.",
+   "blocks": [
+    "Shed.ie 3 garden rooms · Irish availability confirmed"
+   ],
+   "links": [
+    "#p-recrZuGDCLuEY9w70"
+   ]
+  },
+  {
+   "maker": "Modular Solutions",
+   "declared": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data. The A-Z entry is built by atlas-tools/build-maker-explorer.py from the universe.",
+   "blocks": [
+    "Modular Solutions 2 garden rooms · Irish availability confirmed"
+   ],
+   "links": [
+    "#p-rec5JjZcCvvHUER5p"
+   ]
+  },
+  {
+   "maker": "Contain Yourself",
+   "declared": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data. The A-Z entry is built by atlas-tools/build-maker-explorer.py from the universe.",
+   "blocks": [
+    "Contain Yourself 1 garden room · Irish availability confirmed"
+   ],
+   "links": [
+    "#p-recerG20eefrISl2y"
    ]
   }
  ],
