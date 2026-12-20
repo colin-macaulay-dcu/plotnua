@@ -15361,6 +15361,10 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
          carried; anything else stays undefined, which pnPriceIsCurrent()
          already treats as "no verdict". */
       priceSafeForMatching: (typeof raw.priceSafeForMatching === 'boolean') ? raw.priceSafeForMatching : undefined,
+      /* 20 DEC 2026 (draft, Modern under-€10k) — the date of Atlas's own price check. Carried only so a
+         Partially Verified SUPPLY-ONLY figure can be shown, labelled and never matched, while it is recent
+         (pnSlSupplyOnlyFigure). It changes no budget fit, ranking or comparison. */
+      priceCheckedOn: (raw.priceEvidenceRef && typeof raw.priceEvidenceRef.lastPriceCheck === 'string') ? raw.priceEvidenceRef.lastPriceCheck : undefined,
       /* ATLAS 487 BATCH 2 PIECE 2H-2 — was `raw.currency || 'EUR'`, which
          MANUFACTURED euro for every product Atlas holds no currency for. On
          the current 487 that is 266 products; none of them carries a usable
@@ -21176,6 +21180,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     'DIY KIT ONLY': ['DIY kit only', null],
     'SUPPLY-ONLY KIT WITH DELIVERY INCLUDED': ['Supply-only kit, delivery included', null],
     'INSTALLATION AVAILABLE (OPTIONAL)': ['Installation available as an option', null],
+    /* 20 DEC 2026 (draft) — Atlas lead phrase for a unit-only price where installation is not offered or not stated. */
+    'SUPPLY ONLY': ['Supply only', 'The published price is for the unit only'],
     'SUPPLY AND FIT \u2014 INSTALLATION INCLUDED IN THE PUBLISHED PRICE':
       ['Supply and fit', 'Installation included in the published price'],
     'DIY OR INSTALLED \u2014 INSTALLATION IS THE DEFAULT AND IS FREE':
@@ -40421,6 +40427,30 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     return regional.amount >= band.lo && regional.amount < band.hi ? 2 : 0;
   }
 
+  /* 20 DEC 2026 (draft, Modern under-€10k; founder rule of 18 Dec: steel, composite, render, aluminium or mirror
+     exterior = Modern). Exteriors read on the supplier pages and dealer listings on 20 Dec 2026 and recorded as
+     Atlas "External Finish" values (draft atlas-tools/proposed-atlas-updates/2026-12-20-modern-under-10k-display-corrections.json):
+     MyModular Garden Room 6.2 (grey steel option) and 15 (anthracite steel); Shed.ie 2.2 × 2.9 m (steel panels),
+     2 × 4 m and 1.9 × 2 m (composite); Modular Solutions 4 × 2.3 m and 6 × 2.3 m and Contain Yourself 20 × 8 ft (steel). */
+  const PN_SL_U10_MODERN = new Set(['recjCt5vi3lQI51az', 'recq454i8b37nHj3J', 'recSy28REoWPQ2Qa4', 'rec1hwUPmBOpE720N',
+    'recrZuGDCLuEY9w70', 'rec5JjZcCvvHUER5p', 'recKMy1t1NZCWrbjG', 'recerG20eefrISl2y']);
+  /* 20 DEC 2026 (draft) — MyModular's published add-ons for Garden Room 6.2, read in its configurator on 20 Dec 2026.
+     Shown beside the unit's "from" price; never added to it, never a verified installed price, never a budget match.
+     VAT on the add-ons is not stated separately, and the base is a separate cost. */
+  const PN_SL_ADDON_TERMS = {
+    recjCt5vi3lQI51az: { unit: 4950, leinster: 1500, elsewhere: 1750,
+      base: 'Base extra: basic pads €795, hardcore base and pads €1,950 or concrete base €2,450 (estimates, finalised after a site visit), or your own base.' },
+  };
+  function pnSlAddonLine(p){
+    const t = PN_SL_ADDON_TERMS[p.id]; if (!t) return null;
+    const eur = n => n.toLocaleString('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const vat = 'VAT on the add-on not confirmed';
+    const where = pnSlLeinsterStatus();
+    if (where === 'inside') return 'Delivery and installation +' + eur(t.leinster) + ' in Leinster: indicative ' + eur(t.unit + t.leinster) + ' before the base (' + vat + ').';
+    if (where === 'outside') return 'Delivery and installation +' + eur(t.elsewhere) + ' outside Leinster: indicative ' + eur(t.unit + t.elsewhere) + ' before the base (' + vat + ').';
+    return 'Delivery and installation +' + eur(t.leinster) + ' in Leinster or +' + eur(t.elsewhere) + ' elsewhere: indicative '
+      + eur(t.unit + t.leinster) + '–' + eur(t.unit + t.elsewhere) + ' before the base (' + vat + ').';
+  }
   function pnSlExteriorStyle(entry){
     const p = entry.product;
     if (p.organisation === 'East Coast Carpentry' && PN_SL_EAST_COAST_STYLES[p.id]) return PN_SL_EAST_COAST_STYLES[p.id];
@@ -40432,6 +40462,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     // reviewed products or the exact named range on the supplier's price list.
     // https://admansteelsheds.com/sheds/garden-room/
     if (p.organisation === 'Adman Steel Sheds' && /^Multiroom Garden Room \d/.test(p.name || '')) return 'modern';
+    if (PN_SL_U10_MODERN.has(p.id)) return 'modern';
     // https://modularhouse.ie/garden-rooms — composite exterior included.
     if (['recm4ShGKIAWDlgg9', 'recbwAaAUFUWj5OvT'].includes(p.id)) return 'modern';
     // https://www.shomera.ie/garden-rooms/contemporary-range — grey composite option.
@@ -40479,6 +40510,32 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     /* 20 DEC 2026 (founder, image batch 1, PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1): text-prompt-only original
        exec-8809be0c (sha256 b6d58046…f33e7) replaces "Image to follow". */
     img: { "src": "assets/img/8115c15e8df0b17f.webp", alt: 'AI concept illustration of a 6 by 3 metre anthracite metal-panel garden room with a pair of glazed French doors near the left corner, a plain panel front to the right and two wall lights', caption: 'AI concept illustration. Design details may vary. Supplier-approved imagery pending.' } };
+  /* 20 DEC 2026 (draft, Modern under-€10k) — A SUPPLY-ONLY FIGURE ATLAS HAS NOT VERIFIED.
+     R-MATCH withholds every Partially Verified price from this page (the normaliser keeps `price` empty), so a
+     supply-only unit with a recent, product-specific figure never appeared at all. This reads that figure back
+     from priceEvidence for display only: it never enters budgetFit(), ranking, counts or comparisons, and the
+     card says it is supply only and not verified. Every condition is evidence Atlas already holds; nothing is
+     promoted. Returns the euro figure, or null. */
+  function pnSlSupplyOnlyFigure(p){
+    const e = (p && p.priceEvidence) || {};
+    if (p.price !== undefined && p.price !== null) return null;          /* a usable price takes the normal path */
+    if (e.presentationHold || e.quoteOnly || e.adjudication !== 'adjudicated') return null;
+    if (e.status !== 'Partially Verified' || e.evidenceScope !== 'Product-Specific' || e.currency !== 'EUR') return null;
+    const amount = pnUsablePrice(e.base); if (!amount) return null;
+    const checked = String(p.priceCheckedOn || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(checked)) return null;
+    const until = new Date(checked + 'T00:00:00Z'); until.setUTCDate(until.getUTCDate() + 180);   /* R-MATCH's window */
+    const today = pnPriceToday();
+    if (checked > today || today > until.toISOString().slice(0, 10)) return null;
+    if (pnSlScope(p).kind !== 'supply') return null;
+    return amount;
+  }
+  /* In the band whatever the VAT position: an ex-VAT or VAT-unknown figure must fit even at 23%. */
+  function pnSlSupplyOnlyInBand(p, band){
+    const a = pnSlSupplyOnlyFigure(p); if (!a || !band) return false;
+    const vatIn = String((p.priceEvidence || {}).includesVat || '') === 'Yes';
+    return a >= band.lo && (vatIn ? a : a * 1.23) < band.hi;
+  }
   function pnSlSelect(rows){
     const all = (rows && rows.__ordered) || [];
     const ordered = all.filter(e => !pnSlOutOfStock(e.product));
@@ -40534,6 +40591,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       && !pnSlStrictPrice(e.product) && !pnSlRegionalHold(e.product) && budgetFit(e.product, band) === 2
       && (pnSlVat(e.product) === 'included' || e.product.price * 1.23 < band.hi)), PN_SL_MAX - picked.length, seen) : [];
     published.forEach(e => { e.pnSlSection = 'published'; });
+    /* 20 DEC 2026 (draft) — supply-only figures Atlas has not verified: after every match and published price,
+       only in free slots, one per maker, Irish delivery confirmed. Never counted. */
+    const supplyOnly = pnSlOnePerMaker(list.filter(e => reachable(e) && e.pnSl.st === 'confirmed' && !picked.includes(e)
+      && !published.includes(e) && pnSlSupplyOnlyInBand(e.product, band)), Math.max(0, PN_SL_MAX - picked.length - published.length), seen);
+    supplyOnly.forEach(e => { e.pnSlSection = 'supply-unverified'; });
     /* The secondary section is smaller when matches exist (it is an aside),
        and fuller when nothing fits (it is then the useful answer). Makers
        already shown above are not repeated. */
@@ -40551,7 +40613,7 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       lower.push(...lowerAll.filter(entry => !shown.has(entry.product.id)).slice(0, 3 - lower.length));
     }
     lower.forEach(e => { e.pnSlSection = 'lower'; });
-    return Object.assign(base, { picked: picked, published: published, lower: lower, lowerGuide: m30 ? [PN_M30_SPROUT_GUIDE] : [], inBandTotal: inBand.length, lowerTotal: lowerAll.length,
+    return Object.assign(base, { picked: picked, published: published, supplyOnly: supplyOnly, lower: lower, lowerGuide: m30 ? [PN_M30_SPROUT_GUIDE] : [], inBandTotal: inBand.length, lowerTotal: lowerAll.length,
       inBandMakers: new Set(inBand.map(e => e.product.organisation)).size,
       unpricedTotal: list.filter(e => budgetFit(e.product, band) === 1).length });
   }
@@ -40597,6 +40659,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const style = (pref === 'modern' || pref === 'traditional') && pnSlExteriorStyle(entry) === pref
       ? ' · ' + (pref === 'modern' ? 'Modern exterior' : 'Traditional exterior') : '';
     const loose = pnSlIsModern(entry.product) && !pnSlRegionalHold(entry.product) && pnSlLooseReason(entry.product);
+    if (entry.pnSlSection === 'supply-unverified')
+      return 'Supply-only price published by the seller and not yet verified in Atlas: not counted as a match for your ' + band.label + ' budget' + style;
     if (entry.pnSlSection === 'published' || (loose && entry.pnSlSection === 'lower'))
       return 'Published as ' + loose + ', so we cannot confirm it against your ' + band.label + ' budget' + style;
     if (entry.pnSlSection === 'in-band') return 'Within your ' + band.label + ' budget (' + buys + ')' + style;
@@ -40834,6 +40898,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
   /* Plain notes on the building's form where it differs from what the chosen style suggests (19 Dec 2026). */
   const PN_SL_FORM_NOTES = {
     recagT4dAtSxxdqv4: 'Pitched roof: a tile-effect gable roof over ribbed steel walls, not a flat modern roof line.',
+    /* 20 DEC 2026 (draft) — form flags from the Modern under-€10k review. */
+    recjCt5vi3lQI51az: 'Cabin-like form: a steel entrance door, and security bars on the sliding windows.',
+    rec5JjZcCvvHUER5p: 'Site-cabin style: sold as a portable office, with a steel access door.',
+    recKMy1t1NZCWrbjG: 'Site-cabin style: sold as a site office, with a single access door.',
+    recerG20eefrISl2y: 'Container-style steel unit.',
   };
   const PN_IMAGE_PENDING = {
     rec0lmoob3jo4FfNg: 'https://www.conceptmodular.ie/showcase/signature-office',
@@ -40896,10 +40965,16 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     body.append(maker, name);
     /* PRICE + WHAT IT BUYS, on one line. */
     let pv = null; try { pv = pnPriceView(p); } catch (e) {}
+    const supplyFig = entry.pnSlSection === 'supply-unverified' ? pnSlSupplyOnlyFigure(p) : null;
+    if (supplyFig) {
+      const inc = String((p.priceEvidence || {}).includesVat || '');
+      pv = { known: true, display: supplyFig.toLocaleString('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+        + (inc === 'Yes' ? '' : inc === 'Excluding VAT' || inc === 'No' ? ' excl. VAT' : ' · VAT not stated') };
+    }
     const regional = pnSlRegionalPrice(p);
     if (regional) pv = { known: true, display: regional.amount.toLocaleString('en-IE', {style:'currency', currency:'EUR', maximumFractionDigits:0}) };
     let priceText = p.id === 'recyc7vNON16NzYFD' ? '€29,700 excl. VAT' : (pv && pv.display) || 'Price not published';
-    if (!regional && pv && pv.known && p.id !== 'recyc7vNON16NzYFD' && pnSlIsModern(p)) {
+    if (!supplyFig && !regional && pv && pv.known && p.id !== 'recyc7vNON16NzYFD' && pnSlIsModern(p)) {
       const vat = pnSlVat(p);
       if (vat === 'excluded' && !/excl\. VAT/.test(priceText)) priceText += ' excl. VAT';
       else if (vat !== 'included' && vat !== 'excluded') priceText += ' · VAT not stated';
@@ -40953,6 +41028,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const why = p.id === 'recyc7vNON16NzYFD' ? '' : pnSlWhy(entry, ev, pv);
     if (why) body.appendChild(pnSlLine('is-why' + (entry.pnSlSection === 'lower' ? ' is-below' : ''), '', why, ''));
     body.appendChild(pnSlLine('is-install', '', ev.scope.answer, ev.scope.note));
+    const addon = pnSlAddonLine(p);
+    if (addon) {
+      body.appendChild(pnSlLine('is-local', '→', addon, ''));
+      body.appendChild(pnSlLine('is-check', '→', PN_SL_ADDON_TERMS[p.id].base, ''));
+    }
     if (PN_SL_FORM_NOTES[p.id]) body.appendChild(pnSlLine('is-form', '', PN_SL_FORM_NOTES[p.id], ''));
     if (ev.st === 'confirmed') body.appendChild(pnSlLine('is-yes', '✓', ev.region || 'Delivers to Ireland', ''));
     else if (ev.st === 'no-published-irish-route') body.appendChild(pnSlLine('is-open', '!', 'Delivery to Ireland not confirmed', 'Published delivery covers the UK only'));
@@ -41351,7 +41431,14 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const pub = (sel.published || []).filter(e => !wildcard || e.product.organisation !== wildcard.product.organisation)
       .slice(0, Math.max(0, PN_SL_MAX - n - (wildcard ? 1 : 0)));
     pub.forEach((e, i) => grid.appendChild(pnSlCard(e, n + i, cardImages)));
-    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n + pub.length));
+    /* 20 DEC 2026 (draft) — supply-only figures not yet verified, after everything else, never counted. */
+    const sup = (sel.supplyOnly || []).filter(e => !wildcard || e.product.organisation !== wildcard.product.organisation)
+      .slice(0, Math.max(0, PN_SL_MAX - n - pub.length - (wildcard ? 1 : 0)));
+    sup.forEach((e, i) => grid.appendChild(pnSlCard(e, n + pub.length + i, cardImages)));
+    const supLine = sup.length ? (sup.length === 1 ? 'One more is a supply-only price' : sup.length + ' more are supply-only prices')
+      + ' published by the seller and not yet verified in Atlas, so ' + (sup.length === 1 ? 'it is not a budget match. ' : 'they are not budget matches. ') : '';
+    const supHead = sup.length ? sup.length + ' supply-only ' + (sup.length === 1 ? 'price' : 'prices') : '';
+    if (wildcard) grid.appendChild(pnSlWildcardCard(wildcard, n + pub.length + sup.length));
     const lowerGrid = pnSl('pnSlLowerGrid'); lowerGrid.innerHTML = '';
     lower.forEach((e, i) => lowerGrid.appendChild(pnSlCard(e, grid.children.length + i, cardImages)));
     const guides = sel.lowerGuide || [];
@@ -41361,7 +41448,8 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     const confirmed = matches.filter(e => e.availability && e.availability.state === 'confirmed').length;
     const place = (els.localityLabel && els.localityLabel.textContent) || '';
     pnSlText('pnSlKicker', 'Your shortlist' + (place ? ' · ' + place : ''));
-    const deliveryLine = n ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '.') : '';
+    const deliveryLine = n === 1 && confirmed === 1 ? 'Delivery to Ireland confirmed for the verified match.'
+      : n ? ('Delivery to Ireland confirmed for ' + (confirmed === n ? 'all ' + n : confirmed + ' of ' + n) + '.') : '';
     const buysLine = 'Prices say what they buy: an installed price, a kit or supply only.';
     let headline, sub, status;
     if (!band) {
@@ -41370,17 +41458,20 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
       sub = n ? deliveryLine + ' ' + buysLine : 'Try a different style.';
       status = n ? 'Results ready. ' + n + ' garden rooms.' : 'Results ready. No eligible garden rooms for these answers.';
     } else if (n) {
+      const extra = [pub.length ? pub.length + ' published ' + (pub.length === 1 ? 'price' : 'prices') : '', supHead].filter(Boolean);
       headline = (n === 1 ? 'One ' + styledRoom : n + ' ' + styledRoom + 's') + ' within your ' + band.label + ' budget'
-        + (pub.length ? ', plus ' + pub.length + ' published ' + (pub.length === 1 ? 'price' : 'prices') + ' to check.' : '.');
-      sub = (!pub.length ? 'Each has' : n === 1 ? 'The first has' : 'The first ' + n + ' have') + ' a current, verified price inside your budget. '
-        + (pub.length ? (pub.length === 1 ? 'The next is published' : 'The next ' + pub.length + ' are published') + ' without VAT, without saying whether VAT is included, or as a “from” price, so they are not budget matches. ' : '')
-        + buysLine + ' ' + deliveryLine;
+        + (extra.length ? ', plus ' + extra.join(' and ') + ' to check.' : '.');
+      sub = (!pub.length && !sup.length ? 'Each has' : n === 1 ? 'The first has' : 'The first ' + n + ' have') + ' a current, verified price inside your budget. '
+        + (pub.length ? (pub.length === 1 ? 'The next is published' : 'The next ' + pub.length + ' are published') + ' without VAT, without saying whether VAT is included, or as a “from” price, so ' + (pub.length === 1 ? 'it is not a budget match. ' : 'they are not budget matches. ') : '')
+        + supLine + buysLine + ' ' + deliveryLine;
       status = 'Results ready. ' + n + (n === 1 ? ' garden room' : ' garden rooms') + ' within your ' + band.label + ' budget'
         + (lowerShown ? ', and ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option' : 'options') + ' listed separately.' : '.');
     } else {
-      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget' + (pub.length ? ', but ' + pub.length + ' published ' + (pub.length === 1 ? 'price is' : 'prices are') + ' worth checking.' : '.');
+      const shownTotal = pub.length + sup.length;
+      headline = 'No verified ' + styledRoom + ' fits your ' + band.label + ' budget' + (shownTotal ? ', but ' + shownTotal + ' published ' + (shownTotal === 1 ? 'price is' : 'prices are') + ' worth checking.' : '.');
       sub = 'No ' + styledRoom + ' with a verified price in this band meets the shortlist criteria.'
         + (pub.length ? ' The rooms shown are published without VAT, without saying whether VAT is included, or as a “from” price.' : '')
+        + (sup.length ? ' ' + supLine.trim() : '')
         + (lowerShown ? ' The options below cost less than your budget; they are not matches for it.' : ' Try a different budget.');
       status = 'Results ready. No verified garden room fits your ' + band.label + ' budget'
         + (lowerShown ? '. ' + lowerShown + ' lower-cost ' + (lowerShown === 1 ? 'option is' : 'options are') + ' listed.' : '.');
@@ -41393,9 +41484,9 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
     pnSlText('pnSlHeadline', headline);
     pnSlText('pnSlSub', sub);
     const leadH = pnSl('pnSlLeadH');
-    leadH.hidden = !(band && (n || pub.length));
+    leadH.hidden = !(band && (n || pub.length || sup.length));
     leadH.textContent = wildcard ? 'Budget matches and Wildcard' : band ? 'Within your budget' : '';
-    grid.hidden = !n && !wildcard && !pub.length;
+    grid.hidden = !n && !wildcard && !pub.length && !sup.length;
     const lowerSec = pnSl('pnSlLower');
     lowerSec.hidden = !lowerShown;
     pnSlText('pnSlLowerH', style === 'modern' || style === 'traditional'
