@@ -54007,42 +54007,6 @@
         "product-card"
       ],
       "review_status": "APPROVED by Colin MacAulay (founder), 20 Dec 2026, after review against the product evidence (image batch 1 review, 20 Dec 2026); publication through the release workflow only"
-    },
-    {
-      "asset": "assets/brand/plotart-favicon-96.png",
-      "sha256": "e6b83e8ef537361dceaaf3f1f3d758204c8ef8dda47788593447dcc6cf78ec57",
-      "bytes": 12032,
-      "pixels": [
-        96,
-        96
-      ],
-      "class": "BRAND_MARK",
-      "what": "PlotArt Organic P in dark charcoal on the founder's ivory background, cropped to the mark for the website icon.",
-      "brand": {
-        "name": "PlotArt Organic P logo",
-        "master_file": "PlotArt-Instagram-Ivory.jpg (founder's supplied ivory lockup)",
-        "master_sha256": "bca526b73700b19e351495e1421df7d7f52537510897ac132481cee1a5af6456",
-        "master_pixels": [
-          1080,
-          1350
-        ]
-      },
-      "origin": {
-        "method": "Founder supplied ivory PlotArt reference artwork and requested its P mark as the icon.",
-        "date": "2026-12-20"
-      },
-      "processing": [
-        "Cropped a square around the P mark without the wordmark; resized with macOS sips to 96 x 96 PNG."
-      ],
-      "visible_label": "none: brand logo (class BRAND_MARK)",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-20",
-        "attests": "Requested the ivory P for the PlotArt website icon."
-      },
-      "permitted_surfaces": [
-        "brand"
-      ]
     }
   ],
   "legacy_undeclared": [
