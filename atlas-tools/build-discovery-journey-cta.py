@@ -35,15 +35,11 @@ CSS_LINE = '<link rel="stylesheet" href="%s"><!-- PN-JOURNEY-CTA v1 css -->' % C
 # page -> (kicker, line, [(label, href, primary?)])
 # Every href below is copied from the page's own closing journey section.
 PAGES = {
-    # DRAFT PR #289 (20 Dec 2026, founder brief): the old "Check for a garden room / garden home" entry here is
-    # replaced by the two Garden Buildings browse routes, which open each gallery directly (no Eircode, map or
-    # questionnaire). The page's own closing address check further down is unchanged.
     "discovery-living-in-the-garden.html": (
-        "Garden Buildings",
-        "Browse what makers offer, with prices as each publishes them.",
-        [("Browse garden rooms", "prototype-garden-buildings.html#/rooms/", True),
-         ("Browse garden homes", "prototype-garden-buildings.html#/homes/", True)],
-        "Browse garden buildings"),
+        "Your garden",
+        "See what your own garden could take: a garden room, or a garden home.",
+        [("Check for a garden room", "your-plot.html?discovery=garden-room", True),
+         ("Check for a garden home", "your-plot.html?discovery=residential", True)]),
     "discovery-a-home-for-art.html": (
         "Your home",
         "Two short, private checks. No address or personal details required.",
@@ -84,7 +80,7 @@ PAGES = {
 HERO_END = re.compile(r'(<header class="d-hero[^"]*"[\s\S]*?</header>)(\s*<p class="pn-hero-note[^"]*">[\s\S]*?</p>)?')
 
 
-def block(kicker, line, buttons, label="Check your own property"):
+def block(kicker, line, buttons):
     acts = "\n".join(
         '      <a class="pn-jcta-btn%s" href="%s">%s <span aria-hidden="true">&rarr;</span></a>'
         % ("" if primary else " is-alt", html.escape(href, quote=True), html.escape(label))
@@ -93,7 +89,7 @@ def block(kicker, line, buttons, label="Check your own property"):
     return (
         BEGIN + "\n"
         '<link rel="stylesheet" href="%s">\n' % CSS_HREF +
-        '<aside class="pn-jcta%s" aria-label="%s">\n'
+        '<aside class="pn-jcta%s" aria-label="Check your own property">\n'
         '  <div class="pn-jcta-in">\n'
         '    <div class="pn-jcta-copy">\n'
         '      <p class="pn-jcta-k">%s</p>\n'
@@ -101,7 +97,7 @@ def block(kicker, line, buttons, label="Check your own property"):
         '    </div>\n'
         '    <div class="pn-jcta-acts">\n%s\n    </div>\n'
         '  </div>\n'
-        '</aside>\n' % (" pn-jcta--two" if n > 1 else "", html.escape(label, quote=True), html.escape(kicker), html.escape(line), acts)
+        '</aside>\n' % (" pn-jcta--two" if n > 1 else "", html.escape(kicker), html.escape(line), acts)
         + END)
 
 
@@ -128,7 +124,7 @@ def main():
         p = ROOT / name
         s = p.read_text(encoding="utf-8")
         for _, href, _ in spec[2]:
-            target = (ROOT / re.split(r"[?#]", href)[0])
+            target = (ROOT / href.split("?")[0])
             if not target.exists():
                 raise SystemExit("journey missing for %s: %s" % (name, href))
         if mode == "--revert":
