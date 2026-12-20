@@ -94,7 +94,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
   L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
-      form, entry mechanism, prize, date, sponsor, PDF or funding claim; its approved wording; one partnership email to
+      form, entry mechanism, prize, date, confirmed sponsor, PDF or funding claim; its exact campaign wording; one partnership email to
       hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
   L27 Artwork browsing and header refinements (founder brief 8 Dec 2026; Contemporary Klarna placement 18 Dec 2026):
       enlarged artwork views are one arrow-key and on-screen-arrow carousel; previous/next artwork controls are copied beside
@@ -1554,23 +1554,38 @@ for _old, _new in sorted(RETIRED.items()):
 for _f in sorted(f for f in ARTIST_FILES if f.endswith("/gallery.json")):
     need(json.load(open(os.path.join(PA, _f), encoding="utf-8"))["artist"]["slug"] not in RETIRED, "L25 %s uses a retired address" % _f)
 
-# L26 · Original Art. For Everyone. (founder brief 3 Dec 2026): a teaser only. No form, entry mechanism, prize value, date,
-# sponsor, campaign artwork, PDF or funding claim; partnership conversations by email to the existing business address only;
+# L26 · Original Art. For Everyone. (revised pitch, 20 Dec 2026): campaign invitation. No form, entry mechanism, prize value,
+# date, confirmed sponsor, campaign artwork, PDF or funding claim; partnership conversations by email to the existing business address only;
 # the master poster shown whole (the byte-identical master as fallback, its WebP derivatives as sources) with its AI label.
 if OAFE_ON:
     _op = open(os.path.join(PA, OAFE_PAGE), encoding="utf-8").read()
     _ob = _op[_op.find('<main'):_op.find('</main>')] if '<main' in _op else _op
     _ot = visible_text(_ob)
     need("<form" not in _op.lower() and "<input" not in _op.lower(), "L26 the teaser page carries a form or input")
-    need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|sponsor|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
-         "L26 the teaser page mentions an entry mechanism, prize, date, sponsor or funding")
+    need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
+         "L26 the campaign page mentions an entry mechanism, prize, date or funding claim")
     need(not re.search(r'href="[^"]*\.pdf', _op, re.I), "L26 the teaser page links a PDF")
     _mails = re.findall(r'href="mailto:([^"?]+)', _ob)
     need(_mails == ["hello@plotnua.ie"], "L26 the teaser page must offer exactly one partnership email, to hello@plotnua.ie (found %s)" % _mails)
-    need(all(x in _ot for x in ("We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists.",
-                                "A new initiative from PlotArt.", "More to come.", "Be part of something new.",
-                                "We welcome conversations with individuals, brands and organisations who share our ambition.", "Partner with us")),
-         "L26 the teaser page's approved wording has changed")
+    _oafe_pitch = (
+        "Original Art. For Everyone.",
+        "Original art enriches our lives. We want more people to experience the joy of owning it.",
+        "Through Original Art. For Everyone., we are inviting an individual or business to sponsor the purchase of an original work by a practising Irish artist at their full agreed price. PlotArt would help the artwork find a home with someone who might otherwise struggle to afford original art.",
+        "A new initiative from PlotArt.",
+        "One artwork. Three benefits.",
+        "For the artist",
+        "A full-price sale, recognition for their creative work and the opportunity to reach new audiences.",
+        "For the recipient",
+        "The opportunity to own an original Irish artwork and enjoy it as part of everyday life.",
+        "For the sponsor",
+        "A meaningful way to support Irish creativity, demonstrate generosity, connect with new audiences and receive recognition for making art more accessible.",
+        "Be part of something new.",
+        "Our ambition is to build a long-term programme of cultural partnerships. Through artist stories, social media and potential press and podcast coverage, we hope to celebrate the work, recognise the sponsor and share the story of the artwork finding its new home, with the recipient's consent.",
+        "We are in the early stages of designing the initiative and welcome ideas from individuals, businesses, cultural patrons and creative partners, including new ways to share the story through poetry, spoken word and other creative approaches. A fair recipient selection process and its terms will be agreed before launch.",
+        "Partner with us",
+    )
+    need(" ".join(_ot.split()) == " ".join(_oafe_pitch),
+         "L26 the campaign page's approved wording has changed")
     _imgs = re.findall(r'(?:src|srcset)="([^"]+)"', _ob)
     need(sorted({u.split()[0] for x in _imgs for u in x.split(",")}) == ["../assets/campaign/original-art-for-everyone-1086.webp", "../assets/campaign/original-art-for-everyone-720.webp", "../assets/campaign/original-art-for-everyone.png"],
          "L26 the teaser page shows an image other than the approved poster (%s)" % _imgs)

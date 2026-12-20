@@ -7,7 +7,7 @@ image-provenance-records.json). Governance 2.0 Rule 2: the poster is a declared 
 (this graphic only) it carries no visible caption and its alt text discloses the AI generation instead.
 Run atlas-tools/plotart-standard-chrome.py after this builder (the header and footer are applied there).
 
-A teaser, not the giveaway: no entry mechanism, prize values, dates, sponsors, artworks or partnerships. Partnership
+A campaign invitation while the initiative is in development: no entry mechanism, prize values, dates, confirmed sponsors, campaign artworks or funding claims. Partnership
 conversations use the existing business address (hello@plotnua.ie); no form, database or new infrastructure.
 Written only while the launch switch oafe_page is on; with it off the page is removed.
 
@@ -22,9 +22,8 @@ import plotart_shell as S  # noqa: E402
 
 PATH = "original-art-for-everyone/index.html"
 TITLE = "Original Art. For Everyone. | A New Initiative from PlotArt"
-DESC = ("Original Art. For Everyone. is a new initiative from PlotArt: we want to change who gets to own original Irish art, "
-        "while creating genuine opportunities for Irish artists.")
-STATEMENT = "We want to change who gets to own original Irish art, while creating genuine opportunities for Irish artists."
+DESC = "Original Art. For Everyone. brings Irish artists, sponsors and the public together to support artists at their full agreed price and open up access to original art."
+STATEMENT = "Original art enriches our lives. We want more people to experience the joy of owning it."
 MAIL = "mailto:hello@plotnua.ie?subject=" + "Original%20Art.%20For%20Everyone.%20%E2%80%93%20partnership"
 POSTER_ALT = ("AI-generated campaign graphic: Original Art. For Everyone. Supporting Irish Artists. PlotArt, "
               "with the PlotArt P drawn in fine flowing lines.")
@@ -47,13 +46,23 @@ BODY = """<div class="oafe">
     </figure>
     <div class="oafe-intro">
       <p class="oafe-statement">%s</p>
-      <p class="oafe-meta"><span>A new initiative from PlotArt.</span><span>More to come.</span></p>
+      <p class="oafe-explainer">Through Original Art. For Everyone., we are inviting an individual or business to sponsor the purchase of an original work by a practising Irish artist at their full agreed price. PlotArt would help the artwork find a home with someone who might otherwise struggle to afford original art.</p>
+      <p class="oafe-meta">A new initiative from PlotArt.</p>
+    </div>
+  </section>
+  <section class="oafe-benefits" aria-labelledby="oafe-benefits-h">
+    <h2 id="oafe-benefits-h">One artwork. Three benefits.</h2>
+    <div class="oafe-benefit-grid">
+      <div><h3>For the artist</h3><p>A full-price sale, recognition for their creative work and the opportunity to reach new audiences.</p></div>
+      <div><h3>For the recipient</h3><p>The opportunity to own an original Irish artwork and enjoy it as part of everyday life.</p></div>
+      <div><h3>For the sponsor</h3><p>A meaningful way to support Irish creativity, demonstrate generosity, connect with new audiences and receive recognition for making art more accessible.</p></div>
     </div>
   </section>
   <section class="oafe-partner" aria-labelledby="oafe-partner-h">
     <h2 id="oafe-partner-h">Be part of something new.</h2>
     <div class="oafe-partner-body">
-      <p>We welcome conversations with individuals, brands and organisations who share our ambition.</p>
+      <p>Our ambition is to build a long-term programme of cultural partnerships. Through artist stories, social media and potential press and podcast coverage, we hope to celebrate the work, recognise the sponsor and share the story of the artwork finding its new home, with the recipient's consent.</p>
+      <p>We are in the early stages of designing the initiative and welcome ideas from individuals, businesses, cultural patrons and creative partners, including new ways to share the story through poetry, spoken word and other creative approaches. A fair recipient selection process and its terms will be agreed before launch.</p>
       <a class="oafe-link" href="%s" data-pa-track="oafe_partner_email">Partner with us</a>
     </div>
   </section>
