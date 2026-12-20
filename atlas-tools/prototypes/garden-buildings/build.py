@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""PLOTNUA · Garden Room Makers gallery: REVIEW PROTOTYPE (20 Dec 2026, not for release).
+"""PLOTNUA · Garden Buildings gallery: REVIEW PROTOTYPE (20 Dec 2026, not for release).
 
-Builds prototype-garden-room-makers.html: one tile per maker, a maker page per maker, and a details
-view per building, modelled on PlotArt's artist gallery and artist pages.
+Builds prototype-garden-buildings.html, the first page on the reusable Discovery Gallery pattern
+(assets/discovery-gallery/): one tile per maker, a range page per maker, and a details view per building,
+modelled on PlotArt's Contemporary gallery and artist pages.
 
 Read-only inputs, no Atlas writes:
   --cards     the card output of Your Plot's own functions for every eligible building (extract_cards.py:
@@ -16,12 +17,12 @@ Delivery-county coverage has no structured Atlas field. It is read from each mak
 availability evidence: confirmed Irish delivery counts as nationwide unless the evidence names a region
 (REGIONAL below, each quoted from the evidence). Unconfirmed delivery never matches a county.
 
-  python3 atlas-tools/prototypes/garden-room-makers/build.py --cards CARDS.json --snapshot SNAP.json
+  python3 atlas-tools/prototypes/garden-buildings/build.py --cards CARDS.json --snapshot SNAP.json
 """
 import argparse, html, json, re, unicodedata, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-OUT = ROOT / 'prototype-garden-room-makers.html'
+OUT = ROOT / 'prototype-garden-buildings.html'
 
 ROI = ['Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny', 'Laois',
        'Leitrim', 'Limerick', 'Longford', 'Louth', 'Mayo', 'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo',
@@ -102,6 +103,57 @@ def price_number(p):
     return None, None, pr.get('vat')
 
 
+INCLUDED_INSTALL = ('TURNKEY INSTALLATION INCLUDED', 'INSTALLED / ASSEMBLED INCLUDED', 'INSTALLATION INCLUDED', 'SUPPLY AND FIT',
+                    'INSTALLED BY THE MAKER', 'LISTED AS DELIVERED & ASSEMBLED')
+EXTRA_INSTALL = ('DIY KIT ONLY', 'SUPPLY ONLY', 'INSTALLATION AVAILABLE')
+
+
+def costs(c, u, excl):
+    """What the shown price includes, what costs extra, and what the evidence does not state. Every line comes from
+    a recorded value: the card's VAT position and scope, the Atlas Installation Model, Delivery Basis and Foundation /
+    Base Requirement lead phrases, the price record's Known Exclusions, and the card's own exclusion lines. Nothing
+    is inferred from silence: an aspect with no recorded value is listed under 'Not stated'."""
+    f = u.get('features') or {}
+    ft = lambda k: (((f.get(k) or {}).get('text')) or '').strip() if isinstance(f.get(k), dict) else ''
+    inst, deliv, base = ft('installationModel'), ft('deliveryBasis'), ft('foundationBaseRequirement')
+    iu, du, X = inst.upper(), deliv.upper(), (excl or '').upper()
+    tag = ''.join(l['parts'][1] for l in c['lines'] if 'is-price' in l['cls'] and len(l['parts']) > 1)
+    card = ' '.join(l['text'] for l in c['lines'])
+    inc, add, ns = [], [], []
+    vat = c['price'].get('vat')
+    (inc if vat == 'included' else add if vat == 'excluded' else ns).append('VAT')
+    scope = c['scope'].get('kind')
+    if any(iu.startswith(k) for k in INCLUDED_INSTALL) or scope == 'installed':
+        inc.append('Installation')
+    elif any(iu.startswith(k) for k in EXTRA_INSTALL) or scope in ('kit', 'supply') or 'ASSEMBLY' in X and 'NOT INCLUDED' in X:
+        add.append('Installation')
+    else:
+        ns.append('Installation')
+    if 'delivery extra' in tag.lower():
+        add.append('Delivery outside Leinster (free within Leinster)' if c['org'] == 'Loghouse' else 'Delivery')
+    elif re.match(r'(INCLUDED|DELIVERY INCLUDED|FREE DELIVERY)', du):
+        q = ' within Dublin and Wicklow' if 'DUBLIN AND WICKLOW' in du[:60] else ' in Leinster' if 'LEINSTER' in du[:40] else ''
+        inc.append('Delivery' + q)
+    elif du.startswith('NOT INCLUDED') or re.search(r'DELIVERY( AND FITTING)?: NOT INCLUDED', X) or 'Delivery, assembly and any base are not in this price' in card:
+        add.append('Delivery')
+    elif re.search(r'FREE (NATIONWIDE )?DELIVERY|DELIVERY AND (PROFESSIONAL )?INSTALLATION (ARE )?INCLUDED|INCLUDING DELIVERY', iu) \
+            or re.search(r'FREE DELIVERY TO ALL 32 COUNTIES|DELIVERY INCLUDED UNLESS STATED', ft('irishAvailability').upper()):
+        inc.append('Delivery')
+    else:
+        ns.append('Delivery')
+    bu = base.upper()
+    if re.match(r'(INCLUDED|CONCRETE BASE AND RADON BARRIER ARE PROVIDED|FOUNDATION IS INCLUDED|100MM SOLID BLOCK)', bu):
+        inc.append('Base or foundation')
+    elif re.match(r'(NOT INCLUDED|SEPARATE BASE COST|REQUIRES|MUST BE INSTALLED ON)', bu) or 'FOUNDATION EXCLUDED' in iu or 'BASE REQUIRED AND NOT INCLUDED' in iu \
+            or 'Concrete base required and not included' in card or 'Delivery, assembly and any base are not in this price' in card:
+        add.append('Base or foundation')
+    else:
+        ns.append('Base or foundation')
+    notes = [l['parts'][-1] if l['parts'] else l['text'] for l in c['lines'] if any(k in l['cls'] for k in ('is-check', 'is-local', 'pn-sl-excludes'))
+             and re.search(r'€|extra|not in this price|not included|charge|cost', l['text'], re.I)]
+    return {'inc': inc, 'add': add, 'ns': ns, 'notes': [n.lstrip('→!').strip() for n in notes]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cards', required=True)
@@ -146,11 +198,12 @@ def main():
         if hold.get('region') == 'Dublin and Wicklow' and hold.get('vatBasis') == 'included' and pe.get('status') == 'Verified' \
                 and pe.get('evidenceScope') == 'Product-Specific' and (hold.get('freshUntil') or '') >= '2026-12-20' and pe.get('base'):
             reg = {'amt': pe['base'], 'cov': ['Dublin', 'Wicklow'], 'tag': c['scope']['tag'] or 'Installed price'}
-        prod = {'id': c['id'], 'reg': reg, 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
+        cst = costs(c, u, excl)
+        prod = {'id': c['id'], 'reg': reg, 'cost': cst, 'scope': c['scope'], 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
                 'url': c['url'], 'st': c['st'], 'lo': lo, 'hi': hi, 'vat': vat, 'img': c['image'], 'lines': lines,
                 'excl': excl, 'cov': 'all' if cov == ROI else cov,
-                'ev': {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
-                       'Base or foundation': ft('foundationBaseRequirement'), 'Irish availability': ft('irishAvailability')}}
+                'ev': {k: v[:900] for k, v in {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
+                       'Base or foundation': ft('foundationBaseRequirement'), 'Irish availability': ft('irishAvailability')}.items()}}
         products.append(prod)
         makers[key]['products'].append(c['id'])
     for m in makers.values():
@@ -166,7 +219,7 @@ def main():
     import sys
     sys.path.insert(0, str(ROOT / 'atlas-tools'))
     import pn_header
-    page = 'prototype-garden-room-makers.html'
+    page = 'prototype-garden-buildings.html'
     out = tpl.replace('<!--HEAD-->', pn_header.head_block(page)).replace('<!--BAR-->', pn_header.bar(page, False, False)) \
              .replace('<!--ROW-->', pn_header.row(page)) \
              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))

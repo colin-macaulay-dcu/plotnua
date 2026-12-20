@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garden Buildings · PlotNua</title>
+<!--HEAD-->
+<link rel="stylesheet" href="assets/identity/pn-identity.css">
+<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css">
+<style>body.pn-id{ background:var(--p4-earth); }</style>
+</head>
+<body class="pn-id pn-id--dark pn-hdr-on">
+<a class="pn-skip" href="#main">Skip to main content</a>
+<!--BAR-->
+<!--ROW-->
+<main id="main" tabindex="-1"><section class="pn-dg" id="dg" aria-label="Garden Buildings"></section></main>
+<script type="application/json" id="dg-data">/*DATA*/null</script>
+<script src="assets/discovery-gallery/pn-discovery-gallery.js"></script>
+<script>
+/* Garden Buildings: the first Discovery on the reusable gallery pattern. This block is the page's own content and rules. */
+(function(){
+  'use strict';
+  const D = JSON.parse(document.getElementById('dg-data').textContent);
+  const esc = PNDiscoveryGallery.esc, money = n => '\u20AC' + Math.round(n).toLocaleString('en-IE');
+  const M = new Map(D.makers.map(m => [m.key, m]));
+  const band = k => D.bands.find(b => b[0] === k);
+
+  /* The figure a building's card shows, or a regional price when the chosen delivery county is inside its region. */
+  function eff(p, s){
+    if (p.reg && s && p.reg.cov.includes(s.county)) return { lo: p.reg.amt, hi: p.reg.amt, vat: 'included', reg: true };
+    return { lo: p.lo, hi: p.hi, vat: p.vat, reg: false };
+  }
+  const priceLine = p => p.lines.find(l => l.c.includes('is-price')) || { p: [''], c: '' };
+  function price(p, s){
+    const e = eff(p, s);
+    if (e.reg) return { fig: money(p.reg.amt), scope: p.reg.tag + ' \u00B7 Dublin and Wicklow' };
+    const l = priceLine(p), main = l.p[0] || '', tag = l.p[1] || '';
+    const muted = l.c.includes('is-muted');
+    return { fig: muted && main.length > 40 ? main.split('.')[0] : main, scope: tag, muted };
+  }
+  /* Under a chosen budget a price says what it is: only an installed price is an installed total. */
+  function budgetNote(p, s){
+    if (s.budget === 'any') return '';
+    const e = eff(p, s); if (e.reg) return 'Installed price, VAT included';
+    const k = p.scope && p.scope.kind, tag = (priceLine(p).p[1] || '').toLowerCase(), c = p.cost;
+    const base = c.add.includes('Base or foundation') ? '; base extra' : c.ns.includes('Base or foundation') ? '; base not stated' : '';
+    if (k === 'supply') return 'Supply-only price, not an installed total' + base;
+    if (k === 'kit') return 'Kit price, not an installed total' + base;
+    if (tag.includes('delivery extra')) return 'Includes fitting; delivery extra outside Leinster' + base;
+    if (c.inc.includes('Installation')) return base ? 'Installation included' + base : '';
+    return 'Installation not stated: not an installed total';
+  }
+  function inBudget(p, key, s){
+    const e = eff(p, s); if (e.lo == null) return false;
+    const [, , lo, hi] = band(key), top = e.vat === 'included' ? e.hi : e.hi * 1.23;
+    return e.lo >= lo && (hi == null || top < hi);
+  }
+  const sortValue = (p, s) => { const e = eff(p, s); return e.lo == null ? Infinity : (s.sort === 'desc' ? -e.hi : e.lo); };
+  const opt = (v, t, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>';
+  const county = c => c === 'Dublin' ? 'Dublin' : 'Co. ' + c;
+
+  PNDiscoveryGallery.mount(document.getElementById('dg'), {
+    title: 'Garden Buildings',
+    words: { group: 'range', groups: 'ranges', item: 'building', items: 'buildings', viewRange: 'View range', allLink: 'All garden buildings' },
+    groups: D.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
+    items: D.products.map(p => Object.assign(p, { group: p.m })),
+    filters: [
+      { key: 'budget', label: 'Budget', primary: true, options: s => opt('any', 'Budget', s.budget) + D.bands.map(b => opt(b[0], b[1].replace(/,000/g, 'k'), s.budget)).join(''),
+        match: (p, v, s) => inBudget(p, v, s) },
+      { key: 'county', label: 'Delivery to', primary: true, options: s => opt('any', 'Delivery to', s.county) + D.roi.map(c => opt(c, county(c), s.county)).join(''),
+        match: (p, v) => p.cov === 'all' || (Array.isArray(p.cov) && p.cov.includes(v)) },
+      { key: 'loc', label: 'Maker based in', options: s => {
+          const cs = [...new Set(D.makers.filter(m => m.loc.group === 'roi').map(m => m.loc.county))].sort();
+          const gs = [['ni', 'Northern Ireland'], ['gb', 'Great Britain'], ['eu', 'Elsewhere in Europe'], ['other', 'Outside Europe'], ['unknown', 'Not published']].filter(([g]) => D.makers.some(m => m.loc.group === g));
+          return opt('any', 'Anywhere', s.loc) + '<optgroup label="Republic of Ireland">' + cs.map(c => opt('co:' + c, county(c), s.loc)).join('') + '</optgroup><optgroup label="Elsewhere">' + gs.map(([v, t]) => opt(v, t, s.loc)).join('') + '</optgroup>';
+        }, match: (p, v) => { const m = M.get(p.m); return v.startsWith('co:') ? m.loc.group === 'roi' && m.loc.county === v.slice(3) : m.loc.group === v; } },
+      { key: 'use', label: 'Use', options: [['any', 'Any use'], ['office', 'Garden office'], ['room', 'Garden room / garden house']], match: (p, v) => p.use === v },
+      { key: 'style', label: 'Style', options: [['any', 'Any style'], ['modern', 'Modern'], ['traditional', 'Traditional']], match: (p, v) => p.style === v },
+    ],
+    sorts: [['az', 'Sort A\u2013Z'], ['asc', 'Lowest price'], ['desc', 'Highest price']],
+    sortValue,
+    /* The matching building that represents a maker: with a price sort, the cheapest (or dearest) match; otherwise
+       a match with an approved image first, then the lowest shown price, then the name. */
+    pick: (list, s) => list.slice().sort((a, b) => s.sort !== 'az'
+        ? sortValue(a, s) - sortValue(b, s) || a.name.localeCompare(b.name)
+        : ((b.img && b.img.src) ? 1 : 0) - ((a.img && a.img.src) ? 1 : 0) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0],
+    tile: (p, g, s) => ({ itemName: p.name, price: price(p, s), note: esc(budgetNote(p, s)) }),
+    rangeFacts: (g) => {
+      const m = M.get(g.key);
+      return '<span>' + g.items.length + (g.items.length === 1 ? ' building' : ' buildings') + '</span><span><b>Based in</b>' + esc(m.loc.display) + '</span>' +
+        '<span><b>Delivery</b>' + esc(m.coverage) + '</span>' +
+        (m.website ? '<a class="dg-site" href="' + esc(m.website) + '" target="_blank" rel="noopener noreferrer">' + esc(m.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')) + ' \u2197</a>' : '');
+    },
+    rangeNote: (p, s, off) => off ? '<p class="dg-note">Outside your filters</p>' : (budgetNote(p, s) ? '<p class="dg-note">' + esc(budgetNote(p, s)) + '</p>' : ''),
+    detail: (p, g, s) => {
+      const pr = price(p, s), c = p.cost;
+      const list = (h, xs, sub) => xs.length ? '<div class="dg-sec"><h2>' + h + '</h2><ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (sub || '') + '</div>' : '';
+      const status = p.lines.filter(l => /is-yes|is-open/.test(l.c)).map(l => l.p[l.p.length > 1 && l.p[0].length <= 2 ? 1 : 0]).join(' ');
+      const ev = Object.entries(p.ev).filter(([, v]) => v).map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
+      return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h1 class="dg-dname">' + esc(p.name) + '</h1>' +
+        '<p class="dg-dprice">' + esc(pr.fig) + '</p>' + (pr.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(pr.scope) + '</p>' : '') +
+        list('Price includes', c.inc) +
+        list('Additional costs', c.add, c.notes.length ? '<ul>' + c.notes.map(n => '<li><span>' + esc(n) + '</span></li>').join('') + '</ul>' : '') +
+        list('Not stated by the maker', c.ns, '<ul><li><span>Confirm before comparing totals.</span></li></ul>') +
+        (status ? '<div class="dg-sec"><h2>Delivery to Ireland</h2><p>' + esc(status) + '</p></div>' : '') +
+        (p.excl ? '<div class="dg-sec"><h2>Known exclusions</h2><p>' + esc(p.excl) + '</p></div>' : '') +
+        (ev ? '<div class="dg-sec"><details class="dg-ev"><summary>What Atlas records</summary><dl>' + ev + '</dl></details></div>' : '') +
+        '<div class="dg-acts">' + (p.url ? '<a class="dg-btn is-solid" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(g.name) + '\u2019s website \u2197</a>' : '') +
+        '<a class="dg-btn" href="your-plot.html?product=' + esc(p.id) + '">Open in Your Plot</a></div>';
+    },
+    foot: () => 'Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them, with what the price covers beside it. A price published without VAT, or without saying, must fit a budget even at 23%; buildings without a shown euro price appear only under \u201CAny budget\u201D.',
+  });
+})();
+</script>
+</body>
+</html>
