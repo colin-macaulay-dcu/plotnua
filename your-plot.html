@@ -40472,6 +40472,11 @@ html.pn-myplot-view:not(.pn-myplot-open) body::after{content:"Opening My Plot\20
        horizontal weatherboard-profile steel walls and white uPVC casement windows. The steel exterior alone does not
        make it Modern. The other Multiroom sizes are unchanged pending the same review. */
     if (p.id === 'recagT4dAtSxxdqv4') return 'traditional';
+    /* 20 DEC 2026 (draft, founder reassessment): the exact Multiroom 3m x 4.2m reads Traditional in Adman's own exact-size
+       image (admansteelsheds.com/wp-content/uploads/2017/07/Multiroom-3mx4.2m.png, viewed 20 Dec 2026): a black tile-effect
+       gable roof, light-grey horizontal profiled steel, a white half-glazed door and two divided portrait windows. This
+       model only; the other Multiroom sizes are unchanged pending the same review. */
+    if (p.id === 'recXi7u4Hv7tTcB80') return 'traditional';
     if (p.organisation === 'Adman Steel Sheds' && /^Multiroom Garden Room \d/.test(p.name || '')) return 'modern';
     if (PN_SL_U10_MODERN.has(p.id)) return 'modern';
     // https://modularhouse.ie/garden-rooms — composite exterior included.
