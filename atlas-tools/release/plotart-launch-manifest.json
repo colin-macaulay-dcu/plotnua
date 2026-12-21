@@ -57,7 +57,7 @@
     "assets/plotart-featured.css": "eaa473d32da61ff4bd9cb313bb74ca7e66ad14fb2afde1bfa92694e0573e87ad",
     "assets/plotart-for-artists.css": "dbd2cd67f46ce5ae33e57d74df28e1d82f882e847440256a0dfbf705da467382",
     "assets/plotart-galleries.css": "3c24443416fbf58761605ecebb587e9d2513f3551339f48c3bf7492f747000d3",
-    "assets/plotart-guides.css": "d128d0dbeeb091167118e4dcae16f0fce9b6df47f789c1177dbf534f62e71e0e",
+    "assets/plotart-guides.css": "43dde337e6761eb772c8bdd1e282d55b31d161a27cfcdb4affb8c4795c86f5be",
     "assets/plotart-join.css": "29466b4a1965b8322a609d302c195e30dc5fa701bcfa5992daa08e184fd9d6a8",
     "assets/plotart-living.css": "9aac7205beae091a8a49c34cb46ce54c95393698951ebbde728d46427b8265a7",
     "assets/plotart-opportunities.css": "459fd1bed221abb328a6d745df12d78ab37f069b3a2517a619eb3fe761a8083f",
@@ -93,7 +93,7 @@
     "assets/sophia-vigne-welsh-showcase.mp4": "d410d6e3677500d5033810fbe2388bfb500461a5ee32169477c9600a87f03b7e",
     "assets/steve-healy-showcase.mp4": "e7300568f940ee9f3dcba03b7d84b712ac10b23041b323dd9496b610612d76ca",
     "being/index.html": "0461c9d5ff61a1536e093b6f6e8099bdc941a7473f466f24842e5d7444010021",
-    "buy-irish-art-from-abroad.html": "dc4d95798d18359f789d039f3bfda3f8513e70b55799a415d885416642a3cf81",
+    "buy-irish-art-from-abroad.html": "59b17978dbe001e3485db2d12c8e9ce0707b1f5812c56802a4afae1d05af98bc",
     "buy-original-art-ireland.html": "a738980524c203394fdefe52f86ad8d21b6b19e516c4e3a5ed0680f727b03f56",
     "choose-art-for-living-room.html": "73320bb8535e1a6e537d785a2c4a27ada4235dbb2d04cf1e7bf7969954f173f7",
     "coastal-art-ireland/index.html": "a50b157b4ecc2aa146b5311c8ff4ea7277210fa22818e665bd2e1b86a467a668",
@@ -135,7 +135,8 @@
     "portraiture/index.html": "9acdc4462f1b405c3b89b72e0518c0fc5bf18f60cd1b194e1bc8939c08467033",
     "services.html": "6ff7007db85e0a0b18df1e82bdca4642c04281c2af53e774b9d15b02e0661924",
     "small-artworks/index.html": "d2693b4839364a5e7cee2521377dbd8f7297087f7464ee92ff1e54f8a46b11f2",
-    "spaces/index.html": "d67475485b74fc7d83ccef49d41f40215b9a24f49a37a179dc98504a38717d11"
+    "spaces/index.html": "d67475485b74fc7d83ccef49d41f40215b9a24f49a37a179dc98504a38717d11",
+    "irische-kunst-kaufen.html": "9130a6df03ff274f76f263f4b84ef88dfa1ce46fce5e198dc276326c234cec87"
   },
   "outside_grid": {
     "gallery/index.html": "e4f014e354ca55edda52b2989383744bc0091cfa1365e54f68ec1716b91e6923",
@@ -162,7 +163,9 @@
     "art-gifts-ireland/index.html": "5ef2de032f752304818afa1695412bbcf307b0a330fcebe139979ec136e0872b",
     "figurative-art-ireland/index.html": "722b07c4c2277e532f341c0252306c17779930062f6a1df5e05e3c5ff54aea5e",
     "coastal-art-ireland/index.html": "9a9700774fda2e0341fbe12fe0bb24e0331ecce623ce9f5f53a9a5d8f1df8cdc",
-    "acrylic-paintings-ireland/index.html": "2edb1ada70209092b7565b28b340daa6bf105ecea2d3999058da137e4c2feb43"
+    "acrylic-paintings-ireland/index.html": "2edb1ada70209092b7565b28b340daa6bf105ecea2d3999058da137e4c2feb43",
+    "buy-irish-art-from-abroad.html": "5988e4544d794d3dc77202b7af07fd2cd767b7ac61a5f2c6f2c37295c31ca7d1",
+    "irische-kunst-kaufen.html": "020e0942b879b84dac7cfcce921ad9983e483bd1f7e49243a418bbe8eaee87c4"
   },
   "outside_hire_catalogue": {
     "art-for-hire/index.html": "2f687b802a358d8a320f0fb145032b49c8c023d5c42b0300b1033493e8fe2004"

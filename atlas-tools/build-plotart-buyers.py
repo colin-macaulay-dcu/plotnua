@@ -37,6 +37,7 @@ CSS = '''/* PlotArt buyer pages: editorial reading and uncropped original work. 
 .pa-band-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .pa-band-label{font-size:12px;letter-spacing:.06em;color:var(--stone,#b8b6b2);margin:12px 0 4px}.pa-band-t{font-family:var(--serif);font-size:21px;line-height:1.2;margin:0 0 4px}
 .pa-band-t a{text-decoration:none}.pa-band-m{font-size:14px;line-height:1.5;margin:0}.pa-band-more{font-size:15px;margin:0}
+.pa-international-quote{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-underline-offset:.2em}
 @media(max-width:900px){.pa-band-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.pa-guide-hero{padding:44px 0 38px}.pa-guide-section{padding:40px 0}.pa-guide-works{grid-template-columns:1fr;gap:38px}.pa-guide-art img{height:auto;max-height:520px}.pa-guide-art{min-height:0}.pa-guide-callout{padding:20px}.pa-guide-jumps{gap:12px 20px}.pa-guide-actions .pa-btn{max-width:100%;white-space:normal}}
 '''
@@ -123,9 +124,14 @@ INTERNATIONAL = '''
 <section class="pa-guide-hero"><div class="pa-wrap">
 <p class="pa-eyebrow">PlotArt · International collectors</p>
 <h1>Buy Irish art<br>from abroad.</h1>
-<p class="pa-lede">Discover original art by artists based or working in Ireland, wherever you call home. From contemporary and abstract work to landscapes, portraits and everyday subjects, find a piece that speaks to you.</p>
-<div class="pa-guide-actions"><a class="pa-btn pa-btn--solid" href="artworks/">Browse available Irish art →</a><a class="pa-btn pa-btn--ghost" href="#how-to-enquire">Enquire about international delivery ↓</a></div>
-<nav class="pa-guide-jumps" aria-label="In this guide"><a href="#find-art">Explore the galleries</a><a href="#destinations">International destinations</a><a href="#delivery">Delivery and costs</a><a href="#how-to-enquire">How to enquire</a></nav>
+<p class="pa-lede">For anyone with a connection to Ireland, discover original work that captures its places and everyday life. Ask the artist for a delivery quote to the USA, Germany or wherever you call home.</p>
+<div class="pa-guide-actions"><a class="pa-btn pa-btn--solid" href="#selection">Explore the collection ↓</a><a class="pa-btn pa-btn--ghost" href="#how-to-enquire">How overseas delivery works ↓</a><a class="pa-btn pa-btn--ghost" href="irische-kunst-kaufen.html" lang="de">Auf Deutsch →</a></div>
+</div></section>
+<section class="pa-guide-section" id="selection" aria-labelledby="international-selection"><div class="pa-wrap">
+<h2 id="international-selection">Ireland, in Original Art</h2>
+<p>From seaweed gathering on Inis Mór to the river and marshes of Sligo. Explore work inspired by the places and details that stay with us.</p>
+<p class="pa-guide-note">Artwork prices are in euro. Delivery is quoted separately. Open a work for its framing details and artist statement.</p>
+COLLECTION
 </div></section>
 <section class="pa-guide-section" id="find-art"><div class="pa-wrap pa-guide-reading">
 <h2>A connection to Ireland, wherever you live.</h2>
@@ -136,9 +142,9 @@ INTERNATIONAL = '''
 <section class="pa-guide-section" id="destinations"><div class="pa-wrap pa-guide-reading">
 <h2>Buying Irish art internationally</h2>
 <p>International delivery is by enquiry. The artist is the seller and must confirm whether delivery is possible for your chosen artwork and address. The Republic of Ireland online purchase option does not cover overseas delivery.</p>
-<h3>United States and Canada</h3><p>Include your destination and ZIP or postal code. Ask for a shipping quotation, the packed dimensions and any import costs that may apply. Artwork dimensions on PlotArt are given in centimetres where supplied.</p>
+<h3>United States and Canada</h3><p>Include your destination and ZIP or postal code. Ask the artist to confirm insured shipping, the estimated delivery time and any import charges before you pay. Selected works above show dimensions in both centimetres and inches.</p>
 <h3>United Kingdom</h3><p>Confirm whether the destination is Northern Ireland or Great Britain. Ask the artist to establish the delivery arrangements, costs and any customs documentation before you agree to buy.</p>
-<h3>Europe</h3><p>Tell the artist the exact destination country and postal code. Delivery options can differ according to the work, carrier and destination, including countries outside the European Union.</p>
+<h3>Germany and the rest of Europe</h3><p>Tell the artist the destination country and postal code. Delivery options can differ according to the artwork and destination. Buyers in Germany can also read our <a href="irische-kunst-kaufen.html" lang="de">Hinweise zum Versand nach Deutschland</a>.</p>
 <h3>Australia and other destinations</h3><p>Ask whether the artist can arrange suitable transport and packing for your address, especially for large, glazed or particularly fragile pieces. Availability and timing must be confirmed individually.</p>
 </div></section>
 <section class="pa-guide-section" id="delivery"><div class="pa-wrap pa-guide-reading">
@@ -155,9 +161,34 @@ INTERNATIONAL = '''
 </div></section>
 '''
 
+INTERNATIONAL_GERMAN = '''
+<section class="pa-guide-hero"><div class="pa-wrap">
+<p class="pa-eyebrow">PlotArt · Für Kunstinteressierte in Deutschland</p>
+<h1>Originale irische Kunst kaufen</h1>
+<p class="pa-lede">Entdecken Sie zeitgenössische Kunst aus Irland, von der Küste auf Inis Mór bis zur Flusslandschaft von Sligo. Über PlotArt können Sie direkt bei den Künstlerinnen und Künstlern nach dem Versand nach Deutschland fragen.</p>
+<div class="pa-guide-actions"><a class="pa-btn pa-btn--solid" href="#selection">Werke entdecken ↓</a><a class="pa-btn pa-btn--ghost" href="#versand">Versand nach Deutschland ↓</a><a class="pa-btn pa-btn--ghost" href="buy-irish-art-from-abroad.html" lang="en">English →</a></div>
+</div></section>
+<section class="pa-guide-section" id="selection" aria-labelledby="international-selection"><div class="pa-wrap">
+<h2 id="international-selection">Irland in der Kunst</h2>
+<p>Irische Landschaftsbilder und Küstenmotive, ausgewählt aus den Galerien von PlotArt.</p>
+<p class="pa-guide-note">Die Preise sind in Euro angegeben. Versandkosten werden separat berechnet. Die verlinkten Werkseiten sind auf Englisch und enthalten Angaben zur Rahmung, sofern verfügbar.</p>
+COLLECTION
+</div></section>
+<section class="pa-guide-section" id="versand"><div class="pa-wrap pa-guide-reading">
+<h2>Versand nach Deutschland anfragen</h2>
+<ol><li>Wählen Sie ein Werk aus und klicken Sie auf „Versandkosten anfragen“.</li>
+<li>Ergänzen Sie Ihre Postleitzahl und fragen Sie nach dem Gesamtpreis inklusive Verpackung und versichertem Versand, der voraussichtlichen Lieferzeit und den Rückgabebedingungen.</li>
+<li>Die Künstlerin oder der Künstler verkauft das Werk und bestätigt die Lieferbedingungen sowie die Zahlungsart vor dem Kauf.</li></ol>
+<p>Der Online-Kauf auf PlotArt gilt für Lieferungen innerhalb der Republik Irland. Für Lieferungen nach Deutschland vereinbaren Sie den Versand direkt mit der Künstlerin oder dem Künstler.</p>
+<p><a href="landscape-paintings-ireland/" hreflang="en">Weitere Landschaftsbilder entdecken</a> · <a href="coastal-art-ireland/" hreflang="en">Weitere Küstenmotive entdecken</a></p>
+</div></section>
+'''
+
 PAGES = {
-    'buy-irish-art-from-abroad.html': ('Buy Irish Art from Abroad | Original Irish Art | PlotArt',
-        'Discover original Irish art from contemporary artists. Buying from the USA, UK, Europe, Canada or Australia? Enquire about international delivery with the artist.', INTERNATIONAL),
+    SEO.INTERNATIONAL_PATHS[0]: ('Buy Irish Art from Abroad | Irish Landscapes | PlotArt',
+        'Discover original Irish landscapes, coastal art and work inspired by life in Ireland. Request a delivery quote for the USA, Germany or another destination.', INTERNATIONAL),
+    SEO.INTERNATIONAL_PATHS[1]: ('Originale irische Kunst kaufen | Versand nach Deutschland | PlotArt',
+        'Entdecken Sie originale Landschaftsbilder und Küstenmotive aus Irland. Fragen Sie einen versicherten Versand nach Deutschland direkt bei den Kunstschaffenden an.', INTERNATIONAL_GERMAN),
     LIVING.PATH: (LIVING.TITLE, LIVING.DESCRIPTION, LIVING.BODY),
     'buy-original-art-ireland.html': ('Buy Original Irish Art | Prices & Buying Guide | PlotArt',
         'Where to buy original Irish art, how artwork prices work and what to ask before buying. Explore live artist-supplied prices and enquire through PlotArt.', BUY),
@@ -168,6 +199,8 @@ PAGES = {
 
 def render(path, packages):
     title, desc, body = PAGES[path]
+    language = 'de' if path == SEO.INTERNATIONAL_PATHS[1] else 'en-IE'
+    indexable = SEO.indexable(path, SEO.switches())
     if path in C.HUB_META:     # SEO and analytics package (26 Nov 2026): generated title and description (section 2.4)
         title, desc = C.hub_meta(path, packages)
     home = (ROOT / 'plotart/index.html').read_text()
@@ -179,10 +212,15 @@ def render(path, packages):
     for kind, key, value in [('name','description',desc),('property','og:title',title),('property','og:description',desc),('name','twitter:title',title),('name','twitter:description',desc),('property','og:url',SEO.canonical(path))]:
         head = re.sub(r'<meta '+kind+'="'+key+'" content="[^"]*">', '<meta '+kind+'="'+key+'" content="'+html.escape(value,quote=True)+'">', head)
     head = re.sub(r'<link rel="canonical" href="[^"]+">', '<link rel="canonical" href="'+SEO.canonical(path)+'">', head)
-    if not SEO.indexable(path, SEO.switches()):
+    if not indexable:
         head = head.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
         head = re.sub(r'<link rel="canonical" href="[^"]+">\n?', '', head)
     head += '<link rel="stylesheet" href="assets/plotart-guides.css">\n'
+    if path in SEO.INTERNATIONAL_PATHS and indexable:
+        for alternate_language, alternate_path in zip(('en', 'de'), SEO.INTERNATIONAL_PATHS):
+            head += f'<link rel="alternate" hreflang="{alternate_language}" href="{SEO.canonical(alternate_path)}">\n'
+    if language == 'de':
+        head = head.replace('content="en_IE"', 'content="de_DE"')
     price_sort = path == 'abstract-contemporary-art-ireland.html'
     if price_sort:
         head += '<link rel="stylesheet" href="'+SORT_CSS+'">\n'
@@ -192,7 +230,12 @@ def render(path, packages):
     if path == LIVING.PATH:
         head += '<style>.pa-living-example{margin:34px 0}.pa-living-example img{display:block;width:100%;height:auto}.pa-living-example figcaption{font-size:14px;line-height:1.65;max-width:820px;margin-top:16px;opacity:.85}</style>\n'
     related = '<div class="pa-wrap pa-guide-related"><a class="pa-btn pa-btn--ghost" href="gallery/">Contemporary Irish art →</a><a class="pa-btn pa-btn--ghost" href="spaces/">Irish landscape &amp; seascape art →</a><a class="pa-btn pa-btn--ghost" href="being/">Irish figurative art &amp; portraiture →</a><a class="pa-btn pa-btn--ghost" href="everyday/">Animal, still life &amp; boat art →</a><a class="pa-btn pa-btn--ghost" href="'+('abstract-contemporary-art-ireland.html' if path == 'buy-original-art-ireland.html' else 'buy-original-art-ireland.html')+'">'+('Abstract &amp; contemporary art →' if path.startswith('buy-') else 'Buying art &amp; prices →')+'</a></div>'
-    return '<!DOCTYPE html>\n<html lang="en-IE" class="no-js">\n<head>'+head+'</head>\n<body class="pa">\n<a class="pa-skip" href="#main">Skip to content</a>\n'+header+'\n<main id="main" class="pa-guide">'+body+related+'</main>\n'+footer+'\n<script src="assets/plotart.js" defer></script>\n'+('<script src="'+SORT_JS+'" defer></script>\n<script src="'+COUNTY_JS+'" defer></script>\n' if price_sort else '')+'<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n'
+    german = language == 'de'
+    skip = 'Zum Inhalt' if german else 'Skip to content'
+    shell_language = ' lang="en"' if german else ''
+    content_language = ' lang="de"' if german else ''
+    related = '' if german else related
+    return f'<!DOCTYPE html>\n<html lang="{language}" class="no-js">\n<head>'+head+f'</head>\n<body class="pa"{shell_language}>\n<a class="pa-skip" href="#main"{content_language}>{skip}</a>\n'+header+f'\n<main id="main" class="pa-guide"{content_language}>'+body+related+'</main>\n'+footer+'\n<script src="assets/plotart.js" defer></script>\n'+('<script src="'+SORT_JS+'" defer></script>\n<script src="'+COUNTY_JS+'" defer></script>\n' if price_sort else '')+'<script src="/assets/identity/pn-menu.js?v=1" defer></script>\n</body>\n</html>\n'
 
 
 def main():

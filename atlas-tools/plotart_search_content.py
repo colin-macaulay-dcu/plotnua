@@ -7,6 +7,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 import plotart_gallery_pages as P
 import plotart_seo as SEO
@@ -507,11 +508,67 @@ def band_row(packages, prefix=""):
                 "".join(cards), E(prefix))
 
 
+INTERNATIONAL_WORKS = (
+    ("w33b6qij369", "Coastal mixed media on paper", "Küstenmotiv in Mischtechnik auf Papier"),
+    ("way9xbqx2ku", "Seaweed gathering on Inis Mór", "Beim Seetangsammeln auf Inis Mór"),
+    ("w4ab7o5271p", "Summer light after a return to Ireland", "Sommerlicht nach der Rückkehr nach Irland"),
+    ("wjpkf7qso0o", "A small acrylic portrait of a sheep", "Ein kleines Schafporträt in Acryl"),
+    ("wzmlsy2wuyg", "Summer by the sea", "Sommer am Meer"),
+    ("w32zmc2ceav", "A layered coastal study on paper", "Küstenstudie in Mischtechnik auf Papier"),
+    ("w98mfl2ia7g", "River and marshland in Sligo", "Fluss und Marschland in Sligo"),
+    ("wo5b78vycaw", "The Irish coast after the tide", "Die irische Küste nach der Flut"),
+    ("w8cfo8lh75j", "An abstracted Irish landscape", "Eine abstrahierte irische Landschaft"),
+)
+
+
+def international_collection(path, packages):
+    german = path == SEO.INTERNATIONAL_PATHS[1]
+    quote_label = "Versandkosten anfragen" if german else "Get a delivery quote"
+    quote_message = (
+        "Bitte teilen Sie mir die Gesamtkosten für den versicherten Versand mit.\nLand: Deutschland\nPostleitzahl: "
+        if german else
+        "Could you quote the total price with insured delivery?\nCountry: \nZIP or postal code: "
+    )
+    works = {w["id"]: (pkg, w) for pkg, w in available(packages) if priced(w)}
+    cards = []
+    for work_id, english_caption, german_caption in INTERNATIONAL_WORKS:
+        if work_id not in works:
+            continue
+        pkg, work = works[work_id]
+        image = P.main_image(work)
+        derivative = P.pick(image, 600)
+        prefix = "artists/%s/img/" % pkg["artist"]["slug"]
+        url = E(work_url(pkg, work))
+        enquiry = E(P.enquiry_href(pkg, work) + quote(quote_message))
+        cm, inches = P.size_line(work)
+        size = cm if german else f"{cm} ({inches})"
+        caption = german_caption if german else english_caption
+        details = f'{P.price_line(work)} · {size}'
+        photographer = image.get("photo_credit")
+        credit = f'<p class="pa-band-m">{"Foto" if german else "Photograph"}: {E(photographer)}</p>' if photographer else ""
+        cards.append(
+            f'<li><a class="pa-band-art" href="{url}"><img src="{E(prefix + derivative["file"])}" '
+            f'srcset="{E(P.srcset(image, prefix))}" sizes="(max-width:900px) 44vw, 260px" '
+            f'width="{derivative["pixels"][0]}" height="{derivative["pixels"][1]}" '
+            f'alt="{E(caption if german else P.display_alt(pkg, work, image))}" loading="lazy" decoding="async"></a>'
+            f'<p class="pa-band-label">{E(caption)}</p><p class="pa-band-t"><a href="{url}">{E(work["title"])}</a></p>'
+            f'<p class="pa-band-m">{E(pkg["artist"]["display_name"])} · {E(details)}</p>{credit}'
+            f'<a class="pa-international-quote" href="{enquiry}" data-pa-track="international_delivery_quote" '
+            f'aria-label="{E(quote_label + ": " + work["title"])}">{quote_label}</a></li>'
+        )
+    if not cards:
+        label = "Weitere verfügbare Werke ansehen" if german else "Browse available artworks"
+        return f'<p><a href="artworks/">{label}</a></p>'
+    return '<ul class="pa-band-list">' + "".join(cards) + '</ul>'
+
+
 def content(path, packages):
     if path in SEO.HOME_PATHS:
         return home_line(packages)
     if path in SEO.RECOMMEND_PATHS:
         return band_row(packages)
+    if path in SEO.INTERNATIONAL_PATHS:
+        return international_collection(path, packages)
     if path in COLLECTIONS:
         return collection(packages, path)
     if path == "buy-original-art-ireland.html":
