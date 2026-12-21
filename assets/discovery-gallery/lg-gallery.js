@@ -179,22 +179,37 @@
     collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
     top: () => anchor().getBoundingClientRect().top + window.scrollY - off()
   });
-  /* The guide card (21 Dec 2026): a plain link to #before-you-build, followed by the browser. Pictures above the guide may
-     finish loading while the page glides down and change its length, so once the movement stops the heading is put back at
-     its place under the sticky header (its scroll-margin), unless the visitor has taken over the scrolling. */
+  /* The guide card (21 Dec 2026): a link to #before-you-build. The page moves straight to the guide's heading (under the
+     sticky header, by its scroll-margin), the address becomes #before-you-build and keyboard focus moves to the heading.
+     Pictures above may still be loading and change the page's length, so the heading is checked again (instant moves only)
+     at 150 ms, 0.5 s, 1.2 s and 2.5 s, unless the visitor has started scrolling. Fix (21 Dec 2026, live check): the first
+     version let the browser glide (smooth scrolling) and corrected afterwards; on phones its correction landed while the
+     glide was still running and the two added up, carrying the page to its end. No glide is raced any more. */
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide'); if (!a) return;
+    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide');
+    if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const t = document.getElementById('before-you-build'); if (!t) return;
-    let own = false, last = -1, still = 0, n = 0;
+    e.preventDefault();
+    if (location.hash !== '#before-you-build') {
+      /* Back returns to where the card was tapped (kept in this entry's state, beside the gallery's own) */
+      try { history.replaceState(Object.assign({}, history.state, { pnGuideFrom: Math.round(window.scrollY) }), ''); } catch (err) {}
+      history.pushState(null, '', '#before-you-build');
+    }
+    const place = () => t.scrollIntoView({ block: 'start', behavior: 'instant' });
+    place();
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+    let own = false;
     const mine = () => { own = true; };
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, mine, { once: true, passive: true }));
-    const settle = () => {
-      if (own || ++n > 40) return;
-      const y = Math.round(window.scrollY); still = y === last ? still + 1 : 0; last = y;
-      if (still < 2) { setTimeout(settle, 120); return; }
+    setTimeout(() => ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, mine, { once: true, passive: true })), 0);
+    [150, 500, 1200, 2500].forEach(ms => setTimeout(() => {
+      if (own) return;
       const want = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-      if (Math.abs(t.getBoundingClientRect().top - want) > 4) t.scrollIntoView({ block: 'start', behavior: 'instant' });
-    };
-    setTimeout(settle, 120);
+      if (Math.abs(t.getBoundingClientRect().top - want) > 4) place();
+    }, ms));
+  });
+  window.addEventListener('popstate', e => {
+    const y = e.state && e.state.pnGuideFrom;
+    if (typeof y === 'number' && !/^#\//.test(location.hash)) window.scrollTo({ top: y, behavior: 'instant' });
   });
 })();

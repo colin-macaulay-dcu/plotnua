@@ -55,7 +55,7 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
 GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=2"></script>',
-                   '<script src="assets/discovery-gallery/lg-gallery.js?v=2"></script>']
+                   '<script src="assets/discovery-gallery/lg-gallery.js?v=3"></script>']
 GALLERY_CSS = [os.path.join(ROOT, "assets", "identity", "pn-lg-editorial.css"), os.path.join(ROOT, "assets", "discovery-gallery", "pn-discovery-gallery.css")]
 ROUTES = ["your-plot.html?discovery=garden-room", "your-plot.html?discovery=residential"]
 INBOUND = ["explore-makers", "maker-index", "planning-conditions", "discover-your-property", "suppliers", "sg-track",
