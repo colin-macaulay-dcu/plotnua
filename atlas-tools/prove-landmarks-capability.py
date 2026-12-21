@@ -69,28 +69,29 @@ MUTATIONS = [
     ("role=\"main\" used as a second landmark", "L1", "about.html",
      lambda t: t.replace("<footer>", '<div role="main">stray</div>\n<footer>', 1)),
 
-    # 19 Oct 2026 (Phase 4): the homepage carousel is retired; L4 now holds the
-    # Discovery showcase. Each mutation below must be refused.
-    # 22 Oct 2026 (homepage consolidation): the category list and "More from
-    # the Library" are gone, so the first two mutations target what remains;
-    # two more prove the featured-five and Library-reachability rules.
-    ("a false role=\"tablist\" appears on the homepage showcase", "L4", "index.html",
-     lambda t: t.replace('<div class="p4s-lead">', '<div class="p4s-lead" role="tablist">', 1)),
+    # 21 Dec 2026: the homepage carousel and five-card showcase are retired;
+    # L4 now holds the garden-first eight-tile preview. Every mutation below
+    # must be refused by that current contract.
+    ("a false role=\"tablist\" appears on the homepage preview", "L4", "index.html",
+     lambda t: t.replace('<div class="home-discovery-grid" aria-label="Eight featured Discoveries">',
+                         '<div class="home-discovery-grid" aria-label="Eight featured Discoveries" role="tablist">', 1)),
 
-    ("a featured Discovery card is dropped from the homepage showcase", "L4", "index.html",
-     lambda t: re.sub(r'<article class="p4s-card p4s-support">(?:(?!</article>).)*?discovery-driveway-income\.html.*?</article>', "", t, count=1, flags=re.S)),
+    ("a Discovery tile is dropped from the homepage preview", "L4", "index.html",
+     lambda t: re.sub(r'<a class="home-discovery-card" href="discovery-the-borrowed-garden\.html">.*?</a>', "", t, count=1, flags=re.S)),
 
-    ("a non-featured Discovery card returns to the homepage showcase", "L4", "index.html",
-     lambda t: t.replace('<div class="p4s-lead">', '<div class="p4s-lead"><a class="p4s-go" href="discovery-hidden-bins.html">x</a>', 1)),
+    ("a non-preview Discovery returns to the homepage preview", "L4", "index.html",
+     lambda t: t.replace('<div class="home-discovery-grid" aria-label="Eight featured Discoveries">',
+                         '<div class="home-discovery-grid" aria-label="Eight featured Discoveries"><a class="home-discovery-card" href="discovery-hidden-bins.html">x</a>', 1)),
 
     ("a Discovery is dropped from the Discovery Library", "L4", "discoveries.html",
      lambda t: t.replace('href="discovery-hidden-bins.html"', 'href="about.html"')),
 
-    ("the showcase's Explore all Discoveries route is removed", "L4", "index.html",
-     lambda t: t.replace('<div class="d-all p4s-all-link"><a href="discoveries.html">', '<div class="d-all p4s-all-link"><a href="about.html">', 1)),
+    ("the preview's View all Discoveries route is removed", "L4", "index.html",
+     lambda t: t.replace('<a class="home-discoveries-all" href="discoveries.html">', '<a class="home-discoveries-all" href="about.html">', 1)),
 
-    ("the Library route is duplicated (the big button returns beside the heading)", "L4", "index.html",
-     lambda t: t.replace('<div class="p4s-lead">', '<a class="p4-btn p4-btn-primary p4s-cta" href="discoveries.html">Explore all Discoveries</a>\n  <div class="p4s-lead">', 1)),
+    ("the Library route is duplicated beside the preview tiles", "L4", "index.html",
+     lambda t: t.replace('<div class="home-discovery-grid" aria-label="Eight featured Discoveries">',
+                         '<a href="discoveries.html">duplicate</a>\n    <div class="home-discovery-grid" aria-label="Eight featured Discoveries">', 1)),
 
     ("pre-fix carousel: the false role=\"tablist\" returns on the 404 page", "L4", "404.html",
      lambda t: t.replace('<div class="d-dots" role="group"',
@@ -135,11 +136,11 @@ MUTATIONS = [
      "disc029-hidden-bins-check.html",
      lambda t: t.replace("PLOTNUA JOURNEY EXIT v1", "REMOVED", 1)),
 
-    # Inverted by the opening commit: the page ships open, so the mutation
-    # that matters is the switch silently returning to false.
-    ("INTEREST_PUBLIC is flipped back to false", "L13",
+    # Founder decision, 4 Nov 2026: the register is paused. The mutation that
+    # matters is the switch silently reopening it.
+    ("INTEREST_PUBLIC is flipped back to true", "L13",
      "disc025-borrowed-garden-check.html",
-     lambda t: t.replace("INTEREST_PUBLIC = true", "INTEREST_PUBLIC = false", 1)),
+     lambda t: t.replace("INTEREST_PUBLIC = false", "INTEREST_PUBLIC = true", 1)),
 ]
 
 
