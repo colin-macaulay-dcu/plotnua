@@ -17,8 +17,8 @@ atlas-tools/pn_header.py renders for it, and nothing else.
   G5  WHATSAPP: one link per header, exactly the approved destination, new tab,
       noopener noreferrer, labelled, no prefilled text; the homepage footer
       contact is unchanged (the homepage has exactly two wa.me links)
-  G6  DESTINATIONS: Discoveries leads to the complete homepage gallery and My Plot
-      links to your-plot.html?myplot=1; About and Contact are not in the primary navigation
+  G6  DESTINATIONS: the retired Discoveries tab is absent, My Plot links to
+      your-plot.html?myplot=1; About and Contact are not in the primary navigation
       (they stay in every footer)
   G7  HOMEPAGE: the (i) button exists once, inside the header, controlling the
       existing "What is PlotNua?" panel
@@ -104,11 +104,10 @@ def main():
             bad("G6 the homepage Discoveries gallery is missing")
         if not (ROOT / H.PLOT[0].split("?")[0]).exists(): bad("G6 destination %s missing" % H.PLOT[0])
         if H.PLOT[0] != "your-plot.html?myplot=1": bad("G6 My Plot must link to your-plot.html?myplot=1")
-        if H.LIBRARY != ("#discover", "Discoveries"): bad("G6 Discoveries must lead to the homepage gallery")
-        if '<circle cx="10" cy="10" r="7.25"/>' not in H.ICON_LIBRARY: bad("G6 the Discoveries icon is not the approved compass")
         for blk in bars + rows:
             ds = re.findall(r'<a class="pn-hdr-btn [^"]*is-primary[^"]*" href="([^"]+)"', blk)
-            if ds != [H.href(name, H.LIBRARY[0])]: bad("G6 %s: the Discoveries link is %s" % (name, ds))
+            if ds or '<span>Discoveries</span>' in blk:
+                bad("G6 %s: the retired Discoveries tab is still present" % name)
             mp = re.findall(r'<a class="pn-hdr-btn [^"]*is-myplot[^"]*" href="([^"]+)" data-myplot', blk)
             if mp != [H.href(name, "your-plot.html?myplot=1")]: bad("G6 %s: the My Plot link is %s" % (name, mp))
         # About and Contact stay out of the desktop bar (23 Oct 2026). Founder approval 30 Oct 2026:
@@ -120,7 +119,7 @@ def main():
         if len(panel) != 1 or panel[0].count('href="%s"' % H.href(name, "contact.html")) != 1 or \
                 "".join(rows).count('href="%s"' % H.href(name, "contact.html")) != 1:
             bad("G6 %s: Contact must appear exactly once, in the phone Menu panel" % name)
-        # G11 phone Menu: a native disclosure holding the four destinations, WhatsApp and Contact
+        # G11 phone Menu: a native disclosure holding the three destinations, WhatsApp and Contact
         if len(re.findall(r'<details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn">', "".join(rows))) != 1:
             bad("G11 %s: the phone Menu disclosure is missing" % name)
         wap = re.findall(r'<a class="pn-hdr-pl pn-hdr-pl--wa" href="([^"]+)" target="([^"]+)" rel="([^"]+)" aria-label="([^"]+)">', "".join(rows))

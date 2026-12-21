@@ -11,6 +11,11 @@ import { retiredArtist, retiredGallery } from '../../plotart-site/src/index.js';
 
 // `launch` (optional, proofs only) stands in for the launch switches; the Worker itself always uses the shipped switches.
 export function plotartMove(url, env, launch) {
+  // The standalone Discovery Library was retired when its complete gallery
+  // moved onto the homepage. Keep old bookmarks and indexed URLs useful.
+  if (url.pathname === '/discoveries' || url.pathname === '/discoveries.html') {
+    return `https://plotnua.ie/${url.search}#discover`;
+  }
   if (env.PLOTART_ADDRESS !== 'plotart.ie') return null;
   const p = url.pathname;
   if (p !== '/plotart' && !p.startsWith('/plotart/')) return null;

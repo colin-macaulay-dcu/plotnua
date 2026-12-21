@@ -35,9 +35,10 @@ FAULTS = [
      rx1(r"<!-- PLOTNUA HEADER v2 · ROW · BEGIN.*?ROW · END -->\n?", "")),
     ("header copied onto My Plot (your-plot.html)", "your-plot.html", rx1(r"<body([^>]*)>", r"<body\1><!-- PLOTNUA HEADER v2 · BAR · BEGIN -->x<!-- PLOTNUA HEADER v2 · BAR · END -->")),
     ("header copied onto a property check", None, None),   # filled below
-    ("label hand-edited", "about.html", sub1("<span>Discoveries</span>", "<span>Discovery Library</span>")),
+    ("label hand-edited", "about.html", sub1("<span>PlotArt</span>", "<span>PlotArt Gallery</span>")),
     ("active state on the wrong page", "contact.html", sub1('href="plotart/">', 'href="plotart/" aria-current="page">')),
-    ("active state lost on the homepage gallery", "index.html", sub1(' aria-current="page"', "")),
+    ("retired Discoveries tab restored", "index.html",
+     sub1('<nav class="pn-hdr-nav" aria-label="Main">', '<nav class="pn-hdr-nav" aria-label="Main"><a class="pn-hdr-btn is-primary" href="#discover"><span>Discoveries</span></a>')),
     ("About back in the primary navigation", "privacy.html",
      sub1('<nav class="pn-hdr-dest" aria-label="Main">', '<nav class="pn-hdr-dest" aria-label="Main"><a href="about.html">About</a>')),
     ("WhatsApp number changed", "terms.html", sub1('class="pn-hdr-wa" href="%s"' % WA, 'class="pn-hdr-wa" href="https://wa.me/353800000000"')),
@@ -69,8 +70,6 @@ FAULTS = [
     ("My Plot script reads another key", "assets/identity/pn-header.js", sub1("var KEY = 'plotnua.myplot.v1'", "var KEY = 'plotnua.myplot.v2'")),
     ("My Plot script rewrites the link", "assets/identity/pn-header.js", sub1("a.classList.add('is-saved');", "a.classList.add('is-saved'); a.setAttribute('href', 'your-plot.html');")),
     ("My Plot script emptied", "assets/identity/pn-header.js", lambda t: ""),
-    # Direction C (founder approval 28 Oct 2026): the Discoveries compass
-    ("Discoveries icon swapped", "atlas-tools/pn_header.py", sub1('<circle cx="10" cy="10" r="7.25"/>', '<rect x="3" y="3" width="14" height="14" rx="2"/>')),
 ]
 
 
