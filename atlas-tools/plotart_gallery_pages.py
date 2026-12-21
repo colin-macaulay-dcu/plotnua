@@ -509,6 +509,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "ronan-bowes": "portrait-600.webp",
     "sophia-vigne-welsh": "portrait-600.webp",
     "steve-healy": "portrait-600.webp",
+    "thomas-scerri": "portrait-600.webp",
 }
 
 
