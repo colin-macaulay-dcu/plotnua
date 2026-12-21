@@ -62,7 +62,6 @@ IDENTITY_PAGES = [
     "discovery-neighbourhood-parcel-house.html", "discovery-your-home-on-screen.html",
     "discovery-a-home-for-art.html", "garden-room-prices-ireland.html",
     "discovery-garden-retreat.html", "triq-cube.html",
-    "garden-buildings.html",  # Garden Buildings (PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE: founder approval of the shared header and sitemap entry, 21 Dec 2026)
     "discovery-house-as-power-station.html", "discovery-above-and-beyond.html",
     "discovery-natural-swimming-garden.html",
     "discovery-hidden-flood-barrier.html",

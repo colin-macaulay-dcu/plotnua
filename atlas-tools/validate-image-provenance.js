@@ -1207,6 +1207,40 @@ const gbUse = (r) => {
   return null;
 };
 
+/* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE (founder decision, 21 Dec 2026, draft PR #294 at 2607bcea): the 48 AI
+   illustrations in their Garden Buildings placements on discovery-living-in-the-garden.html (the page's on-page gallery):
+   each on its own building's tile, range and detail, labelled, with its recorded caption. Pinned by SHA-256; lgUse() binds
+   a use to the page's own gallery data (#dg-data). It grants nothing else: other pages and images fall through (P11). */
+const LG_USE_FILE = 'governance/living-garden-gallery-use-2026-12-21.json';
+const LG_USE_SHA = '85efbdbae47936b91f78eef9df30cf3236a38b486f1ae6fd6145c41ffae81249';
+const LG_PAGE = 'discovery-living-in-the-garden.html';
+const LG_USE = (() => {
+  if (!existsSync(join(ROOT, LG_PAGE))) return { absent: true };   /* a tree without the page (the guards' synthetic proofs) */
+  try {
+    const raw = readFileSync(join(ROOT, LG_USE_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_USE_SHA) return { error: 'record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== 'PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE' || rec.page !== LG_PAGE
+        || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-21') return { error: 'record is not the pinned decision' };
+    const m = readFileSync(join(ROOT, LG_PAGE), 'utf8').match(/<script type="application\/json" id="dg-data">([\s\S]*?)<\/script>/);
+    return { rec, data: m ? JSON.parse(m[1].replace(/<\\\//g, '</')) : null };
+  } catch (e) { return { error: 'record unreadable (' + e.message + ')' }; }
+})();
+const lgUse = (r) => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data || !r) return null;
+  const ill = (LG_USE.rec.illustrations.items || []).find(i => i.asset === r.asset);
+  if (!ill) return null;
+  if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== ill.sha256 || r.decision_ref !== ill.card_decision
+      || r.atlas_product_id !== ill.atlas_product_id || r.visible_caption !== ill.visible_caption) return { ok: false, why: 'record differs from the approved use' };
+  const src = x => ((x && x.img) || {}).src;
+  const on = (LG_USE.data.products || []).filter(x => src(x) === r.asset);
+  const homes = ((LG_USE.data.homes || {}).products || []).filter(x => src(x) === r.asset);
+  if (homes.length) return { ok: false, why: 'shown on a Garden Homes listing' };
+  if (on.length !== 1 || on[0].id !== ill.atlas_product_id) return { ok: false, why: 'not on exactly its own building' };
+  if (on[0].img.kind !== 'ai' || on[0].img.caption !== ill.visible_caption) return { ok: false, why: 'label or caption changed' };
+  return { ok: true };
+};
+
 const shownPages = (asset) => {
   const out = new Set(found.get(asset) || []);
   for (const d of derivatives)
@@ -1865,7 +1899,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         for (const page of onPages) {
           if (page !== cardException.page) {
             /* PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE: the one further page, bound by gbUse(). */
-            const g = page === 'garden-buildings.html' ? gbUse(r) : null;
+            const g = page === 'garden-buildings.html' ? gbUse(r) : page === LG_PAGE ? lgUse(r) : null;   /* + PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE */
             if (!g) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
             if (!g.ok) { missing.push(`${r.asset} on ${page}: ${g.why}`); continue; }
             if (!readFileSync(join(ROOT, page), 'utf8').includes(r.visible_caption)) missing.push(`${r.asset} on ${page}: caption missing`);
@@ -1949,6 +1983,24 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     }
     if (problems.length) bad(N, problems.slice(0, 5).join('; '));
     else ok(N, `${named.length} approved uses bound to their building, card, caption or credit`);
+  }
+}
+
+/* ── P16 · Living in the Garden's gallery shows only founder-approved AI illustrations ── */
+{
+  /* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE. Every approved illustration binds (lgUse), and every AI image in the page's
+     gallery data is one the decision names. Supplier images there still answer to P4. */
+  const N = 'P16 discovery-living-in-the-garden.html gallery shows only its approved AI illustrations';
+  if (LG_USE && LG_USE.absent) ok(N, 'page not present');
+  else if (!LG_USE || LG_USE.error || !LG_USE.data) bad(N, (LG_USE && LG_USE.error) || 'gallery data unreadable');
+  else {
+    const problems = [], named = LG_USE.rec.illustrations.items.map(i => i.asset);
+    for (const a of named) { const g = lgUse(records.find(x => x.asset === a)); if (!g) problems.push(`${a}: no record`); else if (!g.ok) problems.push(`${a}: ${g.why}`); }
+    const all = [...(LG_USE.data.products || []), ...((LG_USE.data.homes || {}).products || [])].map(p => p.img).filter(Boolean);
+    for (const im of all) if (im.kind === 'ai' && !named.includes(im.src)) problems.push(`${im.src}: an AI illustration the decision does not name`);
+    for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
+    if (problems.length) bad(N, problems.slice(0, 5).join('; '));
+    else ok(N, `${named.length} approved illustrations, each on its own building with its label and caption`);
   }
 }
 

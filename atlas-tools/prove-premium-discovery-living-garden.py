@@ -15,7 +15,15 @@ Written BEFORE the page was restructured, against a pinned snapshot of the produ
      additions; every inbound anchor still resolves; and (21 Dec 2026, founder instruction, draft PR #289)
      the page carries NO Eircode entry point: no your-plot.html?discovery= link or route anywhere in it,
      the Maker Explorer's data included;
-  O  the six chapters run 01-06 in order; the supplier gallery and Maker Explorer sit in chapter 04;
+  G  (21 Dec 2026, founder instruction, overhaul in draft) the on-page gallery (PN-LG-GALLERY region, built by
+     atlas-tools/prototypes/garden-buildings/build.py) opens <main>, before the homeowner answer and chapter 01: two
+     equal choices, Garden Rooms and Garden Homes, switching the gallery in place (#/rooms/, #/homes/); the page's
+     browse anchors (#explore-makers, #suppliers, #sg-track, #maker-index, #garden-rooms-at-a-glance) inside it; no
+     carousel, horizontal scroller or inner scroll panel; no form or input; only its data and its two scripts; an A-Z
+     index equal to the gallery's own makers. The region is checked here as a unit and set aside for rules C/L/O,
+     which see the editorial page around it; the supplier gallery, Maker Explorer and at-a-glance table it replaced
+     are declared removals (living-garden-added.json, removedSections);
+  O  the six chapters run 01-06 in order;
      the decision (chapter 06) is the closing panel and carries Route A, Explore yourself, and not the
      removed Route B (Let PlotNua do the homework);
   F  the decision has no form, input or script and promises no matching, budget fit, referral,
@@ -38,7 +46,15 @@ BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "living-garden-bas
 MAIN = '<main id="pn-main">'
 CLOSE_END = '<section class="related reveal">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v=2">',
-                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=1">']
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=1">',
+                # 21 Dec 2026 (overhaul, draft): the gallery's shared stylesheet, and the page stylesheet's new version
+                '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">',
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=2">']
+GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
+GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
+GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=2"></script>',
+                   '<script src="assets/discovery-gallery/lg-gallery.js?v=1"></script>']
+GALLERY_CSS = [os.path.join(ROOT, "assets", "identity", "pn-lg-editorial.css"), os.path.join(ROOT, "assets", "discovery-gallery", "pn-discovery-gallery.css")]
 ROUTES = ["your-plot.html?discovery=garden-room", "your-plot.html?discovery=residential"]
 INBOUND = ["explore-makers", "maker-index", "planning-conditions", "discover-your-property", "suppliers", "sg-track",
            "the-same-building", "compare-garden-rooms", "maker-guides"]
@@ -176,8 +192,109 @@ def added_links():
     return []
 
 
-def check(src, base):
+def gallery_region(full):
+    if full.count(GALLERY_BEGIN) != 1 or full.count(GALLERY_END) != 1: return None
+    a = full.index(GALLERY_BEGIN); z = full.index(GALLERY_END) + len(GALLERY_END)
+    return a, z
+
+
+def strip_gallery(full):
+    r = gallery_region(full)
+    if not r: return full
+    a, z = r
+    return full[:a] + full[z:].lstrip("\n")
+
+
+def check_gallery(full):
+    """Rule G: the on-page gallery as a unit."""
     bad = []
+    r = gallery_region(full)
+    if not r: return ["G the on-page gallery region is missing (or repeated)"]
+    a, z = r
+    g = full[a:z]
+    main = full.index(MAIN) + len(MAIN)
+    if full[main:a].strip(): bad.append("G the gallery must open <main>, before the homeowner answer")
+    ans, ch1 = full.find('id="homeowner-answer"'), full.find('id="lg-ch01"')
+    if not (z < ans < ch1): bad.append("G the gallery must come before the homeowner answer and chapter 01")
+    for an in GALLERY_ANCHORS:
+        if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
+    sw = re.search(r'<nav class="lg-gx-switch lg-gx-switch--d"[^>]*>(.*?)</nav>', g, re.S)
+    # 21 Dec 2026 (founder refinement): ONE PAIR PER LAYOUT. The same two choices, once in the gallery (desktop) and once
+    # under the page title, above the Before/Possible slider (phones and portrait tablets); nowhere else.
+    if full.count('class="lg-gx-opt') != 4 or full.count('<nav class="lg-gx-switch') != 2:
+        bad.append("G the page must carry exactly two pairs of category choices (one per layout)")
+    hero = full[full.find('id="dHeroCopy"'):full.find('</header>', full.find('id="dHeroCopy"'))] if 'id="dHeroCopy"' in full else ""
+    swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*data-go="gallery"[^>]*>(.*?)</nav>', hero, re.S)
+    if not swm: bad.append("G the phone choices are not in the hero copy")
+    else:
+        i_h1, i_m, i_sub = hero.find("</h1>"), hero.find('<nav class="lg-gx-switch lg-gx-switch--m"'), hero.find('class="subtitle"')
+        if not (0 <= i_h1 < i_m < i_sub): bad.append("G the phone choices must sit directly under the page title")
+        if sw and re.sub(r"\s+", " ", swm.group(1)).strip() != re.sub(r"\s+", " ", sw.group(1)).strip():
+            bad.append("G the phone and desktop choices differ")
+    css = open(GALLERY_CSS[0], encoding="utf-8").read()
+    if ".lg-gx-switch--m{ display:none; }" not in css or ".lg-gx-switch--d{ display:none; }" not in css:
+        bad.append("G the styles do not show exactly one pair per layout")
+    opts = re.findall(r'<a class="lg-gx-opt[^"]*" href="([^"]*)" data-k="([^"]*)"[^>]*>(.*?)</a>', sw.group(1), re.S) if sw else []
+    if [(h, k) for h, k, _ in opts] != [("#/rooms/", "rooms"), ("#/homes/", "homes")]:
+        bad.append("G the switch must be exactly two choices, Garden Rooms (#/rooms/) then Garden Homes (#/homes/)")
+    elif sw and len(re.findall(r"<a\b", sw.group(1))) != 2: bad.append("G the switch carries an extra link")
+    else:
+        shape = [re.sub(r">[^<]*<", "><", t) for _, _, t in opts]
+        if shape[0] != shape[1]: bad.append("G the two choices are not equally weighted (different markup)")
+        if "Garden Rooms" not in opts[0][2] or "Garden Homes" not in opts[1][2]: bad.append("G the choices are not labelled Garden Rooms and Garden Homes")
+    if re.search(r"<form\b|<input\b|<textarea\b|workers\.dev|fetch\s*\(", g, re.I): bad.append("G the gallery carries a form, input or request")
+    scripts = re.findall(r"<script\b[^>]*>", g)
+    if sorted(scripts) != sorted(s.split("</script>")[0] if s.endswith("</script>") else s for s in
+                                 [GALLERY_SCRIPTS[0]] + [x.replace("</script>", "") for x in GALLERY_SCRIPTS[1:]]):
+        bad.append("G the gallery runs scripts other than its data and its two files: %s" % scripts)
+    if re.search(r"pn-sg-track|scroll-snap|carousel|data-sg-|aria-roledescription=\"carousel", g, re.I): bad.append("G a carousel or scroller is in the gallery")
+    if re.search(r'style="[^"]*(overflow|scroll-snap)', g, re.I): bad.append("G an inner scroll panel in the gallery's markup")
+    for css in GALLERY_CSS:
+        t = open(css, encoding="utf-8").read()
+        for rule in re.findall(r"[^{}]*(?:\.lg-gx|\.pn-dg)[^{}]*\{[^}]*\}", t):
+            if re.search(r"overflow(-x|-y)?\s*:\s*(auto|scroll)|scroll-snap", rule): bad.append("G an inner scroll panel in the gallery's styles: " + rule.strip()[:90])
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', g, re.S)
+    try:
+        D = json.loads(m.group(1).replace("<\\/", "</")) if m else None
+    except ValueError:
+        D = None
+    if not D: return bad + ["G the gallery data is missing or unreadable"]
+    az = re.search(r'<details class="lg-gx-az" id="maker-index">(.*?)</details>', g, re.S)
+    if not az: bad.append("G the A-Z index is missing")
+    else:
+        got = re.findall(r'<a href="#/(rooms|homes)/g/([^"]+)">', az.group(1))
+        want = [("rooms", m_["key"]) for m_ in sorted(D["makers"], key=lambda m_: m_["name"].lower())] + \
+               [("homes", m_["key"]) for m_ in sorted(D["homes"]["makers"], key=lambda m_: m_["name"].lower())]
+        if got != want: bad.append("G the A-Z index does not list the gallery's own makers")
+    # Names: the Maker Explorer's rules (build-maker-explorer.py): no PlotNua research note and no endorsement word in a
+    # public name; a governed display name is used where Atlas's name carries a note.
+    import importlib.util as _iu
+    _argv = sys.argv; sys.argv = [_argv[0]]
+    try:
+        _sp = _iu.spec_from_file_location("mxr", os.path.join(ROOT, "atlas-tools", "build-maker-explorer.py"))
+        mxr = _iu.module_from_spec(_sp); _sp.loader.exec_module(mxr)
+    finally:
+        sys.argv = _argv
+    for p_ in D["products"] + D["homes"]["products"]:
+        if mxr.ANNOTATION_RE.search(p_["name"]): bad.append("G a research note is in a public name: %s" % p_["id"])
+        if any(w in p_["name"].lower() for w in mxr.BANNED): bad.append("G an endorsement word is in a public name: %s" % p_["id"])
+        if p_["id"] in mxr.DISPLAY_NAME_BY_ID and p_["name"] != mxr.DISPLAY_NAME_BY_ID[p_["id"]]["display"]:
+            bad.append("G %s is not shown by its governed display name" % p_["id"])
+    for m_ in D["makers"] + D["homes"]["makers"]:
+        if any(w in m_["name"].lower() for w in mxr.BANNED): bad.append("G an endorsement word is in a maker name: %s" % m_["key"])
+    for kind, makers, prods in (("rooms", D["makers"], D["products"]), ("homes", D["homes"]["makers"], D["homes"]["products"])):
+        ids = {p_["id"] for p_ in prods}
+        if len(ids) != len(prods): bad.append("G %s: a building is listed twice" % kind)
+        if {i for m_ in makers for i in m_["products"]} != ids: bad.append("G %s: makers and buildings disagree" % kind)
+        if not re.search(r'data-k="%s"[^>]*>.*?%d garden %s' % (kind, len(prods), "rooms" if kind == "rooms" else "homes"), g, re.S):
+            bad.append("G %s: the choice's count is not the gallery's own" % kind)
+    return bad
+
+
+def check(src, base, full=None):
+    bad = []
+    if full is not None:
+        bad += check_gallery(full)
     added, added_imgs = load_added()
     try:
         head, body, post = regions(src)
@@ -205,6 +322,9 @@ def check(src, base):
         # Declared removals (4 Nov 2026, founder approval 'DISC-008 homeowner experience improvement'):
         # the three comparison introductions consolidated into one; each removed block named exactly.
         removed += json.load(open(ADDED_FILE, encoding="utf-8")).get("removedBlocks", [])
+        # 21 Dec 2026 (overhaul, draft): whole sections replaced by the on-page gallery, each declared with its reason
+        for sec in json.load(open(ADDED_FILE, encoding="utf-8")).get("removedSections", []):
+            removed += sec["blocks"]
     for r in removed:
         want[norm(r)] -= 1
     corr = list(CORR)
@@ -226,9 +346,13 @@ def check(src, base):
         bad.append("C undeclared text block (x%d): %s" % (n, t[:110]))
     # L
     links, imgs, ids = set(p.links), set(p.imgs), set(p.ids)
-    expected_links = set(base["links"]) - set(REMOVED_LINKS)
+    secs = json.load(open(ADDED_FILE, encoding="utf-8")).get("removedSections", []) if os.path.exists(ADDED_FILE) else []
+    sec_links = {l for c in secs for l in c["links"]}
+    sec_imgs = {i for c in secs for i in c["imgs"]}
+    sec_ids = {i for c in secs for i in c["ids"]}
+    expected_links = set(base["links"]) - set(REMOVED_LINKS) - sec_links
     expected_links.discard(LOGHOUSE_INDEX_LINK[0])
-    expected_links.add(LOGHOUSE_INDEX_LINK[1])
+    if LOGHOUSE_INDEX_LINK[1] not in sec_links: expected_links.add(LOGHOUSE_INDEX_LINK[1])
     for l in sorted(expected_links - links):
         bad.append("L link lost: " + l)
     allowed_links = set(base["links"]) | {LOGHOUSE_INDEX_LINK[1]} | set(ADDED_LINKS) | set(added_links())
@@ -241,24 +365,25 @@ def check(src, base):
                 if os.path.exists(ADDED_FILE) else [])
     replaced = {c["from"] for c in img_corr}
     for i in base["imgs"]:
-        if i not in imgs and i not in replaced: bad.append("L image lost: " + i)
+        if i not in imgs and i not in replaced and i not in sec_imgs: bad.append("L image lost: " + i)
     for c in img_corr:
-        if c["to"] not in imgs: bad.append("L declared replacement image missing: " + c["to"])
+        if c["to"] not in imgs and c["to"] not in sec_imgs: bad.append("L declared replacement image missing: " + c["to"])
     for i in imgs - set(base["imgs"]) - set(added_imgs) - {c["to"] for c in img_corr}:
         bad.append("L undeclared image: " + i)
     rem_ids = json.load(open(ADDED_FILE, encoding="utf-8")).get("removedIds", []) if os.path.exists(ADDED_FILE) else []
     for i in base["ids"]:
-        if i not in ids and i not in rem_ids: bad.append("L id lost: " + i)
+        if i not in ids and i not in rem_ids and i not in sec_ids: bad.append("L id lost: " + i)
     ref_ids = []
     if os.path.exists(ADDED_FILE):
         _x = json.load(open(ADDED_FILE, encoding="utf-8"))
         ref_ids = [i for c in _x.get("showcaseReferences", []) + _x.get("atAGlance", []) for i in c.get("ids", [])]
     for i in ids - set(base["ids"]) - set(ADDED_IDS) - set(ref_ids):
         bad.append("L undeclared id: " + i)
-    if EIRCODE_ENTRY.search(src):
-        bad.append("L an Eircode entry point is on the page: " + EIRCODE_ENTRY.search(src).group(0))
+    whole = full if full is not None else src
+    if EIRCODE_ENTRY.search(whole):
+        bad.append("L an Eircode entry point is on the page: " + EIRCODE_ENTRY.search(whole).group(0))
     for a in INBOUND:
-        if 'id="%s"' % a not in src: bad.append("L inbound anchor missing: #" + a)
+        if whole.count('id="%s"' % a) != 1: bad.append("L inbound anchor missing or repeated: #" + a)
     # O
     pos = []
     for n, name in enumerate(CHAPTERS, 1):
@@ -270,9 +395,6 @@ def check(src, base):
     if -1 not in pos and pos != sorted(pos):
         bad.append("O the six chapters are out of order")
     if -1 not in pos:
-        for anchor in ('id="suppliers"', 'id="explore-makers"'):
-            i = body.find(anchor)
-            if not (pos[3] < i < pos[4]): bad.append("O %s must sit in chapter 04" % anchor)
         dec = body.find('id="discover-your-property"')
         if not (body.find("</main>") < dec < pos[5] and pos[5] - dec < 4000):
             bad.append("O the decision must be chapter 06, in the closing panel")
@@ -326,10 +448,10 @@ FAULTS = [
     ("a price block removed", lambda s: re.sub(r"<li><span class=\"dq-fact\">\d+ do not publish.*?</li>", "", s, count=1, flags=re.S), "C"),
     ("a notice dropped", lambda s: s.replace("Separately, tell Building Control.", "", 1), "C"),
     ("an Eircode route put back in the decision", lambda s: s.replace('<p class="lg-route-k">Explore yourself</p>', '<p class="lg-route-k">Explore yourself</p><a href="your-plot.html?discovery=residential">A home</a>', 1), "L"),
-    ("an Eircode route put back in the Maker Explorer", lambda s: s.replace('"href":"garden-buildings.html#/homes/"', '"href":"your-plot.html?discovery=residential"', 1), "L"),
+    ("an Eircode route put back in the gallery data", lambda s: s.replace('{"makers":[', '{"href":"your-plot.html?discovery=residential","makers":[', 1), "L"),
     ("Route B put back", lambda s: s.replace('<p class="lg-route-k">Explore yourself</p>', '<p class="lg-route-k">Explore yourself</p><p>Let PlotNua do the homework</p>', 1), "O"),
     ("the explorer anchor renamed", lambda s: s.replace('id="explore-makers"', 'id="makers"', 1), "L"),
-    ("a supplier link changed", lambda s: s.replace('href="https://yardbox.co.uk/"', 'href="https://example.com/"', 1), "L"),
+    ("a maker guide link changed", lambda s: s.replace('href="all-in-one-cabins-garden-rooms.html"', 'href="https://example.com/"', 1), "L"),
     ("chapters reordered", lambda s: s.replace('id="lg-ch02"', 'id="lg-chX"', 1).replace('id="lg-ch05"', 'id="lg-ch02"', 1).replace('id="lg-chX"', 'id="lg-ch05"', 1), "O"),
     ("route A dropped", lambda s: s.replace("Explore yourself", "Explore", 99), "O"),
     ("a form added to the decision", lambda s: s.replace('id="discover-your-property">', 'id="discover-your-property"><form></form>', 1), "F"),
@@ -339,39 +461,69 @@ FAULTS = [
     ("details opened", lambda s: s.replace('<details class="faq-item">', '<details class="faq-item" open>', 1), "D"),
     ("footer edited", lambda s: s.replace("Related Discoveries", "Related", 1), "H"),
     ("undeclared stylesheet", lambda s: s.replace("</head>", '<link rel="stylesheet" href="x.css">\n</head>', 1), "H"),
-    ("explorer data changed under the at-a-glance block", lambda s: re.sub(r'"figures":\{"products":(\d+)', lambda m: '"figures":{"products":%d' % (int(m.group(1)) + 1), s, count=1), "A"),
-    ("an at-a-glance price note edited", lambda s: s.replace("Published price not currently verified, so not shown (all 5).", "From €9,000.", 1), "C"),
-    ("an undeclared supplier card is added", lambda s: s.replace('<h3 class="pn-sg-name">Gardenhouse24 Ireland</h3>', '<h3 class="pn-sg-name">Invented Garden Co</h3>', 1), "C"),
+    ("a pricing caution edited", lambda s: s.replace("Before comparing two prices, get the same three answers", "Before comparing two prices, get two answers", 1), "C"),
+    ("an undeclared maker block added in chapter 04", lambda s: s.replace('<h2 class="lg-title">What exists today.</h2>', '<h2 class="lg-title">What exists today.</h2><p>Invented Garden Co</p>', 1), "C"),
+    # rule G (21 Dec 2026): the on-page gallery
+    ("the gallery moved below chapter 01", lambda s: _move_gallery(s), "G"),
+    ("a third choice added to the switch", lambda s: s.replace('</nav>\n  </div>\n  <div class="pn-dg lg-dg"', '<a class="lg-gx-opt" href="#/sheds/" data-k="sheds"><span class="lg-gx-t">Sheds</span></a></nav>\n  </div>\n  <div class="pn-dg lg-dg"', 1), "G"),
+    ("the two choices made unequal", lambda s: s.replace('<span class="lg-gx-t">Garden Homes</span>', '<span class="lg-gx-t">Garden Homes</span><b>New</b>', 1), "G"),
+    ("a carousel put in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<div class="pn-sg-track"></div><div class="pn-dg lg-dg"', 1), "G"),
+    ("an inner scroll panel in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg" id="lg-dg"', '<div class="pn-dg lg-dg" id="lg-dg" style="max-height:600px;overflow-y:auto"', 1), "G"),
+    ("a maker dropped from the A-Z index", lambda s: re.sub(r'<li><a href="#/rooms/g/[^"]+">[^<]*</a> <span>[^<]*</span></li>', '', s, count=1), "G"),
+    ("the #suppliers anchor removed", lambda s: s.replace('<span class="lg-gx-anchor" id="suppliers"></span>', '', 1), "G"),
+    ("a research note in a public name", lambda s: s.replace('"name":"The Scannal"', '"name":"The Scannal (listed under Two Bed)"', 1), "G"),
+    ("a second pair of choices on phones", lambda s: s.replace('<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->', '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END --><nav class="lg-gx-switch"><a class="lg-gx-opt" href="#/rooms/">Rooms</a><a class="lg-gx-opt" href="#/homes/">Homes</a></nav>', 1), "G"),
+    ("the phone choices moved below the slider", lambda s: _move_mobile(s), "G"),
+    ("the phone choices reworded", lambda s: s.replace('For work or leisure: offices', 'For work, leisure or living: offices', 1), "G"),
+    ("a form in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<form><input name="eircode"></form><div class="pn-dg lg-dg"', 1), "G"),
 ]
 
 
 from homeowner_answer_declarations import strip_homeowner_answer
 
 
+def _move_mobile(s):
+    a = s.index("<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · BEGIN"); z = s.index("<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->") + 48
+    blk = s[a:z]; s = s[:a] + s[z:]
+    i = s.index('<p class="intro">'); i = s.index("</p>", i) + 4
+    return s[:i] + blk + s[i:]
+
+
+def _move_gallery(s):
+    r = gallery_region(s)
+    a, z = r
+    g = s[a:z]
+    s = s[:a] + s[z:].lstrip("\n")
+    i = s.index('<div class="lg-chapter" id="lg-ch02"')
+    return s[:i] + g + "\n" + s[i:]
+
+
 def main():
     if "--snapshot" in sys.argv:
         return snapshot(sys.argv[sys.argv.index("--snapshot") + 1])
     base = json.load(open(BASE, encoding="utf-8"))
-    src = strip_homeowner_answer(PAGE, open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
+    full = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
+    src = strip_homeowner_answer(PAGE, strip_gallery(full))
     if "--faults" in sys.argv:
-        if check(src, base):
+        if check(src, base, full):
             print("FAULTS · the real page must pass first"); return 1
         missed = 0
         for name, fn, code in FAULTS:
-            m = fn(src)
-            hit = m != src and any(b.startswith(code) for b in check(m, base))
+            m = fn(full)
+            hit = m != full and any(b.startswith(code) for b in check(strip_homeowner_answer(PAGE, strip_gallery(m)) if gallery_region(m) else m, base, m))
             print("  %s  %s" % ("CAUGHT" if hit else "MISSED", name)); missed += 0 if hit else 1
         print("DISC-008 GUARD FAULTS · %s — %d/%d caught" % ("OK" if not missed else "FAILED", len(FAULTS) - missed, len(FAULTS)))
         return 1 if missed else 0
-    bad = check(src, base)
+    bad = check(src, base, full)
     if "--diff" in sys.argv:
         for b in bad: print(b)
         return 0
     if bad:
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
-    print("DISC-008 CONTENT GUARD · OK — head, hero slider, every text block, link, image and id, six chapters, "
-          "one decision with Route A and no Eircode entry point, no placeholders, illustrative plan, balanced markup")
+    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery first (two equal choices, its anchors, "
+          "no carousel or inner scroll), every other text block, link, image and id, six chapters, one decision with "
+          "Route A and no Eircode entry point, no placeholders, illustrative plan, balanced markup")
     return 0
 
 

@@ -34,11 +34,18 @@
    collection that old #/g/… addresses belong to. */
 (function(){
   'use strict';
+  /* Every position the engine sets is a jump, never an animation: a page may set scroll-behavior:smooth, and an animated
+     restore lands short while the page settles. */
+  const jump = y => { try { window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   function mount(root, C, o){
     o = o || {};
     const base = o.base || '', H = p => '#' + base + p, LAST = 'dg-last' + base, MORE = 'dg-more' + base;
+    /* EMBEDDED (21 Dec 2026): a gallery inside a longer page. o.h = heading tags { view, tile } (default h1, h2) so the page
+       keeps its one h1; o.top() = the page position a range or detail opens at (default the top of the page);
+       o.noTitle = the page shows its own heading above the gallery view. */
+    const HV = (o.h && o.h.view) || 'h1', HT = (o.h && o.h.tile) || 'h2', TOP = o.top || (() => 0);
     /* RETURNING TO A GALLERY. Filters live in the address; the scroll position of each gallery view (one address,
        filters included) is kept in sessionStorage when the visitor leaves it, by opening a range, using Back from
        another page or leaving the page, and put back when that exact view is shown again. */
@@ -113,7 +120,7 @@
       const c = root.querySelector('.dg-clear'); if (c) c.addEventListener('click', () => { location.hash = H('/') + query(Object.assign({}, DEF, { sort: s.sort })); });
     }
 
-    function gallery(st){
+    function gallery(st, quiet){
       const s = st.s, live = C.items.filter(it => matches(it, s)), by = new Map();
       live.forEach(it => { if (!by.has(it.group)) by.set(it.group, []); by.get(it.group).push(it); });
       const tiles = [...by.entries()].map(([k, list]) => ({ g: groups.get(k), list, rep: C.pick(list, s) }));
@@ -126,13 +133,13 @@
       } else if (s.sort === 'az') tiles.sort(byName);
       else tiles.sort((a, b) => C.sortValue(a.rep, s) - C.sortValue(b.rep, s) || byName(a, b));
       root.innerHTML = (C.crumb ? '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + esc(C.crumb.href) + '">\u2190 ' + esc(C.crumb.text) + '</a></nav>' : '') +
-        '<h1 class="dg-h1">' + esc(C.title) + '</h1>' + filterBar(s) +
+        (o.noTitle ? '' : '<' + HV + ' class="dg-h1">' + esc(C.title) + '</' + HV + '>') + filterBar(s) +
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
         (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
           const v = C.tile(t.rep, t.g, s);
           const href = H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }), lc = linkedCredit(t.rep);
           const body = '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
-            '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
+            '<' + HT + ' class="dg-name">' + esc(t.g.name) + '</' + HT + '>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
           const go = esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span>';
           return lc
             ? '<li><div class="dg-tile is-credited" data-group="' + esc(t.g.key) + '">' + media(t.rep, true) + body + '<a class="dg-link dg-stretch" href="' + href + '">' + go + '</a></div></li>'
@@ -140,10 +147,11 @@
         }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
         (C.foot ? '<div class="dg-foot">' + C.foot(s) + '</div>' : '');
       bind(s);
+      if (quiet) return false;                           /* an embedded first view: the page keeps its own position */
       const last = sessionStorage.getItem(LAST), saved = spos()[location.hash || H('/')];
       if (last) sessionStorage.removeItem(LAST);
-      if (saved != null) { window.scrollTo(0, saved); return true; }
-      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center' }); return true; } }
+      if (saved != null) { jump(saved); return true; }
+      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; } }
       return false;
     }
 
@@ -155,13 +163,13 @@
       if (sel) list = [items.get(sel)].concat(list.filter(i => i.id !== sel));
       sessionStorage.setItem(LAST, g.key);
       root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
-        '<h1 class="dg-h1">' + esc(g.name) + '</h1><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
+        '<' + HV + ' class="dg-h1">' + esc(g.name) + '</' + HV + '><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
           const href = H('/g/') + esc(g.key) + '/' + esc(it.id) + q, rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
           return linkedCredit(it)
-            ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<h2 class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></h2>' + rest + '</div></li>'
-            : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<h2 class="dg-name">' + esc(v.itemName) + '</h2>' + rest + '</a></li>';
+            ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<' + HT + ' class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></' + HT + '>' + rest + '</div></li>'
+            : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<' + HT + ' class="dg-name">' + esc(v.itemName) + '</' + HT + '>' + rest + '</a></li>';
         }).join('') + '</ul></div>';
     }
 
@@ -176,13 +184,13 @@
         (next ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
     }
 
-    function render(){
+    function render(quiet){
       if (shown && shown !== location.hash) keep(shown, window.scrollY);   /* leaving a gallery view: remember where */
       shown = null;
       const st = parse();
       let placed = false;
-      if (st.item) detail(st); else if (st.group) range(st); else { placed = gallery(st); shown = location.hash || H('/'); }
-      if (st.group) window.scrollTo(0, 0);
+      if (st.item) detail(st); else if (st.group) range(st); else { placed = gallery(st, quiet); shown = location.hash || H('/'); }
+      if (st.group) jump(TOP());
       return placed;
     }
     /* Leaving this collection for another view of the same page (the opening choices): remember the gallery's place. */
@@ -218,12 +226,71 @@
       if (was && was !== k && ctl[was]) ctl[was].leave();
       const placed = k ? ctl[k].render() : (choices(), false);
       const now = k || '';
-      if (now !== was && !placed) window.scrollTo(0, 0);
+      if (now !== was && !placed) jump(0);
       was = now;
     }
     window.addEventListener('pagehide', () => { if (was && ctl[was]) ctl[was].leave(); });
     window.addEventListener('hashchange', render);
     render();
   }
-  window.PNDiscoveryGallery = { mount, mountChoices, esc };
+  /* IN-PAGE COLLECTIONS (21 Dec 2026, Living in the Garden). PNDiscoveryGallery.mountInline(root, X) puts the collections
+     inside a longer page: X = { collections, first, switcher, top }. The page's own switch (X.switcher: links to #/KEY/)
+     changes the collection in place; there is no opening view. Only #/KEY/... addresses belong to the gallery: any other
+     address (the page's own anchors) is left to the browser. With no gallery address the first collection is shown
+     without moving the page. A range or detail opens at X.top(); returning to a gallery view puts back its filters (from
+     the address) and its scroll position (kept per address, as on a gallery page). */
+  function mountInline(root, X){
+    const ctl = {}, keys = Object.keys(X.collections);
+    keys.forEach(k => { ctl[k] = mount(root, X.collections[k], { base: '/' + k, controlled: true, h: X.h, top: X.top, noTitle: true }); });
+    /* X.switcher: one or more switches (a page may show a different one per layout, one at a time). A switch marked
+       data-go="gallery" also takes the visitor down to the collection's filters and tiles. */
+    const sws = [].concat(X.switcher || []).filter(Boolean);
+    const shown_ = () => sws.find(e => e.offsetParent !== null) || null;
+    let was = null, ready = false, go = false;
+    const routeOf = h => { const m = (h || '').match(/^#\/([a-z0-9-]+)(?=\/|\?|$)/); return m && ctl[m[1]] ? m[1] : null; };
+    function mark(k){
+      sws.forEach(sw => sw.querySelectorAll('[data-k]').forEach(a => { const on = a.dataset.k === k; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }));
+    }
+    sws.forEach(sw => sw.addEventListener('click', e => {
+      const a = e.target.closest('a[data-k]'); if (!a || sw.dataset.go !== 'gallery') return;
+      if (a.dataset.k === (routeOf(location.hash) || was)) { e.preventDefault(); if (!routeOf(location.hash)) { go = true; location.hash = '#/' + a.dataset.k + '/'; } else jump(X.top()); return; }
+      go = true;
+    }));
+    function render(){
+      const k = routeOf(location.hash);
+      if (!k) {
+        if (ready) return;                             /* a page anchor: not the gallery's address, leave the view as it is */
+        ready = true; was = X.first; mark(was); ctl[was].render(true); return;
+      }
+      if (was && was !== k) ctl[was].leave();
+      const switched = ready && was !== k;
+      const sw = shown_(), swTop = sw ? sw.getBoundingClientRect().top : 0;
+      const placed = ctl[k].render(false), inRange = /^#\/[a-z0-9-]+\/g\//.test(location.hash);
+      if (go && !inRange) jump(X.top());                 /* a switch that takes the visitor to the gallery */
+      else if (!ready && !placed && !inRange) jump(X.top());   /* arriving at a gallery address */
+      else if (switched && !placed && sw) jump(window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
+      ready = true; was = k; go = false; mark(k);
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    /* The page itself, not only a gallery view: on a Back or Forward return its position is put back. */
+    const PK = 'dg-page:' + location.pathname;
+    window.addEventListener('pagehide', () => { if (was && routeOf(location.hash)) ctl[was].leave(); try { sessionStorage.setItem(PK, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY) })); } catch (e) {} });
+    window.addEventListener('hashchange', render);
+    render();
+    /* Arriving at one of the page's own anchors (#planning-conditions): the gallery above it is drawn while the page loads
+       and a tile whose image cannot load becomes a text tile, so the anchor is placed again once the page has loaded. */
+    const target = () => { const h = location.hash; if (h.length < 2 || routeOf(h)) return null; try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } };
+    if (location.hash.length > 1 && !routeOf(location.hash)) {   /* the target is further down the page, not parsed yet */
+      let own = false;                                   /* once the visitor scrolls, the page is theirs */
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { own = true; }, { once: true, passive: true }));
+      const place = () => { const t = target(); if (t && !own) t.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      window.addEventListener('load', place, { once: true });
+      root.addEventListener('error', () => requestAnimationFrame(place), true);
+    }
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type, p = JSON.parse(sessionStorage.getItem(PK) || 'null');
+      if (nav === 'back_forward' && p && p.h === location.hash && !routeOf(location.hash)) jump(p.y);
+    } catch (e) {}
+  }
+  window.PNDiscoveryGallery = { mount, mountChoices, mountInline, esc };
 })();

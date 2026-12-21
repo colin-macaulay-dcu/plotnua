@@ -9,7 +9,8 @@ Two pages say PlotNua has no commercial arrangement with the suppliers they desc
       them = every supplier in the page's price evidence (opaque supplierKey rows of
       atlas-tools/garden-room-price-page-evidence.json, all segments)
   discovery-living-in-the-garden.html  "PlotNua has no commercial arrangement with any maker listed"
-      listed = every maker in the page's Maker Explorer config
+      listed = every maker in the page's on-page gallery data (Garden Rooms and Garden Homes; 21 Dec 2026, the
+               gallery replaced the Maker Explorer, which this read before)
 
 The guard refuses when a disclosure is missing, or when any organisation it covers is in
 atlas-tools/commercial-arrangements-register.json (ACTIVE arrangements, opaque keys).
@@ -37,6 +38,14 @@ def flat(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
 
 
+def gallery_makers(litg_html):
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', litg_html, re.S)
+    if not m:
+        return None
+    d = json.loads(m.group(1).replace("<\\/", "</"))
+    return {x["name"] for x in d["makers"]} | {x["name"] for x in d["homes"]["makers"]}
+
+
 def problems(register, extract, prices_html, litg_html):
     out = []
     active = {a["key"] for a in register.get("active", [])}
@@ -50,11 +59,10 @@ def problems(register, extract, prices_html, litg_html):
                    "arrangement (%s), contradicting '%s'" % (len(hit), ", ".join(hit), PRICES_TEXT))
     if LITG_TEXT not in flat(litg_html):
         out.append("Living in the Garden: the maker-independence disclosure is missing")
-    m = re.search(r'id="mx-data">(.*?)</script>', litg_html, re.S)
-    if not m:
-        out.append("Living in the Garden: Maker Explorer config not found")
+    makers = gallery_makers(litg_html)
+    if makers is None:
+        out.append("Living in the Garden: gallery data not found")
     else:
-        makers = {x["m"] for tab in json.loads(m.group(1))["tabs"] for x in tab.get("makers", [])}
         hit = sorted(n for n in makers if key(n) in active)
         if hit:
             out.append("Living in the Garden: listed maker(s) hold an ACTIVE commercial arrangement "
@@ -82,12 +90,13 @@ def check():
 def prove():
     reg, ex, p, l = load()
     assert not problems(reg, ex, p, l), "the committed state must pass first"
-    m = json.loads(re.search(r'id="mx-data">(.*?)</script>', l, re.S).group(1))
-    a_maker = m["tabs"][0]["makers"][0]["m"]
+    a_maker = sorted(gallery_makers(l))[0]
+    a_home_maker = sorted(json.loads(re.search(r'id="dg-data">(.*?)</script>', l, re.S).group(1).replace("<\\/", "</"))["homes"]["makers"], key=lambda x: x["name"])[0]["name"]
     cases = {
         "a price-evidence supplier becomes active": (
             dict(reg, active=reg["active"] + [{"key": ex["rows"][0]["supplierKey"]}]), ex, p, l),
         "a listed maker becomes active": (dict(reg, active=reg["active"] + [{"key": key(a_maker)}]), ex, p, l),
+        "a listed garden-home maker becomes active": (dict(reg, active=reg["active"] + [{"key": key(a_home_maker)}]), ex, p, l),
         "price-guide disclosure removed": (reg, ex, p.replace("no commercial arrangement", "a commercial arrangement"), l),
         "Living in the Garden disclosure removed": (reg, ex, p, l.replace(LITG_TEXT, "arrangement")),
         "malformed register key": (dict(reg, active=[{"key": "TimberIN"}]), ex, p, l),

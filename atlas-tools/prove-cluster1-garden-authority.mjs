@@ -210,8 +210,12 @@ console.log('\nCLUSTER 1 CLAIM GUARDS\n');
    the unified supplier section directly before the explorer and carries the explorer's
    headline figures (proved by build-maker-explorer.py G1 and prove-supplier-gallery.py
    G16), so the price section ends where that gallery region begins. */
+/* 21 Dec 2026 (overhaul, draft): the supplier gallery and explorer moved out of chapter 04 into the on-page gallery at
+   the top of the page (its figures proved by prove-living-gallery-price-parity.mjs and the DISC-008 guard's rule G), so
+   on that page the price section ends where chapter 05 begins. */
 const PRICE_END = src.indexOf('<!-- PN-SUPPLIER-GALLERY v1') > -1 ? '<!-- PN-SUPPLIER-GALLERY v1'
-  : src.indexOf('<!-- 6c · ') > -1 ? '<!-- 6c · ' : '<!-- 7 · THE EVIDENCE LAYER';
+  : src.indexOf('<!-- 6c · ') > -1 ? '<!-- 6c · '
+  : src.indexOf('<!-- LG-CH05 · ') > -1 ? '<!-- LG-CH05 · ' : '<!-- 7 · THE EVIDENCE LAYER';
 const PRICE = slice('P0', 'Garden room prices are hard to compare.', PRICE_END);
 if (PRICE) {
   // Founder correction, 11 October 2026. The superseded heading must not come

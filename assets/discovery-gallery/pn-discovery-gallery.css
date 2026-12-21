@@ -72,7 +72,7 @@
 .pn-dg .dg-dname{ font-family:var(--p4-serif, 'Instrument Serif', Georgia, serif); font-weight:400; color:var(--p4-ivory, #F2EBE0); font-size:clamp(30px, 3.4vw, 44px); line-height:1.05; margin:0 0 16px; }
 .pn-dg .dg-dprice{ font-size:22px; color:var(--p4-ivory, #F2EBE0); margin:0 0 4px; }
 .pn-dg .dg-sec{ border-top:1px solid var(--p4-line, #3A3B3E); padding:14px 0 6px; }
-.pn-dg .dg-sec h2{ font-family:var(--p4-sans, system-ui); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--p4-bronze-text, #B39272); font-weight:500; margin:0 0 8px; }
+.pn-dg .dg-sec :is(h2, h4){ font-family:var(--p4-sans, system-ui); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--p4-bronze-text, #B39272); font-weight:500; margin:0 0 8px; }
 .pn-dg .dg-sec ul{ list-style:none; margin:0; padding:0; }
 .pn-dg .dg-sec li{ font-size:15px; line-height:1.5; padding:3px 0; }
 .pn-dg .dg-sec li span{ display:block; font-size:13px; color:var(--p4-stone, #C2BDB5); }

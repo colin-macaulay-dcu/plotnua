@@ -274,3 +274,111 @@ body.pn-id.pn-pd #wanderlust-gallery .wl-plan-open a{ color:var(--p4-terra-text,
 /* Chapter 06 with one route (21 Dec 2026, founder instruction, draft PR #289: Route B removed). A lone route takes the
    single, centred column the panel already uses below 1024px, instead of half of an empty two-column grid. */
 .lg-routes:has(> .lg-route:only-child){ grid-template-columns:minmax(0,1fr); max-width:640px; margin-left:auto; margin-right:auto; }
+
+/* ===== OVERHAUL (21 Dec 2026, founder instruction, draft): the gallery on the page ===================================
+   One centred content width at normal zoom; a shorter Before/Possible hero so the gallery's two choices and first row of
+   maker tiles sit close to the top; the gallery itself in the visual language of "Explore the makers." (large cards on the
+   garden-field band, serif names, terracotta links). Grid wraps down the page: no carousel, no inner scroll panel. */
+body.pn-id.pn-pd main#pn-main > .article{ max-width:var(--pd-max); margin-left:auto; margin-right:auto; box-sizing:border-box; }
+body.pn-id.pn-pd{ scroll-padding-top:84px; }
+
+/* Hero: shorter on wide screens; a 4:3 stage on phones */
+@media (min-width:1025px), (orientation:landscape) and (min-width:720px){
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare{ height:clamp(440px, 54svh, 600px); min-height:0; }
+}
+/* Phones and portrait tablets: the page title first (the compact title above the image only repeated it, for sight
+   only), then a 4:3 Before/Possible stage with its controls, so the gallery follows within about one screen. */
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px){
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare .pn-hero-compare__mtitle{ display:none; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy{ order:-1; padding:18px 22px 16px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy .eyebrow{ margin-bottom:10px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy h1{ font-size:clamp(38px, 10.5vw, 52px); }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy h1 .d-h1-sub{ margin-top:10px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy .subtitle{ margin-top:12px; font-size:20px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy .intro{ margin-top:6px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare .pn-compare--hero .pn-compare__stage{ aspect-ratio:4/3; }
+}
+
+/* The gallery band */
+body.pn-id.pn-pd .lg-gx{ position:relative; background:var(--lg-field); box-shadow:0 0 0 100vmax var(--lg-field); clip-path:inset(0 -100vmax);
+  max-width:var(--pd-max); margin:0 auto; box-sizing:border-box; padding:clamp(28px,3.4vw,48px) clamp(16px,3vw,40px) clamp(48px,6vw,88px); }
+body.pn-id.pn-pd .lg-gx::after{ content:""; position:absolute; left:0; right:0; bottom:0; border-bottom:1.5px dashed rgba(143,175,138,.55); }
+.lg-gx-anchor{ display:block; position:relative; top:-84px; }
+.lg-gx-top{ display:grid; grid-template-columns:minmax(0,1fr); }
+.lg-gx-head{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; max-width:760px; }
+@media (min-width:1025px){
+  .lg-gx-top{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:clamp(28px,3.4vw,56px); align-items:end; margin-bottom:clamp(18px,2vw,26px); }
+  .lg-gx-top .lg-gx-switch{ margin:0; }
+}
+body.pn-id.pn-pd .lg-gx-h{ margin:0; font-family:var(--p4-serif); font-weight:400; font-size:clamp(36px,4.2vw,60px); line-height:1.02; letter-spacing:-.015em; color:var(--p4-ivory,#F2EBE0); }
+
+/* The two choices: equal weight, side by side; the active one is lit */
+.lg-gx-switch{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.4vw,18px); margin:clamp(20px,2.4vw,30px) 0 clamp(18px,2vw,26px); }
+.lg-gx-opt{ display:grid; gap:4px; padding:clamp(14px,1.6vw,20px) clamp(16px,1.8vw,24px); border:1.5px solid var(--lg-field-line,#33453A); border-radius:18px;
+  background:#26302A; color:var(--p4-lime,#E7DED0); text-decoration:none; transition:border-color .15s, background .15s; }
+.lg-gx-opt:hover{ border-color:var(--p4-stone,#C2BDB5); }
+.lg-gx-opt:focus-visible{ outline:2px solid var(--p4-terra-text,#CF8566); outline-offset:3px; }
+.lg-gx-opt.is-on{ border-color:var(--lg-sage,#8FAF8A); background:#2C3A30; box-shadow:inset 0 0 0 1px var(--lg-sage,#8FAF8A); }
+.lg-gx-t{ font-family:var(--p4-serif); font-size:clamp(26px,2.4vw,34px); line-height:1.05; color:var(--p4-ivory,#F2EBE0); }
+.lg-gx-d{ font-size:15px; line-height:1.45; }
+.lg-gx-n{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); margin-top:2px; }
+
+/* Tiles: one large card per maker, image first, then the maker's name, the building, the price with its scope, View range */
+body.pn-id.pn-pd .lg-gx .pn-dg{ max-width:none; padding:0; }
+.lg-gx .pn-dg .dg-bar{ border-bottom-color:var(--lg-field-line,#33453A); }
+.lg-gx .pn-dg .dg-sel{ background-color:#26302A; border-color:#3E5244; }
+.lg-gx .pn-dg .dg-grid{ gap:clamp(18px,2vw,28px); }
+.lg-gx .pn-dg .dg-tile{ position:relative; height:100%; box-sizing:border-box; background:#26302A; border:1px solid rgba(194,189,181,.06); border-radius:20px; overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.18), 0 26px 50px -32px rgba(0,0,0,.7); transition:transform .3s ease, box-shadow .3s ease; padding:0 clamp(18px,1.8vw,24px) clamp(18px,1.8vw,22px); }
+@media (hover:hover){ .lg-gx .pn-dg .dg-tile:hover{ transform:translateY(-3px); box-shadow:0 1px 2px rgba(0,0,0,.2), 0 34px 60px -32px rgba(0,0,0,.8); } }
+.lg-gx .pn-dg .dg-tile > *{ order:4; }
+.lg-gx .pn-dg .dg-tile > .dg-media{ order:0; margin:0 calc(-1 * clamp(18px,1.8vw,24px)); }
+.lg-gx .pn-dg .dg-tile > .dg-cap{ order:1; }
+.lg-gx .pn-dg .dg-tile > .dg-name{ order:2; margin:16px 0 4px; font-size:clamp(28px,2.4vw,34px); }
+.lg-gx .pn-dg .dg-tile > .dg-row{ order:3; border-bottom:0; padding:4px 0 0; flex-direction:column; align-items:flex-start; gap:6px; }
+.lg-gx .pn-dg .dg-tile .dg-price{ text-align:left; max-width:none; }
+.lg-gx .pn-dg .dg-tile > .dg-link{ order:6; margin-top:auto; padding-top:16px; }
+/* A maker with no approved image: a compact text card (the gallery engine's own text tile), no empty image space; it
+   keeps its own height in a row of photographed makers. */
+.lg-gx .pn-dg .dg-tile.is-text{ height:auto; align-self:start; padding-top:4px; }
+.lg-gx .pn-dg .dg-cap{ font-size:12px; }
+.lg-gx .pn-dg .dg-range .dg-tile > .dg-name{ font-family:var(--p4-sans); font-size:17px; margin:14px 0 0; }
+.lg-gx .pn-dg .dg-crumb{ padding-top:4px; }
+.lg-gx .pn-dg .dg-h1{ font-size:clamp(34px,3.8vw,52px); margin:10px 0 14px; }
+.lg-gx .pn-dg .dg-detail{ background:#26302A; border-radius:20px; padding:clamp(16px,2.4vw,32px); }
+.lg-gx .pn-dg .dg-foot{ max-width:none; }
+
+/* A to Z: every maker, in two columns that wrap; native, collapsed */
+.lg-gx-az{ margin-top:clamp(28px,3vw,40px); border-top:1px solid var(--lg-field-line,#33453A); padding-top:14px; }
+.lg-gx-az > summary{ cursor:pointer; font-size:15px; color:var(--p4-lime,#E7DED0); }
+.lg-gx-az[open] > summary{ margin-bottom:14px; }
+.lg-gx-az .lg-gx-azcol h3{ font:700 12px/1.2 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); margin:14px 0 8px; }
+.lg-gx-az ul{ list-style:none; margin:0; padding:0; columns:3 220px; column-gap:28px; }
+.lg-gx-az li{ break-inside:avoid; font-size:14px; line-height:1.45; padding:3px 0; color:var(--p4-stone,#C2BDB5); }
+.lg-gx-az li a{ color:var(--p4-lime,#E7DED0); }
+.lg-gx-az li span{ font-size:12px; margin-left:4px; }
+.lg-gx-noscript{ color:var(--p4-stone,#C2BDB5); }
+.lg-gx-foot, .lg-gx-show{ font-size:13px; line-height:1.55; color:var(--p4-stone,#C2BDB5); max-width:80ch; margin:clamp(24px,3vw,36px) 0 0; }
+.lg-gx-show{ margin-top:8px; } .lg-gx-show a{ color:var(--p4-lime,#E7DED0); }
+
+@media (max-width:720px){
+  .lg-gx-switch{ gap:8px; margin-top:16px; }
+  .lg-gx-opt{ padding:12px 12px 13px; border-radius:14px; }
+  .lg-gx-t{ font-size:24px; }
+  .lg-gx-d{ font-size:13px; line-height:1.35; }
+  .lg-gx-n{ font-size:10.5px; letter-spacing:.08em; }
+  body.pn-id.pn-pd .lg-gx-h{ font-size:36px; }
+  body.pn-id.pn-pd .lg-gx{ padding-top:22px; }
+}
+
+/* ONE PAIR OF CATEGORY CHOICES PER LAYOUT (21 Dec 2026, founder refinement). Desktop and landscape: in the gallery, beside
+   its "Garden Buildings" heading. Phones and portrait tablets: directly under the page title, above the Before/Possible
+   slider (tapping one switches the collection and goes to its filters and tiles); the gallery then shows its heading only. */
+.lg-gx-switch--m{ display:none; }
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px){
+  .lg-gx-switch--d{ display:none; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m{ display:grid; margin:14px 0 4px; pointer-events:auto; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt{ background:#26302A; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-t{ font-size:24px; }
+  body.pn-id.pn-pd .lg-gx-top{ margin-bottom:14px; }
+}
