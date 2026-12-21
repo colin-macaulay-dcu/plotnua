@@ -67,6 +67,7 @@
     /* The pill's own look, read from the page (so every skin matches), and its height above the foot of the screen. */
     function match() {
       btn.style.removeProperty('bottom');
+      btn.style.removeProperty('right');
       if (!pill) return;
       var p = getComputedStyle(pill);
       if (p.display === 'none' || p.position !== 'fixed') return;
@@ -105,13 +106,13 @@
       return top;
     }
 
-    /* How far the button must rise to clear what is fixed at the foot of the screen; Infinity: it should step aside. */
     /* The button's resting place, from its own fixed offsets (never from its rectangle, which may be mid-animation). */
     function home() {
       var cs = getComputedStyle(btn), w = btn.offsetWidth, h = btn.offsetHeight;
       var bottom = window.innerHeight - (parseFloat(cs.bottom) || 0), right = document.documentElement.clientWidth - (parseFloat(cs.right) || 0);
       return { left: right - w, right: right, top: bottom - h, bottom: bottom, width: w, height: h };
     }
+    /* How far the button must rise to clear what is fixed at the foot of the screen; Infinity: it should step aside. */
     function clearance() {
       var r = home(), t = obstacleTop(r);
       if (t === Infinity) return 0;
