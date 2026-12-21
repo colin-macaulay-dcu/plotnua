@@ -1083,8 +1083,8 @@ html.pa-lb-on{ overflow:hidden; }
 /* ==== pa-standard:begin · PlotArt design standard (founder approval 29 Nov 2026): the header provides navigation, the page
    provides content, the footer provides supporting links. One header (typographic, sticky) and one footer on every page
    (plotart_shell.std_header / std_footer; guard L24). ==== */
-.pa-head--std .pa-wrap{ min-height:88px; padding-top:8px; padding-bottom:8px; gap:clamp(20px, 3vw, 44px); flex-wrap:nowrap; }
-.pa-head--std .pa-logo{ height:70px; }
+.pa-head--std .pa-wrap{ min-height:100px; padding-top:8px; padding-bottom:8px; gap:clamp(20px, 3vw, 44px); flex-wrap:nowrap; }
+.pa-head--std .pa-logo{ height:82px; }
 .pa-nav{ display:flex; align-items:center; gap:clamp(18px, 2.2vw, 34px); flex:1; min-width:0; }
 :where(body.pa) .pa-nav a{ text-decoration:none; white-space:nowrap; padding:8px 0; border-bottom:1px solid transparent; letter-spacing:.005em; }
 :where(body.pa) .pa-nav a.pa-nav-g{ color:var(--ivory); font-size:17px; font-weight:500; }
@@ -1126,7 +1126,7 @@ html.pa-lb-on{ overflow:hidden; }
 @media (max-width:1340px) and (min-width:721px){
   .pa-head--std .pa-wrap{ flex-wrap:wrap; row-gap:0; }
   .pa-head--std .pa-nav{ order:3; flex-basis:100%; flex-wrap:wrap; row-gap:0; border-top:1px solid var(--line); padding:6px 0 4px; margin:0; overflow:visible; }
-  .pa-head--std .pa-logo{ height:60px; }
+  .pa-head--std .pa-logo{ height:70px; }
 }
 @media (max-width:960px) and (min-width:721px){   /* was 800px: from 17 Dec 2026 the second row also carries Art Services */
   .pa-head--std .pa-nav{ gap:14px; }
@@ -1151,9 +1151,9 @@ html.pa-lb-on{ overflow:hidden; }
 }
 @media (max-width:720px){
   .pa-head--std .pa-nav, .pa-head--std .pa-util{ display:none; }
-  .pa-head--std .pa-wrap{ min-height:64px; padding-top:4px; padding-bottom:4px; }
-  .pa-head--std .pa-logo{ height:56px; }
-  .pa-head--std{ --pn-sm-top:72px; }
+  .pa-head--std .pa-wrap{ min-height:74px; padding-top:4px; padding-bottom:4px; }
+  .pa-head--std .pa-logo{ height:66px; }
+  .pa-head--std{ --pn-sm-top:82px; }
   .pa-head--std a.pa-ig{ margin-left:auto; }
   .pa-head--std .pa-ig + .pn-sm{ margin-left:6px; }
 }
