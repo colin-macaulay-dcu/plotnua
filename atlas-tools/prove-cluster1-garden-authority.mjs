@@ -213,10 +213,16 @@ console.log('\nCLUSTER 1 CLAIM GUARDS\n');
 /* 21 Dec 2026 (overhaul, draft): the supplier gallery and explorer moved out of chapter 04 into the on-page gallery at
    the top of the page (its figures proved by prove-living-gallery-price-parity.mjs and the DISC-008 guard's rule G), so
    on that page the price section ends where chapter 05 begins. */
-const PRICE_END = src.indexOf('<!-- PN-SUPPLIER-GALLERY v1') > -1 ? '<!-- PN-SUPPLIER-GALLERY v1'
+/* 21 Dec 2026 (founder instruction, draft follow-up "Before you build"): the price section is the guide's third part,
+   headed "What will it cost?" (same section, same #compare-garden-rooms anchor, same text), and it is the last part
+   of the guide, so on that page it runs from that heading to the end of <main>. P1-P4 apply to it unchanged. */
+const GUIDE = src.indexOf('<!-- PN-LG-GUIDE · HEAD · END -->') > -1;
+const PRICE_START = GUIDE ? 'id="compare-garden-rooms-title">What will it cost?</h2>' : 'Garden room prices are hard to compare.';
+const PRICE_END = GUIDE ? '</main>'
+  : src.indexOf('<!-- PN-SUPPLIER-GALLERY v1') > -1 ? '<!-- PN-SUPPLIER-GALLERY v1'
   : src.indexOf('<!-- 6c · ') > -1 ? '<!-- 6c · '
   : src.indexOf('<!-- LG-CH05 · ') > -1 ? '<!-- LG-CH05 · ' : '<!-- 7 · THE EVIDENCE LAYER';
-const PRICE = slice('P0', 'Garden room prices are hard to compare.', PRICE_END);
+const PRICE = slice('P0', PRICE_START, PRICE_END);
 if (PRICE) {
   // Founder correction, 11 October 2026. The superseded heading must not come
   // back through a hand edit or a regeneration from a stale builder.
