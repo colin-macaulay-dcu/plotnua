@@ -33,6 +33,10 @@ for (const path of ['/discoveries', '/discoveries.html']) {
   const r = await get(`https://plotnua.ie${path}?from=old`);
   ok(r.status === 301 && r.headers.get('location') === 'https://plotnua.ie/?from=old#discover', `retired ${path} -> homepage gallery`);
 }
+for (const path of ['/discoveries', '/discoveries.html']) {
+  const r = await get(`http://127.0.0.1:8799${path}?from=old`);
+  ok(r.status === 301 && r.headers.get('location') === 'http://127.0.0.1:8799/?from=old#discover', `retired ${path} stays on the current origin`);
+}
 ok((await get('https://plotnua.ie/no-such.html')).status === 404, '404');
 // 2. private repository files are not public (they are not in the build at all)
 for (const p of ['_config.yml', 'README.md', 'image-rights-records.json', 'image-rights-manifest.json', 'atlas-tools/plotart_shell.py',
