@@ -218,7 +218,22 @@ def check_gallery(full):
     if not (z < ans < ch1): bad.append("G the gallery must come before the homeowner answer and chapter 01")
     for an in GALLERY_ANCHORS:
         if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
-    sw = re.search(r'<nav class="lg-gx-switch"[^>]*>(.*?)</nav>', g, re.S)
+    sw = re.search(r'<nav class="lg-gx-switch lg-gx-switch--d"[^>]*>(.*?)</nav>', g, re.S)
+    # 21 Dec 2026 (founder refinement): ONE PAIR PER LAYOUT. The same two choices, once in the gallery (desktop) and once
+    # under the page title, above the Before/Possible slider (phones and portrait tablets); nowhere else.
+    if full.count('class="lg-gx-opt') != 4 or full.count('<nav class="lg-gx-switch') != 2:
+        bad.append("G the page must carry exactly two pairs of category choices (one per layout)")
+    hero = full[full.find('id="dHeroCopy"'):full.find('</header>', full.find('id="dHeroCopy"'))] if 'id="dHeroCopy"' in full else ""
+    swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*data-go="gallery"[^>]*>(.*?)</nav>', hero, re.S)
+    if not swm: bad.append("G the phone choices are not in the hero copy")
+    else:
+        i_h1, i_m, i_sub = hero.find("</h1>"), hero.find('<nav class="lg-gx-switch lg-gx-switch--m"'), hero.find('class="subtitle"')
+        if not (0 <= i_h1 < i_m < i_sub): bad.append("G the phone choices must sit directly under the page title")
+        if sw and re.sub(r"\s+", " ", swm.group(1)).strip() != re.sub(r"\s+", " ", sw.group(1)).strip():
+            bad.append("G the phone and desktop choices differ")
+    css = open(GALLERY_CSS[0], encoding="utf-8").read()
+    if ".lg-gx-switch--m{ display:none; }" not in css or ".lg-gx-switch--d{ display:none; }" not in css:
+        bad.append("G the styles do not show exactly one pair per layout")
     opts = re.findall(r'<a class="lg-gx-opt[^"]*" href="([^"]*)" data-k="([^"]*)"[^>]*>(.*?)</a>', sw.group(1), re.S) if sw else []
     if [(h, k) for h, k, _ in opts] != [("#/rooms/", "rooms"), ("#/homes/", "homes")]:
         bad.append("G the switch must be exactly two choices, Garden Rooms (#/rooms/) then Garden Homes (#/homes/)")
@@ -457,11 +472,21 @@ FAULTS = [
     ("a maker dropped from the A-Z index", lambda s: re.sub(r'<li><a href="#/rooms/g/[^"]+">[^<]*</a> <span>[^<]*</span></li>', '', s, count=1), "G"),
     ("the #suppliers anchor removed", lambda s: s.replace('<span class="lg-gx-anchor" id="suppliers"></span>', '', 1), "G"),
     ("a research note in a public name", lambda s: s.replace('"name":"The Scannal"', '"name":"The Scannal (listed under Two Bed)"', 1), "G"),
+    ("a second pair of choices on phones", lambda s: s.replace('<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->', '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END --><nav class="lg-gx-switch"><a class="lg-gx-opt" href="#/rooms/">Rooms</a><a class="lg-gx-opt" href="#/homes/">Homes</a></nav>', 1), "G"),
+    ("the phone choices moved below the slider", lambda s: _move_mobile(s), "G"),
+    ("the phone choices reworded", lambda s: s.replace('For work or leisure: offices', 'For work, leisure or living: offices', 1), "G"),
     ("a form in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<form><input name="eircode"></form><div class="pn-dg lg-dg"', 1), "G"),
 ]
 
 
 from homeowner_answer_declarations import strip_homeowner_answer
+
+
+def _move_mobile(s):
+    a = s.index("<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · BEGIN"); z = s.index("<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->") + 48
+    blk = s[a:z]; s = s[:a] + s[z:]
+    i = s.index('<p class="intro">'); i = s.index("</p>", i) + 4
+    return s[:i] + blk + s[i:]
 
 
 def _move_gallery(s):

@@ -363,11 +363,25 @@ def write_living(data):
     for _, pg in SHOWCASE_LINE:
         assert (ROOT / pg).is_file(), pg
     show = 'Makers with their own PlotNua showcase: ' + ', '.join('<a href="%s">%s</a>' % (pg, html.escape(n)) for n, pg in SHOWCASE_LINE) + '.'
+    choices = ('    <a class="lg-gx-opt is-on" href="#/rooms/" data-k="rooms" aria-current="true"><span class="lg-gx-t">Garden Rooms</span>'
+               '<span class="lg-gx-d">For work or leisure: offices, studios and extra space.</span><span class="lg-gx-n">%ROOMS_N%</span></a>\n'
+               '    <a class="lg-gx-opt" href="#/homes/" data-k="homes"><span class="lg-gx-t">Garden Homes</span>'
+               '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>')
+    sec = sec.replace('%CHOICES%', choices)
+    mob = (pathlib.Path(__file__).parent / 'living-choices-m.html').read_text(encoding='utf-8').replace('%CHOICES%', choices)
+    mob = mob.replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R))).replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
     sec = (sec.replace('%SHOWCASES%', show).replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R)))
               .replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
               .replace('%AZ_SUMMARY%', 'All %d garden room makers and %d garden home makers, A to Z' % (len(R), len(Hm)))
               .replace('%AZ_LISTS%', az('Garden rooms', R, 'rooms', 'building') + az('Garden homes', Hm, 'homes', 'home'))
               .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+    MB, ME = '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · BEGIN', '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->'
+    if MB in src:
+        a, z = src.index(MB), src.index(ME) + len(ME)
+        src = src[:a] + mob + src[z:]
+    else:
+        h = src.index('<div class="d-hero-copy in" id="dHeroCopy">'); e = src.index('</h1>', h) + len('</h1>')
+        src = src[:e] + '\n    ' + mob + src[e:]
     if LG_BEGIN in src:
         a, z = src.index(LG_BEGIN), src.index(LG_END) + len(LG_END)
         src = src[:a] + sec.rstrip('\n') + src[z:]

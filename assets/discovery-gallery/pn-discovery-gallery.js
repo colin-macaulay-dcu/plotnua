@@ -242,13 +242,20 @@
   function mountInline(root, X){
     const ctl = {}, keys = Object.keys(X.collections);
     keys.forEach(k => { ctl[k] = mount(root, X.collections[k], { base: '/' + k, controlled: true, h: X.h, top: X.top, noTitle: true }); });
-    const sw = X.switcher;
-    let was = null, ready = false;
+    /* X.switcher: one or more switches (a page may show a different one per layout, one at a time). A switch marked
+       data-go="gallery" also takes the visitor down to the collection's filters and tiles. */
+    const sws = [].concat(X.switcher || []).filter(Boolean);
+    const shown_ = () => sws.find(e => e.offsetParent !== null) || null;
+    let was = null, ready = false, go = false;
     const routeOf = h => { const m = (h || '').match(/^#\/([a-z0-9-]+)(?=\/|\?|$)/); return m && ctl[m[1]] ? m[1] : null; };
     function mark(k){
-      if (!sw) return;
-      sw.querySelectorAll('[data-k]').forEach(a => { const on = a.dataset.k === k; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      sws.forEach(sw => sw.querySelectorAll('[data-k]').forEach(a => { const on = a.dataset.k === k; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }));
     }
+    sws.forEach(sw => sw.addEventListener('click', e => {
+      const a = e.target.closest('a[data-k]'); if (!a || sw.dataset.go !== 'gallery') return;
+      if (a.dataset.k === (routeOf(location.hash) || was)) { e.preventDefault(); if (!routeOf(location.hash)) { go = true; location.hash = '#/' + a.dataset.k + '/'; } else jump(X.top()); return; }
+      go = true;
+    }));
     function render(){
       const k = routeOf(location.hash);
       if (!k) {
@@ -257,11 +264,12 @@
       }
       if (was && was !== k) ctl[was].leave();
       const switched = ready && was !== k;
-      const swTop = sw ? sw.getBoundingClientRect().top : 0;
+      const sw = shown_(), swTop = sw ? sw.getBoundingClientRect().top : 0;
       const placed = ctl[k].render(false), inRange = /^#\/[a-z0-9-]+\/g\//.test(location.hash);
-      if (!ready && !placed && !inRange) jump(X.top());   /* arriving at a gallery address */
+      if (go && !inRange) jump(X.top());                 /* a switch that takes the visitor to the gallery */
+      else if (!ready && !placed && !inRange) jump(X.top());   /* arriving at a gallery address */
       else if (switched && !placed && sw) jump(window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
-      ready = true; was = k; mark(k);
+      ready = true; was = k; go = false; mark(k);
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     /* The page itself, not only a gallery view: on a Back or Forward return its position is put back. */

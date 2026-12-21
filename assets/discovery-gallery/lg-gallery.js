@@ -169,9 +169,14 @@
     foot: () => 'Garden homes are the buildings Atlas records as self-contained homes, with habitation and delivery to Ireland confirmed. Order is alphabetical unless you sort by price; it is not a ranking. Prices are as each maker publishes them. A figure published without VAT, or without saying, must fit the range even at 23%; homes without a shown euro price appear only when no price range is chosen.',
   };
 
-  const root = document.getElementById('lg-dg'), sw = document.getElementById('lg-gx-switch'), sec = document.getElementById('explore-makers');
+  const root = document.getElementById('lg-dg');
+  const sws = [document.getElementById('lg-gx-switch'), document.getElementById('lg-gx-switch-m')].filter(Boolean);
+  const off = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84;
+  /* A range, a detail or a choice opens at the gallery: at its switch where the switch is in the gallery (desktop),
+     otherwise at the collection's filters (phones, where the choices sit under the page title). */
+  const anchor = () => { const d = document.getElementById('lg-gx-switch'); return d && d.offsetParent !== null ? d : root; };
   PNDiscoveryGallery.mountInline(root, {
-    collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sw, h: { view: 'h3', tile: 'h4' },
-    top: () => sw.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84)
+    collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
+    top: () => anchor().getBoundingClientRect().top + window.scrollY - off()
   });
 })();
