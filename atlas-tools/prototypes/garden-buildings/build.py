@@ -371,7 +371,11 @@ def write_living(data):
     choices = ('    <a class="lg-gx-opt is-on" href="#/rooms/" data-k="rooms" aria-current="true"><span class="lg-gx-t">Garden Rooms</span>'
                '<span class="lg-gx-d">For work or leisure: offices, studios and extra space.</span><span class="lg-gx-n">%ROOMS_N%</span></a>\n'
                '    <a class="lg-gx-opt" href="#/homes/" data-k="homes"><span class="lg-gx-t">Garden Homes</span>'
-               '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>')
+               '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>\n'
+               # 21 Dec 2026 (founder instruction, draft): a third card, the guide. Not a collection: a plain link (no data-k)
+               # to the "Before you build" heading below the Wanderlust feature, so the gallery script leaves it alone.
+               '    <a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build"><span class="lg-gx-t">Before you build</span>'
+               '<span class="lg-gx-d">Planning rules, costs and what to check.</span><span class="lg-gx-n">Read the guide<span aria-hidden="true"> \u2193</span></span></a>')
     sec = sec.replace('%CHOICES%', choices)
     mob = (pathlib.Path(__file__).parent / 'living-choices-m.html').read_text(encoding='utf-8').replace('%CHOICES%', choices)
     mob = mob.replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R))).replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
