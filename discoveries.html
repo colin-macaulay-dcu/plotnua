@@ -46,8 +46,11 @@
      same shared OG image as the Discovery pages — nothing new invented. -->
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://plotnua.ie/#discover">
-<meta http-equiv="refresh" content="0; url=/#discover">
-<script data-cookieconsent="ignore">location.replace('/#discover');</script>
+<!-- RETIRED DISCOVERY LIBRARY REDIRECT · BEGIN -->
+<script data-cookieconsent="ignore">
+if (/\/discoveries(?:\.html)?$/.test(location.pathname)) location.replace('/#discover');
+</script>
+<!-- RETIRED DISCOVERY LIBRARY REDIRECT · END -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlotNua">
 <meta property="og:title" content="Discovery Library | PlotNua">
