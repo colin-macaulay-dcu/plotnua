@@ -28,6 +28,7 @@ Written BEFORE the page was restructured, against a pinned snapshot of the produ
 import html as H, json, os, re, subprocess, sys
 from collections import Counter
 from html.parser import HTMLParser
+from premium_discovery_header_exemption import strip_global_header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-above-and-beyond.html"
@@ -115,7 +116,7 @@ def regions(src):
 
 
 def pre_main(src):
-    return src[src.index("</head>"):src.index(MAIN)]
+    return strip_global_header(src[src.index("</head>"):src.index(MAIN)])
 
 
 def parse(region):

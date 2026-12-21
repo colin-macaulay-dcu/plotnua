@@ -29,6 +29,7 @@ from html.parser import HTMLParser
 import sys as _jc_sys, os as _jc_os
 _jc_sys.path.insert(0, _jc_os.path.dirname(_jc_os.path.abspath(__file__)))
 from journey_cta_exemption import strip_journey_cta  # the one permitted addition (15 Nov 2026)
+from premium_discovery_header_exemption import strip_global_header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-house-as-power-station.html"
@@ -119,7 +120,7 @@ def facts(page):
     s = page.index(MAIN); e = page.index("</main>") + len("</main>")
     head = page[:page.index("</head>")]
     for l in ALLOWED_HEAD: head = head.replace("\n" + l, "")
-    pre = page[page.index("</head>"):s].replace(" pn-hero-onetitle", "")
+    pre = strip_global_header(page[page.index("</head>"):s]).replace(" pn-hero-onetitle", "")
     main = page[s:e]
     r = Read(); r.feed(DG.sub("", main)); r.flush()
     return {"head": h(head), "pre_main": h(pre), "post_main": h(page[e:]),

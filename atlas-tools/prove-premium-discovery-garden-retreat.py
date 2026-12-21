@@ -36,6 +36,7 @@ Written BEFORE the page was restructured, against a pinned snapshot of the produ
 import html as H, json, os, re, subprocess, sys
 from collections import Counter
 from html.parser import HTMLParser
+from premium_discovery_header_exemption import strip_global_header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-garden-retreat.html"
@@ -119,7 +120,7 @@ def regions(src):
     h = src.index("</head>")
     a = src.index(MAIN)
     z = src.index(CLOSE_END)
-    return src[:h], src[h:a], src[a:z], src[z:]
+    return src[:h], strip_global_header(src[h:a]), src[a:z], src[z:]
 
 
 def parse(region):
