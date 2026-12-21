@@ -225,10 +225,13 @@ for (const f of CAROUSEL) {
     && cards[0] === "discovery-living-in-the-garden.html"
     && /Start here &middot; Garden Rooms/.test(sect);
   const noLibraryRoute = !sect.includes('href="discoveries.html"') && !sect.includes("Discovery Library");
+  const noRepeatIntro = !/home-discoveries-(?:head|kicker|title|intro|actions|primary)/.test(sect)
+    && !sect.includes("Start with your garden.")
+    && !sect.includes("Explore Garden Rooms");
   const generated = raw.includes("HOMEPAGE DISCOVERY GALLERY · BEGIN") && raw.includes("HOMEPAGE DISCOVERY GALLERY · END");
-  if (sect && !tabRoles && !ariaSel && complete && priority && noLibraryRoute && generated)
-    ok("L4 " + HOME_PREVIEW + " complete garden-first gallery: all " + libraryCards.length + " governed Discoveries, no separate Library route");
-  else bad("L4 " + HOME_PREVIEW, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} complete=${complete} priority=${priority} noLibraryRoute=${noLibraryRoute} generated=${generated} cards=${cards.length} library=${libraryCards.length}`);
+  if (sect && !tabRoles && !ariaSel && complete && priority && noLibraryRoute && noRepeatIntro && generated)
+    ok("L4 " + HOME_PREVIEW + " complete garden-first gallery: all " + libraryCards.length + " governed Discoveries, no repeated introduction or separate Library route");
+  else bad("L4 " + HOME_PREVIEW, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} complete=${complete} priority=${priority} noLibraryRoute=${noLibraryRoute} noRepeatIntro=${noRepeatIntro} generated=${generated} cards=${cards.length} library=${libraryCards.length}`);
 }
 
 // ---- L5 · footer heading hierarchy ----------------------------------------
