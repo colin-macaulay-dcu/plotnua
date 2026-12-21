@@ -324,7 +324,6 @@ body.pn-id.pn-pd .lg-gx-lede{ margin:4px 0 0; font-size:clamp(16px,1.3vw,18px); 
 .lg-gx-t{ font-family:var(--p4-serif); font-size:clamp(26px,2.4vw,34px); line-height:1.05; color:var(--p4-ivory,#F2EBE0); }
 .lg-gx-d{ font-size:15px; line-height:1.45; }
 .lg-gx-n{ font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); margin-top:2px; }
-.lg-gx-opt.is-on .lg-gx-n::before{ content:"Showing \00B7  "; color:var(--p4-ivory,#F2EBE0); }
 
 /* Tiles: one large card per maker, image first, then the maker's name, the building, the price with its scope, View range */
 body.pn-id.pn-pd .lg-gx .pn-dg{ max-width:none; padding:0; }
@@ -341,8 +340,16 @@ body.pn-id.pn-pd .lg-gx .pn-dg{ max-width:none; padding:0; }
 .lg-gx .pn-dg .dg-tile > .dg-row{ order:3; border-bottom:0; padding:4px 0 0; flex-direction:column; align-items:flex-start; gap:6px; }
 .lg-gx .pn-dg .dg-tile .dg-price{ text-align:left; max-width:none; }
 .lg-gx .pn-dg .dg-tile > .dg-link{ order:6; margin-top:auto; padding-top:16px; }
+/* A maker with no licensed image yet: on phones a compact text card; from 641px a quiet panel the size of an image, so
+   rows stay aligned. It says what is missing and shows nothing in its place. */
 .lg-gx .pn-dg .dg-tile.is-text{ border-top:1px solid rgba(194,189,181,.06); padding-top:6px; }
 .lg-gx .pn-dg .dg-tile.is-text::before{ content:"No licensed image yet"; order:0; display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--p4-stone,#C2BDB5); opacity:.75; padding:14px 0 0; }
+@media (min-width:641px){
+  .lg-gx .pn-dg .dg-grid > li > .dg-tile.is-text{ padding-top:0; }
+  .lg-gx .pn-dg .dg-grid > li > .dg-tile.is-text::before{ display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; padding:0;
+    margin:0 calc(-1 * clamp(18px,1.8vw,24px)); background:#2B362F; border-bottom:1px solid #33453A; opacity:1; color:#8E9A90; }
+  .lg-gx .pn-dg .dg-range .dg-grid > li > .dg-tile.is-text::before{ aspect-ratio:4/3; }
+}
 .lg-gx .pn-dg .dg-cap{ font-size:12px; }
 .lg-gx .pn-dg .dg-range .dg-tile > .dg-name{ font-family:var(--p4-sans); font-size:17px; margin:14px 0 0; }
 .lg-gx .pn-dg .dg-crumb{ padding-top:4px; }
@@ -369,7 +376,6 @@ body.pn-id.pn-pd .lg-gx .pn-dg{ max-width:none; padding:0; }
   .lg-gx-t{ font-size:24px; }
   .lg-gx-d{ font-size:13px; line-height:1.35; }
   .lg-gx-n{ font-size:10.5px; letter-spacing:.08em; }
-  .lg-gx-opt.is-on .lg-gx-n::before{ content:none; }
   body.pn-id.pn-pd .lg-gx-lede{ display:none; }   /* on phones the two choices say it; the switch comes straight after the heading */
   body.pn-id.pn-pd .lg-gx-h{ font-size:36px; }
   body.pn-id.pn-pd .lg-gx{ padding-top:22px; }
