@@ -521,14 +521,70 @@ INTERNATIONAL_WORKS = (
 )
 
 
-def international_collection(path, packages):
-    german = path == SEO.INTERNATIONAL_PATHS[1]
+def international_quote(pkg, work, german):
     quote_label = "Versandkosten anfragen" if german else "Get a delivery quote"
     quote_message = (
         "Bitte teilen Sie mir die Gesamtkosten für den versicherten Versand mit.\nLand: Deutschland\nPostleitzahl: "
         if german else
         "Could you quote the total price with insured delivery?\nCountry: \nZIP or postal code: "
     )
+    enquiry = E(P.enquiry_href(pkg, work) + quote(quote_message))
+    return (f'<a class="pa-international-quote" href="{enquiry}" data-pa-track="international_delivery_quote" '
+            f'aria-label="{E(quote_label + ": " + work["title"])}">{quote_label}</a>')
+
+
+def international_joanne_feature(packages, german):
+    pkg = next((p for p in packages if p["artist"]["display_name"].strip().casefold() == "joanne foley"
+                and p["publication"].get("state") == "approved"), None)
+    if pkg is None:
+        return ""
+    public = P.shown(pkg)
+    ewe = next((w for w in public if w["title"].strip().casefold() == "the ewe"), None)
+    work = ewe or next((w for w in public if w["availability"] == "available"), None)
+    if work is None:
+        return ""
+    image = P.main_image(work)
+    derivative = P.pick(image, 1200)
+    artist_url = E("artists/" + pkg["artist"]["slug"] + "/")
+    prefix = "artists/" + pkg["artist"]["slug"] + "/img/"
+    url = E(work_url(pkg, work))
+    if german:
+        kicker, title = "Im Fokus", "Joanne Foley · Kunst aus Schafwolle"
+        story = ("Für <cite>The Ewe</cite> porträtierte Joanne Foley ein Galway-Schaf mit dessen eigener Wolle, "
+                 "ergänzt durch Merinowolle. Sie formt das Bild durch Nass- und Nadelfilzen.")
+        portfolio, credit_label = "Joanne Foleys Galerie ansehen", "Foto"
+        status = {"sold": "Verkauft", "reserved": "Reserviert", "not_for_sale": "Nicht zum Verkauf"}
+    else:
+        kicker, title = "Featured artist", "Joanne Foley · Art made with sheep’s wool"
+        story = ("In <cite>The Ewe</cite>, Joanne Foley depicts a Galway sheep using fleece from that very sheep, "
+                 "blended with Merino wool. She builds the image through wet and needle felting.")
+        portfolio, credit_label = "Explore Joanne Foley’s gallery", "Photograph"
+        status = P.STATUS
+    available_now = work["availability"] == "available"
+    if available_now:
+        price = P.price_line(work) if not german or priced(work) else "Preis auf Anfrage"
+        action = international_quote(pkg, work, german)
+    else:
+        price, action = status[work["availability"]], ""
+    credit = image.get("photo_credit")
+    credit = f'<p class="pa-guide-note">{credit_label}: {E(credit)}</p>' if credit else ""
+    return (
+        '<article class="pa-international-feature" aria-labelledby="international-feature-heading">'
+        f'<a class="pa-band-art" href="{url}"><img src="{E(prefix + derivative["file"])}" '
+        f'srcset="{E(P.srcset(image, prefix))}" sizes="(max-width:700px) 90vw, 48vw" '
+        f'width="{derivative["pixels"][0]}" height="{derivative["pixels"][1]}" '
+        f'alt="{E(P.display_alt(pkg, work, image))}" decoding="async"></a>'
+        f'<div><p class="pa-eyebrow">{kicker}</p><h3 id="international-feature-heading">{title}</h3><p>{story}</p>'
+        f'<p class="pa-band-t"><a href="{url}">{E(work["title"])}</a></p>'
+        f'<p class="pa-band-m">{E(price)}</p>{credit}{action}'
+        f'<p class="pa-international-portfolio"><a href="{artist_url}">{portfolio} →</a></p>'
+        '</div></article>'
+    )
+
+
+def international_collection(path, packages):
+    german = path == SEO.INTERNATIONAL_PATHS[1]
+    feature = international_joanne_feature(packages, german)
     works = {w["id"]: (pkg, w) for pkg, w in available(packages) if priced(w)}
     cards = []
     for work_id, english_caption, german_caption in INTERNATIONAL_WORKS:
@@ -539,7 +595,6 @@ def international_collection(path, packages):
         derivative = P.pick(image, 600)
         prefix = "artists/%s/img/" % pkg["artist"]["slug"]
         url = E(work_url(pkg, work))
-        enquiry = E(P.enquiry_href(pkg, work) + quote(quote_message))
         cm, inches = P.size_line(work)
         size = cm if german else f"{cm} ({inches})"
         caption = german_caption if german else english_caption
@@ -553,13 +608,12 @@ def international_collection(path, packages):
             f'alt="{E(caption if german else P.display_alt(pkg, work, image))}" loading="lazy" decoding="async"></a>'
             f'<p class="pa-band-label">{E(caption)}</p><p class="pa-band-t"><a href="{url}">{E(work["title"])}</a></p>'
             f'<p class="pa-band-m">{E(pkg["artist"]["display_name"])} · {E(details)}</p>{credit}'
-            f'<a class="pa-international-quote" href="{enquiry}" data-pa-track="international_delivery_quote" '
-            f'aria-label="{E(quote_label + ": " + work["title"])}">{quote_label}</a></li>'
+            f'{international_quote(pkg, work, german)}</li>'
         )
     if not cards:
         label = "Weitere verfügbare Werke ansehen" if german else "Browse available artworks"
-        return f'<p><a href="artworks/">{label}</a></p>'
-    return '<ul class="pa-band-list">' + "".join(cards) + '</ul>'
+        return feature + f'<p><a href="artworks/">{label}</a></p>'
+    return feature + '<ul class="pa-band-list">' + "".join(cards) + '</ul>'
 
 
 def content(path, packages):
