@@ -66,6 +66,18 @@ DISCOVERIES = {
         "tabs": {"saunas": ("sauna", "saunas"), "hotTubs": ("hot tub", "hot tubs"), "coldPlunges": ("cold plunge", "cold plunges")},
         "nouns": {"saunas": "outdoor saunas", "hotTubs": "hot tubs", "coldPlunges": "cold plunges"},
     },
+}
+
+H_START, H_END = "<!-- PN-SUPPLIER-GALLERY:HEAD v1 · atlas-tools/build-supplier-gallery.py · do not hand-edit -->", "<!-- /PN-SUPPLIER-GALLERY:HEAD -->"
+B_START, B_END = "<!-- PN-SUPPLIER-GALLERY v1 · Premium Supplier Gallery (founder design approval 30 Oct 2026) · built by atlas-tools/build-supplier-gallery.py from the Maker Explorer config below and image-rights-records.json · do not hand-edit -->", "<!-- /PN-SUPPLIER-GALLERY -->"
+ANCHOR = "  <!-- 6c · PLOTNUA-MAKER-EXPLORER-V1"
+HEAD_ANCHOR = '<link rel="stylesheet" href="maker-explorer.css">'
+EXPLORER_ID = "explore-makers"
+
+# RETIRED (21 Dec 2026, founder instruction, overhaul in draft): Living in the Garden's supplier gallery is replaced by
+# the on-page gallery (one large tile per maker, a range per maker; showcase pages linked under it). Its configuration is
+# kept, unused, for the record; --check refuses if a supplier gallery comes back on the page unconfigured.
+RETIRED = {
     "discovery-living-in-the-garden.html": {
         "editorial": "living-in-the-garden.editorial.json",
         "authority": "universe",
@@ -83,11 +95,6 @@ DISCOVERIES = {
     },
 }
 
-H_START, H_END = "<!-- PN-SUPPLIER-GALLERY:HEAD v1 · atlas-tools/build-supplier-gallery.py · do not hand-edit -->", "<!-- /PN-SUPPLIER-GALLERY:HEAD -->"
-B_START, B_END = "<!-- PN-SUPPLIER-GALLERY v1 · Premium Supplier Gallery (founder design approval 30 Oct 2026) · built by atlas-tools/build-supplier-gallery.py from the Maker Explorer config below and image-rights-records.json · do not hand-edit -->", "<!-- /PN-SUPPLIER-GALLERY -->"
-ANCHOR = "  <!-- 6c · PLOTNUA-MAKER-EXPLORER-V1"
-HEAD_ANCHOR = '<link rel="stylesheet" href="maker-explorer.css">'
-EXPLORER_ID = "explore-makers"
 LIVE_GRANTS = {"Granted — Founder Confirmed", "Granted with Conditions — Founder Confirmed",
                "Granted — Supplier Confirmed (one-click)"}
 
@@ -587,6 +594,9 @@ def main():
         print("removed" if out != page else "nothing to remove")
         return
     check = "--check" in sys.argv
+    for name in RETIRED:
+        if "data-pn-supplier-gallery" in (ROOT / name).read_text(encoding="utf-8"):
+            print(f"FAIL: {name} is retired from the supplier gallery but carries one"); sys.exit(1)
     ok = all([build(name, check) for name in DISCOVERIES])
     sys.exit(0 if ok else 1)
 

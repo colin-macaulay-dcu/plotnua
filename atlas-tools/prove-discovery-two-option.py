@@ -71,26 +71,34 @@ def self_test():
         # DISC-008 Phase 2 (3 Nov 2026) retired the card on its pilot page (consolidated into the page's closing
         # decision). The mutations still run, on a fixture: the retired configuration rendered by the builder's
         # own function and placed where the builder places it, so the guard keeps its proven reach.
+        # 21 Dec 2026 (overhaul, draft): Living in the Garden no longer has a supplier gallery or Maker Explorer to
+        # place it in, so the fixture is built on the other supplier-gallery page, Garden Retreat, in the same way.
         import importlib.util, tempfile
-        retired = cfg.get("_retired", {}).get(L, {}).get("config")
+        retired = cfg.get("_retired", {}).get(L, {}).get("config") or next(
+            (v.get("config") for k, v in cfg.get("_retired", {}).items() if k.startswith(L)), None)
         if not retired:
             print("SELF-TEST · no listed Discovery and no retired configuration to build a fixture from"); return 1
-        cfg = json.loads(json.dumps(cfg)); cfg["discoveries"][L] = retired
+        host = L if "data-pn-supplier-gallery" in pages[L] else "discovery-garden-retreat.html"
+        cfg = json.loads(json.dumps(cfg)); cfg["discoveries"][host] = retired
         spec = importlib.util.spec_from_file_location("sg", ROOT / "atlas-tools" / "build-supplier-gallery.py")
         sg = importlib.util.module_from_spec(spec); spec.loader.exec_module(sg)
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as t:
             json.dump(cfg, t, ensure_ascii=False)
         sg.TWO_OPTION = Path(t.name)
-        rendered = sg.two_option_html(L)
+        rendered = sg.two_option_html(host)
         pages = dict(pages)
-        pages[L] = pages[L].replace('<ul class="pn-sg-track"', rendered.strip() + '<ul class="pn-sg-track"', 1)
+        pages[host] = pages[host].replace('<ul class="pn-sg-track"', rendered.strip() + '<ul class="pn-sg-track"', 1)
         if check(pages, cfg, yp):
             print("SELF-TEST · the fixture must pass first: " + "; ".join(check(pages, cfg, yp))); return 1
+        other = L if host != L else "discovery-garden-retreat.html"
+        L = host
+    else:
+        other = "discovery-garden-retreat.html"
     comp = COMP.findall(pages[L])[0]
     def mut(fn):
         p = dict(pages); c = json.loads(json.dumps(cfg)); y = yp; return fn(p, c, y) or (p, c, y)
     cases = [
-        ("D1", lambda p, c, y: p.__setitem__("discovery-garden-retreat.html", p["discovery-garden-retreat.html"] + comp)),
+        ("D1", lambda p, c, y: p.__setitem__(other, p[other] + comp)),
         ("D1", lambda p, c, y: p.__setitem__("index.html", p["index.html"] + comp)),
         ("D1", lambda p, c, y: p.__setitem__(L, p[L].replace(comp, ""))),
         ("D2", lambda p, c, y: c["discoveries"][L]["homework"]["journeys"].append({"label": "x", "href": "your-plot.html?discovery=sauna"})),

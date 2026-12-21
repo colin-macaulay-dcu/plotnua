@@ -623,7 +623,7 @@ def time_limited_notes():
 # EXACTLY the interpretation PlotNua's product page applies (your-plot.html pnPriceView:
 # ambiguous first, then quote-only, then a usable figure as range / from / estimated /
 # quoted / exact, in the record's own currency, never converted). Only the wording around
-# the figure is the explorer's. atlas-tools/prove-explorer-price-parity.mjs runs the page's
+# the figure is the explorer's. atlas-tools/prove-explorer-price-parity.mjs (retired 21 Dec 2026 with Living in the Garden's explorer; its successor is prove-living-gallery-price-parity.mjs) ran the page's
 # own pnPriceView on every product and proves the two agree.
 #   Verified, EUR        "€X" / "From €X" + the recorded VAT position
 #   Verified, GBP        "£X · UK price"
@@ -805,16 +805,11 @@ SOURCES = {
         "noJourneyYet": True,
     },
 }
-# Journeys a tab may route to when its products have no product page.
-# 21 Dec 2026 (founder instruction, draft PR #289): Living in the Garden carries no Eircode entry point; its garden
-# homes tab routes to the Garden Homes gallery, which lists the same governed set (Additional Home, ELIGIBLE).
-ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room",
-                  "garden-buildings.html#/homes/"}
-
-# ── per-Discovery configuration ──────────────────────────────────────────────
-AVAIL_NOTE = ("Prices are as each maker publishes them. Confirm delivery and "
-              "installation details directly with the supplier.")
-PAGES = {
+# RETIRED (21 Dec 2026, founder instruction, overhaul in draft): Living in the Garden's explorer is replaced by the
+# on-page gallery (atlas-tools/prototypes/garden-buildings/build.py), which lists the same governed universes with a
+# tile per maker, a range per maker and a detail per building. Its configuration is kept below, unused, for the
+# record; --check refuses if an explorer comes back on the page without being configured here again.
+RETIRED_PAGES = {
     "discovery-living-in-the-garden.html": {
         "kicker": "Makers and Products",
         "heading": "Explore makers and products",
@@ -864,6 +859,15 @@ PAGES = {
     # integration — PROCEED". One tab over the wellness universe; products are
     # listed as text (see SOURCES: noJourneyYet). Inserted after "Where this is
     # sold in Ireland" and before the evidence section, on first build.
+}
+
+# Journeys a tab may route to when its products have no product page.
+ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room"}
+
+# ── per-Discovery configuration ──────────────────────────────────────────────
+AVAIL_NOTE = ("Prices are as each maker publishes them. Confirm delivery and "
+              "installation details directly with the supplier.")
+PAGES = {
     "discovery-garden-retreat.html": {
         "kicker": "Makers and Products",
         "heading": "Explore makers and products",
@@ -1628,11 +1632,24 @@ def page_text(fname):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "--check"
+    for fname in RETIRED_PAGES:
+        t = (ROOT / fname).read_text(encoding="utf-8")
+        if "data-pn-maker-explorer" in t or 'id="mx-data"' in t or "maker-explorer.js" in t:
+            die("%s is retired from the Maker Explorer but carries one" % fname)
     for fname, P in PAGES.items():
         page = ROOT / fname
         out = build(fname, P, page.read_text(encoding="utf-8"))
         if mode == "--apply":
             page.write_text(out, encoding="utf-8")
+    # 21 Dec 2026: Living in the Garden's on-page gallery shows the same governed display names (its builder reads them
+    # from here), so an override is in use while either lists its product.
+    _lg = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', (ROOT / "discovery-living-in-the-garden.html").read_text(encoding="utf-8"), re.S)
+    if _lg:
+        _d = json.loads(_lg.group(1).replace("<\\/", "</"))
+        for _p in _d["products"] + _d["homes"]["products"]:
+            if _p["id"] in DISPLAY_NAME_BY_ID:
+                if _p["name"] != DISPLAY_NAME_BY_ID[_p["id"]]["display"]: die("Living in the Garden gallery: %s is not shown by its governed display name" % _p["id"])
+                SEEN_OVERRIDES.add(_p["id"])
     if not set(DISPLAY_NAME_BY_ID) <= SEEN_OVERRIDES:
         die("display-name override for a product that is not publicly listed: %s"
             % sorted(set(DISPLAY_NAME_BY_ID) - SEEN_OVERRIDES))

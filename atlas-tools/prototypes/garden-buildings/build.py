@@ -312,12 +312,83 @@ def homes_data(path, orgs_by_name, supplied=None):
             'counts': {'category': u.get('sourceCategoryCount'), 'eligible': len(E), 'held': u.get('heldCount')}}
 
 
+LIVING = ROOT / 'discovery-living-in-the-garden.html'
+LG_BEGIN, LG_END = '<!-- PN-LG-GALLERY v1 · BEGIN', '<!-- PN-LG-GALLERY v1 · END -->'
+# The makers with their own PlotNua showcase page (the showcases the supplier gallery linked to), by gallery key.
+SHOWCASES = {'don-modular-homes': 'suppliers/don-modular-homes.html', 'elm-landscaping-garden-rooms': 'suppliers/elm-landscaping.html',
+             'garden-room-ireland': 'suppliers/garden-room-ireland.html', 'gardenhouse24-ireland': 'suppliers/gardenhouse24.html',
+             'the-pod-factory': 'suppliers/the-pod-factory.html', 'the-mobile-pods': 'suppliers/the-mobile-pods.html'}
+# Every maker with a PlotNua showcase page that this page linked to (the supplier gallery's showcase cards), named in a
+# plain line under the gallery: The Mobile Pods has no listed product but keeps its link from this page (founder
+# publication decision, 3 Nov 2026).
+SHOWCASE_LINE = [('Don Modular Homes', 'suppliers/don-modular-homes.html'), ('Elm Landscaping', 'suppliers/elm-landscaping.html'),
+                 ('Garden Room Ireland', 'suppliers/garden-room-ireland.html'), ('Gardenhouse24', 'suppliers/gardenhouse24.html'),
+                 ('The Mobile Pods', 'suppliers/the-mobile-pods.html'), ('The Pod Factory', 'suppliers/the-pod-factory.html')]
+# A home whose full photograph set and plan are on this page (the BIOBUILDS Wanderlust feature).
+HOMES_FEATURE = {'recIBexeX8au55mVn': {'href': '#wanderlust-gallery', 'text': 'All BIOBUILDS Wanderlust photographs and the one-bedroom plan'}}
+
+
+def display_names():
+    """The Maker Explorer's governed display names (build-maker-explorer.py DISPLAY_NAME_BY_ID): a product whose Atlas
+    name carries a PlotNua research note is shown by the maker's own heading. One list, read from there."""
+    import importlib.util, sys as _sys
+    argv = _sys.argv; _sys.argv = [argv[0]]
+    try:
+        spec = importlib.util.spec_from_file_location('mx', ROOT / 'atlas-tools' / 'build-maker-explorer.py')
+        mx = importlib.util.module_from_spec(spec); spec.loader.exec_module(mx)
+    finally:
+        _sys.argv = argv
+    return {k: v['display'] for k, v in mx.DISPLAY_NAME_BY_ID.items()}
+
+
+def write_living(data):
+    """Write the on-page gallery into Living in the Garden, directly after <main>, replacing the previous build."""
+    data = {k: v for k, v in data.items() if k != 'choices'}
+    names = display_names()
+    for p in data['products'] + data['homes']['products']:
+        if p['id'] in names:
+            p['name'] = names[p['id']]
+    keys = {m['key'] for m in data['makers']} | {m['key'] for m in data['homes']['makers']}
+    data['showcases'] = {k: v for k, v in SHOWCASES.items() if k in keys}
+    data['homesFeature'] = HOMES_FEATURE
+    src = LIVING.read_text(encoding='utf-8')
+    sec = (pathlib.Path(__file__).parent / 'living-section.html').read_text(encoding='utf-8')
+    R, Hm = data['makers'], data['homes']['makers']
+    nR, nH = len(data['products']), len(data['homes']['products'])
+    def az(title, makers, base, word):
+        return ('<div class="lg-gx-azcol"><h3>%s</h3><ul>' % html.escape(title)) + ''.join(
+            '<li><a href="#/%s/g/%s">%s</a> <span>%d %s</span></li>' % (base, html.escape(m['key']), html.escape(m['name']), len(m['products']),
+                                                                         word if len(m['products']) == 1 else word + 's')
+            for m in sorted(makers, key=lambda m: m['name'].lower())) + '</ul></div>'
+    for _, pg in SHOWCASE_LINE:
+        assert (ROOT / pg).is_file(), pg
+    show = 'Makers with their own PlotNua showcase: ' + ', '.join('<a href="%s">%s</a>' % (pg, html.escape(n)) for n, pg in SHOWCASE_LINE) + '.'
+    sec = (sec.replace('%SHOWCASES%', show).replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R)))
+              .replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
+              .replace('%AZ_SUMMARY%', 'All %d garden room makers and %d garden home makers, A to Z' % (len(R), len(Hm)))
+              .replace('%AZ_LISTS%', az('Garden rooms', R, 'rooms', 'building') + az('Garden homes', Hm, 'homes', 'home'))
+              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+    if LG_BEGIN in src:
+        a, z = src.index(LG_BEGIN), src.index(LG_END) + len(LG_END)
+        src = src[:a] + sec.rstrip('\n') + src[z:]
+    else:
+        m = '<main id="pn-main">\n'
+        assert src.count(m) == 1
+        src = src.replace(m, m + sec, 1)
+    LIVING.write_text(src, encoding='utf-8')
+    print('wrote the Living in the Garden gallery: %d makers, %d buildings; homes %d makers, %d homes; %d bytes of data'
+          % (len(R), nR, len(Hm), nH, len(json.dumps(data, ensure_ascii=False, separators=(',', ':')))))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cards', required=True)
     ap.add_argument('--snapshot', required=True)
     ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
     ap.add_argument('--homes', default=str(ROOT / 'additional-home-universe-v1.json'))
+    # 21 Dec 2026 (founder instruction): the gallery is part of Living in the Garden. 'living' writes it into that page;
+    # 'page' rebuilds the held standalone garden-buildings.html of draft PR #289.
+    ap.add_argument('--target', choices=['living', 'page'], default='living')
     a = ap.parse_args()
     cards = json.load(open(a.cards, encoding='utf-8'))
     uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
@@ -357,8 +428,22 @@ def main():
         if hold.get('region') == 'Dublin and Wicklow' and hold.get('vatBasis') == 'included' and pe.get('status') == 'Verified' \
                 and pe.get('evidenceScope') == 'Product-Specific' and (hold.get('freshUntil') or '') >= '2026-12-20' and pe.get('base'):
             reg = {'amt': pe['base'], 'cov': ['Dublin', 'Wicklow'], 'tag': c['scope']['tag'] or 'Installed price'}
+        if reg:
+            reg['fu'] = hold.get('freshUntil')
+        # LAST DAY A FIGURE MAY BE SHOWN (21 Dec 2026): an R-MATCH price until its priceFreshUntil; Your Plot's supply-only
+        # figure (pnSlSupplyOnlyFigure) until 180 days after its last price check. The page drops a figure after that day
+        # (lg-gallery.js) and the daily price-expiry job rewrites it (atlas-tools/lg_gallery_expiry.py).
+        fu = None
+        if (c['price'] or {}).get('known') or (c['price'] or {}).get('sup'):
+            if (c['price'] or {}).get('sup'):
+                chk = (u.get('priceEvidenceRef') or {}).get('lastPriceCheck')
+                if isinstance(chk, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', chk):
+                    import datetime as _dt
+                    fu = (_dt.date.fromisoformat(chk) + _dt.timedelta(days=180)).isoformat()
+            elif u.get('priceState') == 'eligible' and u.get('priceFreshUntil'):
+                fu = u['priceFreshUntil']
         cst = costs(c, u, excl)
-        prod = {'id': c['id'], 'reg': reg, 'cost': cst, 'scope': c['scope'], 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
+        prod = {'id': c['id'], 'fu': fu, 'reg': reg, 'cost': cst, 'scope': c['scope'], 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
                 'url': c['url'], 'st': c['st'], 'lo': lo, 'hi': hi, 'vat': vat, 'img': c['image'], 'lines': lines,
                 'excl': excl, 'cov': 'all' if cov == ROI else cov,
                 'ev': {k: v for k, v in {k: ev_read(v) for k, v in {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
@@ -397,6 +482,8 @@ def main():
     ]
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
             'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
+    if a.target == 'living':
+        return write_living(data)
     tpl = (pathlib.Path(__file__).parent / 'template.html').read_text(encoding='utf-8')
     import sys
     sys.path.insert(0, str(ROOT / 'atlas-tools'))
