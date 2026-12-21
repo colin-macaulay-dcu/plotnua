@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""PLOTNUA · Garden Buildings gallery: release candidate (20 Dec 2026; draft PR #289, not yet released).
+
+Builds garden-buildings.html, the first page on the reusable Discovery Gallery pattern
+(assets/discovery-gallery/): one tile per maker, a range page per maker, and a details view per building,
+modelled on PlotArt's Contemporary gallery and artist pages.
+
+Read-only inputs, no Atlas writes:
+  --cards     the card output of Your Plot's own functions for every eligible building (extract_cards.py:
+              pnSlCard, pnPriceView, pnSlScope, pnSlSupplyOnlyFigure, pnSlExteriorStyle, the governed
+              image choice), so price scope, exclusions, delivery lines and image labels are the live
+              shortlist's wording, not re-derived here
+  --universe  garden-room-recommendation-universe-v1.json (the published universe)
+  --snapshot  a read-only Atlas read (Organisations: Website, Headquarters; Product Pricing: Known Exclusions)
+
+Delivery-county coverage has no structured Atlas field. It is read from each maker's recorded Irish
+availability evidence: confirmed Irish delivery counts as nationwide unless the evidence names a region
+(REGIONAL below, each quoted from the evidence). Unconfirmed delivery never matches a county.
+
+  python3 atlas-tools/prototypes/garden-buildings/build.py --cards CARDS.json --snapshot SNAP.json
+"""
+import argparse, html, json, re, unicodedata, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+OUT = ROOT / 'garden-buildings.html'   # the production page (founder decision, 20 Dec 2026)
+
+ROI = ['Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny', 'Laois',
+       'Leitrim', 'Limerick', 'Longford', 'Louth', 'Mayo', 'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo',
+       'Tipperary', 'Waterford', 'Westmeath', 'Wexford', 'Wicklow']
+NI = ['Antrim', 'Armagh', 'Down', 'Fermanagh', 'Derry', 'Londonderry', 'Tyrone']
+LEINSTER = ['Carlow', 'Dublin', 'Kildare', 'Kilkenny', 'Laois', 'Longford', 'Louth', 'Meath', 'Offaly', 'Westmeath',
+            'Wexford', 'Wicklow']
+# Regional coverage, each quoted from the maker's Atlas Irish-availability evidence (universe, 20 Dec 2026).
+REGIONAL = {
+    'East Coast Carpentry': (['Dublin', 'Wicklow'], 'Dublin and Wicklow only (published price page).'),
+    'My Garden Room (Barna Buildings)': (['Dublin', 'Wicklow', 'Kildare', 'Wexford'],
+                                         'Dublin, Wicklow, Kildare and Wexford only (published coverage).'),
+    'Modern Garden Rooms': (LEINSTER, 'Dublin and the wider Leinster region (named: Dublin, Wicklow, Kildare, Meath, Louth); '
+                                      'confirm coverage elsewhere in Leinster.'),
+}
+NATIONAL_NOTES = {
+    'Loghouse': 'Delivery is free in Leinster; elsewhere the maker charges €1.70 per km from Rathcoole.',
+    'MyModular': 'Delivery and installation +€1,500 in Leinster, +€1,750 elsewhere.',
+    'Elm Landscaping (Garden Rooms)': 'Local service in Clare, Limerick, Galway and parts of Tipperary; larger projects nationwide.',
+}
+KEEP_LINES = ('is-price', 'is-check', 'is-install', 'is-local', 'is-form', 'is-yes', 'is-open', 'pn-sl-excludes', 'is-why')
+BANDS = [('u10', 'Under €10,000', 0, 10000), ('10-20', '€10,000–€20,000', 10000, 20000),
+         ('20-30', '€20,000–€30,000', 20000, 30000), ('30p', '€30,000+', 30000, None)]
+
+
+def slug(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def link_id(v):
+    return v['id'] if isinstance(v, dict) else v
+
+
+def location(hq):
+    """(group, county, short, full) from the Atlas Headquarters text. Only the HEADQUARTERS entry and the COUNTY field
+    are read: the rest of the record mentions other places (warehouses, delivery areas) that are not where the maker is."""
+    t = (hq or '').strip()
+    first = re.sub(r'^HEADQUARTERS:\s*', '', t.split('|')[0]).strip().rstrip('.')
+    full = first or 'Not published'
+    if not first or re.match(r'^Not (published|stated)', first, re.I):
+        return 'unknown', None, 'Not published', full
+    if re.search(r'manufacturing location not established', first, re.I):
+        return 'unknown', None, 'Not established', full
+    m = re.search(r'COUNTY:\s*([A-Za-z ]+?)\s*(\||$)', t)
+    field = m.group(1).strip() if m else None
+    if re.search(r'Northern Ireland', first) or field in NI:
+        return 'ni', None, 'Northern Ireland', full
+    for country in ('Estonia', 'Netherlands', 'Belgium', 'Lithuania', 'Spain', 'Germany', 'Poland', 'Latvia', 'Finland'):
+        if country in first:
+            return 'eu', None, country, full
+    if re.search(r'England|Scotland|Wales|United Kingdom', first):
+        return 'gb', None, 'Great Britain', full
+    if re.search(r'United States|USA|Canada', first):
+        return 'other', None, 'United States' if 'United States' in first else 'Outside Europe', full
+    m2 = re.search(r'Co\.\s*([A-Z][a-z]+)', first)
+    county = field if field in ROI else (m2.group(1) if m2 and m2.group(1) in ROI else ('Dublin' if re.search(r'\bDublin\b', first) else None))
+    if county:
+        return 'roi', county, 'Dublin' if county == 'Dublin' else 'Co. ' + county, full
+    if re.search(r'\bIreland\b', first):
+        return 'unknown', None, 'Ireland, address not published', full
+    return 'unknown', None, 'Not published', full
+
+
+def use_of(p):
+    t = (p['name'] + ' ' + (p['type'] or '')).lower()
+    return 'office' if 'office' in t else 'room'
+
+
+def price_number(p):
+    """The euro figure the card shows, or None. Only a figure the live card displays is used for budget and sort."""
+    pr = p['price']
+    if pr.get('sup'):
+        return pr['sup'], pr['sup'], pr.get('vat')
+    if pr.get('known') and pr.get('currency') == 'EUR' and pr.get('amount'):
+        hi = pr.get('ceiling') or pr['amount']
+        return pr['amount'], hi, pr.get('vat')
+    return None, None, pr.get('vat')
+
+
+INCLUDED_INSTALL = ('TURNKEY INSTALLATION INCLUDED', 'INSTALLED / ASSEMBLED INCLUDED', 'INSTALLATION INCLUDED', 'SUPPLY AND FIT',
+                    'INSTALLED BY THE MAKER', 'LISTED AS DELIVERED & ASSEMBLED')
+EXTRA_INSTALL = ('DIY KIT ONLY', 'SUPPLY ONLY', 'INSTALLATION AVAILABLE')
+
+
+# READING ATLAS'S OWN WORDS — a faithful port of Your Plot's atlasFeatureRead / pnEvSegment / pnEvTrim
+# (your-plot.html, "ISSUE 005 PIECE C"). Only Atlas's opening finding, its HOMEOWNER IMPLICATION and its
+# LIMITATION (or NOT ESTABLISHED) are shown, each a verbatim slice trimmed at a whole word. Internal notes
+# (research commentary, tiers, catalogue notes, comparisons with other makers) are withheld, as on Your Plot.
+PN_EV_LABELS = ['HOMEOWNER IMPLICATION', 'LIMITATION', 'NOT ESTABLISHED', 'RECORD NOTE', 'INTEGRITY', 'TECHNICAL DEBT',
+                'CATALOGUE ISSUE', 'VOCABULARY LIMITATION', 'SUPPLIER COMPLETION', 'EVIDENCE TIER', 'PLANNING',
+                'DO NOT RANK', 'NOT FOR', 'RANGE NOTE']
+
+
+def ev_segment(text, label):
+    i = text.find(label + ':')
+    if i < 0:
+        return None
+    cut = len(text)
+    for lab in PN_EV_LABELS:
+        j = text.find(lab, i + len(label) + 1)
+        if j > -1 and j < cut:
+            cut = j
+    seg = text[i + len(label) + 1:cut].strip()
+    return seg or None
+
+
+def ev_trim(s, mx):
+    if not s:
+        return None
+    clean = re.sub(r'\s+', ' ', str(s)).strip()
+    if len(clean) <= mx:
+        return clean
+    cut = clean[:mx]
+    sp = cut.rfind(' ')
+    return re.sub(r'[,;:\-—]$', '', cut[:sp] if sp > mx * 0.6 else cut) + '…'
+
+
+def ev_read(text):
+    text = (text or '').strip()
+    if not text:
+        return None
+    finding = None
+    m = re.match(r"^([A-Z][A-Z0-9 ,'’\-—/&\.\(\)%]{8,160}?)\.\s", text)
+    if m and len(re.findall(r'[A-Z]', m.group(1))) >= 8:
+        finding = m.group(1).strip()
+    if not finding:
+        m = re.match(r'^(.{10,150}?)\.\s', text, re.S)
+        if m:
+            finding = m.group(1).strip()
+    if not finding and len(text) <= 150:
+        finding = re.sub(r'\.$', '', text)
+    if finding and any(lab in finding for lab in PN_EV_LABELS):
+        finding = None
+    meaning = ev_trim(ev_segment(text, 'HOMEOWNER IMPLICATION'), 260)
+    limitation = ev_trim(ev_segment(text, 'LIMITATION') or ev_segment(text, 'NOT ESTABLISHED'), 200)
+    if not finding and not meaning and not limitation:
+        return None
+    return {k: v for k, v in {'f': ev_trim(finding, 150), 'm': meaning, 'l': limitation}.items() if v}
+
+
+def costs(c, u, excl):
+    """What the shown price includes, what costs extra, and what the evidence does not state. Every line comes from
+    a recorded value for THIS product: the card's VAT position and scope, the Atlas Installation Model, Delivery Basis
+    and Foundation / Base Requirement, the price record's Known Exclusions, and the card's own exclusion lines.
+    Nothing is inferred from silence. A base is 'required' only where the product's own record says one is needed and
+    not included; 'excluded' where the price leaves it out but the maker has not said whether one is needed."""
+    f = u.get('features') or {}
+    ft = lambda k: (((f.get(k) or {}).get('text')) or '').strip() if isinstance(f.get(k), dict) else ''
+    inst, deliv, base, irl = ft('installationModel'), ft('deliveryBasis'), ft('foundationBaseRequirement'), ft('irishAvailability')
+    iu, du, bu, X = inst.upper(), deliv.upper(), base.upper(), (excl or '').upper()
+    tag = ''.join(l['parts'][1] for l in c['lines'] if 'is-price' in l['cls'] and len(l['parts']) > 1)
+    card_notes = [(l['parts'][-1] if l['parts'] else l['text']).lstrip('\u2192!').strip() for l in c['lines']
+                  if any(k in l['cls'] for k in ('is-check', 'is-local', 'pn-sl-excludes'))]
+    card = ' '.join(card_notes)
+    inc, add, ns = [], [], []
+    vat = c['price'].get('vat')
+    if vat == 'included': inc.append('VAT')
+    elif vat == 'excluded': add.append({'l': 'VAT', 'd': 'The price is shown without VAT.'})
+    else: ns.append('VAT')
+    scope = c['scope'].get('kind')
+    # installation
+    if any(iu.startswith(k) for k in INCLUDED_INSTALL) or scope == 'installed': inst_s = 'inc'
+    elif any(iu.startswith(k) for k in EXTRA_INSTALL) or scope in ('kit', 'supply'): inst_s = 'add'
+    else: inst_s = 'ns'
+    # delivery
+    loghouse_out = 'delivery extra' in tag.lower()
+    if loghouse_out: del_s = 'add'
+    elif re.match(r'(INCLUDED|DELIVERY INCLUDED|FREE DELIVERY)', du):
+        del_s = 'inc'; dq = ' within Dublin and Wicklow' if 'DUBLIN AND WICKLOW' in du[:60] else ' in Leinster' if 'LEINSTER' in du[:40] else ''
+    elif du.startswith('NOT INCLUDED') or re.search(r'DELIVERY( AND FITTING)?: NOT INCLUDED', X) or 'Delivery, assembly and any base are not in this price' in card:
+        del_s = 'add'
+    elif re.search(r'FREE (NATIONWIDE )?DELIVERY|DELIVERY AND (PROFESSIONAL )?INSTALLATION (ARE )?INCLUDED|INCLUDING DELIVERY', iu) \
+            or re.search(r'FREE DELIVERY TO ALL 32 COUNTIES|DELIVERY INCLUDED UNLESS STATED', irl.upper()):
+        del_s = 'inc'; dq = ''
+    else: del_s = 'ns'
+    if inst_s == 'inc': inc.append('Installation')
+    if del_s == 'inc': inc.append('Delivery' + dq)
+    priced = next((n for n in card_notes if '\u20ac' in n and re.search(r'deliver|install', n, re.I)), '')
+    unpriced = 'Available at an extra cost the maker does not publish.' if re.search(r'NOT PRICED|ADDITIONAL COST', X + ' ' + du + ' ' + iu) else ''
+    if inst_s == 'add' and del_s == 'add' and not loghouse_out:
+        add.append({'l': 'Delivery and installation', 'd': priced or unpriced})
+    else:
+        if inst_s == 'add':
+            add.append({'l': 'Assembly or installation' if scope == 'kit' else 'Installation', 'd': priced or unpriced})
+        if del_s == 'add':
+            add.append({'l': 'Delivery', 'd': 'Free in Leinster; outside Leinster the maker charges by distance.' if c['org'] == 'Loghouse' and loghouse_out else priced or unpriced})
+    if inst_s == 'ns': ns.append('Installation')
+    if del_s == 'ns': ns.append('Delivery')
+    # base or foundation
+    req_src = next((n for n in card_notes if re.search(r'base required', n, re.I)), '')
+    m_inst = re.search(r'[^.]*\b(concrete base (is )?required|base required and not included|BASE IS REQUIRED AND EXCLUDED)[^.]*\.', inst, re.I)
+    if re.match(r'(INCLUDED|CONCRETE BASE AND RADON BARRIER ARE PROVIDED|FOUNDATION IS INCLUDED|100MM SOLID BLOCK)', bu):
+        base_s = 'inc'; inc.append('Base or foundation'); tile_extra = ''
+    elif req_src or m_inst or re.match(r'(REQUIRES|MUST BE INSTALLED ON|SEPARATE BASE COST)', bu) or re.search(r'\b(BUYER|CUSTOMER|CLIENT) (MUST|MAY SUPPLY)', bu):
+        base_s = 'required'
+        if req_src: d = req_src.split('. ')[0].rstrip('.') + '.'
+        elif bu.startswith('SEPARATE BASE COST'): d = next((n for n in card_notes if n.lower().startswith('base extra')), base.split('\u2014', 1)[-1].strip())
+        elif m_inst: d = m_inst.group(0).strip()
+        else: d = base.split('. ')[0].rstrip('.') + '.'
+        concrete = 'concrete' in (req_src + ' ' + (m_inst.group(0) if m_inst else '') + ' ' + base).lower() and not bu.startswith('SEPARATE BASE COST')
+        add.append({'l': 'Base or foundation (required)', 'd': d})
+        tile_extra = ('Concrete base' if concrete else 'Base') + ' required, not included'
+    elif bu.startswith('NOT INCLUDED') or 'any base are not in this price' in card or re.search(r'BASE: [^\n]*NOT (INCLUDED|PUBLISHED)', X):
+        base_s = 'excluded'; tile_extra = ''
+        add.append({'l': 'Base or foundation', 'd': 'Not included in the price. The maker has not confirmed whether one is needed.'})
+    else:
+        base_s = 'ns'; tile_extra = ''; ns.append('Base or foundation')
+    if re.search(r'mains[^.]{0,40}(extra|quoted separately|not included)', card + ' ' + inst, re.I):
+        add.append({'l': 'Mains electrical connection', 'd': 'Quoted separately.'})
+    return {'inc': inc, 'add': add, 'ns': ns, 'base': base_s, 'tileExtra': tile_extra}
+
+
+# GARDEN HOMES (20 Dec 2026). The same governed set Your Plot's residential route publishes: Atlas's Additional Home
+# category (additional-home-universe-v1.json), PUBLISHABLE and ELIGIBLE only (habitation and Irish availability
+# confirmed; your-plot.html pnAhEnsure). Garden Rooms stay the published Garden Room universe. A building is never
+# moved between the two here: the category is Atlas's.
+AH_SIGNALS = {'KITCHEN': 'Kitchen', 'BATHROOM': 'Bathroom', 'SLEEPING_ACCOMMODATION': 'Sleeping accommodation'}
+AH_VAT = {'INCLUDES_VAT': 'included', 'EXCLUDES_VAT': 'excluded'}
+HOME_BANDS = [('u30', 'Under €30,000', 0, 30000), ('30-60', '€30,000–€60,000', 30000, 60000),
+              ('60-100', '€60,000–€100,000', 60000, 100000), ('100p', '€100,000+', 100000, None)]
+
+
+def image_ok(im):
+    """Your Plot's pnImageRightsOk: url, credit, supplier, rights record and permitted prefix, https, inside the prefix."""
+    return bool(im and im.get('url') and im.get('credit') and im.get('supplier') and im.get('rightsRecord')
+                and im.get('permittedPrefix') and im['url'].startswith(im['permittedPrefix']) and im['url'].startswith('https://'))
+
+
+def home_price(p):
+    pr = p.get('price') or {}
+    st, amt, typ = pr.get('state'), pr.get('amount'), pr.get('priceType') or ''
+    vat = AH_VAT.get(pr.get('basis') or '', 'unknown')
+    if st == 'VERIFIED_NUMERIC_PRICE' and isinstance(amt, (int, float)):
+        fig = ('From ' if typ == 'Starting From' else '') + '\u20ac{:,.0f}'.format(amt)
+        scope = {'Starting From': 'Starting price', 'Standard Price': 'Published price', 'Estimated Price': 'Estimated price'}.get(typ, 'Published price')
+        scope += {'included': ' \u00b7 VAT included', 'excluded': ' \u00b7 excl. VAT', 'unknown': ''}[vat]
+        return {'fig': fig, 'scope': scope, 'lo': amt, 'hi': amt, 'vat': vat, 'muted': False}
+    if st == 'EVIDENCED_POA_QUOTE':
+        return {'fig': 'Price on request', 'scope': '', 'lo': None, 'hi': None, 'vat': vat, 'muted': True}
+    return {'fig': 'Price not published', 'scope': '', 'lo': None, 'hi': None, 'vat': vat, 'muted': True}
+
+
+# Hotlinked images verified NOT loading in a real browser (plotnua.ie origin, 20 Dec 2026; HTTP 410 from the maker's
+# server). A cleared image that does not load is not shown: the building takes the compact text tile instead.
+FAILED_REMOTE = {
+    'https://www.biobuilds.com/_next/static/immutable/media/wanderlust-catalog.3-furbv0o-vtc.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/serenity-catalog.2xcd8x45pacpa.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/sanctuary-yakisugi.1d2u4sny4bcpk.jpg',
+    'https://www.biobuilds.com/_next/static/immutable/media/bloom-yakisugi.0160b2ky8hgph.jpg',
+}
+
+
+def homes_data(path, orgs_by_name, supplied=None):
+    u = json.load(open(path, encoding='utf-8'))
+    E = [p for p in u['products'] if p.get('publicVisibility') == 'PUBLISHABLE' and (p.get('qualification') or {}).get('state') == 'ELIGIBLE']
+    makers, products = {}, []
+    for p in E:
+        key = slug(p['organisation'])
+        if key not in makers:
+            of = orgs_by_name.get(p['organisation'], {})
+            grp, county, disp, full = location(of.get('Headquarters'))
+            makers[key] = {'key': key, 'name': p['organisation'], 'website': of.get('Website') or '',
+                           'loc': {'group': grp, 'county': county, 'display': disp, 'full': full}, 'coverage': None, 'products': []}
+        im = p.get('imagery')
+        img = {'src': im['url'], 'alt': im.get('alt') or '', 'kind': 'photo', 'credit': im['credit'],
+               'creditLink': im.get('linkBack') or None, 'caption': None} if image_ok(im) and im['url'] not in FAILED_REMOTE else None
+        # BIOBUILDS supplied the Wanderlust files themselves (supplied-media grant, 2 Dec 2026, scope "plotnua.ie
+        # publication", product PROD-000523); PlotNua hosts them. That grant's credit and credit link go with them.
+        if supplied and p.get('productCode') == supplied['product_code']:
+            img = {'src': 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-04.jpg', 'kind': 'photo',
+                   'alt': 'The BIOBUILDS Wanderlust from outside: a black timber-clad single-storey home among trees.',
+                   'credit': supplied['photo_credit'], 'creditLink': supplied['credit_url'], 'caption': None}
+        irish = p.get('irish') or {}
+        area = p.get('area') or {}
+        area_t = ('%s m\u00b2' % ('{:g}'.format(area['number']))) if isinstance(area.get('number'), (int, float)) else None
+        products.append({'id': p['id'], 'm': key, 'name': p['productName'], 'url': p.get('productUrl') or '', 'img': img,
+                         'price': home_price(p), 'cov': 'all' if irish.get('state') == 'CONFIRMED' else [],
+                         'signals': [AH_SIGNALS.get(x, x.replace('_', ' ').capitalize()) for x in (p.get('habitation') or {}).get('signals') or []],
+                         'area': area_t, 'areaNote': ev_read(area.get('text') or '') if not area_t else None,
+                         'irish': ev_read(irish.get('basis') or ''), 'desc': ev_trim(p.get('description') or '', 420)})
+        makers[key]['products'].append(p['id'])
+    for m in makers.values():
+        ps = [p for p in products if p['m'] == m['key']]
+        m['coverage'] = 'Delivers across Ireland.' if all(p['cov'] == 'all' for p in ps) else 'Delivery to Ireland not yet confirmed.'
+    return {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products, 'bands': HOME_BANDS,
+            'counts': {'category': u.get('sourceCategoryCount'), 'eligible': len(E), 'held': u.get('heldCount')}}
+
+
+LIVING = ROOT / 'discovery-living-in-the-garden.html'
+LG_BEGIN, LG_END = '<!-- PN-LG-GALLERY v1 · BEGIN', '<!-- PN-LG-GALLERY v1 · END -->'
+# The makers with their own PlotNua showcase page (the showcases the supplier gallery linked to), by gallery key.
+SHOWCASES = {'don-modular-homes': 'suppliers/don-modular-homes.html', 'elm-landscaping-garden-rooms': 'suppliers/elm-landscaping.html',
+             'garden-room-ireland': 'suppliers/garden-room-ireland.html', 'gardenhouse24-ireland': 'suppliers/gardenhouse24.html',
+             'the-pod-factory': 'suppliers/the-pod-factory.html', 'the-mobile-pods': 'suppliers/the-mobile-pods.html'}
+# Every maker with a PlotNua showcase page that this page linked to (the supplier gallery's showcase cards), named in a
+# plain line under the gallery: The Mobile Pods has no listed product but keeps its link from this page (founder
+# publication decision, 3 Nov 2026).
+SHOWCASE_LINE = [('Don Modular Homes', 'suppliers/don-modular-homes.html'), ('Elm Landscaping', 'suppliers/elm-landscaping.html'),
+                 ('Garden Room Ireland', 'suppliers/garden-room-ireland.html'), ('Gardenhouse24', 'suppliers/gardenhouse24.html'),
+                 ('The Mobile Pods', 'suppliers/the-mobile-pods.html'), ('The Pod Factory', 'suppliers/the-pod-factory.html')]
+# A home whose full photograph set and plan are on this page (the BIOBUILDS Wanderlust feature).
+HOMES_FEATURE = {'recIBexeX8au55mVn': {'href': '#wanderlust-gallery', 'text': 'All BIOBUILDS Wanderlust photographs and the one-bedroom plan'}}
+
+
+def display_names():
+    """The Maker Explorer's governed display names (build-maker-explorer.py DISPLAY_NAME_BY_ID): a product whose Atlas
+    name carries a PlotNua research note is shown by the maker's own heading. One list, read from there."""
+    import importlib.util, sys as _sys
+    argv = _sys.argv; _sys.argv = [argv[0]]
+    try:
+        spec = importlib.util.spec_from_file_location('mx', ROOT / 'atlas-tools' / 'build-maker-explorer.py')
+        mx = importlib.util.module_from_spec(spec); spec.loader.exec_module(mx)
+    finally:
+        _sys.argv = argv
+    return {k: v['display'] for k, v in mx.DISPLAY_NAME_BY_ID.items()}
+
+
+def write_living(data):
+    """Write the on-page gallery into Living in the Garden, directly after <main>, replacing the previous build."""
+    data = {k: v for k, v in data.items() if k != 'choices'}
+    names = display_names()
+    for p in data['products'] + data['homes']['products']:
+        if p['id'] in names:
+            p['name'] = names[p['id']]
+        # An image PlotNua hosts is addressed on the page's own origin (relative), never as https://plotnua.ie/...:
+        # the same file, no cross-origin request (the deploy pipeline's privacy proof runs the page from a test origin).
+        im = p.get('img') or {}
+        if isinstance(im.get('src'), str) and im['src'].startswith('https://plotnua.ie/'):
+            im['src'] = im['src'][len('https://plotnua.ie/'):]
+    keys = {m['key'] for m in data['makers']} | {m['key'] for m in data['homes']['makers']}
+    data['showcases'] = {k: v for k, v in SHOWCASES.items() if k in keys}
+    data['homesFeature'] = HOMES_FEATURE
+    src = LIVING.read_text(encoding='utf-8')
+    sec = (pathlib.Path(__file__).parent / 'living-section.html').read_text(encoding='utf-8')
+    R, Hm = data['makers'], data['homes']['makers']
+    nR, nH = len(data['products']), len(data['homes']['products'])
+    def az(title, makers, base, word):
+        return ('<div class="lg-gx-azcol"><h3>%s</h3><ul>' % html.escape(title)) + ''.join(
+            '<li><a href="#/%s/g/%s">%s</a> <span>%d %s</span></li>' % (base, html.escape(m['key']), html.escape(m['name']), len(m['products']),
+                                                                         word if len(m['products']) == 1 else word + 's')
+            for m in sorted(makers, key=lambda m: m['name'].lower())) + '</ul></div>'
+    for _, pg in SHOWCASE_LINE:
+        assert (ROOT / pg).is_file(), pg
+    show = 'Makers with their own PlotNua showcase: ' + ', '.join('<a href="%s">%s</a>' % (pg, html.escape(n)) for n, pg in SHOWCASE_LINE) + '.'
+    choices = ('    <a class="lg-gx-opt is-on" href="#/rooms/" data-k="rooms" aria-current="true"><span class="lg-gx-t">Garden Rooms</span>'
+               '<span class="lg-gx-d">For work or leisure: offices, studios and extra space.</span><span class="lg-gx-n">%ROOMS_N%</span></a>\n'
+               '    <a class="lg-gx-opt" href="#/homes/" data-k="homes"><span class="lg-gx-t">Garden Homes</span>'
+               '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>')
+    sec = sec.replace('%CHOICES%', choices)
+    mob = (pathlib.Path(__file__).parent / 'living-choices-m.html').read_text(encoding='utf-8').replace('%CHOICES%', choices)
+    mob = mob.replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R))).replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
+    sec = (sec.replace('%SHOWCASES%', show).replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R)))
+              .replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
+              .replace('%AZ_SUMMARY%', 'All %d garden room makers and %d garden home makers, A to Z' % (len(R), len(Hm)))
+              .replace('%AZ_LISTS%', az('Garden rooms', R, 'rooms', 'building') + az('Garden homes', Hm, 'homes', 'home'))
+              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+    MB, ME = '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · BEGIN', '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->'
+    if MB in src:
+        a, z = src.index(MB), src.index(ME) + len(ME)
+        src = src[:a] + mob + src[z:]
+    else:
+        h = src.index('<div class="d-hero-copy in" id="dHeroCopy">'); e = src.index('</h1>', h) + len('</h1>')
+        src = src[:e] + '\n    ' + mob + src[e:]
+    if LG_BEGIN in src:
+        a, z = src.index(LG_BEGIN), src.index(LG_END) + len(LG_END)
+        src = src[:a] + sec.rstrip('\n') + src[z:]
+    else:
+        m = '<main id="pn-main">\n'
+        assert src.count(m) == 1
+        src = src.replace(m, m + sec, 1)
+    LIVING.write_text(src, encoding='utf-8')
+    print('wrote the Living in the Garden gallery: %d makers, %d buildings; homes %d makers, %d homes; %d bytes of data'
+          % (len(R), nR, len(Hm), nH, len(json.dumps(data, ensure_ascii=False, separators=(',', ':')))))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--snapshot', required=True)
+    ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
+    ap.add_argument('--homes', default=str(ROOT / 'additional-home-universe-v1.json'))
+    # 21 Dec 2026 (founder instruction): the gallery is part of Living in the Garden; this writes it into that page. (The
+    # standalone garden-buildings.html of held draft PR #289 is not part of this release; its template stays on that branch.)
+    ap.add_argument('--target', choices=['living'], default='living')
+    a = ap.parse_args()
+    cards = json.load(open(a.cards, encoding='utf-8'))
+    uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
+    snap = json.load(open(a.snapshot, encoding='utf-8'))
+    orgs = {r['id']: r['fields'] for r in snap['organisations']}
+    prod_org = {r['id']: link_id((r['fields'].get('Organisation') or [None])[0]) for r in snap['products'] if r['fields'].get('Organisation')}
+    pricing = {r['id']: r['fields'] for r in snap['pricing']}
+    assert len(cards) == len(uni), (len(cards), len(uni))
+
+    makers, products = {}, []
+    for c in cards:
+        u = uni[c['id']]
+        org_id = prod_org.get(c['id'])
+        of = orgs.get(org_id, {})
+        key = slug(c['org'])
+        if key not in makers:
+            grp, county, disp, full = location(of.get('Headquarters'))
+            makers[key] = {'key': key, 'name': c['org'], 'website': of.get('Website') or '', 'loc': {'group': grp, 'county': county, 'display': disp, 'full': full},
+                           'coverage': None, 'products': []}
+        rec_ids = (u.get('priceEvidenceRef') or {}).get('recordIds') or []
+        excl = next((pricing[r]['Known Exclusions'] for r in rec_ids if r in pricing and pricing[r].get('Known Exclusions')), '')
+        f = u.get('features') or {}
+        ft = lambda k: ((f.get(k) or {}).get('text') or '') if isinstance(f.get(k), dict) else ''
+        lo, hi, vat = price_number(c)
+        lines = [{'c': l['cls'].replace('pn-sl-line ', '').strip(), 'p': l['parts'] or [l['text']]} for l in c['lines']
+                 if any(k in l['cls'] for k in KEEP_LINES)]
+        if c['st'] == 'confirmed':
+            reg = REGIONAL.get(c['org'])
+            cov = reg[0] if reg else ROI
+        else:
+            cov = []
+        pe = u.get('priceEvidence') or {}
+        hold = pe.get('presentationHold') or {}
+        # Your Plot's regional reader (pnSlRegionalPrice): a verified, VAT-inclusive Dublin and Wicklow price counts only
+        # for an address there and only while hold.freshUntil holds. Mirrored here for the delivery-county filter.
+        reg = None
+        if hold.get('region') == 'Dublin and Wicklow' and hold.get('vatBasis') == 'included' and pe.get('status') == 'Verified' \
+                and pe.get('evidenceScope') == 'Product-Specific' and (hold.get('freshUntil') or '') >= '2026-12-20' and pe.get('base'):
+            reg = {'amt': pe['base'], 'cov': ['Dublin', 'Wicklow'], 'tag': c['scope']['tag'] or 'Installed price'}
+        if reg:
+            reg['fu'] = hold.get('freshUntil')
+        # LAST DAY A FIGURE MAY BE SHOWN (21 Dec 2026): an R-MATCH price until its priceFreshUntil; Your Plot's supply-only
+        # figure (pnSlSupplyOnlyFigure) until 180 days after its last price check. The page drops a figure after that day
+        # (lg-gallery.js) and the daily price-expiry job rewrites it (atlas-tools/lg_gallery_expiry.py).
+        fu = None
+        if (c['price'] or {}).get('known') or (c['price'] or {}).get('sup'):
+            if (c['price'] or {}).get('sup'):
+                chk = (u.get('priceEvidenceRef') or {}).get('lastPriceCheck')
+                if isinstance(chk, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', chk):
+                    import datetime as _dt
+                    fu = (_dt.date.fromisoformat(chk) + _dt.timedelta(days=180)).isoformat()
+            elif u.get('priceState') == 'eligible' and u.get('priceFreshUntil'):
+                fu = u['priceFreshUntil']
+        cst = costs(c, u, excl)
+        prod = {'id': c['id'], 'fu': fu, 'reg': reg, 'cost': cst, 'scope': c['scope'], 'm': key, 'name': c['name'], 'type': c['type'], 'use': use_of(c), 'style': c['style'] or '',
+                'url': c['url'], 'st': c['st'], 'lo': lo, 'hi': hi, 'vat': vat, 'img': c['image'], 'lines': lines,
+                'excl': excl, 'cov': 'all' if cov == ROI else cov,
+                'ev': {k: v for k, v in {k: ev_read(v) for k, v in {'Installation': ft('installationModel'), 'Delivery': ft('deliveryBasis'),
+                       'Base or foundation': ft('foundationBaseRequirement'), 'Irish availability': ft('irishAvailability')}.items()}.items() if v}}
+        products.append(prod)
+        makers[key]['products'].append(c['id'])
+    for m in makers.values():
+        reg = REGIONAL.get(m['name'])
+        ps = [p for p in products if p['m'] == m['key']]
+        conf = any(p['st'] == 'confirmed' for p in ps)
+        m['coverage'] = (reg[1] if reg else ('Delivers across Ireland. ' + NATIONAL_NOTES.get(m['name'], '')).strip()) if conf else \
+            ('Delivery to Ireland not confirmed: published delivery covers the UK only.' if all(p['st'] == 'no-published-irish-route' for p in ps)
+             else 'Delivery to Ireland not yet confirmed.')
+    orgs_by_name = {(f.get('Organisation Name') or '').strip(): f for f in orgs.values()}
+    reg = json.load(open(ROOT / 'image-provenance-records.json', encoding='utf-8'))
+    ai_label = reg['labels']['AI_ILLUSTRATION']
+    rights = json.load(open(ROOT / 'image-rights-manifest.json', encoding='utf-8'))
+    rrows = rights if isinstance(rights, list) else next(v for v in rights.values() if isinstance(v, list) and v and isinstance(v[0], dict))
+    bb = next(r for r in rrows if r['organisation_name'] == 'BIOBUILDS')
+    # The two opening choices. Garden Rooms: DISC-008's generic AI illustration (no maker, no product); the master is the
+    # <img src> and its recorded 480w/960w derivatives are offered in srcset (P12: a derivative is shown with its source).
+    # Garden Homes: a BIOBUILDS Wanderlust photograph supplied under the 2 Dec 2026 supplied-media grant (scope
+    # "plotnua.ie publication"), with that grant's credit and credit link. Both are page-level image uses that still need
+    # the founder's approval on this page: the provenance guard currently pins the hosted Wanderlust files to
+    # discovery-living-in-the-garden.html and DISC-008 to discovery and library-card surfaces.
+    choices = [
+        {'key': 'rooms', 'title': 'Garden Rooms', 'desc': 'Offices, studios and extra space for everyday use.', 'action': 'Browse garden rooms',
+         'img': {'src': 'assets/disc008/img/DISC-008-POSSIBLE-20261111.webp',
+                 'srcset': 'assets/disc008/img/DISC-008-POSSIBLE-480w-20261111.webp 480w, assets/disc008/img/DISC-008-POSSIBLE-960w-20261111.webp 960w, assets/disc008/img/DISC-008-POSSIBLE-20261111.webp 1672w',
+                 'sizes': '(max-width: 720px) 100vw, 50vw', 'width': 1672, 'height': 941, 'kind': 'ai', 'label': ai_label, 'caption': ai_label,
+                 'alt': 'AI-generated illustration: a contemporary charcoal-timber garden room at the end of an Irish back garden.'}},
+        {'key': 'homes', 'title': 'Garden Homes', 'desc': 'Self-contained buildings designed for living.', 'action': 'Browse garden homes',
+         'img': {'src': 'assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-05.jpg', 'width': 2000, 'height': 1500, 'kind': 'photo',
+                 'credit': bb['wanderlust_supplied_media']['photo_credit'], 'creditLink': bb['wanderlust_supplied_media']['credit_url'],
+                 'alt': 'The BIOBUILDS Wanderlust, a dark timber-clad single-storey home on a timber deck.'}},
+    ]
+    data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
+            'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
+    if a.target == 'living':
+        return write_living(data)
+    tpl = (pathlib.Path(__file__).parent / 'template.html').read_text(encoding='utf-8')
+    import sys
+    sys.path.insert(0, str(ROOT / 'atlas-tools'))
+    import pn_header
+    page = 'garden-buildings.html'
+    # Shared header (PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE): rendered exactly as pn_header renders it for an approved
+    # page. The page has no banner of its own, so by the shared rule the PlotNua bar is the page's <header>.
+    banner = not pn_header.has_own_banner(tpl[tpl.index('<body'):])
+    out = tpl.replace('<!--HEAD-->', pn_header.head_block(page)).replace('<!--BAR-->', pn_header.bar(page, pn_header.RAIL_BEGIN in tpl, banner)) \
+             .replace('<!--ROW-->', pn_header.row(page)) \
+             .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    OUT.write_text(out, encoding='utf-8')
+    n_img = sum(1 for m in makers.values() if any((p['img'] or {}).get('src') for p in products if p['m'] == m['key']))
+    print('wrote %s: %d makers (%d with an approved image), %d buildings; homes %d makers, %d buildings; %d bytes' % (OUT.name, len(makers), n_img, len(products),
+          len(data['homes']['makers']), len(data['homes']['products']), len(out)))
+
+
+if __name__ == '__main__':
+    main()

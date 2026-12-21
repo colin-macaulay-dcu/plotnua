@@ -1146,6 +1146,40 @@ for (const d of derivatives) if (d && d.asset) derivSet.set(d.asset, d);
    A routine edit (e.g. artefact removal) may stand on a page instead of its source; the record still describes
    what the visitor sees, so P8 requires its label there and P9 counts it as published. This only widens what
    P8 checks; it never lets a page show a derivative of a declared AI image without the label. */
+/* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE (founder decision, 21 Dec 2026, draft PR #294 at 2607bcea): the 48 AI
+   illustrations in their Garden Buildings placements on discovery-living-in-the-garden.html (the page's on-page gallery):
+   each on its own building's tile, range and detail, labelled, with its recorded caption. Pinned by SHA-256; lgUse() binds
+   a use to the page's own gallery data (#dg-data). It grants nothing else: other pages and images fall through (P11). */
+const LG_USE_FILE = 'governance/living-garden-gallery-use-2026-12-21.json';
+const LG_USE_SHA = '0bec669c854f7518f96e58a630885f932b30c9993fab1fd042a8b721ffe1faf0';
+const LG_PAGE = 'discovery-living-in-the-garden.html';
+const LG_USE = (() => {
+  if (!existsSync(join(ROOT, LG_PAGE))) return { absent: true };   /* a tree without the page (the guards' synthetic proofs) */
+  try {
+    const raw = readFileSync(join(ROOT, LG_USE_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_USE_SHA) return { error: 'record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== 'PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE' || rec.page !== LG_PAGE
+        || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-21') return { error: 'record is not the pinned decision' };
+    const m = readFileSync(join(ROOT, LG_PAGE), 'utf8').match(/<script type="application\/json" id="dg-data">([\s\S]*?)<\/script>/);
+    return { rec, data: m ? JSON.parse(m[1].replace(/<\\\//g, '</')) : null };
+  } catch (e) { return { error: 'record unreadable (' + e.message + ')' }; }
+})();
+const lgUse = (r) => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data || !r) return null;
+  const ill = (LG_USE.rec.illustrations.items || []).find(i => i.asset === r.asset);
+  if (!ill) return null;
+  if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== ill.sha256 || r.decision_ref !== ill.card_decision
+      || r.atlas_product_id !== ill.atlas_product_id || r.visible_caption !== ill.visible_caption) return { ok: false, why: 'record differs from the approved use' };
+  const src = x => ((x && x.img) || {}).src;
+  const on = (LG_USE.data.products || []).filter(x => src(x) === r.asset);
+  const homes = ((LG_USE.data.homes || {}).products || []).filter(x => src(x) === r.asset);
+  if (homes.length) return { ok: false, why: 'shown on a Garden Homes listing' };
+  if (on.length !== 1 || on[0].id !== ill.atlas_product_id) return { ok: false, why: 'not on exactly its own building' };
+  if (on[0].img.kind !== 'ai' || on[0].img.caption !== ill.visible_caption) return { ok: false, why: 'label or caption changed' };
+  return { ok: true };
+};
+
 const shownPages = (asset) => {
   const out = new Set(found.get(asset) || []);
   for (const d of derivatives)
@@ -1798,7 +1832,14 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const cardException = founderCardException(r);
       if (cardException) {
         for (const page of onPages) {
-          if (page !== cardException.page) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+          if (page !== cardException.page) {
+            /* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE: the one further page, bound by lgUse(). */
+            const g = page === LG_PAGE ? lgUse(r) : null;
+            if (!g) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+            if (!g.ok) { missing.push(`${r.asset} on ${page}: ${g.why}`); continue; }
+            if (!readFileSync(join(ROOT, page), 'utf8').includes(r.visible_caption)) missing.push(`${r.asset} on ${page}: caption missing`);
+            continue;
+          }
           if (!readFileSync(join(ROOT, page), 'utf8').includes(cardException.caption)) missing.push(`${r.asset} on ${page}: exception caption missing`);
         }
         continue;
@@ -1851,7 +1892,98 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     : ok('P9 no declared record describes an unreferenced asset');
 }
 
+/* ── P16 · Living in the Garden's gallery shows only founder-approved AI illustrations ── */
+{
+  /* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE. Every approved illustration binds (lgUse), and every AI image in the page's
+     gallery data is one the decision names. Supplier images there still answer to P4. */
+  const N = 'P16 discovery-living-in-the-garden.html gallery shows only its approved AI illustrations';
+  if (LG_USE && LG_USE.absent) ok(N, 'page not present');
+  else if (!LG_USE || LG_USE.error || !LG_USE.data) bad(N, (LG_USE && LG_USE.error) || 'gallery data unreadable');
+  else {
+    const problems = [], named = LG_USE.rec.illustrations.items.map(i => i.asset);
+    for (const a of named) { const g = lgUse(records.find(x => x.asset === a)); if (!g) problems.push(`${a}: no record`); else if (!g.ok) problems.push(`${a}: ${g.why}`); }
+    const all = [...(LG_USE.data.products || []), ...((LG_USE.data.homes || {}).products || [])].map(p => p.img).filter(Boolean);
+    for (const im of all) if (im.kind === 'ai' && !named.includes(im.src)) problems.push(`${im.src}: an AI illustration the decision does not name`);
+    /* The founder's BIOBUILDS Wanderlust exterior 04 confirmation: its own listing only (Garden Homes), as a photograph,
+       with the confirmed credit and its link; its file is the recorded one. */
+    const sp = LG_USE.rec.supplier_photographs;
+    for (const it of (sp && sp.items) || []) {
+      const rr = records.find(x => x.asset === it.asset);
+      if (!rr || rr.sha256 !== it.sha256 || (rr.rights_ref || {}).atlas_permission_ref !== sp.atlas_permission_ref) { problems.push(`${it.asset}: record differs from the confirmation`); continue; }
+      const homes = ((LG_USE.data.homes || {}).products || []).filter(x => ((x.img || {}).src) === it.asset);
+      const rooms = (LG_USE.data.products || []).filter(x => ((x.img || {}).src) === it.asset);
+      if (rooms.length || homes.length !== 1 || homes[0].id !== it.atlas_product_id) problems.push(`${it.asset}: not on exactly its own Garden Homes listing`);
+      else if (homes[0].img.kind !== 'photo' || homes[0].img.credit !== sp.credit || homes[0].img.creditLink !== sp.credit_url) problems.push(`${it.asset}: credit or link differs from the confirmation`);
+    }
+    for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
+    if (problems.length) bad(N, problems.slice(0, 5).join('; '));
+    else ok(N, `${named.length} approved illustrations, each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
+  }
+}
+
 /* ── P10 · no AI illustration shares a surface with a supplier name ───── */
+/* WHAT COUNTS AS "BESIDE" (20 Dec 2026). In ordinary markup, the text within 1,200 characters either side of EVERY
+   reference to the asset (previously only the first). Inside a <script type="application/json"> data block that a
+   page renders from, character distance means nothing: the record before or after the image's own record is a
+   different building, and is not shown with the image. There the association is the record that holds the image
+   (the outermost array element that contains it) PLUS every object in the same block that the record refers to by key or id
+   and that carries a name -- its maker, for example -- because those are what a renderer puts beside it. That is
+   never narrower than what is on screen with the image: a record that names another supplier, or that points at
+   another supplier's maker entry, is still caught. A data block that does not parse falls back to the window. */
+function associationText(html, asset) {
+  const blocks = [];
+  const re = /<script\b[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  for (let m; (m = re.exec(html));) {
+    const s = m.index + m[0].indexOf('>') + 1;
+    blocks.push({ s, e: s + m[1].length, body: m[1] });
+  }
+  const parts = [];
+  const doneBlocks = new Set();
+  for (let i = html.indexOf(asset); i !== -1; i = html.indexOf(asset, i + asset.length)) {
+    const b = blocks.find(x => i >= x.s && i < x.e);
+    if (b) {
+      if (doneBlocks.has(b)) continue;
+      let data = null;
+      try { data = JSON.parse(b.body); } catch { data = null; }
+      if (data !== null) {
+        doneBlocks.add(b);
+        const named = new Map();               // key/id value -> object carrying a name
+        const recs = [];
+        const walk = (o, rec) => {
+          if (Array.isArray(o)) { for (const v of o) walk(v, rec || ((v && typeof v === 'object') ? v : null)); return; }
+          if (o && typeof o === 'object') {
+            for (const k of ['key', 'id', 'slug']) {
+              if (typeof o[k] === 'string' && (typeof o.name === 'string' || typeof o.title === 'string')) {
+                named.set(o[k], o);
+              }
+            }
+            for (const v of Object.values(o)) walk(v, rec);
+            return;
+          }
+          if (typeof o === 'string' && o.includes(asset)) recs.push(rec || data);
+        };
+        walk(data, null);
+        const strings = o => {
+          const out = [];
+          const w = x => { if (Array.isArray(x)) x.forEach(w);
+                           else if (x && typeof x === 'object') Object.values(x).forEach(w);
+                           else if (typeof x === 'string') out.push(x); };
+          w(o); return out;
+        };
+        for (const rec of recs) {
+          parts.push(JSON.stringify(rec));
+          for (const v of strings(rec)) {
+            const ref = named.get(v);
+            if (ref && ref !== rec) parts.push(JSON.stringify(ref));
+          }
+        }
+        continue;
+      }
+    }
+    parts.push(html.slice(Math.max(0, i - 1200), i + 1200));
+  }
+  return parts.length ? parts.join('\n') : null;
+}
 {
   const ai = records.filter(r => r.class === 'AI_ILLUSTRATION');
   if (!ai.length) {
@@ -1876,9 +2008,8 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         /* The same <figure>, caption or card as a supplier's name. Scoped to
            a window around the asset reference rather than the whole page, so
            a supplier mentioned elsewhere on a long page is not a violation. */
-        const i = html.indexOf(r.asset);
-        if (i === -1) continue;
-        const win = html.slice(Math.max(0, i - 1200), i + 1200);
+        const win = associationText(html, r.asset);
+        if (win === null) continue;
         /* The licensed-photography exception: the bound organisation's name
            may appear ONLY inside its exact required credit, and that credit
            must then be there. Every other organisation is refused as before. */
@@ -1899,7 +2030,10 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
             for (const credit of credits) seen = seen.split(credit).join(' ');
             if (lab.ok) seen = seen.split(lab.disclosure).join(' ');
           }
-          if (seen.includes(o)) {
+          /* A whole name, not letters inside a longer one: "Nua Modular" is not beside an image captioned for
+             "TeachNua Modular Living". A name followed by a possessive or punctuation still matches. */
+          const esc = o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (new RegExp('(?<![\\p{L}\\p{N}])' + esc + '(?![\\p{L}\\p{N}])', 'u').test(seen)) {
             problems.push(`${r.asset} on ${page} sits beside ${o}`);
           }
         }

@@ -16,8 +16,10 @@ from journey_cta_exemption import strip_journey_cta, JourneyCtaRefused, BEGIN, E
 
 ROOT = HERE.parent
 PAGES = sorted(p for p in ROOT.glob("discovery-*.html") if BEGIN in p.read_text(encoding="utf-8"))
-if len(PAGES) != 9:
-    sys.exit("JOURNEY CTA EXEMPTION · expected 9 pages carrying the band, found %d" % len(PAGES))
+# 8 since 20 Dec 2026: Living in the Garden no longer carries a band (its Garden Buildings pair is in the hero; founder
+# instruction, draft PR #289). The other eight are unchanged.
+if len(PAGES) != 8:
+    sys.exit("JOURNEY CTA EXEMPTION · expected 8 pages carrying the band, found %d" % len(PAGES))
 
 page = (ROOT / "discovery-hidden-bins.html").read_text(encoding="utf-8")
 blk = page[page.index(BEGIN):page.index(END) + len(END)]

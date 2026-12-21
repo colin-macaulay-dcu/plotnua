@@ -623,7 +623,7 @@ def time_limited_notes():
 # EXACTLY the interpretation PlotNua's product page applies (your-plot.html pnPriceView:
 # ambiguous first, then quote-only, then a usable figure as range / from / estimated /
 # quoted / exact, in the record's own currency, never converted). Only the wording around
-# the figure is the explorer's. atlas-tools/prove-explorer-price-parity.mjs runs the page's
+# the figure is the explorer's. atlas-tools/prove-explorer-price-parity.mjs (retired 21 Dec 2026 with Living in the Garden's explorer; its successor is prove-living-gallery-price-parity.mjs) ran the page's
 # own pnPriceView on every product and proves the two agree.
 #   Verified, EUR        "€X" / "From €X" + the recorded VAT position
 #   Verified, GBP        "£X · UK price"
@@ -805,13 +805,11 @@ SOURCES = {
         "noJourneyYet": True,
     },
 }
-# Journeys a tab may route to when its products have no product page.
-ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room"}
-
-# ── per-Discovery configuration ──────────────────────────────────────────────
-AVAIL_NOTE = ("Prices are as each maker publishes them. Confirm delivery and "
-              "installation details directly with the supplier.")
-PAGES = {
+# RETIRED (21 Dec 2026, founder instruction, overhaul in draft): Living in the Garden's explorer is replaced by the
+# on-page gallery (atlas-tools/prototypes/garden-buildings/build.py), which lists the same governed universes with a
+# tile per maker, a range per maker and a detail per building. Its configuration is kept below, unused, for the
+# record; --check refuses if an explorer comes back on the page without being configured here again.
+RETIRED_PAGES = {
     "discovery-living-in-the-garden.html": {
         "kicker": "Makers and Products",
         "heading": "Explore makers and products",
@@ -827,9 +825,9 @@ PAGES = {
              "nouns": ["garden room", "garden rooms"], "source": "garden-room-universe-v1"},
             {"key": "gardenHomes", "id": "homes", "label": "Garden homes",
              "nouns": ["garden home", "garden homes"], "source": "additional-home-universe-v1",
-             "route": {"href": "your-plot.html?discovery=residential",
-                       "note": "Garden homes are shown on PlotNua after a short property check.",
-                       "label": "Check garden homes for your property"}},
+             "route": {"href": "garden-buildings.html#/homes/",
+                       "note": "Every garden home listed here also appears in the Garden Homes gallery, with its price as the maker publishes it.",
+                       "label": "Open the Garden Homes gallery"}},
         ],
         # (figure key, label). researchedMakers = union of organisations
         # across every source the page uses, held-only makers included as
@@ -847,17 +845,29 @@ PAGES = {
         },
         "noscript": ("search PlotNua&rsquo;s garden rooms and garden homes"),
         "after": "Garden room prices are hard to compare.",
-        "before": "What would you like PlotNua to check?",
+        "before": 'id="discover-your-property"',   # was Route B's headline (removed 21 Dec 2026, draft PR #289)
         # DISC-008 Phase 2 (3 Nov 2026): the explorer now closes chapter 04; chapter 05 follows this marker.
         "block_end": "  <!-- LG-CH05 · THE PRACTICALITIES",
         "first_build_anchor": "  <!-- 6c · PLOTNUA-DISCOVERY-MAKERS-PHASE1",
         "css_anchor": "/* PLOTNUA A11Y VISUAL v1 · END */\n</style>",
-        "keep_links": ('href="your-plot.html?discovery=residential"',
-                       'href="your-plot.html?discovery=garden-room"'),
+        # 21 Dec 2026 (founder instruction, draft PR #289): the page's Property Check links are removed; the
+        # links this build must never disturb are now the page's primary entry points, the hero's Garden
+        # Buildings pair (each appears twice: one copy for desktop, one for phones).
+        "keep_links": ('href="garden-buildings.html#/rooms/"',
+                       'href="garden-buildings.html#/homes/"'),
     },    # DISC-001 Garden Retreat. Founder decision 14 Oct 2026: "OGNYX public
     # integration — PROCEED". One tab over the wellness universe; products are
     # listed as text (see SOURCES: noJourneyYet). Inserted after "Where this is
     # sold in Ireland" and before the evidence section, on first build.
+}
+
+# Journeys a tab may route to when its products have no product page.
+ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room"}
+
+# ── per-Discovery configuration ──────────────────────────────────────────────
+AVAIL_NOTE = ("Prices are as each maker publishes them. Confirm delivery and "
+              "installation details directly with the supplier.")
+PAGES = {
     "discovery-garden-retreat.html": {
         "kicker": "Makers and Products",
         "heading": "Explore makers and products",
@@ -1440,7 +1450,7 @@ def build(fname, P, src):
             die("G3 product link must be the governed deep link")
         if c.get("route"):
             if c["route"]["href"] not in ALLOWED_ROUTES: die("G3 route not an allowed PlotNua journey")
-            if not (ROOT / c["route"]["href"].split("?")[0]).exists(): die("G3 route target missing")
+            if not (ROOT / re.split(r"[?#]", c["route"]["href"])[0]).exists(): die("G3 route target missing")
     # G4 no storage, fetch, analytics or URL state in the shared script
     for bad in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "XMLHttpRequest",
                 "gtag", "dataLayer", "history.", "document.cookie", "sendBeacon",
@@ -1622,11 +1632,24 @@ def page_text(fname):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "--check"
+    for fname in RETIRED_PAGES:
+        t = (ROOT / fname).read_text(encoding="utf-8")
+        if "data-pn-maker-explorer" in t or 'id="mx-data"' in t or "maker-explorer.js" in t:
+            die("%s is retired from the Maker Explorer but carries one" % fname)
     for fname, P in PAGES.items():
         page = ROOT / fname
         out = build(fname, P, page.read_text(encoding="utf-8"))
         if mode == "--apply":
             page.write_text(out, encoding="utf-8")
+    # 21 Dec 2026: Living in the Garden's on-page gallery shows the same governed display names (its builder reads them
+    # from here), so an override is in use while either lists its product.
+    _lg = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', (ROOT / "discovery-living-in-the-garden.html").read_text(encoding="utf-8"), re.S)
+    if _lg:
+        _d = json.loads(_lg.group(1).replace("<\\/", "</"))
+        for _p in _d["products"] + _d["homes"]["products"]:
+            if _p["id"] in DISPLAY_NAME_BY_ID:
+                if _p["name"] != DISPLAY_NAME_BY_ID[_p["id"]]["display"]: die("Living in the Garden gallery: %s is not shown by its governed display name" % _p["id"])
+                SEEN_OVERRIDES.add(_p["id"])
     if not set(DISPLAY_NAME_BY_ID) <= SEEN_OVERRIDES:
         die("display-name override for a product that is not publicly listed: %s"
             % sorted(set(DISPLAY_NAME_BY_ID) - SEEN_OVERRIDES))

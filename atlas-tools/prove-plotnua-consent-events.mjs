@@ -55,7 +55,9 @@ const CASES = [
     await t.locator('html[data-contact-proof="submitted"]').waitFor({ state: 'attached', timeout: 5000 });
   }],
   ['hidden_cars_brief_open', '/disc022-hidden-cars-check.html', t => t.evaluate(() => document.getElementById('hcBriefOpen').click())],
-  ['garden_discovery_assessment_click', '/discovery-living-in-the-garden.html', t => t.evaluate(() => { const a = document.querySelector('a[href*="your-plot.html?discovery=garden-room"]'); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
+  // garden_discovery_assessment_click: retired from this proof 21 Dec 2026 (founder instruction, draft PR #289).
+  // Living in the Garden no longer links to the Your Plot Eircode journey, so the event has nothing to count on
+  // that page; its listener stays in place (pinned page tail) and is inert. The other cases are unchanged.
 ];
 
 for (const [name, page, act] of CASES) {

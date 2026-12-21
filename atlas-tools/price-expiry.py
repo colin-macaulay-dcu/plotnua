@@ -2,7 +2,8 @@
 """Supplier price expiry: early warning and automatic fallback (founder instruction, 1 Dec 2026).
 
     python3 atlas-tools/price-expiry.py              report (exit 0); warnings for anything ending within 14 days
-    python3 atlas-tools/price-expiry.py --apply      also rebuild the Maker Explorers and the Search index as of today
+    python3 atlas-tools/price-expiry.py --apply      also rebuild the Maker Explorers, the Living in the Garden gallery's
+                                                     dated figures and the Search index as of today
 
 What it watches
   - time-limited prices in atlas-tools/maker-product-notes.json (validUntil: introductory offers);
@@ -86,7 +87,9 @@ def main():
                   "(.github/scripts/generate_image_rights_manifest.py) before %s, or every release is refused from then." % (due, due))
     if "--apply" in sys.argv:
         env = dict(os.environ, PLOTNUA_PRICE_AS_OF=t.isoformat())
-        for cmd in (["python3", "atlas-tools/build-maker-explorer.py", "--apply"], ["python3", "atlas-tools/build-search-index.py"]):
+        # 21 Dec 2026: Living in the Garden's on-page gallery (it replaced that page's Maker Explorer) drops lapsed figures too.
+        for cmd in (["python3", "atlas-tools/build-maker-explorer.py", "--apply"], ["python3", "atlas-tools/lg_gallery_expiry.py", t.isoformat()],
+                    ["python3", "atlas-tools/build-search-index.py"]):
             if "build-search-index.py" in cmd[1]:
                 # the index stamps its build time: rebuild it only when its content would change as of today
                 if subprocess.run(cmd + ["--check"], cwd=ROOT, env=env, capture_output=True).returncode == 0:
