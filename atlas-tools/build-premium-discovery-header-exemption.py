@@ -16,7 +16,7 @@ import sys
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASELINE_REF = "609a397f391fda2ecb31fd0f58b5d214f92c77ab"
+BASELINE_REF = "5435674fb825a8196556235c14c1e2c390a64ecf"
 
 TARGETS = [
     ("prove-premium-discovery-above-and-beyond.py", "above-and-beyond-base.json", "pre", "pre_main"),

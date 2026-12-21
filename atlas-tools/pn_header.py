@@ -114,6 +114,10 @@ ICON_PLOT = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-
              'd="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg>')
 JS = "assets/identity/pn-header.js?v=1"   # versioned so a cached copy never outlives a change
 MENU_JS = "assets/identity/pn-menu.js?v=1"   # phone Menu (founder approval 30 Oct 2026): Escape / outside tap / scroll close
+# "Back to top" (founder instruction 21 Dec 2026): one floating button per page, bottom right, the twin of the Back pill.
+# Self-contained, no storage or network; the pages outside this header (My Plot, the property checks, the maker showcases
+# and GridNua) load the same file directly.
+TOP_JS = "assets/identity/pn-to-top.js?v=1"
 CONTACT = ("contact.html", "Contact")   # phone Menu panel only (founder approval 30 Oct 2026); not in the desktop bar
 # PlotArt: the current Organic P stacked identity (founder approval 19 Nov 2026), not the retired painted-P tile.
 # It is decorative here because the visible PlotArt label follows it.
@@ -181,12 +185,13 @@ def bar(page, has_search, banner):
             "    <nav class=\"pn-hdr-nav\" aria-label=\"Main\">%s</nav>\n"
             "    <span class=\"pn-hdr-sep\" aria-hidden=\"true\"></span>\n"
             "    %s\n%s"
-            "  </div>\n%s\n<script src=\"%s\" defer></script>\n<script src=\"%s\" defer></script>\n%s\n") % (
+            "  </div>\n%s\n<script src=\"%s\" defer></script>\n<script src=\"%s\" defer></script>\n"
+            "<script src=\"%s\" defer></script>\n%s\n") % (
                 MARK["BAR"][0], open_tag, home, href(page, "assets/brand/plotnua-mark-master.svg"),
                 ("    " + HOME_INFO.replace("\n", "\n    ") + "\n") if page == "index.html" else "",
                 _dest(page), wa,
                 '    <span class="pn-hdr-search-slot" aria-hidden="true"></span>\n' if has_search else "",
-                close_tag, href(page, JS), href(page, MENU_JS), MARK["BAR"][1])
+                close_tag, href(page, JS), href(page, MENU_JS), href(page, TOP_JS), MARK["BAR"][1])
 
 
 ICON_MENU = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
