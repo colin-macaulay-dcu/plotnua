@@ -179,4 +179,22 @@
     collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
     top: () => anchor().getBoundingClientRect().top + window.scrollY - off()
   });
+  /* The guide card (21 Dec 2026): a plain link to #before-you-build, followed by the browser. Pictures above the guide may
+     finish loading while the page glides down and change its length, so once the movement stops the heading is put back at
+     its place under the sticky header (its scroll-margin), unless the visitor has taken over the scrolling. */
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide'); if (!a) return;
+    const t = document.getElementById('before-you-build'); if (!t) return;
+    let own = false, last = -1, still = 0, n = 0;
+    const mine = () => { own = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, mine, { once: true, passive: true }));
+    const settle = () => {
+      if (own || ++n > 40) return;
+      const y = Math.round(window.scrollY); still = y === last ? still + 1 : 0; last = y;
+      if (still < 2) { setTimeout(settle, 120); return; }
+      const want = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      if (Math.abs(t.getBoundingClientRect().top - want) > 4) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    setTimeout(settle, 120);
+  });
 })();

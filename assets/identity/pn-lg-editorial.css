@@ -401,7 +401,7 @@ body.pn-id.pn-pd{ --lg-acc-rooms:#7DDB8F; --lg-acc-homes:#F2B04E; --lg-acc-guide
 .lg-gx-opt.is-on::after{ content:"\2713  Showing"; content:"\2713  Showing" / ""; justify-self:start; margin-top:6px; padding:3px 10px 3px 8px; border-radius:999px;
   background:var(--acc); color:#14201A; font:700 11px/1.3 var(--p4-sans); letter-spacing:.06em; text-transform:uppercase; }
 .lg-gx-opt:focus{ outline:none; }
-.lg-gx-opt:focus-visible{ outline:3px solid var(--p4-ivory,#F2EBE0); outline-offset:3px; box-shadow:inset 0 4px 0 0 var(--acc), 0 0 0 7px #0E1310; }
+body.pn-id.pn-pd .lg-gx-opt:focus-visible, body.pn-id.pn-pd #explore-makers .lg-gx-opt:focus-visible{ outline:3px solid var(--p4-ivory,#F2EBE0); outline-offset:3px; box-shadow:inset 0 4px 0 0 var(--acc), 0 0 0 7px #0E1310; }
 .lg-gx-opt--guide .lg-gx-n span{ display:inline-block; margin-left:.35em; transition:transform .15s; }
 .lg-gx-opt--guide:hover .lg-gx-n span{ transform:translateY(2px); }
 /* Desktop and landscape: the heading, then the three cards in one row across the gallery */
