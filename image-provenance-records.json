@@ -54403,22 +54403,6 @@
       "source_sha256": "ac2a529c05fff27d949a7eb2665967f1c0ad355a1fa27cc45fd585ac2a3a22d7",
       "subject": "artwork",
       "work_slug": "pet-portrait-example"
-    },
-    {
-      "asset": "plotart/assets/services/cprtransport-logo.png",
-      "sha256": "ec53168d0f9057b8f416f9d9b313bc90a736697a479a898b62343ca54c3c2741",
-      "bytes": 21206,
-      "pixels": [
-        369,
-        133
-      ],
-      "class": "SUPPLIER_IMAGE",
-      "rights_ref": {
-        "organisation_code": "ORG-CPRTRANSPORT",
-        "atlas_permission_ref": "IPO-CPRTRANSPORT-20261220"
-      },
-      "supplier_label": "Logo",
-      "source": "CPR Transport official website logo: https://www.cprtransport.ie/wp-content/uploads/2019/07/cpr-new-logo.png; downloaded byte-exact 20 Dec 2026, permission recorded in Atlas."
     }
   ],
   "legacy_undeclared": [

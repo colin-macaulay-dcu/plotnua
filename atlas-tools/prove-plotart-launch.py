@@ -204,7 +204,7 @@ if SERVICES_ON:
                                                   # DropBy, 25 Nov 2026 (supplier-supplied; ORG-DROPBY / IPO-DROPBY-20261125)
                                                   "dropby-logo-969.jpg", "dropby-logo-969.webp", "dropby-logo-800.webp",
                                                   # N.I. Couriers logo, 25 Nov 2026 (ORG-NICOURIERS / IPO-NICOURIERS-20261125)
-                                                  "nicouriers-logo.png", "cprtransport-logo.png",
+                                                  "nicouriers-logo.png",
                                                   # Irish Art Services, 17 Dec 2026 (provider's media pack; ORG-IRISHARTSERVICES / IPO-IRISHARTSERVICES-20261217)
                                                   "ias-transport-1128.jpg", "ias-transport-1128.webp", "ias-transport-800.webp",
                                                   "ias-logo.png",

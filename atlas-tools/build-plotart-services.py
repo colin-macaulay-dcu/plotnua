@@ -158,18 +158,6 @@ PROVIDERS = [
                                       "handling requirements."),
                ("Quotations", "Contact N.I. Couriers directly for a quotation.")],
      "links": [("mailto:michael@nicouriers.com", "Email michael@nicouriers.com", "services_nicouriers_email", False)]},
-    # CPR Transport authorised listing and use of website logo on 20 December 2026.
-    {"key": "cpr", "publish": True, "name": "CPR Transport Ltd",
-     "what": "Dublin-based collection and delivery services for individual artworks and larger loads.",
-     "logo": {"dir": "cprtransport", "file": "cprtransport-logo.png", "w": 369, "h": 133,
-              "alt": "CPR Transport", "plaque": "white"},
-     "facts": [("Area", "Dublin and nationwide delivery by arrangement."),
-               ("Delivery services", "Direct deliveries, timed collections and a range of vans and larger transport vehicles."),
-               ("Artwork deliveries", "Individual artworks are welcome subject to handling and packaging requirements. Confirm your collection and delivery details directly."),
-               ("Quotations", "Contact CPR Transport directly for a quotation.")],
-     "links": [("https://www.cprtransport.ie/", "Visit Website / Request a Quote", "services_cprtransport_web", True),
-               ("mailto:info@cprtransport.ie", "Email info@cprtransport.ie", "services_cprtransport_email", False),
-               ("tel:+353860203788", "Call 086 020 3788", "services_cprtransport_phone", False)]},
 ]
 
 
@@ -241,13 +229,13 @@ LISTED = [p for p in PROVIDERS if p["publish"]]
 GROUPS = [
     ("transport", "Art Transport &amp; Delivery",
      "Independent couriers and fine-art handlers for collection, delivery, packing and shipping, at home and abroad.", [
-        ("ireland", "Republic of Ireland", ("mw", "ias", "fl", "cpr"),
+        ("ireland", "Republic of Ireland", ("mw", "ias", "fl"),
          "Irish Art Services lists nationwide collection and delivery throughout the Republic of Ireland. FastLane Couriers "
-         "serves Dublin first and arranges other destinations per booking. CPR Transport offers nationwide deliveries by arrangement. Maurice Ward Art Handling’s listing does not state "
+         "serves Dublin first and arranges other destinations per booking. Maurice Ward Art Handling’s listing does not state "
          "an area, so confirm your route when you ask for a quote."),
-        ("dublin", "Dublin", ("fl", "db", "ias", "cpr"),
+        ("dublin", "Dublin", ("fl", "db", "ias"),
          "FastLane Couriers’ primary service area is Dublin. DropBy is launching first in Dublin. Irish Art Services lists "
-         "nationwide collection and delivery throughout the Republic of Ireland. CPR Transport is based in Dublin."),
+         "nationwide collection and delivery throughout the Republic of Ireland."),
         ("northern-ireland", "Northern Ireland and cross-border", ("ni", "ias"),
          "Irish Art Services lists regular services between Ireland and Northern Ireland. N.I. Couriers is based in County "
          "Antrim and has not confirmed cross-border routes, so ask about your destination."),

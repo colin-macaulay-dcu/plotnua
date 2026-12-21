@@ -71,7 +71,6 @@
     "assets/plotart.css": "0b39b2e55bdbd6edef134903593c3c72cff1917da555644e3237ccdbd815ad99",
     "assets/plotart.js": "07afcce7586be99e640efa5105c5954b4bf8d70a5e88b65de4cd93f316cc0d1b",
     "assets/ronan-bowes-showcase.mp4": "53748b754f5aeb977227b8bf3984db955d11e2872d36336c42133504cfd02b88",
-    "assets/services/cprtransport-logo.png": "ec53168d0f9057b8f416f9d9b313bc90a736697a479a898b62343ca54c3c2741",
     "assets/services/dropby-logo-800.webp": "d11aa998a2743619836d9f6ef0850f0c57e1eea3f6cbb89b526f8787e7577846",
     "assets/services/dropby-logo-969.jpg": "d37de20354bc117078b3504d0539e4a11210943c97354829da00fee2be075a67",
     "assets/services/dropby-logo-969.webp": "8e9e4ddf0eb73be4c409ba3615e6ab94d12205b3ec9e93ea2191f260b0cc9cdc",
@@ -134,7 +133,7 @@
     "original-prints-ireland/index.html": "ca0328ef1cfd5ccf60c77038b4f0dfb0aeb6fed361b165f15aa05f320df085a0",
     "places-and-spaces/index.html": "451fdcde6e32ff86b732c9cd65c4ae9a0178e50b2b22f41788f21eca1ce8cbc2",
     "portraiture/index.html": "9acdc4462f1b405c3b89b72e0518c0fc5bf18f60cd1b194e1bc8939c08467033",
-    "services.html": "4bf772db0fa25394a92f2cb4fad2fda27ee3cfd0e8733630ccf097bf5d874f95",
+    "services.html": "6ff7007db85e0a0b18df1e82bdca4642c04281c2af53e774b9d15b02e0661924",
     "small-artworks/index.html": "d2693b4839364a5e7cee2521377dbd8f7297087f7464ee92ff1e54f8a46b11f2",
     "spaces/index.html": "d67475485b74fc7d83ccef49d41f40215b9a24f49a37a179dc98504a38717d11"
   },
