@@ -204,38 +204,31 @@ for (const f of CAROUSEL) {
   else bad("L4 " + f, `tablist=${falseTab} group=${grouped} role=tab x${realTabs}`);
 }
 
-// ---- L4 · homepage: garden-first eight-tile preview + full Library route --
+// ---- L4 · homepage: complete garden-first Discovery gallery --------------
 {
-  /* The interactive garden hands directly to eight real Discoveries. Garden
-     Rooms must remain first and visually designated as the priority route;
-     the other seven keep the preview broad. There is no false tabs pattern,
-     and the full Library remains one obvious step away. */
-  const PREVIEW = [
-    "discovery-living-in-the-garden.html",
-    "discovery-garden-retreat.html",
-    "discovery-the-borrowed-garden.html",
-    "discovery-above-and-beyond.html",
-    "discovery-natural-swimming-garden.html",
-    "discovery-house-as-power-station.html",
-    "discovery-the-home-you-build.html",
-    "discovery-a-home-for-art.html",
-  ];
-  const t = code(read(HOME_PREVIEW));
+  /* The interactive garden hands directly to every governed Discovery.
+     Garden Rooms remains first and visually designated as the priority route;
+     the separate Library route is deliberately absent from the main journey. */
+  const raw = read(HOME_PREVIEW);
+  const t = code(raw);
   const tabRoles = (t.match(/role="(tablist|tab|tabpanel)"/g) || []).length;
   const ariaSel = (t.match(/aria-selected=/g) || []).length;
   const a = t.indexOf('<section class="home-discoveries" id="discover"');
   const sect = a > -1 ? t.slice(a, t.indexOf("</section>", a)) : "";
   const cards = [...sect.matchAll(/<a class="home-discovery-card[^"]*" href="([^"]+)">/g)].map(m => m[1]);
-  const exactOrder = cards.length === PREVIEW.length && cards.every((c, i) => c === PREVIEW[i]);
-  const priority = /<a class="home-discovery-card is-priority" href="discovery-living-in-the-garden\.html">/.test(sect)
-    && /Start here &middot; Garden Rooms/.test(sect);
-  const libraryRoute = (sect.match(/<a class="home-discoveries-all" href="discoveries\.html">View all Discoveries/g) || []).length === 1
-    && (sect.match(/href="discoveries\.html"/g) || []).length === 1;
   const lib = code(read("discoveries.html"));
-  const unlisted = DISCOVERIES.filter(d => !lib.includes(`href="${d}"`));
-  if (sect && !tabRoles && !ariaSel && exactOrder && priority && libraryRoute && !unlisted.length)
-    ok("L4 " + HOME_PREVIEW + " garden-first preview: eight ordered tiles, one Library route, all " + DISCOVERIES.length + " Discoveries in the Library");
-  else bad("L4 " + HOME_PREVIEW, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} exactOrder=${exactOrder} priority=${priority} libraryRoute=${libraryRoute} cards=[${cards.join(",")}] unlisted=[${unlisted.join(",")}]`);
+  const libraryCards = [...lib.matchAll(/<a class="lib-card" href="([^"]+)" data-cat="[^"]+">/g)].map(m => m[1]);
+  const complete = cards.length === libraryCards.length
+    && new Set(cards).size === cards.length
+    && libraryCards.every(d => cards.includes(d));
+  const priority = /<a class="home-discovery-card is-priority" href="discovery-living-in-the-garden\.html">/.test(sect)
+    && cards[0] === "discovery-living-in-the-garden.html"
+    && /Start here &middot; Garden Rooms/.test(sect);
+  const noLibraryRoute = !sect.includes('href="discoveries.html"') && !sect.includes("Discovery Library");
+  const generated = raw.includes("HOMEPAGE DISCOVERY GALLERY · BEGIN") && raw.includes("HOMEPAGE DISCOVERY GALLERY · END");
+  if (sect && !tabRoles && !ariaSel && complete && priority && noLibraryRoute && generated)
+    ok("L4 " + HOME_PREVIEW + " complete garden-first gallery: all " + libraryCards.length + " governed Discoveries, no separate Library route");
+  else bad("L4 " + HOME_PREVIEW, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} complete=${complete} priority=${priority} noLibraryRoute=${noLibraryRoute} generated=${generated} cards=${cards.length} library=${libraryCards.length}`);
 }
 
 // ---- L5 · footer heading hierarchy ----------------------------------------

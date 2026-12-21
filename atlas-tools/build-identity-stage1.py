@@ -367,10 +367,10 @@ def main():
         bodypart = out[out.find("<body"):]
         top_headers = len(re.findall(r"<header[\s>]", bodypart))
         if top_headers > 1: die("I8 %s: more than one <header> (banner) element" % page)
-        # About and Contact left the primary navigation (founder decision 23 Oct 2026); the
-        # Discovery Library is marked current on its own page, in both navigations
-        marks = re.findall(r'<a [^>]*aria-current="page"[^>]*>', out)
-        if page == "discoveries.html" and len([m for m in marks if 'href="discoveries.html"' in m]) != 2: die("I8 %s: aria-current missing" % page)
+        # About and Contact remain outside primary navigation. Discoveries now
+        # leads to the homepage gallery, so no identity-layer page marks it current.
+        discovery_mark = 'href="%s" aria-current="page"' % pn_header.href(page, pn_header.LIBRARY[0])
+        if discovery_mark in out: die("I8 %s: Discoveries is incorrectly marked current" % page)
         if cur != out:
             changed.append(page)
             if not CHECK: path.write_text(out, encoding="utf-8")

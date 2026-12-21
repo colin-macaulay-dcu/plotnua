@@ -1808,16 +1808,17 @@ body.pn-p4 #discover .p4s-lib-cta a:focus-visible{ outline:2px solid var(--p4-iv
   body.pn-p4 #discover .p4s-lib-cta a:hover span{ transform:none; }
 }
 
-/* ==== HOMEPAGE OVERHAUL · CLEAR GARDEN-FIRST ROUTE (founder, 21 Dec 2026) ====
-   The homepage now does four things in order: demonstrate a possibility,
-   make the principal Garden Room route obvious, preview seven further
-   Discoveries, and prove the depth of the research. The former full-screen
-   proposition and oversized five-card showcase are retired. */
+/* ==== HOMEPAGE OVERHAUL · COMPLETE DISCOVERY GALLERY (founder, 21 Dec 2026) ====
+   The interactive garden is the full-width opening experience. It leads
+   directly into the complete Discovery gallery, with Garden Rooms first.
+   The former separate Library journey is retained only for old URLs. */
 @media (min-width:901px){
   body.pn-p4 #heroStage .h6p-stage{
-    width:min(100%,1400px,calc((100svh - 340px) * 1670 / 942));
-    min-width:min(100%,760px);
+    width:100%;
+    min-width:0;
+    max-width:none;
   }
+  body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
 }
 
 body.pn-p4 .home-discoveries{
@@ -1887,21 +1888,6 @@ body.pn-p4 .home-discoveries-primary:hover{
   transform:translateY(-1px);
 }
 body.pn-p4 .home-discoveries-primary:focus-visible{ outline:2px solid var(--p4-ivory); outline-offset:4px; }
-body.pn-p4 .home-discoveries-all{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  margin-top:0;
-  padding:4px 0 7px;
-  color:var(--p4-ivory);
-  border-bottom:1px solid var(--p4-terra-text);
-  font:700 15px/1.2 var(--p4-sans);
-  text-decoration:none;
-}
-body.pn-p4 .home-discoveries-all span{ color:var(--p4-terra-text); }
-body.pn-p4 .home-discoveries-all:hover{ color:var(--p4-terra-text); }
-body.pn-p4 .home-discoveries-all:focus-visible{ outline:2px solid var(--p4-ivory); outline-offset:5px; }
-
 body.pn-p4 .home-discovery-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -1924,6 +1910,12 @@ body.pn-p4 .home-discovery-card.is-priority{
   border-color:var(--p4-terra-text);
   box-shadow:0 0 0 1px rgba(216,114,74,.24),0 20px 42px -26px rgba(0,0,0,.88);
 }
+body.pn-p4 .home-discovery-media{
+  position:absolute;
+  inset:0;
+  display:block;
+}
+body.pn-p4 .home-discovery-media picture{ display:contents; }
 body.pn-p4 .home-discovery-card img{
   display:block;
   width:100%;
@@ -2030,7 +2022,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
     <button type="button" class="brand-info" id="brandInfoBtn"
             aria-expanded="false" aria-controls="brandInfo"
             aria-label="What is PlotNua?"><span aria-hidden="true">i</span></button>
-    <nav class="pn-hdr-nav" aria-label="Main"><a class="pn-hdr-btn is-primary" href="discoveries.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discovery Library</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a></nav>
+    <nav class="pn-hdr-nav" aria-label="Main"><a class="pn-hdr-btn is-primary" href="#discover" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discoveries</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a></nav>
     <span class="pn-hdr-sep" aria-hidden="true"></span>
     <a class="pn-hdr-wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span class="pn-hdr-lb">Chat on WhatsApp</span></a>
     <span class="pn-hdr-search-slot" aria-hidden="true"></span>
@@ -2064,7 +2056,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
 <script src="search.js" defer></script>
 <!-- PLOTNUA SEARCH RAIL v1 · END -->
 <!-- PLOTNUA HEADER v2 · ROW · BEGIN · generated by atlas-tools/pn_header.py — do not hand-edit -->
-<nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-primary" href="discoveries.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discovery Library</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
+<nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-primary" href="#discover" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discoveries</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 <!-- The (i) "What is PlotNua?" button now sits in the global header, beside the brand (atlas-tools/pn_header.py). -->
 <div class="brand-info-pop" id="brandInfo" role="region"
@@ -2167,7 +2159,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
     </div>
   </div>
   <p class="h6p-sr" id="h6p-status" role="status" aria-live="polite"></p>
-  <noscript><p class="h6p-cue">Switching the garden possibilities on and off needs JavaScript. <a href="https://plotnua.ie/discoveries.html">Explore the Discovery Library</a>.</p></noscript>
+  <noscript><p class="h6p-cue">Switching the garden possibilities on and off needs JavaScript. <a href="#discover">Explore the Discoveries</a>.</p></noscript>
 </div>
 <!-- H6 GARDEN COMPONENT · END -->
     </div>
@@ -2178,69 +2170,160 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
 <!-- FA-03 continuation panel removed (founder decision, 25 Oct 2026): Your Plot stays in the main navigation;
      saved ideas and their storage are untouched. -->
 
-<!-- HOMEPAGE DISCOVERY PREVIEW (founder, 21 Dec 2026): the garden is the
-     clearest first route. Eight compact image tiles now follow the interactive
-     garden immediately; Garden Rooms is first and explicitly marked as the
-     place to start. Every title and image already belongs to its Discovery. -->
+<!-- HOMEPAGE DISCOVERY GALLERY (founder, 21 Dec 2026): the garden is the
+     clearest first route. The complete governed collection now follows the
+     interactive garden; Garden Rooms remains first and explicitly marked as
+     the place to start. The standalone Library is no longer a main journey. -->
 <section class="home-discoveries" id="discover" aria-labelledby="homeDiscoveriesTitle">
   <div class="home-discoveries-inner">
     <div class="home-discoveries-head">
       <div>
-        <p class="home-discoveries-kicker">Discovery Library</p>
+        <p class="home-discoveries-kicker">Discoveries</p>
         <h2 class="home-discoveries-title" id="homeDiscoveriesTitle">Start with your garden.</h2>
       </div>
       <div>
-        <p class="home-discoveries-intro">Begin with Garden Rooms, or choose another researched possibility for your home, garden or land.</p>
+        <p class="home-discoveries-intro">Begin with Garden Rooms, then explore every researched possibility for your home, garden or land.</p>
         <div class="home-discoveries-actions">
           <a class="home-discoveries-primary" href="discovery-living-in-the-garden.html">Explore Garden Rooms <span aria-hidden="true">&rarr;</span></a>
-          <a class="home-discoveries-all" href="discoveries.html">View all Discoveries <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
 
-    <div class="home-discovery-grid" aria-label="Eight featured Discoveries">
+    <div class="home-discovery-grid" aria-label="All PlotNua Discoveries">
+    <!-- HOMEPAGE DISCOVERY GALLERY · BEGIN · generated by atlas-tools/build-home-discovery-gallery.py — do not hand-edit -->
       <a class="home-discovery-card is-priority" href="discovery-living-in-the-garden.html">
-        <img src="assets/img/home-garden-room-20261111.webp" alt="AI-generated illustration: a contemporary garden room opening onto an Irish back garden." loading="lazy" decoding="async" width="1448" height="1086">
+        <span class="home-discovery-media"><img src="assets/img/home-garden-room-20261111.webp" alt="AI-generated illustration: a contemporary garden room opening onto an Irish back garden." loading="lazy" decoding="async" width="1448" height="1086"></span>
         <span class="home-discovery-ai">AI-generated</span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Start here &middot; Garden Rooms</span><span class="home-discovery-name">What Could You Build in Your Garden?</span></span>
       </a>
 
+      <a class="home-discovery-card" href="discovery-the-hidden-shelter.html">
+        <span class="home-discovery-media"><img src="assets/disc038/img/DISC-038-POSSIBLE-1024.jpg" alt="An Irish back garden at dusk with an engineered shelter entrance open beside the patio: a steel lid raised on struts above a lit concrete stair leading down to a warmly lit room with a sofa and shelves." loading="lazy" decoding="async" width="1024" height="640"></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Hidden Shelter</span></span>
+      </a>
+
       <a class="home-discovery-card" href="discovery-garden-retreat.html">
-        <picture><source type="image/webp" srcset="assets/img/7d5f5718cf9cd3da-480w.webp 480w, assets/img/7d5f5718cf9cd3da-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/img/7d5f5718cf9cd3da.jpg" alt="An Irish back garden at dusk with a lit timber garden room, a steaming barrel sauna, a hot tub and a plunge pool set among decking and planting." loading="lazy" decoding="async" width="800" height="600"></picture>
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/7d5f5718cf9cd3da-480w.webp 480w, assets/img/7d5f5718cf9cd3da-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/7d5f5718cf9cd3da.jpg" alt="An Irish back garden at dusk with a lit timber garden room, a steaming barrel sauna, a hot tub in use and a plunge pool set among decking and planting." loading="lazy" decoding="async" width="800" height="600"></picture></span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">Garden Retreat</span></span>
       </a>
 
-      <a class="home-discovery-card" href="discovery-the-borrowed-garden.html">
-        <picture><source type="image/webp" srcset="assets/img/75f721f0513e4f37-480w.webp 480w, assets/img/75f721f0513e4f37-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/img/75f721f0513e4f37.jpg" alt="A grower crouching beside raised vegetable beds picking tomatoes into a basket, with the homeowner reading on the patio behind." loading="lazy" decoding="async" width="800" height="600"></picture>
-        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Borrowed Garden</span></span>
-      </a>
-
       <a class="home-discovery-card" href="discovery-above-and-beyond.html">
-        <picture><source type="image/webp" srcset="assets/img/55f2bd4248ec234f-480w.webp 480w, assets/img/55f2bd4248ec234f-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/img/55f2bd4248ec234f.jpg" alt="A sculptural timber pod raised clear of the lawn on splayed legs in an Irish back garden, with a timber stair and deck leading up to it." loading="lazy" decoding="async" width="800" height="600"></picture>
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/55f2bd4248ec234f-480w.webp 480w, assets/img/55f2bd4248ec234f-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/55f2bd4248ec234f.jpg" alt="A sculptural timber pod raised clear of the lawn on splayed legs in an Irish back garden, with a timber stair and deck leading up to it." loading="lazy" decoding="async" width="800" height="600"></picture></span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">Above and Beyond</span></span>
       </a>
 
       <a class="home-discovery-card" href="discovery-natural-swimming-garden.html">
-        <picture><source type="image/webp" srcset="assets/library/img/DISC-031-experience-960-480w.webp 480w, assets/library/img/DISC-031-experience-960-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/disc031/img/DISC-031-experience-960.jpg" alt="A natural swimming pond in a planted Irish garden, with clear turquoise water, water lilies, reeds and a timber deck looking towards a white house." loading="lazy" decoding="async" width="800" height="600"></picture>
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-031-experience-960-480w.webp 480w, assets/library/img/DISC-031-experience-960-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc031/img/DISC-031-experience-960.jpg" alt="A natural swimming pond in a planted Irish garden, with clear turquoise water, water lilies, reeds and a timber deck looking towards a white house." loading="lazy" decoding="async" width="800" height="600"></picture></span>
         <span class="home-discovery-ai">AI-generated</span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Natural Swimming Garden</span></span>
       </a>
 
-      <a class="home-discovery-card" href="discovery-house-as-power-station.html">
-        <picture><source type="image/webp" srcset="assets/img/ce9da2e51c945693-480w.webp 480w, assets/img/ce9da2e51c945693-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/img/ce9da2e51c945693.jpg" alt="An Irish family outside their home at dusk, with solar panels across the roof, a battery unit in the open garage and an electric car charging in the driveway." loading="lazy" decoding="async" width="800" height="600"></picture>
-        <span class="home-discovery-copy"><span class="home-discovery-label">Energy</span><span class="home-discovery-name">The House as a Power Station</span></span>
+      <a class="home-discovery-card" href="discovery-underground-swimming-pool.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-015-03-POOL-MASTER-480w.webp 480w, assets/library/img/DISC-015-03-POOL-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc015/img/DISC-015-POOL-1376.jpg" alt="A long indoor swimming pool in a calm, stone-finished room below ground, with daylight falling from a narrow rooflight onto the water." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Underground Swimming Pool</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-the-water-wall.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-034-02-POSSIBLE-MASTER-480w.webp 480w, assets/library/img/DISC-034-02-POSSIBLE-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc034/img/DISC-034-POSSIBLE-1024.jpg" alt="An Irish back garden with a slim charcoal rainwater-storage wall standing in front of the boundary wall, climbers trained above it and a raised planting bed in front." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Water Wall</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-the-outdoor-room.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-035-02-POSSIBLE-MASTER-480w.webp 480w, assets/library/img/DISC-035-02-POSSIBLE-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc035/img/DISC-035-POSSIBLE-1024.jpg" alt="The terrace behind an Irish house covered by an anthracite adjustable-louvre roof with warm lighting, a glazed side, a dining table and a lounge corner." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Outdoor Room</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-the-resourceful-garden.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-037-02-POSSIBLE-WIDE-MASTER-480w.webp 480w, assets/library/img/DISC-037-02-POSSIBLE-WIDE-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc037/img/DISC-037-HERO-POSSIBLE-1024.jpg" alt="A back garden made productive, with timber raised beds and bean poles, a small green-framed glasshouse, water butts and the open domed hatch of an underground pantry with jars inside, set in a grassy bank." loading="lazy" decoding="async" width="1024" height="273"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Resourceful Garden</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-the-borrowed-garden.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/75f721f0513e4f37-480w.webp 480w, assets/img/75f721f0513e4f37-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/75f721f0513e4f37.jpg" alt="A grower crouching beside raised vegetable beds picking tomatoes into a basket, with the homeowner reading on the patio behind." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Garden</span><span class="home-discovery-name">The Borrowed Garden</span></span>
       </a>
 
       <a class="home-discovery-card" href="discovery-the-home-you-build.html">
-        <img src="assets/disc040/img/DISC-040-POSSIBLE-1024.jpg" alt="A contemporary single-storey stone and timber home with a fully glazed gable and a dark slate roof in the Irish countryside." loading="lazy" decoding="async" width="1024" height="577">
+        <span class="home-discovery-media"><img src="assets/disc040/img/DISC-040-POSSIBLE-1024.jpg" alt="A contemporary single-storey stone and timber home with a fully glazed gable and a dark slate roof, behind a lawn, a gravel drive and a field gate in the Irish countryside." loading="lazy" decoding="async" width="1024" height="577"></span>
         <span class="home-discovery-ai">AI-generated</span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">The Home You Build</span></span>
       </a>
 
+      <a class="home-discovery-card" href="discovery-reinvented-interior.html">
+        <span class="home-discovery-media"><img src="assets/disc039/DISC-039-possible-v2.webp" alt="A contemporary charcoal living room with a sculptural silver-grey sofa and a giant monochrome whale mural." loading="lazy" decoding="async" width="1672" height="941"></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">The Reinvented Interior</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-stay-in-the-house-you-love.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-020-02-POSSIBLE-MASTER-480w.webp 480w, assets/library/img/DISC-020-02-POSSIBLE-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc020/img/DISC-020-POSSIBLE-1024.jpg" alt="A warm Irish living room with a residential lift in slim bronze framing and glass standing beside the doorway to the hall and stairs." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">Stay in the House You Love</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-extend-the-house.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-036-02-POSSIBLE-MASTER-480w.webp 480w, assets/library/img/DISC-036-02-POSSIBLE-MASTER-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc036/img/DISC-036-POSSIBLE-1024.jpg" alt="The back of a rendered Irish semi-detached house with a contemporary single-storey wrap-around extension: a dark flat roof, clerestory glazing, timber cladding and full-height glass doors onto a lit kitchen and dining room." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">Extend the House</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-hidden-cars.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/9aa6c362d5486001-480w.webp 480w, assets/img/9aa6c362d5486001-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/9aa6c362d5486001.jpg" alt="A car raised on a platform lift above an open chamber in the driveway of an Irish period house, with a second car parked in the lit space below." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">Hidden Cars</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-home-exchange.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/1ce6a296e2cd1b22-480w.webp 480w, assets/img/1ce6a296e2cd1b22-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/1ce6a296e2cd1b22.jpg" alt="A terrace outside a Mediterranean house with wooden shutters and bougainvillea, a table and chairs looking out over a bay towards a coastal village." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">Home Exchange</span></span>
+      </a>
+
       <a class="home-discovery-card" href="discovery-a-home-for-art.html">
-        <picture><source type="image/webp" srcset="assets/img/dfb125ba9dd7cd87-480w.webp 480w, assets/img/dfb125ba9dd7cd87-960w.webp 960w" sizes="(max-width:560px) 48vw, (max-width:980px) 48vw, 24vw"><img src="assets/img/dfb125ba9dd7cd87.jpg" alt="A living room with exposed timber beams, hung with large contemporary canvases, with visitors talking and looking at the work." loading="lazy" decoding="async" width="800" height="600"></picture>
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/dfb125ba9dd7cd87-480w.webp 480w, assets/img/dfb125ba9dd7cd87-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/dfb125ba9dd7cd87.jpg" alt="A living room with exposed timber beams, hung with large contemporary canvases, with half a dozen visitors talking and looking at the work." loading="lazy" decoding="async" width="800" height="600"></picture></span>
         <span class="home-discovery-copy"><span class="home-discovery-label">Art</span><span class="home-discovery-name">A Home for Art</span></span>
       </a>
+
+      <a class="home-discovery-card" href="discovery-house-as-power-station.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/ce9da2e51c945693-480w.webp 480w, assets/img/ce9da2e51c945693-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/ce9da2e51c945693.jpg" alt="An Irish family outside their home at dusk, with solar panels across the roof, a battery unit in the open garage and an electric car charging in the driveway." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Energy</span><span class="home-discovery-name">The House as a Power Station</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-hidden-bins.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/3bbcedb3f00a3852-480w.webp 480w, assets/img/3bbcedb3f00a3852-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/3bbcedb3f00a3852.jpg" alt="A compact underground chamber open in the frontage of an Irish home, with three ordinary wheelie bins standing below ground level." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Frontage</span><span class="home-discovery-name">The Hidden Bins</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-hidden-flood-barrier.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-033-IMG-02-DRIVEWAY-POSSIBLE-1024-480w.webp 480w, assets/library/img/DISC-033-IMG-02-DRIVEWAY-POSSIBLE-1024-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc033/img/DISC-033-IMG-02-DRIVEWAY-POSSIBLE-1024.jpg" alt="A barrier risen across the entrance of an Irish driveway, holding back shallow floodwater while the house and the driveway behind it stay dry." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Frontage</span><span class="home-discovery-name">The Hidden Flood Barrier</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-neighbourhood-parcel-house.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/e0d578046cd29bda-480w.webp 480w, assets/img/e0d578046cd29bda-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/e0d578046cd29bda.jpg" alt="An open front door with a shelved unit of parcels inside the porch and a neighbour calling to collect one." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Neighbourhood</span><span class="home-discovery-name">The Neighbourhood Parcel House</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-your-home-on-screen.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/7f49094747879fe4-480w.webp 480w, assets/img/7f49094747879fe4-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/7f49094747879fe4.jpg" alt="An ordinary Irish sitting room during filming, with a camera on a tripod, a boom microphone overhead and two crew at the monitor." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Income</span><span class="home-discovery-name">Your Home On Screen</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-driveway-income.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/img/4a4a1e4b08edaada-480w.webp 480w, assets/img/4a4a1e4b08edaada-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/img/4a4a1e4b08edaada.jpg" alt="An Irish semi-detached house with two cars parked in its two driveway spaces." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Income</span><span class="home-discovery-name">Driveway Income</span></span>
+      </a>
+
+      <a class="home-discovery-card" href="discovery-supper-club-at-home.html">
+        <span class="home-discovery-media"><picture style="display:contents"><source type="image/webp" srcset="assets/library/img/DISC-032-possible-1536-480w.webp 480w, assets/library/img/DISC-032-possible-1536-960w.webp 960w" sizes="(max-width:600px) 86vw, (max-width:900px) 42vw, 25vw"><img src="assets/disc032/img/DISC-032-possible-1536.jpg" alt="A contemporary Irish kitchen and dining room at dusk set up as a supper club, with guests around a candlelit table and a chef serving." loading="lazy" decoding="async" width="800" height="600"></picture></span>
+        <span class="home-discovery-ai">AI-generated</span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Income</span><span class="home-discovery-name">The Supper Club at Home</span></span>
+      </a>
+    <!-- HOMEPAGE DISCOVERY GALLERY · END -->
     </div>
   </div>
 </section>
@@ -2353,7 +2436,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
       <div class="footer-col">
         <h2>Navigation</h2>
         <ul>
-          <li><a href="discoveries.html">Discoveries</a></li>
+          <li><a href="#discover">Discoveries</a></li>
           <!-- LAUNCH-INT-002 — restored. The live site's footer carries this
                item; the new homepage lost it, and it is the only named route
                to the application from the homepage. -->
