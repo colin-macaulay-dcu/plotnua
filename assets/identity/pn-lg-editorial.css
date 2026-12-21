@@ -382,3 +382,161 @@ body.pn-id.pn-pd .lg-gx .pn-dg{ max-width:none; padding:0; }
   body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-t{ font-size:24px; }
   body.pn-id.pn-pd .lg-gx-top{ margin-bottom:14px; }
 }
+
+/* ==== 21 Dec 2026 (founder instruction, draft): three cards, the Wanderlust feature and the "Before you build" guide ==== */
+
+/* THE THREE CARDS. Each has its own accent even when it is not the collection on show: green for Garden Rooms, warm amber
+   for Garden Homes, bright lime for the guide. The collection on show is filled and ticked; keyboard focus is a separate
+   ivory ring. Text stays light on the dark card surfaces. */
+body.pn-id.pn-pd{ --lg-acc-rooms:#7DDB8F; --lg-acc-homes:#F2B04E; --lg-acc-guide:#D4F25C; }
+.lg-gx-opt{ --acc:var(--lg-acc-rooms,#7DDB8F); position:relative; border-color:color-mix(in srgb, var(--acc) 38%, #33453A);
+  box-shadow:inset 0 4px 0 0 var(--acc); padding-top:calc(clamp(14px,1.6vw,20px) + 4px); }
+.lg-gx-opt[data-k="homes"]{ --acc:var(--lg-acc-homes,#F2B04E); }
+.lg-gx-opt--guide{ --acc:var(--lg-acc-guide,#D4F25C); }
+.lg-gx-opt .lg-gx-n{ color:var(--acc); }
+.lg-gx-opt .lg-gx-t::before{ content:""; display:inline-block; width:.42em; height:.42em; border-radius:50%; background:var(--acc); margin:0 .32em .1em 0; vertical-align:middle; }
+.lg-gx-opt--guide .lg-gx-t::before{ border-radius:2px; }
+.lg-gx-opt:hover{ border-color:var(--acc); }
+.lg-gx-opt.is-on{ border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, #1E2721); box-shadow:inset 0 4px 0 0 var(--acc), inset 0 0 0 1.5px var(--acc); }
+.lg-gx-opt.is-on::after{ content:"\2713  Showing"; content:"\2713  Showing" / ""; justify-self:start; margin-top:6px; padding:3px 10px 3px 8px; border-radius:999px;
+  background:var(--acc); color:#14201A; font:700 11px/1.3 var(--p4-sans); letter-spacing:.06em; text-transform:uppercase; }
+.lg-gx-opt:focus{ outline:none; }
+.lg-gx-opt:focus-visible{ outline:3px solid var(--p4-ivory,#F2EBE0); outline-offset:3px; box-shadow:inset 0 4px 0 0 var(--acc), 0 0 0 7px #0E1310; }
+.lg-gx-opt--guide .lg-gx-n span{ display:inline-block; margin-left:.35em; transition:transform .15s; }
+.lg-gx-opt--guide:hover .lg-gx-n span{ transform:translateY(2px); }
+/* Desktop and landscape: the heading, then the three cards in one row across the gallery */
+.lg-gx-switch{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (min-width:1025px){
+  .lg-gx-top{ grid-template-columns:minmax(0,1fr); align-items:start; }
+  .lg-gx-top .lg-gx-switch{ margin:clamp(18px,2vw,26px) 0 0; }
+}
+/* Phones and portrait tablets: the two collections side by side, the guide card directly beneath them, all above the slider */
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px){
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt.is-on{ background:color-mix(in srgb, var(--acc) 14%, #1E2721); }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide{ grid-column:1 / -1; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; align-items:center;
+    padding-top:13px; padding-bottom:12px; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide .lg-gx-t{ font-size:21px; grid-column:1; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide .lg-gx-d{ grid-column:1; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide .lg-gx-n{ grid-column:2; grid-row:1 / span 2; margin:0; white-space:nowrap; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-t::before{ display:none; }
+  .lg-gx-switch--m .lg-gx-opt.is-on::after{ content:"\2713"; content:"\2713" / ""; position:absolute; right:8px; bottom:8px; margin:0; width:20px; height:20px; padding:0;
+    display:grid; place-items:center; font-size:12px; letter-spacing:0; }
+}
+
+/* THE WANDERLUST FEATURE, directly after the maker tiles: title, the winter exterior across the content width with its credit,
+   then one native control for the interior photographs, the floor plan and more exterior views. */
+body.pn-id.pn-pd #wanderlust-gallery.wl-feature{ margin-top:clamp(40px,5vw,72px); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head{ border-top:0; padding-top:0; display:grid; gap:6px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head .lg-title{ font-size:clamp(34px,3.6vw,52px); max-width:none; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-head .lg-stand{ margin-top:4px; max-width:62ch; }
+body.pn-id.pn-pd #wanderlust-gallery > .wl-lead{ position:relative; margin-top:clamp(18px,2.2vw,28px); }
+body.pn-id.pn-pd #wanderlust-gallery > .wl-lead img{ aspect-ratio:2 / 1; object-fit:cover; object-position:50% 42%; }
+/* the credit sits on the photograph, so it is always seen with it */
+body.pn-id.pn-pd #wanderlust-gallery > .wl-lead figcaption{ position:absolute; left:12px; bottom:12px; margin:0; padding:5px 10px; border-radius:8px;
+  background:rgba(17,18,20,.82); font-size:13px; color:#F2EBE0; }
+body.pn-id.pn-pd #wanderlust-gallery > .wl-lead figcaption a{ color:#F2EBE0; text-decoration-color:rgba(242,235,224,.6); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more{ margin-top:clamp(18px,2vw,26px); border:1px solid #3A3C40; border-radius:14px; background:#222326; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more > summary{ list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px;
+  padding:16px 52px 16px 20px; position:relative; color:var(--p4-ivory,#F2EBE0); border-radius:14px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more > summary::-webkit-details-marker{ display:none; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more > summary::after{ content:"+"; position:absolute; right:20px; top:50%; transform:translateY(-50%); font:400 28px/1 var(--p4-sans); color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more[open] > summary::after{ content:"\2212"; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more > summary:focus-visible{ outline:3px solid var(--p4-ivory,#F2EBE0); outline-offset:3px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more-t{ font:600 17px/1.3 var(--p4-sans); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more-n{ font:500 14px/1.4 var(--p4-sans); color:var(--p4-stone,#C2BDB5); }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more-body{ padding:0 20px 24px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more-body > .wl-group:first-child .wl-label{ margin-top:8px; }
+body.pn-id.pn-pd #wanderlust-gallery .wl-more-body .wl-plan{ margin-top:clamp(40px,5vw,64px); }
+@media (max-width:720px){
+  body.pn-id.pn-pd #wanderlust-gallery > .wl-lead img{ aspect-ratio:4 / 3; object-position:50% 44%; }
+  body.pn-id.pn-pd #wanderlust-gallery > .wl-lead figcaption{ left:8px; bottom:8px; font-size:12.5px; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-more > summary{ padding:14px 46px 14px 16px; }
+  body.pn-id.pn-pd #wanderlust-gallery .wl-more-body{ padding:0 14px 18px; }
+}
+
+/* BEFORE YOU BUILD. The jump target clears the sticky header; each part leads with a short answer and a next step, and keeps
+   its longer explanations, the conditions in full and the diagrams in native, collapsed details. */
+body.pn-id.pn-pd .lg-byb{ counter-reset:lgbyb; margin-top:clamp(56px,7vw,104px); }
+body.pn-id.pn-pd .lg-byb > .article{ max-width:var(--pd-max); margin-left:auto; margin-right:auto; box-sizing:border-box; }
+body.pn-id.pn-pd .lg-byb-head{ border-top:4px solid var(--lg-acc-guide,#D4F25C); padding-top:clamp(28px,3.4vw,44px); }
+body.pn-id.pn-pd .lg-byb-h{ margin:0; font-family:var(--p4-serif); font-weight:400; font-size:clamp(40px,5vw,72px); line-height:1.02; letter-spacing:-.015em;
+  color:var(--p4-ivory,#F2EBE0); scroll-margin-top:96px; }
+body.pn-id.pn-pd .lg-byb-head .lg-stand{ margin-top:12px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp .lg-third{ margin-top:24px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp-more{ margin-top:28px; border-top:1px solid #3A3C40; padding-top:18px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp-more p{ font-size:16.5px; line-height:1.65; color:var(--p4-lime,#E7DED0); max-width:68ch; margin:0 0 10px; }
+body.pn-id.pn-pd .lg-byb-sec{ counter-increment:lgbyb; border-top:1px solid #3A3C40; }
+body.pn-id.pn-pd .lg-byb-sec > h2{ display:flex; align-items:center; gap:14px; font-family:var(--p4-serif); font-weight:400; font-size:clamp(32px,3.6vw,48px);
+  line-height:1.08; color:var(--p4-ivory,#F2EBE0); margin:0; scroll-margin-top:96px; }
+body.pn-id.pn-pd .lg-byb-sec > h2::before{ content:counter(lgbyb); flex:0 0 auto; display:grid; place-items:center; width:1.15em; height:1.15em; border-radius:50%;
+  font:700 .5em/1 var(--p4-sans); color:#14201A; background:var(--lg-acc-guide,#D4F25C); }
+body.pn-id.pn-pd .lg-byb .lg-ans{ font-size:clamp(19px,1.5vw,21.5px); line-height:1.55; color:var(--p4-ivory,#F2EBE0); max-width:62ch; margin:18px 0 0; }
+body.pn-id.pn-pd .lg-byb .lg-next{ max-width:62ch; margin:18px 0 0; padding:14px 18px; border-left:4px solid var(--lg-acc-guide,#D4F25C); background:#25272A;
+  font-size:16.5px; line-height:1.6; color:var(--p4-lime,#E7DED0); border-radius:0 10px 10px 0; }
+body.pn-id.pn-pd .lg-byb .lg-next > span:first-child{ display:block; margin-bottom:4px; font:700 12px/1.2 var(--p4-sans); letter-spacing:.18em; text-transform:uppercase; color:var(--lg-acc-guide,#D4F25C); }
+body.pn-id.pn-pd .lg-byb .lg-band{ margin-top:28px; }
+body.pn-id.pn-pd .lg-byb .lg-band .article-section{ padding-top:24px; padding-bottom:0; }
+body.pn-id.pn-pd .lg-byb .lg-band h3, body.pn-id.pn-pd .lg-byb #planning-conditions{ font-family:var(--p4-serif); font-weight:400; font-size:clamp(24px,2.2vw,30px); line-height:1.15; color:var(--p4-ivory,#F2EBE0); margin:0 0 10px; }
+body.pn-id.pn-pd .lg-byb #planning-conditions{ scroll-margin-top:96px; }
+body.pn-id.pn-pd .lg-byb .faq-item summary h4{ margin:0; font:600 17px/1.35 var(--p4-sans); color:var(--p4-ivory,#F2EBE0); }
+body.pn-id.pn-pd .lg-byb .lg-more{ margin-top:16px; border-top:1px solid #3A3C40; border-bottom:1px solid #3A3C40; max-width:80ch; }
+body.pn-id.pn-pd .lg-byb .lg-more + .lg-more{ margin-top:0; border-top:0; }
+body.pn-id.pn-pd .lg-byb .lg-more > summary{ list-style:none; cursor:pointer; position:relative; padding:16px 44px 16px 0; font:600 17px/1.4 var(--p4-sans); color:var(--p4-ivory,#F2EBE0); }
+body.pn-id.pn-pd .lg-byb .lg-more > summary::-webkit-details-marker{ display:none; }
+body.pn-id.pn-pd .lg-byb .lg-more > summary::after{ content:"+"; position:absolute; right:6px; top:50%; transform:translateY(-50%); font:400 26px/1 var(--p4-sans); color:var(--lg-acc-guide,#D4F25C); }
+body.pn-id.pn-pd .lg-byb .lg-more[open] > summary::after{ content:"\2212"; }
+body.pn-id.pn-pd .lg-byb .lg-more > summary:focus-visible{ outline:3px solid var(--p4-ivory,#F2EBE0); outline-offset:2px; }
+body.pn-id.pn-pd .lg-byb .lg-more-a{ padding:0 0 22px; }
+body.pn-id.pn-pd .lg-byb .lg-more-a > p{ font-size:17px; line-height:1.65; color:var(--p4-lime,#E7DED0); max-width:68ch; }
+body.pn-id.pn-pd .lg-byb .lg-more-a .lg-fig{ margin-top:8px; }
+
+/* LINKS ON THE DARK GUIDE SURFACES (21 Dec 2026): one light, warm link colour, the same once visited (no browser purple or
+   blue), underlined; 8:1 or better against every dark background here. */
+body.pn-id.pn-pd .lg-byb a:not([class]), body.pn-id.pn-pd .lg-byb a:not([class]):visited,
+body.pn-id.pn-pd #wanderlust-gallery a:not([class]), body.pn-id.pn-pd #wanderlust-gallery a:not([class]):visited,
+body.pn-id.pn-pd #discover-your-property a:not([class]), body.pn-id.pn-pd #discover-your-property a:not([class]):visited{
+  color:#F4C3A8; text-decoration:underline; text-decoration-color:rgba(244,195,168,.55); text-underline-offset:3px; }
+body.pn-id.pn-pd .lg-byb a:not([class]):hover, body.pn-id.pn-pd #wanderlust-gallery a:not([class]):hover, body.pn-id.pn-pd #discover-your-property a:not([class]):hover{
+  color:var(--p4-ivory,#F2EBE0); text-decoration-color:currentColor; }
+body.pn-id.pn-pd .lg-byb a:focus-visible, body.pn-id.pn-pd #discover-your-property a:focus-visible{ outline:2px solid var(--p4-ivory,#F2EBE0); outline-offset:3px; border-radius:2px; }
+/* the guide's opening question and comparison, sized as parts of one guide rather than as separate chapters */
+body.pn-id.pn-pd .lg-byb #homeowner-answer{ margin-top:clamp(20px,2.4vw,32px); padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,34px); }
+body.pn-id.pn-pd .lg-byb #homeowner-answer h2{ font-size:clamp(26px,2.4vw,34px); line-height:1.12; margin:0 0 10px; max-width:none; }
+body.pn-id.pn-pd .lg-byb #homeowner-answer p{ margin:0; max-width:68ch; }
+body.pn-id.pn-pd .lg-byb .lg-cmp > h2{ font-size:clamp(30px,3.2vw,44px); line-height:1.08; max-width:24ch; }
+body.pn-id.pn-pd .lg-byb .article-section{ padding-top:clamp(36px,4.4vw,60px); padding-bottom:clamp(36px,4.4vw,60px); }
+body.pn-id.pn-pd .lg-byb-head{ border-top:0; }
+body.pn-id.pn-pd .lg-byb-h::before{ content:""; display:block; width:56px; height:4px; border-radius:2px; background:var(--lg-acc-guide,#D4F25C); margin:0 0 22px; }
+/* the comparison carries the same accents as the cards above: green for a garden room, amber for a garden home */
+body.pn-id.pn-pd .lg-byb .lg-cmp .dq-qual > li{ border-top:3px solid var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .lg-cmp .dq-qual > li:nth-child(2){ border-top-color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-cmp .dq-qual > li .dq-cat{ color:var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .lg-cmp .dq-qual > li:nth-child(2) .dq-cat{ color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-notices .kicker{ display:none; }
+body.pn-id.pn-pd .lg-byb .lg-notices{ display:block; }
+body.pn-id.pn-pd .lg-byb .lg-notices > *{ max-width:68ch; }
+body.pn-id.pn-pd .lg-byb #maker-guides{ margin-top:28px; }
+body.pn-id.pn-pd .lg-byb .lg-cost-more{ margin-top:24px; }
+body.pn-id.pn-pd .lg-byb .lg-cost-more p{ font-size:16.5px; line-height:1.65; color:var(--p4-lime,#E7DED0); max-width:68ch; }
+
+/* THE SIMPLIFIED HERO (21 Dec 2026, founder instruction, draft): "Garden Rooms in Ireland" is the only text. The shared
+   Before/Possible component keeps its markup (both images, divider, handle, range input, accessible name and the keyboard
+   instructions read through aria-describedby); on this page its visible words are not shown: the Before and Possible tags,
+   the touch and pointer hints, the Before/Possible jump buttons and the script's "Slide to reveal" cue. The AI-generated
+   illustration label stays: it is the images' provenance label, not hero copy. */
+body.pn-id.pn-pd .d-hero.litg-hero .pn-compare__tag,
+body.pn-id.pn-pd .d-hero.litg-hero .pn-compare__cue,
+body.pn-id.pn-pd .d-hero.litg-hero .pn-compare__help-touch,
+body.pn-id.pn-pd .d-hero.litg-hero .pn-compare__help-pointer,
+body.pn-id.pn-pd .d-hero.litg-hero .pn-compare__jump,
+body.pn-id.pn-pd .d-hero.litg-hero .pn-hero-compare__mtitle{ display:none !important; }
+body.pn-id.pn-pd .d-hero.litg-hero #dHeroCopy h1{ margin:0; }
+@media (min-width:1025px), (orientation:landscape) and (min-width:720px){
+  body.pn-id.pn-pd .d-hero.litg-hero #dHeroCopy{ padding-top:clamp(20px,3vw,40px); padding-bottom:clamp(20px,3vw,40px); }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px){
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy{ padding:14px 18px 14px; }
+  body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy h1{ font-size:clamp(34px, 9.6vw, 46px); line-height:1.02; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m{ margin:12px 0 0; }
+}

@@ -1,7 +1,7 @@
 """Exact editorial additions for the homeowner-answer release.
 
 The existing page proofs still validate the complete original editorial material.
-Each declared addition must occur once, immediately after the page's main tag.
+Each declared addition must occur once, immediately after the page's main tag (or the anchor its entry names).
 """
 
 DECLARED = {
@@ -18,7 +18,9 @@ DECLARED = {
         "block": "<div class=\"article\">\n<section class=\"article-section pn-brief\" id=\"homeowner-answer\" aria-labelledby=\"homeowner-answer-heading\">\n  <h2 id=\"homeowner-answer-heading\">How can your house make and store its own electricity?</h2>\n  <p>Solar panels can generate electricity for use in your home. A battery can store some of that energy for later, and surplus electricity can be exported where you have a suitable arrangement. Start with when your household uses electricity, then look at sizing and grant eligibility. The guide also explains the separate idea of reusing heat from computing.</p>\n</section>\n</div>"
     },
     "discovery-living-in-the-garden.html": {
-        "main": "<main id=\"pn-main\">",
+        # 21 Dec 2026 (founder instruction, draft): on Living in the Garden the answer opens the "Before you build" guide,
+        # which follows the on-page gallery and the Wanderlust feature; it comes directly after the guide's heading.
+        "main": "<!-- PN-LG-GUIDE · HEAD · END -->",
         "block": "<div class=\"article\">\n<section class=\"article-section pn-brief\" id=\"homeowner-answer\" aria-labelledby=\"homeowner-answer-heading\">\n  <h2 id=\"homeowner-answer-heading\">Can you live in a garden room in Ireland?</h2>\n  <p>Start by deciding whether you need an extra room for the existing home or a separate place to live. A garden office or studio and an independent dwelling have different planning considerations. Check which use fits your plans before you ask a maker for a quote. For buying and price comparisons, see the <a href=\"garden-room-prices-ireland.html\">Irish garden room prices guide</a>.</p>\n</section>\n</div>"
     },
     "discovery-natural-swimming-garden.html": {
