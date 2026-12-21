@@ -12,10 +12,13 @@ Written BEFORE the page was restructured, against a pinned snapshot of the produ
   C  every text block in the guarded region is present, the same number of times, except the declared
      removals (the duplicated Journey panels), the declared corrections and the declared additions;
   L  every link, image source and id in the guarded region survives (as a set), plus only the declared
-     additions; both Atlas / My Plot routes and every inbound anchor still resolve;
+     additions; every inbound anchor still resolves; and (21 Dec 2026, founder instruction, draft PR #289)
+     the page carries NO Eircode entry point: no your-plot.html?discovery= link or route anywhere in it,
+     the Maker Explorer's data included;
   O  the six chapters run 01-06 in order; the supplier gallery and Maker Explorer sit in chapter 04;
-     the decision (chapter 06) is the closing panel and carries both routes, A and B;
-  F  route B is free, has no form, input or script, and promises no matching, budget fit, referral,
+     the decision (chapter 06) is the closing panel and carries Route A, Explore yourself, and not the
+     removed Route B (Let PlotNua do the homework);
+  F  the decision has no form, input or script and promises no matching, budget fit, referral,
      commission or introduction; no placeholder ("To research", "TBC", "lorem") is published; the
      garden plan says it is illustrative and not to scale;
   D  tags balance; every <details> is native and collapsed.
@@ -64,6 +67,11 @@ REMOVED = [
     "A garden room →", "A garden home →",
 ]
 REMOVED_LINKS = ["#the-same-building", "#sg-track"]   # targets of the removed continue link and card; both ids remain
+# 21 Dec 2026 (founder instruction, draft PR #289): the page's Eircode entry points are removed: chapter 06 Route B
+# and the gallery's two-option card. The two Your Plot routes are no longer links on this page; rule L below refuses
+# them if they come back.
+REMOVED_LINKS += ROUTES
+EIRCODE_ENTRY = re.compile(r'(?:href="|"href":")your-plot\.html\?discovery=')
 LOGHOUSE_INDEX_LINK = ("#p-rec6hBlyxKfJEA6C5", "#p-recTtoSx6LPDVshuk")
 CORR = []
 ADDED = []          # new text blocks (chapter labels, approved new copy); populated below from ADDED_FILE
@@ -247,8 +255,8 @@ def check(src, base):
         ref_ids = [i for c in _x.get("showcaseReferences", []) + _x.get("atAGlance", []) for i in c.get("ids", [])]
     for i in ids - set(base["ids"]) - set(ADDED_IDS) - set(ref_ids):
         bad.append("L undeclared id: " + i)
-    for r in ROUTES:
-        if 'href="%s"' % r not in body: bad.append("L Atlas / My Plot route missing: " + r)
+    if EIRCODE_ENTRY.search(src):
+        bad.append("L an Eircode entry point is on the page: " + EIRCODE_ENTRY.search(src).group(0))
     for a in INBOUND:
         if 'id="%s"' % a not in src: bad.append("L inbound anchor missing: #" + a)
     # O
@@ -269,14 +277,13 @@ def check(src, base):
         if not (body.find("</main>") < dec < pos[5] and pos[5] - dec < 4000):
             bad.append("O the decision must be chapter 06, in the closing panel")
     dec = body[body.find('id="discover-your-property"'):] if 'id="discover-your-property"' in body else ""
-    for k in ("Explore yourself", "Let PlotNua do the homework"):
-        if k not in dec: bad.append("O route missing from the decision: " + k)
+    if "Explore yourself" not in dec: bad.append("O route missing from the decision: Explore yourself")
+    if "Let PlotNua do the homework" in re.sub(r"<!--.*?-->", " ", dec, flags=re.S):
+        bad.append("O the removed Route B is in the decision")
     # F
     if dec:
         if re.search(r"<form\b|<input\b|<textarea\b|<select\b|<script\b|workers\.dev|fetch\s*\(", dec, re.I):
             bad.append("F the decision carries a form, input or script")
-        if "Free for homeowners" not in norm(re.sub(r"<[^>]+>", " ", dec)):
-            bad.append("F route B must say it is free for homeowners")
         vis = norm(re.sub(r"<!--.*?-->|<[^>]+>", " ", dec, flags=re.S))
         if PROMISE.search(vis):
             bad.append("F the decision makes a commercial promise: " + PROMISE.search(vis).group(0))
@@ -318,14 +325,15 @@ FAULTS = [
                                                 lambda m: str(int(m.group(1)) + 1) + m.group(2), s, count=1), "C"),
     ("a price block removed", lambda s: re.sub(r"<li><span class=\"dq-fact\">\d+ do not publish.*?</li>", "", s, count=1, flags=re.S), "C"),
     ("a notice dropped", lambda s: s.replace("Separately, tell Building Control.", "", 1), "C"),
-    ("an Atlas route removed", lambda s: s.replace('href="your-plot.html?discovery=residential"', 'href="your-plot.html"'), "L"),
+    ("an Eircode route put back in the decision", lambda s: s.replace('<p class="lg-route-k">Explore yourself</p>', '<p class="lg-route-k">Explore yourself</p><a href="your-plot.html?discovery=residential">A home</a>', 1), "L"),
+    ("an Eircode route put back in the Maker Explorer", lambda s: s.replace('"href":"garden-buildings.html#/homes/"', '"href":"your-plot.html?discovery=residential"', 1), "L"),
+    ("Route B put back", lambda s: s.replace('<p class="lg-route-k">Explore yourself</p>', '<p class="lg-route-k">Explore yourself</p><p>Let PlotNua do the homework</p>', 1), "O"),
     ("the explorer anchor renamed", lambda s: s.replace('id="explore-makers"', 'id="makers"', 1), "L"),
     ("a supplier link changed", lambda s: s.replace('href="https://yardbox.co.uk/"', 'href="https://example.com/"', 1), "L"),
     ("chapters reordered", lambda s: s.replace('id="lg-ch02"', 'id="lg-chX"', 1).replace('id="lg-ch05"', 'id="lg-ch02"', 1).replace('id="lg-chX"', 'id="lg-ch05"', 1), "O"),
     ("route A dropped", lambda s: s.replace("Explore yourself", "Explore", 99), "O"),
-    ("free statement removed", lambda s: s.replace("Free for homeowners", "For homeowners", 99), "F"),
     ("a form added to the decision", lambda s: s.replace('id="discover-your-property">', 'id="discover-your-property"><form></form>', 1), "F"),
-    ("a matching promise added", lambda s: s.replace("<p class=\"lg-free\">Free for homeowners.", "<p class=\"lg-free\">Free for homeowners. We match you with the best maker.", 1), "F"),
+    ("a matching promise added", lambda s: s.replace('<p class="lg-route-k">Explore yourself</p>', '<p class="lg-route-k">Explore yourself</p><p>We match you with the best maker.</p>', 1), "F"),
     ("placeholder published", lambda s: s.replace("</main>", "<p>To research</p></main>", 1), "F"),
     ("plan scale label removed", lambda s: s.replace("not to scale", "", 99).replace("Not to scale", "", 99), "F"),
     ("details opened", lambda s: s.replace('<details class="faq-item">', '<details class="faq-item" open>', 1), "D"),
@@ -363,7 +371,7 @@ def main():
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
     print("DISC-008 CONTENT GUARD · OK — head, hero slider, every text block, link, image and id, six chapters, "
-          "one decision with both routes, no placeholders, illustrative plan, balanced markup")
+          "one decision with Route A and no Eircode entry point, no placeholders, illustrative plan, balanced markup")
     return 0
 
 

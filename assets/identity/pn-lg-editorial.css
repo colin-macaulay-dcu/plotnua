@@ -270,3 +270,7 @@ body.pn-id.pn-pd #wanderlust-gallery .wl-plan-open a{ color:var(--p4-terra-text,
   .d-hero.pn-hero-compare--std .lg-gb-pair--m{ grid-template-columns:1fr 1fr; }
 }
 @media (prefers-reduced-motion:reduce){ .lg-gb-btn{ transition:none; } }
+
+/* Chapter 06 with one route (21 Dec 2026, founder instruction, draft PR #289: Route B removed). A lone route takes the
+   single, centred column the panel already uses below 1024px, instead of half of an empty two-column grid. */
+.lg-routes:has(> .lg-route:only-child){ grid-template-columns:minmax(0,1fr); max-width:640px; margin-left:auto; margin-right:auto; }
