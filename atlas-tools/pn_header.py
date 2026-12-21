@@ -9,12 +9,12 @@ module and requires byte equality, so no page can carry a different header.
 
 The header is two fenced blocks:
   BAR  before the generated search rail: brand · Discovery Library · PlotArt · GridNua · My Plot ·
-       WhatsApp · (the Search pill's seat). On phones the destinations hide.
-  ROW  after the search rail: the phone row (Discovery Library · PlotArt · GridNua · My Plot),
+       WhatsApp · Search. On phones the destinations hide behind Menu.
+  ROW  after the search rail: the phone Menu (Discovery Library · PlotArt · GridNua · My Plot),
        hidden above 720px. Exactly one of the two navigations is rendered at any width,
        and the DOM order gives the visual focus order at every width:
        desktop  brand > Discovery Library > PlotArt > GridNua > My Plot > WhatsApp > Search
-       phone    brand > WhatsApp > Search > Discovery Library > PlotArt > GridNua > My Plot
+       phone    brand > Search > Menu > Discovery Library > PlotArt > GridNua > My Plot
 
 GRIDNUA (founder authorisation 29 Oct 2026): a fourth destination, after PlotArt, in GridNua's
 weathered bronze, linking to gridnua/ (/gridnua/ on root-absolute pages).
@@ -115,10 +115,10 @@ ICON_PLOT = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-
 JS = "assets/identity/pn-header.js?v=1"   # versioned so a cached copy never outlives a change
 MENU_JS = "assets/identity/pn-menu.js?v=1"   # phone Menu (founder approval 30 Oct 2026): Escape / outside tap / scroll close
 CONTACT = ("contact.html", "Contact")   # phone Menu panel only (founder approval 30 Oct 2026); not in the desktop bar
-# PlotArt: the approved PlotArt logo (founder approval 31 Oct 2026), replacing the framed-picture glyph. A small raster,
-# root-absolute so it resolves from every page depth; 20 x 20 reserved (no layout shift); decorative (the label follows).
-ICON_ART = ('<img class="pn-hdr-art" src="/assets/brand/plotart-p-48.webp" srcset="/assets/brand/plotart-p-96.webp 2x" '
-            'width="20" height="20" alt="" decoding="async">')
+# PlotArt: the current Organic P stacked identity (founder approval 19 Nov 2026), not the retired painted-P tile.
+# It is decorative here because the visible PlotArt label follows it.
+ICON_ART = ('<img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" '
+            'width="22" height="22" alt="" decoding="async">')
 # GridNua: the GridNua glyph, a small grid with a warm centre (29 Oct 2026)
 ICON_GRID = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" '
              'aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/>'
