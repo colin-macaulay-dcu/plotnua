@@ -1215,6 +1215,7 @@ const LG_USE_FILE = 'governance/living-garden-gallery-use-2026-12-21.json';
 const LG_USE_SHA = '85efbdbae47936b91f78eef9df30cf3236a38b486f1ae6fd6145c41ffae81249';
 const LG_PAGE = 'discovery-living-in-the-garden.html';
 const LG_USE = (() => {
+  if (!existsSync(join(ROOT, LG_PAGE))) return { absent: true };   /* a tree without the page (the guards' synthetic proofs) */
   try {
     const raw = readFileSync(join(ROOT, LG_USE_FILE));
     if (createHash('sha256').update(raw).digest('hex') !== LG_USE_SHA) return { error: 'record does not match its pinned SHA-256' };
@@ -1226,7 +1227,7 @@ const LG_USE = (() => {
   } catch (e) { return { error: 'record unreadable (' + e.message + ')' }; }
 })();
 const lgUse = (r) => {
-  if (!LG_USE || LG_USE.error || !LG_USE.data || !r) return null;
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data || !r) return null;
   const ill = (LG_USE.rec.illustrations.items || []).find(i => i.asset === r.asset);
   if (!ill) return null;
   if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== ill.sha256 || r.decision_ref !== ill.card_decision
@@ -1990,7 +1991,8 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
   /* PN-FDR-2026-12-21-LIVING-GARDEN-GALLERY-USE. Every approved illustration binds (lgUse), and every AI image in the page's
      gallery data is one the decision names. Supplier images there still answer to P4. */
   const N = 'P16 discovery-living-in-the-garden.html gallery shows only its approved AI illustrations';
-  if (!LG_USE || LG_USE.error || !LG_USE.data) bad(N, (LG_USE && LG_USE.error) || 'gallery data unreadable');
+  if (LG_USE && LG_USE.absent) ok(N, 'page not present');
+  else if (!LG_USE || LG_USE.error || !LG_USE.data) bad(N, (LG_USE && LG_USE.error) || 'gallery data unreadable');
   else {
     const problems = [], named = LG_USE.rec.illustrations.items.map(i => i.asset);
     for (const a of named) { const g = lgUse(records.find(x => x.asset === a)); if (!g) problems.push(`${a}: no record`); else if (!g.ok) problems.push(`${a}: ${g.why}`); }
