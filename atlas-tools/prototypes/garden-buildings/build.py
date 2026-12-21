@@ -402,7 +402,10 @@ def main():
     sys.path.insert(0, str(ROOT / 'atlas-tools'))
     import pn_header
     page = 'garden-buildings.html'
-    out = tpl.replace('<!--HEAD-->', pn_header.head_block(page)).replace('<!--BAR-->', pn_header.bar(page, False, False)) \
+    # Shared header (PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE): rendered exactly as pn_header renders it for an approved
+    # page. The page has no banner of its own, so by the shared rule the PlotNua bar is the page's <header>.
+    banner = not pn_header.has_own_banner(tpl[tpl.index('<body'):])
+    out = tpl.replace('<!--HEAD-->', pn_header.head_block(page)).replace('<!--BAR-->', pn_header.bar(page, pn_header.RAIL_BEGIN in tpl, banner)) \
              .replace('<!--ROW-->', pn_header.row(page)) \
              .replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     OUT.write_text(out, encoding='utf-8')

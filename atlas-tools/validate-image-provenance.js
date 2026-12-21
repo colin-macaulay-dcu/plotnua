@@ -1146,6 +1146,67 @@ for (const d of derivatives) if (d && d.asset) derivSet.set(d.asset, d);
    A routine edit (e.g. artefact removal) may stand on a page instead of its source; the record still describes
    what the visitor sees, so P8 requires its label there and P9 counts it as published. This only widens what
    P8 checks; it never lets a page show a derivative of a declared AI image without the label. */
+/* PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE (founder approval, 21 Dec 2026, draft PR #289 at bfc64f4b).
+   Named image uses on ONE page, garden-buildings.html: the 48 building illustrations on their own buildings'
+   tiles, ranges and details; DISC-008 on the Garden Rooms choice card; BIOBUILDS Wanderlust exterior 05 on the
+   Garden Homes choice card and exterior 04 on the Wanderlust tile, range and detail. The record is pinned by
+   SHA-256, so changing it means changing this file in review. gbUse() binds a use to the page's own data
+   (dg-data): the right asset hash, on the right building or card, with its recorded caption or linked credit.
+   It grants nothing else: any other page, placement or image falls through to the checks as before (P11). */
+const GB_USE_FILE = 'governance/garden-buildings-page-use-2026-12-21.json';
+const GB_USE_SHA = '412ed6143aaa67b4eb3fe09f263b5be83600ae33e3493b9a16e790ad29119890';
+const GB_USE = (() => {
+  try {
+    const raw = readFileSync(join(ROOT, GB_USE_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== GB_USE_SHA) return { error: 'record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== 'PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE' || rec.page !== 'garden-buildings.html'
+        || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-21') return { error: 'record is not the pinned decision' };
+    if (!existsSync(join(ROOT, rec.page))) return { rec, data: null };
+    const m = readFileSync(join(ROOT, rec.page), 'utf8').match(/<script type="application\/json" id="dg-data">([\s\S]*?)<\/script>/);
+    return { rec, data: m ? JSON.parse(m[1]) : null };
+  } catch (e) { return { error: 'record unreadable (' + e.message + ')' }; }
+})();
+const gbUse = (r) => {
+  if (!GB_USE || GB_USE.error || !GB_USE.data || !r) return null;
+  const { rec, data } = GB_USE;
+  const src = x => ((x && x.img) || {}).src;
+  const ill = (rec.illustrations.items || []).find(i => i.asset === r.asset);
+  if (ill) {
+    if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== ill.sha256 || r.decision_ref !== ill.card_decision
+        || r.atlas_product_id !== ill.atlas_product_id || r.visible_caption !== ill.visible_caption) return { ok: false, why: 'record differs from the approved use' };
+    const on = (data.products || []).filter(x => src(x) === r.asset);
+    if (on.length !== 1 || on[0].id !== ill.atlas_product_id) return { ok: false, why: 'not on exactly its own building' };
+    if (on[0].img.kind !== 'ai' || on[0].img.caption !== ill.visible_caption) return { ok: false, why: 'label or caption changed' };
+    return { ok: true };
+  }
+  const cc = rec.choice_card_illustration;
+  if (cc && cc.asset === r.asset) {
+    if (r.sha256 !== cc.sha256) return { ok: false, why: 'hash differs from the approved use' };
+    const on = (data.choices || []).filter(c => src(c) === r.asset);
+    if (on.length !== 1 || on[0].key !== 'rooms' || on[0].img.kind !== 'ai' || !/^AI/.test(on[0].img.label || '')) return { ok: false, why: 'not on the Garden Rooms choice card with its AI label' };
+    return { ok: true };
+  }
+  const sp = rec.supplier_photographs;
+  const ph = sp && (sp.items || []).find(i => i.asset === r.asset);
+  if (ph) {
+    if (r.sha256 !== ph.sha256 || (r.rights_ref || {}).atlas_permission_ref !== sp.atlas_permission_ref
+        || (r.rights_ref || {}).organisation_code !== sp.organisation_code) return { ok: false, why: 'record differs from the approved use' };
+    const credited = x => x.img.kind === 'photo' && x.img.credit === sp.credit && x.img.creditLink === sp.credit_url;
+    const onCards = (data.choices || []).filter(c => src(c) === r.asset);
+    const onHomes = ((data.homes || {}).products || []).filter(x => src(x) === r.asset);
+    const onRooms = (data.products || []).filter(x => src(x) === r.asset);
+    if (onRooms.length) return { ok: false, why: 'shown on a Garden Rooms listing' };
+    const wantCard = ph.placements.includes('garden-homes-choice-card');
+    const wantTile = ph.placements.includes('wanderlust-gallery-tile');
+    if (wantCard !== (onCards.length === 1 && onCards[0].key === 'homes') || onCards.length > 1) return { ok: false, why: 'choice-card placement differs from the approval' };
+    if (wantTile !== (onHomes.length === 1 && /Wanderlust/.test(onHomes[0].name || '') && onHomes[0].m === 'biobuilds') || onHomes.length > 1) return { ok: false, why: 'Wanderlust tile placement differs from the approval' };
+    if (![...onCards, ...onHomes].every(credited)) return { ok: false, why: 'linked BIOBUILDS credit missing' };
+    return { ok: true };
+  }
+  return null;
+};
+
 const shownPages = (asset) => {
   const out = new Set(found.get(asset) || []);
   for (const d of derivatives)
@@ -1423,7 +1484,11 @@ console.log('-'.repeat(74));
           && r.asset.startsWith(prefix)
           && file?.sha256 === r.sha256
           && r.supplier_label === label
-          && pages?.size === 1 && pages.has(page);
+          && pages?.has(page)
+          /* PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE: exterior 04 and 05 may also appear on garden-buildings.html,
+             only in the placements gbUse() binds (with the linked credit). No other page. */
+          && [...pages].every(pg => pg === page || (pg === 'garden-buildings.html' && gbUse(r)?.ok === true))
+          && (pages.size === 1 || ['BIOBUILDS-Wanderlust-48-exterior-04.jpg', 'BIOBUILDS-Wanderlust-48-exterior-05.jpg'].includes(filename));
         if (!permitted) { fail('permission scope does not cover hosting the imagery'); continue; }
         const body = readFileSync(join(ROOT, page), 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
         const figures = [...body.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)].map(match => match[0]);
@@ -1798,7 +1863,14 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const cardException = founderCardException(r);
       if (cardException) {
         for (const page of onPages) {
-          if (page !== cardException.page) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+          if (page !== cardException.page) {
+            /* PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE: the one further page, bound by gbUse(). */
+            const g = page === 'garden-buildings.html' ? gbUse(r) : null;
+            if (!g) { missing.push(`${r.asset}: shown on ${page}, outside its decision's page`); continue; }
+            if (!g.ok) { missing.push(`${r.asset} on ${page}: ${g.why}`); continue; }
+            if (!readFileSync(join(ROOT, page), 'utf8').includes(r.visible_caption)) missing.push(`${r.asset} on ${page}: caption missing`);
+            continue;
+          }
           if (!readFileSync(join(ROOT, page), 'utf8').includes(cardException.caption)) missing.push(`${r.asset} on ${page}: exception caption missing`);
         }
         continue;
@@ -1849,6 +1921,35 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     ? bad('P9 no declared record describes an unreferenced asset',
           `${stale.length}: ${stale.slice(0, 3).map(r => r.asset).join(', ')}`)
     : ok('P9 no declared record describes an unreferenced asset');
+}
+
+/* ── P15 · garden-buildings.html shows only founder-approved local images ─ */
+{
+  /* PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE. Every approved use must bind (gbUse), and every image the page's
+     data shows from this site must be one the decision names (or a supplier image the grant checks above cover). */
+  const N = 'P15 garden-buildings.html shows only its approved image uses';
+  if (!existsSync(join(ROOT, 'garden-buildings.html'))) ok(N, 'page not present');
+  else if (!GB_USE || GB_USE.error || !GB_USE.data) bad(N, (GB_USE && GB_USE.error) || 'page data unreadable');
+  else {
+    const { rec, data } = GB_USE, problems = [];
+    const named = [...rec.illustrations.items.map(i => i.asset), rec.choice_card_illustration.asset, ...rec.supplier_photographs.items.map(i => i.asset)];
+    for (const a of named) {
+      const r = records.find(x => x.asset === a);
+      const g = gbUse(r);
+      if (!g) problems.push(`${a}: no record`); else if (!g.ok) problems.push(`${a}: ${g.why}`);
+    }
+    const srcs = [];
+    const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'img' && v && v.src) srcs.push(v.src); else walk(v); } };
+    walk(data);
+    for (const s of new Set(srcs.filter(s => !/^https?:/.test(s)))) {
+      const r = records.find(x => x.asset === s);
+      if (named.includes(s)) continue;
+      if (r && r.class === 'SUPPLIER_IMAGE') continue;   // P4 checks its grant on every page
+      problems.push(`${s}: not named by the decision`);
+    }
+    if (problems.length) bad(N, problems.slice(0, 5).join('; '));
+    else ok(N, `${named.length} approved uses bound to their building, card, caption or credit`);
+  }
 }
 
 /* ── P10 · no AI illustration shares a surface with a supplier name ───── */
