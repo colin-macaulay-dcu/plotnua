@@ -40,11 +40,11 @@ const WRAPPED = ["index.html", "your-plot.html", "404.html"];
 const SKIPPED = [...DISCOVERIES, ...WRAPPED];                 // get a skip link
 const FOOTER  = ["index.html", "404.html", "about.html", "contact.html",
                  "privacy.html", "terms.html", "cookie-policy.html", ...DISCOVERIES];
-// 19 Oct 2026 (Phase 4, founder-approved): the homepage carousel is replaced
-// by the Discovery showcase, so index.html leaves CAROUSEL and is held to the
-// stronger SHOWCASE contract in L4 below. 404.html keeps its carousel.
+// The homepage has its own compact eight-tile Discovery preview, so index.html
+// leaves CAROUSEL and is held to the stronger HOME_PREVIEW contract in L4.
+// 404.html keeps its carousel.
 const CAROUSEL = ["404.html"];
-const SHOWCASE = "index.html";
+const HOME_PREVIEW = "index.html";
 
 const DISC025 = "disc025-borrowed-garden-check.html";
 // Re-stamped 12 October 2026 for the founder-authorised G6 preparation
@@ -204,44 +204,38 @@ for (const f of CAROUSEL) {
   else bad("L4 " + f, `tablist=${falseTab} group=${grouped} role=tab x${realTabs}`);
 }
 
-// ---- L4 · the homepage showcase: no tab interface, featured five + Library
+// ---- L4 · homepage: garden-first eight-tile preview + full Library route --
 {
-  /* What the carousel rule protected (no false ARIA tab pattern, and every
-     Discovery reachable from the homepage) is asserted for the showcase that
-     replaced it -- more strictly: no tablist, tab or tabpanel ANYWHERE on the
-     page. 22 Oct 2026 (founder: homepage consolidation): the homepage shows
-     exactly the five featured Discoveries (FEATURED), each linked once as a
-     showcase card and nothing else, plus the "Explore all Discoveries" route;
-     and every public Discovery (the independent list at the top of this file)
-     must be linked from that route's destination, the Discovery Library, so
-     none becomes unreachable from the homepage. */
-  const FEATURED = [
-    "discovery-living-in-the-garden.html", "discovery-the-borrowed-garden.html",
-    "discovery-a-home-for-art.html", "discovery-driveway-income.html",
+  /* The interactive garden hands directly to eight real Discoveries. Garden
+     Rooms must remain first and visually designated as the priority route;
+     the other seven keep the preview broad. There is no false tabs pattern,
+     and the full Library remains one obvious step away. */
+  const PREVIEW = [
+    "discovery-living-in-the-garden.html",
+    "discovery-garden-retreat.html",
+    "discovery-the-borrowed-garden.html",
+    "discovery-above-and-beyond.html",
+    "discovery-natural-swimming-garden.html",
     "discovery-house-as-power-station.html",
+    "discovery-the-home-you-build.html",
+    "discovery-a-home-for-art.html",
   ];
-  const t = code(read(SHOWCASE));
+  const t = code(read(HOME_PREVIEW));
   const tabRoles = (t.match(/role="(tablist|tab|tabpanel)"/g) || []).length;
   const ariaSel = (t.match(/aria-selected=/g) || []).length;
-  const a = t.indexOf('<section class="discover p4-showcase" id="discover"');
+  const a = t.indexOf('<section class="home-discoveries" id="discover"');
   const sect = a > -1 ? t.slice(a, t.indexOf("</section>", a)) : "";
-  const cards = [...sect.matchAll(/<a class="p4s-go" href="([^"]+)">/g)].map(m => m[1]);
-  const missing = FEATURED.filter(d => cards.filter(c => c === d).length !== 1);
-  const extra = cards.filter(c => !FEATURED.includes(c));
-  /* 22 Oct 2026 (founder, final visual refinement): the Library route is the
-     text link beneath the featured cards, exactly once; the large CTA button
-     beside the heading is retired. */
-  /* 12 Nov 2026 (founder): the Library intro also carries one prominent text
-     route, "Explore the Discovery Library", beside its supporting copy. Both
-     routes exactly once; no third link (and no CTA button) to the Library. */
-  const all = (sect.match(/<div class="d-all p4s-all-link"><a href="discoveries\.html">Explore all Discoveries &rarr;<\/a><\/div>/g) || []).length === 1
-    && (sect.match(/<p class="p4s-lib-cta"><a href="discoveries\.html">Explore the Discovery Library <span aria-hidden="true">&rarr;<\/span><\/a><\/p>/g) || []).length === 1
-    && (sect.match(/href="discoveries\.html"/g) || []).length === 2;
+  const cards = [...sect.matchAll(/<a class="home-discovery-card[^"]*" href="([^"]+)">/g)].map(m => m[1]);
+  const exactOrder = cards.length === PREVIEW.length && cards.every((c, i) => c === PREVIEW[i]);
+  const priority = /<a class="home-discovery-card is-priority" href="discovery-living-in-the-garden\.html">/.test(sect)
+    && /Start here &middot; Garden Rooms/.test(sect);
+  const libraryRoute = (sect.match(/<a class="home-discoveries-all" href="discoveries\.html">View all Discoveries/g) || []).length === 1
+    && (sect.match(/href="discoveries\.html"/g) || []).length === 1;
   const lib = code(read("discoveries.html"));
   const unlisted = DISCOVERIES.filter(d => !lib.includes(`href="${d}"`));
-  if (sect && !tabRoles && !ariaSel && !missing.length && !extra.length && all && !unlisted.length)
-    ok("L4 " + SHOWCASE + " showcase: no tab interface, the " + FEATURED.length + " featured Discoveries linked once, Library route present, all " + DISCOVERIES.length + " Discoveries in the Library");
-  else bad("L4 " + SHOWCASE, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} missing=[${missing.join(",")}] extra=[${extra.join(",")}] exploreAll=${all} unlisted=[${unlisted.join(",")}]`);
+  if (sect && !tabRoles && !ariaSel && exactOrder && priority && libraryRoute && !unlisted.length)
+    ok("L4 " + HOME_PREVIEW + " garden-first preview: eight ordered tiles, one Library route, all " + DISCOVERIES.length + " Discoveries in the Library");
+  else bad("L4 " + HOME_PREVIEW, `section=${!!sect} tabRoles=${tabRoles} aria-selected=${ariaSel} exactOrder=${exactOrder} priority=${priority} libraryRoute=${libraryRoute} cards=[${cards.join(",")}] unlisted=[${unlisted.join(",")}]`);
 }
 
 // ---- L5 · footer heading hierarchy ----------------------------------------
