@@ -14292,8 +14292,8 @@
     },
     {
       "asset": "assets/brand/plotart-logo-stacked.svg",
-      "sha256": "4aae517073470fb8a8eed21aa073e8a2a07190c3c96004b71eb082a3acc2a97a",
-      "bytes": 53387,
+      "sha256": "c48d4ab53e25872c2c69ba529457742dd48672eb6b63046d1b22612421744792",
+      "bytes": 53379,
       "class": "BRAND_MARK",
       "what": "The PlotArt Organic P header logo, stacked: the Organic P centred above the PlotArt wordmark, warm ivory #F4F0EB on transparent; used for: PlotArt page headers (62 px high, 50 px on phones) and the PlotArt Studio and Review Desk header",
       "brand": {
