@@ -17,8 +17,8 @@ atlas-tools/pn_header.py renders for it, and nothing else.
   G5  WHATSAPP: one link per header, exactly the approved destination, new tab,
       noopener noreferrer, labelled, no prefilled text; the homepage footer
       contact is unchanged (the homepage has exactly two wa.me links)
-  G6  DESTINATIONS: Discovery Library and My Plot exist; My Plot always links to
-      your-plot.html?myplot=1; About and Contact are not in the primary navigation
+  G6  DESTINATIONS: Discoveries leads to the complete homepage gallery and My Plot
+      links to your-plot.html?myplot=1; About and Contact are not in the primary navigation
       (they stay in every footer)
   G7  HOMEPAGE: the (i) button exists once, inside the header, controlling the
       existing "What is PlotNua?" panel
@@ -100,11 +100,15 @@ def main():
             bad("G5 %s: the header WhatsApp control is not exactly the approved one" % name)
         if re.search(r"wa\.me/[^\"]*\?text=", t): bad("G5 %s: a prefilled WhatsApp message appeared" % name)
         # G6 destinations
-        for h in (H.LIBRARY[0], H.PLOT[0]):
-            if not (ROOT / h.split("?")[0]).exists(): bad("G6 destination %s missing" % h)
+        if not (ROOT / "index.html").exists() or 'id="discover"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
+            bad("G6 the homepage Discoveries gallery is missing")
+        if not (ROOT / H.PLOT[0].split("?")[0]).exists(): bad("G6 destination %s missing" % H.PLOT[0])
         if H.PLOT[0] != "your-plot.html?myplot=1": bad("G6 My Plot must link to your-plot.html?myplot=1")
-        if '<circle cx="10" cy="10" r="7.25"/>' not in H.ICON_LIBRARY: bad("G6 the Discovery Library icon is not the approved compass")
+        if H.LIBRARY != ("#discover", "Discoveries"): bad("G6 Discoveries must lead to the homepage gallery")
+        if '<circle cx="10" cy="10" r="7.25"/>' not in H.ICON_LIBRARY: bad("G6 the Discoveries icon is not the approved compass")
         for blk in bars + rows:
+            ds = re.findall(r'<a class="pn-hdr-btn [^"]*is-primary[^"]*" href="([^"]+)"', blk)
+            if ds != [H.href(name, H.LIBRARY[0])]: bad("G6 %s: the Discoveries link is %s" % (name, ds))
             mp = re.findall(r'<a class="pn-hdr-btn [^"]*is-myplot[^"]*" href="([^"]+)" data-myplot', blk)
             if mp != [H.href(name, "your-plot.html?myplot=1")]: bad("G6 %s: the My Plot link is %s" % (name, mp))
         # About and Contact stay out of the desktop bar (23 Oct 2026). Founder approval 30 Oct 2026:

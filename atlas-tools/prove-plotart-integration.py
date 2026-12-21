@@ -7,7 +7,7 @@ Prints "PLOTART INTEGRATION · OK" only when:
 
   N1  every page that carries the PlotNua header (pn_header.HEADER_PAGES) has, in
       BOTH the desktop navigation and the phone row, exactly three destinations in
-      this order: Discovery Library, PlotArt, My Plot (renamed from Your Plot, founder
+      this order: Discoveries, PlotArt, My Plot (renamed from Your Plot, founder
       approval 28 Oct 2026). PlotArt points to plotart/ (/plotart/ on the
       root-absolute 404 page) and never carries aria-current; My Plot points to
       your-plot.html?myplot=1.
@@ -28,7 +28,7 @@ def need(ok, msg):
     if not ok:
         problems.append(msg)
 
-ORDER = ["Discovery Library", "PlotArt", "GridNua", "My Plot"]   # GridNua added 29 Oct 2026 (founder authorisation)
+ORDER = ["Discoveries", "PlotArt", "GridNua", "My Plot"]   # Discoveries now opens the complete homepage gallery
 BAR = re.compile(r"<!-- PLOTNUA HEADER v2 · BAR · BEGIN.*?BAR · END -->", re.S)
 ROW = re.compile(r"<!-- PLOTNUA HEADER v2 · ROW · BEGIN.*?ROW · END -->", re.S)
 
@@ -96,4 +96,4 @@ if problems:
     for x in problems[:40]:
         print("  " + x)
     sys.exit(1)
-print("PLOTART INTEGRATION · OK — N1-N4 · %d header pages carry Discovery Library > PlotArt > GridNua > My Plot; A Home for Art links the declared PlotArt destinations; public galleries and proposed home hosting remain distinct" % len(pn_header.HEADER_PAGES))
+print("PLOTART INTEGRATION · OK — N1-N4 · %d header pages carry Discoveries > PlotArt > GridNua > My Plot; A Home for Art links the declared PlotArt destinations; public galleries and proposed home hosting remain distinct" % len(pn_header.HEADER_PAGES))

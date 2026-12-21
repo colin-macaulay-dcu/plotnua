@@ -8,13 +8,13 @@ and atlas-tools/prove-global-header.py re-renders every page's header from this
 module and requires byte equality, so no page can carry a different header.
 
 The header is two fenced blocks:
-  BAR  before the generated search rail: brand · Discovery Library · PlotArt · GridNua · My Plot ·
+  BAR  before the generated search rail: brand · Discoveries · PlotArt · GridNua · My Plot ·
        WhatsApp · Search. On phones the destinations hide behind Menu.
-  ROW  after the search rail: the phone Menu (Discovery Library · PlotArt · GridNua · My Plot),
+  ROW  after the search rail: the phone Menu (Discoveries · PlotArt · GridNua · My Plot),
        hidden above 720px. Exactly one of the two navigations is rendered at any width,
        and the DOM order gives the visual focus order at every width:
-       desktop  brand > Discovery Library > PlotArt > GridNua > My Plot > WhatsApp > Search
-       phone    brand > Search > Menu > Discovery Library > PlotArt > GridNua > My Plot
+       desktop  brand > Discoveries > PlotArt > GridNua > My Plot > WhatsApp > Search
+       phone    brand > Search > Menu > Discoveries > PlotArt > GridNua > My Plot
 
 GRIDNUA (founder authorisation 29 Oct 2026): a fourth destination, after PlotArt, in GridNua's
 weathered bronze, linking to gridnua/ (/gridnua/ on root-absolute pages).
@@ -39,7 +39,7 @@ CSS = "assets/identity/pn-header.css"
 FONTS = "/assets/fonts/pn-fonts.css?v=1"   # self-hosted fonts (seo_pn_fonts.py, 27 Nov 2026); was Google Fonts
 
 # The approved destinations. Changing one here changes it everywhere.
-LIBRARY = ("discoveries.html", "Discovery Library")
+LIBRARY = ("#discover", "Discoveries")  # founder decision 21 Dec 2026: complete gallery lives on the homepage
 PLOT = ("your-plot.html?myplot=1", "My Plot")    # founder approval 28 Oct 2026 (was "Your Plot")
 PLOTART = ("plotart/", "PlotArt")       # founder decision 27 Oct 2026: immediately after Discovery Library
 GRIDNUA = ("gridnua/", "GridNua")       # founder authorisation 29 Oct 2026: after PlotArt, bronze
@@ -105,7 +105,7 @@ HOME_INFO = ('<button type="button" class="brand-info" id="brandInfoBtn"\n'
              '        aria-expanded="false" aria-controls="brandInfo"\n'
              '        aria-label="What is PlotNua?"><span aria-hidden="true">i</span></button>')
 
-# Discovery Library: a small compass, the discovery icon (Direction C, founder approval 28 Oct 2026)
+# Discoveries: the approved compass now leads to the complete homepage gallery.
 ICON_LIBRARY = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" '
                 'stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/>'
                 '<path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg>')
@@ -138,6 +138,8 @@ STRIP_RX = [re.compile(r"\n?<!-- PLOTNUA HEADER v2 · %s · BEGIN.*?<!-- PLOTNUA
 
 
 def href(page, h):
+    if h == LIBRARY[0]:
+        return "#discover" if page == "index.html" else "/#discover"
     return ("/" + h) if page in ROOTABS else h
 
 
@@ -146,7 +148,7 @@ def _dest(page, cls_extra=""):
     for (h, label), cls, icon in ((LIBRARY, "is-primary", ICON_LIBRARY), (PLOTART, "is-secondary is-art", ICON_ART),
                                   (GRIDNUA, "is-secondary is-grid", ICON_GRID),
                                   (PLOT, "is-secondary is-myplot", ICON_PLOT)):
-        cur = ' aria-current="page"' if page == h else ""
+        cur = ' aria-current="page"' if h == LIBRARY[0] and page == "index.html" else (' aria-current="page"' if page == h else "")
         if h == PLOT[0]:   # the saved state is drawn by pn-header.js (read-only)
             out.append('<a class="pn-hdr-btn %s" href="%s" data-myplot aria-label="My Plot">%s<span>%s</span>'
                        '<span class="pn-hdr-count" aria-hidden="true" hidden></span></a>' % (cls, href(page, h), icon, label))

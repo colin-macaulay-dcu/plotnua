@@ -26,6 +26,7 @@ from html.parser import HTMLParser
 import sys as _jc_sys, os as _jc_os
 _jc_sys.path.insert(0, _jc_os.path.dirname(_jc_os.path.abspath(__file__)))
 from journey_cta_exemption import strip_journey_cta  # the one permitted addition (15 Nov 2026)
+from premium_discovery_header_exemption import strip_global_header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-hidden-bins.html"
@@ -77,7 +78,7 @@ def parts(html):
     s = html.index('<main id="pn-main"'); e = html.index("</main>") + len("</main>")
     head = html[:html.index("</head>")]
     for l in ALLOWED_LINKS: head = head.replace("\n" + l, "")
-    pre = html[html.index("</head>"):s].replace(" pn-hero-onetitle", "")
+    pre = strip_global_header(html[html.index("</head>"):s]).replace(" pn-hero-onetitle", "")
     return head, pre, html[s:e], html[e:]
 
 
