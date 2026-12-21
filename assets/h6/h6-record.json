@@ -2,9 +2,9 @@
  "schema": "plotnua.h6-component.v1",
  "what_this_is": "H6 \u00b7 HOMEPAGE GARDEN COMPONENT (\"Discover What's Possible\"), staging candidate, 25 Oct 2026.",
  "files": {
-  "assets/h6/h6.css": "b1f5c80c868e0d27b97db61738d4169f8b51793dbb85ec58f867f27a2dce180c",
+  "assets/h6/h6.css": "2bf2b74cad89ac2d475834f3e47fb1038af24971d203f6e5323483af6541e044",
   "assets/h6/h6.js": "b0bae249e32a688b8b5b3d31a98c8240fab4478c5ce001ef88fc71809beb4162",
-  "assets/h6/stage-snippet.part": "c24c89c02bd2ca24dab0910e4bd18873efe06ed1a509ef1463d2eade1a0bc8db"
+  "assets/h6/stage-snippet.part": "13255ac56f1feff9120dac45b5696ac72056ae2f8101567c935e1ad294af486c"
  },
  "images": {
   "assets/h6/img/H6-garden-base-v6-1677.avif": "d694caf99b96d4bf93f489a844020fde671781a8af53ea30c2d40194c8d6e9e6",

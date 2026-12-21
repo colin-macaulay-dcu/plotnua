@@ -63,7 +63,7 @@ def render(record):
     href = record["href"]
     priority = href == PRIORITY
     cls = "home-discovery-card is-priority" if priority else "home-discovery-card"
-    label = "Start here &middot; Garden Rooms" if priority else html.escape(record["category"])
+    label = html.escape(record["category"])
     if priority:
         media = ('<img src="assets/img/home-garden-room-20261111.webp" '
                  'alt="AI-generated illustration: a contemporary garden room opening onto an Irish back garden." '

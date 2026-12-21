@@ -1949,12 +1949,50 @@ body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
     width:auto;
     min-width:0;
     margin:0;
-    padding:0 26px 22px;
+    padding:0 26px 112px;
     overflow:auto;
     border-left:1px solid rgba(248,245,236,.12);
     background:linear-gradient(145deg,#27292b,#202223);
   }
   body.pn-p4 #heroStage .h6p-caption.is-on{ max-height:none; }
+  body.pn-p4 #heroStage .h6p-gallery-cta{
+    position:relative;
+    z-index:2;
+    grid-column:2;
+    grid-row:3;
+    align-self:end;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin:0 26px 26px;
+    padding:18px 0 0;
+    color:var(--p4-ivory);
+    border-top:1px solid rgba(248,245,236,.28);
+    font:600 clamp(23px,2vw,31px)/1.08 var(--p4-serif);
+    text-decoration:none;
+  }
+  body.pn-p4 #heroStage .h6p-gallery-cta-arrow{
+    display:grid;
+    flex:0 0 46px;
+    width:46px;
+    height:46px;
+    place-items:center;
+    color:#1b1d1e;
+    background:var(--p4-terra-text);
+    border-radius:50%;
+    font:700 23px/1 var(--p4-sans);
+    transition:transform .24s ease,background .24s ease;
+  }
+  body.pn-p4 #heroStage .h6p-gallery-cta:hover .h6p-gallery-cta-arrow,
+  body.pn-p4 #heroStage .h6p-gallery-cta:focus-visible .h6p-gallery-cta-arrow{
+    transform:translateY(4px);
+    background:#f19b76;
+  }
+  body.pn-p4 #heroStage .h6p-gallery-cta:focus-visible{
+    outline:2px solid var(--p4-ivory);
+    outline-offset:6px;
+  }
   body.pn-p4 #heroStage .h6p-psbar{
     grid-column:1;
     grid-row:1 / -1;
@@ -1964,6 +2002,14 @@ body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
     margin:0 12px 12px;
   }
   body.pn-p4 #heroStage .h6p.cue-empty .h6p-deck{ margin-top:0; padding-top:26px; }
+}
+
+@media (max-width:1099px), (max-height:619px){
+  body.pn-p4 #heroStage .h6p-gallery-cta{ display:none; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.pn-p4 #heroStage .h6p-gallery-cta-arrow{ transition:none; }
 }
 
 body.pn-p4 .home-discoveries{
@@ -2240,10 +2286,14 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
       <p class="h6p-ai"><b>AI-generated illustration</b></p>
     </div>
   </div>
+  <a class="h6p-gallery-cta" href="#discover">
+    <span>Explore all possibilities</span><span class="h6p-gallery-cta-arrow" aria-hidden="true">&darr;</span>
+  </a>
   <p class="h6p-sr" id="h6p-status" role="status" aria-live="polite"></p>
   <noscript><p class="h6p-cue">Switching the garden possibilities on and off needs JavaScript. <a href="https://plotnua.ie/discoveries.html">Explore the Discovery Library</a>.</p></noscript>
 </div>
 <!-- H6 GARDEN COMPONENT · END -->
+
     </div>
 
   </div>
@@ -2254,7 +2304,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
 
 <!-- HOMEPAGE DISCOVERY GALLERY (founder, 21 Dec 2026): the complete governed
      collection follows the interactive garden without a second introduction;
-     Garden Rooms remains first and explicitly marked as the place to start.
+     Garden Rooms remains first while every Discovery is presented equally.
      The standalone Library is no longer a main journey. -->
 <section class="home-discoveries" id="discover" aria-label="PlotNua Discoveries">
   <div class="home-discoveries-inner">
@@ -2263,7 +2313,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
       <a class="home-discovery-card is-priority" href="discovery-living-in-the-garden.html">
         <span class="home-discovery-media"><img src="assets/img/home-garden-room-20261111.webp" alt="AI-generated illustration: a contemporary garden room opening onto an Irish back garden." loading="lazy" decoding="async" width="1448" height="1086"></span>
         <span class="home-discovery-ai">AI-generated</span>
-        <span class="home-discovery-copy"><span class="home-discovery-label">Start here &middot; Garden Rooms</span><span class="home-discovery-name">What Could You Build in Your Garden?</span></span>
+        <span class="home-discovery-copy"><span class="home-discovery-label">Space</span><span class="home-discovery-name">What Could You Build in Your Garden?</span></span>
       </a>
 
       <a class="home-discovery-card" href="discovery-the-hidden-shelter.html">
