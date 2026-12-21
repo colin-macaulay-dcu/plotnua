@@ -34,6 +34,9 @@
    collection that old #/g/… addresses belong to. */
 (function(){
   'use strict';
+  /* Every position the engine sets is a jump, never an animation: a page may set scroll-behavior:smooth, and an animated
+     restore lands short while the page settles. */
+  const jump = y => { try { window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   function mount(root, C, o){
@@ -147,8 +150,8 @@
       if (quiet) return false;                           /* an embedded first view: the page keeps its own position */
       const last = sessionStorage.getItem(LAST), saved = spos()[location.hash || H('/')];
       if (last) sessionStorage.removeItem(LAST);
-      if (saved != null) { window.scrollTo(0, saved); return true; }
-      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center' }); return true; } }
+      if (saved != null) { jump(saved); return true; }
+      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; } }
       return false;
     }
 
@@ -187,7 +190,7 @@
       const st = parse();
       let placed = false;
       if (st.item) detail(st); else if (st.group) range(st); else { placed = gallery(st, quiet); shown = location.hash || H('/'); }
-      if (st.group) window.scrollTo(0, Math.max(0, TOP()));
+      if (st.group) jump(TOP());
       return placed;
     }
     /* Leaving this collection for another view of the same page (the opening choices): remember the gallery's place. */
@@ -223,7 +226,7 @@
       if (was && was !== k && ctl[was]) ctl[was].leave();
       const placed = k ? ctl[k].render() : (choices(), false);
       const now = k || '';
-      if (now !== was && !placed) window.scrollTo(0, 0);
+      if (now !== was && !placed) jump(0);
       was = now;
     }
     window.addEventListener('pagehide', () => { if (was && ctl[was]) ctl[was].leave(); });
@@ -256,8 +259,8 @@
       const switched = ready && was !== k;
       const swTop = sw ? sw.getBoundingClientRect().top : 0;
       const placed = ctl[k].render(false), inRange = /^#\/[a-z0-9-]+\/g\//.test(location.hash);
-      if (!ready && !placed && !inRange) window.scrollTo(0, Math.max(0, X.top()));   /* arriving at a gallery address */
-      else if (switched && !placed && sw) window.scrollTo(0, window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
+      if (!ready && !placed && !inRange) jump(X.top());   /* arriving at a gallery address */
+      else if (switched && !placed && sw) jump(window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
       ready = true; was = k; mark(k);
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -266,9 +269,19 @@
     window.addEventListener('pagehide', () => { if (was && routeOf(location.hash)) ctl[was].leave(); try { sessionStorage.setItem(PK, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY) })); } catch (e) {} });
     window.addEventListener('hashchange', render);
     render();
+    /* Arriving at one of the page's own anchors (#planning-conditions): the gallery above it is drawn while the page loads
+       and a tile whose image cannot load becomes a text tile, so the anchor is placed again once the page has loaded. */
+    const target = () => { const h = location.hash; if (h.length < 2 || routeOf(h)) return null; try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } };
+    if (location.hash.length > 1 && !routeOf(location.hash)) {   /* the target is further down the page, not parsed yet */
+      let own = false;                                   /* once the visitor scrolls, the page is theirs */
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => window.addEventListener(e, () => { own = true; }, { once: true, passive: true }));
+      const place = () => { const t = target(); if (t && !own) t.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      window.addEventListener('load', place, { once: true });
+      root.addEventListener('error', () => requestAnimationFrame(place), true);
+    }
     try {
       const nav = (performance.getEntriesByType('navigation')[0] || {}).type, p = JSON.parse(sessionStorage.getItem(PK) || 'null');
-      if (nav === 'back_forward' && p && p.h === location.hash && !routeOf(location.hash)) window.scrollTo(0, p.y);
+      if (nav === 'back_forward' && p && p.h === location.hash && !routeOf(location.hash)) jump(p.y);
     } catch (e) {}
   }
   window.PNDiscoveryGallery = { mount, mountChoices, mountInline, esc };
