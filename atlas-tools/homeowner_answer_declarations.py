@@ -19,9 +19,10 @@ DECLARED = {
     },
     "discovery-living-in-the-garden.html": {
         # 21 Dec 2026 (founder instruction, draft): on Living in the Garden the answer opens the "Before you build" guide,
-        # which follows the on-page gallery and the Wanderlust feature; it comes directly after the guide's heading.
+        # which follows the on-page gallery and the Wanderlust feature; it comes directly after the guide's heading. Final
+        # editorial pass (same day): a one-line answer, with the room/home comparison directly beneath it.
         "main": "<!-- PN-LG-GUIDE · HEAD · END -->",
-        "block": "<div class=\"article\">\n<section class=\"article-section pn-brief\" id=\"homeowner-answer\" aria-labelledby=\"homeowner-answer-heading\">\n  <h2 id=\"homeowner-answer-heading\">Can you live in a garden room in Ireland?</h2>\n  <p>Start by deciding whether you need an extra room for the existing home or a separate place to live. A garden office or studio and an independent dwelling have different planning considerations. Check which use fits your plans before you ask a maker for a quote. For buying and price comparisons, see the <a href=\"garden-room-prices-ireland.html\">Irish garden room prices guide</a>.</p>\n</section>\n</div>"
+        "block": "<div class=\"article\">\n<section class=\"article-section pn-brief\" id=\"homeowner-answer\" aria-labelledby=\"homeowner-answer-heading\">\n  <h2 id=\"homeowner-answer-heading\">Can you live in a garden room in Ireland?</h2>\n  <p>Not in a garden room built without planning permission: nobody may sleep in one. A garden home can be lived in, if it meets the 2026 conditions below.</p>\n</section>\n</div>"
     },
     "discovery-natural-swimming-garden.html": {
         "main": "<main id=\"pn-main\">",

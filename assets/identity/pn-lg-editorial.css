@@ -540,3 +540,61 @@ body.pn-id.pn-pd .d-hero.litg-hero #dHeroCopy h1{ margin:0; }
   body.pn-id.pn-pd .d-hero.litg-hero.pn-hero-compare #dHeroCopy h1{ font-size:clamp(34px, 9.6vw, 46px); line-height:1.02; }
   body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m{ margin:12px 0 0; }
 }
+/* The images' disclosure stays visible beside the slider at every width (final editorial pass, 21 Dec 2026): on wide screens,
+   where the shared component hides its control bar, the bar shows here as a small label on the picture, carrying only the
+   "AI-generated illustration" disclosure (its hints and buttons stay hidden above; the keyboard instructions stay readable). */
+@media (min-width:1025px), (orientation:landscape) and (min-width:720px){
+  body.pn-id.pn-pd .d-hero.litg-hero .pn-compare--hero.is-live .pn-compare__bar{ display:flex; position:absolute; right:16px; bottom:16px; left:auto; top:auto;
+    z-index:4; width:auto; margin:0; padding:5px 10px; border:0; border-radius:8px; background:rgba(17,18,20,.74); pointer-events:none; }
+  body.pn-id.pn-pd .d-hero.litg-hero .pn-compare--hero.is-live .pn-compare__bar > span{ font-size:12px !important; opacity:1 !important; color:#F2EBE0; }
+  body.pn-id.pn-pd .d-hero.litg-hero .pn-compare--hero.is-live .pn-compare__bar .pn-compare__help{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+}
+/* FINAL EDITORIAL PASS (21 Dec 2026): the opening answer and the compact comparison read as one card under the heading;
+   Planning and use carries separate Garden rooms and Garden homes entries. */
+body.pn-id.pn-pd .lg-byb-head{ padding-top:clamp(20px,2.6vw,36px); padding-bottom:0; }
+body.pn-id.pn-pd .lg-byb-h::before{ margin-bottom:16px; }
+body.pn-id.pn-pd .lg-byb-head .lg-stand{ margin-top:8px; }
+body.pn-id.pn-pd .lg-byb #homeowner-answer{ margin:clamp(16px,2vw,24px) auto 0; border-radius:18px 18px 0 0; box-shadow:none; padding-bottom:6px; }
+body.pn-id.pn-pd .lg-byb #homeowner-answer h2{ font-size:clamp(22px,2.2vw,30px); margin-bottom:6px; }
+body.pn-id.pn-pd .lg-byb #homeowner-answer p{ font-size:16px; line-height:1.5; }
+body.pn-id.pn-pd .lg-byb .lg-cmp{ margin-top:0; padding:14px clamp(20px,2.6vw,34px) clamp(18px,2.2vw,26px); background:#2E3033; border-radius:0 0 18px 18px; border-top:0; }
+body.pn-id.pn-pd .lg-byb .lg-cmp2{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp2 > li{ display:grid; align-content:start; gap:4px; margin:0; padding:12px 14px 14px; background:#25272A; border-radius:12px;
+  border-top:3px solid var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .lg-cmp2 > li.is-home{ border-top-color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-cmp2-k{ font:700 11.5px/1.2 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .is-home .lg-cmp2-k{ color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-cmp2-f{ font-family:var(--p4-serif); font-size:clamp(19px,1.7vw,24px); line-height:1.15; color:var(--p4-ivory,#F2EBE0); }
+body.pn-id.pn-pd .lg-byb .lg-cmp2-q{ font-size:14px; line-height:1.45; color:var(--p4-lime,#E7DED0); }
+body.pn-id.pn-pd .lg-byb .lg-cmp .lg-third{ margin-top:12px; padding:2px 0 2px 14px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp .lg-third-k{ margin-bottom:4px; font-size:11px; }
+body.pn-id.pn-pd .lg-byb .lg-cmp .lg-third p:not(.lg-third-k){ font-size:14.5px; line-height:1.5; }
+body.pn-id.pn-pd .lg-byb .lg-pu{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; max-width:80ch; }
+body.pn-id.pn-pd .lg-byb .lg-pu-e{ padding:14px 16px 16px; background:#25272A; border-radius:12px; border-top:3px solid var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .lg-pu-e.is-home{ border-top-color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-pu-e h3{ margin:0 0 6px; font:700 12px/1.2 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--lg-acc-rooms,#7DDB8F); }
+body.pn-id.pn-pd .lg-byb .lg-pu-e.is-home h3{ color:var(--lg-acc-homes,#F2B04E); }
+body.pn-id.pn-pd .lg-byb .lg-pu-e p{ margin:0 0 8px; font-size:15.5px; line-height:1.55; color:var(--p4-lime,#E7DED0); max-width:none; }
+body.pn-id.pn-pd .lg-byb .lg-pu-e p:last-child{ margin-bottom:0; }
+body.pn-id.pn-pd .lg-byb .lg-pu-e .lg-pu-more{ font-size:14px; color:var(--p4-stone,#C2BDB5); }
+body.pn-id.pn-pd .lg-byb .lg-more-a .lg-notices{ padding:0; border:0; }
+@media (max-width:720px){
+  body.pn-id.pn-pd .lg-byb{ margin-top:40px; }
+  body.pn-id.pn-pd .lg-byb-h{ font-size:40px; }
+  body.pn-id.pn-pd .lg-byb-head .lg-stand{ font-size:16px; }
+  body.pn-id.pn-pd .lg-byb #homeowner-answer{ padding:16px 16px 4px; }
+  body.pn-id.pn-pd .lg-byb #homeowner-answer p{ font-size:15px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp{ padding:12px 12px 16px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp2{ gap:8px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp2 > li{ padding:10px 10px 12px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp2-f{ font-size:18px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp2-q{ font-size:13px; }
+  body.pn-id.pn-pd .lg-byb .lg-pu{ grid-template-columns:minmax(0,1fr); gap:10px; }
+  body.pn-id.pn-pd .lg-byb .article-section{ padding-top:32px; padding-bottom:32px; }
+  body.pn-id.pn-pd .lg-byb-sec > h2{ font-size:32px; }
+}
+@media (max-width:720px){
+  body.pn-id.pn-pd .lg-byb > .article{ padding-left:18px; padding-right:18px; }
+  body.pn-id.pn-pd .lg-byb .lg-cmp2-k{ letter-spacing:.1em; font-size:11px; }
+  body.pn-id.pn-pd .lg-byb #homeowner-answer h2{ font-size:24px; }
+}

@@ -1044,8 +1044,8 @@
    ]
   },
   {
-   "section": "the six-chapter narrative (chapters 01-05 and their labels), the In Brief summary, the early price-guide box, and the AI illustration repeated from the hero",
-   "why": "21 Dec 2026, founder instruction (draft follow-up): \"Rebuild the information section under 'Before you build' ... Consolidate repeated editorial copy and use expandable detail for longer explanations and diagrams.\" The guide now runs: a brief comparison of a garden room and a garden home, then Planning and use, Will it fit? and What will it cost?, each with a short answer and a next step. Removed here is narrative that restated the same idea (the house is full, the garden is not; three uses of one building) and the chapter labels of the retired sequence; the In Brief paragraph, whose every fact remains in the guide (30 m2 garden room, 32-45 m2 garden home, two notices, 2030, the separate 25 m2 Building Regulations threshold) and whose Garden Retreat link is kept in the comparison; the early price-guide box, a second link to garden-room-prices-ireland.html, which the homeowner answer and the cost part still carry; the \"Since July 2026, somebody can live in it.\" and \"Could your garden do this?\" headings, whose text sits unchanged in the collapsed details that replace them; and the full-width repeat of the hero's AI illustration (DISC-008 POSSIBLE stays in the hero and the Library card). No planning condition, official source link, price figure or caution is removed: rule C still counts every one of them.",
+   "section": "the six-chapter narrative (chapters 01-05 and their labels), the In Brief summary, the early price-guide box, the AI illustration repeated from the hero, the long-form room/home comparison and the Wanderlust intro line",
+   "why": "21 Dec 2026, founder instructions (draft follow-up and its final editorial pass): \"Rebuild the information section under 'Before you build' ... Consolidate repeated editorial copy and use expandable detail for longer explanations and diagrams\"; \"Merge the opening answer and room/home comparison into one compact comparison immediately below the heading. In 'Planning and use', give Garden Rooms and Garden Homes separate short entries with clear labels and one practical next step\"; \"Shorten the Wanderlust intro to one line, or remove it\". Removed here: narrative that restated one idea (the house is full, the garden is not; three uses of one building) and the chapter labels of the retired sequence; the In Brief paragraph, whose facts all remain in the guide; a second link box to the price guide, which the cost part still carries; the full-width repeat of the hero's AI illustration (it stays in the hero and on the Library card); the long-form comparison's heading, lead and two cards, whose explanatory notes now sit, word for word, in the Garden rooms and Garden homes entries under Planning and use, with the compact comparison under the heading; the use paragraph (its garden-offices link stays in the cost part) and the sauna and Garden Retreat sentences, whose two links are kept in the Garden rooms entry; the earlier single short answer for Planning and use, replaced by the two entries; and the Wanderlust intro line (the title, the lead photograph, its credit and the 'See inside and the floor plan' control cover it). No planning condition, official source link, price figure or caution is removed: rule C still counts every one of them.",
    "blocks": [
     "Since 27 July 2026, two different buildings can go at the end of an Irish back garden without a planning application, if the conditions are met. A garden room of up to 30 m² — an office, studio or gym where nobody sleeps. And, new in 2026, a detached garden home of 32 to 45 m² that somebody can live in, with two notices to file and a window that closes at the end of 2030. The Building Regulations keep their own, separate 25 m² threshold. Below: what changed, what counts towards each limit, and how to check your own garden. Thinking of a sauna or a hot tub instead? Garden Retreat covers how the same rules read for each.",
     "Comparing prices? Read PlotNua’s guide to garden room prices in Ireland → Published ranges grouped by what each price covers, and a quote checklist.",
@@ -1061,6 +1061,10 @@
     "Somewhere for somebody to live An adult child who cannot afford to move out. A parent who would rather be near than far. This one is new. Until 2026 it was the single thing a garden building could not do.",
     "The building does not decide what happens inside it.",
     "Since July 2026, somebody can live in it.",
+    "A garden room and a garden home are not the same project.",
+    "Which rules apply comes down to one question: will anybody sleep there?",
+    "A garden room Up to 30 m², and nobody sleeps there. The older garden-structure exemption, raised from 25 m² to 30 m² in July 2026, counting everything already built under it. No notice to the council. Human habitation is expressly excluded, and the use must be incidental to the enjoyment of the house — a home office or a gym, not premises.",
+    "A garden home At least 32 m², and somebody can live there. The new exemption. At least 32 m², and no more than 45 m² counting anything already built under the garden-structure exemption. It may only be occupied in conjunction with the main house, and cannot be sold or subdivided.",
     "Could your garden do this?",
     "A room of its own, with space to make it yours.",
     "The opportunity",
@@ -1082,7 +1086,10 @@
     "The practicalities",
     "The practicalities.",
     "What the regulations require, kept apart from our practical guidance.",
-    "AI-generated illustration"
+    "AI-generated illustration",
+    "See the exterior, interior and one-bedroom layout shown in the BIOBUILDS Irish configurator.",
+    "Some are built for one purpose, such as a garden sauna: compare garden saunas in Ireland and what each maker publishes.",
+    "Start with what you need the extra space for. If you work from home, compare garden offices for year-round comfort and broadband. For a studio, think about daylight and storage. For a gym or leisure room, check the usable floor space and ventilation. Then compare the makers for the type of room you want."
    ],
    "links": [],
    "imgs": [
@@ -1092,16 +1099,24 @@
   }
  ],
  "beforeYouBuild": {
-  "why": "21 Dec 2026, founder instruction (draft follow-up): the third card's guide, \"Before you build\", and the BIOBUILDS Wanderlust feature directly after the maker tiles. New text blocks and ids, declared exactly.",
-  "planningWordingCheck": "The two new short answers restate conditions already on the page, checked again on 21 Dec 2026 against S.I. No. 340 of 2026 (Class 3A: 32-45 m2 counting earlier garden structures; 0.6 m from any wall or party boundary; 25 m2 private open space kept; occupied only in conjunction with the main house, not sold or subdivided, no short-term letting; notice to the planning authority at least 14 days before work starts; started and completed by 31 December 2030) and the July 2026 garden-structure change to 30 m2 (S.I. No. 338 of 2026, per Circular PL 02/2026). A garden room is said to need no planning application only \"if it meets the garden-structure conditions\".",
+  "why": "21 Dec 2026, founder instructions (draft follow-up and final editorial pass): the third card's guide, \"Before you build\", and the BIOBUILDS Wanderlust feature directly after the maker tiles. New text blocks and ids, declared exactly.",
+  "planningWordingCheck": "New planning sentences restate conditions already on the page, checked on 21 Dec 2026 against S.I. No. 340 of 2026 (Class 3A: 32-45 m2 counting earlier garden structures; 0.6 m from any wall or party boundary; 25 m2 private open space kept; occupied only in conjunction with the main house, not sold or subdivided, no short-term letting; notice to the planning authority at least 14 days before work starts; started and completed by 31 December 2030) and the July 2026 garden-structure change to 30 m2 (S.I. No. 338 of 2026, per Circular PL 02/2026). The 25 m2 Building Regulations sentence restates the page's existing explanation (over 25 m2 the Building Regulations apply in full; no planning application is still needed). Each headline limit carries its qualification beside it.",
   "blocks": [
    "See inside and the floor plan 4 interior photographs, 5 more exterior views and the one-bedroom plan",
    "Before you build",
    "Planning rules, costs and what to check.",
-   "Thinking of a sauna or a hot tub instead? Garden Retreat covers how the same rules read for each.",
+   "Garden room Up to 30 m², and nobody sleeps there. For work or leisure, used with the house. No notice to the council, if it meets the conditions.",
+   "Garden home 32 to 45 m², and somebody can live there. Lived in with the main house, never sold or let short-term. Two notices first; started and finished by the end of 2030.",
    "Planning and use",
-   "A garden room of up to 30 m² that nobody sleeps in, used with the house, can be built without a planning application if it meets the garden-structure conditions. A garden home of 32 to 45 m² can be built without one until the end of 2030 if it meets every condition, and it still needs two notices before work starts. A home that is sold, let short-term or lived in apart from the main house needs planning permission.",
+   "Garden rooms",
+   "The older garden-structure exemption, raised from 25 m² to 30 m² in July 2026, counting everything already built under it. No notice to the council. Human habitation is expressly excluded, and the use must be incidental to the enjoyment of the house — a home office or a gym, not premises.",
+   "Over 25 m², the Building Regulations apply to it in full, though it still needs no planning application.",
+   "Built for one purpose? Compare garden saunas in Ireland , or see Garden Retreat for how the same rules read for saunas and hot tubs.",
+   "Garden homes",
+   "The new exemption. At least 32 m², and no more than 45 m² counting anything already built under the garden-structure exemption. It may only be occupied in conjunction with the main house, and cannot be sold or subdivided.",
+   "Two notices before work starts: the planning authority at least 14 days ahead, and a Commencement Notice to Building Control. It must be started and finished by 31 December 2030.",
    "Next step If your house is a protected structure or in an Architectural Conservation Area, or any condition is unclear for your garden, ask the council for a Section 5 declaration before you order.",
+   "The two notices, and the finish line",
    "What changed in July 2026, and the separate Building Regulations test",
    "Will it fit?",
    "For a garden home, the garden has to hold a building of at least 32 m² with at least 0.6 m clear to every wall or boundary, and still keep 25 m² of private open space for the house. Anything already built under the garden-structure exemption counts towards the 45 m² ceiling.",
@@ -1112,7 +1127,6 @@
   ],
   "ids": [
    "before-you-build",
-   "lg-cmp-h",
    "planning-and-use",
    "planning-and-use-h",
    "will-it-fit",

@@ -447,8 +447,14 @@ def check(src, base, full=None):
     for sid in GUIDE_PARTS:
         i = body.find('id="%s"' % sid); j = body.find("</section>", body.find("<h2", i)) if i >= 0 else -1
         part = body[i:body.find('<section class="article-section lg-byb-sec"', i + 10) if body.find('<section class="article-section lg-byb-sec"', i + 10) > 0 else body.find("</main>")]
-        if i >= 0 and (part.count('class="lg-ans"') != 1 or part.count('class="lg-next"><span>Next step</span>') != 1):
-            bad.append("O %s needs one short answer and one next step" % sid)
+        if i < 0: continue
+        if part.count('class="lg-next"><span>Next step</span>') != 1: bad.append("O %s needs one next step" % sid)
+        if sid == "planning-and-use":
+            # final editorial pass (21 Dec 2026): separate, labelled entries for garden rooms and garden homes
+            ents = re.findall(r'<div class="lg-pu-e is-(room|home)">\s*<h3>(Garden rooms|Garden homes)</h3>', part)
+            if ents != [("room", "Garden rooms"), ("home", "Garden homes")]:
+                bad.append("O planning-and-use needs a Garden rooms entry and a Garden homes entry, in that order")
+        elif part.count('class="lg-ans"') != 1: bad.append("O %s needs one short answer" % sid)
     i6 = body.find('id="lg-ch06"'); dec = body.find('id="discover-your-property"')
     if not (body.find("</main>") < dec < i6 and i6 - dec < 4000) or "The homeowner decision" not in body[i6:i6 + 300]:
         bad.append("O the decision must be in the closing panel, labelled The homeowner decision")
@@ -508,6 +514,8 @@ FAULTS = [
     ("a maker guide link changed", lambda s: s.replace('href="all-in-one-cabins-garden-rooms.html"', 'href="https://example.com/"', 1), "L"),
     ("the guide's parts reordered", lambda s: s.replace('id="will-it-fit"', 'id="X-fit"', 1).replace('id="planning-and-use"', 'id="will-it-fit"', 1).replace('id="X-fit"', 'id="planning-and-use"', 1), "O"),
     ("a part's next step removed", lambda s: s.replace('<p class="lg-next"><span>Next step</span> Pace out', '<p>Pace out', 1), "O"),
+    ("the garden homes entry dropped from Planning and use", lambda s: s.replace('<div class="lg-pu-e is-home">\n        <h3>Garden homes</h3>', '<div class="lg-pu-e">\n        <h3>Homes</h3>', 1), "O"),
+    ("a key qualification dropped beside a headline limit", lambda s: s.replace(', though it still needs no planning application.', '.', 1), "C"),
     ("a part's short answer removed", lambda s: s.replace('<p class="lg-ans">For a garden home', '<p>For a garden home', 1), "O"),
     ("route A dropped", lambda s: s.replace("Explore yourself", "Explore", 99), "O"),
     ("a form added to the decision", lambda s: s.replace('id="discover-your-property">', 'id="discover-your-property"><form></form>', 1), "F"),
@@ -519,7 +527,7 @@ FAULTS = [
     ("undeclared stylesheet", lambda s: s.replace("</head>", '<link rel="stylesheet" href="x.css">\n</head>', 1), "H"),
     ("a pricing caution edited", lambda s: s.replace("Before comparing two prices, get the same three answers", "Before comparing two prices, get two answers", 1), "C"),
     ("an undeclared maker block added to the cost part", lambda s: s.replace('What will it cost?</h2>', 'What will it cost?</h2><p>Invented Garden Co</p>', 1), "C"),
-    ("a planning qualification dropped from the guide", lambda s: s.replace(' if it meets the garden-structure conditions.', '.', 1), "C"),
+    ("a planning qualification dropped from the guide", lambda s: s.replace('No notice to the council, if it meets the conditions.', 'No notice to the council.', 1), "C"),
     # rule G (21 Dec 2026): the on-page gallery
     ("the gallery moved below the guide's comparison", lambda s: _move_gallery(s), "G"),
     ("a third choice added to the switch", lambda s: s.replace('</nav>\n  </div>\n  <div class="pn-dg lg-dg"', '<a class="lg-gx-opt" href="#/sheds/" data-k="sheds"><span class="lg-gx-t">Sheds</span></a></nav>\n  </div>\n  <div class="pn-dg lg-dg"', 1), "G"),
