@@ -83,8 +83,8 @@
     }
 
     /* Anything fixed or sticky under the button's corner (cookie choices, sticky actions), except the button and the pill. */
-    function obstacleTop() {
-      var r = btn.getBoundingClientRect(), top = Infinity;
+    function obstacleTop(r) {
+      var top = Infinity;
       var pts = [[r.right - 6, r.bottom - 6], [r.left + 6, r.bottom - 6], [r.left + r.width / 2, r.top + r.height / 2],
                  [r.right - 6, r.top + 6], [r.left + 6, r.top + 6]];
       for (var i = 0; i < pts.length; i++) {
@@ -106,10 +106,14 @@
     }
 
     /* How far the button must rise to clear what is fixed at the foot of the screen; Infinity: it should step aside. */
+    /* The button's resting place, from its own fixed offsets (never from its rectangle, which may be mid-animation). */
+    function home() {
+      var cs = getComputedStyle(btn), w = btn.offsetWidth, h = btn.offsetHeight;
+      var bottom = window.innerHeight - (parseFloat(cs.bottom) || 0), right = document.documentElement.clientWidth - (parseFloat(cs.right) || 0);
+      return { left: right - w, right: right, top: bottom - h, bottom: bottom, width: w, height: h };
+    }
     function clearance() {
-      btn.style.transform = 'none';
-      var t = obstacleTop(), r = btn.getBoundingClientRect();
-      btn.style.transform = '';
+      var r = home(), t = obstacleTop(r);
       if (t === Infinity) return 0;
       var need = Math.ceil(r.bottom - t + GAP);
       if (need <= 0) return 0;
