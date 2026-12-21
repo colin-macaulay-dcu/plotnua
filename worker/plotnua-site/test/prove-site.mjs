@@ -19,6 +19,7 @@ const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(x => x.isDirec
 // 1. every published file is served at its own path on plotnua.ie, byte-identical to the repository file
 const files = walk(dist).map(f => relative(dist, f).split('\\').join('/')).filter(f => !f.startsWith('.') && f !== '_headers');
 for (const rel of files) {
+  if (rel === 'discoveries.html') continue; // retired URL is proved below
   const r = await get(`https://plotnua.ie/${encodeURI(rel)}`);
   ok(r.status === 200 && Buffer.from(await r.arrayBuffer()).equals(readFileSync(join(root, rel))), `200 + bytes /${rel} (${r.status})`);
   if (rel.endsWith('/index.html')) {
@@ -28,7 +29,10 @@ for (const rel of files) {
   }
 }
 ok((await get('https://plotnua.ie/')).status === 200, 'home');
-ok((await get('https://plotnua.ie/discoveries')).status === 200, 'extensionless page (as GitHub Pages)');
+for (const path of ['/discoveries', '/discoveries.html']) {
+  const r = await get(`https://plotnua.ie${path}?from=old`);
+  ok(r.status === 301 && r.headers.get('location') === 'https://plotnua.ie/?from=old#discover', `retired ${path} -> homepage gallery`);
+}
 ok((await get('https://plotnua.ie/no-such.html')).status === 404, '404');
 // 2. private repository files are not public (they are not in the build at all)
 for (const p of ['_config.yml', 'README.md', 'image-rights-records.json', 'image-rights-manifest.json', 'atlas-tools/plotart_shell.py',
@@ -46,7 +50,7 @@ ok((await get('https://plotnua-site.colin-a41.workers.dev/')).headers.get('x-rob
   ok(/^run_worker_first = \["\/\*", "!\/assets\/\*"\]$/m.test(t), 'only /assets/* bypasses the Worker (pages, JSON and /plotart/* always go through it)'); }
 { const r = await get('https://plotnua.ie/no-such.html'); ok(r.headers.get('cache-control') === null, '404 carries no cache-control (as GitHub Pages)'); }
 // header parity with GitHub Pages (plotnua.ie today): cache-control and content types
-for (const [path, type] of [['/', 'text/html; charset=utf-8'], ['/discoveries.html', 'text/html; charset=utf-8'], ['/robots.txt', 'text/plain; charset=utf-8'], ['/sitemap.xml', 'application/xml'], ['/CNAME', null]]) {
+for (const [path, type] of [['/', 'text/html; charset=utf-8'], ['/robots.txt', 'text/plain; charset=utf-8'], ['/sitemap.xml', 'application/xml'], ['/CNAME', null]]) {
   const r = await get('https://plotnua.ie' + path);
   ok(r.headers.get('cache-control') === 'max-age=600', `cache-control as Pages ${path}`);
   if (type) ok(r.headers.get('content-type') === type, `content-type ${path}: ${r.headers.get('content-type')}`);

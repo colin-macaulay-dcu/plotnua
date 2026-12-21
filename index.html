@@ -1808,17 +1808,162 @@ body.pn-p4 #discover .p4s-lib-cta a:focus-visible{ outline:2px solid var(--p4-iv
   body.pn-p4 #discover .p4s-lib-cta a:hover span{ transform:none; }
 }
 
-/* ==== HOMEPAGE OVERHAUL · COMPLETE DISCOVERY GALLERY (founder, 21 Dec 2026) ====
-   The interactive garden is the full-width opening experience. It leads
-   directly into the complete Discovery gallery, with Garden Rooms first.
-   The former separate Library journey is retained only for old URLs. */
-@media (min-width:901px){
+/* ==== HOMEPAGE OVERHAUL · CONTROL RAIL + COMPLETE DISCOVERY GALLERY ====
+   The interactive garden and its controls form one opening screen. On a
+   sufficiently large desktop the uncropped garden occupies the visual stage
+   and a dedicated control rail stays beside it, so every change remains
+   visible while it is made. Smaller or unusually short screens keep the
+   original viewport-capped, stacked component. */
+body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
+
+@media (min-width:1100px) and (min-height:620px){
+  body.pn-p4 #heroStage .h6p{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(340px,28vw,430px);
+    grid-template-rows:auto auto minmax(0,1fr);
+    min-height:calc(100svh - var(--pn-hdr-h,72px));
+    padding:0;
+    overflow:hidden;
+    background:linear-gradient(to right,
+      #1b1d1e 0 calc(100% - clamp(340px,28vw,430px)),
+      #202223 calc(100% - clamp(340px,28vw,430px)) 100%);
+  }
+  body.pn-p4 #heroStage .h6p::before{
+    content:'';
+    position:absolute;
+    z-index:0;
+    inset:0 clamp(340px,28vw,430px) 0 0;
+    transform:scale(1.04);
+    background:
+      linear-gradient(rgba(18,20,20,.58),rgba(18,20,20,.58)),
+      url('assets/h6/img/H6v7-before-1670.webp?v=20261109') center / cover no-repeat;
+    filter:blur(15px) saturate(.72);
+    pointer-events:none;
+  }
   body.pn-p4 #heroStage .h6p-stage{
-    width:100%;
+    position:relative;
+    z-index:1;
+    grid-column:1;
+    grid-row:1 / -1;
+    align-self:center;
+    justify-self:center;
+    width:min(100%,calc((100svh - var(--pn-hdr-h,72px)) * 1670 / 942));
     min-width:0;
     max-width:none;
   }
-  body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
+  body.pn-p4 #heroStage .h6p-cue{
+    position:relative;
+    z-index:1;
+    grid-column:2;
+    grid-row:1;
+    min-height:0;
+    justify-content:flex-start;
+    align-items:flex-start;
+    padding:26px 26px 0;
+    text-align:left;
+    border-left:1px solid rgba(248,245,236,.12);
+    background:linear-gradient(145deg,#27292b,#202223);
+  }
+  body.pn-p4 #heroStage .h6p-intro{
+    align-items:flex-start;
+    text-align:left;
+  }
+  body.pn-p4 #heroStage .h6p-intro svg{ display:none; }
+  body.pn-p4 #heroStage .h6p-explore{ text-align:left; }
+  body.pn-p4 #heroStage .h6p-deck{
+    position:relative;
+    z-index:1;
+    grid-column:2;
+    grid-row:2;
+    align-self:start;
+    width:auto;
+    min-width:0;
+    margin:0;
+    padding:14px 26px 26px;
+    gap:14px;
+    border-left:1px solid rgba(248,245,236,.12);
+    background:linear-gradient(145deg,#27292b,#202223);
+  }
+  body.pn-p4 #heroStage .h6p-title{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    font-size:clamp(29px,2.2vw,36px);
+  }
+  body.pn-p4 #heroStage .h6p-title::before{
+    content:'YOUR GARDEN · LIVE PREVIEW';
+    color:var(--p4-terra-text);
+    font:700 10px/1.2 var(--p4-sans);
+    letter-spacing:.14em;
+  }
+  body.pn-p4 #heroStage .h6p-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  body.pn-p4 #heroStage .h6p-sw{
+    width:100%;
+    min-height:62px;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:7px;
+    padding:11px 12px 10px;
+    border-radius:11px;
+    white-space:normal;
+    text-align:left;
+  }
+  body.pn-p4 #heroStage .h6p-sw .h6p-knob{ display:none; }
+  body.pn-p4 #heroStage .h6p-sw .h6p-lb{ line-height:1.15; }
+  body.pn-p4 #heroStage .h6p-sw .h6p-st{
+    min-width:0;
+    color:var(--p4-stone);
+    font-size:9px;
+  }
+  body.pn-p4 #heroStage .h6p-sw[aria-pressed="true"] .h6p-st,
+  body.pn-p4 #heroStage .h6p-sw.is-included .h6p-st{ color:#fff; }
+  body.pn-p4 #heroStage .h6p-globals{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+  }
+  body.pn-p4 #heroStage .h6p-g{
+    min-height:44px;
+    justify-content:center;
+    padding:0 12px;
+    font-size:13px;
+  }
+  body.pn-p4 #heroStage .h6p-g-motion{ grid-column:1 / -1; justify-self:start; }
+  body.pn-p4 #heroStage .h6p-ai{
+    grid-column:1 / -1;
+    margin:2px 0 0;
+    text-align:left;
+  }
+  body.pn-p4 #heroStage .h6p-caption{
+    position:relative;
+    z-index:1;
+    grid-column:2;
+    grid-row:3;
+    align-self:stretch;
+    width:auto;
+    min-width:0;
+    margin:0;
+    padding:0 26px 22px;
+    overflow:auto;
+    border-left:1px solid rgba(248,245,236,.12);
+    background:linear-gradient(145deg,#27292b,#202223);
+  }
+  body.pn-p4 #heroStage .h6p-caption.is-on{ max-height:none; }
+  body.pn-p4 #heroStage .h6p-psbar{
+    grid-column:1;
+    grid-row:1 / -1;
+    align-self:end;
+    width:calc(100% - 24px);
+    min-width:0;
+    margin:0 12px 12px;
+  }
+  body.pn-p4 #heroStage .h6p.cue-empty .h6p-deck{ margin-top:0; padding-top:26px; }
 }
 
 body.pn-p4 .home-discoveries{
@@ -1958,7 +2103,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
     <button type="button" class="brand-info" id="brandInfoBtn"
             aria-expanded="false" aria-controls="brandInfo"
             aria-label="What is PlotNua?"><span aria-hidden="true">i</span></button>
-    <nav class="pn-hdr-nav" aria-label="Main"><a class="pn-hdr-btn is-primary" href="#discover" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discoveries</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a></nav>
+    <nav class="pn-hdr-nav" aria-label="Main"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a></nav>
     <span class="pn-hdr-sep" aria-hidden="true"></span>
     <a class="pn-hdr-wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span class="pn-hdr-lb">Chat on WhatsApp</span></a>
     <span class="pn-hdr-search-slot" aria-hidden="true"></span>
@@ -1993,7 +2138,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
 <script src="search.js" defer></script>
 <!-- PLOTNUA SEARCH RAIL v1 · END -->
 <!-- PLOTNUA HEADER v2 · ROW · BEGIN · generated by atlas-tools/pn_header.py — do not hand-edit -->
-<nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-primary" href="#discover" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="m12.9 7.1-1.75 4.05L7.1 12.9l1.75-4.05Z"/></svg><span>Discoveries</span></a><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
+<nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 <!-- The (i) "What is PlotNua?" button now sits in the global header, beside the brand (atlas-tools/pn_header.py). -->
 <div class="brand-info-pop" id="brandInfo" role="region"

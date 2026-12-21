@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the homepage Discovery gallery from the governed Library cards.
+"""Build the homepage Discovery gallery from the governed Library-card source.
 
-The legacy Library page remains available for old links and search engines, but
-the homepage is now the public gallery. This builder prevents the two lists from
-drifting: every governed Discovery card must appear here exactly once.
+The legacy Library file remains the governed build source, but its public URL is
+retired to the homepage gallery. This builder prevents the source and homepage
+from drifting: every governed Discovery card must appear here exactly once.
 """
 import html
 import json

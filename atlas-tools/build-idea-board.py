@@ -304,6 +304,10 @@ def body(ideas):
 
 def page(lib, ideas):
     t = library_without_board(lib)
+    # The Library URL is retired to the homepage, but this page uses the
+    # Library file only as a visual shell. Never copy its fallback redirect.
+    t = re.sub(r'<!-- RETIRED DISCOVERY LIBRARY REDIRECT · BEGIN -->.*?'
+               r'<!-- RETIRED DISCOVERY LIBRARY REDIRECT · END -->\n?', '', t, flags=re.S)
     reps = [(r"<title>[^<]*</title>", "<title>Idea Board | PlotNua</title>"),
             (r'<meta name="description" content="[^"]*">', '<meta name="description" content="Have an idea for what an Irish home, garden or street could do? Add it to the PlotNua Idea Board.">'),
             (r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">'),
