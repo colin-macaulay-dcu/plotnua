@@ -2012,6 +2012,101 @@ body.pn-p4 #heroStage{ border-top:3px solid var(--p4-terra-text); }
   body.pn-p4 #heroStage .h6p-gallery-cta-arrow{ transition:none; }
 }
 
+/* ==== HOMEPAGE GARDEN · STEADY CONTROLS (draft for founder review, 21 Dec 2026) ====
+   Builds on the control rail above. Whatever the screen, the picture and all six controls are visible together,
+   choosing a possibility or switching Power Station scenes never moves the controls, and the page never jumps:
+   the cue line, title and Power Station caption keep reserved room (heights measured at each layout; see the PR),
+   the Power Station bar sits on the picture without taking space, and captions follow the controls in the
+   component itself (atlas-tools/h6v7/caption-below-controls.py). Outside the rail the component keeps its own
+   viewport-capped stack, except in wide, short windows (2:1 and wider, under 620 px tall), where a side panel
+   gives the picture the height and keeps all six controls in reach. */
+body.pn-p4 #heroStage{ container-type:inline-size; }
+body.pn-p4 #heroStage .h6p{ --h6p-earth:var(--p4-earth, #27282A); }
+body.pn-p4 #heroStage .h6p .h6p-cue{ display:flex; }            /* never collapses (first-visit guidance, then "Explore …") */
+/* an empty or fading caption is not reachable by keyboard (its "Read more" link was focusable while invisible) */
+body.pn-p4 #heroStage .h6p-caption{ visibility:hidden; transition:opacity 450ms ease, max-height 450ms ease, visibility 0s linear 450ms; }
+body.pn-p4 #heroStage .h6p-caption.is-on{ visibility:visible; transition-delay:0s; }
+@media (prefers-reduced-motion:reduce){ body.pn-p4 #heroStage .h6p-caption, body.pn-p4 #heroStage .h6p-caption.is-on{ transition:none; } }
+
+/* ---- the rail: a fixed cue line, constant deck padding, room for the two-line Power Station title, and the
+   picture's height measured below the header and its 3 px rule (it overran 2560 x 1080 by 3 px) ---- */
+@media (min-width:1100px) and (min-height:620px){
+  body.pn-p4 #heroStage .h6p{ min-height:calc(100svh - var(--pn-hdr-h,73px) - 3px); }
+  body.pn-p4 #heroStage .h6p-stage{ width:min(100%, calc((100svh - var(--pn-hdr-h,73px) - 3px) * 1670 / 942)); }
+  body.pn-p4 #heroStage .h6p .h6p-cue{ height:72px; }                                     /* 72 first visit, 70 "Explore …" */
+  body.pn-p4 #heroStage .h6p-deck,
+  body.pn-p4 #heroStage .h6p.cue-empty .h6p-deck{ padding-top:14px; }
+  body.pn-p4 #heroStage .h6p-title{ min-height:calc(2.2em + 20px); }                     /* label + two lines: 84-99 px */
+  /* a long Power Station caption scrolls inside the space left in the rail instead of making the rail taller than
+     the screen (which pushed the centred picture down past the bottom edge at 1280 x 720 and 1366 x 768) */
+  body.pn-p4 #heroStage .h6p-caption{ contain:size; }
+}
+
+/* ---- everywhere outside the rail ---- */
+@media not all and (min-width:1100px) and (min-height:620px){
+  body.pn-p4 #heroStage .h6p .h6p-cue{ height:60px; min-height:0; }                       /* 58 first visit, 60 "Explore …" */
+  body.pn-p4 #heroStage .h6p.cue-empty .h6p-deck{ margin-top:4px; }
+  body.pn-p4 #heroStage .h6p-title{ min-height:2.2em; }                                   /* "Explore Your Home as a Power Station." */
+  body.pn-p4 #heroStage .h6p[data-state="power-station"] .h6p-caption{ min-height:290px; }   /* longest scene caption 281 px */
+}
+@media (max-width:700px){
+  body.pn-p4 #heroStage .h6p .h6p-cue{ height:67px; }                                     /* 67 first visit, 56 "Explore …" */
+  body.pn-p4 #heroStage .h6p[data-state="power-station"] .h6p-caption{ min-height:430px; }   /* 424 px at 360 px wide */
+}
+/* stacked desktop and tablet: the Power Station bar sits on the bottom of the picture without taking space in the
+   flow (its height varies with the scene headline); the stage width is the component's own */
+@media (min-width:701px) and (max-width:900px){ body.pn-p4 #heroStage .h6p{ --h6p-w:100cqw; } }
+@media (min-width:901px){ body.pn-p4 #heroStage .h6p{ --h6p-w:max(min(100cqw, 1670px, calc((100svh - 300px) * 1670 / 942)), min(100cqw, 560px)); } }
+@media (min-width:701px) and (not ((min-width:1100px) and (min-height:620px))){
+  body.pn-p4 #heroStage .h6p{ position:relative;
+    background:
+      linear-gradient(90deg, var(--h6p-earth) 0%, rgba(39,40,42,0) 38%, rgba(39,40,42,0) 62%, var(--h6p-earth) 100%) center top / 100% calc(var(--h6p-w) * 942 / 1670) no-repeat,
+      linear-gradient(180deg, #3b3d28 6%, #3f3d33 19%, #4a4e38 31%, #333726 44%, #383c2a 56%, #4c4045 69%, #3f4432 81%, #293224 94%) left top / 50% calc(var(--h6p-w) * 942 / 1670) no-repeat,
+      linear-gradient(180deg, #565b48 6%, #323925 19%, #2a3220 31%, #2d3621 44%, #3f4628 56%, #465128 69%, #414c26 81%, #3b4622 94%) right top / 50% calc(var(--h6p-w) * 942 / 1670) no-repeat,
+      var(--h6p-earth); }
+  body.pn-p4 #heroStage .h6p-psbar{ position:absolute; left:50%; top:calc(var(--h6p-w) * 942 / 1670 - 12px); transform:translate(-50%, -100%);
+    width:calc(var(--h6p-w) - 24px); min-width:0; margin:0; }
+}
+
+/* ---- wide, short windows (2:1 and wider, under 620 px tall, e.g. a phone on its side): controls beside the picture ---- */
+@media (min-width:701px) and (min-aspect-ratio:2/1) and (max-height:619px){
+  body.pn-p4 #heroStage .h6p{
+    --h6p-top:calc(var(--pn-hdr-h, 73px) + 3px);
+    --h6p-gap:clamp(12px, 1.1vw, 28px);
+    --h6p-panel:clamp(276px, 18vw, 400px);
+    --h6p-h:max(240px, calc(100svh - var(--h6p-top) - 2 * var(--h6p-gap)));
+    --h6p-w:min(calc(100cqw - var(--h6p-panel) - 3 * var(--h6p-gap)), calc(var(--h6p-h) * 1670 / 942));
+    display:grid; grid-template-columns:var(--h6p-w) var(--h6p-panel); column-gap:var(--h6p-gap);
+    grid-template-rows:auto auto 1fr auto; grid-template-areas:"stage cue" "stage deck" "stage ." "cap cap";
+    justify-content:center; align-content:start; padding:var(--h6p-gap) 0 26px;
+    background:   /* the colour extension only in the margin beside the picture, at the picture's height */
+      linear-gradient(90deg, var(--h6p-earth) 0%, rgba(39,40,42,0) 38%) left var(--h6p-gap) / 100% calc(var(--h6p-w) * 942 / 1670) no-repeat,
+      linear-gradient(180deg, #3b3d28 6%, #3f3d33 19%, #4a4e38 31%, #333726 44%, #383c2a 56%, #4c4045 69%, #3f4432 81%, #293224 94%) left var(--h6p-gap) / 50% calc(var(--h6p-w) * 942 / 1670) no-repeat,
+      var(--h6p-earth);
+  }
+  body.pn-p4 #heroStage .h6p-stage{ grid-area:stage; width:100%; min-width:0; max-width:none; margin:0; align-self:start; }
+  body.pn-p4 #heroStage .h6p-psbar{ grid-area:stage; left:12px; right:12px; top:calc(var(--h6p-w) * 942 / 1670 - 12px); transform:translateY(-100%); width:auto; }
+  body.pn-p4 #heroStage .h6p .h6p-cue{ grid-area:cue; height:52px; justify-content:flex-start; text-align:left; padding:0 0 8px; }   /* 44 / 52 */
+  body.pn-p4 #heroStage .h6p-intro{ align-items:flex-start; text-align:left; font-size:14px; line-height:1.3; }
+  body.pn-p4 #heroStage .h6p-intro svg{ display:none; }
+  body.pn-p4 #heroStage .h6p-deck,
+  body.pn-p4 #heroStage .h6p.cue-empty .h6p-deck{ grid-area:deck; width:auto; min-width:0; margin:0; align-items:stretch; text-align:left; gap:8px; }
+  body.pn-p4 #heroStage .h6p-title{ font-size:22px; }
+  body.pn-p4 #heroStage .h6p-row{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  body.pn-p4 #heroStage .h6p-sw{ width:100%; min-height:44px; padding:0 8px; gap:7px; font-size:13px; }
+  body.pn-p4 #heroStage .h6p-sw .h6p-st{ display:none; }
+  body.pn-p4 #heroStage .h6p-sw .h6p-lb{ white-space:normal; line-height:1.12; text-align:left; padding:4px 0; }
+  body.pn-p4 #heroStage .h6p-knob{ width:30px; height:18px; }
+  body.pn-p4 #heroStage .h6p-knob::after{ width:12px; height:12px; }
+  body.pn-p4 #heroStage .h6p-sw[aria-pressed="true"] .h6p-knob::after,
+  body.pn-p4 #heroStage .h6p-sw.is-included .h6p-knob::after{ transform:translateX(12px); }
+  body.pn-p4 #heroStage .h6p-globals{ justify-content:flex-start; gap:6px; }
+  body.pn-p4 #heroStage .h6p-g{ min-height:44px; padding:0 12px; font-size:13px; }
+  body.pn-p4 #heroStage .h6p-ai{ flex-basis:100%; margin:0; }
+  body.pn-p4 #heroStage .h6p-caption{ grid-area:cap; justify-self:center; width:calc(100cqw - 48px); min-width:0; margin:14px 0 0; }
+  body.pn-p4 #heroStage .h6p[data-state="power-station"] .h6p-caption{ min-height:300px; }   /* longest: 290 px */
+}
+
 body.pn-p4 .home-discoveries{
   background:var(--p4-anth);
   color:var(--p4-ivory);
@@ -2255,15 +2350,6 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
     <p class="h6p-explore" id="h6p-explore" hidden></p>
   </div>
 
-  <div class="h6p-caption" id="h6p-caption" aria-live="polite">
-    <p class="h6p-cap-top"><span class="h6p-cap-chip"></span><a class="h6p-cap-more" href="#">Read more<span aria-hidden="true"> →</span></a></p>
-    <p class="h6p-cap-head"></p>
-    <p class="h6p-cap-text"></p>
-    <p class="h6p-cap-legend" hidden></p>
-    <p class="h6p-cap-steps" hidden></p>
-    <p class="h6p-cap-status" hidden></p>
-  </div>
-
   <div class="h6p-deck">
     <h1 class="h6p-title" id="h6p-title">Discover What’s Possible.</h1>
     <p class="h6p-sr" id="h6p-lawn-words">The clouds above the garden gather into the words “Discover what’s possible.”</p>
@@ -2286,6 +2372,15 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
       <p class="h6p-ai"><b>AI-generated illustration</b></p>
     </div>
   </div>
+
+  <div class="h6p-caption" id="h6p-caption" aria-live="polite">
+    <p class="h6p-cap-top"><span class="h6p-cap-chip"></span><a class="h6p-cap-more" href="#">Read more<span aria-hidden="true"> →</span></a></p>
+    <p class="h6p-cap-head"></p>
+    <p class="h6p-cap-text"></p>
+    <p class="h6p-cap-legend" hidden></p>
+    <p class="h6p-cap-steps" hidden></p>
+    <p class="h6p-cap-status" hidden></p>
+  </div>
   <a class="h6p-gallery-cta" href="#discover">
     <span>Explore all possibilities</span><span class="h6p-gallery-cta-arrow" aria-hidden="true">&darr;</span>
   </a>
@@ -2293,6 +2388,7 @@ body.pn-p4 #research .ah-body .atlas-note{ margin-top:8px; font-size:19px; }
   <noscript><p class="h6p-cue">Switching the garden possibilities on and off needs JavaScript. <a href="https://plotnua.ie/discoveries.html">Explore the Discovery Library</a>.</p></noscript>
 </div>
 <!-- H6 GARDEN COMPONENT · END -->
+
 
     </div>
 

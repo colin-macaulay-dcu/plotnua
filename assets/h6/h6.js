@@ -507,11 +507,19 @@
       cap.classList.add('is-on');
     }, reduce.matches ? 0 : T.cam, tok);
   }
-  function reveal() {   /* if the picture is scrolled out of view when a scene starts, glide back so the scene is seen (below the sticky header) */
-    var r = stage.getBoundingClientRect(), hdr = document.querySelector('.pn-hdr'), h = hdr ? hdr.getBoundingClientRect().height : 0;
-    if (r.top < h - 4 || r.top > window.innerHeight * 0.45) {
-      try { window.scrollTo({ top: r.top + window.pageYOffset - h - 8, behavior: reduce.matches ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, r.top + window.pageYOffset - h - 8); }
-    }
+  var swRow = root.querySelector('.h6p-row');
+  function reveal() {   /* one behaviour for all six choices and every scene: bring the picture and the six controls into view
+                           together, below the sticky header, and move the page only when part of that block is off screen.
+                           Smallest move that shows the whole block; where it cannot fit, the picture's top goes under the header. */
+    var s = stage.getBoundingClientRect(), c = swRow ? swRow.getBoundingClientRect() : s, hdr = document.querySelector('.pn-hdr');
+    var pinned = hdr && getComputedStyle(hdr).position !== 'static', vh = window.innerHeight;
+    var now = pinned ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0, h = pinned ? hdr.getBoundingClientRect().height : 0;   /* a header that hides on the way down slides back in on the way up */
+    var top = Math.min(s.top, c.top), bottom = Math.max(s.bottom, c.bottom);
+    if (top >= now - 1 && bottom <= vh + 1) return;
+    var room = (vh - h) - (bottom - top), pad = Math.max(0, Math.min(8, room / 2));
+    var dy = room < 0 ? top - h : (top < h ? top - h - pad : bottom - vh + pad);
+    var y = Math.max(0, Math.round(window.pageYOffset + dy));
+    try { window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
   }
   function scene(k, tok) {
     var s = S[k]; reveal(); psbScene(k);
@@ -556,6 +564,7 @@
     var tok = cancel(); prefetchRest();
     firstInteraction(); dismissLettering();
     if (state.active === key) { return clearAll(true); }          /* clicking the active one switches it off */
+    reveal();                                                      /* the same reveal as the Power Station scenes */
     sceneOff(); state.playing = false; dotOff();
     state.active = key; syncControls(); setExplore(key === 'power-station' ? null : key);
     say(D[key].label + ' shown in the garden.' + (key === 'power-station' ? ' Choose a scene below to see how it works.' : ''));

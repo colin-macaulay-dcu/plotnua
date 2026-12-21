@@ -38,15 +38,6 @@
     <p class="h6p-explore" id="h6p-explore" hidden></p>
   </div>
 
-  <div class="h6p-caption" id="h6p-caption" aria-live="polite">
-    <p class="h6p-cap-top"><span class="h6p-cap-chip"></span><a class="h6p-cap-more" href="#">Read more<span aria-hidden="true"> →</span></a></p>
-    <p class="h6p-cap-head"></p>
-    <p class="h6p-cap-text"></p>
-    <p class="h6p-cap-legend" hidden></p>
-    <p class="h6p-cap-steps" hidden></p>
-    <p class="h6p-cap-status" hidden></p>
-  </div>
-
   <div class="h6p-deck">
     <h1 class="h6p-title" id="h6p-title">Discover What’s Possible.</h1>
     <p class="h6p-sr" id="h6p-lawn-words">The clouds above the garden gather into the words “Discover what’s possible.”</p>
@@ -68,6 +59,15 @@
       <button type="button" class="h6p-g h6p-g-motion" id="h6p-motion" aria-pressed="false">Pause motion</button>
       <p class="h6p-ai"><b>AI-generated illustration</b></p>
     </div>
+  </div>
+
+  <div class="h6p-caption" id="h6p-caption" aria-live="polite">
+    <p class="h6p-cap-top"><span class="h6p-cap-chip"></span><a class="h6p-cap-more" href="#">Read more<span aria-hidden="true"> →</span></a></p>
+    <p class="h6p-cap-head"></p>
+    <p class="h6p-cap-text"></p>
+    <p class="h6p-cap-legend" hidden></p>
+    <p class="h6p-cap-steps" hidden></p>
+    <p class="h6p-cap-status" hidden></p>
   </div>
   <a class="h6p-gallery-cta" href="#discover">
     <span>Explore all possibilities</span><span class="h6p-gallery-cta-arrow" aria-hidden="true">&darr;</span>
