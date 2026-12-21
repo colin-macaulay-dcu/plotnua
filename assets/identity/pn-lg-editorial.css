@@ -245,3 +245,32 @@ body.pn-id.pn-pd #wanderlust-gallery .wl-plan-open a{ color:var(--p4-terra-text,
   body.pn-id.pn-pd #wanderlust-gallery .wl-plan-crop{ width:940px; max-width:none; margin:0; }
   body.pn-id.pn-pd #wanderlust-gallery .wl-plan-hint{ display:block; margin:10px 0 0; font:500 13px/1.4 var(--p4-sans); color:var(--p4-stone,#C2BDB5); }
 }
+
+/* ---- Garden Buildings browse pair (20 Dec 2026, founder instruction, draft PR #289) -------------------------------
+   One pair, directly below the title: on desktop inside the hero copy (between the H1 and the introduction), on
+   phones and portrait tablets under the compact title and above the Before/Possible image. Exactly one is displayed
+   at a time; the hidden one is out of the accessibility tree. Two equal buttons, same fill, same size. The desktop
+   pair sits in the copy column (bottom-left), clear of the slider's handle, tags and AI label. */
+.lg-gb-pair{ display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 24px; }
+.lg-gb-pair--m{ display:none; }
+.lg-gb-btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:0 24px; box-sizing:border-box;
+  border:1px solid var(--p4-ivory, #F2EBE0); border-radius:999px; background:var(--p4-ivory, #F2EBE0); color:var(--p4-anth, #1B1C1E);
+  font-family:var(--p4-sans, 'Hanken Grotesk', system-ui, sans-serif); font-size:15px; font-weight:600; line-height:1.2; letter-spacing:.01em;
+  text-decoration:none; white-space:nowrap; pointer-events:auto; transition:background-color .2s ease, border-color .2s ease; }
+.lg-gb-btn:hover{ background:#FFFFFF; border-color:#FFFFFF; color:var(--p4-anth, #1B1C1E); text-decoration:none; }
+.lg-gb-btn:focus-visible{ outline:2px solid var(--p4-terra-text, #CF8566); outline-offset:3px; }
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px){
+  .d-hero.pn-hero-compare--std .lg-gb-pair--m{ display:grid; grid-template-columns:1fr; gap:8px; order:-1; margin:0;
+    padding:0 22px 16px; background:var(--p4-anth, #27282A); border-bottom:1px solid var(--p4-line2, rgba(242,235,224,.14)); }
+  .d-hero.pn-hero-compare--std .lg-gb-pair--d{ display:none; }
+  .d-hero.pn-hero-compare--std .pn-hero-compare__mtitle:has(+ .lg-gb-pair--m){ border-bottom:0; padding-bottom:14px; }
+  .d-hero.pn-hero-compare--std .lg-gb-pair--m .lg-gb-btn{ width:100%; min-height:44px; font-size:15px; }
+}
+@media (max-width:1024px) and (min-width:720px) and (orientation:portrait){
+  .d-hero.pn-hero-compare--std .lg-gb-pair--m{ grid-template-columns:1fr 1fr; }
+}
+@media (prefers-reduced-motion:reduce){ .lg-gb-btn{ transition:none; } }
+
+/* Chapter 06 with one route (21 Dec 2026, founder instruction, draft PR #289: Route B removed). A lone route takes the
+   single, centred column the panel already uses below 1024px, instead of half of an empty two-column grid. */
+.lg-routes:has(> .lg-route:only-child){ grid-template-columns:minmax(0,1fr); max-width:640px; margin-left:auto; margin-right:auto; }

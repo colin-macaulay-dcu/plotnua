@@ -1,0 +1,70 @@
+# PN-FDR-2026-12-21-GARDEN-BUILDINGS-PAGE-USE
+
+**Decision (Colin MacAulay, founder, 21 Dec 2026), draft PR #289 at `bfc64f4b`:**
+
+> I approve the following uses on garden-buildings.html in draft PR #289 at bfc64f4b: the 48 listed AI illustrations on their matching Garden Rooms gallery tiles, maker ranges and building details, with the existing labels and captions; the DISC-008 illustration on the Garden Rooms choice card; BIOBUILDS Wanderlust exterior 05 on the Garden Homes choice card and exterior 04 on the matching Wanderlust gallery tile, range and detail, with linked BIOBUILDS credit; the shared PlotNua header on garden-buildings.html and inclusion of the canonical landing page in the sitemap.
+
+Machine-readable record, read by `validate-image-provenance.js` (P4, P8, P13) and pinned by SHA-256: `governance/garden-buildings-page-use-2026-12-21.json`.
+
+## Scope
+- **Page:** `garden-buildings.html` only.
+- **48 AI illustrations:** each on its own building's gallery tile, maker range and building detail, with its recorded visible caption. Each record's own decision (Your Plot product card) is unchanged; this decision adds the one page.
+- **DISC-008 "possible" illustration** (`assets/disc008/img/DISC-008-POSSIBLE-20261111.webp` and its 480w/960w derivatives): the Garden Rooms choice card, labelled "AI illustration".
+- **BIOBUILDS Wanderlust** (grant C2-GRANT-BIOBUILDS-20261002, ORG-000153, PROD-000523), each with a linked "Photo: BIOBUILDS" credit to biobuilds.com/ie:
+  - exterior 05 on the Garden Homes choice card;
+  - exterior 04 on the Wanderlust gallery tile, range and detail.
+- **Shared PlotNua header** on `garden-buildings.html`, and the canonical landing page https://plotnua.ie/garden-buildings.html in `sitemap.xml`.
+
+**Not approved here:** merge and deployment (separate founder approval); any other page, placement, image, crop or derivative.
+
+## The 48 illustrations
+| # | Asset | Atlas product | Card decision |
+|---|---|---|---|
+| 1 | `03ecc78a0bc62de6.webp` | `recMoOtahhXPEK7xM` | PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS |
+| 2 | `0bc197659d07b49c.webp` | `recz1fNk9SoCzF2QN` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 3 | `0bd4230e09de779c.webp` | `recMklMPlZN6DAmwc` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 4 | `0efb467d202d3f26.webp` | `rec5JjZcCvvHUER5p` | PN-FDR-2026-12-20-MODULAR-SOLUTIONS-OFFICE-4X2-3 |
+| 5 | `165482bcd2876c96.webp` | `recS4ar9jaIFmsb8A` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 6 | `1a92d2bfca85328a.webp` | `rec8zBaDcwc4rl8Hs` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 7 | `22dfd7de5b62fe52.webp` | `rec6pnA2GkdMzlmPf` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 8 | `27f525ed54f402a0.webp` | `recbwAaAUFUWj5OvT` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 9 | `27fdf68204777779.png` | `recl7aqko67sA8SGF` | PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS |
+| 10 | `2a755767bf660740.webp` | `recompzydsCVirAt1` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 11 | `2c26b78f210cd596.webp` | `recpYA6pQlRsFUfIm` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 12 | `3855352c146bc79b.webp` | `rechrLK9CR0ukDXrY` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 13 | `3be906f44b9e53a2.webp` | `recvUQBsJHuZkZpKq` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 14 | `3ef4a36116c07ce0.webp` | `recJ7l2wnNtqA81Di` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 15 | `4114822b3f29d3d3.webp` | `recTtoSx6LPDVshuk` | PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS |
+| 16 | `443e2ec35a73eb44.webp` | `recCeS3wKxXtuJ6Er` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 17 | `49cc5c067efd0725.webp` | `recAn8tKcQ79cym3o` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 18 | `4c9f2e85070c3e71.png` | `rect9ZuAtfSmjfNuE` | PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS |
+| 19 | `4dc6f3feb7534a39.webp` | `recXLEgmjPEE8UIOP` | PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS |
+| 20 | `588161bf1408c905.webp` | `recyZV6ZptbMTyXvC` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 21 | `67de169af9ed90b1.webp` | `recN0bJ1hnq0gaZ2R` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 22 | `7673a0789fcdfee0.webp` | `recQ5bWFXPQlaTVkN` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 23 | `814376cef75bf8ac.webp` | `recXi7u4Hv7tTcB80` | PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS |
+| 24 | `838b248ba8757459.webp` | `recerG20eefrISl2y` | PN-FDR-2026-12-20-CONTAIN-YOURSELF-20X8 |
+| 25 | `8591e7dccae969a1.webp` | `recUpbnPlPJO7N2wa` | PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS |
+| 26 | `8825a222eaba85cf.webp` | `recoyHTOe3a23d2xv` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 27 | `88ffb05e3d2a484c.webp` | `rec6JXaajiwtnUdwY` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 28 | `8bc60873d5b31261.webp` | `recwd3uklYw7vQtRA` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 29 | `8d9c52ccb2dee954.webp` | `recLFcbd91L8vYyeC` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 30 | `90321ecfbd739c04.webp` | `reczbw97koaxirUiS` | PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS |
+| 31 | `a6caf288f63c8547.png` | `recnBe46LKTCzLJ3P` | PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS |
+| 32 | `ac8b3e5b50ba62a0.webp` | `recuyH8VrmIzd3zxC` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 33 | `acd2f6dabca0fe89.webp` | `recVNmE92vIrF71er` | PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS |
+| 34 | `b620cbca1f559f4d.webp` | `recagT4dAtSxxdqv4` | PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS |
+| 35 | `b79b941c6b0d2b6a.webp` | `recJSRoTiZ7nXLGOq` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 36 | `b9588756e4628dee.png` | `recQIhbMjC2B1EJvR` | PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS |
+| 37 | `bacabcf8d07bfdd8.webp` | `recF4NhyAPpE9QisD` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 38 | `cfc482f1e449ee22.webp` | `recMEoBeFD3t9qknz` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 39 | `d3ad6d7506b63cd2.webp` | `recrZuGDCLuEY9w70` | PN-FDR-2026-12-20-SHEDIE-COMPACT-1-9X2 |
+| 40 | `d9556d177f20e1d7.webp` | `recGGEJJyaWnXwpfY` | PN-FDR-2026-12-20-MODERN-IMAGE-BATCH-1 |
+| 41 | `de3be07a3144e5e8.webp` | `rectk6hnN6eQRZ0rZ` | PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS |
+| 42 | `e439d7a7e2bbde39.webp` | `rec45XRwQ4qqGCQbv` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 43 | `e5afa88a36f7db77.webp` | `recfFcnNP9ZV4BcVW` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 44 | `ee5665033829fde0.webp` | `recTM01YMlTcsXklz` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 45 | `eed818ce0980202a.png` | `recrfXlRTCNCf8VB5` | PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS |
+| 46 | `f17d8a856020da5e.webp` | `rec4nfCU2DriX8FTw` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 47 | `f9375027ff42d0c0.webp` | `reccrnXRZotxAmCgb` | PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS |
+| 48 | `fcb8dc9c8a8b8682.webp` | `recjCt5vi3lQI51az` | PN-FDR-2026-12-20-MYMODULAR-GARDEN-ROOM-6-2 |

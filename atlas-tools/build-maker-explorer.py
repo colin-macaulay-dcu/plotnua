@@ -806,7 +806,10 @@ SOURCES = {
     },
 }
 # Journeys a tab may route to when its products have no product page.
-ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room"}
+# 21 Dec 2026 (founder instruction, draft PR #289): Living in the Garden carries no Eircode entry point; its garden
+# homes tab routes to the Garden Homes gallery, which lists the same governed set (Additional Home, ELIGIBLE).
+ALLOWED_ROUTES = {"your-plot.html?discovery=residential", "your-plot.html?discovery=garden-room",
+                  "garden-buildings.html#/homes/"}
 
 # ── per-Discovery configuration ──────────────────────────────────────────────
 AVAIL_NOTE = ("Prices are as each maker publishes them. Confirm delivery and "
@@ -827,9 +830,9 @@ PAGES = {
              "nouns": ["garden room", "garden rooms"], "source": "garden-room-universe-v1"},
             {"key": "gardenHomes", "id": "homes", "label": "Garden homes",
              "nouns": ["garden home", "garden homes"], "source": "additional-home-universe-v1",
-             "route": {"href": "your-plot.html?discovery=residential",
-                       "note": "Garden homes are shown on PlotNua after a short property check.",
-                       "label": "Check garden homes for your property"}},
+             "route": {"href": "garden-buildings.html#/homes/",
+                       "note": "Every garden home listed here also appears in the Garden Homes gallery, with its price as the maker publishes it.",
+                       "label": "Open the Garden Homes gallery"}},
         ],
         # (figure key, label). researchedMakers = union of organisations
         # across every source the page uses, held-only makers included as
@@ -847,13 +850,16 @@ PAGES = {
         },
         "noscript": ("search PlotNua&rsquo;s garden rooms and garden homes"),
         "after": "Garden room prices are hard to compare.",
-        "before": "What would you like PlotNua to check?",
+        "before": 'id="discover-your-property"',   # was Route B's headline (removed 21 Dec 2026, draft PR #289)
         # DISC-008 Phase 2 (3 Nov 2026): the explorer now closes chapter 04; chapter 05 follows this marker.
         "block_end": "  <!-- LG-CH05 · THE PRACTICALITIES",
         "first_build_anchor": "  <!-- 6c · PLOTNUA-DISCOVERY-MAKERS-PHASE1",
         "css_anchor": "/* PLOTNUA A11Y VISUAL v1 · END */\n</style>",
-        "keep_links": ('href="your-plot.html?discovery=residential"',
-                       'href="your-plot.html?discovery=garden-room"'),
+        # 21 Dec 2026 (founder instruction, draft PR #289): the page's Property Check links are removed; the
+        # links this build must never disturb are now the page's primary entry points, the hero's Garden
+        # Buildings pair (each appears twice: one copy for desktop, one for phones).
+        "keep_links": ('href="garden-buildings.html#/rooms/"',
+                       'href="garden-buildings.html#/homes/"'),
     },    # DISC-001 Garden Retreat. Founder decision 14 Oct 2026: "OGNYX public
     # integration — PROCEED". One tab over the wellness universe; products are
     # listed as text (see SOURCES: noJourneyYet). Inserted after "Where this is
@@ -1440,7 +1446,7 @@ def build(fname, P, src):
             die("G3 product link must be the governed deep link")
         if c.get("route"):
             if c["route"]["href"] not in ALLOWED_ROUTES: die("G3 route not an allowed PlotNua journey")
-            if not (ROOT / c["route"]["href"].split("?")[0]).exists(): die("G3 route target missing")
+            if not (ROOT / re.split(r"[?#]", c["route"]["href"])[0]).exists(): die("G3 route target missing")
     # G4 no storage, fetch, analytics or URL state in the shared script
     for bad in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "XMLHttpRequest",
                 "gtag", "dataLayer", "history.", "document.cookie", "sendBeacon",

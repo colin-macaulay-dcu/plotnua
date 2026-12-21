@@ -35,11 +35,8 @@ CSS_LINE = '<link rel="stylesheet" href="%s"><!-- PN-JOURNEY-CTA v1 css -->' % C
 # page -> (kicker, line, [(label, href, primary?)])
 # Every href below is copied from the page's own closing journey section.
 PAGES = {
-    "discovery-living-in-the-garden.html": (
-        "Your garden",
-        "See what your own garden could take: a garden room, or a garden home.",
-        [("Check for a garden room", "your-plot.html?discovery=garden-room", True),
-         ("Check for a garden home", "your-plot.html?discovery=residential", True)]),
+    # discovery-living-in-the-garden.html: no band since 20 Dec 2026 (founder instruction, draft PR #289). Its Garden
+    # Buildings browse pair sits in the hero, directly below the title; see that page.
     "discovery-a-home-for-art.html": (
         "Your home",
         "Two short, private checks. No address or personal details required.",
@@ -124,7 +121,7 @@ def main():
         p = ROOT / name
         s = p.read_text(encoding="utf-8")
         for _, href, _ in spec[2]:
-            target = (ROOT / href.split("?")[0])
+            target = (ROOT / re.split(r"[?#]", href)[0])
             if not target.exists():
                 raise SystemExit("journey missing for %s: %s" % (name, href))
         if mode == "--revert":

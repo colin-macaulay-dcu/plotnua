@@ -120,6 +120,26 @@ ${supplierName ? `<p>Supplied by ${supplierName}.</p>` : ''}
 </body></html>`;
 }
 
+/* P10 IN A JSON DATA BLOCK (20 Dec 2026). A page that renders its cards from a <script type="application/json">
+   block. The AI illustration sits on its own building record, whose maker key resolves to a maker entry with a
+   name. `ownMaker` is the maker the image's building points at; `neighbourText` is put on the NEXT building, which
+   the page never shows with the image. */
+function jsonPage({ ownMaker, neighbourText = '', ownText = '' }) {
+  const data = {
+    makers: [
+      { key: 'own-maker', name: 'Generic Garden Rooms Ltd' },
+      { key: 'named-supplier', name: supplier.organisation_name }
+    ],
+    products: [
+      { id: 'b1', m: ownMaker, name: 'Studio 3 x 3', note: ownText,
+        img: { src: anAsset.asset, alt: 'AI-generated illustration. A garden building.', caption: AI_LABEL } },
+      { id: 'b2', m: 'own-maker', name: 'Studio 4 x 3', note: neighbourText }
+    ]
+  };
+  return '<!doctype html><html><head><title>t</title></head><body><main id="root"></main>'
+    + '<script type="application/json" id="dg-data">' + JSON.stringify(data) + '</script></body></html>';
+}
+
 /* ── DERIVATIVE FIXTURES (P12, SEO Phase 1b, 16 Oct 2026) ─────────────
    One real derivative and its real source, copied into the case tree, on a
    page that carries the AI figure (so P8/P9 stay satisfied) AND the
@@ -395,6 +415,25 @@ const CASES = [
     why: 'an AI illustration is captioned beside a named supplier',
     opts: { pageOpts: { supplierName: supplier.organisation_name } } },
 
+  /* P10 in a JSON data block: the association is the image's own record and what it refers to, not the
+     characters around it. A mismatched maker, or a supplier named on the image's own record, is still refused;
+     a supplier named only on the neighbouring record is not beside the image. */
+  { id: 'C-P10-json-maker', expect: ['P10'],
+    why: 'an AI illustration on a building whose maker entry is a named supplier (JSON data block)',
+    opts: { rawPage: jsonPage({ ownMaker: 'named-supplier' }) } },
+  { id: 'C-P10-json-own', expect: ['P10'],
+    why: 'an AI illustration on a building record that names a supplier (JSON data block)',
+    opts: { rawPage: jsonPage({ ownMaker: 'own-maker',
+      ownText: 'Compare ' + supplier.organisation_name + '\u2019s version.' }) } },
+  { id: 'C-P10-json-control', mustPassOpts: () => ({ rawPage: jsonPage({ ownMaker: 'own-maker',
+      neighbourText: 'Also made by ' + supplier.organisation_name + '.' }) }), expect: ['(accepts)'],
+    why: 'a supplier named only on the NEXT record in the same data block is not beside the image' },
+  { id: 'C-P10-later', expect: ['P10'],
+    why: 'a second reference to the AI illustration sits beside a named supplier (not only the first)',
+    opts: { rawPage: pageFor(anAsset.asset) .replace('</body>', '<p>' + 'x'.repeat(3000) + '</p><figure><img src="'
+      + anAsset.asset + '" alt="A garden."><figcaption>' + AI_LABEL + ' Supplied by ' + supplier.organisation_name
+      + '.</figcaption></figure></body>') } },
+
   { id: 'C-P11', expect: ['P11'],
     why: 'the rights gate starts reading the provenance register',
     opts: { gateEdit: s => s.replace(
@@ -629,7 +668,7 @@ for (const c of CASES) {
       ? (log(`  PROVED        ${c.id}  ${c.why}`),
          log('                the guard ACCEPTED it \u2014 the exemption is usable'), proved++)
       : (log(`  VACUOUS       ${c.id}  ${c.why}`),
-         log('                the guard refused a valid derivative (exit ' + r.code + ')'),
+         log('                the guard refused a valid case (exit ' + r.code + ')'),
          log('                ' + r.out.split('\n').filter(l => /FAIL|UNAVAILABLE/.test(l)).join('\n                ')),
          broken++);
     continue;

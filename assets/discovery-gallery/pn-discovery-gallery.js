@@ -1,0 +1,229 @@
+/* PlotNua Discovery Gallery · reusable engine (prototype, 20 Dec 2026).
+
+   PNDiscoveryGallery.mount(rootElement, config) renders three views from one page:
+     gallery   #/                one tile per GROUP (e.g. a maker), showing one matching ITEM (e.g. a building)
+     range     #/g/KEY?sel=ID    every item of one group, the item chosen in the gallery first
+     detail    #/g/KEY/ID        one item
+   Filters act on ITEMS first; the gallery then shows one matching item per group. Filter state lives in the
+   address, so Back and "All …" links return to the same filtered gallery.
+
+   The engine owns layout, routing, the filter bar, the result count, images (with their required labels and
+   captions, and one quiet fallback) and navigation. A Discovery supplies only its content and rules:
+
+   config = {
+     title: 'Garden Buildings',                  the page's single heading
+     words: { group, groups, item, items, viewRange, allLink },
+     groups: [{ key, name, items:[ids] }],  items: [{ id, group, img:{src,alt,kind:'ai'|'photo'|'visualisation',caption,credit,creditLink} }],
+     filters: [{ key, label, any, primary, options:[[value, text]] | (state) => html, match:(item, value, state) => bool }],
+     sorts: [[key, text]],  sortValue: (item, state) => number (lower first); 'az' always means by name,
+     photosFirst: true                           the untouched default view leads with ranges that have an image (optional),
+     pick: (items, state) => item,               which matching item represents its group
+     tile: (item, group, state) => ({ itemName, price:{fig, scope, muted}, note }),
+     rangeFacts: (group, items, state) => html,  compact facts under the group title
+     rangeNote: (item, state) => html,           small line under a range thumbnail
+     detail: (item, group, state) => html,       the right-hand column of the detail view
+     foot: (state) => html,                      a short note under the gallery (optional)
+     crumb: { href, text }                       a link above the gallery heading (optional)
+   }
+
+   COLLECTIONS (20 Dec 2026). PNDiscoveryGallery.mountChoices(root, { title, choices, collections, legacy }) puts
+   an opening view of equally weighted choice cards under the page's single heading, each opening its own
+   collection directly: #/KEY/ is that collection's gallery, #/KEY/g/… its ranges and details. Each collection is an
+   ordinary config, mounted with its own route prefix and its own filters. A choice is
+   { key, title, desc, action, img:{src,alt,kind,label,caption,credit,creditLink,width,height} }. `legacy` names the
+   collection that old #/g/… addresses belong to. */
+(function(){
+  'use strict';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  function mount(root, C, o){
+    o = o || {};
+    const base = o.base || '', H = p => '#' + base + p, LAST = 'dg-last' + base, MORE = 'dg-more' + base;
+    /* RETURNING TO A GALLERY. Filters live in the address; the scroll position of each gallery view (one address,
+       filters included) is kept in sessionStorage when the visitor leaves it, by opening a range, using Back from
+       another page or leaving the page, and put back when that exact view is shown again. */
+    const SPOS = 'dg-scroll';
+    const spos = () => { try { return JSON.parse(sessionStorage.getItem(SPOS) || '{}'); } catch (e) { return {}; } };
+    const keep = (hash, y) => { try { const m = spos(); m[hash] = Math.round(y); sessionStorage.setItem(SPOS, JSON.stringify(m)); } catch (e) {} };
+    let shown = null;                                    /* the gallery address currently on screen, or null */
+    if (!o.controlled) window.addEventListener('pagehide', () => { if (shown) keep(shown, window.scrollY); });
+    const items = new Map(C.items.map(i => [i.id, i])), groups = new Map(C.groups.map(g => [g.key, g]));
+    const keys = C.filters.map(f => f.key).concat(['sort']);
+    const DEF = Object.fromEntries(C.filters.map(f => [f.key, f.any || 'any']).concat([['sort', C.sorts[0][0]]]));
+
+    function parse(){
+      let h = location.hash.replace(/^#/, '') || '/';
+      if (base && h.indexOf(base) === 0) h = h.slice(base.length) || '/';
+      const [path, q] = h.split('?'); const qs = new URLSearchParams(q || '');
+      const s = Object.assign({}, DEF); keys.forEach(k => { if (qs.get(k)) s[k] = qs.get(k); });
+      const p = path.split('/').filter(Boolean);
+      return { s, sel: qs.get('sel'), group: p[0] === 'g' ? p[1] : null, item: p[0] === 'g' ? p[2] : null };
+    }
+    function query(s, extra){
+      const qs = new URLSearchParams();
+      keys.forEach(k => { if (s[k] !== DEF[k]) qs.set(k, s[k]); });
+      Object.entries(extra || {}).forEach(([k, v]) => { if (v) qs.set(k, v); });
+      const t = qs.toString(); return t ? '?' + t : '';
+    }
+    const active = s => C.filters.some(f => s[f.key] !== DEF[f.key]);
+    const matches = (it, s) => C.filters.every(f => s[f.key] === DEF[f.key] || f.match(it, s[f.key], s));
+
+    /* Images: the required label on the image, the caption or credit beneath; one quiet fallback for anything missing. */
+    function media(it, links){
+      const im = it.img;
+      if (!im || !im.src) return '';                         /* no image: the tile becomes a compact text tile */
+      const chip = im.kind === 'ai' ? 'AI illustration' : im.kind === 'visualisation' ? 'Visualisation' : '';
+      let cap = '';
+      if (im.kind === 'ai' && im.caption) cap = '<p class="dg-cap">' + esc(im.caption) + '</p>';
+      else if (im.credit) cap = '<p class="dg-cap">' + (links && im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) + '</p>';
+      return '<figure class="dg-media"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">' +
+        (chip ? '<span class="dg-chip">' + chip + '</span>' : '') + '</figure>' + cap;
+    }
+    root.addEventListener('error', e => {
+      const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.dg-media')) return;
+      const fig = img.closest('.dg-media'), cap = fig.nextElementSibling, tile = fig.closest('.dg-tile'), det = fig.closest('.dg-detail');
+      if (cap && cap.classList.contains('dg-cap')) cap.remove();
+      fig.remove();
+      if (tile) tile.classList.add('is-text');
+      if (det) { det.classList.add('is-noimg'); const col = det.firstElementChild; if (col && !col.children.length) col.remove(); }
+    }, true);
+    const priceHtml = p => p ? '<span class="dg-fig' + (p.muted ? ' is-muted' : '') + '">' + esc(p.fig) + '</span>' + (p.scope ? '<span class="dg-scope">' + esc(p.scope) + '</span>' : '')
+      + (p.extra ? '<span class="dg-extra">+ ' + esc(p.extra) + '</span>' : '') : '';
+    const hasImg = it => !!(it.img && it.img.src);
+    /* A credit that must link back to its source (a condition of the supplier's grant) cannot sit inside a tile that is
+       itself a link. Such a tile is a plain block with one stretched link over it; the credit link sits above it. */
+    const linkedCredit = it => !!(it.img && it.img.src && it.img.credit && it.img.creditLink);
+
+    function filterBar(s){
+      const sel = (f, cls) => {
+        const opts = typeof f.options === 'function' ? f.options(s)
+          : f.options.map(([v, t]) => '<option value="' + esc(v) + '"' + (v === s[f.key] ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+        return '<select class="dg-sel' + (s[f.key] !== DEF[f.key] ? ' is-on' : '') + (cls || '') + '" data-k="' + f.key + '" aria-label="' + esc(f.label) + '">' + opts + '</select>';
+      };
+      const prim = C.filters.filter(f => f.primary), more = C.filters.filter(f => !f.primary);
+      const nMore = more.filter(f => s[f.key] !== DEF[f.key]).length;
+      const sortSel = '<select class="dg-sel" data-k="sort" aria-label="Sort">' + C.sorts.map(([v, t]) => '<option value="' + v + '"' + (v === s.sort ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>';
+      return '<div class="dg-bar" role="group" aria-label="Filter and sort">' + prim.map(f => sel(f)).join('') + sortSel +
+        (more.length ? '<details class="dg-more"' + (nMore || sessionStorage.getItem(MORE) === '1' ? ' open' : '') + '><summary>More filters' + (nMore ? ' (' + nMore + ')' : '') + '</summary><div class="dg-more-panel">' +
+          more.map(f => '<label>' + esc(f.label) + sel(f) + '</label>').join('') + '</div></details>' : '') + '</div>';
+    }
+    function bind(s){
+      root.querySelectorAll('select[data-k]').forEach(el => el.addEventListener('change', () => { location.hash = H('/') + query(Object.assign({}, s, { [el.dataset.k]: el.value })); }));
+      const m = root.querySelector('.dg-more'); if (m) m.addEventListener('toggle', () => sessionStorage.setItem(MORE, m.open ? '1' : '0'));
+      const c = root.querySelector('.dg-clear'); if (c) c.addEventListener('click', () => { location.hash = H('/') + query(Object.assign({}, DEF, { sort: s.sort })); });
+    }
+
+    function gallery(st){
+      const s = st.s, live = C.items.filter(it => matches(it, s)), by = new Map();
+      live.forEach(it => { if (!by.has(it.group)) by.set(it.group, []); by.get(it.group).push(it); });
+      const tiles = [...by.entries()].map(([k, list]) => ({ g: groups.get(k), list, rep: C.pick(list, s) }));
+      /* A sort the visitor chooses is always followed. Only the untouched default view may lead with ranges whose
+         representative has a working image (C.photosFirst), and only while no filter is set; within each part, A-Z. */
+      const byName = (a, b) => a.g.name.localeCompare(b.g.name);
+      if (s.sort === DEF.sort) {
+        tiles.sort(byName);
+        if (C.photosFirst && !active(s)) tiles.sort((a, b) => (hasImg(b.rep) ? 1 : 0) - (hasImg(a.rep) ? 1 : 0) || byName(a, b));
+      } else if (s.sort === 'az') tiles.sort(byName);
+      else tiles.sort((a, b) => C.sortValue(a.rep, s) - C.sortValue(b.rep, s) || byName(a, b));
+      root.innerHTML = (C.crumb ? '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + esc(C.crumb.href) + '">\u2190 ' + esc(C.crumb.text) + '</a></nav>' : '') +
+        '<h1 class="dg-h1">' + esc(C.title) + '</h1>' + filterBar(s) +
+        '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
+        (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
+          const v = C.tile(t.rep, t.g, s);
+          const href = H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }), lc = linkedCredit(t.rep);
+          const body = '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
+            '<h2 class="dg-name">' + esc(t.g.name) + '</h2>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
+          const go = esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span>';
+          return lc
+            ? '<li><div class="dg-tile is-credited" data-group="' + esc(t.g.key) + '">' + media(t.rep, true) + body + '<a class="dg-link dg-stretch" href="' + href + '">' + go + '</a></div></li>'
+            : '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="' + href + '">' + media(t.rep) + body + '<span class="dg-link">' + go + '</span></a></li>';
+        }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
+        (C.foot ? '<div class="dg-foot">' + C.foot(s) + '</div>' : '');
+      bind(s);
+      const last = sessionStorage.getItem(LAST), saved = spos()[location.hash || H('/')];
+      if (last) sessionStorage.removeItem(LAST);
+      if (saved != null) { window.scrollTo(0, saved); return true; }
+      if (last) { const t = root.querySelector('[data-group="' + CSS.escape(last) + '"]'); if (t) { t.scrollIntoView({ block: 'center' }); return true; } }
+      return false;
+    }
+
+    function range(st){
+      const g = groups.get(st.group); if (!g) { location.replace(H('/')); return; }
+      const s = st.s, q = query(s);
+      let list = g.items.map(id => items.get(id));
+      const sel = st.sel && items.get(st.sel) && items.get(st.sel).group === g.key ? st.sel : null;
+      if (sel) list = [items.get(sel)].concat(list.filter(i => i.id !== sel));
+      sessionStorage.setItem(LAST, g.key);
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
+        '<h1 class="dg-h1">' + esc(g.name) + '</h1><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
+        '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
+          const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
+          const href = H('/g/') + esc(g.key) + '/' + esc(it.id) + q, rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
+          return linkedCredit(it)
+            ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<h2 class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></h2>' + rest + '</div></li>'
+            : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<h2 class="dg-name">' + esc(v.itemName) + '</h2>' + rest + '</a></li>';
+        }).join('') + '</ul></div>';
+    }
+
+    function detail(st){
+      const g = groups.get(st.group), it = items.get(st.item);
+      if (!g || !it || it.group !== g.key) { location.replace(H('/')); return; }
+      const s = st.s, q = query(s), ids = g.items, i = ids.indexOf(it.id);
+      const prev = i > 0 ? items.get(ids[i - 1]) : null, next = i < ids.length - 1 ? items.get(ids[i + 1]) : null;
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">' + esc(C.words.allLink) + '</a> / <a href="' + H('/g/') + esc(g.key) + query(s, { sel: it.id }) + '">' + esc(g.name) + '</a></nav>' +
+        '<div class="dg-detail' + (hasImg(it) ? '' : ' is-noimg') + '">' + (hasImg(it) ? '<div>' + media(it, true) + '</div>' : '') + '<div>' + C.detail(it, g, s) +
+        '<div class="dg-pn">' + (prev ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(prev.id) + q + '">\u2190 ' + esc(prev.name) + '</a>' : '<span></span>') +
+        (next ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
+    }
+
+    function render(){
+      if (shown && shown !== location.hash) keep(shown, window.scrollY);   /* leaving a gallery view: remember where */
+      shown = null;
+      const st = parse();
+      let placed = false;
+      if (st.item) detail(st); else if (st.group) range(st); else { placed = gallery(st); shown = location.hash || H('/'); }
+      if (st.group) window.scrollTo(0, 0);
+      return placed;
+    }
+    /* Leaving this collection for another view of the same page (the opening choices): remember the gallery's place. */
+    function leave(){ if (shown) keep(shown, window.scrollY); shown = null; }
+    if (!o.controlled) { window.addEventListener('hashchange', render); render(); }
+    return { render, leave };
+  }
+
+  /* The opening view: equally weighted choices, each a whole-card link straight into its collection. A credit link
+     a supplier's grant requires sits above the card's own link, so it stays a separate, working link. */
+  function mountChoices(root, X){
+    const ctl = {};
+    Object.entries(X.collections).forEach(([k, C]) => { ctl[k] = mount(root, C, { base: '/' + k, controlled: true }); });
+    let was = null;
+    function choices(){
+      root.innerHTML = '<h1 class="dg-h1">' + esc(X.title) + '</h1><ul class="dg-choices">' + X.choices.map(c => {
+        const im = c.img || {}, chip = im.kind === 'ai' ? (im.label || 'AI illustration') : '';
+        const cap = im.kind === 'ai' && im.caption ? esc(im.caption)
+          : im.credit ? (im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) : '';
+        return '<li class="dg-choice dg-choice--' + esc(c.key) + '"><figure class="dg-choice-media">' +
+          (im.src ? '<img src="' + esc(im.src) + '"' + (im.srcset ? ' srcset="' + esc(im.srcset) + '" sizes="' + esc(im.sizes || '100vw') + '"' : '') + ' alt="' + esc(im.alt) + '"' + (im.width ? ' width="' + im.width + '" height="' + im.height + '"' : '') + ' decoding="async" fetchpriority="high">' : '') +
+          (chip ? '<span class="dg-chip">' + esc(chip) + '</span>' : '') + '</figure>' +
+          '<div class="dg-choice-body"><h2 class="dg-choice-t">' + esc(c.title) + '</h2><p class="dg-choice-d">' + esc(c.desc) + '</p>' +
+          '<a class="dg-choice-go" href="#/' + esc(c.key) + '/">' + esc(c.action) + ' <span aria-hidden="true">\u2192</span></a>' +
+          (cap ? '<p class="dg-choice-cap' + (im.kind === 'ai' && im.caption === chip ? ' is-dup' : ' is-credit') + '">' + cap + '</p>' : '') + '</div></li>';
+      }).join('') + '</ul>';
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   /* the engine puts each view back itself */
+    function render(){
+      const h = location.hash || '#/';
+      if (X.legacy && /^#\/g\//.test(h)) { location.replace('#/' + X.legacy + h.slice(1)); return; }
+      const m = h.match(/^#\/([a-z0-9-]+)(?=\/|\?|$)/), k = m && ctl[m[1]] ? m[1] : null;
+      if (was && was !== k && ctl[was]) ctl[was].leave();
+      const placed = k ? ctl[k].render() : (choices(), false);
+      const now = k || '';
+      if (now !== was && !placed) window.scrollTo(0, 0);
+      was = now;
+    }
+    window.addEventListener('pagehide', () => { if (was && ctl[was]) ctl[was].leave(); });
+    window.addEventListener('hashchange', render);
+    render();
+  }
+  window.PNDiscoveryGallery = { mount, mountChoices, esc };
+})();

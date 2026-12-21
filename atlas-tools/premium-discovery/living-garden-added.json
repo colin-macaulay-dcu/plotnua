@@ -387,6 +387,11 @@
    "why": "20 Dec 2026 (release candidate for PR #285, pending founder approval): the scoped Atlas publication (publish-targeted-update.py) adds eight Modern under-€10,000 records from four makers new to the page (MyModular 2, Shed.ie 3, Modular Solutions 2, Contain Yourself 1). Maker Explorer and supplier gallery counts follow the published data.",
    "from": "All 65 garden room makers and 10 garden home makers, A to Z",
    "to": "All 72 garden room makers and 10 garden home makers, A to Z"
+  },
+  {
+   "why": "21 Dec 2026, founder instruction (draft PR #289): with Route B removed, chapter 06 offers one route, so 'Two ways' no longer holds.",
+   "from": "Two ways to take the next step.",
+   "to": "Take the next step."
   }
  ],
  "homeownerImprovement": {
@@ -407,7 +412,26 @@
   "See what may be possible at your address now.",
   "Before you can tell whether one garden room is dearer than another, you have to know what each price covers. Most of the time, it is not published.",
   "So we are not going to tell you what a garden room costs in Ireland, and we are certainly not going to tell you what a garden home costs: the market has not published enough for anyone to say honestly. What we can tell you is what to ask.",
-  "Explore the makers"
+  "Explore the makers",
+  "Ready to check your garden?",
+  "Free for homeowners. PlotNua checks what may be possible at your address in about a minute.",
+  "Check for a garden room Check for a garden home",
+  "Or explore the makers",
+  "Explore the makers yourself",
+  "Browse the makers and their products, compare what each publishes and visit the ones you like.",
+  "Let PlotNua do the homework",
+  "Free for homeowners. Start with your Eircode and a few questions about the garden, and PlotNua checks what may be possible at your address.",
+  "A garden room →",
+  "A garden home →",
+  "A",
+  "B",
+  "Let PlotNua do the homework",
+  "What would you like PlotNua to check?",
+  "Atlas starts with your Eircode and asks a few ordinary questions about the garden. About a minute, and a rough pace of the garden is enough.",
+  "A home Somebody will live there. The residential conditions apply.",
+  "A room A garden office, studio, kids’ space, extra room, gym or other non-residential garden space.",
+  "Nothing is bought or reserved here. This is an early property check, not planning permission.",
+  "Free for homeowners."
  ],
  "removedIds": [
   "maker-guides-title"
@@ -626,5 +650,9 @@
    "from": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/1610PALCTIMWDDW_d5c78ede-b4ff-441b-926e-8198c72f4ce4.png",
    "to": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg"
   }
+ ],
+ "removedBlocksWhy": [
+  "20 Dec 2026, founder instruction (draft PR #289): the bridge's 'Check for a garden room / Check for a garden home' entry and its 'Or explore the makers' link are removed, so the Discovery carries one pair of Garden Buildings browse buttons, in the hero directly below the title. The labelled Eircode checks ('Let PlotNua do the homework', chapter 06 Route B) and every #explore-makers link elsewhere are unchanged.",
+  "21 Dec 2026, founder instruction (draft PR #289): Living in the Garden carries no Eircode entry point. Removed: the gallery's two-option card (both halves; the component is a pair, retired in atlas-tools/discovery-two-option/two-option.json), chapter 06 Route B ('Let PlotNua do the homework', its question, its two Your Plot routes, its note and its free statement) and Route A's 'A' letter (there is no B). Chapter 06's title becomes 'Take the next step.' (blockCorrections). The Maker Explorer's garden homes route now opens the Garden Homes gallery (build-maker-explorer.py). The primary entry points are the hero's Garden Buildings pair."
  ]
 }
