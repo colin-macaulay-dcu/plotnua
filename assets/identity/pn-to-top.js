@@ -142,7 +142,9 @@
       var keyboard = e.detail === 0;     // Enter or Space on the button
       window.scrollTo({ top: 0, left: window.scrollX || 0, behavior: reduce.matches ? 'instant' : 'smooth' });
       if (keyboard) {
-        var h = document.querySelector('main h1, h1') || document.querySelector('main') || document.body;
+        /* The page's main heading; on pages without an H1 (some supplier previews) the first heading, so focus still lands visibly near the top. */
+        var h = document.querySelector('main h1') || document.querySelector('h1') || document.querySelector('h2, h3') ||
+                document.querySelector('main') || document.body;
         if (h !== document.body && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
         try { h.focus({ preventScroll: true }); } catch (err) { h.focus(); }
       } else {
