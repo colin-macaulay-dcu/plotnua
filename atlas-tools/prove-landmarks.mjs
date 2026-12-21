@@ -177,6 +177,16 @@ for (const f of [...SKIPPED, "about.html", "contact.html", "privacy.html",
       if (cardImgs.length !== 3) broken.push(f + " lost its full-bleed photographs without the declared card substitution");
       continue;
     }
+    // A SECOND DECLARED SUBSTITUTION (21 Dec 2026, founder instruction, Living in the Garden draft follow-up). The page's one
+    // full-bleed illustration repeated its own hero image; the guide was consolidated and the BIOBUILDS Wanderlust feature,
+    // a content-width photograph directly after the maker tiles, now carries the page's large picture. Not an exemption from
+    // losing pictures: the hero image and the Wanderlust lead photograph must both still be on the page, or this fails.
+    if (bleed === 0 && f === "discovery-living-in-the-garden.html") {
+      if (!/<img src="assets\/disc008\/img\/DISC-008-POSSIBLE-20261111\.webp"/.test(t)
+          || !/<figure class="wanderlust-media-item wl-01 wl-lead"><img src="\/assets\/suppliers\/biobuilds\/wanderlust\/BIOBUILDS-Wanderlust-48-exterior-01\.jpg"/.test(t))
+        broken.push(f + " lost its full-bleed section without the declared Wanderlust substitution");
+      continue;
+    }
     if (bleed === 0) broken.push(f + " lost all full-bleed sections");
   }
   broken.length ? bad("L3 full-bleed sections preserved", broken.join("; "))
