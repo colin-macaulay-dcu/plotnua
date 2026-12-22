@@ -11,7 +11,7 @@
 Usage: python3 atlas-tools/prove-plotart-domain.py <repo-root> site --base https://plotart-site.colin-a41.workers.dev --indexing noindex
 Exit status 1 on any failure; prints one line per failure and a summary.
 """
-import argparse, concurrent.futures as cf, json, os, re, sys, urllib.error, urllib.request
+import argparse, concurrent.futures as cf, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 UA = {"User-Agent": "PlotArt-domain-check/1"}
 INVENTORY = {   # plotnua.ie, public DNS, 26 Nov 2026 (dns.google). Must survive the nameserver move unchanged.
@@ -27,7 +27,7 @@ INVENTORY = {   # plotnua.ie, public DNS, 26 Nov 2026 (dns.google). Must survive
     ("send.plotnua.ie", "CNAME"): ["send.forge.rmta.net."],
     ("rsend.plotnua.ie", "CNAME"): ["rsend-euw1.forge.rmta.net."],
 }
-PLOTNUA_PAGES = ["", "discoveries.html", "privacy.html", "terms.html", "contact.html", "about.html",
+PLOTNUA_PAGES = ["", "privacy.html", "terms.html", "contact.html", "about.html",
                  "cookie-policy.html", "discovery-a-home-for-art.html", "sitemap.xml", "robots.txt"]
 
 
@@ -172,13 +172,26 @@ def redirects(root):
     return ps, fails
 
 
-def plotnua():
+def plotnua(root):
     def job(p):
         def check():
             s, _, _ = fetch(f"https://plotnua.ie/{p}", "GET")
             return None if s == 200 else f"{s} https://plotnua.ie/{p}"
         return check
-    return PLOTNUA_PAGES, run([job(p) for p in PLOTNUA_PAGES])
+    sys.path.insert(0, os.path.join(root, "atlas-tools", "release"))
+    from live_pages import REDIRECTS
+
+    def moved(p, target):
+        def check():
+            s, h, _ = fetch(f"https://plotnua.ie/{p}?from=domain-check", "HEAD")
+            loc = {k.lower(): v for k, v in h.items()}.get("location", "")
+            u = urllib.parse.urlsplit("https://plotnua.ie" + target)
+            want = urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, "from=domain-check", u.fragment))
+            return None if s == 301 and loc == want else f"{s} https://plotnua.ie/{p} -> {loc or '-'}"
+        return check
+
+    items = PLOTNUA_PAGES + sorted(REDIRECTS)
+    return items, run([job(p) for p in PLOTNUA_PAGES] + [moved(p, target) for p, target in REDIRECTS.items()])
 
 
 def dns():
@@ -210,7 +223,7 @@ def main():
     elif a.check == "redirects":
         items, fails = redirects(a.root)
     elif a.check == "plotnua":
-        items, fails = plotnua()
+        items, fails = plotnua(a.root)
     else:
         items, fails = dns()
     for f in fails[:200]:
