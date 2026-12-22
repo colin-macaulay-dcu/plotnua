@@ -55201,6 +55201,70 @@
         "date": "2026-12-22",
         "attests": "Reviewed B8-sweden-c-v3.jpg side by side with the official supplier visuals and as shown on its Garden Homes overview card in the revised Batch 2b preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2C)."
       }
+    },
+    {
+      "asset": "assets/suppliers/smartglass-international/smartglass-international-privacy-glass-clear-1600.webp",
+      "sha256": "4c95b2348259cf4cf68a7b2da88ef367dd911acd014d306b780e7a62c6a400c5",
+      "bytes": 171042,
+      "pixels": [
+        1600,
+        1200
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000254",
+        "atlas_permission_ref": "IPO-SMARTGLASS-0001"
+      },
+      "supplier_label": "Photograph",
+      "source": "Smartglass International supplied Privacy ON1.JPG (sha256 0edc60cffc333840543f570d231f712d4274fdbc6a2814a6495ca5b71e8899b6), switched clear. Resized to 1600 px wide, WebP; all metadata including GPS removed; the parked van's registration plate blurred (founder decision, 22 Dec 2026). Never cropped."
+    },
+    {
+      "asset": "assets/suppliers/smartglass-international/smartglass-international-privacy-glass-clear-960.webp",
+      "sha256": "81ee3b71d462255d1a5db1106e2fa9ce306320b80d764bb687e89cf852dbb332",
+      "bytes": 64664,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000254",
+        "atlas_permission_ref": "IPO-SMARTGLASS-0001"
+      },
+      "supplier_label": "Photograph",
+      "source": "Smartglass International supplied Privacy ON1.JPG (sha256 0edc60cffc333840543f570d231f712d4274fdbc6a2814a6495ca5b71e8899b6), switched clear. Resized to 960 px wide, WebP; all metadata including GPS removed; the parked van's registration plate blurred (founder decision, 22 Dec 2026). Never cropped."
+    },
+    {
+      "asset": "assets/suppliers/smartglass-international/smartglass-international-privacy-glass-private-1600.webp",
+      "sha256": "95b4dd785ba48feca9018f289cb58ce3acada410c0ebd058b22193b8b9feaee0",
+      "bytes": 40372,
+      "pixels": [
+        1600,
+        1200
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000254",
+        "atlas_permission_ref": "IPO-SMARTGLASS-0001"
+      },
+      "supplier_label": "Photograph",
+      "source": "Smartglass International supplied Privacy OFF1.JPG (sha256 8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180), switched private (opaque). Resized to 1600 px wide, WebP; all metadata including GPS removed. Never cropped."
+    },
+    {
+      "asset": "assets/suppliers/smartglass-international/smartglass-international-privacy-glass-private-960.webp",
+      "sha256": "588f9780e24b9fc620a8bf93582e415053acd585428e61d9da83265f25f79e4d",
+      "bytes": 17768,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-000254",
+        "atlas_permission_ref": "IPO-SMARTGLASS-0001"
+      },
+      "supplier_label": "Photograph",
+      "source": "Smartglass International supplied Privacy OFF1.JPG (sha256 8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180), switched private (opaque). Resized to 960 px wide, WebP; all metadata including GPS removed. Never cropped."
     }
   ],
   "legacy_undeclared": [

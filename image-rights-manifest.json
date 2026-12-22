@@ -1,9 +1,9 @@
 {
   "schema": "plotnua.image-rights.manifest.v1",
-  "generated": "2026-12-17",
+  "generated": "2026-12-22",
   "source_of_record": "Atlas Core · Image Permission Outreach (tblDnEVrH26beMy1B)",
   "governance": "GENERATED, NOT HAND-EDITED. Produced by .github/scripts/generate_image_rights_manifest.py from image-rights-records.json, which carries the canonical rights records and the Atlas id behind each one. It is the input to atlas-tools/validate-image-rights.js, which runs in the publish path and refuses to publish any supplier image without a live grant here. Regenerate and commit it in the same act as recording a grant or a withdrawal: the gate refuses a manifest older than 30 days precisely so a stale one cannot quietly authorise anything.",
-  "reality_note": "PlotNua publishes supplier imagery for 25 supplier(s) under a live grant: TRIQBRIQ AG, Powersheds, Yard Box, Superior Pergola Ireland, Hutsmith, Garden Room Ireland, Elm Landscaping, Don Modular Homes, BIOBUILDS, Tanktribe, OGNYX, Irish Sauna Company, ÖÖD House, Nua Modular, The Mobile Pods, Gardenhouse24 Ireland, Arctic Wellness, NOOK Prefab (espacio NOOK), The Pod Factory, Hang-It, FastLane Couriers, Irish Art Services, DropBy, N.I. Couriers, AromaBuff. Every other supplier row in Image Permission Outreach reads Unknown — Awaiting Reply, and no other supplier image is published anywhere on the site.",
+  "reality_note": "PlotNua publishes supplier imagery for 26 supplier(s) under a live grant: TRIQBRIQ AG, Powersheds, Yard Box, Superior Pergola Ireland, Hutsmith, Garden Room Ireland, Elm Landscaping, Don Modular Homes, BIOBUILDS, Tanktribe, OGNYX, Irish Sauna Company, ÖÖD House, Nua Modular, The Mobile Pods, Gardenhouse24 Ireland, Arctic Wellness, NOOK Prefab (espacio NOOK), The Pod Factory, Hang-It, FastLane Couriers, Irish Art Services, DropBy, N.I. Couriers, AromaBuff, Smartglass International. Every other supplier row in Image Permission Outreach reads Unknown — Awaiting Reply, and no other supplier image is published anywhere on the site.",
   "reconciliation": "Every row carries the Atlas record id it reflects, so a disagreement between this manifest and Atlas is visible rather than silent. Generated from image-rights-records.json; edit that file, never this one.",
   "rows": [
     {
@@ -1808,6 +1808,63 @@
       "listing_review": {
         "state": "NOT_REQUIRED"
       }
+    },
+    {
+      "organisation_record": "recVBLuCJo0mPhxUO",
+      "organisation_code": "ORG-000254",
+      "organisation_name": "Smartglass International",
+      "permission_outcome": "Granted with Conditions — Founder Confirmed",
+      "permitted_domain": "smartglassinternational.com",
+      "required_credit": "Smartglass International",
+      "evidence": "Smartglass International (Michael) approved the supplied Irish project photographs for PlotNua.ie by email on 10 December 2026 and specified the credit 'Smartglass International'. The email is held privately by the founder and was not read by Claude. Founder confirmation recorded 22 December 2026 in Atlas as Image Permission Outreach IPO-SMARTGLASS-0001 (recMESprBOW1Dt4H2), Permission Outcome 'Granted with Conditions — Founder Confirmed'.",
+      "conditions": [
+        "Credit 'Smartglass International' on every use, linked to https://www.smartglassinternational.com/.",
+        "Only the two supplied files Privacy OFF1.JPG (opaque) and Privacy ON1.JPG (clear), one installation, on The Reinvented Interior. The separate coloured ceiling-light project is not used.",
+        "Resize only; all metadata (including GPS) removed; the parked van's registration plate blurred in the clear-state photograph (founder decision, 22 Dec 2026). Never cropped."
+      ],
+      "note": "Exercised on discovery-reinvented-interior.html only: the Private/Clear comparison in chapter 03 (#glassCompare), four WebP derivatives under assets/suppliers/smartglass-international/. REMOVAL: delete the figure and the four files, then these records.",
+      "atlas_permission_record": "recMESprBOW1Dt4H2",
+      "atlas_permission_ref": "IPO-SMARTGLASS-0001",
+      "permission_date": "2026-12-10",
+      "supplied_files": [
+        {
+          "filename": "Privacy OFF1.JPG",
+          "sha256": "8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180",
+          "state": "opaque (private)"
+        },
+        {
+          "filename": "Privacy ON1.JPG",
+          "sha256": "0edc60cffc333840543f570d231f712d4274fdbc6a2814a6495ca5b71e8899b6",
+          "state": "clear"
+        }
+      ],
+      "permission": {
+        "state": "GRANTED",
+        "pre_live_review_requested": false,
+        "ref": "IPO-SMARTGLASS-0001",
+        "record": "recMESprBOW1Dt4H2",
+        "date": "2026-12-10",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit",
+          "link-back",
+          "named-files-only",
+          "remove-on-request"
+        ],
+        "asked": "Supplied files: Smartglass International sent its own Irish project photographs and approved them for PlotNua.ie (founder's correspondence, held privately), so PlotNua hosts copies of the two named files.",
+        "founder_confirmed": "2026-12-22"
+      },
+      "listing_review": {
+        "state": "NOT_REQUIRED",
+        "requested_by": null,
+        "requested_in": null,
+        "note": "No pre-publication review was recorded as requested by Smartglass International (founder addendum, 22 Dec 2026)."
+      },
+      "public_visibility": "PUBLISHABLE"
     }
   ]
 }

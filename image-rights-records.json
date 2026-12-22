@@ -1833,6 +1833,64 @@
       "listing_review": {
         "state": "NOT_REQUIRED"
       }
+    },
+    {
+      "organisation_record": "recVBLuCJo0mPhxUO",
+      "organisation_code": "ORG-000254",
+      "organisation_name": "Smartglass International",
+      "permission_outcome": "Granted with Conditions — Founder Confirmed",
+      "permitted_domain": "smartglassinternational.com",
+      "required_credit": "Smartglass International",
+      "conditions": [
+        "Credit 'Smartglass International' on every use, linked to https://www.smartglassinternational.com/.",
+        "Only the two supplied files Privacy OFF1.JPG (opaque) and Privacy ON1.JPG (clear), one installation, on The Reinvented Interior. The separate coloured ceiling-light project is not used.",
+        "Resize only; all metadata (including GPS) removed; the parked van's registration plate blurred in the clear-state photograph (founder decision, 22 Dec 2026). Never cropped."
+      ],
+      "evidence": "Smartglass International (Michael) approved the supplied Irish project photographs for PlotNua.ie by email on 10 December 2026 and specified the credit 'Smartglass International'. The email is held privately by the founder and was not read by Claude. Founder confirmation recorded 22 December 2026 in Atlas as Image Permission Outreach IPO-SMARTGLASS-0001 (recMESprBOW1Dt4H2), Permission Outcome 'Granted with Conditions — Founder Confirmed'.",
+      "atlas_permission_record": "recMESprBOW1Dt4H2",
+      "atlas_permission_ref": "IPO-SMARTGLASS-0001",
+      "permission_date": "2026-12-10",
+      "supplied_files": [
+        {
+          "filename": "Privacy OFF1.JPG",
+          "sha256": "8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180",
+          "state": "opaque (private)"
+        },
+        {
+          "filename": "Privacy ON1.JPG",
+          "sha256": "0edc60cffc333840543f570d231f712d4274fdbc6a2814a6495ca5b71e8899b6",
+          "state": "clear"
+        }
+      ],
+      "note": "Exercised on discovery-reinvented-interior.html only: the Private/Clear comparison in chapter 03 (#glassCompare), four WebP derivatives under assets/suppliers/smartglass-international/. REMOVAL: delete the figure and the four files, then these records.",
+      "permission": {
+        "state": "GRANTED",
+        "pre_live_review_requested": false,
+        "ref": "IPO-SMARTGLASS-0001",
+        "record": "recMESprBOW1Dt4H2",
+        "date": "2026-12-10",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit",
+          "link-back",
+          "named-files-only",
+          "remove-on-request"
+        ],
+        "asked": "Supplied files: Smartglass International sent its own Irish project photographs and approved them for PlotNua.ie (founder's correspondence, held privately), so PlotNua hosts copies of the two named files.",
+        "founder_confirmed": "2026-12-22"
+      },
+      "listing_review": {
+        "state": "NOT_REQUIRED",
+        "requested_by": null,
+        "requested_in": null,
+        "note": "No pre-publication review was recorded as requested by Smartglass International (founder addendum, 22 Dec 2026)."
+      },
+      "public_visibility": "PUBLISHABLE",
+      "hold_reason": null
     }
   ]
 }
