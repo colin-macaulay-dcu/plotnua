@@ -1,0 +1,55 @@
+{
+  "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2C",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-22",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Preview branch preview/living-garden-batch-2b-revised at 96b7fcf1; revised Batch 2b approval list and side-by-side visual checks of 22 Dec 2026. Supersedes the unreleased PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B candidates, which were never published.",
+  "statement": "Colin approves these two temporary AI illustrations for the main Living in the Garden overview grid: Waltons Classic 3 × 3 m — B7-waltons-classic-v2.jpg → 5f3fd7cd74c3d4d6.webp; Hansa24 Sweden C G0267 — B8-sweden-c-v3.jpg → 923057eb980c3c47.webp.",
+  "held": "Green Retreats G2 (B4-green-retreats-g2-v3.jpg → b93c3171bb84da31.webp) is held until an official image, dimensioned drawing or supplier confirmation ties the exterior to the 2.8 × 2.7 m variant.",
+  "not_approved": "Green Retreats G2; individual maker pages; any other page, building, image, crop or derivative; Atlas changes (the Waltons price stays in the separate Atlas check).",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "B7",
+      "asset": "assets/img/5f3fd7cd74c3d4d6.webp",
+      "sha256": "5f3fd7cd74c3d4d662f0faa8d8f6383dbc4eb27e0fa29130d328559b720ebedd",
+      "atlas_product_id": "recwjSM2Fzqi1ZWB3",
+      "collection": "rooms",
+      "organisation": "Waltons",
+      "product": "The Classic Insulated Garden Room 3m x 3m",
+      "source_file": "B7-waltons-classic-v2.jpg",
+      "original_file": "exec-766187e8-d0dd-4432-9c43-f58d7a7c69aa.png",
+      "original_sha256": "6d93cdd503dabe28dffff957a708ebc75c526bfecc1863d5b78e134a2099c8c7",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "Waltons 3m x 3m product image (front and left side) and 'Classic Home Office 3m x 3m' image; https://www.waltons.co.uk/products/the-classic-insulated-garden-room (3m x 3m option)",
+      "visible_differences_recorded": [
+        "Wider plain timber section between the doors and the left front corner (about a third of the front), which puts the doors just right of centre; the official building has the doors left of centre with only a narrow strip beside them. A proportion difference, not an extra or missing opening.",
+        "Soffit downlights under the front overhang match Waltons' own 3m x 3m image (noted, not a difference)."
+      ]
+    },
+    {
+      "id": "B8",
+      "asset": "assets/img/923057eb980c3c47.webp",
+      "sha256": "923057eb980c3c4734400cd2f73d3541d48acd80ab6788ed0358eb5ff31e5985",
+      "atlas_product_id": "recxZcEXwgG0z2Oj8",
+      "collection": "homes",
+      "organisation": "Hansa24 Group",
+      "product": "One Bedroom Log Cabin Sweden C",
+      "source_file": "B8-sweden-c-v3.jpg",
+      "original_file": "exec-67ed2dce-e600-4623-97dd-5c087a53085f.png",
+      "original_sha256": "b8a19b57db91a267f15a7e57eacaec3efea7e239e59f1a2b97cbf5a3c1b2ad8e",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "Summerhouse24 G0267 renders 01 and 02 and dimensioned plan (image 08); https://summerhouse24.ie/one-bedroom-log-cabin-sweden-c-g0267/",
+      "visible_differences_recorded": [
+        "Front-right view: the left gable (two tall windows) and the rear wall (wide and small windows) are out of sight, so they are not checked in the image; nothing shown conflicts with the plan.",
+        "Roof pitch reads similar to the official renders; both look lower than the stated 35 degrees.",
+        "Door sits slightly left of the middle of the front."
+      ]
+    }
+  ]
+}
