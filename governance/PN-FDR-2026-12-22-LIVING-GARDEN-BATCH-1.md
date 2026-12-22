@@ -23,7 +23,7 @@
 **Generation:** OpenAI ImageGen in ChatGPT, 22 Dec 2026, 09:06 to 09:10 UTC.
 - Each original carries a valid OpenAI C2PA manifest: created, trainedAlgorithmicMedia, 0 ingredients.
 - Each approved JPEG is a same-size export of its original. Matching was visual: mean pixel difference under 0.4 against more than 33 for every other file.
-- Each prompt is stored word for word in `image-provenance-records.json`. Colin confirmed that each review-sheet "Generation brief" is the exact final prompt, and that no image was given to the generator (`reference_inputs: []`).
+- Each prompt is stored word for word in `image-provenance-records.json` (`reference_inputs: []`). **Correction, 22 Dec 2026:** the records first stored only the review-sheet "Generation brief" and described it as the exact final prompt. Each prompt actually sent embedded that brief within shared format, framing, lighting and exclusion instructions. The nine `prompt` fields now hold the full prompts, from `PlotNua-Batch-1-Exact-ImageGen-Prompts.json` (supplied by Colin MacAulay). Images, originals, placements and the pinned decision record are unchanged.
 
 **Derivatives:** Pillow 13.0.0 from the approved JPEG: LANCZOS to 1200 × 900, WebP quality 86, method 6, no crop.
 

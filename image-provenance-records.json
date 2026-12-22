@@ -54371,10 +54371,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "All In One Cabins The Bofin, 4 m × 5.7 m, 4 m ridge, 70 mm natural interlocking timber logs, simple pitched roof. Five tilt-and-turn openings in the exterior specification: one 113×71 cm, two 50×50 cm, two 88×65 cm. Natural timber range illustration, no claim of Type A/B/C.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: All In One Cabins The Bofin, 4 m × 5.7 m, 4 m ridge, 70 mm natural interlocking timber logs, simple pitched roof. Five tilt-and-turn openings in the exterior specification: one 113×71 cm, two 50×50 cm, two 88×65 cm. Natural timber range illustration, no claim of Type A/B/C. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54428,10 +54428,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "All About Outdoors Van XL Family Timber Cabin 44 mm natural logs, roughly 39 m², 2.295 m wall height, dual-pitched dark steel roof, covered front porch and white-framed double glazing.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: All About Outdoors Van XL Family Timber Cabin 44 mm natural logs, roughly 39 m², 2.295 m wall height, dual-pitched dark steel roof, covered front porch and white-framed double glazing. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54485,10 +54485,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "Kodasema KODA Loft Classic, 7.44 m long × 3.94 m wide × 3.99 m high, minimalist tall rectangular timber-frame movable micro-house, full-height glazed end, sleeping loft expressed through the tall glazing. Classic version.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: Kodasema KODA Loft Classic, 7.44 m long × 3.94 m wide × 3.99 m high, minimalist tall rectangular timber-frame movable micro-house, full-height glazed end, sleeping loft expressed through the tall glazing. Classic version. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54542,10 +54542,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "All About Outdoors Gila Timber Cabin Home, roughly 41 m² foundation, more than 31 m² living and 5.61 m² covered terrace, large white-framed windows, natural 44 mm interlocking log walls and dark steel roof.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: All About Outdoors Gila Timber Cabin Home, roughly 41 m² foundation, more than 31 m² living and 5.61 m² covered terrace, large white-framed windows, natural 44 mm interlocking log walls and dark steel roof. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54599,10 +54599,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "Ecohouse Eco Garden Room: square 3 × 3 m footprint explicitly, light rendered walls, grey classic insulated metal roof, grey uPVC glazed door and window. Provisional architectural interpretation of published configuration, no extra openings.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: Ecohouse Eco Garden Room: square 3 × 3 m footprint explicitly, light rendered walls, grey classic insulated metal roof, grey uPVC glazed door and window. Provisional architectural interpretation of published configuration, no extra openings. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54656,10 +54656,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "Timber Living Havana Garden Office Cabin, representative 4 × 4 m configuration, insulated timber kit cabin, simple timber construction and double-glazed openings. Range-level architectural illustration.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: Timber Living Havana Garden Office Cabin, representative 4 × 4 m configuration, insulated timber kit cabin, simple timber construction and double-glazed openings. Range-level architectural illustration. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54713,10 +54713,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "Elevate Modular The Ember Garden Room, 4.27 m wide × 2.44 m deep, compact modern rectangular garden office with dark vertical cladding, one glazed door and one separate window on the long front, customer-selectable configuration.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: Elevate Modular The Ember Garden Room, 4.27 m wide × 2.44 m deep, compact modern rectangular garden office with dark vertical cladding, one glazed door and one separate window on the long front, customer-selectable configuration. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54770,10 +54770,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "Garden Solutions 4U THE HOP, 10 ft wide × 8 ft deep, pine cladding in mid-grey stain, flat EPDM rubber roof, exactly one door and one window, simple insulated Belfast garden room.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: Garden Solutions 4U THE HOP, 10 ft wide × 8 ft deep, pine cladding in mid-grey stain, flat EPDM rubber roof, exactly one door and one window, simple insulated Belfast garden room. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
@@ -54827,10 +54827,10 @@
         "tool": "OpenAI ImageGen (in ChatGPT)",
         "date": "2026-12-22"
       },
-      "prompt": "MCD Garden Sheds MCD Apex Cabin, representative 12 × 10 ft range configuration, clean A-shaped apex roof, tongue-and-groove timber cladding, uPVC double door and uPVC windows.",
+      "prompt": "Generate exactly one landscape 4:3 photorealistic architectural catalogue illustration for a PlotNua maker tile. Model brief: MCD Garden Sheds MCD Apex Cabin, representative 12 × 10 ft range configuration, clean A-shaped apex roof, tongue-and-groove timber cladding, uPVC double door and uPVC windows. Show the whole building in a centred three-quarter front view, with generous clear space on all sides for a centred 4:3 phone crop. Ordinary Irish back garden under soft overcast daylight. Architectural proportions are important. No text, logo, people, pets, cars, visible indoor furniture, extra windows, added decking, steps, lighting, solar panels, or unlisted canopies. This is a new image from the text specification.",
       "prompt_basis": {
         "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+        "statement": "Exact full prompt sent to OpenAI ImageGen, supplied by Colin MacAulay (founder) on 22 Dec 2026 in PlotNua-Batch-1-Exact-ImageGen-Prompts.json and stored here word for word. It embeds the model brief shown in PlotNua-Living-in-the-Garden-Batch-1-Review.html together with the shared format, framing, lighting and exclusion instructions. Corrected 22 Dec 2026: the record first stored the model brief alone. No image of any kind was given to the generator."
       },
       "reference_inputs": [],
       "unverified_details": [
