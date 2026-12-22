@@ -225,10 +225,7 @@
   function fillMedia(){
     const mk = root.querySelector('.lg-media-mark'), d = root.querySelector('.dg-detail');
     if (!mk || !d || root.querySelector('.lg-wl')) return;
-    const tpl = document.getElementById(mk.dataset.tpl);
-    /* Opened by a direct link, this view is drawn before the page below the gallery (where the template sits) has been
-       read: try again once it has (fix, 22 Dec 2026 live check). */
-    if (!tpl || !tpl.content) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillMedia, { once: true }); return; }
+    const tpl = document.getElementById(mk.dataset.tpl); if (!tpl || !tpl.content) return;
     const sec = document.createElement('section');
     sec.className = 'lg-wl'; sec.setAttribute('aria-label', 'Photographs and plan: ' + mk.dataset.name);
     sec.innerHTML = '<h4 class="lg-wl-h">Photographs and plan</h4><div class="lg-wl-grid"></div>';
