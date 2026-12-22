@@ -135,15 +135,18 @@
 .h6p-scene.is-on{opacity:1}
 .h6p-drift{animation:h6p-drift 1.1s linear infinite}
 @keyframes h6p-drift{to{stroke-dashoffset:-20}}
-/* the discovery dot: 12 px warm white, thin outline, one gentle pulse; 44 px invisible target; stays 12 px at any zoom */
-.h6p-dot{position:absolute;width:44px;height:44px;margin:0;transform:translate(-50%,-50%) scale(calc(1 / var(--h6p-s)));transform-origin:50% 50%;
+/* Discovery marker: a clear coral beacon with a generous target. It keeps a
+   constant screen size while the garden camera zooms. */
+.h6p-dot{position:absolute;width:54px;height:54px;margin:0;transform:translate(-50%,-50%) scale(calc(1 / var(--h6p-s)));transform-origin:50% 50%;
   display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 250ms ease,transform var(--h6p-cam) var(--h6p-ease);border-radius:50%;-webkit-tap-highlight-color:transparent}
 .h6p-dot.is-on{opacity:1}
-.h6p-dot-v{width:12px;height:12px;border-radius:50%;background:#FFF4E2;box-shadow:0 0 0 1.5px rgba(20,22,24,.55)}
-.h6p-dot.is-on .h6p-dot-v{animation:h6p-pulse 1.4s ease-out 1}
-@keyframes h6p-pulse{0%{transform:scale(.6)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.h6p-dot:focus-visible{outline:2px solid #FFF4E2;outline-offset:2px}
-@media (max-width:700px){.h6p-dot{width:48px;height:48px}}
+.h6p-dot-v{position:relative;width:18px;height:18px;border-radius:50%;background:#E8875A;border:2px solid #FFF4E2;box-shadow:0 2px 8px rgba(20,22,24,.5)}
+.h6p-dot-v::before{content:"";position:absolute;inset:-9px;border:2px solid rgba(232,135,90,.85);border-radius:50%}
+.h6p-dot.is-on .h6p-dot-v::before{animation:h6p-pulse 2.2s cubic-bezier(.2,.65,.3,1) infinite}
+@keyframes h6p-pulse{0%{opacity:.9;transform:scale(.62)}70%,100%{opacity:0;transform:scale(1.45)}}
+.h6p-dot:hover .h6p-dot-v{background:#F19B76}
+.h6p-dot:focus-visible{outline:3px solid #FFF4E2;outline-offset:1px}
+@media (max-width:700px){.h6p-dot{width:56px;height:56px}}
 /* scene strip (only while Power Station is selected) */
 .h6p-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;border:1px solid rgba(248,245,236,.18);border-radius:16px;background:rgba(248,245,236,.03)}
 .h6p-strip[hidden]{display:none}
@@ -183,7 +186,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   .h6p-scene,.h6p-caption,.h6p-dot{transition:none}
-  .h6p-drift,.h6p-dot.is-on .h6p-dot-v{animation:none}
+  .h6p-drift,.h6p-dot.is-on .h6p-dot-v::before{animation:none}
 }
 
 /* v5 review fixes: no empty hint row above a scene caption; room before the next heading */

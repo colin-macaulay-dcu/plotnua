@@ -69,6 +69,9 @@
       <p class="h6p-ai"><b>AI-generated illustration</b></p>
     </div>
   </div>
+  <a class="h6p-gallery-cta" href="#discover">
+    <span>Explore all possibilities</span><span class="h6p-gallery-cta-arrow" aria-hidden="true">&darr;</span>
+  </a>
   <p class="h6p-sr" id="h6p-status" role="status" aria-live="polite"></p>
   <noscript><p class="h6p-cue">Switching the garden possibilities on and off needs JavaScript. <a href="https://plotnua.ie/discoveries.html">Explore the Discovery Library</a>.</p></noscript>
 </div>

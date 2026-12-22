@@ -207,7 +207,7 @@ for (const f of CAROUSEL) {
 // ---- L4 · homepage: complete garden-first Discovery gallery --------------
 {
   /* The interactive garden hands directly to every governed Discovery.
-     Garden Rooms remains first and visually designated as the priority route;
+     Garden Rooms remains first without carrying a redundant "start here" label;
      the separate Library route is deliberately absent from the main journey. */
   const raw = read(HOME_PREVIEW);
   const t = code(raw);
@@ -223,7 +223,8 @@ for (const f of CAROUSEL) {
     && libraryCards.every(d => cards.includes(d));
   const priority = /<a class="home-discovery-card is-priority" href="discovery-living-in-the-garden\.html">/.test(sect)
     && cards[0] === "discovery-living-in-the-garden.html"
-    && /Start here &middot; Garden Rooms/.test(sect);
+    && /<span class="home-discovery-label">Space<\/span>/.test(sect)
+    && !/Start here/i.test(sect);
   const noLibraryRoute = !sect.includes('href="discoveries.html"') && !sect.includes("Discovery Library");
   const noRepeatIntro = !/home-discoveries-(?:head|kicker|title|intro|actions|primary)/.test(sect)
     && !sect.includes("Start with your garden.")
