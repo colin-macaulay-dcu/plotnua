@@ -1,0 +1,128 @@
+{
+  "what": "AI illustrations placed on Living in the Garden gallery tiles by founder decision. build.py applies each one ONLY to its own building, in its own collection, and ONLY while that building has no cleared image of its own; a supplier image cleared for the building takes its place automatically. The provenance guard (P16, lgUseB1) holds every entry to its pinned decision.",
+  "decisions": [
+    {
+      "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "record": "governance/living-garden-batch-1-use-2026-12-22.json",
+      "items": [
+        {
+          "id": "H1",
+          "atlas_product_id": "recO17811xKx4D2d8",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/0f8ca724fb229c6c.webp",
+            "alt": "AI concept illustration of a one-bedroom natural timber log cabin with a pitched dark roof, a glazed front door, two front windows and two small gable windows, on a lawn",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "H2",
+          "atlas_product_id": "recPRGtH0ycJzbxYw",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/ee564ebdf2bc1aba.webp",
+            "alt": "AI concept illustration of a natural timber log cabin home with a dual-pitched dark steel roof, a covered front porch and white-framed double doors and windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "H3",
+          "atlas_product_id": "recQD8jUOrgNw8sX4",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/3d40ebf5a0842565.webp",
+            "alt": "AI concept illustration of a tall, narrow timber-clad micro-house with a full-height glazed end showing a sleeping loft, standing on a lawn",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R1",
+          "atlas_product_id": "reca6osEFyjYGJIHr",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/54779e036870e262.webp",
+            "alt": "AI concept illustration of a long natural timber log cabin with a dark steel roof, large white-framed windows and a covered corner terrace",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R2",
+          "atlas_product_id": "recH01pLG7Ge59UPk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4224e1b1e62b2b32.webp",
+            "alt": "AI concept illustration of a small square garden room with light rendered walls, a grey metal roof and a grey-framed glazed door and window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R3",
+          "atlas_product_id": "rec3GvJzP3GvAZYPk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b6444c500ae481f3.webp",
+            "alt": "AI concept illustration of a timber garden office cabin with a low dark roof and grey-framed glazed double doors",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R4",
+          "atlas_product_id": "rechlK4GR8rJceNhR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c0b66af14907415e.webp",
+            "alt": "AI concept illustration of a compact rectangular garden room with dark vertical cladding, a flat roof, one glazed door and one window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R5",
+          "atlas_product_id": "recW0YAPA867cz0GC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1424617d786297a1.webp",
+            "alt": "AI concept illustration of a small grey-stained timber garden room with a flat roof, one glazed door and one window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "R6",
+          "atlas_product_id": "recbCzoK4cORY3W4c",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/580dee3cae0c3b9c.webp",
+            "alt": "AI concept illustration of a timber apex-roof cabin with tongue-and-groove cladding, white uPVC double doors and two windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -54352,6 +54352,519 @@
       "source_sha256": "ac2a529c05fff27d949a7eb2665967f1c0ad355a1fa27cc45fd585ac2a3a22d7",
       "subject": "artwork",
       "work_slug": "pet-portrait-example"
+    },
+    {
+      "asset": "assets/img/0f8ca724fb229c6c.webp",
+      "sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f",
+      "bytes": 228262,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (H1), Garden Homes: The Bofin (One Bed Cabin)",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recO17811xKx4D2d8",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "All In One Cabins The Bofin, 4 m × 5.7 m, 4 m ridge, 70 mm natural interlocking timber logs, simple pitched roof. Five tilt-and-turn openings in the exterior specification: one 113×71 cm, two 50×50 cm, two 88×65 cm. Natural timber range illustration, no claim of Type A/B/C.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Exterior type A, B or C is unspecified."
+      ],
+      "original": {
+        "filename": "exec-b9c033ee-6f8b-4874-8cfc-385c7c5afd8a.png",
+        "sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46",
+        "bytes": 2872336,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-b9c033ee-6f8b-4874-8cfc-385c7c5afd8a.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as H1-bofin.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:07:47.633986+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from H1-bofin.jpg (1448 x 1086 JPEG export of the original, SHA-256 4f80a56a5ae39b35f51119a87ec48d1730f1c8d8c346afedd16cc1c5de2b7372) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Homes tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recO17811xKx4D2d8 on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/ee564ebdf2bc1aba.webp",
+      "sha256": "ee564ebdf2bc1aba9c84bdaf45c806a07ff2cafaad4f227ca6bc8833aef4df61",
+      "bytes": 204096,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (H2), Garden Homes: Van XL Family Timber Cabin",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recPRGtH0ycJzbxYw",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "All About Outdoors Van XL Family Timber Cabin 44 mm natural logs, roughly 39 m², 2.295 m wall height, dual-pitched dark steel roof, covered front porch and white-framed double glazing.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "44 mm timber and white frames are the selected illustration options."
+      ],
+      "original": {
+        "filename": "exec-f9d907c3-a2a6-4fe8-adcf-9b84c8d1a2d8.png",
+        "sha256": "86553f3f2ae0b1a4033e5d889b324029ad54c89a9ff15da0ebe054c71d21ef2e",
+        "bytes": 2709700,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-f9d907c3-a2a6-4fe8-adcf-9b84c8d1a2d8.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as H2-van-xl.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:08:32.227239+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from H2-van-xl.jpg (1448 x 1086 JPEG export of the original, SHA-256 dd7789887e4aa0f4f481d74d541bb8c11f945b81f743247c987f814c0f37c8bd) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "ee564ebdf2bc1aba9c84bdaf45c806a07ff2cafaad4f227ca6bc8833aef4df61"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Homes tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recPRGtH0ycJzbxYw on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/3d40ebf5a0842565.webp",
+      "sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86",
+      "bytes": 230688,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (H3), Garden Homes: Kodasema KODA Loft",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recQD8jUOrgNw8sX4",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Kodasema KODA Loft Classic, 7.44 m long × 3.94 m wide × 3.99 m high, minimalist tall rectangular timber-frame movable micro-house, full-height glazed end, sleeping loft expressed through the tall glazing. Classic version.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "US model dimensions were used. Irish and EU specifications remain unconfirmed."
+      ],
+      "original": {
+        "filename": "exec-d93d7b5a-aed5-4bd7-abe4-1dcc8f931196.png",
+        "sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2",
+        "bytes": 2936433,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-d93d7b5a-aed5-4bd7-abe4-1dcc8f931196.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as H3-koda-loft.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:08:11.797727+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from H3-koda-loft.jpg (1448 x 1086 JPEG export of the original, SHA-256 2cb302ba33f503a453979f4ad455f556786d2a6e3967e0cee81b9489f6cf14d9) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Homes tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1). KODA Loft regional configuration (drawn to the US Loft Classic dimensions; Irish/EU specification unconfirmed) accepted by the founder for temporary use as an illustration."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recQD8jUOrgNw8sX4 on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/54779e036870e262.webp",
+      "sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e",
+      "bytes": 223890,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R1), Garden Rooms: Gila Timber Cabin Home",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "reca6osEFyjYGJIHr",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "All About Outdoors Gila Timber Cabin Home, roughly 41 m² foundation, more than 31 m² living and 5.61 m² covered terrace, large white-framed windows, natural 44 mm interlocking log walls and dark steel roof.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Natural timber, dark roof and white frames are selected options. The tile remains in Garden Rooms."
+      ],
+      "original": {
+        "filename": "exec-dc39faa1-bbc9-4123-a616-b51982d8b23c.png",
+        "sha256": "3f3a638fbf8aa368041bf069ab051b43160ef36f4e23f25ca34b59a51cfdc479",
+        "bytes": 2844259,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-dc39faa1-bbc9-4123-a616-b51982d8b23c.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R1-gila.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:07:28.075181+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R1-gila.jpg (1448 x 1086 JPEG export of the original, SHA-256 29763c47b560ad44786a9d75edede297adb45952f2a06c30d01f643d0f9b38a0) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record reca6osEFyjYGJIHr on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/4224e1b1e62b2b32.webp",
+      "sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f",
+      "bytes": 202428,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R2), Garden Rooms: Eco Garden Room 3 x 3m",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recH01pLG7Ge59UPk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Ecohouse Eco Garden Room: square 3 × 3 m footprint explicitly, light rendered walls, grey classic insulated metal roof, grey uPVC glazed door and window. Provisional architectural interpretation of published configuration, no extra openings.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Square illustration follows the tile label. Supplier imagery is named 3.0 × 3.3 m. Roof and opening layout require comparison."
+      ],
+      "original": {
+        "filename": "exec-f481723f-27ed-49d2-bd0a-d7348b29bd46.png",
+        "sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112",
+        "bytes": 2889503,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-f481723f-27ed-49d2-bd0a-d7348b29bd46.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R2-ecohouse-3x3.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:09:57.507305+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R2-ecohouse-3x3.jpg (1448 x 1086 JPEG export of the original, SHA-256 3817ec24a49e59d5fdbfb8b29c5e0d72c55f78da5a5df91abb3633146b45f3d6) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1). Ecohouse 3 × 3 m size (supplier files named 3.0 × 3.3 m) and roof form unverified; accepted by the founder for temporary use as an illustration."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recH01pLG7Ge59UPk on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/b6444c500ae481f3.webp",
+      "sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb",
+      "bytes": 187924,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R3), Garden Rooms: Havana Garden Office Cabin",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "rec3GvJzP3GvAZYPk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Timber Living Havana Garden Office Cabin, representative 4 × 4 m configuration, insulated timber kit cabin, simple timber construction and double-glazed openings. Range-level architectural illustration.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Representative 4 × 4 m variant. Exact exterior layout requires comparison."
+      ],
+      "original": {
+        "filename": "exec-a338b9ee-6bf5-489c-bbfa-65f71c191fa0.png",
+        "sha256": "67b299bca7f17487a95be699c9c9cdcc4f3974bb686853577e43830b9990d809",
+        "bytes": 2681741,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-a338b9ee-6bf5-489c-bbfa-65f71c191fa0.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R3-havana.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:06:48.425290+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R3-havana.jpg (1448 x 1086 JPEG export of the original, SHA-256 4ea4a6a504bd418092d9a1ce390960821aa60eb465f0bca8b9b48e39352b347c) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record rec3GvJzP3GvAZYPk on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/c0b66af14907415e.webp",
+      "sha256": "c0b66af14907415e35272e64ccdecee6a0af35c42faf9a76d55024cce0174294",
+      "bytes": 209118,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R4), Garden Rooms: The Ember Garden Room",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "rechlK4GR8rJceNhR",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Elevate Modular The Ember Garden Room, 4.27 m wide × 2.44 m deep, compact modern rectangular garden office with dark vertical cladding, one glazed door and one separate window on the long front, customer-selectable configuration.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Door, window and cladding are selected options."
+      ],
+      "original": {
+        "filename": "exec-3b5e182a-f9db-4266-acad-29ce348eed6c.png",
+        "sha256": "92b6ddc7ca83dec13a727ceb0343ab45495a94e4ff88e0ff2d331c4dbf51ef71",
+        "bytes": 2858780,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-3b5e182a-f9db-4266-acad-29ce348eed6c.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R4-ember.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:08:56.006680+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R4-ember.jpg (1448 x 1086 JPEG export of the original, SHA-256 73c4affa25815397c4ad8f510c4cbc37a0047b3fae5f19b34941890f771257ed) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "c0b66af14907415e35272e64ccdecee6a0af35c42faf9a76d55024cce0174294"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record rechlK4GR8rJceNhR on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/1424617d786297a1.webp",
+      "sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7",
+      "bytes": 226396,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R5), Garden Rooms: Garden Solutions 4U — THE HOP 10ft x 8ft",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recW0YAPA867cz0GC",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Garden Solutions 4U THE HOP, 10 ft wide × 8 ft deep, pine cladding in mid-grey stain, flat EPDM rubber roof, exactly one door and one window, simple insulated Belfast garden room.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Exact-size supplier exterior remains unverified."
+      ],
+      "original": {
+        "filename": "exec-8e48c618-bb01-40ed-b458-6cc7cce2e6ae.png",
+        "sha256": "a5f2139871c38397c28e82438cfb974dd091bf03ffd6c5aac7ecca426fbe7dbc",
+        "bytes": 2968834,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-8e48c618-bb01-40ed-b458-6cc7cce2e6ae.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R5-the-hop.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:09:36.424075+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R5-the-hop.jpg (1448 x 1086 JPEG export of the original, SHA-256 86119370cdd00c99b32a25829587c65a234252f93ea28cb424ac86fa6d15321c) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1). THE HOP 10 × 8 ft exact-size exterior unverified; accepted by the founder for temporary use as an illustration."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recW0YAPA867cz0GC on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
+    },
+    {
+      "asset": "assets/img/580dee3cae0c3b9c.webp",
+      "sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd",
+      "bytes": 202542,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 1 tile illustration (R6), Garden Rooms: MCD Apex Cabin",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1",
+      "atlas_product_id": "recbCzoK4cORY3W4c",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "MCD Garden Sheds MCD Apex Cabin, representative 12 × 10 ft range configuration, clean A-shaped apex roof, tongue-and-groove timber cladding, uPVC double door and uPVC windows.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Colin MacAulay (founder) confirmed on 22 Dec 2026 that the 'Generation brief' shown for this image in PlotNua-Living-in-the-Garden-Batch-1-Review.html is the exact final prompt; it is stored here word for word. He also confirmed that no image of any kind was given to the generator."
+      },
+      "reference_inputs": [],
+      "unverified_details": [
+        "Representative 12 × 10 ft variant. Exact exterior layout requires comparison."
+      ],
+      "original": {
+        "filename": "exec-3c345149-2b2e-4e17-b943-4609500d89ec.png",
+        "sha256": "2e1bb34a1830e00b48d8f664b307bc937acf8115280db4e67effbbac5cfd8682",
+        "bytes": 2708495,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-3c345149-2b2e-4e17-b943-4609500d89ec.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as R6-mcd-apex.jpg (Living-in-the-Garden-Batch-1)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T09:09:18.498231+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from R6-mcd-apex.jpg (1448 x 1086 JPEG export of the original, SHA-256 f4120ddb75b21e34d8cf15993948f37019030a3df7fee8cbb9b6ebd2775fc1ff) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed the image as shown on its Garden Rooms tile in the Batch 1 preview and approved it for that building only, as an illustration (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1)."
+      },
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recbCzoK4cORY3W4c on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared"
     }
   ],
   "legacy_undeclared": [

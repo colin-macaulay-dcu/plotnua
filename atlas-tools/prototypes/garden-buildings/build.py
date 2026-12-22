@@ -312,6 +312,38 @@ def homes_data(path, orgs_by_name, supplied=None):
             'counts': {'category': u.get('sourceCategoryCount'), 'eligible': len(E), 'held': u.get('heldCount')}}
 
 
+TILE_ILLUSTRATIONS = pathlib.Path(__file__).parent / 'lg-tile-illustrations.json'
+
+
+def apply_tile_illustrations(data, path=TILE_ILLUSTRATIONS):
+    """Founder-approved AI illustrations for buildings without a cleared image (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1).
+    Each goes on its own building in its own collection only, and only while that building has no image of its own: a
+    cleared supplier image always wins, so the illustration drops out on the next build once one is cleared. Fails loudly
+    if a listed building is no longer in the gallery or sits in the other collection. Returns the ids applied."""
+    if not pathlib.Path(path).exists():
+        return []
+    spec = json.load(open(path, encoding='utf-8'))
+    pools = {'rooms': {p['id']: p for p in data['products']}, 'homes': {p['id']: p for p in data['homes']['products']}}
+    applied = []
+    for dec in spec['decisions']:
+        for it in dec['items']:
+            pid, coll = it['atlas_product_id'], it['collection']
+            other = 'homes' if coll == 'rooms' else 'rooms'
+            if pid in pools[other]:
+                raise SystemExit('tile illustration %s: building %s is now in %s, not %s' % (it['id'], pid, other, coll))
+            if pid not in pools[coll]:
+                raise SystemExit('tile illustration %s: building %s is no longer in the gallery' % (it['id'], pid))
+            prod = pools[coll][pid]
+            if prod.get('img') and prod['img'].get('src'):
+                continue
+            img = dict(it['img'])
+            if img.get('kind') != 'ai' or not img.get('caption'):
+                raise SystemExit('tile illustration %s: must be kind "ai" with its caption' % it['id'])
+            prod['img'] = img
+            applied.append(pid)
+    return applied
+
+
 LIVING = ROOT / 'discovery-living-in-the-garden.html'
 LG_BEGIN, LG_END = '<!-- PN-LG-GALLERY v1 · BEGIN', '<!-- PN-LG-GALLERY v1 · END -->'
 # The makers with their own PlotNua showcase page (the showcases the supplier gallery linked to), by gallery key.
@@ -505,6 +537,8 @@ def main():
     ]
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
             'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
+    # PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: founder-approved tile illustrations, for buildings with no cleared image only.
+    apply_tile_illustrations(data)
     if a.target == 'living':
         return write_living(data)
     tpl = (pathlib.Path(__file__).parent / 'template.html').read_text(encoding='utf-8')
