@@ -181,6 +181,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PENDING: Living in the Garden Batch 2b founder approval",
+      "record": null,
+      "items": [
+        {
+          "id": "B4",
+          "atlas_product_id": "rece4PEPCVbX0Ll8r",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b93c3171bb84da31.webp",
+            "alt": "AI concept illustration of a compact timber-clad garden room whose whole front is framed by a deep dark border, with French doors, glazing wrapping one front corner and a slim high side window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B7",
+          "atlas_product_id": "recwjSM2Fzqi1ZWB3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5f3fd7cd74c3d4d6.webp",
+            "alt": "AI concept illustration of a natural timber garden room with a deep single-slope roof overhanging the front, double doors with one full-length window to their right, and a tall window near the front of the side wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B8",
+          "atlas_product_id": "recxZcEXwgG0z2Oj8",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/923057eb980c3c47.webp",
+            "alt": "AI concept illustration of a long single-storey natural timber log cabin with a grey gabled roof, a double door near the middle of the front and one tall window near each end",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
