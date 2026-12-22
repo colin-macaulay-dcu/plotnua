@@ -1,0 +1,56 @@
+{
+  "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-22",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Preview branch preview/living-garden-batch-2b-ai-tiles at e42f033; Batch 2b approval list of 22 Dec 2026",
+  "statement": "Colin approves these three previewed AI illustrations for temporary use on the main Living in the Garden overview grid: Green Retreats G2 — B4-green-retreats-g2-v2.jpg → 60837faa738df49e.webp; Waltons Classic — B7-waltons-classic.jpg → 8dd7676f5b5160d4.webp; Hansa24 Sweden C — B8-sweden-c-v2.jpg → 3c8b87a10ce93cf4.webp.",
+  "not_approved": "Individual maker pages; any other page, building, image, crop or derivative; Atlas changes (the Waltons price stays in the separate Atlas check).",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "B4",
+      "asset": "assets/img/60837faa738df49e.webp",
+      "sha256": "60837faa738df49e724325f4d5c0965c7bc2f636811d644ae327952e72bebd85",
+      "atlas_product_id": "rece4PEPCVbX0Ll8r",
+      "collection": "rooms",
+      "organisation": "Green Retreats",
+      "product": "Green Retreats G2 2.8m x 2.7m",
+      "source_file": "B4-green-retreats-g2-v2.jpg",
+      "original_file": "exec-a1031aa0-56ab-4043-9474-13ae2dcbd93f.png",
+      "original_sha256": "8f46f33d879d9aefb0fa5c56bba7f6e94746f6bbef6af90d5425dddc103d1889",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    {
+      "id": "B7",
+      "asset": "assets/img/8dd7676f5b5160d4.webp",
+      "sha256": "8dd7676f5b5160d4243183e9999ea957ad404c38eba00d199e07be4cc5766cf1",
+      "atlas_product_id": "recwjSM2Fzqi1ZWB3",
+      "collection": "rooms",
+      "organisation": "Waltons",
+      "product": "The Classic Insulated Garden Room 3m x 3m",
+      "source_file": "B7-waltons-classic.jpg",
+      "original_file": "exec-fc6452ab-e168-4e19-ad38-5abe6239d6da.png",
+      "original_sha256": "29a12e992a28065959c595f12828845d0a65804eed4ed2e5b99938eaf66f5549",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    {
+      "id": "B8",
+      "asset": "assets/img/3c8b87a10ce93cf4.webp",
+      "sha256": "3c8b87a10ce93cf4638e41cd0ab6dd34d2bfba1fe7ac6c8b8d546f5c07cc1a72",
+      "atlas_product_id": "recxZcEXwgG0z2Oj8",
+      "collection": "homes",
+      "organisation": "Hansa24 Group",
+      "product": "One Bedroom Log Cabin Sweden C",
+      "source_file": "B8-sweden-c-v2.jpg",
+      "original_file": "exec-b01dd693-1d23-48c7-8375-045ddcce7df3.png",
+      "original_sha256": "a4d02eb0525878ecd4aee4da12e2a905955a8b077c3c14876f6fbdac1a05f660",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    }
+  ]
+}

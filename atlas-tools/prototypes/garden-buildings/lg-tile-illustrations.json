@@ -181,6 +181,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B",
+      "record": "governance/living-garden-batch-2b-use-2026-12-22.json",
+      "items": [
+        {
+          "id": "B4",
+          "atlas_product_id": "rece4PEPCVbX0Ll8r",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/60837faa738df49e.webp",
+            "alt": "AI concept illustration of a compact timber-clad garden room with a flat roof, dark-framed French doors, glazing that wraps one front corner and a slim high side window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B7",
+          "atlas_product_id": "recwjSM2Fzqi1ZWB3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8dd7676f5b5160d4.webp",
+            "alt": "AI concept illustration of a natural timber garden room with a single-slope roof overhanging the front, double doors and a full-length window each side",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B8",
+          "atlas_product_id": "recxZcEXwgG0z2Oj8",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/3c8b87a10ce93cf4.webp",
+            "alt": "AI concept illustration of a long single-storey natural timber log cabin with a dark gabled roof, double doors and four tall windows along the front and a wide window in the gable end",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

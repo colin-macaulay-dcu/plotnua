@@ -55093,6 +55093,168 @@
         "date": "2026-12-22",
         "attests": "Reviewed B6-the-lagan.jpg as shown on its Garden Rooms overview card in the Batch 2 preview (desktop and phone) and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2)."
       }
+    },
+    {
+      "asset": "assets/img/60837faa738df49e.webp",
+      "sha256": "60837faa738df49e724325f4d5c0965c7bc2f636811d644ae327952e72bebd85",
+      "bytes": 219958,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 2 overview tile illustration (B4 v2), Garden Rooms: Green Retreats G2 2.8m x 2.7m",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B",
+      "atlas_product_id": "rece4PEPCVbX0Ll8r",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Make a realistic architectural illustration in an ordinary Irish back garden under soft overcast daylight. Landscape 4:3 (1448 × 1086), whole building centered in three-quarter view with breathing room. No text, logos, people, cars, pets, visible furniture or unlisted building elements.\n\nGreen Retreats G2, compact 2.8 × 2.8 m with exterior height 2.5 m, natural vertical Scandinavian redwood, dark flush roof edge, coated steel roof sloping 4 degrees front to back, no overhang, canopy or deck. Dark French doors slightly off-center. At the front corner opposite the side window, wrap a tall corner window around both elevations, glass meeting glass. Frame angle so this wrapping glass and the side window are visible: on the same visible side elevation as the corner glazing, further back, show one high-set horizontal rectangular opening window exactly 905 mm wide and 440 mm high with square corners. No diamond, round or rotated-square window.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-2-Corrected-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-a1031aa0-56ab-4043-9474-13ae2dcbd93f.png",
+        "sha256": "8f46f33d879d9aefb0fa5c56bba7f6e94746f6bbef6af90d5425dddc103d1889",
+        "bytes": 2813554,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-a1031aa0-56ab-4043-9474-13ae2dcbd93f.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as B4-green-retreats-g2-v2.jpg (Living-in-the-Garden-Batch-2)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T12:08:41.701983+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from B4-green-retreats-g2-v2.jpg (1448 x 1086 JPEG export of the original, SHA-256 58fc20fd5353b5a46fb8afd8c81de7895910b6875a1aab88632908d10e03bd7f) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "60837faa738df49e724325f4d5c0965c7bc2f636811d644ae327952e72bebd85"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record rece4PEPCVbX0Ll8r on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed B4-green-retreats-g2-v2.jpg as shown on its Garden Rooms overview card in the Batch 2b preview (desktop and phone) and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B)."
+      }
+    },
+    {
+      "asset": "assets/img/8dd7676f5b5160d4.webp",
+      "sha256": "8dd7676f5b5160d4243183e9999ea957ad404c38eba00d199e07be4cc5766cf1",
+      "bytes": 230322,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 2 overview tile illustration (B7), Garden Rooms: The Classic Insulated Garden Room 3m x 3m",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B",
+      "atlas_product_id": "recwjSM2Fzqi1ZWB3",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Make a realistic architectural illustration of the named building only, in an ordinary Irish back garden under soft overcast daylight. Landscape 4:3, 1448 x 1086 px. Show the whole building in a three-quarter front view, centred, with clear space on all sides: the gallery crops to the centre at 4:3, down to about 326 x 245 px on phones. No text, logos, watermarks, people, pets, cars, furniture visible through glazing, or brand marks. Do not add any feature the brief does not list: no extra windows or doors, decking, steps, canopies, gutters, lighting, solar panels or planters on the building. Where the brief marks a detail UNVERIFIED, keep it plain and neutral exactly as instructed; never elaborate it. Keep proportions to the stated dimensions.\n\nB7 · Garden Rooms · card 67 · Waltons — \"The Classic Insulated Garden Room 3m x 3m\" (Atlas recwjSM2Fzqi1ZWB3)\nSupplier page used: https://www.waltons.co.uk/products/the-classic-home-office-3m-x-3m-insulated-garden-room (no product URL in Atlas; confirm it is the same product)\nVerified: approx. 3.17 m wide x 3.84 m deep (with overhang) x 2.4 m high; base 3.14 x 3.14 m; pent roof with a contemporary front overhang; 72 mm walls with shiplap timber cladding; double door 1.51 m x 1.85 m; full-length double-glazed windows.\nUNVERIFIED (keep neutral): number and position of full-length windows (draw one full-length window on each side of the double door on the front); colour (natural untreated timber); roof covering (plain dark).",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-2-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-fc6452ab-e168-4e19-ad38-5abe6239d6da.png",
+        "sha256": "29a12e992a28065959c595f12828845d0a65804eed4ed2e5b99938eaf66f5549",
+        "bytes": 2894523,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-fc6452ab-e168-4e19-ad38-5abe6239d6da.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as B7-waltons-classic.jpg (Living-in-the-Garden-Batch-2)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T10:43:11.624883+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from B7-waltons-classic.jpg (1448 x 1086 JPEG export of the original, SHA-256 d8124486bf747bc92da85696a06a7fa3ef891cd67a2cf123b2850d5f03594cb0) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "8dd7676f5b5160d4243183e9999ea957ad404c38eba00d199e07be4cc5766cf1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recwjSM2Fzqi1ZWB3 on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed B7-waltons-classic.jpg as shown on its Garden Rooms overview card in the Batch 2b preview (desktop and phone) and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B)."
+      }
+    },
+    {
+      "asset": "assets/img/3c8b87a10ce93cf4.webp",
+      "sha256": "3c8b87a10ce93cf4638e41cd0ab6dd34d2bfba1fe7ac6c8b8d546f5c07cc1a72",
+      "bytes": 214980,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 2 overview tile illustration (B8 v2), Garden Homes: One Bedroom Log Cabin Sweden C",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B",
+      "atlas_product_id": "recxZcEXwgG0z2Oj8",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Make a realistic architectural illustration in an ordinary Irish back garden under soft overcast daylight. Landscape 4:3 (1448 × 1086), whole building centered in three-quarter view with breathing room. No text, logos, people, cars, pets, visible furniture or unlisted building elements.\n\nHansa24 Sweden C G0267, 6.28 m wide × 3.93 m deep × 2.90 m high, single-storey natural Nordic spruce interlocking logs, 35-degree gable roof with dark shingles. Face the long 6.28 m front eaves wall and show the short 3.93 m gable at the right. Ridge runs parallel to the long wall; the front wall has a horizontal eave above double glazed double door slightly left of centre and four tall narrow 0.79 × 1.79 m windows. The short visible gable wall has one wide 1.50 × 1.14 m window, no entrance. The small window is out of sight. No porch, terrace or canopy. Emphasise long front facade and short side.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-2-Corrected-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-b01dd693-1d23-48c7-8375-045ddcce7df3.png",
+        "sha256": "a4d02eb0525878ecd4aee4da12e2a905955a8b077c3c14876f6fbdac1a05f660",
+        "bytes": 2808444,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-b01dd693-1d23-48c7-8375-045ddcce7df3.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as B8-sweden-c-v2.jpg (Living-in-the-Garden-Batch-2)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T12:09:10.475428+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from B8-sweden-c-v2.jpg (1448 x 1086 JPEG export of the original, SHA-256 b7a9a5baf52660baa25cb53974d66847a26b0da9b4252313328b5cdacc364fb2) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "3c8b87a10ce93cf4638e41cd0ab6dd34d2bfba1fe7ac6c8b8d546f5c07cc1a72"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recxZcEXwgG0z2Oj8 on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed B8-sweden-c-v2.jpg as shown on its Garden Homes overview card in the Batch 2b preview (desktop and phone) and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2B)."
+      }
     }
   ],
   "legacy_undeclared": [
