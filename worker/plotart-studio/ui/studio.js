@@ -1002,7 +1002,7 @@
   /* ------------------------------------------------------------- Founding Artist Agreement (development 6 Nov 2026)
      One page with both documents in full, a PDF of each, an optional legal name and ONE tick for both. The page sends
      the fingerprint of the exact text it displayed; the server refuses anything that is not the current text. */
-  const DOCNAME = { 'PA-GAA-2026-12-R3': 'Artist Agreement', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
+  const DOCNAME = { 'PA-GAA-2026-12-R4': 'Artist Agreement', 'PA-GPIL-2026-12-R3': 'Gallery Publication and Image Licence', 'PA-GAA-2026-12-R3': 'Artist Agreement', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GPIL-2026-11-R2': 'Gallery Publication and Image Licence', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Gallery Publication and Image Licence', 'PA-GPIL-2026-10-29': 'Gallery Publication and Image Licence' };
   const agreementTitle = g => DOCNAME[g.required?.[0]] || 'Artist agreement';
   const day = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Dublin' }) : '';
   const irish = t => t ? new Date(t).toLocaleString('en-IE', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Dublin' }) : '';
@@ -1045,6 +1045,7 @@
       </dl></section>` : '';
     const gallery = g.programme === 'gallery_artist';
     const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3');   // the revised summary: artists assigned R2 or R3 (R3 = R2 with the four galleries)
+    const r4 = (g.required || []).includes('PA-GAA-2026-12-R4');
     const tm = ME.terms || {};
     const pct = bp => `${(bp / 100).toLocaleString('en-IE', { maximumFractionDigits: 2 })}%`;
     // Gallery Artists (Phase 2): until the approved agreement is installed there is nothing to read or accept yet
@@ -1062,10 +1063,10 @@
         <li>You keep your copyright and handle your own sales. You can withdraw any work at any time.</li>
       </ul><p class="st-muted" style="margin:10px 0 0">This summary isn’t part of the agreement: the full text below is what you accept.</p></section>` : ''}
       ${gallery && !g.accepted && g.installed ? `<section class="st-card"><h3>In short</h3><ul class="st-list">
-        <li>${tm.commission_bp !== undefined && tm.commission_bp !== 1500 ? `Commission of ${E(pct(tm.commission_bp))}, as individually agreed with you in writing${tm.variation_agreed_on ? ` on ${E(day(tm.variation_agreed_on))}` : ''}, on` : '15% commission on'} sales to collectors PlotArt introduces to you, agreed within 24 months of the introduction. You keep at least 85%.</li>
+        <li>${tm.commission_bp !== undefined && tm.commission_bp !== 1500 ? `Commission of ${E(pct(tm.commission_bp))}, as individually agreed with you in writing${tm.variation_agreed_on ? ` on ${E(day(tm.variation_agreed_on))}` : ''}, on` : '15% commission on'} sales to collectors PlotArt introduces to you, agreed within ${r4 ? 12 : 24} months of the introduction. You keep at least 85%.</li>
         <li>No upfront, joining, membership, subscription or listing fees.</li>
         <li>No exclusivity: you remain free to sell your work anywhere.</li>
-        ${r2 ? `<li>Independent sales carry no PlotArt commission. Report qualifying sales that you complete directly to PlotArt.</li>
+        ${r2 || r4 ? `<li>Independent sales carry no PlotArt commission. Report qualifying sales that you complete directly to PlotArt.</li>
         <li>Online sales are available if you separately accept the current payment and basket addenda in Studio. Buyers then pay one displayed price that includes insured delivery.</li>`
           : '<li>Collectors pay you directly. You report each sale and PlotArt invoices you for its commission.</li>'}
         <li>Newly commissioned artwork is not covered unless you and PlotArt agree it separately in writing.</li>

@@ -40,6 +40,16 @@
       "title": "PlotArt Everyday Placement Consent",
       "html_sha256": "a918cff32f3030a3d63858977f455f379e649267a5f4e25029d3dbb836345074",
       "pdf_sha256": "4c3c3e8db605d87cde75b50bf8a65d0188c656c7c6e53e2a536ec3c89a068dec"
+    },
+    "PA-GAA-2026-12-R4": {
+      "title": "PlotArt Artist Agreement",
+      "html_sha256": "220fcb285eb1752b2f2aa88b8966c7c7a1e207bcc72325ca127580e198c46b48",
+      "pdf_sha256": "c71a0c38eadb8f819a360f7c87af2ba600e450dbd6ebbecdd6e9fa987ecb703e"
+    },
+    "PA-GPIL-2026-12-R3": {
+      "title": "PlotArt Gallery Publication and Image Licence",
+      "html_sha256": "880e2c2e61ea1470763115a7ba8d7e6eb54a4fe69a09b4c895e7515e7336863e",
+      "pdf_sha256": "a127c4ec202bf9a5566a0016139a3cd8ecbda7851dc555cca07666f12a30b9f4"
     }
   }
 }

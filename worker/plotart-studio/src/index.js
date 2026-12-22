@@ -182,6 +182,13 @@ async function termsFor(env, artistId) {
 /* The agreement version fixed for an artist at invitation (migration 0030). The row is written only in the invitation
    batch and never changes (refusal-only guards in 0030). No row: the artist keeps the agreement they were invited under. */
 async function agreementVersionFor(env, artistId) {
+  // Preserve old locks and, if an old worker accepted an old offer during migration/deploy, honour that acceptance.
+  try {
+    const o = await one(env, `SELECT agreement_version FROM artist_agreement_r4_offers o WHERE artist_id = ?
+      AND NOT EXISTS (SELECT 1 FROM gallery_agreement_acceptances x WHERE x.artist_id=o.artist_id AND x.doc_id<>?)
+      AND NOT EXISTS (SELECT 1 FROM agreement_acceptances x WHERE x.artist_id=o.artist_id AND x.doc_id<>?)`, artistId, AG.GAA_R4, AG.GPIL_R3);
+    if (o) return o.agreement_version;
+  } catch { /* 0046 not installed */ }
   try { const r = await one(env, 'SELECT agreement_version FROM artist_agreement_versions WHERE artist_id = ?', artistId); return r ? r.agreement_version : null; }
   catch { return null; }   // migration 0030 not applied
 }
@@ -517,7 +524,8 @@ async function deleteRecords(env, artistId) {
   if (!ev.some(e => e.kind === 'originals_deleted')) await eraseOriginals(env, artistId, 'scheduler', 'with the six-year deletion');
   // Art for Hire records (migration 0007) go BEFORE record_retention: their append-only guards allow deletion only while
   // the artist's retention row still shows the period has ended (Stage 3B-1 finding). Absent tables are skipped.
-  const t = [...(await O.recordTables(env)), ...((await termsInstalled(env)) ? ['gallery_agreement_acceptances', 'artist_terms'] : []), 'acceptance_corrections', 'agreement_acceptances', 'enquiry_log', 'enquiries', 'versions', 'publish_queue', 'gallery_positions', 'participation_events',
+  const versionTables = await all(env, "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('artist_agreement_versions','artist_agreement_r4_offers')");
+  const t = [...versionTables.map(x => x.name), ...(await O.recordTables(env)), ...((await termsInstalled(env)) ? ['gallery_agreement_acceptances', 'artist_terms'] : []), 'acceptance_corrections', 'agreement_acceptances', 'enquiry_log', 'enquiries', 'versions', 'publish_queue', 'gallery_positions', 'participation_events',
     ...(await H.recordTables(env)), 'record_retention'];
   await env.DB.batch([...t.map(x => env.DB.prepare(`DELETE FROM ${x} WHERE artist_id = ?`).bind(artistId)), env.DB.prepare("DELETE FROM artists WHERE id = ? AND account_status = 'ended'").bind(artistId),
     env.DB.prepare('DELETE FROM audit WHERE artist_id = ?').bind(artistId)]);   // the artist's audit trail goes with their records
@@ -1591,7 +1599,7 @@ async function route(req, env) {
   }
 
   /* ---- agreement texts: the exact fingerprinted files, to any signed-in artist or the founder (read and download) */
-  if ((mm0 = p.match(/^\/agreements\/(PA-(?:FAA|GPIL|GAA|EVV|EVC)-\d{4}-\d{2}(?:-\d{2}|-R[23])?)\.(html|pdf)$/)) && m === 'GET') {
+  if ((mm0 = p.match(/^\/agreements\/(PA-(?:FAA|GPIL|GAA|EVV|EVC)-\d{4}-\d{2}(?:-\d{2}|-R[234])?)\.(html|pdf)$/)) && m === 'GET') {
     const d = AG.doc(mm0[1]);
     if (!d) return html('Not found', 404);
     // the Gallery Artist Agreement is served to artists only once its approved text is installed (0013); the founder can
@@ -1601,7 +1609,7 @@ async function route(req, env) {
       let inst = null; try { inst = await one(env, 'SELECT html_sha256, pdf_sha256 FROM everyday_consent_documents WHERE doc_id = ?', mm0[1]); } catch { inst = null; }
       if (!inst || inst.html_sha256 !== d.html_sha256 || inst.pdf_sha256 !== d.pdf_sha256) return html('Not found', 404);
     }
-    if ((mm0[1].startsWith('PA-GAA-') || mm0[1] === AG.GPIL_R2) && me.role !== 'founder') {
+    if ((mm0[1].startsWith('PA-GAA-') || [AG.GPIL_R2, AG.GPIL_R3].includes(mm0[1])) && me.role !== 'founder') {
       const inst = ((await agreementDocs(env)) || []).find(x => x.doc_id === mm0[1]);
       if (!inst || inst.html_sha256 !== d.html_sha256 || inst.pdf_sha256 !== d.pdf_sha256) return html('Not found', 404);
     }
@@ -2081,7 +2089,7 @@ async function route(req, env) {
       const documents = programme === 'gallery_artist' ? await agreementDocs(env) : null;
       // R3 (migration 0042) once its fixed text is installed, else R2 (0030): the newest issued Artist Agreement is fixed for
       // a NEW invitation only; nobody already invited is moved between versions.
-      const revised = documents?.some(d => d.doc_id === AG.GAA_R3) ? AG.GALLERY_R3 : documents?.some(d => AG.GALLERY_R2.includes(d.doc_id)) ? AG.GALLERY_R2 : null;
+      const revised = documents?.some(d => AG.GALLERY_R4.includes(d.doc_id)) ? AG.GALLERY_R4 : documents?.some(d => d.doc_id === AG.GAA_R3) ? AG.GALLERY_R3 : documents?.some(d => AG.GALLERY_R2.includes(d.doc_id)) ? AG.GALLERY_R2 : null;
       const useR2 = !!revised;
       if (useR2 && !agreementPairInstalled(documents, revised))
         throw new Bad('The new Artist Agreement documents are temporarily unavailable.', 503);
@@ -2108,7 +2116,7 @@ async function route(req, env) {
         ...(programme === 'gallery_artist' ? [env.DB.prepare(`INSERT INTO artist_terms (artist_id, track, commission_bp, variation_agreed_on, variation_note, set_by, created_at, updated_at)
           VALUES (?,'gallery_artist',1500,NULL,NULL,?,?,?)`).bind(id, me.email, at, at)] : []),
         // R2 (migration 0030) or R3 (0042): the version is fixed in the same batch as the invitation, at the artist's creation time
-        ...(useR2 ? [env.DB.prepare(`INSERT INTO artist_agreement_versions (artist_id, agreement_version, licence_version, assigned_by, assigned_at)
+        ...(useR2 ? [env.DB.prepare(`INSERT INTO ${revised[0] === AG.GAA_R4 ? 'artist_agreement_r4_offers' : 'artist_agreement_versions'} (artist_id, agreement_version, licence_version, assigned_by, assigned_at)
           VALUES (?,?,?,?,?)`).bind(id, revised[0], revised[1], me.email, at)] : []),
         // the chosen galleries go in the SAME batch: founder-curated memberships are live at once, without a separate
         // gallery invitation or acceptance (the artist's agreement flow remains independent)

@@ -148,7 +148,7 @@ console.log('— Studio summary');
 const UI = readFileSync(HERE + 'ui/studio.js', 'utf8');
 const ASSETS = readFileSync(HERE + 'src/assets.js', 'utf8');
 check('U1 the revised summary lines are conditional on R2 (or R3, R2 with the four galleries), now point to the issued online-sales terms; the original line remains for everyone else; the bundle carries the same code',
-  /const r2 = \(g\.required \|\| \[\]\)\.some\(id => id === 'PA-GAA-2026-11-R2' \|\| id === 'PA-GAA-2026-12-R3'\)/.test(UI) && /\$\{r2 \? `<li>Independent sales carry no PlotArt commission/.test(UI)
+  /const r2 = \(g\.required \|\| \[\]\)\.some\(id => id === 'PA-GAA-2026-11-R2' \|\| id === 'PA-GAA-2026-12-R3'\)/.test(UI) && /\$\{r2 \|\| r4 \? `<li>Independent sales carry no PlotArt commission/.test(UI)
   && /Online sales are available if you separately accept the current payment and basket addenda in Studio/.test(UI)
   && /Collectors pay you directly\. You report each sale and PlotArt invoices you for its commission\./.test(UI) && !/Managed checkout is optional where offered/.test(UI)
   && ASSETS.includes('PA-GAA-2026-11-R2') && ASSETS.includes("const r2 = (g.required || []).some(id => id === 'PA-GAA-2026-11-R2' || id === 'PA-GAA-2026-12-R3')"));

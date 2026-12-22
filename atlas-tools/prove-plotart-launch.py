@@ -1317,9 +1317,9 @@ else:
     for _t in ("The practical details", "There are no fees to submit, to join or to remain.",
                "PlotArt’s commission is 15% of the price of an original work or signed limited-edition print sold to a collector PlotArt introduced to you, once the sale is complete. It doesn’t apply to your independent sales.",
                "A collector is introduced by PlotArt when they reach you through an enquiry carrying a PlotArt reference, or tell you before the sale is agreed that they found you through PlotArt. Collectors you already knew, or who found you another way, are independent.",
-               "only the sale of a particular work you were already discussing in writing within those 24 months carries commission.",
+               "only the sale of a particular work you were already discussing in writing within those 12 months carries commission.",
                "on the price of the work including any frame, and excluding delivery, insurance, installation and any VAT you charge.",
-               "An introduction counts for 24 months.", "Newly commissioned work is agreed between you and the collector and isn’t subject to the commission.",
+               "An introduction counts for 12 months under new agreements.", "Newly commissioned work is agreed between you and the collector and isn’t subject to the commission.",
                "Collectors pay you directly", "There is no exclusivity", "Submitting a portfolio doesn’t guarantee an invitation.", "invitations to join are extended at the gallery’s discretion",
                "Founding Artists keep their own agreement; artists joining now become Gallery Artists.",
                "The full terms are in the PlotArt Gallery Artist Agreement, which you read and accept in PlotArt Studio before your gallery is first published."):

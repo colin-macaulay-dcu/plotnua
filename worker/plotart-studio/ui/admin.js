@@ -605,7 +605,7 @@
   }
 
   /* ---- Founding Artist Agreement (development 6 Nov 2026): status, acceptance history, founding years, enquiry log */
-  const DOCNAME = { 'PA-GAA-2026-12-R3': 'Artist Agreement (four galleries)', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Image Licence', 'PA-GPIL-2026-10-29': 'Image Licence (earlier label)' };
+  const DOCNAME = { 'PA-GAA-2026-12-R4': 'Artist Agreement (12-month attribution)', 'PA-GPIL-2026-12-R3': 'Image Licence', 'PA-GAA-2026-12-R3': 'Artist Agreement (four galleries)', 'PA-GAA-2026-11-R2': 'Artist Agreement', 'PA-GAA-2026-11': 'Gallery Artist Agreement', 'PA-FAA-2026-11': 'Founding Artist Agreement', 'PA-GPIL-2026-11': 'Image Licence', 'PA-GPIL-2026-10-29': 'Image Licence (earlier label)' };
   const irishDay = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Dublin' }) : '';
   const irish = t => t ? new Date(t).toLocaleString('en-IE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Dublin' }) : '';
   /* one line for a submission: the agreement status the publishing gate uses (never the pre-agreement licence label alone) */

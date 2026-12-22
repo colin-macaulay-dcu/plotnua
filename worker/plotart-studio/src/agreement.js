@@ -15,7 +15,9 @@ export const GALLERY_R2 = [GAA_R2, GPIL_R2];
    licence is unchanged (PA-GPIL-2026-11-R2), and the R2 required-document pair applies to R3 too. */
 export const GAA_R3 = 'PA-GAA-2026-12-R3';
 export const GALLERY_R3 = [GAA_R3, GPIL_R2];
-export const REVISED = [GAA_R2, GAA_R3];
+export const GAA_R4 = 'PA-GAA-2026-12-R4', GPIL_R3 = 'PA-GPIL-2026-12-R3';
+export const GALLERY_R4 = [GAA_R4, GPIL_R3];
+export const REVISED = [GAA_R2, GAA_R3, GAA_R4];
 /* Everyday texts for EXISTING artists (migration 0042; founder review of PR 222): an identified, fingerprinted acceptance is
    needed before they can be live in Everyday. EVV varies R2 clause 2.1 only (R2 Gallery Artists); EVC is a narrow placement
    consent that changes nothing else (Founding, PA-GAA-2026-11, licence-only and other earlier artists). Recorded in
@@ -27,10 +29,11 @@ export const EVERYDAY_STATEMENT = {
 };   // the agreement versions artist_agreement_versions can fix (0030, 0042)
 const R2_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R2}, including the Gallery Publication and Image Licence ${GPIL_R2}.`;
 const R3_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R3}, including the Gallery Publication and Image Licence ${GPIL_R2}.`;
+const R4_STATEMENT = `I have read and accept the PlotArt Artist Agreement ${GAA_R4}, including the Gallery Publication and Image Licence ${GPIL_R3}.`;
 export const LEGACY_GPIL = 'PA-GPIL-2026-10-29';          // label only: no fixed full text existed; never re-attributed
 /* Licence versions the publishing pipeline may carry (must match atlas-tools LICENCE_VERSIONS and
    validate-image-provenance.js ARTIST_LICENCE_VERSIONS: the website release adds PA-GPIL-2026-11 first). */
-export const PUBLISHABLE_LICENCES = [LEGACY_GPIL, GPIL, GPIL_R2];
+export const PUBLISHABLE_LICENCES = [LEGACY_GPIL, GPIL, GPIL_R2, GPIL_R3];
 
 export const STATEMENT = {
   founding: `I have read and accept the PlotArt Founding Artist Agreement ${FAA}, including the Gallery Publication and Image Licence ${GPIL}.`,
@@ -47,8 +50,8 @@ export const acceptanceTable = id => (id.startsWith('PA-GAA-') ? 'gallery_agreem
 /* The documents an artist must hold for a full submission: a Founding Artist the agreement and the licence it includes;
    any other artist the licence alone. */
 const revision = (artist, terms) => programmeOf(artist, terms) === 'gallery_artist' && REVISED.includes(terms.agreement_version) ? terms.agreement_version : null;
-export const required = (artist, terms = null) => ({ [GAA_R2]: GALLERY_R2, [GAA_R3]: GALLERY_R3 })[revision(artist, terms)]
+export const required = (artist, terms = null) => ({ [GAA_R2]: GALLERY_R2, [GAA_R3]: GALLERY_R3, [GAA_R4]: GALLERY_R4 })[revision(artist, terms)]
   || ({ founding: [FAA, GPIL], gallery_artist: [GAA, GPIL], licence_only: [GPIL] })[programmeOf(artist, terms)];
-export const statementFor = (artist, terms = null) => ({ [GAA_R2]: R2_STATEMENT, [GAA_R3]: R3_STATEMENT })[revision(artist, terms)] || STATEMENT[programmeOf(artist, terms)];
+export const statementFor = (artist, terms = null) => ({ [GAA_R2]: R2_STATEMENT, [GAA_R3]: R3_STATEMENT, [GAA_R4]: R4_STATEMENT })[revision(artist, terms)] || STATEMENT[programmeOf(artist, terms)];
 export const doc = id => AGREEMENTS[id] || null;
 export { dublinDate, dublinToday, dublinMidnightUtc, addDays, foundingYear, foundingAt } from './founding.js';
