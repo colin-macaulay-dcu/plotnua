@@ -55481,6 +55481,316 @@
       },
       "supplier_label": "Photograph",
       "source": "Smartglass International supplied Privacy OFF1.JPG (sha256 8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180), switched private (opaque). Resized to 960 px wide, WebP; all metadata including GPS removed. Never cropped."
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/portrait-600.webp",
+      "bytes": 42432,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        400
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a291f48478c394c078c35b208e9e98cf87e35633f20299c7c74e374e017215a8",
+      "source_sha256": "7ab54f99bfe3168de445fe172a293b4c1bf00efb2483ece94014e374c7015d5b",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-1-600.webp",
+      "bytes": 9930,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Jeremy Howard",
+      "photographer": "other_with_permission",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9b2fe05e84de107b99e16acaa17ed25020affdfac15882cc5ff045d32d72e0a2",
+      "source_sha256": "73988111d81ca33b7733fc46a7395ab3bc6ef9c4c4740d120f01f0cd3fc43b81",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-1-1200.webp",
+      "bytes": 24532,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Jeremy Howard",
+      "photographer": "other_with_permission",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "297119ceeb4ecf378ef7ba55c0bf6ea13642e2f9b670d61f7033570f7b7f2ffc",
+      "source_sha256": "73988111d81ca33b7733fc46a7395ab3bc6ef9c4c4740d120f01f0cd3fc43b81",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-1-2000.webp",
+      "bytes": 48854,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Jeremy Howard",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "71cd5896c640df28729de30823adb91739d3a43994a4b89a79f78b6489c60ecd",
+      "source_sha256": "73988111d81ca33b7733fc46a7395ab3bc6ef9c4c4740d120f01f0cd3fc43b81",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-2-600.webp",
+      "bytes": 16030,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        548
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "85858458061a9eea52c5306faf73d26e4554615e98342b104798504504ee0846",
+      "source_sha256": "41630b171afd693a392c81d6ded4146f91da90950e1ccd77aa95a5932742ef8c",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-2-2000.webp",
+      "bytes": 89890,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1825
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7b231fc43dca7d71da21a5fde2683a357b4bc583af3cf25d06d011529bd9b9fb",
+      "source_sha256": "41630b171afd693a392c81d6ded4146f91da90950e1ccd77aa95a5932742ef8c",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-3-600.webp",
+      "bytes": 19500,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "875650cc193b2f02c062f0586fb90825695a628414a34bffdf72de0fb1915a11",
+      "source_sha256": "4d0ecdae759884c60f00a9c354bfa5fdc8509f39100192a0a8fa7ea1cb0a50d4",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-3-2000.webp",
+      "bytes": 86258,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "47e6a90bc5d437f24202d31d2810c3c2084c6def3d070bc520910634bdf2c979",
+      "source_sha256": "4d0ecdae759884c60f00a9c354bfa5fdc8509f39100192a0a8fa7ea1cb0a50d4",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-4-600.webp",
+      "bytes": 15868,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0cb79b1a0a8be1ccf4c95b7483394528f816e9969afb55cdd50519da48268690",
+      "source_sha256": "0d7c3db2e5582824597bcd15c54c954dd0a52fda283de09251f922506241236d",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/reclining-figure-4-2000.webp",
+      "bytes": 82810,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cb5eb391ad02b132eb7e9c1cf42b12a277bba208185c085677fdc7b5c64950da",
+      "source_sha256": "0d7c3db2e5582824597bcd15c54c954dd0a52fda283de09251f922506241236d",
+      "subject": "artwork",
+      "work_slug": "reclining-figure"
     }
   ],
   "legacy_undeclared": [
