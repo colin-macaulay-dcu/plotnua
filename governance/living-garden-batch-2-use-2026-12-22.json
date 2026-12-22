@@ -1,0 +1,69 @@
+{
+  "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-22",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Preview branch preview/living-garden-batch-2-ai-tiles at d1aa88a07f7bc22f5e285ef8c6e22b8ca62619c3; Batch 2 P16 approval list of 22 Dec 2026",
+  "statement": "Colin approves B1-aurora.jpg, B2-concept-office.jpg, B5-dreux.jpg and B6-the-lagan.jpg for temporary use as labelled AI illustrations on the main Living in the Garden overview grid.",
+  "not_approved": "B3-doolin.jpg, B4-green-retreats-g2.jpg, B7-waltons-classic.jpg and B8-sweden-c.jpg; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "B1",
+      "asset": "assets/img/8990a0b83e540472.webp",
+      "sha256": "8990a0b83e540472e9f82e4c09dc2e73e525a13050a082ce2cf960b27adcaa29",
+      "atlas_product_id": "recOouN9E03OAvBh4",
+      "collection": "rooms",
+      "organisation": "Berko Pod Systems Ltd",
+      "product": "Berko Pod Systems — The Aurora Garden Room",
+      "source_file": "B1-aurora.jpg",
+      "original_file": "exec-9d9d1d53-a93d-4c75-8676-c0c6cac70c6d.png",
+      "original_sha256": "716c168a5be7f2c9d684358a0de48bdb99e10ab1548fcec5c1fbdf0ddd2cb104",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    {
+      "id": "B2",
+      "asset": "assets/img/cec3a937ec1a3022.webp",
+      "sha256": "cec3a937ec1a3022db23a8e7a442ee928675b33e862852a8c32224e9f443458f",
+      "atlas_product_id": "recv567ypoUWHSHgD",
+      "collection": "rooms",
+      "organisation": "Bertilo",
+      "product": "Concept Office",
+      "source_file": "B2-concept-office.jpg",
+      "original_file": "exec-3fc1aa2c-f96b-4821-98b7-3183f5d9f159.png",
+      "original_sha256": "6f6422b3ab03d5c70257a35a39b0a9d1d3ff118c47b08d964ad3a0d8169f9cf0",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    {
+      "id": "B5",
+      "asset": "assets/img/5f987e5961dc06b4.webp",
+      "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86",
+      "atlas_product_id": "recsp5WcfaTUUPUEe",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 4 × 4",
+      "source_file": "B5-dreux.jpg",
+      "original_file": "exec-30ab2d04-5cf5-48c0-8d4a-1c0831abee40.png",
+      "original_sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    },
+    {
+      "id": "B6",
+      "asset": "assets/img/f3616077b792390a.webp",
+      "sha256": "f3616077b792390ad93752b974923a7efdd84171973ab42b4b78231474efc7b4",
+      "atlas_product_id": "rectLIGqPbuuTcz1f",
+      "collection": "rooms",
+      "organisation": "Total Garden Rooms",
+      "product": "Total Garden Rooms — The Lagan",
+      "source_file": "B6-the-lagan.jpg",
+      "original_file": "exec-aa81b076-4e74-4369-bfd1-54b6c993ac3b.png",
+      "original_sha256": "5c55a4aebd48124f1da2f40652d9929332ffbd86490daff73948fe7a51120437",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    }
+  ]
+}

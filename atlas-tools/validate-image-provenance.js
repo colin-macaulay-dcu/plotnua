@@ -1027,15 +1027,25 @@ const FOUNDER_LG_BATCH1_CARDS = [
   {"sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7", "asset": "assets/img/1424617d786297a1.webp", "original_sha256": "a5f2139871c38397c28e82438cfb974dd091bf03ffd6c5aac7ecca426fbe7dbc", "product_id": "recW0YAPA867cz0GC", "organisation": "Garden Solutions 4U", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd", "asset": "assets/img/580dee3cae0c3b9c.webp", "original_sha256": "2e1bb34a1830e00b48d8f664b307bc937acf8115280db4e67effbbac5cfd8682", "product_id": "recbCzoK4cORY3W4c", "organisation": "MCD Garden Sheds", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH1_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS].find(card =>
+/* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2 (Colin MacAulay, 22 Dec 2026): four founder-approved OpenAI ImageGen illustrations (B1, B2,
+   B5, B6), each on its own Garden Rooms building's Living in the Garden gallery listing only; temporary until a verified supplier image
+   is cleared. Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2.md; use pinned below (LG_B2_FILE). */
+const FOUNDER_LG_BATCH2_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2";
+const FOUNDER_LG_BATCH2_CARDS = [
+  {"sha256": "8990a0b83e540472e9f82e4c09dc2e73e525a13050a082ce2cf960b27adcaa29", "asset": "assets/img/8990a0b83e540472.webp", "original_sha256": "716c168a5be7f2c9d684358a0de48bdb99e10ab1548fcec5c1fbdf0ddd2cb104", "product_id": "recOouN9E03OAvBh4", "organisation": "Berko Pod Systems Ltd", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
+  {"sha256": "cec3a937ec1a3022db23a8e7a442ee928675b33e862852a8c32224e9f443458f", "asset": "assets/img/cec3a937ec1a3022.webp", "original_sha256": "6f6422b3ab03d5c70257a35a39b0a9d1d3ff118c47b08d964ad3a0d8169f9cf0", "product_id": "recv567ypoUWHSHgD", "organisation": "Bertilo", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
+  {"sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86", "asset": "assets/img/5f987e5961dc06b4.webp", "original_sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054", "product_id": "recsp5WcfaTUUPUEe", "organisation": "Quick-Garden", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
+  {"sha256": "f3616077b792390ad93752b974923a7efdd84171973ab42b4b78231474efc7b4", "asset": "assets/img/f3616077b792390a.webp", "original_sha256": "5c55a4aebd48124f1da2f40652d9929332ffbd86490daff73948fe7a51120437", "product_id": "rectLIGqPbuuTcz1f", "organisation": "Total Garden Rooms", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
+].map(card => ({ ...card, decision: FOUNDER_LG_BATCH2_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
@@ -1219,6 +1229,40 @@ const lgUseB1 = (r) => {
   const it = LG_B1.rec.items.find(i => i.asset === r.asset);
   if (!it) return null;
   if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== it.sha256 || r.decision_ref !== LG_B1.rec.decision
+      || r.atlas_product_id !== it.atlas_product_id || r.visible_caption !== it.visible_caption) return { ok: false, why: 'record differs from the approved use' };
+  const src = x => ((x && x.img) || {}).src;
+  const rooms = (LG_USE.data.products || []).filter(x => src(x) === r.asset);
+  const homes = ((LG_USE.data.homes || {}).products || []).filter(x => src(x) === r.asset);
+  const own = it.collection === 'homes' ? homes : rooms, other = it.collection === 'homes' ? rooms : homes;
+  if (other.length) return { ok: false, why: 'shown outside its approved collection' };
+  if (own.length !== 1 || own[0].id !== it.atlas_product_id) return { ok: false, why: 'not on exactly its own building' };
+  if (own[0].img.kind !== 'ai' || own[0].img.caption !== it.visible_caption) return { ok: false, why: 'label or caption changed' };
+  return { ok: true };
+};
+
+/* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2: the third Living in the Garden gallery use, pinned by SHA-256 and bound exactly as Batch 1. */
+const LG_B2_FILE = 'governance/living-garden-batch-2-use-2026-12-22.json';
+const LG_B2_SHA = '37aa7071da7819d8ea45c5c6ea7a4aafb30ee835cf7901db8cdbab0c93dd7452';
+const LG_B2 = (() => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
+  try {
+    const raw = readFileSync(join(ROOT, LG_B2_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_B2_SHA) return { error: 'batch 2 record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== FOUNDER_LG_BATCH2_DECISION || rec.page !== LG_PAGE || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-22')
+      return { error: 'batch 2 record is not the pinned decision' };
+    for (const i of rec.items) if (!FOUNDER_LG_BATCH2_CARDS.some(c => c.asset === i.asset && c.sha256 === i.sha256 && c.product_id === i.atlas_product_id))
+      return { error: `batch 2 record names ${i.asset}, which the pinned cards do not` };
+    if (rec.items.length !== FOUNDER_LG_BATCH2_CARDS.length) return { error: 'batch 2 record and pinned cards differ in number' };
+    return { rec };
+  } catch (e) { return { error: 'batch 2 record unreadable (' + e.message + ')' }; }
+})();
+/* The same binding as lgUseB1, for a pinned batch record. */
+const lgUseBatch = (B, r) => {
+  if (!B || B.error || !r) return null;
+  const it = B.rec.items.find(i => i.asset === r.asset);
+  if (!it) return null;
+  if (r.class !== 'AI_ILLUSTRATION' || r.sha256 !== it.sha256 || r.decision_ref !== B.rec.decision
       || r.atlas_product_id !== it.atlas_product_id || r.visible_caption !== it.visible_caption) return { ok: false, why: 'record differs from the approved use' };
   const src = x => ((x && x.img) || {}).src;
   const rooms = (LG_USE.data.products || []).filter(x => src(x) === r.asset);
@@ -1958,6 +2002,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const g = lgUseB1(records.find(x => x.asset === i.asset));
       if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
     }
+    /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2: four more, bound the same way. */
+    if (!LG_B2 || LG_B2.error) problems.push((LG_B2 && LG_B2.error) || 'batch 2 record unreadable');
+    else for (const i of LG_B2.rec.items) {
+      const g = lgUseBatch(LG_B2, records.find(x => x.asset === i.asset));
+      if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
+    }
     const all = [...(LG_USE.data.products || []), ...((LG_USE.data.homes || {}).products || [])].map(p => p.img).filter(Boolean);
     for (const im of all) if (im.kind === 'ai' && !named.includes(im.src)) problems.push(`${im.src}: an AI illustration the decision does not name`);
     /* The founder's BIOBUILDS Wanderlust exterior 04 confirmation: its own listing only (Garden Homes), as a photograph,
@@ -1973,7 +2023,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     }
     for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
     if (problems.length) bad(N, problems.slice(0, 5).join('; '));
-    else ok(N, `${named.length} approved illustrations (48 + Batch 1), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
+    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
   }
 }
 

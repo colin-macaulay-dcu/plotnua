@@ -123,6 +123,64 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2",
+      "record": "governance/living-garden-batch-2-use-2026-12-22.json",
+      "items": [
+        {
+          "id": "B1",
+          "atlas_product_id": "recOouN9E03OAvBh4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8990a0b83e540472.webp",
+            "alt": "AI concept illustration of a long, low grey-clad garden room with a flat roof and a row of dark-framed glazed panels and a door along one side",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B2",
+          "atlas_product_id": "recv567ypoUWHSHgD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cec3a937ec1a3022.webp",
+            "alt": "AI concept illustration of a small natural timber garden office with a single-slope roof, angled front reveal, two tall front windows, a timber door and two small side windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B5",
+          "atlas_product_id": "recsp5WcfaTUUPUEe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5f987e5961dc06b4.webp",
+            "alt": "AI concept illustration of a square natural timber log cabin with a low gabled roof, a front overhang, a door and a window on each side of it",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "B6",
+          "atlas_product_id": "rectLIGqPbuuTcz1f",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f3616077b792390a.webp",
+            "alt": "AI concept illustration of a charcoal-clad garden room with a sloped roof projecting at the edges, a sliding door, one window and a step",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
