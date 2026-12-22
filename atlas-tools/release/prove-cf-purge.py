@@ -88,8 +88,8 @@ page("sub/discovery-nested.html", "v2")                     # changed, not a top
 open(os.path.join(T, "sitemap.xml"), "w").write("v2\n"); open(os.path.join(T, "search-index-v1.json"), "w").write("v2\n")
 os.remove(os.path.join(T, "discovery-gone.html"))           # removed: the live check no longer compares it
 g("add", "-A"); g("commit", "-qm", "B"); B = g("rev-parse", "HEAD")
-WANT = ["https://plotnua.ie/contact.html", "https://plotnua.ie/discoveries", "https://plotnua.ie/discoveries.html",
-        "https://plotnua.ie/discovery-alpha.html", "https://plotnua.ie/discovery-gamma.html"]
+WANT = ["https://plotnua.ie/contact.html", "https://plotnua.ie/discovery-alpha.html",
+        "https://plotnua.ie/discovery-gamma.html"]
 
 print("URL selection and ordering")
 rc, out, sent = run(A, B)
@@ -97,7 +97,8 @@ ok("exactly the changed pages the live check compares, plus a differing canonica
 ok("URLs are sent in sorted order, without duplicates", sent == WANT and len(set(sent)) == len(sent))
 ok("one request, to the plotnua.ie zone's purge_cache, with a Bearer token",
    len(STATE["requests"]) == 1 and STATE["requests"][0]["path"] == "/client/v4/zones/%s/purge_cache" % ZONE and STATE["requests"][0]["auth"] == "Bearer " + TOKEN)
-for x, why in [("discovery-beta.html", "an unchanged Discovery page"), ("privacy.html", "an unchanged key page"),
+for x, why in [("discovery-beta.html", "an unchanged Discovery page"),
+               ("discoveries.html", "a retired page now checked as a redirect"), ("privacy.html", "an unchanged key page"),
                ("about.html", "a changed page the live check does not compare"), ("sitemap.xml", "the sitemap"),
                ("search-index-v1.json", "the search index"), ("discovery-gone.html", "a removed page"),
                ("discovery-nested.html", "a nested file named like a Discovery")]:
@@ -121,8 +122,8 @@ ok("the rollback of a release that ADDED pages purges none of them (they are gon
    rb_rc == 0 and not STATE["requests"])
 rc, out, sent = run(B, A)
 ok("the rollback of A..B purges the pages A..B changed that are still checked", rc == 0 and sorted(sent) == sorted(
-   ["https://plotnua.ie/contact.html", "https://plotnua.ie/discoveries", "https://plotnua.ie/discoveries.html",
-    "https://plotnua.ie/discovery-alpha.html", "https://plotnua.ie/discovery-gamma.html", "https://plotnua.ie/discovery-gone.html"]))
+   ["https://plotnua.ie/contact.html", "https://plotnua.ie/discovery-alpha.html",
+    "https://plotnua.ie/discovery-gamma.html", "https://plotnua.ie/discovery-gone.html"]))
 
 print("failure handling (never fatal to the release: promote.sh runs the live check whatever the exit)")
 rc, out, sent = run(A, B, token=None)
