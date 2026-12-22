@@ -1,0 +1,36 @@
+{
+  "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-22",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Preview branch preview/living-garden-nova-c6 at 92fb5980; C6 v4 comparison sheet against the PAV-5040 render, 22 Dec 2026.",
+  "statement": "Colin approves C6-nova-v4.jpg → 5f6a8091d78673ee.webp for temporary use as a labelled AI illustration on the main Living in the Garden overview grid.",
+  "held": "C7 Zomes ZomeOffice and C2 Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "C6",
+      "asset": "assets/img/5f6a8091d78673ee.webp",
+      "sha256": "5f6a8091d78673ee19b4f26dfb7eb04d9eccb7a6ec43f9abba7a7796fc772d6f",
+      "atlas_product_id": "recyMjzPUzBOvXD7Q",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "The Nova 17.8m Pavillion Sun Room",
+      "source_file": "C6-nova-v4.jpg",
+      "original_file": "exec-7ded480a-37b1-4a98-b5f0-3a030d3d8af6.png",
+      "original_sha256": "817bc520d6c725943280df938504c62b50eb3289bff8fc79157a608824b64e59",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "PAV-5040 render pav-5040-1i-comp-54; https://outdoorliving.ie/the-nova-17-8m-pavillion-sun-room",
+      "visible_differences_recorded": [
+        "Roof edge: a thin dark membrane edge rather than the render's timber fascia (the pent roof falls from the glazed front to the rear, as in the render).",
+        "Deck: a low platform only just beyond the walls, where the render's timber deck extends about 1 m beyond the building on the front and side."
+      ]
+    }
+  ]
+}

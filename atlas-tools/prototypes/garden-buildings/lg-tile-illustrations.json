@@ -271,6 +271,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA",
+      "record": "governance/living-garden-c6-nova-use-2026-12-22.json",
+      "items": [
+        {
+          "id": "C6",
+          "atlas_product_id": "recyMjzPUzBOvXD7Q",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5f6a8091d78673ee.webp",
+            "alt": "AI concept illustration of a natural timber sun room with a single-slope roof, a long front glazed in two groups of three tall panes with clerestory windows above, and a side wall with three glazed panels and a solid timber rear section",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
