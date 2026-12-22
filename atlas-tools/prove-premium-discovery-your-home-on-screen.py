@@ -60,12 +60,23 @@ VOID = {"img", "br", "input", "source", "meta", "link", "hr", "wbr", "path", "re
 REMOVED = ["This property check is being prepared",
            "The questions that would decide this are practical ones \u2014 parking, access, storage, power, and whether you could leave for a few days. PlotNua is working on a check that asks them honestly. It is not ready, and nothing on this page assesses your property."]
 REMOVED_LINKS = []
-CORR = []
+CORR = [
+    # 22 Dec 2026 (founder addendum, tracker correction): Screen Wicklow confirmed it keeps no separate register, so Wicklow
+    # homeowners are pointed to Screen Ireland's own location-registration route.
+    ("Screen Wicklow keeps no separate register",
+     "Some areas have a local film office. Screen Wicklow , run by Wicklow County Council, is the clearest published example. It points homeowners at the same national database, and asks anyone who wants a property added to get in touch with the office.",
+     "Some areas have a local film office. Screen Wicklow , run by Wicklow County Council, is the clearest published example. It keeps no separate register of its own, so Wicklow homeowners register directly with Screen Ireland\u2019s national database."),
+    ("Screen Wicklow keeps no separate register",
+     "Some areas have a local film office that can help with locations. In Wicklow, homeowners can contact Screen Wicklow about adding a property to the Screen Ireland database.",
+     "Some areas have a local film office that can help with locations. Screen Wicklow keeps no separate register, so in Wicklow register through Screen Ireland\u2019s location registration ."),
+]
 ADDED = []
 ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "your-home-on-screen-added.json")
 ADDED_LINKS = ["#the-revelation", "#what-they-look-for", "#what-it-involves", "#the-money", "#practical-questions",
                "#where-ireland-stands", "#how-it-happens", "#the-evidence", "#looking-ahead",
-               "your-plot.html?myplot=1", "https://wa.me/353834036695"]
+               "your-plot.html?myplot=1", "https://wa.me/353834036695",
+               # 22 Dec 2026: Screen Ireland's location-registration route, for Wicklow homeowners
+               "https://mscs-ireland.openbrolly.com/screenireland/login"]
 ADDED_IDS = ["lg-ch01", "lg-ch02", "lg-ch03", "lg-ch04", "lg-ch05", "lg-ch06", "ys-uses", "ys-steps", "ys-routes-h"]
 ADDED_IMGS = []
 PLACEHOLDER = re.compile(r"\bto research\b|\bTBC\b|\bTBD\b|lorem|placeholder|coming soon", re.I)
