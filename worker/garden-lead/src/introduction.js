@@ -53,7 +53,11 @@ export const supplierConsent = (name) => SUPPLIER_CONSENT_TEMPLATE.replace('[sup
    their details to go to that supplier. It requires: a written agreement with
    the supplier to receive introductions, founder authorisation, and the same
    supplier added to atlas-tools/release/plotnua-introductions.json.
-   Shape: 'supplier-slug': { name: 'Trading Name', agreement: 'ref/date' }
+   Shape: 'supplier-slug': { name: 'Trading Name', agreement: 'ref/date',
+                             products: ['recAtlasProductId', ...] }
+   products (optional, 22 Dec 2026): the Atlas product ids the written agreement
+   covers, for "Get a quote through PlotNua" on a product view. A request naming
+   a product is accepted only for a listed supplier whose products include it.
    NAMES MUST BE UNIQUE (proved by I57): a record identifies its supplier by
    supplier_name alone, and its consent_text_hash must equal
    sha256(supplierConsent(supplier_name)), so the record proves on its own which
@@ -79,6 +83,7 @@ export const COUNTIES = Object.freeze([
 
 const PAGE_RE = /^\/[a-z0-9][a-z0-9\-\/]{0,100}\.html$/;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,40}$/;
+const PRODUCT_RE = /^rec[A-Za-z0-9]{14}$/;   /* an Atlas product record id */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* ------------------------------------------------------------- helpers --- */
@@ -136,6 +141,37 @@ export function notifyEnabled(env) {
 }
 
 const hits = new Map();
+
+/* ------------------------------------------------- duplicate submissions ---
+   A second submission of the same request (same email, same supplier, same
+   product) within DUP_WINDOW_MS returns the FIRST request's reference and writes
+   nothing. Checked twice: in this isolate's memory (catches a double tap whose
+   first row is still being written) and in Airtable (catches a repeat that
+   reaches another isolate). If the Airtable check cannot be made, the request is
+   recorded: losing a homeowner's request is worse than a duplicate row the
+   founder can see. The page also sends only once (single-flight).            */
+export const DUP_WINDOW_MS = 15 * 60_000;
+const recent = new Map();
+export const resetIntroDuplicates = () => recent.clear();
+const dupKey = (email, supplierName, product) => sha256Hex([email.toLowerCase(), supplierName, product].join('\u0000'));
+const af = (v) => "'" + String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+export function duplicateFormula(email, supplierName, product, sinceIso) {
+  return 'AND(LOWER({homeowner_email})=' + af(email.toLowerCase()) + ',{supplier_name}=' + af(supplierName) +
+    ',{product_id}=' + af(product) + ',IS_AFTER({created_at},DATETIME_PARSE(' + af(sinceIso) + ')))';
+}
+async function findDuplicate(env, email, supplierName, product, now) {
+  const since = utcStamp(new Date(now.getTime() - DUP_WINDOW_MS));
+  try {
+    const q = new URLSearchParams({ filterByFormula: duplicateFormula(email, supplierName, product, since), pageSize: '1' });
+    q.append('fields[]', 'request_id');
+    const r = await fetch('https://api.airtable.com/v0/' + env.AIRTABLE_BASE + '/' + encodeURIComponent(T_INTROS) + '?' + q, {
+      method: 'GET', headers: { authorization: 'Bearer ' + env.AIRTABLE_TOKEN } });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const f = j && j.records && j.records[0] && j.records[0].fields;
+    return f && typeof f.request_id === 'string' && /^PNI-\d{8}-[0-9A-F]{8}$/.test(f.request_id) ? f.request_id : null;
+  } catch { return null; }
+}
 function tooMany(now) {
   const rec = hits.get('intro');
   if (!rec || now - rec.t > 60_000) { hits.set('intro', { t: now, n: 1 }); return false; }
@@ -148,7 +184,7 @@ export const resetIntroRateLimit = () => hits.clear();
 /* MINIMAL BY CONSTRUCTION: built only from the reference, the kind, the
    supplier name, the county and the timeframe label. The homeowner's name,
    email and description are not parameters of this function. */
-export function founderNotice(ref, kind, supplierName, county, timeframeLabel) {
+export function founderNotice(ref, kind, supplierName, county, timeframeLabel, product) {
   const who = kind === 'supplier' ? supplierName : 'General (no supplier named)';
   return {
     subject: 'PlotNua introduction request ' + ref,
@@ -159,6 +195,8 @@ export function founderNotice(ref, kind, supplierName, county, timeframeLabel) {
       'Supplier:  ' + who,
       'County:    ' + county,
       'Timeframe: ' + timeframeLabel,
+      ...(product ? ['Product:   ' + product, '', 'Quote the reference on the introduction to the supplier: it is the',
+                     'referral ID used to reconcile a completed sale.'] : []),
       '',
       'Contact details are not included in this email. Review the request in the',
       'Airtable table "' + T_INTROS + '". Nothing has been sent to any supplier.'
@@ -193,7 +231,7 @@ export async function handleIntroduction(request, env, now, cors, json) {
 
   /* closed payload: no phone, no Eircode, no address, nothing unexpected */
   const ALLOWED = ['name', 'email', 'county', 'timeframe', 'description', 'supplier',
-                   'page', 'consent', 'consent_text', 'elapsed_ms', 'gotcha'];
+                   'page', 'consent', 'consent_text', 'elapsed_ms', 'gotcha', 'product'];
   for (const k of Object.keys(b)) if (!ALLOWED.includes(k)) return REFUSED('unexpected_field');
 
   /* honeypot and timing, before any field is considered */
@@ -201,11 +239,19 @@ export async function handleIntroduction(request, env, now, cors, json) {
   if (typeof b.elapsed_ms !== 'number' || !(b.elapsed_ms >= MIN_FILL_MS)) return REFUSED('timing');
 
   /* supplier: absent = general; present = must be on the written-agreement list */
-  let kind = 'general', supplierName = '';
+  let kind = 'general', supplierName = '', slug = '';
   if (b.supplier !== undefined && b.supplier !== null && b.supplier !== '') {
     const s = cleanText(b.supplier, 41);
     if (!s || !SLUG_RE.test(s) || !Object.prototype.hasOwnProperty.call(INTRO_SUPPLIERS, s)) return REFUSED('supplier');
-    kind = 'supplier'; supplierName = INTRO_SUPPLIERS[s].name;
+    kind = 'supplier'; supplierName = INTRO_SUPPLIERS[s].name; slug = s;
+  }
+  /* product (optional): an Atlas product id the supplier's written agreement covers */
+  let product = '';
+  if (b.product !== undefined && b.product !== null && b.product !== '') {
+    const p = cleanText(b.product, 17);
+    const covered = slug && Array.isArray(INTRO_SUPPLIERS[slug].products) ? INTRO_SUPPLIERS[slug].products : [];
+    if (!p || !PRODUCT_RE.test(p) || !covered.includes(p)) return REFUSED('product');
+    product = p;
   }
 
   const name = cleanText(b.name, MAX_NAME);
@@ -231,7 +277,15 @@ export async function handleIntroduction(request, env, now, cors, json) {
 
   if (!introWritesEnabled(env)) return NOT_OPEN();
 
+  /* the same request again: the first reference, nothing written */
+  const dk = await dupKey(email, supplierName, product);
+  const mem = recent.get(dk);
+  if (mem && now.getTime() - mem.t < DUP_WINDOW_MS) return json(200, { ok: true, state: 'received', reference: mem.ref, duplicate: true }, cors);
+  const prior = await findDuplicate(env, email, supplierName, product, now);
+  if (prior) { recent.set(dk, { t: now.getTime(), ref: prior }); return json(200, { ok: true, state: 'received', reference: prior, duplicate: true }, cors); }
+
   const ref = mintIntroId(now);
+  recent.set(dk, { t: now.getTime(), ref });
   const stamp = utcStamp(now);
   const fields = {
     request_id: ref,
@@ -248,7 +302,9 @@ export async function handleIntroduction(request, env, now, cors, json) {
     privacy_version: env.INTRO_PRIVACY_VERSION || '',
     status: INTRO_STATUS,
     delete_after: deleteAfter(now),
-    test_record: env.INTRO_PUBLIC_ENABLED !== 'true'
+    test_record: env.INTRO_PUBLIC_ENABLED !== 'true',
+    /* the product the quote is for (founder decision needed: the field exists in Airtable only once approved) */
+    ...(product ? { product_id: product } : {})
   };
 
   let recId = null;
@@ -261,11 +317,11 @@ export async function handleIntroduction(request, env, now, cors, json) {
     if (r.ok) { const j = await r.json(); recId = j && j.records && j.records[0] && j.records[0].id; }
   } catch { recId = null; }
   /* success requires a persisted row */
-  if (!recId) return UNAVAILABLE();
+  if (!recId) { recent.delete(dk); return UNAVAILABLE(); }
 
   /* founder notice: best effort, AFTER the row exists, never blocking the reply */
   if (notifyEnabled(env)) {
-    try { await sendFounderNotice(env, founderNotice(ref, kind, supplierName, county, TIMEFRAMES[timeframe])); }
+    try { await sendFounderNotice(env, founderNotice(ref, kind, supplierName, county, TIMEFRAMES[timeframe], product)); }
     catch { /* the row exists; the founder sees it in Airtable */ }
   }
 

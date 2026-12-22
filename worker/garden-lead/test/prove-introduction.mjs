@@ -23,16 +23,20 @@ const rows = [];
 const check = (id, what, ok, d = '') => { ok ? pass++ : fail++; rows.push([ok ? 'PASS' : 'FAIL', id, what, ok ? '' : String(d).slice(0, 300)]); };
 
 /* --------------------------------------------------------------- stubs ---- */
-let calls = [], atMode = 'ok', mailOk = true;
+let calls = [], atMode = 'ok', mailOk = true, dupRows = [];
 globalThis.fetch = async (url, init) => {
   const u = String(url);
-  calls.push({ url: u, headers: init.headers, body: JSON.parse(init.body) });
+  calls.push({ url: u, method: init.method || 'POST', headers: init.headers, body: init.body ? JSON.parse(init.body) : null });
+  /* 22 Dec 2026: the duplicate check reads Airtable first (GET); dupRows is what it finds */
+  if ((init.method || 'POST') === 'GET') return { ok: atMode !== 'lookup_error', status: atMode === 'lookup_error' ? 422 : 200, json: async () => ({ records: dupRows }) };
   if (u.startsWith('https://api.resend.com/')) return { ok: mailOk, status: mailOk ? 200 : 500, json: async () => ({}) };
   if (atMode === 'error') return { ok: false, status: 422, json: async () => ({}) };
   if (atMode === 'norec') return { ok: true, status: 200, json: async () => ({ records: [] }) };
   return { ok: true, status: 200, json: async () => ({ records: [{ id: 'recSTUB0000000001' }] }) };
 };
-const at = () => calls.filter(c => c.url.startsWith('https://api.airtable.com/'));
+/* the row writes (POST); the duplicate look-ups (GET) are look() */
+const at = () => calls.filter(c => c.url.startsWith('https://api.airtable.com/') && c.method !== 'GET');
+const look = () => calls.filter(c => c.url.startsWith('https://api.airtable.com/') && c.method === 'GET');
 const mail = () => calls.filter(c => c.url.startsWith('https://api.resend.com/'));
 
 const env = (o = {}) => ({
@@ -55,7 +59,7 @@ function req(body, o = {}) {
     text: async () => (typeof body === 'string' ? body : JSON.stringify(body)) };
 }
 async function call(body, o = {}, e = {}, w = worker) {
-  calls = []; I.resetIntroRateLimit();
+  calls = []; I.resetIntroRateLimit(); I.resetIntroDuplicates();
   const res = await w.fetch(req(body, o), env(e));
   let j = null, t = '';
   try { t = await res.text(); j = JSON.parse(t); } catch { /* no body */ }
@@ -251,6 +255,71 @@ mailOk = true;
   check('I55', 'wrangler.toml declares the daily cron and ships INTRO_RETENTION_ENABLED "false"',
     /\[triggers\]\s*\ncrons = \["23 3 \* \* \*"\]/.test(tomlNow) && /INTRO_RETENTION_ENABLED = "false"/.test(tomlNow));
   globalThis.fetch = realFetch;
+}
+
+/* ========================= product quotes and duplicates (22 Dec 2026) ==
+   A disposable allow-list entry (never the shipped one) for NOOK-style product
+   quotes: a fictional supplier, two fictional product ids. Nothing leaves the
+   stubs; no real supplier, no real Airtable.                                  */
+{
+  const src = readFileSync(join(HERE, '..', 'src', 'introduction.js'), 'utf8')
+    .replace('export const INTRO_SUPPLIERS = Object.freeze({});',
+      "export const INTRO_SUPPLIERS = Object.freeze({ 'test-maker': { name: 'Test Maker Ltd', agreement: 'TEST', products: ['recTESTPRODUCT0001'.slice(0, 17), 'recTESTPRODUCT002'] } });");
+  const { mkdtempSync, writeFileSync, copyFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const t = mkdtempSync(join(tmpdir(), 'pn-intro-q-'));
+  writeFileSync(join(t, 'introduction.js'), src); copyFileSync(join(HERE, '..', 'src', 'index.js'), join(t, 'index.js'));
+  writeFileSync(join(t, 'package.json'), '{"type":"module"}');
+  const Q = await import(join(t, 'introduction.js')), W = (await import(join(t, 'index.js'))).default;
+  const P1 = Q.INTRO_SUPPLIERS['test-maker'].products[0], P2 = Q.INTRO_SUPPLIERS['test-maker'].products[1];
+  const qbody = (o = {}) => good({ supplier: 'test-maker', product: P1, consent_text: Q.supplierConsent('Test Maker Ltd'),
+    page: '/discovery-living-in-the-garden.html', ...o });
+  const qcall = async (body, e = {}, keep = false) => {
+    calls = []; Q.resetIntroRateLimit(); if (!keep) Q.resetIntroDuplicates();
+    const res = await W.fetch(req(body), env(e)); let j = null, tx = '';
+    try { tx = await res.text(); j = JSON.parse(tx); } catch { /* none */ }
+    return { s: res.status, j, t: tx };
+  };
+  dupRows = [];
+  let r = await qcall(qbody());
+  const f = at()[0] && at()[0].body.records[0].fields;
+  check('I58', 'a quote for a covered product is recorded with its product id, the supplier and a unique PNI referral ID returned to the page',
+    r.s === 200 && r.j.state === 'received' && /^PNI-\d{8}-[0-9A-F]{8}$/.test(r.j.reference) && f && f.request_id === r.j.reference &&
+    f.product_id === P1 && f.supplier_name === 'Test Maker Ltd' && f.kind === 'supplier' && f.page === '/discovery-living-in-the-garden.html', r.t);
+  const first = r.j && r.j.reference;
+  r = await qcall(qbody({ product: 'recNOTCOVERED0000' }));
+  check('I59', 'a product outside the supplier\'s agreement is refused and nothing is written', r.s === 400 && r.j.field === 'product' && at().length === 0, r.t);
+  r = await qcall(good({ product: P1 }));
+  check('I60', 'a product without a supplier (a general request) is refused', r.s === 400 && r.j.field === 'product' && at().length === 0, r.t);
+  r = await qcall(qbody({ product: 'not-an-id' }));
+  check('I61', 'a malformed product id is refused', r.s === 400 && r.j.field === 'product', r.t);
+  /* duplicates */
+  Q.resetIntroDuplicates();
+  const a1 = await qcall(qbody(), {}, true), w1 = at().length;
+  const a2 = await qcall(qbody({ email: EMAIL.toUpperCase() }), {}, true), w2 = at().length;
+  check('I62', 'the same request sent twice (a double tap) writes ONE row and both replies carry the same referral ID',
+    a1.s === 200 && a2.s === 200 && w1 === 1 && w2 === 0 && a2.j.reference === a1.j.reference && a2.j.duplicate === true, a2.t);
+  const a3 = await qcall(qbody({ product: P2 }), {}, true);
+  check('I63', 'a different product from the same homeowner is a new request with a new referral ID',
+    a3.s === 200 && at().length === 1 && a3.j.reference !== a1.j.reference && !a3.j.duplicate, a3.t);
+  dupRows = [{ id: 'recSTUBDUP0000001', fields: { request_id: 'PNI-20261222-ABCDEF12' } }];
+  r = await qcall(qbody());
+  const lk = look()[0], fm = lk ? new URL(lk.url).searchParams.get('filterByFormula') : '';
+  check('I64', 'a repeat reaching another instance is found in Airtable (same email, supplier and product within 15 minutes): its referral ID is returned and nothing is written',
+    r.s === 200 && r.j.reference === 'PNI-20261222-ABCDEF12' && r.j.duplicate === true && at().length === 0 &&
+    /\{product_id\}='/.test(fm) && /\{supplier_name\}='Test Maker Ltd'/.test(fm) && /IS_AFTER\(\{created_at\}/.test(fm) && !look()[0].body, fm);
+  dupRows = [];
+  atMode = 'lookup_error'; r = await qcall(qbody()); atMode = 'ok';
+  check('I65', 'if the duplicate check cannot be made, the request is still recorded (never lost)', r.s === 200 && at().length === 1, r.t);
+  atMode = 'error'; r = await qcall(qbody(), {}, false); atMode = 'ok';
+  const r2 = await qcall(qbody(), {}, true);
+  check('I66', 'a failed write is not remembered as sent: the retry writes the row', r.s === 503 && r2.s === 200 && at().length === 1 && !r2.j.duplicate, r2.t);
+  const fe = Q.duplicateFormula("o'brien@example.com", 'A', 'recX', '2026-01-01T00:00:00Z');
+  check('I67', 'the duplicate look-up escapes quotes in the email', fe.includes("'o\\'brien@example.com'"), fe);
+  const n = Q.founderNotice('PNI-20261222-ABCDEF12', 'supplier', 'Test Maker Ltd', 'Cork', 'Within 3 months', P1);
+  check('I68', 'the founder notice names the product and the referral ID to quote on the introduction, never contact details',
+    n.text.includes(P1) && n.text.includes('PNI-20261222-ABCDEF12') && /referral ID/.test(n.text) && !n.text.includes(EMAIL) && !n.text.includes(NAME));
+  rmSync(t, { recursive: true, force: true });
 }
 
 /* ================================================== airtable spec ====== */

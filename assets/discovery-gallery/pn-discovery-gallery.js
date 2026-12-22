@@ -17,6 +17,7 @@
      filters: [{ key, label, any, primary, options:[[value, text]] | (state) => html, match:(item, value, state) => bool }],
      sorts: [[key, text]],  sortValue: (item, state) => number (lower first); 'az' always means by name,
      photosFirst: true                           the untouched default view leads with ranges that have an image (optional),
+     order: (tileA, tileB) => number             the default view's own order, replacing photosFirst (optional),
      pick: (items, state) => item,               which matching item represents its group
      tile: (item, group, state) => ({ itemName, price:{fig, scope, muted}, note }),
      rangeFacts: (group, items, state) => html,  compact facts under the group title
@@ -136,7 +137,11 @@
       /* A sort the visitor chooses is always followed. Only the untouched default view may lead with ranges whose
          representative has a working image (C.photosFirst), and only while no filter is set; within each part, A-Z. */
       const byName = (a, b) => a.g.name.localeCompare(b.g.name);
-      if (s.sort === DEF.sort) {
+      if (s.sort === DEF.sort && C.order) {
+        /* C.order (optional, 22 Dec 2026): a page's own default order, (tile, tile) => number, where a tile is
+           { g, list, rep }. It must be deterministic (the same address always gives the same order). */
+        tiles.sort(byName); tiles.sort(C.order);
+      } else if (s.sort === DEF.sort) {
         tiles.sort(byName);
         if (C.photosFirst && !active(s)) tiles.sort((a, b) => (hasImg(b.rep) ? 1 : 0) - (hasImg(a.rep) ? 1 : 0) || byName(a, b));
       } else if (s.sort === 'az') tiles.sort(byName);
@@ -272,7 +277,9 @@
       const placed = ctl[k].render(false), inRange = /^#\/[a-z0-9-]+\/g\//.test(location.hash);
       if (go && !inRange) jump(X.top());                 /* a switch that takes the visitor to the gallery */
       else if (!ready && !placed && !inRange) jump(X.top());   /* arriving at a gallery address */
-      else if (switched && !placed && sw) jump(window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
+      else if (switched && !placed && sw && !inRange) jump(window.scrollY + sw.getBoundingClientRect().top - swTop);   /* keep the switch still */
+      /* (22 Dec 2026) a range or product of the other collection opens at the gallery's top, where the engine placed it,
+         not where the switch was: arriving from the guide, the switch's old place was far down the page. */
       ready = true; was = k; go = false; mark(k);
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

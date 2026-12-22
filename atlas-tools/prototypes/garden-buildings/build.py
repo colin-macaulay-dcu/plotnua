@@ -356,8 +356,94 @@ SHOWCASES = {'don-modular-homes': 'suppliers/don-modular-homes.html', 'elm-lands
 SHOWCASE_LINE = [('Don Modular Homes', 'suppliers/don-modular-homes.html'), ('Elm Landscaping', 'suppliers/elm-landscaping.html'),
                  ('Garden Room Ireland', 'suppliers/garden-room-ireland.html'), ('Gardenhouse24', 'suppliers/gardenhouse24.html'),
                  ('The Mobile Pods', 'suppliers/the-mobile-pods.html'), ('The Pod Factory', 'suppliers/the-pod-factory.html')]
-# A home whose full photograph set and plan are on this page (the BIOBUILDS Wanderlust feature).
-HOMES_FEATURE = {'recIBexeX8au55mVn': {'href': '#wanderlust-gallery', 'text': 'All BIOBUILDS Wanderlust photographs and the one-bedroom plan'}}
+# 22 Dec 2026 (founder instruction): the BIOBUILDS Wanderlust is a standard Garden Homes listing. Its cleared photographs
+# and plan (2 Dec 2026 supplied-media grant, scope "plotnua.ie publication") appear only inside its own product view.
+# They are written once into the page as an inert <template> (PN-LG-WANDERLUST region): nothing is shown or loaded
+# until that view copies them in, and the provenance guard still reads each file once, in a figure with its linked credit.
+HOMES_MEDIA = {'recIBexeX8au55mVn': 'lg-wl-media'}
+WL_BEGIN, WL_END = '<!-- PN-LG-WANDERLUST · BEGIN', '<!-- PN-LG-WANDERLUST · END -->'
+WL_DIR = '/assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-'
+WL_CREDIT = '<a href="https://www.biobuilds.com/ie">%s: BIOBUILDS</a>'
+# (file, width, height, alt, plan?) in the order the feature showed them: the winter exterior first.
+WANDERLUST_MEDIA = [
+    ('exterior-01.jpg', 1600, 2000, 'Wanderlust in winter, its windows lit and a timber deck set out in the snow', False),
+    ('interior-10.jpg', 2000, 1333, 'Wanderlust living area with a corner sofa and floor-length curtains', False),
+    ('interior-07.jpg', 1600, 2000, 'Wanderlust kitchen and dining area under a slatted timber ceiling, with full-height glazing', False),
+    ('interior-09.jpg', 1682, 2000, 'Wanderlust shower room, seen from the hallway', False),
+    ('interior-08.jpg', 1920, 1080, 'Wanderlust bedroom with a double bed, an armchair and a full-height window', False),
+    ('plan-1-bedroom.png', 1700, 1550, 'Wanderlust one-bedroom floor plan', True),
+    ('exterior-05.jpg', 2000, 1500, 'Wanderlust long elevation in dark vertical timber cladding, with a timber deck on gravel', False),
+    ('exterior-04.jpg', 2000, 1191, 'Wanderlust end and side elevations, the building raised above a gravel bed', False),
+    ('exterior-03.jpg', 1500, 2000, 'Wanderlust corner with a large picture window and timber steps in long grass', False),
+    ('exterior-02.jpg', 2000, 1200, 'Wanderlust behind a wide timber deck among trees', False),
+    ('exterior-06.jpg', 1280, 1588, 'A breakfast table and a hot tub in the snow beside the Wanderlust', False),
+]
+
+
+def wanderlust_region():
+    figs = []
+    for f, w, h, alt, plan in WANDERLUST_MEDIA:
+        src = WL_DIR + f
+        cap = ('One-bedroom layout \u00b7 ' + WL_CREDIT % 'Plan') if plan else WL_CREDIT % 'Photo'
+        figs.append('  <figure class="wanderlust-media-item%s"><img src="%s" width="%d" height="%d" alt="%s" data-kind="%s" loading="lazy" decoding="async">'
+                    '<figcaption>%s</figcaption>%s</figure>' % (' is-plan' if plan else '', src, w, h, html.escape(alt), 'Floor plan' if plan else 'Photograph', cap,
+                    '<a class="wl-plan-open" href="%s">Open the plan full size</a>' % src if plan else ''))
+    return (WL_BEGIN + ' · 22 Dec 2026 (founder instruction): the BIOBUILDS Wanderlust photographs and plan, for its own product view\n'
+            '     only. An inert template: not shown and not loaded until that view copies it in. Built by\n'
+            '     atlas-tools/prototypes/garden-buildings/build.py; do not hand-edit. -->\n'
+            '<template id="lg-wl-media">\n' + '\n'.join(figs) + '\n</template>\n' + WL_END)
+
+
+def active_partners(makers):
+    """Maker keys with an ACTIVE commercial arrangement: the Atlas Partners records mirrored, by opaque key, in
+    atlas-tools/commercial-arrangements-register.json (Partnership Status = Active). Image permission, Negotiating,
+    Contacted, Paused and 'Agreed, not live' never count. Used only for the default display order, never for which
+    products are listed, their facts or the price filters and sorts."""
+    import hashlib
+    reg = json.load(open(ROOT / 'atlas-tools' / 'commercial-arrangements-register.json', encoding='utf-8'))
+    keys = {a['key'] for a in reg.get('active', [])}
+    return sorted(m['key'] for m in makers if hashlib.sha256(m['name'].encode()).hexdigest()[:12] in keys)
+
+
+def live_offers(makers):
+    """"Get a PlotNua discount": a LIVE offer in commercial/referral-offers.json (founder-approved wording and disclosure) for
+    a maker on this page, with an actual homeowner saving and a working PlotNua purchase or redemption route. A referral
+    commission, a negotiation or a partnership alone never qualifies. Optional "products" narrows it to listed product ids."""
+    d = json.load(open(ROOT / 'commercial' / 'referral-offers.json', encoding='utf-8'))
+    names = {m['name']: m['key'] for m in makers}
+    out = {}
+    for o in d.get('offers', []):
+        k = names.get(o.get('maker'))
+        # A PlotNua route is required ("plotnuaRoute": a page on plotnua.ie where the saving is bought or redeemed). A
+        # supplier's own shop with a code is a referral offer, not a PlotNua purchase or redemption route.
+        route = o.get('plotnuaRoute') or ''
+        if k and o.get('state') == 'LIVE' and o.get('discountPercent') and o.get('how') and route.startswith('/') and not route.startswith('//'):
+            out[k] = {'pct': o['discountPercent'], 'href': route, 'how': o['how'], 'products': o.get('products') or None}
+    return out
+
+
+def quote_products(products):
+    """Products with "Get a quote through PlotNua": ONLY while Package N is public, for a supplier on its written-agreement
+    list (atlas-tools/release/plotnua-introductions.json "suppliers", mirrored by the Worker's INTRO_SUPPLIERS), and only
+    for the Atlas product ids that agreement covers ("products"). Otherwise none, and the page is unchanged."""
+    cfg = json.load(open(ROOT / 'atlas-tools' / 'release' / 'plotnua-introductions.json', encoding='utf-8'))
+    if cfg.get('public') is not True:
+        return None
+    ids = {p['id'] for p in products}
+    prods = {}
+    for slug, sup in (cfg.get('suppliers') or {}).items():
+        for pid in sup.get('products') or []:
+            if pid in ids:
+                prods[pid] = slug
+    if not prods:
+        return None
+    import sys
+    sys.path.insert(0, str(ROOT / 'atlas-tools'))
+    import plotnua_introductions as PI       # Package N's approved wording, counties and timeframes, reused as they are
+    return {'endpoint': cfg['endpoint'], 'privacy': '/' + cfg['privacy_anchor'], 'products': prods,
+            'suppliers': {slug: sup['name'] for slug, sup in cfg['suppliers'].items()},
+            'consent': {slug: PI.supplier_consent(sup['name']) for slug, sup in cfg['suppliers'].items()},
+            'disclosure': PI.DISCLOSURE, 'counties': PI.COUNTIES, 'timeframes': PI.TIMEFRAMES}
 
 
 def display_names():
@@ -387,7 +473,14 @@ def write_living(data):
             im['src'] = im['src'][len('https://plotnua.ie/'):]
     keys = {m['key'] for m in data['makers']} | {m['key'] for m in data['homes']['makers']}
     data['showcases'] = {k: v for k, v in SHOWCASES.items() if k in keys}
-    data['homesFeature'] = HOMES_FEATURE
+    data.pop('homesFeature', None)
+    data['homesMedia'] = HOMES_MEDIA
+    allm = data['makers'] + data['homes']['makers']
+    data['partners'] = active_partners(allm)
+    data['offers'] = live_offers(allm)
+    q = quote_products(data['products'] + data['homes']['products'])
+    if q: data['intro'] = q
+    else: data.pop('intro', None)
     src = LIVING.read_text(encoding='utf-8')
     sec = (pathlib.Path(__file__).parent / 'living-section.html').read_text(encoding='utf-8')
     R, Hm = data['makers'], data['homes']['makers']
@@ -411,6 +504,15 @@ def write_living(data):
     sec = sec.replace('%CHOICES%', choices)
     mob = (pathlib.Path(__file__).parent / 'living-choices-m.html').read_text(encoding='utf-8').replace('%CHOICES%', choices)
     mob = mob.replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R))).replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
+    # The arrangement sentence stays exactly as approved while it is true. A maker with an ACTIVE arrangement, or a live
+    # quote route, replaces it with the disclosure (check-commercial-disclosure.py refuses the old sentence then).
+    if data['partners'] or data.get('intro'):
+        arr = ('Makers are not ranked. Where PlotNua has an active commercial arrangement with a maker, PlotNua may receive a '
+               'referral fee; such makers are shown first in the default order and marked, and the arrangement never changes '
+               'what is listed or its facts.')
+    else:
+        arr = 'Makers are not ranked, and PlotNua has no commercial arrangement with any maker listed.'
+    sec = sec.replace('%ARRANGEMENT%', arr)
     sec = (sec.replace('%SHOWCASES%', show).replace('%ROOMS_N%', '%d garden rooms \u00b7 %d makers' % (nR, len(R)))
               .replace('%HOMES_N%', '%d garden homes \u00b7 %d makers' % (nH, len(Hm)))
               .replace('%AZ_SUMMARY%', 'All %d garden room makers and %d garden home makers, A to Z' % (len(R), len(Hm)))
@@ -430,12 +532,29 @@ def write_living(data):
         m = '<main id="pn-main">\n'
         assert src.count(m) == 1
         src = src.replace(m, m + sec, 1)
+    if WL_BEGIN in src:
+        a, z = src.index(WL_BEGIN), src.index(WL_END) + len(WL_END)
+        src = src[:a] + wanderlust_region() + src[z:]
+    else:
+        e = src.index(LG_END) + len(LG_END)
+        src = src[:e] + '\n' + wanderlust_region() + src[e:]
     LIVING.write_text(src, encoding='utf-8')
     print('wrote the Living in the Garden gallery: %d makers, %d buildings; homes %d makers, %d homes; %d bytes of data'
           % (len(R), nR, len(Hm), nH, len(json.dumps(data, ensure_ascii=False, separators=(',', ':')))))
 
 
+def from_page():
+    """--from-page: rewrite the gallery and the Wanderlust region from the data already on the page (no Atlas read), so a
+    presentation change cannot alter any listing, price or approved tile image (e.g. the Batch 1 and 2 illustrations)."""
+    src = LIVING.read_text(encoding='utf-8')
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
+    return write_living(json.loads(m.group(1).replace('<\\/', '</')))
+
+
 def main():
+    import sys as _s
+    if '--from-page' in _s.argv[1:]:
+        return from_page()
     ap = argparse.ArgumentParser()
     ap.add_argument('--cards', required=True)
     ap.add_argument('--snapshot', required=True)

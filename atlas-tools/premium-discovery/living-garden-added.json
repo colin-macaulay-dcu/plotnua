@@ -667,6 +667,15 @@
  ],
  "removedSections": [
   {
+   "section": "the BIOBUILDS Wanderlust feature (#wanderlust-gallery) below the maker tiles",
+   "why": "22 Dec 2026, founder instruction: remove the shared, oversized BIOBUILDS Wanderlust feature from below the overview grids and from unrelated maker and product views; keep BIOBUILDS as a standard Garden Homes maker card and show its cleared photographs and plan inside the Wanderlust product view only. The same eleven files, alt text and linked credits remain on the page, once each, in the inert template #lg-wl-media that the product view copies in (rule W). The feature's own heading, labels and control text are removed.",
+   "blocks": ["BIOBUILDS Wanderlust", "One-bedroom floor plan", "Outside", "Inside", "Swipe sideways to see the whole plan.", "Open the plan full size",
+              "See inside and the floor plan 4 interior photographs, 5 more exterior views and the one-bedroom plan"],
+   "links": [],
+   "imgs": [],
+   "ids": ["wanderlust-gallery", "wanderlust-gallery-title"]
+  },
+  {
    "section": "garden-rooms-at-a-glance (\"Garden rooms in Ireland, compared.\")",
    "why": "21 Dec 2026, founder instruction (overhaul, draft): the browse sections are consolidated into the on-page gallery (PN-LG-GALLERY region, directly after <main>), which carries Garden Rooms and Garden Homes, every maker and every building. This six-maker table repeated a subset of the gallery; its guide links remain elsewhere on the page (garden-room-prices-ireland.html and garden-offices-ireland.html in chapter 04, #planning-conditions in chapter 06) and its anchor is kept in the gallery.",
    "blocks": [

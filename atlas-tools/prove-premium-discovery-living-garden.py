@@ -51,11 +51,13 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=2">',
                 # 21 Dec 2026 (draft follow-up): three cards, the Wanderlust feature and the "Before you build" guide
-                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">']
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">',
+                # 22 Dec 2026 (founder instruction): focused maker and product views, the Wanderlust media in its product view
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=4">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
-GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=2"></script>',
-                   '<script src="assets/discovery-gallery/lg-gallery.js?v=3"></script>']
+GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=3"></script>',
+                   '<script src="assets/discovery-gallery/lg-gallery.js?v=4"></script>']
 GALLERY_CSS = [os.path.join(ROOT, "assets", "identity", "pn-lg-editorial.css"), os.path.join(ROOT, "assets", "discovery-gallery", "pn-discovery-gallery.css")]
 ROUTES = ["your-plot.html?discovery=garden-room", "your-plot.html?discovery=residential"]
 INBOUND = ["explore-makers", "maker-index", "planning-conditions", "discover-your-property", "suppliers", "sg-track",
@@ -102,7 +104,7 @@ CORR = []
 ADDED = []          # new text blocks (chapter labels, approved new copy); populated below from ADDED_FILE
 ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "living-garden-added.json")
 ADDED_LINKS = ["#explore-makers", "#discover-your-property", "#planning-conditions", "#maker-guides"]
-ADDED_IDS = ["lg-ch01", "lg-ch02", "lg-ch03", "lg-ch04", "lg-ch05", "lg-ch06", "lg-plan-t", "lg-plan-d"]
+ADDED_IDS = ["lg-wl-media", "lg-ch01", "lg-ch02", "lg-ch03", "lg-ch04", "lg-ch05", "lg-ch06", "lg-plan-t", "lg-plan-d"]
 ADDED_IMGS = []     # only already-approved assets may be added; declared in ADDED_FILE
 PLACEHOLDER = re.compile(r"\bto research\b|\bTBC\b|\bTBD\b|lorem|placeholder|coming soon", re.I)
 PROMISE = re.compile(r"\bmatch(?:es|ed|ing)?\b|\bbudget\b|\bcommission|\breferr|\bintroduc|\bpartner|\bguarantee|\bbest\b", re.I)
@@ -225,10 +227,11 @@ def check_gallery(full):
     g = full[a:z]
     main = full.index(MAIN) + len(MAIN)
     if full[main:a].strip(): bad.append("G the gallery must open <main>, before the homeowner answer")
-    # 21 Dec 2026 (founder instruction, draft follow-up): the gallery, then the Wanderlust feature, then the guide ("Before
-    # you build"), which opens with the homeowner answer.
-    wl, byb, ans = full.find('id="wanderlust-gallery"'), full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
-    if not (z < wl < byb < ans): bad.append("G the gallery must be followed by the Wanderlust feature, then the guide and its homeowner answer")
+    # 22 Dec 2026 (founder instruction): the gallery, then the guide ("Before you build"), which opens with the homeowner
+    # answer. No shared feature sits between them (the Wanderlust media moved into its own product view: rule W).
+    byb, ans = full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
+    if not (z < byb < ans): bad.append("G the gallery must be followed by the guide and its homeowner answer")
+    if 'id="wanderlust-gallery"' in full: bad.append("G the shared Wanderlust feature must not return below the maker tiles")
     for an in GALLERY_ANCHORS:
         if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
     sw = re.search(r'<nav class="lg-gx-switch lg-gx-switch--d"[^>]*>(.*?)</nav>', g, re.S)
@@ -317,26 +320,35 @@ def check_gallery(full):
 
 
 def check_wanderlust(full):
-    """Rule W: the Wanderlust feature directly after the gallery. The winter exterior leads, with its linked credit; every
-    other photograph and the plan sit in one native, collapsed control, each with its credit; the guide follows."""
+    """Rule W (22 Dec 2026, founder instruction): the BIOBUILDS Wanderlust photographs and plan belong to its own product view
+    only. On the page they are one inert <template id="lg-wl-media"> directly after the gallery (nothing shown or loaded
+    until that view copies it in): the same eleven files, the winter exterior first, each in its own figure with its linked
+    credit, and nothing else in it. The gallery script names it for the Wanderlust product alone."""
     bad = []
     a, z = full.find("<!-- PN-LG-WANDERLUST · BEGIN"), full.find("<!-- PN-LG-WANDERLUST · END -->")
     g = gallery_region(full)
-    if a < 0 or z < a: return ["W the Wanderlust feature is missing"]
-    if not g or full[g[1]:a].strip(): bad.append("W the Wanderlust feature must come directly after the maker tiles")
+    if a < 0 or z < a: return ["W the Wanderlust media template is missing"]
+    if not g or full[g[1]:a].strip(): bad.append("W the Wanderlust media template must come directly after the maker tiles")
     w = full[a:z]
-    imgs = re.findall(r'<img src="([^"]+)"', w)
-    if not imgs or imgs[0] != WL_LEAD: bad.append("W the winter exterior must lead the feature")
-    lead = re.search(r'<figure class="wanderlust-media-item wl-01 wl-lead">(.*?)</figure>', w, re.S)
-    if not lead or '<figcaption><a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a></figcaption>' not in lead.group(1):
-        bad.append("W the lead photograph must carry its linked credit")
-    d = re.search(r'<details class="wl-more">(.*?)</details>', w, re.S)
-    if not d: bad.append("W the other photographs and the plan must sit behind one control")
-    else:
-        if sorted(re.findall(r'<img src="([^"]+)"', d.group(1))) != sorted(WL_MORE): bad.append("W the control must hold the other nine photographs and the plan")
-        if w.count('<a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a>') != 10 or '<a href="https://www.biobuilds.com/ie">Plan: BIOBUILDS</a>' not in d.group(1):
-            bad.append("W every Wanderlust photograph and the plan must keep its credit")
-    if sorted(imgs) != sorted([WL_LEAD] + WL_MORE): bad.append("W the feature's images changed")
+    t = re.search(r'<template id="lg-wl-media">(.*?)</template>', w, re.S)
+    if not t: return bad + ["W the Wanderlust media must be an inert template (#lg-wl-media)"]
+    if re.sub(r'<template id="lg-wl-media">.*?</template>', '', re.sub(r'<!--.*?-->', '', w, flags=re.S), flags=re.S).strip():
+        bad.append("W nothing but the template may sit in the Wanderlust region")
+    figs = re.findall(r'<figure class="wanderlust-media-item[^"]*">(.*?)</figure>', t.group(1), re.S)
+    imgs = [re.search(r'<img src="([^"]+)"', f).group(1) for f in figs if re.search(r'<img src="([^"]+)"', f)]
+    if not imgs or imgs[0] != WL_LEAD: bad.append("W the winter exterior must lead the product view's photographs")
+    if sorted(imgs) != sorted([WL_LEAD] + WL_MORE) or len(figs) != 11: bad.append("W the template must hold the eleven Wanderlust files, one figure each")
+    for f in figs:
+        src = re.search(r'<img src="([^"]+)"', f)
+        plan = bool(src) and src.group(1).endswith("plan-1-bedroom.png")
+        if ('<a href="https://www.biobuilds.com/ie">%s: BIOBUILDS</a>' % ("Plan" if plan else "Photo")) not in f:
+            bad.append("W every Wanderlust photograph and the plan must keep its linked credit")
+            break
+    js = open(os.path.join(ROOT, "assets", "discovery-gallery", "lg-gallery.js"), encoding="utf-8").read()
+    data = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', full, re.S)
+    hm = json.loads(data.group(1).replace("<\\/", "</")).get("homesMedia", {}) if data else {}
+    if hm != {"recIBexeX8au55mVn": "lg-wl-media"} or "MEDIA[p.id]" not in js or "homesFeature" in js:
+        bad.append("W the media must be named for the Wanderlust product view alone (homesMedia), with no on-page feature link")
     return bad
 
 
@@ -547,9 +559,11 @@ FAULTS = [
     ("the guide's heading renamed", lambda s: s.replace('id="before-you-build">Before you build</h2>', 'id="guide">Before you build</h2>', 1), "G"),
     ("the phone cards moved below the title's subtitle", lambda s: s.replace('<h1>Garden Rooms in Ireland</h1>', '<h1>Garden Rooms in Ireland</h1>\n    <p class="subtitle">x</p>', 1), "G"),
     ("Wanderlust moved below the guide", lambda s: _move_wl(s), "W"),
-    ("the Wanderlust lead credit removed", lambda s: s.replace('<figcaption><a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a></figcaption></figure>\n  <details class="wl-more">', '</figure>\n  <details class="wl-more">', 1), "W"),
+    # 22 Dec 2026 (founder instruction): the Wanderlust media in its own product view only
+    ("the Wanderlust lead credit removed", lambda s: s.replace('data-kind="Photograph" loading="lazy" decoding="async"><figcaption><a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a></figcaption></figure>', 'data-kind="Photograph" loading="lazy" decoding="async"></figure>', 1), "W"),
     ("a Wanderlust photograph made the lead", lambda s: s.replace('BIOBUILDS-Wanderlust-48-exterior-01.jpg', 'BIOBUILDS-Wanderlust-48-exterior-0X.jpg', 1).replace('BIOBUILDS-Wanderlust-48-exterior-04.jpg" width', 'BIOBUILDS-Wanderlust-48-exterior-01.jpg" width', 1).replace('exterior-0X.jpg', 'exterior-04.jpg', 1), "W"),
-    ("the Wanderlust photographs taken out of their control", lambda s: s.replace('<details class="wl-more">', '<div class="wl-more">', 1).replace('</details>\n</section>\n<!-- PN-LG-WANDERLUST · END -->', '</div>\n</section>\n<!-- PN-LG-WANDERLUST · END -->', 1), "W"),
+    ("the Wanderlust media shown as a page feature again", lambda s: s.replace('<template id="lg-wl-media">', '<div id="lg-wl-media">', 1).replace('</template>\n<!-- PN-LG-WANDERLUST · END -->', '</div>\n<!-- PN-LG-WANDERLUST · END -->', 1), "W"),
+    ("the shared Wanderlust feature restored below the tiles", lambda s: s.replace('<!-- PN-LG-WANDERLUST · END -->', '<!-- PN-LG-WANDERLUST · END -->\n<section id="wanderlust-gallery" class="wl-feature"><h2>BIOBUILDS Wanderlust</h2></section>', 1), "G"),
     ("a form in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<form><input name="eircode"></form><div class="pn-dg lg-dg"', 1), "G"),
 ]
 
@@ -604,7 +618,7 @@ def main():
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
     print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery first (two equal collections and the guide "
-          "card, its anchors, no carousel or inner scroll), the Wanderlust feature after it, every other text block, link, "
+          "card, its anchors, no carousel or inner scroll), the Wanderlust media only in its own product view, every other text block, link, "
           "image and id, the guide in order with its answers and next steps, one decision with Route A and no Eircode entry "
           "point, no placeholders, illustrative plan, balanced markup")
     return 0

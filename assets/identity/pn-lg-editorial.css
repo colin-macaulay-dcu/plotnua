@@ -598,3 +598,45 @@ body.pn-id.pn-pd .lg-byb .lg-more-a .lg-notices{ padding:0; border:0; }
   body.pn-id.pn-pd .lg-byb .lg-cmp2-k{ letter-spacing:.1em; font-size:11px; }
   body.pn-id.pn-pd .lg-byb #homeowner-answer h2{ font-size:24px; }
 }
+
+/* ---- 22 Dec 2026 (founder instruction): a maker or product in view --------------------------------------------------
+   While a range or a product is open (html[data-lg-view], set by lg-gallery.js from the address), the guide, the
+   showcase line and the A-Z index step aside; the guide card still opens "Before you build" (the view returns to the
+   page). The BIOBUILDS Wanderlust photographs and plan sit in its own product view (.lg-wl). */
+html[data-lg-view="range"] body.pn-id.pn-pd .lg-byb, html[data-lg-view="detail"] body.pn-id.pn-pd .lg-byb,
+html[data-lg-view="range"] body.pn-id.pn-pd #explore-makers .lg-gx-show, html[data-lg-view="detail"] body.pn-id.pn-pd #explore-makers .lg-gx-show,
+html[data-lg-view="range"] body.pn-id.pn-pd #maker-index, html[data-lg-view="detail"] body.pn-id.pn-pd #maker-index{ display:none; }
+body.pn-id.pn-pd .lg-wl{ margin:clamp(32px,4vw,56px) 0 0; padding-top:clamp(24px,3vw,36px); border-top:1px solid var(--p4-line2,#4A4B4F); }
+body.pn-id.pn-pd .lg-wl-h{ margin:0 0 16px; font:700 12.5px/1.2 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--lg-sage-2,#A9C4A4); }
+body.pn-id.pn-pd .lg-wl-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:clamp(10px,1.1vw,16px); }
+body.pn-id.pn-pd .lg-wl-grid figure{ margin:0; min-width:0; }
+body.pn-id.pn-pd .lg-wl-grid img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius:0; background:var(--p4-well,#2D2E31); }
+body.pn-id.pn-pd .lg-wl-grid .is-plan{ grid-column:1 / -1; }
+body.pn-id.pn-pd .lg-wl-grid .is-plan img{ aspect-ratio:auto; object-fit:contain; background:#fff; padding:clamp(12px,3vw,40px); box-sizing:border-box; max-height:80vh; }
+body.pn-id.pn-pd .lg-wl-grid figcaption{ margin:8px 0 0; font:500 12.5px/1.4 var(--p4-sans); color:var(--p4-stone,#C2BDB5); }
+body.pn-id.pn-pd .lg-wl-grid figcaption a{ color:var(--p4-stone,#C2BDB5); text-decoration:underline; text-underline-offset:3px; }
+body.pn-id.pn-pd .lg-wl-grid .wl-plan-open{ display:inline-block; margin:6px 0 0; font:500 14px/1.4 var(--p4-sans); color:var(--p4-terra-text,#CF8566); text-underline-offset:3px; }
+body.pn-id.pn-pd .lg-wl a:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
+/* the quote request (present only while a supplier's product introductions are switched on) */
+body.pn-id.pn-pd .pn-dg button.dg-btn{ font:inherit; font-size:14px; cursor:pointer; min-height:44px; }
+body.pn-id.pn-pd .pn-dg .dg-acts .dg-btn{ min-height:44px; box-sizing:border-box; display:inline-flex; align-items:center; }
+body.pn-id.pn-pd .lg-q{ margin-top:18px; }
+body.pn-id.pn-pd .lg-q-f{ display:grid; gap:14px; padding:20px; border:1px solid var(--p4-line2,#4A4B4F); border-radius:14px; background:#222326; }
+body.pn-id.pn-pd .lg-q-f[hidden], body.pn-id.pn-pd .lg-q-ok[hidden], body.pn-id.pn-pd .lg-q[hidden], body.pn-id.pn-pd .lg-q-go[hidden]{ display:none; }
+body.pn-id.pn-pd .lg-q-who{ margin:0; font-size:15px; line-height:1.55; }
+body.pn-id.pn-pd .lg-q-row{ display:grid; gap:14px; grid-template-columns:1fr 1fr; }
+@media (max-width:640px){ body.pn-id.pn-pd .lg-q-row{ grid-template-columns:1fr; } body.pn-id.pn-pd .lg-q-f{ padding:16px; } }
+body.pn-id.pn-pd .lg-q-f label{ display:grid; gap:6px; font-size:14px; font-weight:600; }
+body.pn-id.pn-pd .lg-q-opt{ font-weight:400; opacity:.75; }
+body.pn-id.pn-pd .lg-q-f input[type=text], body.pn-id.pn-pd .lg-q-f input[type=email], body.pn-id.pn-pd .lg-q-f select, body.pn-id.pn-pd .lg-q-f textarea{
+  width:100%; box-sizing:border-box; min-height:46px; padding:10px 12px; border-radius:8px; border:1px solid var(--p4-line2,#4A4B4F); background:transparent; color:inherit; font:16px/1.4 var(--p4-sans); }
+body.pn-id.pn-pd .lg-q-f select option{ color:#16171a; }
+body.pn-id.pn-pd .lg-q-f textarea{ min-height:96px; resize:vertical; }
+body.pn-id.pn-pd .lg-q-f .lg-q-c{ grid-template-columns:22px 1fr; gap:12px; align-items:start; font-weight:400; font-size:15px; line-height:1.5; }
+body.pn-id.pn-pd .lg-q-c input{ width:20px; height:20px; margin:2px 0 0; }
+body.pn-id.pn-pd .lg-q-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+body.pn-id.pn-pd .lg-q-fine{ margin:0; font-size:13.5px; line-height:1.55; opacity:.85; }
+body.pn-id.pn-pd .lg-q-msg{ margin:0; font-size:15px; min-height:1.2em; }
+body.pn-id.pn-pd .lg-q-ok{ padding:18px 20px; border:1px solid var(--p4-terra,#AE6245); border-radius:14px; }
+body.pn-id.pn-pd .lg-q-ok p{ margin:0 0 6px; }
+body.pn-id.pn-pd .lg-q-f :focus-visible, body.pn-id.pn-pd .lg-q-ok:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
