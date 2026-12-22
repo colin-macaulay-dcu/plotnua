@@ -55201,6 +55201,222 @@
         "date": "2026-12-22",
         "attests": "Reviewed B8-sweden-c-v3.jpg side by side with the official supplier visuals and as shown on its Garden Homes overview card in the revised Batch 2b preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2C)."
       }
+    },
+    {
+      "asset": "assets/img/bb2d62b423256a85.webp",
+      "sha256": "bb2d62b423256a85f4b82c913a427fb387929c7f2da3006bb7ed7d0cccedbd6d",
+      "bytes": 214160,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 3 overview tile illustration (C1), Garden Rooms: Garden Room Antwerp",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+      "atlas_product_id": "rec4Ze6W85ZIfsAMp",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Create a photorealistic architectural illustration for a PlotNua overview card. Landscape 4:3, show the entire building comfortably inside frame with clear space on all sides, in a simple Irish garden, soft overcast light, no people, logos, text or watermarks. Show only the named building: no house, pool, other buildings, furniture outside, decking, steps, canopies, lighting or planters unless the brief lists them. Match this exterior specification closely.\n\nC1 · Lugarde Garden Room Antwerp (P43)\nCompact square timber garden room, 3.0 × 3.0 m, wall height 2.31 m, ridge 3.16 m. Natural untreated horizontal tongue-and-groove timber cladding. Four-sided pyramid (hipped) roof rising to a single central point with a small round finial, dark grey shingles, modest overhang on all four sides with a plain fascia. FRONT, centred: one pair of glazed timber double doors filling about the middle half of the wall, full-height clear glass panes, natural timber frames; solid timber either side. Front-left three-quarter view; the LEFT side wall is plain timber with no openings. The building's single window is on a wall out of view. Set on a low pale paving strip.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-3-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-ce8abe48-bb99-4d7e-910d-b79e5b144146.png",
+        "sha256": "ea0425f9b0e8ae92fb22397040b1d10cdb2cdb6c3e1915122baf3375ddee3920",
+        "bytes": 2804065,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ce8abe48-bb99-4d7e-910d-b79e5b144146.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C1-antwerp-v1.jpg (Living-in-the-Garden-Batch-3)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T21:29:17.850055+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from C1-antwerp-v1.jpg (1448 x 1086 JPEG export of the original, SHA-256 9fb4d588793e15491bb8f994687adf027af311c55b7da6fc8e74c3043adf9c45) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "bb2d62b423256a85f4b82c913a427fb387929c7f2da3006bb7ed7d0cccedbd6d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record rec4Ze6W85ZIfsAMp on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed C1-antwerp-v1.jpg side by side with the official supplier visuals and as shown on its Garden Rooms overview card in the Batch 3 preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3)."
+      }
+    },
+    {
+      "asset": "assets/img/929b0daa410782c0.webp",
+      "sha256": "929b0daa410782c0254778d64c9441e7a1c287ba489a8bc251137a5a1272af82",
+      "bytes": 218950,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 3 overview tile illustration (C4), Garden Rooms: X-Gen X-Cosmo",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+      "atlas_product_id": "recNxBcnoVpaO4u4o",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Create a photorealistic architectural illustration for a PlotNua overview card. Landscape 4:3, show the entire building comfortably inside frame with clear space on all sides, in a simple Irish garden, soft overcast light, no people, logos, text or watermarks. Show only the named building: no house, pool, other buildings, furniture outside, decking, steps, canopies, lighting or planters unless the brief lists them. Match this exterior specification closely.\n\nC4 · X-Gen X-Cosmo\nLong, low single-storey garden room with a flat roof. Dark charcoal vertical cladding on the ends and rear. Deep flat roof overhang along the long front with a warm natural timber soffit and a thin dark fascia. LONG FRONT: almost entirely full-height frameless-looking glazed sliding doors in slim dark frames, from one end to the other, opening onto a pale stone terrace in front. Short end walls solid dark cladding. Three-quarter view of the long glazed front and one solid end. No pool, no house, no people.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-3-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-b434607e-d916-4006-8857-6c4159e6c973.png",
+        "sha256": "8f1483b0550a9f5e722ad9b32f6a1b09aaf437bff50340f8faf6a6d11385e17a",
+        "bytes": 2793469,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-b434607e-d916-4006-8857-6c4159e6c973.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C4-x-cosmo-v1.jpg (Living-in-the-Garden-Batch-3)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T21:30:41.666196+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from C4-x-cosmo-v1.jpg (1448 x 1086 JPEG export of the original, SHA-256 459f93f37eea850c9a4131210d66561a7a3bc908c1358a5ed0a7195123963327) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "929b0daa410782c0254778d64c9441e7a1c287ba489a8bc251137a5a1272af82"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recNxBcnoVpaO4u4o on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed C4-x-cosmo-v1.jpg side by side with the official supplier visuals and as shown on its Garden Rooms overview card in the Batch 3 preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3)."
+      }
+    },
+    {
+      "asset": "assets/img/f726e617622187b4.webp",
+      "sha256": "f726e617622187b49822828a0df52abca3ad53112eafc073d80ccbf6883b8a24",
+      "bytes": 246594,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 3 overview tile illustration (C3), Garden Rooms: Koto Niwa Cabin",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+      "atlas_product_id": "rec63ZXToYnHjdZTk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Create one photorealistic architectural AI illustration for a PlotNua overview card, 4:3 landscape, show whole building with clear margins on all sides in a simple Irish garden, diffused daylight. No text, logo, people or furniture. Follow the described geometry closely. Koto Niwa Cabin. Compact cabin clad entirely in black vertical timber boards, roof included. Asymmetric gable roof: the ridge runs along the length but sits off-centre, so each end wall is a skewed pentagon with one short steep slope and one long shallow slope. ONE LONG SIDE faces the camera and is glazed almost full height and full length with three tall panes in slim black frames, under a straight, near-level eave edge; the roof rises away behind that eave toward the off-centre ridge. The near end wall is solid black timber with the skewed gable peak. The whole cabin is raised about 40 cm above the ground on a few slim dark steel posts, with the floor slightly cantilevered. Three-quarter view of the glazed long side and the solid gable end. No deck in front, no other openings.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-3-Follow-Up-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-68618e84-7003-4440-a3ac-22ef58e02fe8.png",
+        "sha256": "347ba40f5a4cb4b47c25db46a979039e725950fd10baedada1bdd8f331e348a7",
+        "bytes": 3066778,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-68618e84-7003-4440-a3ac-22ef58e02fe8.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C3-niwa-v3.jpg (Living-in-the-Garden-Batch-3)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T21:55:04.601208+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from C3-niwa-v3.jpg (1448 x 1086 JPEG export of the original, SHA-256 fa8372bc5b0be7dd2410c8854c30acac2cf4f31db3560b502ae1a9e1b3252622) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "f726e617622187b49822828a0df52abca3ad53112eafc073d80ccbf6883b8a24"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record rec63ZXToYnHjdZTk on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed C3-niwa-v3.jpg side by side with the official supplier visuals and as shown on its Garden Rooms overview card in the Batch 3 preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3)."
+      }
+    },
+    {
+      "asset": "assets/img/61b209e0c15e3d35.webp",
+      "sha256": "61b209e0c15e3d35249685c8859f5bb79bdef1ab1b3edd1ba68c2d27d2927d89",
+      "bytes": 211596,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 3 overview tile illustration (C5), Garden Rooms: Garden Office – Model XII",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+      "atlas_product_id": "recFsExBA8KV2lgXo",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "Create one photorealistic architectural AI illustration for a PlotNua overview card, 4:3 landscape, show whole building with clear margins on all sides in a simple Irish garden, diffused daylight. No text, logo, people or furniture. Follow the described geometry closely. Osses Group Garden Office Model XII. Nearly straight-on view of the front, very little side. Low rectangular modular office, flat roof behind a deep parapet of dark blue-grey horizontally ribbed panels that takes up about a quarter of the building's height. Directly below the parapet, a continuous horizontal band of warm natural timber (honey-amber wood grain, not bright orange), about a quarter as deep as the parapet (roughly 6% of the building's height), running the full width. Left front corner clad in wide vertical warm natural timber panels matching the band; right end dark blue-grey ribbed panels. Four front bays left to right: narrow full-height side-hinged glass casement OPEN inward, wide fixed full-height pane, single fully glazed grey door, broad full-height side-hinged casement OPEN inward. Dark grey frames. Concrete blocks underneath on gravel.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-3-Follow-Up-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-6d4a4637-7473-4d64-8477-43fb025565f0.png",
+        "sha256": "b497adc095a1957d1f7e3fd1cf9b70eab0b6d312458ef1ac7e4e489d75de6741",
+        "bytes": 2766061,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-6d4a4637-7473-4d64-8477-43fb025565f0.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C5-osses-model-xii-v3.jpg (Living-in-the-Garden-Batch-3)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T21:54:45.593002+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from C5-osses-model-xii-v3.jpg (1448 x 1086 JPEG export of the original, SHA-256 f5727aa91f35db8bacf64dfb46edfe6db21a7cccb3f0452faf5a02e2983e5be7) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "61b209e0c15e3d35249685c8859f5bb79bdef1ab1b3edd1ba68c2d27d2927d89"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recFsExBA8KV2lgXo on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed C5-osses-model-xii-v3.jpg side by side with the official supplier visuals and as shown on its Garden Rooms overview card in the Batch 3 preview (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3)."
+      }
     }
   ],
   "legacy_undeclared": [

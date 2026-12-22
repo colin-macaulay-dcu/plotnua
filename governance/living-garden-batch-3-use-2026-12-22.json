@@ -1,0 +1,91 @@
+{
+  "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-22",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Preview branch preview/living-garden-batch-3-ai-tiles at 4ece87ac; Batch 3 updated approval list and side-by-side comparison sheets of 22 Dec 2026.",
+  "statement": "Colin approves these four previewed AI illustrations for temporary use on the main Living in the Garden overview grid: C1 Lugarde Antwerp — bb2d62b423256a85.webp; C4 X-Gen X-Cosmo — 929b0daa410782c0.webp; C3 Koto Niwa — f726e617622187b4.webp; C5 Osses Model XII — 61b209e0c15e3d35.webp.",
+  "held": "C6 Outdoor Living Nova, C7 Zomes ZomeOffice and C2 Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "C1",
+      "asset": "assets/img/bb2d62b423256a85.webp",
+      "sha256": "bb2d62b423256a85f4b82c913a427fb387929c7f2da3006bb7ed7d0cccedbd6d",
+      "atlas_product_id": "rec4Ze6W85ZIfsAMp",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Antwerp",
+      "source_file": "C1-antwerp-v1.jpg",
+      "original_file": "exec-ce8abe48-bb99-4d7e-910d-b79e5b144146.png",
+      "original_sha256": "ea0425f9b0e8ae92fb22397040b1d10cdb2cdb6c3e1915122baf3375ddee3920",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "Lugarde P43 render and photo; https://lugarde.com/en/product-range/garden-rooms/garden-room-antwerp",
+      "visible_differences_recorded": [
+        "Finial noticeably larger than the photo's small round finial (the render shows none).",
+        "The single PX37 window is kept out of view: no official view shows which wall it is on."
+      ]
+    },
+    {
+      "id": "C4",
+      "asset": "assets/img/929b0daa410782c0.webp",
+      "sha256": "929b0daa410782c0254778d64c9441e7a1c287ba489a8bc251137a5a1272af82",
+      "atlas_product_id": "recNxBcnoVpaO4u4o",
+      "collection": "rooms",
+      "organisation": "X-Gen Homes",
+      "product": "X-Gen X-Cosmo",
+      "source_file": "C4-x-cosmo-v1.jpg",
+      "original_file": "exec-b434607e-d916-4006-8857-6c4159e6c973.png",
+      "original_sha256": "8f1483b0550a9f5e722ad9b32f6a1b09aaf437bff50340f8faf6a6d11385e17a",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "X-Cosmo renders (alt 'X- Cosmo'); https://www.x-genhomes.com/product-page/x-cosmo",
+      "visible_differences_recorded": [
+        "Fascia thinner than the renders' deep dark fascia; the renders' LED line left out as briefed.",
+        "One render shows a dark column between two runs of glazing; the illustration has one continuous run.",
+        "End walls barely shown in the renders; the tile names no size (15-30 m2 on the page)."
+      ]
+    },
+    {
+      "id": "C3",
+      "asset": "assets/img/f726e617622187b4.webp",
+      "sha256": "f726e617622187b49822828a0df52abca3ad53112eafc073d80ccbf6883b8a24",
+      "atlas_product_id": "rec63ZXToYnHjdZTk",
+      "collection": "rooms",
+      "organisation": "Koto",
+      "product": "Koto Niwa Cabin",
+      "source_file": "C3-niwa-v3.jpg",
+      "original_file": "exec-68618e84-7003-4440-a3ac-22ef58e02fe8.png",
+      "original_sha256": "347ba40f5a4cb4b47c25db46a979039e725950fd10baedada1bdd8f331e348a7",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "Credited Koto photograph Koto-Niwa-7.jpg (hero); https://koto.co.uk/koto-niwa-cabin",
+      "visible_differences_recorded": [
+        "Gable only mildly asymmetric (eaves at different heights); asymmetry not measurable in the credited photo.",
+        "The tile names no size (four sizes on the page)."
+      ]
+    },
+    {
+      "id": "C5",
+      "asset": "assets/img/61b209e0c15e3d35.webp",
+      "sha256": "61b209e0c15e3d35249685c8859f5bb79bdef1ab1b3edd1ba68c2d27d2927d89",
+      "atlas_product_id": "recFsExBA8KV2lgXo",
+      "collection": "rooms",
+      "organisation": "Osses Group",
+      "product": "Garden Office – Model XII",
+      "source_file": "C5-osses-model-xii-v3.jpg",
+      "original_file": "exec-6d4a4637-7473-4d64-8477-43fb025565f0.png",
+      "original_sha256": "b497adc095a1957d1f7e3fd1cf9b70eab0b6d312458ef1ac7e4e489d75de6741",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": "Model XII photos garden-office-1/3 under the 'Garden Office – Model XII' heading; https://ossesgroup.eu/available-immediately",
+      "visible_differences_recorded": [
+        "Accent band slightly shallower: about 4.6% of the building height against about 6% in the photos (warm amber timber, matching colour).",
+        "Panels darker blue-grey with fine continuous ribs, rather than mid slate-grey panels in a visible grid."
+      ]
+    }
+  ]
+}

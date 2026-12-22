@@ -213,6 +213,64 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-3",
+      "record": "governance/living-garden-batch-3-use-2026-12-22.json",
+      "items": [
+        {
+          "id": "C1",
+          "atlas_product_id": "rec4Ze6W85ZIfsAMp",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bb2d62b423256a85.webp",
+            "alt": "AI concept illustration of a small square natural timber garden room with a dark grey pyramid roof and a pair of glazed double doors centred on the front",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "C4",
+          "atlas_product_id": "recNxBcnoVpaO4u4o",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/929b0daa410782c0.webp",
+            "alt": "AI concept illustration of a long low flat-roofed garden room with dark cladding, a timber soffit and full-height glazed sliding doors along the front",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "C3",
+          "atlas_product_id": "rec63ZXToYnHjdZTk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f726e617622187b4.webp",
+            "alt": "AI concept illustration of a black timber cabin raised on slim posts, with a gabled roof and a long side glazed almost full length",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "C5",
+          "atlas_product_id": "recFsExBA8KV2lgXo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/61b209e0c15e3d35.webp",
+            "alt": "AI concept illustration of a low flat-roofed modular garden office with dark grey ribbed panels, a warm timber band and timber corner, and four full-height glazed bays",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
