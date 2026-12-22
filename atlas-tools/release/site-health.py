@@ -13,10 +13,10 @@ Checks:
   H5  with --expect-commit: the live site serves the files of that commit (byte comparison of the checked pages).
 Exit 0 = healthy. Prints one line per check and a summary; --json writes the results for the workflow.
 """
-import hashlib, json, pathlib, subprocess, sys, time, urllib.error, urllib.request
+import hashlib, json, pathlib, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from live_pages import SITE, PAGES, h5_paths   # noqa: E402  (shared with cf-purge.py)
+from live_pages import SITE, PAGES, REDIRECTS, h5_paths   # noqa: E402  (shared with cf-purge.py)
 
 # The repository to read from: the current directory (the workflow's checkout), so the script can run from a trusted copy.
 ROOT = pathlib.Path.cwd()
@@ -59,6 +59,13 @@ def check(name, ok, detail=""):
 for path, mark in PAGES.items():
     s, body, _ = fetch(SITE + "/" + path)
     check("H1 /%s answers 200 with its landmark" % path, s == 200 and mark.encode() in body, "HTTP %s" % s)   # plotart/ follows the 301 after the cutover
+for path, target in REDIRECTS.items():
+    s, _, h = fetch(SITE + "/" + path, follow=False)
+    loc = h.get("Location", h.get("location", ""))
+    got, want = urllib.parse.urlsplit(loc), urllib.parse.urlsplit(SITE + target)
+    ok = (s == 301 and got.scheme == want.scheme and got.netloc == want.netloc and
+          got.path == want.path and got.fragment == want.fragment)
+    check("H1 /%s redirects to the homepage Discovery gallery" % path, ok, "HTTP %s -> %s" % (s, loc or "-"))
 for path in FLAGS.get("must_not_exist", []):
     s, _, _ = fetch(SITE + "/" + path)
     check("H2 /%s is not public yet" % path, s == 404, "HTTP %s" % s)

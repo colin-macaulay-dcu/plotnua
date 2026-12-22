@@ -9,9 +9,12 @@ import subprocess
 
 SITE = "https://plotnua.ie"
 # H1's key public pages and their landmark text. The .html entries are also compared byte for byte by H5.
-PAGES = {"": "PlotNua", "discoveries.html": "Discovery Library", "discovery-hidden-cars.html": "PlotNua",
+PAGES = {"": "PlotNua", "discovery-hidden-cars.html": "PlotNua",
          "discovery-underground-swimming-pool.html": "PlotNua", "ideas.html": "What Could Your Property Do?",
          "plotart/": "PlotArt", "privacy.html": "Privacy", "terms.html": "Terms", "contact.html": "PlotNua"}
+# Retired public pages whose old addresses must remain useful. They are checked as redirects by H1 and are deliberately
+# absent from H5: their repository files are no longer the bytes served at those addresses.
+REDIRECTS = {"discoveries": "/#discover", "discoveries.html": "/#discover"}
 
 
 def h5_paths(root, commit):
