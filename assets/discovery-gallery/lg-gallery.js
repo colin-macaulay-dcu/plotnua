@@ -65,6 +65,19 @@
   const fnv = k => { let h = 0x811c9dc5; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
   const groupOf = t => (PARTNERS.has(t.g.key) ? 0 : 2) + ((t.rep.img && t.rep.img.src) ? 0 : 1);
   const order = (a, b) => groupOf(a) - groupOf(b) || fnv(a.g.key) - fnv(b.g.key) || a.g.name.localeCompare(b.g.name);
+  /* GARDEN ROOMS DEFAULT ORDER (23 Dec 2026, founder instruction). Four groups, by the image on the maker's card:
+       0  an ACTIVE PlotNua partner (D.partners) whose card shows a supplier image it has cleared;
+       1  any other maker whose card shows a supplier image (photo or visualisation);
+       2  a maker whose card shows a labelled AI illustration;
+       3  a text-only card.
+     A supplier image reaches the page only through the image-rights check (Your Plot's cleared card images, or a
+     recorded supplied-media grant), so an image on the card is a granted image. An image grant alone never makes a
+     partner, and an AI illustration never counts as supplier imagery. The representative building prefers a supplier
+     image, then an AI illustration. Within a group: the same stable shuffle (FNV-1a of the maker's id). Garden Homes,
+     A-Z, the price sorts and the filters are unchanged. */
+  const imgTier = p => (p && p.img && p.img.src) ? (p.img.kind === 'ai' ? 1 : 2) : 0;
+  const roomsGroup = t => imgTier(t.rep) === 2 ? (PARTNERS.has(t.g.key) ? 0 : 1) : imgTier(t.rep) === 1 ? 2 : 3;
+  const roomsOrder = (a, b) => roomsGroup(a) - roomsGroup(b) || fnv(a.g.key) - fnv(b.g.key) || a.g.name.localeCompare(b.g.name);
   const partnerNote = 'Makers marked \u201cPlotNua partner\u201d have an active commercial arrangement with PlotNua and are shown first; PlotNua may receive a referral fee. ';
 
   /* THE ACTION ROW (22 Dec 2026). The maker's own page for this product (the verified product address, otherwise the maker's
@@ -102,16 +115,16 @@
       { key: 'use', label: 'Use', options: [['any', 'Any use'], ['office', 'Garden office'], ['room', 'Garden room / garden house']], match: (p, v) => p.use === v },
       { key: 'style', label: 'Style', options: [['any', 'Any style'], ['modern', 'Modern'], ['traditional', 'Traditional']], match: (p, v) => p.style === v },
     ],
-    /* Default ('rec', shown as "Sort"), as for Garden Homes: makers whose representative building has an approved image first,
-       then A-Z. Choosing A-Z, Lowest or Highest price replaces it with exactly that order. */
+    /* Default ('rec', shown as "Sort"): roomsOrder above (partners with a cleared supplier image, other supplier images,
+       AI illustrations, text-only). Choosing A-Z, Lowest or Highest price replaces it with exactly that order. */
     sorts: [['rec', 'Sort'], ['az', 'A\u2013Z'], ['asc', 'Lowest price'], ['desc', 'Highest price']],
-    order,
+    order: roomsOrder,
     sortValue,
     /* The matching building that represents a maker: with a price sort, the cheapest (or dearest) match; otherwise
-       a match with an approved image first, then the lowest shown price, then the name. */
+       a match with a supplier image first, then an AI illustration, then the lowest shown price, then the name. */
     pick: (list, s) => list.slice().sort((a, b) => (s.sort === 'asc' || s.sort === 'desc')
         ? sortValue(a, s) - sortValue(b, s) || a.name.localeCompare(b.name)
-        : ((b.img && b.img.src) ? 1 : 0) - ((a.img && a.img.src) ? 1 : 0) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0],
+        : imgTier(b) - imgTier(a) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0],
     tile: (p, g, s) => ({ itemName: p.name, price: price(p, s), note: esc(priceNote(p, s)), meta: PARTNERS.has(g.key) ? 'PlotNua partner' : '' }),
     rangeFacts: (g) => {
       const m = M.get(g.key);
