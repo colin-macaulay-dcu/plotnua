@@ -14,6 +14,8 @@ import privacy_v20_layer as V20  # noqa: E402
 bad = []
 ok = lambda c, m: None if c else bad.append(m)
 priv = (ROOT / "privacy.html").read_text(encoding="utf-8")
+import privacy_v23_layer as V23  # noqa: E402  (V23 sits on top of V21: V21 is proved on the page beneath it)
+priv = V23.without_v23(priv)
 if V.MARKER not in priv:
     try:
         priv = V.apply_v21(priv)
