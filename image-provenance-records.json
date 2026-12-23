@@ -56389,9 +56389,9 @@
     },
     {
       "asset": "android-chrome-192x192.png",
-      "sha256": "67f271f7fe5e6f4ffac113f3965f4c42249a2f44a5be8b2e9a69d5bad01fc902",
+      "sha256": "5cd3f17165cfe334bac5cb5861abca48f0284359edfdc8566ebd8cb0aab0b50e",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 9965,
+      "bytes": 9515,
       "pixels": [
         192,
         192
@@ -56402,9 +56402,9 @@
     },
     {
       "asset": "android-chrome-512x512.png",
-      "sha256": "39822d1f380fc400c4dd1aa8774862b513573ef8d1e6f9f0a22f0876ca336be8",
+      "sha256": "c8dd97217e95a5653a3403ab8656a47a424985e83148aec56b646755ef6cdc20",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 28056,
+      "bytes": 29259,
       "pixels": [
         512,
         512
@@ -56415,9 +56415,9 @@
     },
     {
       "asset": "apple-touch-icon.png",
-      "sha256": "e2a05f3e8905673c17293e9aa7d9218df451192c6a0c6e103c9151a7e1e489ee",
+      "sha256": "0b4b1256e1b65f10ba3ddf9b0404483dbb60418ef88e22e7e9a2eafd494d84a6",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 9349,
+      "bytes": 9026,
       "pixels": [
         180,
         180
@@ -56556,9 +56556,9 @@
     },
     {
       "asset": "assets/brand/plotnua-icon-transparent.svg",
-      "sha256": "5b1707e594cc9e116ea16384a3c4d5e91d42f2c2c6482a113ecdf23aace44204",
+      "sha256": "648b31b0408b7fa934838fe003473b7306eb47fde82db1d5c9214c121d531b47",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 3625,
+      "bytes": 2134,
       "pixels": [
         null,
         null
@@ -56602,9 +56602,9 @@
     },
     {
       "asset": "assets/brand/plotnua-mark-master.png",
-      "sha256": "08045f798f6564b662072f57d96c8b0358531f534ac1e283de1d580f2469249d",
+      "sha256": "5b327f38eec576a2dc5502cbcbc6250a2ead628584e81e65428f791c0144c62f",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 163086,
+      "bytes": 123406,
       "pixels": [
         1536,
         1536
@@ -56613,9 +56613,9 @@
     },
     {
       "asset": "assets/brand/plotnua-mark-master.svg",
-      "sha256": "6a113917b6ac12a2b7d16be6c466287259ba92f9d23bd0f4b3816c2745322287",
+      "sha256": "e6e8f97d031efea14a96dc1e5256262d8571f7e358964513228e21316f625140",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 3793,
+      "bytes": 2197,
       "pixels": [
         null,
         null
@@ -56659,9 +56659,9 @@
     },
     {
       "asset": "assets/brand/plotnua-mark-myplot-saved-3000.png",
-      "sha256": "31866d0ed865f6fe8991a6ec9dbf033b4b65759987e8cac5a39bd0711e4d4938",
+      "sha256": "42b33799def514be8b871dae40d908a1e8f609ebb8fe4bacf6e74ba8a3cd2c4b",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 136084,
+      "bytes": 225846,
       "pixels": [
         3000,
         3000
@@ -56670,9 +56670,9 @@
     },
     {
       "asset": "assets/brand/plotnua-mark-myplot-saved.svg",
-      "sha256": "898b9ce0001aab91222cf7f3f4b1cbfefc7c716fefcd7e3defc30553a219d272",
+      "sha256": "5607112b13d0b4241c3d022e8b27f16ed846621d0641d99bf135f8d066e7aee2",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 3972,
+      "bytes": 2362,
       "pixels": [
         null,
         null
@@ -58697,9 +58697,9 @@
     },
     {
       "asset": "favicon-16x16.png",
-      "sha256": "57dadbd38b90b02f9b94db4f22a080c0a255b38040e7b69e5db898a6843f3d45",
+      "sha256": "1fbd5958bca8f22ce553ea56a0306cda68fe2baa806367c40e466032fa56bea2",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 658,
+      "bytes": 632,
       "pixels": [
         16,
         16
@@ -58733,9 +58733,9 @@
     },
     {
       "asset": "favicon-32x32.png",
-      "sha256": "309f135b70cf4d093766e4f3d9d912f50625c949c8bc4ac51e7dde9fd3a94dcf",
+      "sha256": "29b770dc9cbba3812b9933105116ae70a5d20bc624cda0d2ea58175eea9ac6bf",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 1467,
+      "bytes": 1309,
       "pixels": [
         32,
         32
@@ -58769,9 +58769,9 @@
     },
     {
       "asset": "favicon-48x48.png",
-      "sha256": "f26fb3e2ad08831a0644630cd212b69323f1ddd5290c387d2580e54762fcf033",
+      "sha256": "7bdade37d56c9171dcc129feb48a27a2e2da26e33f6a71713603ae6a4394c6f7",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 2264,
+      "bytes": 1921,
       "pixels": [
         48,
         48
@@ -58804,12 +58804,12 @@
     },
     {
       "asset": "favicon.ico",
-      "sha256": "677394f67713e244b3933e66a350e0497665a93bd4b2d33b878f07eb20bcda04",
+      "sha256": "8e1d01220e2161f206400293672db62c28fa3f7818eccab70494edb536b95ab7",
       "status": "LEGACY_UNDECLARED",
-      "bytes": 7512,
+      "bytes": 26148,
       "pixels": [
-        64,
-        64
+        256,
+        256
       ],
       "referenced_by": [
         "404.html",
@@ -66863,8 +66863,8 @@
   "brand_vector_derivatives": [
     {
       "asset": "assets/brand/atlas-symbol-p.svg",
-      "sha256": "7cd037a602635b2f9889d0a9a78bfe205d4327bf8f910a9dcf61960f7a08de8c",
-      "bytes": 22058,
+      "sha256": "a2acded54d6c8c9636dac3fe5a64292e8d14df230fa9e8a9f8adf87b85c9062a",
+      "bytes": 20623,
       "derived_from": [
         {
           "asset": "assets/brand/atlas-final-static-approved-transparent.png",
@@ -66873,8 +66873,8 @@
         },
         {
           "asset": "assets/brand/plotnua-icon-transparent.svg",
-          "sha256": "5b1707e594cc9e116ea16384a3c4d5e91d42f2c2c6482a113ecdf23aace44204",
-          "role": "the official P monogram: its two paths copied unchanged; position and scale only"
+          "sha256": "648b31b0408b7fa934838fe003473b7306eb47fde82db1d5c9214c121d531b47",
+          "role": "the official P and house monogram: path copied unchanged; position and scale only"
         }
       ],
       "method": "vector-trace-and-compose",
@@ -66883,12 +66883,16 @@
       "fills": {
         "ribbons_dark": "#2A5A40",
         "ribbon_sage": "#8FAF8A",
-        "monogram": "#F2EFE6 with #8FAF8A house (as in the source)"
+        "monogram": "#F2EFE6 single-colour P and house (as in the source)"
       },
       "founder_approval": {
         "date": "2026-10-22",
         "decision": "Atlas icon C approved: cleaned vector ribbons, official PlotNua P centred, forest #2A5A40 and sage #8FAF8A; integrate into the homepage Atlas section."
-      }
+      },
+      "pixels": [
+        null,
+        null
+      ]
     }
   ],
   "superseded_records": [
