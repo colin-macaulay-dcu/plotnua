@@ -354,6 +354,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PENDING: Living in the Garden Batch 6 founder approval",
+      "record": null,
+      "items": [
+        {
+          "id": "F1",
+          "atlas_product_id": "recFqx8QAXYLjWXIt",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9e7ad6304462537e.webp",
+            "alt": "AI concept illustration of one possible configuration of a light grey insulated steel garden gym with anthracite corner trims, a low symmetrical apex roof, dark-framed French doors and two small top-opening windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "F2",
+          "atlas_product_id": "rectxhwR0REkJYhYA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cc75807790d495d2.webp",
+            "alt": "AI concept illustration of one possible configuration of a long low timber-clad garden studio with a dark flat roof edge, white glazed French doors, a separate white window and a stone step",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "F3",
+          "atlas_product_id": "recKwwRCMwUzdqFlX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1d72dc3f2de80b58.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact graphite standing-seam zinc garden office with a flat roof, a wide glazed opening and a separate glazed door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
