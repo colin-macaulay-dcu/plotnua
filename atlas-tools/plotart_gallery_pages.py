@@ -505,6 +505,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "naomi-taitz-duffy": "portrait-600.webp",
     "nessa-mccormack": "portrait-600.webp",
     "olivia-jones": "portrait-600.webp",
+    "paul-kerr": "portrait-600.webp",
     "pigsy": "portrait-600.webp",
     "ronan-bowes": "portrait-600.webp",
     "sophia-vigne-welsh": "portrait-600.webp",
