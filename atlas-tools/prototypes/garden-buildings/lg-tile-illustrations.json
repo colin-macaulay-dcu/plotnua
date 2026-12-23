@@ -489,6 +489,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9",
+      "record": "governance/living-garden-batch-9-use-2026-12-23.json",
+      "items": [
+        {
+          "id": "I2",
+          "atlas_product_id": "recDIcUb7S6pP8JCx",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/412fd1d90c9cac17.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact dark-clad garden room with full-height front glazing, a recessed entrance with a cedar surround and a stone landing",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

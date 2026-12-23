@@ -1,0 +1,37 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-9-concepts at a20deed6 (text prompts only; no image inputs), 23 Dec 2026; review note claude/living-in-the-garden-batch-9-private-review-2026-12-23.md. Rayco only: the Booths QC8 Gym illustration on the same branch (61e2a2c8a77df530.webp) is excluded pending the Atlas model and price check.",
+  "statement": "I approve only the Rayco Modular Homes Garden Room (entry range) illustration, 412fd1d90c9cac17.webp, for Atlas record recDIcUb7S6pP8JCx, reviewed on preview/living-garden-batch-9-concepts at a20deed6.",
+  "held": "Booths Garden Studios QC8 Gym (61e2a2c8a77df530.webp, recyqFWqZEX7pnIiv) is excluded pending the Atlas model and price check. Big Man Tiny Homes is on hold pending the dimensions check. Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "The Booths QC8 Gym illustration (61e2a2c8a77df530.webp); any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "I2",
+      "asset": "assets/img/412fd1d90c9cac17.webp",
+      "sha256": "412fd1d90c9cac170c7afb64659d67001613613756df7a5c58e3dd1268bdb8de",
+      "atlas_product_id": "recDIcUb7S6pP8JCx",
+      "collection": "rooms",
+      "organisation": "Rayco Modular Homes",
+      "product": "Rayco Modular Homes Garden Room (entry range)",
+      "source_file": "exec-52c5a92d-c0b3-49f2-8853-a39884bf0e4e.png",
+      "original_file": "exec-52c5a92d-c0b3-49f2-8853-a39884bf0e4e.png",
+      "original_sha256": "e4064c91a9eac028ad67c72947482328d92569c284ef8af04147b2766b663509",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (entry range); https://raycomodularhomes.ie/homes/garden-rooms",
+      "visible_differences_recorded": [
+        "Framing: the building spans about 77% of the image width, slightly above the brief's central 74%; fully in frame with about 13.6% clear left and 9.4% right.",
+        "Dimensions and layout are illustrative; no specific named Studio Pod or installation is implied (as briefed)."
+      ]
+    }
+  ]
+}
