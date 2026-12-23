@@ -27,19 +27,6 @@
       "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
     },
     {
-      "id": "H2",
-      "asset": "assets/img/ee564ebdf2bc1aba.webp",
-      "sha256": "ee564ebdf2bc1aba9c84bdaf45c806a07ff2cafaad4f227ca6bc8833aef4df61",
-      "atlas_product_id": "recPRGtH0ycJzbxYw",
-      "collection": "homes",
-      "organisation": "All About Outdoors",
-      "product": "Van XL Family Timber Cabin",
-      "source_file": "H2-van-xl.jpg",
-      "original_file": "exec-f9d907c3-a2a6-4fe8-adcf-9b84c8d1a2d8.png",
-      "original_sha256": "86553f3f2ae0b1a4033e5d889b324029ad54c89a9ff15da0ebe054c71d21ef2e",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
       "id": "H3",
       "asset": "assets/img/3d40ebf5a0842565.webp",
       "sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86",
@@ -78,7 +65,7 @@
       "original_file": "exec-f481723f-27ed-49d2-bd0a-d7348b29bd46.png",
       "original_sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112",
       "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "accepted_uncertainty": "Ecohouse 3 × 3 m size (supplier files named 3.0 × 3.3 m) and roof form unverified; accepted by the founder for temporary use as an illustration."
+      "accepted_uncertainty": "Ecohouse 3 \u00d7 3 m size (supplier files named 3.0 \u00d7 3.3 m) and roof form unverified; accepted by the founder for temporary use as an illustration."
     },
     {
       "id": "R3",
@@ -113,12 +100,12 @@
       "atlas_product_id": "recW0YAPA867cz0GC",
       "collection": "rooms",
       "organisation": "Garden Solutions 4U",
-      "product": "Garden Solutions 4U — THE HOP 10ft x 8ft",
+      "product": "Garden Solutions 4U \u2014 THE HOP 10ft x 8ft",
       "source_file": "R5-the-hop.jpg",
       "original_file": "exec-8e48c618-bb01-40ed-b458-6cc7cce2e6ae.png",
       "original_sha256": "a5f2139871c38397c28e82438cfb974dd091bf03ffd6c5aac7ecca426fbe7dbc",
       "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "accepted_uncertainty": "THE HOP 10 × 8 ft exact-size exterior unverified; accepted by the founder for temporary use as an illustration."
+      "accepted_uncertainty": "THE HOP 10 \u00d7 8 ft exact-size exterior unverified; accepted by the founder for temporary use as an illustration."
     },
     {
       "id": "R6",
@@ -132,6 +119,18 @@
       "original_file": "exec-3c345149-2b2e-4e17-b943-4609500d89ec.png",
       "original_sha256": "2e1bb34a1830e00b48d8f664b307bc937acf8115280db4e67effbbac5cfd8682",
       "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+    }
+  ],
+  "withdrawn": [
+    {
+      "id": "H2",
+      "asset": "assets/img/ee564ebdf2bc1aba.webp",
+      "sha256": "ee564ebdf2bc1aba9c84bdaf45c806a07ff2cafaad4f227ca6bc8833aef4df61",
+      "atlas_product_id": "recPRGtH0ycJzbxYw",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-23",
+      "decision": "PN-FDR-2026-12-23-VAN-XL-WITHDRAWN",
+      "reason": "The illustration materially differs from the supplier's published exterior of the Van XL Family Timber Cabin (https://allaboutoutdoors.ie/product/van-xl-family-timber-cabin/). Removed from the gallery card, range and detail views; text-only fallback (no cleared supplier image for this model)."
     }
   ]
 }

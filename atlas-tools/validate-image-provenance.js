@@ -1014,11 +1014,13 @@ const FOUNDER_CONTAIN_20X8_CARDS = [
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1 (Colin MacAulay, 22 Dec 2026): nine founder-approved OpenAI ImageGen illustrations, each
    on its own building's Living in the Garden gallery listing only (six Garden Rooms, three Garden Homes; temporary until a
    verified supplier image is cleared). Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1.md;
-   machine-readable use pinned below (LG_B1_FILE). */
+   machine-readable use pinned below (LG_B1_FILE).
+   23 Dec 2026: 8 remain. H2 (Van XL Family Timber Cabin, recPRGtH0ycJzbxYw, ee564ebdf2bc1aba.webp) was withdrawn by the founder
+   because it materially differs from the supplier's published exterior; the record, pin and file are removed and the listing is
+   text-only: governance/PN-FDR-2026-12-23-VAN-XL-WITHDRAWN.md. */
 const FOUNDER_LG_BATCH1_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1";
 const FOUNDER_LG_BATCH1_CARDS = [
   {"sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f", "asset": "assets/img/0f8ca724fb229c6c.webp", "original_sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46", "product_id": "recO17811xKx4D2d8", "organisation": "All In One Cabins", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "ee564ebdf2bc1aba9c84bdaf45c806a07ff2cafaad4f227ca6bc8833aef4df61", "asset": "assets/img/ee564ebdf2bc1aba.webp", "original_sha256": "86553f3f2ae0b1a4033e5d889b324029ad54c89a9ff15da0ebe054c71d21ef2e", "product_id": "recPRGtH0ycJzbxYw", "organisation": "All About Outdoors", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86", "asset": "assets/img/3d40ebf5a0842565.webp", "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2", "product_id": "recQD8jUOrgNw8sX4", "organisation": "Kodasema", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e", "asset": "assets/img/54779e036870e262.webp", "original_sha256": "3f3a638fbf8aa368041bf069ab051b43160ef36f4e23f25ca34b59a51cfdc479", "product_id": "reca6osEFyjYGJIHr", "organisation": "All About Outdoors", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f", "asset": "assets/img/4224e1b1e62b2b32.webp", "original_sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112", "product_id": "recH01pLG7Ge59UPk", "organisation": "Ecohouse Building Systems", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
@@ -1285,7 +1287,7 @@ const lgUse = (r) => {
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: the second Living in the Garden gallery use, pinned by SHA-256 like the first. Its
    items name their collection: an image may stand only on its own building, in that collection, labelled, with its caption. */
 const LG_B1_FILE = 'governance/living-garden-batch-1-use-2026-12-22.json';
-const LG_B1_SHA = '855f18fcc9d5b30981fd9707023834d940d0827a084b769a2b04bd01352d6675';
+const LG_B1_SHA = '02c3b52f78bf79d599b368c375ff21c776b7fd46b1a9caba6b4d6bb423854861';
 const LG_B1 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {
