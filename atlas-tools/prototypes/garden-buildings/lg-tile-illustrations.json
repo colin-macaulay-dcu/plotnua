@@ -489,6 +489,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PENDING: Living in the Garden Batch 9 founder approval",
+      "record": null,
+      "items": [
+        {
+          "id": "I1",
+          "atlas_product_id": "recyqFWqZEX7pnIiv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/61e2a2c8a77df530.webp",
+            "alt": "AI concept illustration of one possible configuration of a long low dark-panelled garden gym with a flat roof, full-height front windows and a glazed door in one line, and an exercise bike inside",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "I2",
+          "atlas_product_id": "recDIcUb7S6pP8JCx",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/412fd1d90c9cac17.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact dark-clad garden room with full-height front glazing, a recessed entrance with a cedar surround and a stone landing",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
