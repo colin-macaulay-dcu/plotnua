@@ -68,6 +68,7 @@ exist exactly as written or the write is refused.
 | timeframe | Single select: `Within 3 months`, `3 to 6 months`, `6 to 12 months`, `More than 12 months`, `Not sure yet` | yes | |
 | description | Long text | yes | optional, ≤ 1,000 characters |
 | page | Single line text | yes | the plotnua.ie path the request came from |
+| product_id | Single line text | yes, product quotes only | Atlas product record id; written only for a product in the named supplier's written scope (`INTRO_SUPPLIERS[slug].products`), else empty |
 | consent_text_hash | Single line text | yes | SHA-256 of the exact sentence shown |
 | privacy_version | Single line text | yes | `INTRO_PRIVACY_VERSION` |
 | status | Single select: `RECEIVED`, `REVIEWED`, `SUPPLIER_CONSENT_REQUESTED`, `INTRODUCED`, `CLOSED` | `RECEIVED` only | every later status is a human act |
@@ -81,4 +82,4 @@ exist exactly as written or the write is refused.
 Retention is enforced by the Worker's daily cron (`purgeExpired`, 03:23 UTC): every row whose
 `delete_after` is before today and whose `retain_reason` is empty is **deleted** (not anonymised).
 
-19 fields (founder decision 26 Nov 2026: `supplier_slug`, `consent_at` and `reviewer` removed).
+20 fields: the 19 of the founder decision of 26 Nov 2026 (`supplier_slug`, `consent_at` and `reviewer` removed) plus `product_id` (proposed 23 Dec 2026, awaiting founder approval).

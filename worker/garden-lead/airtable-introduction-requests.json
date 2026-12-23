@@ -1,6 +1,5 @@
 {
- "_pending_founder_decision_product_id": "22 Dec 2026 (draft, not created): a product quote ('Get a quote through PlotNua' on a Living in the Garden product view) writes one more field, product_id (singleLineText, the Atlas product record id). Add it to the live table only with founder approval, before any supplier entry with 'products' is switched on. Until then a product quote cannot be written: Airtable refuses the unknown field and the page says the request could not be sent.",
- "_purpose": "Package N Step B. Airtable Web API create-table payload for the existing PlotNua base (POST /v0/meta/bases/{baseId}/tables). Create ONLY with founder approval. 19 fields (founder decision 26 Nov 2026: supplier_slug, consent_at and reviewer removed). The Worker writes with typecast:false, so names and choices must match exactly (proved by prove-introduction.mjs I56). The first field is the primary field.",
+ "_purpose": "Package N Step B. Airtable Web API create-table payload for the existing PlotNua base (POST /v0/meta/bases/{baseId}/tables). Create ONLY with founder approval. 20 fields: the 19 of the founder decision of 26 Nov 2026 (supplier_slug, consent_at and reviewer removed) plus product_id (proposed 23 Dec 2026 for product quote requests; awaiting founder approval). The Worker writes with typecast:false, so names and choices must match exactly (proved by prove-introduction.mjs I56). The first field is the primary field.",
  "worker_writes": [
   "request_id",
   "created_at",
@@ -12,6 +11,7 @@
   "timeframe",
   "description",
   "page",
+  "product_id",
   "consent_text_hash",
   "privacy_version",
   "status",
@@ -107,6 +107,11 @@
    {
     "name": "page",
     "type": "singleLineText"
+   },
+   {
+    "name": "product_id",
+    "type": "singleLineText",
+    "description": "Atlas product record id of the product a quote request is for (e.g. recDa5vihxcYG9xoH). Written only when that product is in the named supplier's written scope (INTRO_SUPPLIERS[slug].products); empty for general and supplier-only requests."
    },
    {
     "name": "consent_text_hash",

@@ -30,6 +30,8 @@ Status: **development only**, on branch `dev/plotnua-package-n`. Nothing is merg
 
 ## 2 · Privacy notice V20: complete draft for review (NOT applied)
 
+> **Superseded 23 Dec 2026** by `governance/PACKAGE-N-PRIVACY-V23-DRAFT.md`: the V20 label is now used by the PlotArt notice, and the section adds product quote requests, referral references and the corrected deletion timing. Kept below for the record.
+
 The live notice is V19. V20 is applied with a `privacy_v20_layer.py` and `prove-privacy-v20.py` pair, in the same way as V19, before public activation (step E). At that point `INTRO_PRIVACY_VERSION` is set to the V20 label. Wording follows the notice's existing style: Cloudflare is named as the host, and the email service is described rather than named, as in §10 today.
 
 ### New section, inserted after §6: "6A. Introduction Requests" (`id="introductions"`)

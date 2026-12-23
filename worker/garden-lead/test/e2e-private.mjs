@@ -50,6 +50,13 @@ console.log('…waiting 61 s so the size and rate-limit checks start a fresh min
 await new Promise(res => setTimeout(res, 61_000));
 r = await post('x'.repeat(7000));
 check('D12', 'oversized body -> refused before parsing', r.s === 400 && r.j.field === 'body', r);
+// 23 Dec 2026: duplicate handling and the product scope, in the fresh minute (3 requests, within the limit)
+r = await post(base());
+check('D12a', 'the same request again -> the SAME reference returned (duplicate: true), nothing new written', r.s === 200 && r.j.reference === ref && r.j.duplicate === true, r);
+r = await post(base({ product: 'recDa5vihxcYG9xoH' }));
+check('D12b', 'a product (NOOK 10) without a covered supplier -> refused: quote requests stay off', r.s === 400 && r.j.field === 'product', r);
+r = await post(base({ supplier: 'nook-prefab', product: 'rectQX4XpBbD6H3LU' }));
+check('D12c', 'NOOK + NOOK 20 -> refused: NOOK is not on the allow-list', r.s === 400 && (r.j.field === 'supplier' || r.j.field === 'product'), r);
 
 
 // 4 · abuse control: the per-isolate limit (10 a minute). Requests are refused ones, so nothing is written.
@@ -61,7 +68,8 @@ console.log(`${limited ? 'PASS' : 'NOTE'}  D13 rate limit ${limited ? 'answered 
 console.log(`\nSTEP D AUTOMATED · ${pass} passed, ${fail} failed · reference ${ref}\n`);
 console.log(`Verify by hand and record each result:
   D14 Airtable "Introduction Requests" holds exactly ONE new row, ${ref}: kind general, status RECEIVED, test_record ticked,
-      delete_after 12 months ahead, consent_text_hash present, privacy_version set. No row exists for D3–D13.
+      delete_after 12 months ahead, product_id EMPTY, consent_text_hash present, privacy_version = the published notice's
+      label. No row exists for D3–D13 (the D12a repeat returned the same reference and added no row).
   D15 ${EMAIL.replace(/@.*/, '@…')} / the NOTIFY_TO inbox has exactly ONE email "PlotNua introduction request ${ref}"
       showing reference, Supplier "General (no supplier named)", County Dublin, Timeframe "Not sure yet",
       and NO name, email address or description.

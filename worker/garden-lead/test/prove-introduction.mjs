@@ -326,10 +326,10 @@ mailOk = true;
 {
   const spec = JSON.parse(readFileSync(join(HERE, '..', 'airtable-introduction-requests.json'), 'utf8'));
   const byName = Object.fromEntries(spec.table.fields.map(f => [f.name, f]));
-  const written = ['request_id','created_at','kind','supplier_name','homeowner_name','homeowner_email','county','timeframe','description','page','consent_text_hash','privacy_version','status','delete_after','test_record'];
+  const written = ['request_id','created_at','kind','supplier_name','homeowner_name','homeowner_email','county','timeframe','description','page','product_id','consent_text_hash','privacy_version','status','delete_after','test_record'];
   const ch = n => (byName[n] && byName[n].options && byName[n].options.choices || []).map(c => c.name);
   check('I56', 'the Airtable table spec has every field the Worker writes, the retention field, and select choices matching the Worker exactly',
-    spec.table.fields.length === 19 && JSON.stringify(spec.worker_writes.slice().sort()) === JSON.stringify(written.slice().sort()) &&
+    spec.table.fields.length === 20 && byName.product_id && byName.product_id.type === 'singleLineText' && JSON.stringify(spec.worker_writes.slice().sort()) === JSON.stringify(written.slice().sort()) &&
     ['supplier_slug','consent_at','reviewer'].every(n => !byName[n]) &&
     spec.table.name === I.T_INTROS && written.every(n => byName[n]) && byName.retain_reason && spec.table.fields[0].name === 'request_id' &&
     JSON.stringify(ch('timeframe')) === JSON.stringify(Object.values(I.TIMEFRAMES)) && ch('status').includes(I.INTRO_STATUS) &&
