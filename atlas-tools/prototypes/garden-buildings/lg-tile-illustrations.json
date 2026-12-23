@@ -290,6 +290,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-4",
+      "record": "governance/living-garden-batch-4-use-2026-12-23.json",
+      "items": [
+        {
+          "id": "D1",
+          "atlas_product_id": "rec8F9RgkYuSmG5OH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3fa8c2b9ec9eb295.webp",
+            "alt": "AI concept illustration of a long low natural timber garden house with a flat roof extending as a deep canopy on three braced posts over a timber terrace, with glazed French doors and a tall window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "D2",
+          "atlas_product_id": "recKHXaApIugjOKti",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/226ea9ea29424082.webp",
+            "alt": "AI concept illustration of a compact cedar-clad flat-roofed garden room with a wide two-panel sliding glass door and a small wall light either side",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

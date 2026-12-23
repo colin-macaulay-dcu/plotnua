@@ -1,0 +1,56 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-4",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-4-text-only at 53515c6a (text-only regenerations; no image inputs), 23 Dec 2026. The earlier reference-sheet generations on preview/living-garden-batch-4-ai-tiles (c800251a) are not part of this decision.",
+  "statement": "Colin has approved both text-only Batch 4 replacements for production: Brava (3fa8c2b9ec9eb295.webp) and Garden Office Solutions 12.5 m² (226ea9ea29424082.webp), reviewed on preview/living-garden-batch-4-text-only at 53515c6a.",
+  "held": "Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; the reference-sheet generations (5b4e78321d122faf.webp, 7d4d29c8ba1fc9e9.webp); Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "D1",
+      "asset": "assets/img/3fa8c2b9ec9eb295.webp",
+      "sha256": "3fa8c2b9ec9eb295fc0fc9a7e89af734efd1719342d1fe11c353e7f402b07e0c",
+      "atlas_product_id": "rec8F9RgkYuSmG5OH",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Brava",
+      "source_file": "exec-c3cd45e4-7476-4069-b7be-2ebbcce0fa9d.png",
+      "original_file": "exec-c3cd45e4-7476-4069-b7be-2ebbcce0fa9d.png",
+      "original_sha256": "a816de7e9a5158cd1c6e0c354279686c8bd3fa18bfd1a457fcbb685b64b345a2",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "Lasita render and KJ plan, https://lasita.com/products-gb/brava",
+      "visible_differences_recorded": [
+        "Setting: plain lawn and hedges, without the render's furniture, planting and paved path (as briefed).",
+        "Roof edge: a thin grey membrane edge shows above the timber fascia.",
+        "Canopy: the 2.5 m canopy reads shallower from the oblique front-left view; its geometry is consistent with the brief."
+      ]
+    },
+    {
+      "id": "D2",
+      "asset": "assets/img/226ea9ea29424082.webp",
+      "sha256": "226ea9ea2942408273b106682d5a7e7e67a3134b94ab554b1bc2d6f37b2aa363",
+      "atlas_product_id": "recKHXaApIugjOKti",
+      "collection": "rooms",
+      "organisation": "Garden Office Solutions",
+      "product": "Garden Office Solutions Garden Room 12.5m²",
+      "source_file": "exec-35b69c94-4fad-478f-9924-0561c7e8a09a.png",
+      "original_file": "exec-35b69c94-4fad-478f-9924-0561c7e8a09a.png",
+      "original_sha256": "470bc62a080e0aa0dc702ac2a1d99a83e521007ce002dec756cf98e52d81fdd5",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "Garden Office Solutions renders and plan, https://gardenofficesolutions.ie/garden-room-12-5m2",
+      "visible_differences_recorded": [
+        "Setting: a stone-slab path across plain lawn rather than the render's gravel path and planting (as briefed)."
+      ]
+    }
+  ]
+}
