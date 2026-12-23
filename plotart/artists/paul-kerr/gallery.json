@@ -73,10 +73,15 @@
    "dhash": "86cc4b2172f16dcc",
    "source_sha256": "483ae393c227d6cba0e21969f4a60709aed30f6353e911ff264d37f157a6a81b",
    "stem": "worlds-within-worlds-1"
+  },
+  {
+   "dhash": "2f1b139b1d276791",
+   "source_sha256": "e31e1d948a5234a61fea0c899e17fa9c742a3469de5e7765562591e173d7a514",
+   "stem": "the-boy-who-saw-the-future-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-02T22:05:09.010Z",
+  "approved_at": "2026-12-23T22:06:43.650Z",
   "approved_by": "founder",
   "first_approved_at": "2026-11-19T22:41:57.876Z",
   "licence_accepted_at": "2026-11-19T16:23:00.626Z",
@@ -84,7 +89,7 @@
   "permission_ref": "PA-PERM-a4p7ruywdrw",
   "state": "approved",
   "test_note": null,
-  "version": "v7"
+  "version": "v8"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -423,6 +428,63 @@
    "title": "Worlds Within Worlds",
    "w_cm": 100,
    "year": 2019
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 3,
+   "description": "A boys expression captures the fear and anxiety being felt in the world, especially with climate breakdown and technology causing rapid change. The Mad Hatter returns to the scene.",
+   "framing_option": "framed",
+   "h_cm": 90,
+   "id": "wgyutti31fl",
+   "images": [
+    {
+     "alt": "Surreal, dreamlike,",
+     "aspect": 0.99726,
+     "derivatives": [
+      {
+       "file": "the-boy-who-saw-the-future-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        598,
+        600
+       ]
+      },
+      {
+       "file": "the-boy-who-saw-the-future-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1197,
+        1200
+       ]
+      },
+      {
+       "file": "the-boy-who-saw-the-future-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1995,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4364,
+      4376
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Oil on canvas",
+   "price_eur": 9750,
+   "price_on_request": false,
+   "slug": "the-boy-who-saw-the-future",
+   "title": "The Boy Who Saw The Future",
+   "w_cm": 90,
+   "year": 2026
   }
  ]
 }
