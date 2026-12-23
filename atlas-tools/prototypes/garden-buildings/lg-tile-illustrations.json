@@ -444,6 +444,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-8",
+      "record": "governance/living-garden-batch-8-use-2026-12-23.json",
+      "items": [
+        {
+          "id": "H1",
+          "atlas_product_id": "recltnkyhJrkUdBiA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b98d978ab66b9931.webp",
+            "alt": "AI concept illustration of one possible configuration of a minimalist glass garden pavilion on a low raised deck, with a flat roof, thin dark steel framing, full-height glazing on two sides, a moss-green panel and a reading chair inside",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "H2",
+          "atlas_product_id": "rec8qMlJWtfQpIAZM",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1aa58af60b93baca.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact acoustic garden studio clad in narrow vertical timber slats, with a dark-framed glazed door, a small window and a desk and microphone inside",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "H3",
+          "atlas_product_id": "recUL3Oq8EF8GUTrY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/53c4ac718ee8a767.webp",
+            "alt": "AI concept illustration of one possible configuration of a honey-brown timber log cabin with a shallow charcoal standing-seam gable roof, dark French doors, a wide window and a small deck at the door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

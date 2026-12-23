@@ -1,0 +1,74 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-8",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-8-concepts at 262e5b29 (text prompts only; no image inputs), 23 Dec 2026; review note claude/living-in-the-garden-batch-8-private-review-2026-12-23.md.",
+  "statement": "I approve all three Batch 8 images for production: Vilarte Pavilion (b98d978ab66b9931.webp), Sonic Box SB-1 (1aa58af60b93baca.webp), and Quinn Offsite Abode Collection (53c4ac718ee8a767.webp), reviewed on preview/living-garden-batch-8-concepts at 262e5b29. Keep the existing AI illustration badges and captions.",
+  "held": "Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "H1",
+      "asset": "assets/img/b98d978ab66b9931.webp",
+      "sha256": "b98d978ab66b993146b89fdc9a5f64bfb87de9f9ca6139ed531b8d3cbc5501b3",
+      "atlas_product_id": "recltnkyhJrkUdBiA",
+      "collection": "rooms",
+      "organisation": "Vilarte",
+      "product": "Vilarte Pavilion",
+      "source_file": "exec-4b2d557f-bed2-4245-9393-13cb41580dc1.png",
+      "original_file": "exec-4b2d557f-bed2-4245-9393-13cb41580dc1.png",
+      "original_sha256": "c76d94a7a777b5149c32dff857404e4456bc0e5e8e75f95d10cd7a0184d4825f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (bespoke pavilion); https://vilarte.be/concept",
+      "visible_differences_recorded": [
+        "Framing: the building spans about 81% of the image width, above the brief's 76% cap; fully in frame with about 10% clear each side.",
+        "Arrangement of glass and opaque bays is illustrative (as briefed)."
+      ]
+    },
+    {
+      "id": "H2",
+      "asset": "assets/img/1aa58af60b93baca.webp",
+      "sha256": "1aa58af60b93baca9a0c69d759487e10bd2825b7d5637137ea37996cb6ace7f5",
+      "atlas_product_id": "rec8qMlJWtfQpIAZM",
+      "collection": "rooms",
+      "organisation": "Sonic Box Studios",
+      "product": "Sonic Box SB-1 (Entry)",
+      "source_file": "exec-86ad6d89-157f-4b41-a158-557c4297bca5.png",
+      "original_file": "exec-86ad6d89-157f-4b41-a158-557c4297bca5.png",
+      "original_sha256": "f3f1ca5f5adefccf8a19451dd7e0b5be6064bb156ffbb68f31102eeb325dcb33",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (entry acoustic studio); https://www.sonicboxstudios.co.uk/sonic-box-models",
+      "visible_differences_recorded": [
+        "Glazing and cladding choices are illustrative, with no dimensions or performance claims (as briefed)."
+      ]
+    },
+    {
+      "id": "H3",
+      "asset": "assets/img/53c4ac718ee8a767.webp",
+      "sha256": "53c4ac718ee8a7672d87ce9152c331c48eb63fe8a3acc41f4be75de471a83cc7",
+      "atlas_product_id": "recUL3Oq8EF8GUTrY",
+      "collection": "rooms",
+      "organisation": "Quinn Offsite Ltd",
+      "product": "Quinn Offsite Abode Collection",
+      "source_file": "exec-21cccae5-7877-4a40-b421-dcfebdcf9f1d.png",
+      "original_file": "exec-21cccae5-7877-4a40-b421-dcfebdcf9f1d.png",
+      "original_sha256": "6edba040e734aa05b2b295c1b84ea6c439c6be8d244f68271a8bcd09b8f34aac",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (bespoke log cabin); https://www.quinnoffsite.com/timber-frame-garden-rooms-1",
+      "visible_differences_recorded": [
+        "Framing: the building spans about 80% of the image width, above the brief's 76% cap; fully in frame with about 8-12% clear each side.",
+        "Layout, finish and roof choices are illustrative and do not show a fixed model (as briefed)."
+      ]
+    }
+  ]
+}
