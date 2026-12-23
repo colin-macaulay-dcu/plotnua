@@ -1,0 +1,73 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-6",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-6-concepts at 86503ce6 (text prompts only; no image inputs), 23 Dec 2026; review note claude/living-in-the-garden-batch-6-private-review-2026-12-23.md.",
+  "statement": "I approve all three Batch 6 images for production: Shanette (9e7ad6304462537e.webp), Essex Garden Studios (cc75807790d495d2.webp) and Modular Innovations (1d72dc3f2de80b58.webp), reviewed on preview/living-garden-batch-6-concepts at 86503ce6. Keep the existing AI illustration badges and captions.",
+  "held": "Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "F1",
+      "asset": "assets/img/9e7ad6304462537e.webp",
+      "sha256": "9e7ad6304462537ef87a8e6c4cbda30b914497a3cab6b9c4618fba3dc8f87057",
+      "atlas_product_id": "recFqx8QAXYLjWXIt",
+      "collection": "rooms",
+      "organisation": "Shanette Sheds",
+      "product": "Shanette Gold Range Gym & Games Room — 5.2m × 6m",
+      "source_file": "exec-b1e78266-be58-43dd-b2a6-8e5c3b6e953f.png",
+      "original_file": "exec-b1e78266-be58-43dd-b2a6-8e5c3b6e953f.png",
+      "original_sha256": "a6e77f452ca8b2edfcc5dd7c922feb6f32aa54f0654b7ae96f51a97407106f0d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept based on a written case study; https://shanettesheds.ie/private-home-gym-in-kildare-a-shanette-superior-space-built-for-everyday-fitness/",
+      "visible_differences_recorded": [
+        "Framing: about 6% clear margin to the right roof edge, below the brief's 10%; the building is fully in frame on the card.",
+        "Door and window placement is illustrative (as briefed)."
+      ]
+    },
+    {
+      "id": "F2",
+      "asset": "assets/img/cc75807790d495d2.webp",
+      "sha256": "cc75807790d495d21cbd31bb8aa9b445f6103c4cc2a641b9cd5c6848cf204846",
+      "atlas_product_id": "rectxhwR0REkJYhYA",
+      "collection": "rooms",
+      "organisation": "Essex Garden Studios",
+      "product": "Essex Garden Studios Bespoke Garden Studio (Medium)",
+      "source_file": "exec-0d2b94e6-e9c6-4691-baed-1fc3c92e6c46.png",
+      "original_file": "exec-0d2b94e6-e9c6-4691-baed-1fc3c92e6c46.png",
+      "original_sha256": "4ca6addf3c6aaa725bfe73bb1e764bb258a4c6ceb10402a463268f217f4d5d3e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (bespoke); https://essexgardenstudios.co.uk/bespoke-pricing/",
+      "visible_differences_recorded": [
+        "Cladding and the position of openings are illustrative (as briefed)."
+      ]
+    },
+    {
+      "id": "F3",
+      "asset": "assets/img/1d72dc3f2de80b58.webp",
+      "sha256": "1d72dc3f2de80b581c0af0c393261aabcd291db285d4c3f7909d934060f3bebe",
+      "atlas_product_id": "recKwwRCMwUzdqFlX",
+      "collection": "rooms",
+      "organisation": "Modular Innovations",
+      "product": "Modular Innovations Garden Room (10-30m² Range)",
+      "source_file": "exec-076eb58a-e9b5-43cd-9ef5-3f9c02d1eb0c.png",
+      "original_file": "exec-076eb58a-e9b5-43cd-9ef5-3f9c02d1eb0c.png",
+      "original_sha256": "a1b99ab8aa938df6d50256edc879e38167e8f8eea2b77ecbc600ca1502dec5ba",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (10-30 m2 bespoke range); https://modularinnovations.ie/garden-rooms/",
+      "visible_differences_recorded": [
+        "An example configuration, not a particular catalogue model (as briefed)."
+      ]
+    }
+  ]
+}
