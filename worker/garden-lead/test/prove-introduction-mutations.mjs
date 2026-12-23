@@ -61,6 +61,8 @@ const CASES = [
     ["    ...(product ? { product_id: product } : {})", "    "]],
   ['N24', 'a failed write remembered as sent', ['I66'],
     ["  if (!recId) { recent.delete(dk); return UNAVAILABLE(); }", "  if (!recId) { return UNAVAILABLE(); }"]],
+  ['N25', 'privacy version not recorded: the accepted wording can no longer be traced', ['I70', 'I71'],
+    ["    privacy_version: env.INTRO_PRIVACY_VERSION || '',", "    privacy_version: '',"]],
   ['N14', 'honeypot ignored', ['I21'],
     ["  if (cleanText(b.gotcha, 200)) return REFUSED('gotcha');", "  /* honeypot removed */"]]
 ];
@@ -74,13 +76,14 @@ for (const [id, label, owners, ...edits] of CASES) {
     for (const f of ['index.js', 'introduction.js']) copyFileSync(join(ROOT, 'src', f), join(t, 'src', f));
     copyFileSync(join(ROOT, 'wrangler.toml'), join(t, 'wrangler.toml'));
     copyFileSync(join(ROOT, 'airtable-introduction-requests.json'), join(t, 'airtable-introduction-requests.json'));
+    copyFileSync(join(ROOT, 'consent-wording-register.json'), join(t, 'consent-wording-register.json'));
     copyFileSync(join(HERE, 'prove-introduction.mjs'), join(t, 'test', 'prove-introduction.mjs'));
     writeFileSync(join(t, 'package.json'), '{"type":"module"}');
     const p = join(t, 'src', 'introduction.js'); let s = readFileSync(p, 'utf8');
     for (const [a, b] of edits) { if (s.split(a).length !== 2) throw new Error('VACUOUS:anchor not unique/found: ' + a.slice(0, 50)); s = s.replace(a, b); }
     writeFileSync(p, s);
     let out = '', code = 0;
-    try { out = execFileSync(process.execPath, [join(t, 'test', 'prove-introduction.mjs')], { encoding: 'utf8' }); }
+    try { out = execFileSync(process.execPath, [join(t, 'test', 'prove-introduction.mjs')], { encoding: 'utf8', env: { ...process.env, PN_REPO_ROOT: join(ROOT, '..', '..') } }); }
     catch (e) { out = (e.stdout || '') + (e.stderr || ''); code = 1; }
     const got = failedIds(out);
     if (code === 0 || got.size === 0) { verdict = 'BLIND'; detail = out.split('\n').slice(-3).join(' '); }

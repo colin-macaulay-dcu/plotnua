@@ -42,7 +42,7 @@ const mail = () => calls.filter(c => c.url.startsWith('https://api.resend.com/')
 const env = (o = {}) => ({
   ORIGIN, LEAD_PUBLIC_ENABLED: 'false', WRITES_ENABLED: 'false', EMAIL_ENABLED: 'false',
   INTRO_PUBLIC_ENABLED: 'false', INTRO_WRITES_ENABLED: 'true', INTRO_NOTIFY_ENABLED: 'false',
-  INTRO_PRIVACY_VERSION: '2026-12-INTRODUCTIONS-V1',
+  INTRO_PRIVACY_VERSION: '2027-01-INTRODUCTIONS-V1',
   LEAD_PREVIEW_KEY: KEY, AIRTABLE_BASE: 'appSTUB', AIRTABLE_TOKEN: 'patSTUB', ...o
 });
 const NAME = 'Róisín Testperson', EMAIL = 'roisin.private@example.com', DESC = 'A small studio at the end of a long private garden';
@@ -322,14 +322,63 @@ mailOk = true;
   rmSync(t, { recursive: true, force: true });
 }
 
+/* ============================ consent wording: retained and recoverable (23 Dec 2026) ======
+   From a synthetic request to the exact sentence the homeowner accepted, using ONLY the written row and the retained,
+   append-only register (consent-wording-register.json); hashes recomputed independently with node:crypto. */
+{
+  const { createHash } = await import('node:crypto');
+  const { execFileSync } = await import('node:child_process');
+  const H = (t) => createHash('sha256').update(t, 'utf8').digest('hex');
+  const REG = JSON.parse(readFileSync(join(HERE, '..', 'consent-wording-register.json'), 'utf8'));
+  const W = REG.consent_wordings;
+  const recover = (row) => W.filter(e => e.kind === row.kind && e.privacy_versions.includes(row.privacy_version))
+    .map(e => e.kind === 'general' ? e.text : e.template.split(e.placeholder).join(row.supplier_name))
+    .filter(t => H(t) === row.consent_text_hash);
+  const gen = W.filter(e => e.kind === 'general'), sup = W.filter(e => e.kind === 'supplier');
+  check('I69', 'the register retains the Worker\'s current wording exactly (general text, supplier template), with correct hashes and unique ids',
+    gen.some(e => e.text === I.GENERAL_CONSENT && e.text_sha256 === H(e.text)) &&
+    sup.some(e => e.template === I.SUPPLIER_CONSENT_TEMPLATE && e.template_sha256 === H(e.template) && e.placeholder === '[supplier name]' && e.template.includes(e.placeholder)) &&
+    new Set(W.map(e => e.id)).size === W.length);
+  const LABEL = (readFileSync(join(HERE, '..', 'wrangler.toml'), 'utf8').match(/^INTRO_PRIVACY_VERSION = "([^"]+)"/m) || [])[1];
+  dupRows = [];
+  let r = await call(good(), {}, { INTRO_PRIVACY_VERSION: LABEL });
+  let row = at()[0] && at()[0].body.records[0].fields;
+  let got = row ? recover(row) : [];
+  check('I70', 'general request: the written row alone (kind, privacy_version, consent_text_hash) recovers exactly one sentence from the register, and it is the wording the homeowner accepted',
+    r.s === 200 && row && row.privacy_version === LABEL && got.length === 1 && got[0] === good().consent_text, row);
+  const src = readFileSync(join(HERE, '..', 'src', 'introduction.js'), 'utf8')
+    .replace('export const INTRO_SUPPLIERS = Object.freeze({});',
+      "export const INTRO_SUPPLIERS = Object.freeze({ 'test-maker': { name: 'Test Maker Ltd', agreement: 'TEST', products: ['recTESTPRODUCT000'] } });");
+  const t = mkdtempSync(join(tmpdir(), 'pn-intro-c-'));
+  writeFileSync(join(t, 'introduction.js'), src); writeFileSync(join(t, 'index.js'), readFileSync(join(HERE, '..', 'src', 'index.js'), 'utf8'));
+  writeFileSync(join(t, 'package.json'), '{"type":"module"}');
+  const Q = await import(pathToFileURL(join(t, 'introduction.js')).href), WQ = (await import(pathToFileURL(join(t, 'index.js')).href)).default;
+  calls = []; Q.resetIntroRateLimit(); Q.resetIntroDuplicates();
+  const accepted = Q.supplierConsent('Test Maker Ltd');
+  const res = await WQ.fetch(req(good({ supplier: 'test-maker', product: 'recTESTPRODUCT000', consent_text: accepted })), env({ INTRO_PRIVACY_VERSION: LABEL }));
+  row = at()[0] && at()[0].body.records[0].fields; got = row ? recover(row) : [];
+  check('I71', 'supplier quote request: the row alone (kind, supplier_name, privacy_version, consent_text_hash) recovers exactly one sentence, naming that supplier, identical to the accepted wording',
+    res.status === 200 && row && row.kind === 'supplier' && got.length === 1 && got[0] === accepted && got[0].includes('Test Maker Ltd'), row);
+  const tamper = row ? recover({ ...row, supplier_name: 'Another Maker' }).length + recover({ ...row, privacy_version: 'UNKNOWN' }).length : 1;
+  check('I71b', 'a row whose supplier or privacy version does not match recovers nothing (the hash binds both)', tamper === 0);
+  rmSync(t, { recursive: true, force: true });
+  let prior = null;
+  try { prior = JSON.parse(execFileSync('git', ['show', 'origin/main:worker/garden-lead/consent-wording-register.json'], { cwd: HERE, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { prior = null; }
+  const kept = !prior || prior.consent_wordings.every(e => JSON.stringify(W.find(x => x.id === e.id)) === JSON.stringify(e));
+  check('I72', 'append-only: every register entry already on main is still present and unchanged' + (prior ? '' : ' (no register on main yet)'), kept);
+  check('I72b', 'the Worker\'s privacy label is in the register and names the notice that carries it',
+    !!LABEL && REG.privacy_versions[LABEL] && W.every(e => e.privacy_versions.every(v => REG.privacy_versions[v])) &&
+    readFileSync(join(process.env.PN_REPO_ROOT || join(HERE, '..', '..', '..'), REG.privacy_versions[LABEL].notice), 'utf8').includes('VERSION = "' + LABEL + '"'));
+}
+
 /* ================================================== airtable spec ====== */
 {
   const spec = JSON.parse(readFileSync(join(HERE, '..', 'airtable-introduction-requests.json'), 'utf8'));
   const byName = Object.fromEntries(spec.table.fields.map(f => [f.name, f]));
-  const written = ['request_id','created_at','kind','supplier_name','homeowner_name','homeowner_email','county','timeframe','description','page','consent_text_hash','privacy_version','status','delete_after','test_record'];
+  const written = ['request_id','created_at','kind','supplier_name','homeowner_name','homeowner_email','county','timeframe','description','page','product_id','consent_text_hash','privacy_version','status','delete_after','test_record'];
   const ch = n => (byName[n] && byName[n].options && byName[n].options.choices || []).map(c => c.name);
   check('I56', 'the Airtable table spec has every field the Worker writes, the retention field, and select choices matching the Worker exactly',
-    spec.table.fields.length === 19 && JSON.stringify(spec.worker_writes.slice().sort()) === JSON.stringify(written.slice().sort()) &&
+    spec.table.fields.length === 20 && byName.product_id && byName.product_id.type === 'singleLineText' && JSON.stringify(spec.worker_writes.slice().sort()) === JSON.stringify(written.slice().sort()) &&
     ['supplier_slug','consent_at','reviewer'].every(n => !byName[n]) &&
     spec.table.name === I.T_INTROS && written.every(n => byName[n]) && byName.retain_reason && spec.table.fields[0].name === 'request_id' &&
     JSON.stringify(ch('timeframe')) === JSON.stringify(Object.values(I.TIMEFRAMES)) && ch('status').includes(I.INTRO_STATUS) &&
