@@ -399,6 +399,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7",
+      "record": "governance/living-garden-batch-7-use-2026-12-23.json",
+      "items": [
+        {
+          "id": "G1",
+          "atlas_product_id": "recBW2vBPcT0kOT1o",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e4694b25808f07f5.webp",
+            "alt": "AI concept illustration of one possible configuration of a long low cedar-clad garden guest studio with a flat roof and charcoal fascia, a wide two-panel sliding glass door showing a bed and reading chair, and a separate picture window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "G2",
+          "atlas_product_id": "recs7HkmTa9mk4yCh",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/06ad38b0409d96e1.webp",
+            "alt": "AI concept illustration of one possible configuration of an anthracite composite-clad garden office with a low flat roof and front overhang lights, dark French doors and a separate window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "G3",
+          "atlas_product_id": "recvwcsiEDuC4FwYx",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a63ca9e95976c039.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact reddish timber-clad garden gym with a flat roof overhang and spotlights, dark glazed double doors with a bench and dumbbell rack inside, two small windows and a timber step",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

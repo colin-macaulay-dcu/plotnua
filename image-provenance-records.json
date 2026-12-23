@@ -56538,6 +56538,171 @@
         "date": "2026-12-23",
         "attests": "Reviewed exec-076eb58a-e9b5-43cd-9ef5-3f9c02d1eb0c.png (web file 1d72dc3f2de80b58.webp) as shown on its Garden Rooms overview card at desktop and 390 x 844 phone sizes on preview/living-garden-batch-6-concepts at 86503ce6, as a concept of one possible configuration, with the recorded differences from its brief, and approved it for production as a labelled AI illustration on that building only (PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-6)."
       }
+    },
+    {
+      "asset": "assets/img/e4694b25808f07f5.webp",
+      "sha256": "e4694b25808f07f5caff8dae462a2c9bee57e636b20c4776f114ab30e45cdc6e",
+      "bytes": 277770,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 7 overview tile concept illustration (G1), Garden Rooms: Modern Garden Guest Room (one possible configuration of a made-to-order building)",
+      "decision_ref": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7",
+      "atlas_product_id": "recBW2vBPcT0kOT1o",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-23"
+      },
+      "prompt": "Generate a fresh text-only photorealistic architectural concept for a garden building overview card. 4:3 landscape, show one whole garden building with generous clear margins on all sides and the roof fully visible. Natural diffused daylight in a believable Irish garden. No text, logos, people or watermarks. One possible bespoke guest-room configuration. A long low warm cedar-clad single-storey garden guest studio, flat roof with slim charcoal aluminium fascia matching the glazing. One wide two-panel lift-and-slide door set off-centre on the long façade and a modest independent picture window towards the opposite end. A subtle view of a bed and a reading chair through the glazing. Natural stone path and soft planting. View from the front right. Original arrangement using the documented cedar and aluminium options.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-7-Generation-Record.json supplied by Colin MacAulay (founder) on 23 Dec 2026, stored word for word. The record states zero image inputs (reference_inputs []). The card's source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://moderngardenrooms.ie/garden-guest-rooms/",
+      "original": {
+        "filename": "exec-e13d19b6-21a5-4100-84a5-de8583af2b6e.png",
+        "sha256": "415599ed710d87310e49d056a45ecaf55b4baba7e748cdd24130307ec7933eef",
+        "bytes": 3129639,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-e13d19b6-21a5-4100-84a5-de8583af2b6e.png (hash verified in the build workspace, 23 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-23T16:54:09.184320+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "e4694b25808f07f5caff8dae462a2c9bee57e636b20c4776f114ab30e45cdc6e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 23 Dec 2026, for Atlas record recBW2vBPcT0kOT1o on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-23",
+        "attests": "Reviewed exec-e13d19b6-21a5-4100-84a5-de8583af2b6e.png (web file e4694b25808f07f5.webp) as shown on its Garden Rooms overview card at desktop and 390 x 844 phone sizes on preview/living-garden-batch-7-concepts at fe4703a8, as a concept of one possible configuration, with the recorded differences from its brief, and approved it for production as a labelled AI illustration on that building only (PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7)."
+      }
+    },
+    {
+      "asset": "assets/img/06ad38b0409d96e1.webp",
+      "sha256": "06ad38b0409d96e15bd47616b094cd03fd31d3ee0e88ba17624345bbdd036f2d",
+      "bytes": 218352,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 7 overview tile concept illustration (G2), Garden Rooms: CG Garden Rooms Bespoke Build (one possible configuration of a made-to-order building)",
+      "decision_ref": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7",
+      "atlas_product_id": "recs7HkmTa9mk4yCh",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-23"
+      },
+      "prompt": "Generate a fresh text-only photorealistic architectural concept for a garden building overview card. 4:3 landscape, show one whole garden building with generous clear margins on all sides and the roof fully visible. Natural diffused daylight in a believable Irish garden. No text, logos, people or watermarks. One possible made-to-measure garden office. Distinct anthracite grey composite horizontal board cladding on all visible walls, a visually flat EPDM roof, a short front overhang with discreet lights, a single pair of dark uPVC French doors and one separate double-glazed rectangular window. A modest timber foundation, neat low threshold. Front-left three-quarter view. Spare planting, cool neutral light, a small reading chair visible through the glazing. Configuration and position of openings are illustrative.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-7-Generation-Record.json supplied by Colin MacAulay (founder) on 23 Dec 2026, stored word for word. The record states zero image inputs (reference_inputs []). The card's source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://cggardenrooms.com/bespoke-garden-rooms/",
+      "original": {
+        "filename": "exec-085b9b3a-db7e-4bec-b130-8204aab25595.png",
+        "sha256": "e127fe85f8b2c857b1683825ac6f4a0e164a61a445cce4e03c97895428401b66",
+        "bytes": 2862567,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-085b9b3a-db7e-4bec-b130-8204aab25595.png (hash verified in the build workspace, 23 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-23T16:54:34.736371+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "06ad38b0409d96e15bd47616b094cd03fd31d3ee0e88ba17624345bbdd036f2d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 23 Dec 2026, for Atlas record recs7HkmTa9mk4yCh on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-23",
+        "attests": "Reviewed exec-085b9b3a-db7e-4bec-b130-8204aab25595.png (web file 06ad38b0409d96e1.webp) as shown on its Garden Rooms overview card at desktop and 390 x 844 phone sizes on preview/living-garden-batch-7-concepts at fe4703a8, as a concept of one possible configuration, with the recorded differences from its brief, and approved it for production as a labelled AI illustration on that building only (PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7)."
+      }
+    },
+    {
+      "asset": "assets/img/a63ca9e95976c039.webp",
+      "sha256": "a63ca9e95976c039b10318bad0acc387b400ef3f1cab104d97a598b9439374a3",
+      "bytes": 259670,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 7 overview tile concept illustration (G3), Garden Rooms: Cabin Master Garden Gym 4m x 3m (one possible configuration of a made-to-order building)",
+      "decision_ref": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7",
+      "atlas_product_id": "recvwcsiEDuC4FwYx",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-23"
+      },
+      "prompt": "Generate a fresh text-only photorealistic architectural concept for a garden building overview card. 4:3 landscape, show one whole garden building with generous clear margins on all sides and the roof fully visible. Natural diffused daylight in a believable Irish garden. No text, logos, people or watermarks. One possible bespoke 4 m by 3 m garden gym configuration. Compact single-storey redwood timber clad garden building, subtle flat roof with shallow overhang and recessed spotlights, one set of dark glazed uPVC doors and two modest separate windows. Through the glazing show a simple bench and dumbbell rack. Wide three-quarter view showing the entire structure and modest step. Distinct warm reddish timber, no excessive styling. This is a size-specific concept of a possible layout.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-7-Generation-Record.json supplied by Colin MacAulay (founder) on 23 Dec 2026, stored word for word. The record states zero image inputs (reference_inputs []). The card's source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.cabinmaster.co.uk/garden-room-prices",
+      "original": {
+        "filename": "exec-cd8ffc85-7192-4547-968a-ee0126d21bb1.png",
+        "sha256": "b71e101bfb0d39db0032b4b7caf1c487a838d4d8a3aa770c6a307b05a84c57fc",
+        "bytes": 3008263,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-cd8ffc85-7192-4547-968a-ee0126d21bb1.png (hash verified in the build workspace, 23 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-23T16:54:53.856593+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "a63ca9e95976c039b10318bad0acc387b400ef3f1cab104d97a598b9439374a3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 23 Dec 2026, for Atlas record recvwcsiEDuC4FwYx on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-23",
+        "attests": "Reviewed exec-cd8ffc85-7192-4547-968a-ee0126d21bb1.png (web file a63ca9e95976c039.webp) as shown on its Garden Rooms overview card at desktop and 390 x 844 phone sizes on preview/living-garden-batch-7-concepts at fe4703a8, as a concept of one possible configuration, with the recorded differences from its brief, and approved it for production as a labelled AI illustration on that building only (PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7)."
+      }
     }
   ],
   "legacy_undeclared": [
