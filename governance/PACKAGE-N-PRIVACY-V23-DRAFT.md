@@ -80,7 +80,7 @@ neither NOOK 10 nor NOOK 20, and it does not confirm sale reporting by referral 
 | Notice says | What the system does | Evidence |
 |---|---|---|
 | Collects name, email, county, timeframe, optional description | The Worker accepts only these homeowner fields. County must be one of 32 counties, timeframe one of five values, description at most 1,000 characters | `introduction.js` handler: `ALLOWED` keys, `COUNTIES`, `TIMEFRAMES`; Airtable fields `homeowner_name`, `homeowner_email`, `county`, `timeframe`, `description` |
-| Records page, product, supplier, date/time, reference, permission wording | Writes `page`, `product_id` (product quotes only), `supplier_name`, `created_at`, `request_id` (`PNI-…`), `consent_text_hash` (SHA-256 of the exact sentence shown) and `privacy_version` | `fields` object in `handleIntroduction`; spec `airtable-introduction-requests.json` (20 fields); I56 and I57 |
+| Records page, product, supplier, date/time, reference, permission wording | Writes `page`, `product_id` (product quotes only), `supplier_name`, `created_at`, `request_id` (`PNI-…`), `consent_text_hash` (SHA-256 of the exact sentence shown) and `privacy_version` | `fields` object in `handleIntroduction`; spec `airtable-introduction-requests.json` (20 fields); I56 and I57; the wording is recoverable from the row alone through the retained register (§3B) |
 | No phone, Eircode, address or IP address recorded | None of these are accepted keys. The rate limit is one global in-memory counter, with no per-IP key. No `console` logging | `ALLOWED` list; `hits.set('intro', …)`; no `console.` in `introduction.js` |
 | Timing and honeypot not mentioned | `elapsed_ms` and `gotcha` are checked and then discarded, never stored | handler: checked before any field, absent from `fields` |
 | Named-supplier quotes only for suppliers with a written agreement, only covered products | `supplier` must be in `INTRO_SUPPLIERS`, and `product` must be in that entry's `products`; otherwise the request is refused and nothing is written. Both lists ship empty | I01, I58–I61 |
@@ -130,6 +130,74 @@ code.
 8. **Delete or withdraw on request (process).** This is manual: a person deletes the row. No code is needed, but it
    must be done within the statutory period.
 
+## 3B · Consent trace: from a request to the exact wording accepted (added 23 Dec 2026)
+
+**What the row holds.** The row keeps `kind`, `supplier_name`, `privacy_version` and `consent_text_hash`. The Worker
+refuses a request unless the sentence the page sent hashes to the canonical sentence. That is `GENERAL_CONSENT`, or
+`SUPPLIER_CONSENT_TEMPLATE` with the allow-listed trading name in place of `[supplier name]`. It then stores that
+canonical hash, and `privacy_version` = `INTRO_PRIVACY_VERSION`.
+
+**The gap before this revision.** The wording existed only as constants in the deployed Worker source. A future change
+of wording would have left old hashes resolvable only by digging through git history. No record said which wording
+went with which notice version, so "a record of the exact permission wording you agreed to" was not independently
+supported.
+
+**The fix (design).** `worker/garden-lead/consent-wording-register.json` is the retained source.
+- It is **append-only**. Each wording has an id (`PNI-CONSENT-GENERAL-1`, `PNI-CONSENT-SUPPLIER-1`), its exact text or
+  template, its hash and the privacy versions it was used under.
+- Each privacy version maps to the notice that carries it (`2027-01-INTRODUCTIONS-V1` →
+  `atlas-tools/privacy_v23_layer.py`, `#introductions`).
+- A change of wording therefore means a **new** entry plus a new privacy label. Existing entries are never edited.
+
+**Recovery.** For a row, rebuild each register sentence of the row's `kind` listed under its `privacy_version`
+(inserting `supplier_name` for a supplier template). Keep the one whose SHA-256 equals `consent_text_hash`.
+`node test/trace-consent.mjs <hash> <privacy_version> [supplier_name]` does this.
+
+**Proofs.**
+
+| ID | What it proves |
+|---|---|
+| I69 | The register holds the Worker's exact current wording, with correct hashes and unique ids. |
+| I70 | A synthetic general request through the Worker recovers exactly one sentence, the one sent, using only the written row and the register (hashes recomputed independently with `node:crypto`). |
+| I71 | The same for a synthetic supplier quote request (disposable allow-list); the recovered sentence names that supplier. |
+| I71b | Changing the row's supplier or privacy version recovers nothing. |
+| I72 | Append-only: every register entry already on main is still present and unchanged. |
+| I72b | The Worker's privacy label is in the register and names the notice file that declares it. |
+| N25 | Mutation: dropping `privacy_version` from the row is caught by I70 and I71. |
+| prove-privacy-v23 W7 | The register holds the sentences the pages render (`plotnua_introductions.py`) and maps this notice's label to this notice. |
+
+The notice wording ("a record of the exact permission wording you agreed to") now agrees with the design and is
+unchanged.
+
+## 3C · V23 against pending V22 (PR #147): overlap and release order
+
+V22 (`dev/privacy-v22-final`, 1612681e, based on d04cc397) is **stale**. Its last anchor, `Last updated: November 2026`,
+no longer exists on main, which already says December 2026, so it must be rebased before release whatever the order.
+With that one anchor adjusted, tested mechanically on current main:
+
+| Section | V22 | V23 | Overlap |
+|---|---|---|---|
+| §2 | none | pointer to §6A | none |
+| §3 | none | one purpose bullet | none |
+| §5 | new "Correspondence with artists, suppliers, partners and enquirers" | none | **Scope only.** V22's sub-section covers correspondence "outside the forms and registers described elsewhere". Introduction requests are a form described in §6A, so they stay with V23. After an introduction, any further email with the homeowner falls under §6A's "reply to you", not V22's. Consistent; no wording change. |
+| §6A | none | new section | none |
+| §8 | business contacts / Host Art wording | none | none |
+| §10 | Resend and Anthropic paragraphs (anchor: Resend sentence) | one sentence before the Idea Board line, naming Resend as "the same email delivery service" | Different anchors in the same section. Both orders give an identical page. |
+| §11 | rewrites the "legitimate interests in operating and improving the website" bullet | adds a 6A bullet before the "taking steps at the visitor's request" bullet | Adjacent bullets, no textual collision. Both orders give an identical page. |
+| §12 | two retention lines after the PlotArt business line | one line after the supplier-enquiries line | Different anchors. Both orders give an identical page. |
+| "Last updated" | changes it | leaves it | V22's anchor must be rebased. V23 sets the month only at its own release. |
+
+- **Text:** V22 then V23, and V23 then V22, produce **byte-identical** pages. V23 stays exactly reversible either way.
+- **Code overlap:** both change `privacy_v21_layer.without_v21()` to remove the layer above V21 first. Whichever
+  merges second chains them: `without_v21` → `without_v22` → `without_v23`.
+
+**Proposed release order.**
+1. **V23 when the introduction flow is ready for its private test**, independently of V22. V22 carries its own
+   conditions (outreach suspension, legal interpretation, the billing entity), and nothing in V23 depends on V22.
+2. **V22 rebased afterwards**, adding the chain step above.
+
+If you approve both together, one release with V22 then V23 works just as well.
+
 ## 4 · Private end-to-end test: when and what
 
 Run it only once **both** of these are approved and in place:
@@ -143,11 +211,46 @@ Steps (Package N §4 C–D):
 3. `PNL_PREVIEW_KEY=… node worker/garden-lead/test/e2e-private.mjs` sends one marked general request through the
    preview gate. No supplier is named or contacted.
 4. Check by hand:
-   - one row, with `test_record` ticked, `product_id` empty and `delete_after` 12 months ahead;
-   - one founder email with no name, email or description;
-   - the same reference returned on a repeat submission, with no second row.
-5. Retention: set that row's `delete_after` to yesterday, and confirm the next 03:23 UTC run deletes it.
+   - two rows, with `test_record` ticked, `product_id` empty and `delete_after` 12 months ahead;
+   - two founder emails with no name, email or description;
+   - the same reference returned on a repeat submission, with no extra row.
+5. **Retention (mandatory, all three).** The run makes two marked rows (D2 and D12d).
+   - **Expired row:** backdate the first row's `delete_after`, with `retain_reason` empty. The next 03:23 UTC run must
+     delete it.
+   - **Retained row:** backdate the second row and set `retain_reason`. The same run must keep it, unchanged.
+   - **Release:** clear the second row's `retain_reason`. The following run must delete it.
+   - If any overdue row without a `retain_reason` survives a run, step D **fails**.
+   - The consent trace (`trace-consent.mjs`) must recover the general sentence from each row.
 6. Switch writes and notices back off until the NOOK scope is confirmed.
 
 The product path (NOOK 10 and NOOK 20) is not tested against production until NOOK confirms in writing. It is covered
 by the local Worker proofs I58–I68, which use a disposable allow-list and stubs.
+
+## 5 · Future NOOK configuration (recorded 23 Dec 2026; NOT applied, the allow-list stays empty)
+
+Apply only after NOOK confirms in writing that the direct-introduction trial covers both models **and** that NOOK will
+report completed sales by PlotNua's referral reference. Both entries must carry the readable product name with the
+Atlas id:
+
+| Atlas id | Product name (as on Living in the Garden) | NOOK page |
+|---|---|---|
+| `recDa5vihxcYG9xoH` | NOOK 10 | https://nookprefab.com/pages/nook-base-garden-room |
+| `rectQX4XpBbD6H3LU` | NOOK 20 | https://nookprefab.com/pages/nook-double-garden-room/ |
+
+Target shape:
+- **Worker `INTRO_SUPPLIERS`:**
+  ```
+  'nook-prefab': { name: 'NOOK Prefab', agreement: '<date and ref of Dimple's written confirmation>',
+                   products: { recDa5vihxcYG9xoH: 'NOOK 10', rectQX4XpBbD6H3LU: 'NOOK 20' } }
+  ```
+- **Site config:** `atlas-tools/release/plotnua-introductions.json` `suppliers` gets the same entry (P07 requires the two
+  to match).
+
+The internal notice would then read `Product: NOOK 10 (recDa5vihxcYG9xoH)`.
+
+This needs one small Worker change, proposed but not made here:
+- `products` becomes an id-to-name map;
+- the scope check and the notice read it;
+- tests I58–I68 and W4 are extended to require the name.
+
+It ships with the NOOK entry, for your approval. The notice wording ("the product") already covers a name.

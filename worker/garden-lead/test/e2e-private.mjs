@@ -57,6 +57,13 @@ r = await post(base({ product: 'recDa5vihxcYG9xoH' }));
 check('D12b', 'a product (NOOK 10) without a covered supplier -> refused: quote requests stay off', r.s === 400 && r.j.field === 'product', r);
 r = await post(base({ supplier: 'nook-prefab', product: 'rectQX4XpBbD6H3LU' }));
 check('D12c', 'NOOK + NOOK 20 -> refused: NOOK is not on the allow-list', r.s === 400 && (r.j.field === 'supplier' || r.j.field === 'product'), r);
+// 23 Dec 2026: a SECOND marked row, for the mandatory retained-row check (D17b). Same founder mailbox, plus-addressed,
+// so it is a different request (not a duplicate). 5 requests in this minute, within the limit.
+const EMAIL2 = EMAIL.replace('@', '+retain@');
+r = await post(base({ email: EMAIL2, description: 'STEP D PRIVATE TEST (retained-row check) - not a homeowner.' }));
+const ref2 = r.j.reference || '(none)';
+check('D12d', 'second marked request (for the retained-row check) accepted with its own reference',
+  r.s === 200 && /^PNI-\d{8}-[0-9A-F]{8}$/.test(ref2) && ref2 !== ref && !r.j.duplicate, r);
 
 
 // 4 · abuse control: the per-isolate limit (10 a minute). Requests are refused ones, so nothing is written.
@@ -65,17 +72,24 @@ let limited = false;
 for (let i = 0; i < 25 && !limited; i++) { const x = await post(base({ gotcha: 'rate-limit-probe' })); if (x.s === 429) limited = true; }
 console.log(`${limited ? 'PASS' : 'NOTE'}  D13 rate limit ${limited ? 'answered slow_down (429) within 25 refused requests' : 'not observed (requests spread across isolates); honeypot still refused every one'}`);
 
-console.log(`\nSTEP D AUTOMATED · ${pass} passed, ${fail} failed · reference ${ref}\n`);
-console.log(`Verify by hand and record each result:
-  D14 Airtable "Introduction Requests" holds exactly ONE new row, ${ref}: kind general, status RECEIVED, test_record ticked,
-      delete_after 12 months ahead, product_id EMPTY, consent_text_hash present, privacy_version = the published notice's
-      label. No row exists for D3–D13 (the D12a repeat returned the same reference and added no row).
-  D15 ${EMAIL.replace(/@.*/, '@…')} / the NOTIFY_TO inbox has exactly ONE email "PlotNua introduction request ${ref}"
-      showing reference, Supplier "General (no supplier named)", County Dublin, Timeframe "Not sure yet",
-      and NO name, email address or description.
-  D16 No supplier forwarding: the Resend log shows that one email with a single recipient (NOTIFY_TO); nothing to any supplier.
-  D17 Retention: set the row's delete_after to yesterday; after the next daily run (03:23 UTC) the row is gone
-      (check it is also absent from views; note Airtable's trash keeps it restorable for the plan's period).
+console.log(`\nSTEP D AUTOMATED · ${pass} passed, ${fail} failed · references ${ref} (expiry) and ${ref2} (retained)\n`);
+console.log(`Verify by hand and record each result. Step D is NOT complete until D14-D18 are all recorded as passed;
+D17a-D17c (expired row deleted, retained row kept, retained row deleted once released) are MANDATORY.
+  D14 Airtable "Introduction Requests" holds exactly TWO new rows, ${ref} and ${ref2}: kind general, status RECEIVED,
+      test_record ticked, delete_after 12 months ahead, product_id EMPTY, consent_text_hash present, privacy_version =
+      the published notice's label. No row exists for D3-D13 (the D12a repeat returned the same reference, no row).
+      Trace the consent: rebuild the sentence from consent-wording-register.json for that privacy_version and check
+      sha256(sentence) equals the row's consent_text_hash (worker/garden-lead: node test/trace-consent.mjs <hash> <version>).
+  D15 The NOTIFY_TO inbox has exactly TWO emails, "PlotNua introduction request ${ref}" and "... ${ref2}", each showing
+      reference, Supplier "General (no supplier named)", County Dublin, Timeframe "Not sure yet", and NO name, email
+      address or description.
+  D16 No supplier forwarding: the Resend log shows those two emails, each with a single recipient (NOTIFY_TO).
+  D17a EXPIRED ROW (mandatory): set ${ref}'s delete_after to yesterday, retain_reason EMPTY.
+  D17b RETAINED ROW (mandatory): set ${ref2}'s delete_after to yesterday AND retain_reason "STEP D retained-row check".
+       After the next daily run (03:23 UTC): ${ref} is GONE (deleted, not anonymised; it appears only in Airtable's trash)
+       and ${ref2} is STILL PRESENT, unchanged.
+  D17c RELEASE (mandatory): clear ${ref2}'s retain_reason. After the following daily run, ${ref2} is GONE.
+       If either run leaves an overdue unretained row, step D FAILS: deletion is not working as the notice says.
   D18 Afterwards set INTRO_WRITES_ENABLED and INTRO_NOTIFY_ENABLED back to "false" unless step F is approved,
       leave INTRO_RETENTION_ENABLED="true", and re-run D1 to confirm public submissions are still closed.`);
 process.exit(fail ? 1 : 0);

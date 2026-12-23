@@ -1,0 +1,34 @@
+{
+  "_purpose": "Package N consent wording register (23 Dec 2026, draft for founder approval). APPEND-ONLY: an entry is never edited or removed once any request has been recorded under it. It is the retained source of the exact permission wording behind every Introduction Requests row: a row's consent_text_hash is the SHA-256 of the sentence rebuilt from this register and the row alone (general: text; supplier: template with supplier_name in place of the placeholder), and its privacy_version names the notice that was live. Proved by test/prove-introduction.mjs I69-I72 and atlas-tools/prove-privacy-v23.py W7.",
+  "consent_wordings": [
+    {
+      "id": "PNI-CONSENT-GENERAL-1",
+      "kind": "general",
+      "text": "I agree that PlotNua may use the information I provide to review my enquiry and contact me about my project. My contact details will not be shared with a supplier without my further permission.",
+      "text_sha256": "d9fb17ad2d4cdb7e99a334e59bec2ab6edeae844d6cb3b858f4362bcac85df18",
+      "privacy_versions": [
+        "2027-01-INTRODUCTIONS-V1"
+      ],
+      "first_recorded": null
+    },
+    {
+      "id": "PNI-CONSENT-SUPPLIER-1",
+      "kind": "supplier",
+      "template": "I agree that PlotNua may share my enquiry and contact details with [supplier name] so they can contact me about this project.",
+      "placeholder": "[supplier name]",
+      "template_sha256": "650007fc5c6c60f1027935774e1e13ac4ed91fe5d1a0cc9107d859e844ea620f",
+      "privacy_versions": [
+        "2027-01-INTRODUCTIONS-V1"
+      ],
+      "first_recorded": null
+    }
+  ],
+  "privacy_versions": {
+    "2027-01-INTRODUCTIONS-V1": {
+      "notice": "atlas-tools/privacy_v23_layer.py",
+      "marker": "PLOTNUA-INTRODUCTIONS-PRIVACY-V23",
+      "section": "privacy.html#introductions",
+      "status": "draft, not published"
+    }
+  }
+}

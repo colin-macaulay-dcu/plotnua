@@ -8,6 +8,7 @@ Package N Worker actually does:
       description (the Worker's own founderNotice() is run);
   W5  deletion date = request + 12 months; the daily cron deletes rows past it unless a retain_reason is set;
   W6  the Worker's privacy version label equals this notice's.
+  W7  the accepted wording is retained (consent-wording-register.json) and matches the pages and this notice's label.
 Run: python3 atlas-tools/prove-privacy-v23.py      (reads privacy.html; applies V23 in memory if it is not live yet)
 """
 import json, pathlib, re, subprocess, sys
@@ -81,6 +82,19 @@ toml = (W / "wrangler.toml").read_text(encoding="utf-8")
 ok(re.search(r'crons = \["23 3 \* \* \*"\]', toml) is not None, "W5 the daily deletion run must be scheduled")
 m = re.search(r'^INTRO_PRIVACY_VERSION = "([^"]+)"', toml, re.M)
 ok(m and m.group(1) == V.VERSION, "W6 the Worker's INTRO_PRIVACY_VERSION must equal the notice's version label")
+# W7 (23 Dec 2026): the exact permission wording is retained and traceable. The register (append-only) holds the
+# Worker's sentences and the page renderer's sentences, and maps this notice's label to this notice.
+reg = json.loads((W / "consent-wording-register.json").read_text(encoding="utf-8"))
+import plotnua_introductions as PI  # noqa: E402
+gen = [e for e in reg["consent_wordings"] if e["kind"] == "general"]
+sup = [e for e in reg["consent_wordings"] if e["kind"] == "supplier"]
+ok(any(e["text"] == PI.GENERAL_CONSENT for e in gen) and any(e["template"] == PI.SUPPLIER_CONSENT_TEMPLATE for e in sup),
+   "W7 the register must hold exactly the sentences the pages render (plotnua_introductions.py)")
+pv = reg["privacy_versions"].get(V.VERSION)
+ok(pv is not None and pv["notice"] == "atlas-tools/privacy_v23_layer.py" and pv["marker"] == V.MARKER
+   and all(V.VERSION in e["privacy_versions"] for e in gen + sup),
+   "W7 the register must map this notice's label to this notice, for every current wording")
+ok("a record of the exact permission wording you agreed to" in sec, "W7 the notice must say the permission wording is recorded")
 if bad:
     print("PRIVACY V23 · FAILED"); [print("  " + b) for b in bad]; sys.exit(1)
 print("PRIVACY V23 · OK — %s, exactly reversible on V21, matches the Package N Worker (fields, scope, manual handoff, internal notice, deletion)"
