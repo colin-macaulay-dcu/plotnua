@@ -322,6 +322,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-5",
+      "record": "governance/living-garden-batch-5-use-2026-12-23.json",
+      "items": [
+        {
+          "id": "E1",
+          "atlas_product_id": "recD12mXzhW3zEo1K",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b425c5b775881e56.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact cedar-clad garden room with a low flat roof, a white-framed glazed door, a white-framed window and small downlights under the front eave",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "E2",
+          "atlas_product_id": "rectzAkJGyN8fctMv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f0eacd7da69bd5e4.webp",
+            "alt": "AI concept illustration of one possible configuration of a cedar-clad garden music studio with charcoal trims, a dark glazed door on the right, a horizontal dark-framed window on the left and small downlights under the eave",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

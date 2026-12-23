@@ -1,0 +1,55 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-5",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-5-concepts at 43131411 (text prompts only; no image inputs), 23 Dec 2026; review note claude/living-in-the-garden-batch-5-private-review-2026-12-23.md.",
+  "statement": "I approve both Batch 5 images for production: Ballyfree Garden Sheds (b425c5b775881e56.webp) and Oeco Garden Rooms (f0eacd7da69bd5e4.webp), reviewed on preview/living-garden-batch-5-concepts at 43131411. Keep the AI illustration badges and current captions.",
+  "held": "Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "E1",
+      "asset": "assets/img/b425c5b775881e56.webp",
+      "sha256": "b425c5b775881e56fdfc66327a0fb6d0a8d6fa6410ecff223761fc5c4c353b25",
+      "atlas_product_id": "recD12mXzhW3zEo1K",
+      "collection": "rooms",
+      "organisation": "Ballyfree Garden Sheds",
+      "product": "Ballyfree Garden Sheds — Garden Room",
+      "source_file": "exec-3cc664c9-9647-48da-be76-5793199bfffc.png",
+      "original_file": "exec-3cc664c9-9647-48da-be76-5793199bfffc.png",
+      "original_sha256": "6d0f0522260142856c5e34afd4dd15cae7d2b4c7b6387f2b567853dfdbdef58e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (made-to-order); product page https://ballyfreegardensheds.ie/product/garden-room/",
+      "visible_differences_recorded": [
+        "Door: a white French double door where the brief asked for one simple white PVC door.",
+        "Framing: about 7.5% clear margin on the right, below the brief's 8%; the building is fully in frame on the card."
+      ]
+    },
+    {
+      "id": "E2",
+      "asset": "assets/img/f0eacd7da69bd5e4.webp",
+      "sha256": "f0eacd7da69bd5e45e2b9a1b2461abb15343348921cee0a25101103078815dd9",
+      "atlas_product_id": "rectzAkJGyN8fctMv",
+      "collection": "rooms",
+      "organisation": "Oeco Garden Rooms",
+      "product": "Oeco Soundproof Garden Room (Music Room)",
+      "source_file": "exec-1a082323-a005-4903-af13-368b93d1205f.png",
+      "original_file": "exec-1a082323-a005-4903-af13-368b93d1205f.png",
+      "original_sha256": "00929bbbfc21de7a5d0f34f5e2a037bcbde9dcce0d17b7b4d408c098b87b7e1e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (made-to-order); product page https://www.oecogardenrooms.co.uk/soundproof-garden-rooms.html",
+      "visible_differences_recorded": [
+        "Framing: about 6% clear margin each side, below the brief's 8%; the building is fully in frame on the card."
+      ]
+    }
+  ]
+}
