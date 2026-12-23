@@ -1,0 +1,75 @@
+{
+  "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-7",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-23",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Private review branch preview/living-garden-batch-7-concepts at fe4703a8 (text prompts only; no image inputs), 23 Dec 2026; review note claude/living-in-the-garden-batch-7-private-review-2026-12-23.md.",
+  "statement": "I approve all three Batch 7 images for production: Modern Garden Guest Room (e4694b25808f07f5.webp), CG Garden Rooms Bespoke Build (06ad38b0409d96e1.webp), and Cabin Master Garden Gym 4 × 3 m (a63ca9e95976c039.webp), reviewed on preview/living-garden-batch-7-concepts at fe4703a8. Keep the existing AI illustration badges and captions.",
+  "held": "Green Retreats G2, Zomes ZomeOffice and Modular House The Living are not part of this decision.",
+  "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+  "items": [
+    {
+      "id": "G1",
+      "asset": "assets/img/e4694b25808f07f5.webp",
+      "sha256": "e4694b25808f07f5caff8dae462a2c9bee57e636b20c4776f114ab30e45cdc6e",
+      "atlas_product_id": "recBW2vBPcT0kOT1o",
+      "collection": "rooms",
+      "organisation": "Modern Garden Rooms",
+      "product": "Modern Garden Guest Room",
+      "source_file": "exec-e13d19b6-21a5-4100-84a5-de8583af2b6e.png",
+      "original_file": "exec-e13d19b6-21a5-4100-84a5-de8583af2b6e.png",
+      "original_sha256": "415599ed710d87310e49d056a45ecaf55b4baba7e748cdd24130307ec7933eef",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (bespoke guest room); https://moderngardenrooms.ie/garden-guest-rooms/",
+      "visible_differences_recorded": [
+        "Framing: the right fascia ends about 3% (37 px of 1200) inside the image, tighter than the brief's 'generous margins'; fully in frame on the card (about 11 px clear).",
+        "Arrangement is an original configuration using the documented cedar and aluminium options (as briefed)."
+      ]
+    },
+    {
+      "id": "G2",
+      "asset": "assets/img/06ad38b0409d96e1.webp",
+      "sha256": "06ad38b0409d96e15bd47616b094cd03fd31d3ee0e88ba17624345bbdd036f2d",
+      "atlas_product_id": "recs7HkmTa9mk4yCh",
+      "collection": "rooms",
+      "organisation": "CG Garden Rooms (CG Joinery)",
+      "product": "CG Garden Rooms Bespoke Build",
+      "source_file": "exec-085b9b3a-db7e-4bec-b130-8204aab25595.png",
+      "original_file": "exec-085b9b3a-db7e-4bec-b130-8204aab25595.png",
+      "original_sha256": "e127fe85f8b2c857b1683825ac6f4a0e164a61a445cce4e03c97895428401b66",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (made to measure); https://cggardenrooms.com/bespoke-garden-rooms/",
+      "visible_differences_recorded": [
+        "Roof: reads as a very shallow low-pitched slab rather than strictly flat.",
+        "Configuration and position of openings are illustrative (as briefed)."
+      ]
+    },
+    {
+      "id": "G3",
+      "asset": "assets/img/a63ca9e95976c039.webp",
+      "sha256": "a63ca9e95976c039b10318bad0acc387b400ef3f1cab104d97a598b9439374a3",
+      "atlas_product_id": "recvwcsiEDuC4FwYx",
+      "collection": "rooms",
+      "organisation": "Cabin Master",
+      "product": "Cabin Master Garden Gym 4m x 3m",
+      "source_file": "exec-cd8ffc85-7192-4547-968a-ee0126d21bb1.png",
+      "original_file": "exec-cd8ffc85-7192-4547-968a-ee0126d21bb1.png",
+      "original_sha256": "b71e101bfb0d39db0032b4b7caf1c487a838d4d8a3aa770c6a307b05a84c57fc",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "Concept of one possible configuration (bespoke 4 m x 3 m); https://www.cabinmaster.co.uk/garden-room-prices",
+      "visible_differences_recorded": [
+        "Framing: the roof overhang sits about 5% from each side, tighter than the brief's 'generous margins'; fully in frame on the card.",
+        "A size-specific concept of a possible layout (as briefed)."
+      ]
+    }
+  ]
+}
