@@ -1,7 +1,7 @@
 {
  "artist": {
   "bio": "Redmond Herrity is a Donegal-based sculptor whose practice is rooted in stone carving. Working with marble and other materials, he creates both portrait sculpture and contemporary forms. His work has been shown at the Royal Hibernian Academy, and he has undertaken public and private commissions.",
-  "county": null,
+  "county": "Donegal",
   "display_name": "Redmond Herrity",
   "founding": false,
   "instagram": "redmondherrity",
@@ -57,10 +57,30 @@
    "dhash": "7859d666f1e0f010",
    "source_sha256": "0d7c3db2e5582824597bcd15c54c954dd0a52fda283de09251f922506241236d",
    "stem": "reclining-figure-4"
+  },
+  {
+   "dhash": "1bcececce9ecece8",
+   "source_sha256": "fa296f4f1a3b41ed0429134b6992b2b968678d3fece9244317526684da4d65ae",
+   "stem": "sandstone-cable-reel-1"
+  },
+  {
+   "dhash": "09381e0f0e19199f",
+   "source_sha256": "f16f4bcfd27e7eb57809afd3ee30d9ca9f05c3a729b2cfc036d3ea8e2bff6c15",
+   "stem": "sandstone-cable-reel-2"
+  },
+  {
+   "dhash": "c883c5c68686c3c3",
+   "source_sha256": "7c69288d0f8733dfd709a844530c0943bb355c7b3be58fe8389d36c00aa5c2a9",
+   "stem": "sandstone-cable-reel-3"
+  },
+  {
+   "dhash": "8d85e479789ac163",
+   "source_sha256": "5f901029fc356ba9926bd6bc751190f7ddab1deb138408cb08788d1e5d16ca79",
+   "stem": "untitled-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-22T23:12:06.550Z",
+  "approved_at": "2026-12-23T08:56:22.447Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-22T23:12:06.550Z",
   "licence_accepted_at": "2026-12-22T22:36:23.716Z",
@@ -68,7 +88,7 @@
   "permission_ref": "PA-PERM-azb9gvrc3on",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -205,12 +225,180 @@
    ],
    "materials": "Carrara Marble",
    "medium": "Sculpture",
-   "price_eur": 20,
+   "price_eur": 20000,
    "price_on_request": false,
    "slug": "reclining-figure",
    "title": "Reclining Figure",
    "w_cm": 45,
    "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 40,
+   "description": "A recreation of an old woden cable reel made from Drimkeelan Sandstone from Co.Donegal",
+   "h_cm": 90,
+   "id": "w3vz069zaa8",
+   "images": [
+    {
+     "alt": "Sandstone Cable Reel",
+     "aspect": 0.70606,
+     "derivatives": [
+      {
+       "file": "sandstone-cable-reel-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        424,
+        600
+       ]
+      },
+      {
+       "file": "sandstone-cable-reel-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        847,
+        1200
+       ]
+      },
+      {
+       "file": "sandstone-cable-reel-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1412,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2061,
+      2919
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Work in progress in my studio",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "sandstone-cable-reel-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "sandstone-cable-reel-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3060,
+      4080
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Sandstone Cable Reel",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "sandstone-cable-reel-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "sandstone-cable-reel-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4080,
+      3060
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "Sandstone",
+   "medium": "Sculpture",
+   "price_eur": 20000,
+   "price_on_request": false,
+   "slug": "sandstone-cable-reel",
+   "title": "Sandstone Cable Reel",
+   "w_cm": 90,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 100,
+   "description": "I wanted to recreate the idea of the pallet that is mostly discarded after its use for delivery,  and I have replaced the block of stone with a see through box made from glass.",
+   "h_cm": 40,
+   "id": "w8kd3cltpb8",
+   "images": [
+    {
+     "alt": "Verde Marble Pallet with Glass Box",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "untitled-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "untitled-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "untitled-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2460,
+      3280
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Verde Marble and Glass",
+   "medium": "Sculpture",
+   "price_eur": 20000,
+   "price_on_request": false,
+   "slug": "untitled",
+   "title": "Untitled",
+   "w_cm": 45,
+   "year": 2025
   }
  ]
 }

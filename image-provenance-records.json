@@ -55483,6 +55483,60 @@
       "source": "Smartglass International supplied Privacy OFF1.JPG (sha256 8c13ae2d8b411d80d7069c7ade87a6b7b9df02c0ca969de47b0d8f7f69757180), switched private (opaque). Resized to 960 px wide, WebP; all metadata including GPS removed. Never cropped."
     },
     {
+      "asset": "assets/img/5f6a8091d78673ee.webp",
+      "sha256": "5f6a8091d78673ee19b4f26dfb7eb04d9eccb7a6ec43f9abba7a7796fc772d6f",
+      "bytes": 218730,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 3 overview tile illustration (C6), Garden Rooms: The Nova 17.8m Pavillion Sun Room",
+      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA",
+      "atlas_product_id": "recyMjzPUzBOvXD7Q",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-22"
+      },
+      "prompt": "One photorealistic architectural AI illustration, landscape 4:3, whole building centred with margins in simple Irish garden, soft daylight. No branding, people or furniture. Nova PAV-5040 timber sun room, pent roof falls from high long front to rear, low timber platform, front-right view, natural timber and white glazing frames. FRONT: two symmetrical groups of three narrow tall glass panes, separated by a solid central timber post; two clerestory panes above EACH group. RIGHT SIDE: the forward three-quarters is ONE triple-track sliding glass unit divided by EXACTLY TWO vertical mullions into exactly THREE broad glazed panels; the last rear quarter is entirely solid timber from floor to roof. No other glass on the right, no clerestory on right. Blank interior.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt sent, from PlotNua-Batch-3-Nova-Zome-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
+      },
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-7ded480a-37b1-4a98-b5f0-3a030d3d8af6.png",
+        "sha256": "817bc520d6c725943280df938504c62b50eb3289bff8fc79157a608824b64e59",
+        "bytes": 2798428,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-7ded480a-37b1-4a98-b5f0-3a030d3d8af6.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C6-nova-v4.jpg (Living-in-the-Garden-Batch-3)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T22:04:25.010440+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from C6-nova-v4.jpg (1448 x 1086 JPEG export of the original, SHA-256 7763c7292fecde1df228be8d02c22b97a5f805d6283548884690d81b452754af) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "5f6a8091d78673ee19b4f26dfb7eb04d9eccb7a6ec43f9abba7a7796fc772d6f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recyMjzPUzBOvXD7Q on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-22",
+        "attests": "Reviewed C6-nova-v4.jpg side by side with the PAV-5040 supplier render and as shown on its Garden Rooms overview card (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA)."
+      }
+    },
+    {
       "ai_involvement": "none",
       "artist_slug": "redmond-herrity",
       "asset": "plotart/artists/redmond-herrity/img/portrait-600.webp",
@@ -55793,58 +55847,314 @@
       "work_slug": "reclining-figure"
     },
     {
-      "asset": "assets/img/5f6a8091d78673ee.webp",
-      "sha256": "5f6a8091d78673ee19b4f26dfb7eb04d9eccb7a6ec43f9abba7a7796fc772d6f",
-      "bytes": 218730,
-      "pixels": [
-        1200,
-        900
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Living in the Garden Batch 3 overview tile illustration (C6), Garden Rooms: The Nova 17.8m Pavillion Sun Room",
-      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA",
-      "atlas_product_id": "recyMjzPUzBOvXD7Q",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen (in ChatGPT)",
-        "date": "2026-12-22"
-      },
-      "prompt": "One photorealistic architectural AI illustration, landscape 4:3, whole building centred with margins in simple Irish garden, soft daylight. No branding, people or furniture. Nova PAV-5040 timber sun room, pent roof falls from high long front to rear, low timber platform, front-right view, natural timber and white glazing frames. FRONT: two symmetrical groups of three narrow tall glass panes, separated by a solid central timber post; two clerestory panes above EACH group. RIGHT SIDE: the forward three-quarters is ONE triple-track sliding glass unit divided by EXACTLY TWO vertical mullions into exactly THREE broad glazed panels; the last rear quarter is entirely solid timber from floor to roof. No other glass on the right, no clerestory on right. Blank interior.",
-      "prompt_basis": {
-        "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Exact full prompt sent, from PlotNua-Batch-3-Nova-Zome-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
-      },
-      "reference_inputs": [],
-      "original": {
-        "filename": "exec-7ded480a-37b1-4a98-b5f0-3a030d3d8af6.png",
-        "sha256": "817bc520d6c725943280df938504c62b50eb3289bff8fc79157a608824b64e59",
-        "bytes": 2798428,
-        "pixels": [
-          1448,
-          1086
-        ],
-        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-7ded480a-37b1-4a98-b5f0-3a030d3d8af6.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as C6-nova-v4.jpg (Living-in-the-Garden-Batch-3)",
-        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T22:04:25.010440+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
-      },
-      "derivative": {
-        "process": "Pillow 13.0.0: from C6-nova-v4.jpg (1448 x 1086 JPEG export of the original, SHA-256 7763c7292fecde1df228be8d02c22b97a5f805d6283548884690d81b452754af) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
-        "sha256": "5f6a8091d78673ee19b4f26dfb7eb04d9eccb7a6ec43f9abba7a7796fc772d6f"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-1-600.webp",
+      "bytes": 16084,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
       "permitted_surfaces": [
-        "discovery"
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
       ],
-      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recyMjzPUzBOvXD7Q on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-22",
-        "attests": "Reviewed C6-nova-v4.jpg side by side with the PAV-5040 supplier render and as shown on its Garden Rooms overview card (desktop and phone), with its recorded remaining differences, and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-C6-NOVA)."
-      }
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        424,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "89686aca3d7551bb62bd41f0a108f13a6c51b4e30f7ce64b0c2dcd339dcb389b",
+      "source_sha256": "fa296f4f1a3b41ed0429134b6992b2b968678d3fece9244317526684da4d65ae",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-1-1200.webp",
+      "bytes": 50870,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        847,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "922716560bdc1332fa50c274aa243f4b86883d6b6029962d86798cf82b64ef9b",
+      "source_sha256": "fa296f4f1a3b41ed0429134b6992b2b968678d3fece9244317526684da4d65ae",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-1-2000.webp",
+      "bytes": 116372,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1412,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "de820d0480a94cf0c78eb712ef9063e44499366dcddb8f5db958cd7a7c0338fa",
+      "source_sha256": "fa296f4f1a3b41ed0429134b6992b2b968678d3fece9244317526684da4d65ae",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-2-600.webp",
+      "bytes": 32564,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e1c585b754e15d16ac8951ae948c4e344be53584c7512dc039ff19b20409fbbc",
+      "source_sha256": "f16f4bcfd27e7eb57809afd3ee30d9ca9f05c3a729b2cfc036d3ea8e2bff6c15",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-2-2000.webp",
+      "bytes": 172300,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e73745c4442f3f024ba462bfa5534ccea8632fe89c0dad94b6572a36bc6f6774",
+      "source_sha256": "f16f4bcfd27e7eb57809afd3ee30d9ca9f05c3a729b2cfc036d3ea8e2bff6c15",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-3-600.webp",
+      "bytes": 18404,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e5261eb9085be7a481fb116ee043c2a600769db5c7eecdef94c98ed2e6cff51b",
+      "source_sha256": "7c69288d0f8733dfd709a844530c0943bb355c7b3be58fe8389d36c00aa5c2a9",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/sandstone-cable-reel-3-2000.webp",
+      "bytes": 109678,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "2dbd85d41396bf1b226dcdb42f0c12a39c80206dc5cec3ceacfc4040f064cc48",
+      "source_sha256": "7c69288d0f8733dfd709a844530c0943bb355c7b3be58fe8389d36c00aa5c2a9",
+      "subject": "artwork",
+      "work_slug": "sandstone-cable-reel"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/untitled-1-600.webp",
+      "bytes": 24868,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ca0ce37e98fdfcc03ea9fa0d88b728092bc810edbbe7624bfbd0d98f58da8cc5",
+      "source_sha256": "5f901029fc356ba9926bd6bc751190f7ddab1deb138408cb08788d1e5d16ca79",
+      "subject": "artwork",
+      "work_slug": "untitled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/untitled-1-1200.webp",
+      "bytes": 54268,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "14b299770bd51e5a1e9d77f4b1b58d2e3a2e4d9066567bdd809111e15b1e5f7e",
+      "source_sha256": "5f901029fc356ba9926bd6bc751190f7ddab1deb138408cb08788d1e5d16ca79",
+      "subject": "artwork",
+      "work_slug": "untitled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "redmond-herrity",
+      "asset": "plotart/artists/redmond-herrity/img/untitled-1-2000.webp",
+      "bytes": 99750,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-azb9gvrc3on",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fd709613e98fa61ddc604fa0c83f051303312835f1d2d070a156e1b366923767",
+      "source_sha256": "5f901029fc356ba9926bd6bc751190f7ddab1deb138408cb08788d1e5d16ca79",
+      "subject": "artwork",
+      "work_slug": "untitled"
     }
   ],
   "legacy_undeclared": [
