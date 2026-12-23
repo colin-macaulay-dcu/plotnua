@@ -1,6 +1,8 @@
 # Package N · Privacy notice V23 draft: homeowner introductions and quote requests
 
-Status: **draft for founder review (23 Dec 2026). Not applied to `privacy.html`, not released.**
+Status: **ready for founder approval (23 Dec 2026). Not applied to `privacy.html`, not released.** The exact change
+is `atlas-tools/privacy_v23_layer.py` (apply with `--apply` only after approval), and its proof
+`atlas-tools/prove-privacy-v23.py` binds the wording to the Worker's code.
 It replaces the unpublished V20 draft in `PACKAGE-N-INTRODUCTIONS.md` §2. Since then the "V20" label has been used by
 the PlotArt notice, the live notice is V21, and V22 is pending in PR #147.
 
@@ -95,6 +97,38 @@ neither NOOK 10 nor NOOK 20, and it does not confirm sale reporting by referral 
 **Gap found and corrected in this draft.** The V20 draft said requests are "deleted automatically 12 months after
 they are made". The cron actually deletes them on the first daily run *after* the deletion date. The wording is now
 "shortly after that date", which is accurate.
+
+## 3A · Mismatches and conditions flagged for approval (23 Dec 2026)
+
+Each item is a place where the notice is true only if something is done, or where wording was changed to match the
+code.
+
+1. **Deletion timing (wording corrected).** Rows are deleted by the 03:23 UTC run on the first day *after* their
+   deletion date. They are not deleted exactly at 12 months. The notice says "shortly after that date".
+2. **Deletion depends on a switch (condition).** The daily deletion runs only while `INTRO_WRITES_ENABLED` or
+   `INTRO_RETENTION_ENABLED` is `"true"`. Both ship `"false"`. If writes are later switched off with retention also
+   off, expired rows would stop being deleted and the notice would be untrue. **Condition:** set
+   `INTRO_RETENTION_ENABLED="true"` at the console before the first real row is written, and never switch it off while
+   rows exist. This is already step D18 of the private test.
+3. **Deletion failures are silent (condition).** If Airtable refuses or fails, the run counts a failure and returns.
+   The next day's run retries, because overdue rows still match. There is no alert, so a lasting failure would go
+   unnoticed. **Condition until an alert exists:** check the table for overdue rows at least monthly. "Shortly after"
+   holds only while the runs succeed.
+4. **Internal notice (matches; one detail).** It contains the reference, supplier (or "General (no supplier named)"),
+   county, timeframe, and the product as its **Atlas record id** (for example `recDa5vihxcYG9xoH`), not its name. It is
+   sent only after the row is recorded, and not for a duplicate. It never contains the name, email or description:
+   the function has no access to them, and `prove-privacy-v23.py` W4 runs it.
+5. **Privacy version label (fixed in this change).** The Worker default was the old V20-era label
+   `2026-12-INTRODUCTIONS-V1`. It is now `2027-01-INTRODUCTIONS-V1`, equal to the notice (W6). The console value must
+   match, because deploys keep console variables. Set the month to the month of publication.
+6. **Sale outcome (matches, no new fields).** The optional `sale_reported` fields are **not** in this release. An
+   outcome a supplier reports is noted by a person in `notes`, which matches the notice's "we note that against your
+   request". This is conditional on the supplier agreeing to report. NOOK has not confirmed.
+7. **Edge logs (wording scoped).** The notice says PlotNua does not record the IP address *with your request*. That is
+   true: the Worker neither reads nor logs it. Cloudflare's own network handling is covered by §10's existing Cloudflare
+   wording.
+8. **Delete or withdraw on request (process).** This is manual: a person deletes the row. No code is needed, but it
+   must be done within the statutory period.
 
 ## 4 · Private end-to-end test: when and what
 

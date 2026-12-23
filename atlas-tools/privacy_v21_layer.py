@@ -60,6 +60,8 @@ def apply_v21(text: str) -> str:
 def without_v21(text: str) -> str:
     """The exact page beneath V21. A page without V21 passes through untouched; a page that carries the V21 marker but
     not exactly the governed V21 text raises."""
+    from privacy_v23_layer import without_v23       # V23 (introductions and quote requests, draft 23 Dec 2026) sits on top of V21: take it off first
+    text = without_v23(text)
     if MARKER not in text:
         return text
     for _, new in PAIRS:
