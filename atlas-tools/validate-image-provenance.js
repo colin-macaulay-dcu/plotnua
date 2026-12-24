@@ -402,51 +402,11 @@ const FOUNDER_MODERN_CARDS = [
     "caption": "AI illustration of the Shomera 14. Supplier-approved imagery pending."
   },
   {
-    "sha256": "eed818ce0980202ab7643cc2268e5a6c94d7e52d469af4c7ac11c63706234e0d",
-    "asset": "assets/img/eed818ce0980202a.png",
-    "product_id": "recrfXlRTCNCf8VB5",
-    "reference_asset": "https://liveingardenpods.ie/wp-content/uploads/2024/10/tinyHome-2-edit-scaled.jpg",
-    "organisation": "Live in Garden Pods",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
     "sha256": "b96c8bad092cfc38b3106615cfb26a40a2b17d08f859e3fd52eba2ede51151f4",
     "asset": "assets/img/b96c8bad092cfc38.png",
     "product_id": "recbwAaAUFUWj5OvT",
     "reference_asset": "https://modularhouse.ie/resource/garden-room/garden-room1.png",
     "organisation": "Modular House",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
-    "asset": "assets/img/a6caf288f63c8547.png",
-    "product_id": "recnBe46LKTCzLJ3P",
-    "reference_asset": "https://www.gardenrooms.ie/wp-content/uploads/2018/12/Ultimate-Garden-Rooms-Ireland.jpg",
-    "organisation": "Garden Rooms",
-    "caption": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "27fdf68204777779901b62166674dd0cc8464d6721967f5a010f7eca3f91278c",
-    "asset": "assets/img/27fdf68204777779.png",
-    "product_id": "recl7aqko67sA8SGF",
-    "reference_asset": "https://cdn.iglucraft.com/products/360/office-1/eben/natural/iglu_0000.png",
-    "organisation": "Iglucraft",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "4c9f2e85070c3e718c294c5049a22664db4a0bc540b8206a2c06e053922b0571",
-    "asset": "assets/img/4c9f2e85070c3e71.png",
-    "product_id": "rect9ZuAtfSmjfNuE",
-    "reference_asset": "https://gardenhouse24.co.nz/wp-content/uploads/2023/03/Ramsay-70-A-ALU-1-1-300x169.jpg",
-    "organisation": "Gardenhouse24 Ireland",
-    "caption": "AI illustration of this model. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "b9588756e4628dee8cbc47c4c9db2aca835d8c11ee1271fcc4e232d8d1de8368",
-    "asset": "assets/img/b9588756e4628dee.png",
-    "product_id": "recQIhbMjC2B1EJvR",
-    "reference_asset": "https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-roberta-g0396-1024x683.jpg",
-    "organisation": "Hansa24 Group",
     "caption": "AI illustration of this model. Supplier-approved imagery pending."
   }
 ].map(card => ({
@@ -455,38 +415,10 @@ const FOUNDER_MODERN_CARDS = [
 const FOUNDER_MID_BUDGET_DECISION = "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS";
 const FOUNDER_MID_BUDGET_CARDS = [
   {
-    "sha256": "165482bcd2876c9663ef7d48e9b2763a22e769096ca51e305e91c438c586bece",
-    "asset": "assets/img/165482bcd2876c96.webp",
-    "product_id": "recS4ar9jaIFmsb8A",
-    "organisation": "Shomera",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "3be906f44b9e53a221b8e5b3aa116affe2c0b0725f7a79a7bdd0a2a38f834922",
-    "asset": "assets/img/3be906f44b9e53a2.webp",
-    "product_id": "recvUQBsJHuZkZpKq",
-    "organisation": "MyCabin.ie",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "22dfd7de5b62fe523651ec774472548d5df1c1ebc72dc69b8ea8832f077ac0c7",
-    "asset": "assets/img/22dfd7de5b62fe52.webp",
-    "product_id": "rec6pnA2GkdMzlmPf",
-    "organisation": "Loghouse",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
     "sha256": "443e2ec35a73eb449681244397801859de85f57fbd3973a26bcb436a90b179d2",
     "asset": "assets/img/443e2ec35a73eb44.webp",
     "product_id": "recCeS3wKxXtuJ6Er",
     "organisation": "SIPS-House",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "3ef4a36116c07ce0fda8c5e955dd2f6b9758305fba3fa47bff37ef76b387860b",
-    "asset": "assets/img/3ef4a36116c07ce0.webp",
-    "product_id": "recJ7l2wnNtqA81Di",
-    "organisation": "Pineca Ireland",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
@@ -516,27 +448,6 @@ const FOUNDER_MID_BUDGET_CARDS = [
     "product_id": "rec0lmoob3jo4FfNg",
     "organisation": "Concept Modular",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "2c26b78f210cd5968cd7c55e258f022428369bc912b7364e4461d183d579b9f3",
-    "asset": "assets/img/2c26b78f210cd596.webp",
-    "product_id": "recpYA6pQlRsFUfIm",
-    "organisation": "Concept Modular",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "acd2f6dabca0fe899cdac6c917aaf21903789840303114077730c1d103d60e45",
-    "asset": "assets/img/acd2f6dabca0fe89.webp",
-    "product_id": "recVNmE92vIrF71er",
-    "organisation": "SIPS-House",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "8bc60873d5b31261efa7141d7cf1f4b76df7ffeca4af282caf65e64ef55c79d3",
-    "asset": "assets/img/8bc60873d5b31261.webp",
-    "product_id": "recwd3uklYw7vQtRA",
-    "organisation": "MyCabin.ie",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({
   ...card, decision: FOUNDER_MID_BUDGET_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
@@ -548,20 +459,6 @@ const FOUNDER_COVERAGE_CARDS = [
     "asset": "assets/img/c42f5b222da8e843.webp",
     "product_id": "recyZV6ZptbMTyXvC",
     "organisation": "Steeltech Sheds",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "88ffb05e3d2a484c346d6bd049d2710cd13a909eb78dd122758f9830ce86558d",
-    "asset": "assets/img/88ffb05e3d2a484c.webp",
-    "product_id": "rec6JXaajiwtnUdwY",
-    "organisation": "Steeltech Sheds",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "e439d7a7e2bbde39fed3702ca3590e8769622859c9c2e9f117ab3d00778b175b",
-    "asset": "assets/img/e439d7a7e2bbde39.webp",
-    "product_id": "rec45XRwQ4qqGCQbv",
-    "organisation": "East Coast Carpentry",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
@@ -579,13 +476,6 @@ const FOUNDER_COVERAGE_CARDS = [
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
-    "sha256": "49cc5c067efd07257a8e637c65fa23d08bd0b5194aecf1faaa0409d94d91ac40",
-    "asset": "assets/img/49cc5c067efd0725.webp",
-    "product_id": "recAn8tKcQ79cym3o",
-    "organisation": "Jeszara Farm & Timber Products",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
     "sha256": "ac8b3e5b50ba62a023222952b0aac7c9e1af3df7f299159f70cf0437d05565b1",
     "asset": "assets/img/ac8b3e5b50ba62a0.webp",
     "product_id": "recuyH8VrmIzd3zxC",
@@ -593,72 +483,9 @@ const FOUNDER_COVERAGE_CARDS = [
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
-    "sha256": "ee5665033829fde08aab685d03c1a88be4d3b8dbcee2aecc178bb6471929512b",
-    "asset": "assets/img/ee5665033829fde0.webp",
-    "product_id": "recTM01YMlTcsXklz",
-    "organisation": "MyCabin.ie",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "1a92d2bfca85328a100524f5c13d0ae04017944de92f2f94c41b495fd3d7e487",
-    "asset": "assets/img/1a92d2bfca85328a.webp",
-    "product_id": "rec8zBaDcwc4rl8Hs",
-    "organisation": "Irish Log Cabins",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "f9375027ff42d0c0b63005c9972bddb1acc84c2afe9efb0f0e26f404e823b298",
-    "asset": "assets/img/f9375027ff42d0c0.webp",
-    "product_id": "reccrnXRZotxAmCgb",
-    "organisation": "Irish Log Cabins",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "0bc197659d07b49c13eff25d11d077abc54d37d4d095be856b7601c3dcb74ae0",
-    "asset": "assets/img/0bc197659d07b49c.webp",
-    "product_id": "recz1fNk9SoCzF2QN",
-    "organisation": "All In One Cabins",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "f17d8a856020da5ef8ddabef2f0331b277500e65fe99c25dfa57175b28adef86",
-    "asset": "assets/img/f17d8a856020da5e.webp",
-    "product_id": "rec4nfCU2DriX8FTw",
-    "organisation": "Hansa24 Group",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "bacabcf8d07bfdd8bb3d60f85e796ecbf2f2c71e984886ce93323ea8c3969c1f",
-    "asset": "assets/img/bacabcf8d07bfdd8.webp",
-    "product_id": "recF4NhyAPpE9QisD",
-    "organisation": "Jeszara Farm & Timber Products",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "cfc482f1e449ee22f77ed67d7861048125f6a189def3c8a75479bad7a80a297f",
-    "asset": "assets/img/cfc482f1e449ee22.webp",
-    "product_id": "recMEoBeFD3t9qknz",
-    "organisation": "SIPS-House",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "8d9c52ccb2dee9543ee9eef36fe6cc6550c5e8273bbab6aeb4261ca637686d17",
-    "asset": "assets/img/8d9c52ccb2dee954.webp",
-    "product_id": "recLFcbd91L8vYyeC",
-    "organisation": "SIPS-House",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
     "sha256": "6c07d2338c2c56683c64f199f4e3cef20a1030fd545e1f6446702f8adee65fb8",
     "asset": "assets/img/6c07d2338c2c5668.webp",
     "product_id": "recMoOtahhXPEK7xM",
-    "organisation": "Steeltech Sheds",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
-    "asset": "assets/img/8825a222eaba85cf.webp",
-    "product_id": "recoyHTOe3a23d2xv",
     "organisation": "Steeltech Sheds",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
@@ -719,27 +546,6 @@ const FOUNDER_M1020_CARDS = [
 }));
 const FOUNDER_LOGHOUSE_DECISION = "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS";
 const FOUNDER_LOGHOUSE_CARDS = [
-  {
-    "sha256": "4dc6f3feb7534a396489256804bcc06308560fceff39a69612447e93fa355ffd",
-    "asset": "assets/img/4dc6f3feb7534a39.webp",
-    "product_id": "recXLEgmjPEE8UIOP",
-    "organisation": "Loghouse",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "90321ecfbd739c04492ef1917ed824d07ccbc42cb19623159599fb292b413467",
-    "asset": "assets/img/90321ecfbd739c04.webp",
-    "product_id": "reczbw97koaxirUiS",
-    "organisation": "Loghouse",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "4114822b3f29d3d39f2144fadcbe8485e04a9fff9cbc81ea4e3c57f68caf9cb2",
-    "asset": "assets/img/4114822b3f29d3d3.webp",
-    "product_id": "recTtoSx6LPDVshuk",
-    "organisation": "Loghouse",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  }
 ].map(card => ({
   ...card, decision: FOUNDER_LOGHOUSE_DECISION, surfaces: ['product-card'], page: 'your-plot.html',
 }));
@@ -787,22 +593,6 @@ const FOUNDER_ALLBANDS_CARDS = [
     "caption": "AI illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
-    "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7",
-    "asset": "assets/img/b79b941c6b0d2b6a.webp",
-    "original_sha256": "460c1cdd336378659a636c5dadfe7f5a214d1d062ef41f8ac592e2fcf79eb6b5",
-    "product_id": "recJSRoTiZ7nXLGOq",
-    "organisation": "Sprout Pod",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0",
-    "asset": "assets/img/27f525ed54f402a0.webp",
-    "original_sha256": "e5961a31107c0f56d8b5092cef514fb28726d82eb2acf5d8e0e12b612a659341",
-    "product_id": "recbwAaAUFUWj5OvT",
-    "organisation": "Modular House",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
     "sha256": "2a755767bf660740e49f1d34c50b20dd90ae9108580e655470e84e392998f6af",
     "asset": "assets/img/2a755767bf660740.webp",
     "original_sha256": "709a8ace9b0993a0d0d584a9d7eb7868ed1639928a6d04c4cd373a6cf28683a8",
@@ -816,38 +606,6 @@ const FOUNDER_ALLBANDS_CARDS = [
     "original_sha256": "bec9468bb16a013c0ef6ad7ecb82891fdc854a994c2e0a47cbf2abc3af8cabf0",
     "product_id": "recQ5bWFXPQlaTVkN",
     "organisation": "Concept Modular",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add",
-    "asset": "assets/img/0bd4230e09de779c.webp",
-    "original_sha256": "0393ae638c64a05657176773a7f9b689af33898a04a05635cdfe8ac36a7f410a",
-    "product_id": "recMklMPlZN6DAmwc",
-    "organisation": "East Coast Carpentry",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba",
-    "asset": "assets/img/67de169af9ed90b1.webp",
-    "original_sha256": "e85d0820c3fe51a6b659a04b747923e0f561438e014bcdefe0bcfabefb65e7af",
-    "product_id": "recN0bJ1hnq0gaZ2R",
-    "organisation": "East Coast Carpentry",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045",
-    "asset": "assets/img/3855352c146bc79b.webp",
-    "original_sha256": "d17d5a3f35f12c47d5358334af45481a288307323903059575ce84e83e45893d",
-    "product_id": "rechrLK9CR0ukDXrY",
-    "organisation": "East Coast Carpentry",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583",
-    "asset": "assets/img/de3be07a3144e5e8.webp",
-    "original_sha256": "f0d46e70395582579382279f8b1de383dbe7010b7f59f39b92d05240fd9fead3",
-    "product_id": "rectk6hnN6eQRZ0rZ",
-    "organisation": "TeachNua Modular Living",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   },
   {
@@ -914,14 +672,6 @@ const FOUNDER_HELDFIVE_CARDS = [
     "original_sha256": "62f8085a842dc898b93c80e63adf426b3622ef3f8e2aa4b074e83634b2f746c7",
     "product_id": "recUpbnPlPJO7N2wa",
     "organisation": "Adman Steel Sheds",
-    "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-  },
-  {
-    "sha256": "03ecc78a0bc62de653eba92e22fce66811d0b9bb69fa8518b99d9ddeb17b169b",
-    "asset": "assets/img/03ecc78a0bc62de6.webp",
-    "original_sha256": "3254f4922368976e35929e238ee62dc408b3a22478ecee7c7d3105de015a5a37",
-    "product_id": "recMoOtahhXPEK7xM",
-    "organisation": "Steeltech Sheds",
     "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
   }
 ].map(card => ({ ...card, decision: FOUNDER_HELDFIVE_DECISION, surfaces: ['product-card'], page: 'your-plot.html' }));
@@ -1021,21 +771,13 @@ const FOUNDER_CONTAIN_20X8_CARDS = [
 const FOUNDER_LG_BATCH1_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1";
 const FOUNDER_LG_BATCH1_CARDS = [
   {"sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f", "asset": "assets/img/0f8ca724fb229c6c.webp", "original_sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46", "product_id": "recO17811xKx4D2d8", "organisation": "All In One Cabins", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86", "asset": "assets/img/3d40ebf5a0842565.webp", "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2", "product_id": "recQD8jUOrgNw8sX4", "organisation": "Kodasema", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e", "asset": "assets/img/54779e036870e262.webp", "original_sha256": "3f3a638fbf8aa368041bf069ab051b43160ef36f4e23f25ca34b59a51cfdc479", "product_id": "reca6osEFyjYGJIHr", "organisation": "All About Outdoors", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f", "asset": "assets/img/4224e1b1e62b2b32.webp", "original_sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112", "product_id": "recH01pLG7Ge59UPk", "organisation": "Ecohouse Building Systems", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb", "asset": "assets/img/b6444c500ae481f3.webp", "original_sha256": "67b299bca7f17487a95be699c9c9cdcc4f3974bb686853577e43830b9990d809", "product_id": "rec3GvJzP3GvAZYPk", "organisation": "Timber Living", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "c0b66af14907415e35272e64ccdecee6a0af35c42faf9a76d55024cce0174294", "asset": "assets/img/c0b66af14907415e.webp", "original_sha256": "92b6ddc7ca83dec13a727ceb0343ab45495a94e4ff88e0ff2d331c4dbf51ef71", "product_id": "rechlK4GR8rJceNhR", "organisation": "Elevate Modular", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7", "asset": "assets/img/1424617d786297a1.webp", "original_sha256": "a5f2139871c38397c28e82438cfb974dd091bf03ffd6c5aac7ecca426fbe7dbc", "product_id": "recW0YAPA867cz0GC", "organisation": "Garden Solutions 4U", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd", "asset": "assets/img/580dee3cae0c3b9c.webp", "original_sha256": "2e1bb34a1830e00b48d8f664b307bc937acf8115280db4e67effbbac5cfd8682", "product_id": "recbCzoK4cORY3W4c", "organisation": "MCD Garden Sheds", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
+  {"sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86", "asset": "assets/img/3d40ebf5a0842565.webp", "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2", "product_id": "recQD8jUOrgNw8sX4", "organisation": "Kodasema", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH1_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2 (Colin MacAulay, 22 Dec 2026): four founder-approved OpenAI ImageGen illustrations (B1, B2,
    B5, B6), each on its own Garden Rooms building's Living in the Garden gallery listing only; temporary until a verified supplier image
    is cleared. Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2.md; use pinned below (LG_B2_FILE). */
 const FOUNDER_LG_BATCH2_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2";
 const FOUNDER_LG_BATCH2_CARDS = [
-  {"sha256": "8990a0b83e540472e9f82e4c09dc2e73e525a13050a082ce2cf960b27adcaa29", "asset": "assets/img/8990a0b83e540472.webp", "original_sha256": "716c168a5be7f2c9d684358a0de48bdb99e10ab1548fcec5c1fbdf0ddd2cb104", "product_id": "recOouN9E03OAvBh4", "organisation": "Berko Pod Systems Ltd", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "cec3a937ec1a3022db23a8e7a442ee928675b33e862852a8c32224e9f443458f", "asset": "assets/img/cec3a937ec1a3022.webp", "original_sha256": "6f6422b3ab03d5c70257a35a39b0a9d1d3ff118c47b08d964ad3a0d8169f9cf0", "product_id": "recv567ypoUWHSHgD", "organisation": "Bertilo", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86", "asset": "assets/img/5f987e5961dc06b4.webp", "original_sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054", "product_id": "recsp5WcfaTUUPUEe", "organisation": "Quick-Garden", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "f3616077b792390ad93752b974923a7efdd84171973ab42b4b78231474efc7b4", "asset": "assets/img/f3616077b792390a.webp", "original_sha256": "5c55a4aebd48124f1da2f40652d9929332ffbd86490daff73948fe7a51120437", "product_id": "rectLIGqPbuuTcz1f", "organisation": "Total Garden Rooms", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH2_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
@@ -1115,6 +857,10 @@ const FOUNDER_LG_BATCH9_DECISION = "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9";
 const FOUNDER_LG_BATCH9_CARDS = [
   {"sha256": "412fd1d90c9cac170c7afb64659d67001613613756df7a5c58e3dd1268bdb8de", "asset": "assets/img/412fd1d90c9cac17.webp", "original_sha256": "e4064c91a9eac028ad67c72947482328d92569c284ef8af04147b2766b663509", "product_id": "recDIcUb7S6pP8JCx", "organisation": "Rayco Modular Homes", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH9_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
+/* PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3 (24 Dec 2026): 42 Living in the Garden AI illustrations (30 materially different, 7 insufficient evidence,
+   5 supplier-derived under the 16 Dec exception) were withdrawn by the founder after the visual accuracy audit, with their 34
+   uses on the Your Plot shortlist. Records and pinned cards removed, listings text-only, use records re-pinned. Image files
+   are kept on disk (deletion is a separate step). See governance/PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3.md. */
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION];
 const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
@@ -1255,7 +1001,7 @@ for (const d of derivatives) if (d && d.asset) derivSet.set(d.asset, d);
    each on its own building's tile, range and detail, labelled, with its recorded caption. Pinned by SHA-256; lgUse() binds
    a use to the page's own gallery data (#dg-data). It grants nothing else: other pages and images fall through (P11). */
 const LG_USE_FILE = 'governance/living-garden-gallery-use-2026-12-21.json';
-const LG_USE_SHA = '0bec669c854f7518f96e58a630885f932b30c9993fab1fd042a8b721ffe1faf0';
+const LG_USE_SHA = '74bc8e844abacf29b4d604ed48f05c7dbd15dd153b16ae1af0b45e14d9f9f699';
 const LG_PAGE = 'discovery-living-in-the-garden.html';
 const LG_USE = (() => {
   if (!existsSync(join(ROOT, LG_PAGE))) return { absent: true };   /* a tree without the page (the guards' synthetic proofs) */
@@ -1287,7 +1033,7 @@ const lgUse = (r) => {
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: the second Living in the Garden gallery use, pinned by SHA-256 like the first. Its
    items name their collection: an image may stand only on its own building, in that collection, labelled, with its caption. */
 const LG_B1_FILE = 'governance/living-garden-batch-1-use-2026-12-22.json';
-const LG_B1_SHA = '02c3b52f78bf79d599b368c375ff21c776b7fd46b1a9caba6b4d6bb423854861';
+const LG_B1_SHA = '650440cb786cf5e04d7d17d03c330fe4b94142932858923d1f9efeaa9cf6daaf';
 const LG_B1 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {
@@ -1320,7 +1066,7 @@ const lgUseB1 = (r) => {
 
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2: the third Living in the Garden gallery use, pinned by SHA-256 and bound exactly as Batch 1. */
 const LG_B2_FILE = 'governance/living-garden-batch-2-use-2026-12-22.json';
-const LG_B2_SHA = '37aa7071da7819d8ea45c5c6ea7a4aafb30ee835cf7901db8cdbab0c93dd7452';
+const LG_B2_SHA = '7f739053fb5b681b3973447bb368e61e04fd718cd61c2bbdc08ffd8ab46ab106';
 const LG_B2 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {

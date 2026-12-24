@@ -31,3 +31,5 @@ Pick up the separate five-image batch (`modern-garden-rooms-held-five/`). Use `g
 ## Guard
 
 `FOUNDER_HELDFIVE_CARDS` pins each card's WebP and original SHA-256, path, Atlas id, product-card surface, exact caption, empty `reference_inputs` and permission NOT_GRANTED. These are standard recorded-prompt records for original concepts.
+
+**Withdrawal, 24 Dec 2026 (PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3):** `recMoOtahhXPEK7xM` Steeltech Home Office 6 m x 3 m Shed/Office Combo - grey (`03ecc78a0bc62de6.webp`) withdrawn by the founder after the visual accuracy audit. Provenance record and pinned card removed; the listing is text-only on Living in the Garden and, where used, on the Your Plot shortlist. The image file is kept on disk for now (deletion is a separate step).

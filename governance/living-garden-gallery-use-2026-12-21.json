@@ -15,27 +15,6 @@
     "rule": "each image only on its own building's listing in the page's on-page gallery (Garden Rooms), labelled 'AI illustration' with its recorded visible caption",
     "items": [
       {
-        "asset": "assets/img/03ecc78a0bc62de6.webp",
-        "sha256": "03ecc78a0bc62de653eba92e22fce66811d0b9bb69fa8518b99d9ddeb17b169b",
-        "atlas_product_id": "recMoOtahhXPEK7xM",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/0bc197659d07b49c.webp",
-        "sha256": "0bc197659d07b49c13eff25d11d077abc54d37d4d095be856b7601c3dcb74ae0",
-        "atlas_product_id": "recz1fNk9SoCzF2QN",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/0bd4230e09de779c.webp",
-        "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add",
-        "atlas_product_id": "recMklMPlZN6DAmwc",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/0efb467d202d3f26.webp",
         "sha256": "0efb467d202d3f26f303f88f973c06cd8c6e0fad90680bc22ea29c0f241eabac",
         "atlas_product_id": "rec5JjZcCvvHUER5p",
@@ -43,80 +22,10 @@
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
-        "asset": "assets/img/165482bcd2876c96.webp",
-        "sha256": "165482bcd2876c9663ef7d48e9b2763a22e769096ca51e305e91c438c586bece",
-        "atlas_product_id": "recS4ar9jaIFmsb8A",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/1a92d2bfca85328a.webp",
-        "sha256": "1a92d2bfca85328a100524f5c13d0ae04017944de92f2f94c41b495fd3d7e487",
-        "atlas_product_id": "rec8zBaDcwc4rl8Hs",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/22dfd7de5b62fe52.webp",
-        "sha256": "22dfd7de5b62fe523651ec774472548d5df1c1ebc72dc69b8ea8832f077ac0c7",
-        "atlas_product_id": "rec6pnA2GkdMzlmPf",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/27f525ed54f402a0.webp",
-        "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0",
-        "atlas_product_id": "recbwAaAUFUWj5OvT",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/27fdf68204777779.png",
-        "sha256": "27fdf68204777779901b62166674dd0cc8464d6721967f5a010f7eca3f91278c",
-        "atlas_product_id": "recl7aqko67sA8SGF",
-        "card_decision": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-        "visible_caption": "AI illustration of this model. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/2a755767bf660740.webp",
         "sha256": "2a755767bf660740e49f1d34c50b20dd90ae9108580e655470e84e392998f6af",
         "atlas_product_id": "recompzydsCVirAt1",
         "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/2c26b78f210cd596.webp",
-        "sha256": "2c26b78f210cd5968cd7c55e258f022428369bc912b7364e4461d183d579b9f3",
-        "atlas_product_id": "recpYA6pQlRsFUfIm",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/3855352c146bc79b.webp",
-        "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045",
-        "atlas_product_id": "rechrLK9CR0ukDXrY",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/3be906f44b9e53a2.webp",
-        "sha256": "3be906f44b9e53a221b8e5b3aa116affe2c0b0725f7a79a7bdd0a2a38f834922",
-        "atlas_product_id": "recvUQBsJHuZkZpKq",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/3ef4a36116c07ce0.webp",
-        "sha256": "3ef4a36116c07ce0fda8c5e955dd2f6b9758305fba3fa47bff37ef76b387860b",
-        "atlas_product_id": "recJ7l2wnNtqA81Di",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/4114822b3f29d3d3.webp",
-        "sha256": "4114822b3f29d3d39f2144fadcbe8485e04a9fff9cbc81ea4e3c57f68caf9cb2",
-        "atlas_product_id": "recTtoSx6LPDVshuk",
-        "card_decision": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
@@ -127,37 +36,9 @@
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
-        "asset": "assets/img/49cc5c067efd0725.webp",
-        "sha256": "49cc5c067efd07257a8e637c65fa23d08bd0b5194aecf1faaa0409d94d91ac40",
-        "atlas_product_id": "recAn8tKcQ79cym3o",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/4c9f2e85070c3e71.png",
-        "sha256": "4c9f2e85070c3e718c294c5049a22664db4a0bc540b8206a2c06e053922b0571",
-        "atlas_product_id": "rect9ZuAtfSmjfNuE",
-        "card_decision": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-        "visible_caption": "AI illustration of this model. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/4dc6f3feb7534a39.webp",
-        "sha256": "4dc6f3feb7534a396489256804bcc06308560fceff39a69612447e93fa355ffd",
-        "atlas_product_id": "recXLEgmjPEE8UIOP",
-        "card_decision": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/588161bf1408c905.webp",
         "sha256": "588161bf1408c905857a5effff1734378666897a187d099604efb8615dd97e32",
         "atlas_product_id": "recyZV6ZptbMTyXvC",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/67de169af9ed90b1.webp",
-        "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba",
-        "atlas_product_id": "recN0bJ1hnq0gaZ2R",
         "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
@@ -190,48 +71,6 @@
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
-        "asset": "assets/img/8825a222eaba85cf.webp",
-        "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
-        "atlas_product_id": "recoyHTOe3a23d2xv",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/88ffb05e3d2a484c.webp",
-        "sha256": "88ffb05e3d2a484c346d6bd049d2710cd13a909eb78dd122758f9830ce86558d",
-        "atlas_product_id": "rec6JXaajiwtnUdwY",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/8bc60873d5b31261.webp",
-        "sha256": "8bc60873d5b31261efa7141d7cf1f4b76df7ffeca4af282caf65e64ef55c79d3",
-        "atlas_product_id": "recwd3uklYw7vQtRA",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/8d9c52ccb2dee954.webp",
-        "sha256": "8d9c52ccb2dee9543ee9eef36fe6cc6550c5e8273bbab6aeb4261ca637686d17",
-        "atlas_product_id": "recLFcbd91L8vYyeC",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/90321ecfbd739c04.webp",
-        "sha256": "90321ecfbd739c04492ef1917ed824d07ccbc42cb19623159599fb292b413467",
-        "atlas_product_id": "reczbw97koaxirUiS",
-        "card_decision": "PN-FDR-2026-12-18-LOGHOUSE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/a6caf288f63c8547.png",
-        "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
-        "atlas_product_id": "recnBe46LKTCzLJ3P",
-        "card_decision": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-        "visible_caption": "AI illustration of an Ultimate Range example. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/ac8b3e5b50ba62a0.webp",
         "sha256": "ac8b3e5b50ba62a023222952b0aac7c9e1af3df7f299159f70cf0437d05565b1",
         "atlas_product_id": "recuyH8VrmIzd3zxC",
@@ -239,45 +78,10 @@
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
-        "asset": "assets/img/acd2f6dabca0fe89.webp",
-        "sha256": "acd2f6dabca0fe899cdac6c917aaf21903789840303114077730c1d103d60e45",
-        "atlas_product_id": "recVNmE92vIrF71er",
-        "card_decision": "PN-FDR-2026-12-17-MID-BUDGET-GARDEN-ROOM-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/b620cbca1f559f4d.webp",
         "sha256": "b620cbca1f559f4d53c35ef7f5c7cc92a58b5ecd89a7228fc6e4f8e4c345a03f",
         "atlas_product_id": "recagT4dAtSxxdqv4",
         "card_decision": "PN-FDR-2026-12-18-MODERN-HELD-FIVE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/b79b941c6b0d2b6a.webp",
-        "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7",
-        "atlas_product_id": "recJSRoTiZ7nXLGOq",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/b9588756e4628dee.png",
-        "sha256": "b9588756e4628dee8cbc47c4c9db2aca835d8c11ee1271fcc4e232d8d1de8368",
-        "atlas_product_id": "recQIhbMjC2B1EJvR",
-        "card_decision": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-        "visible_caption": "AI illustration of this model. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/bacabcf8d07bfdd8.webp",
-        "sha256": "bacabcf8d07bfdd8bb3d60f85e796ecbf2f2c71e984886ce93323ea8c3969c1f",
-        "atlas_product_id": "recF4NhyAPpE9QisD",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/cfc482f1e449ee22.webp",
-        "sha256": "cfc482f1e449ee22f77ed67d7861048125f6a189def3c8a75479bad7a80a297f",
-        "atlas_product_id": "recMEoBeFD3t9qknz",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
@@ -295,51 +99,9 @@
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
       {
-        "asset": "assets/img/de3be07a3144e5e8.webp",
-        "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583",
-        "atlas_product_id": "rectk6hnN6eQRZ0rZ",
-        "card_decision": "PN-FDR-2026-12-18-MODERN-ALL-BANDS-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/e439d7a7e2bbde39.webp",
-        "sha256": "e439d7a7e2bbde39fed3702ca3590e8769622859c9c2e9f117ab3d00778b175b",
-        "atlas_product_id": "rec45XRwQ4qqGCQbv",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
         "asset": "assets/img/e5afa88a36f7db77.webp",
         "sha256": "e5afa88a36f7db775ab1f4e1de9258893685d7de982626c27c87efef16ac3c34",
         "atlas_product_id": "recfFcnNP9ZV4BcVW",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/ee5665033829fde0.webp",
-        "sha256": "ee5665033829fde08aab685d03c1a88be4d3b8dbcee2aecc178bb6471929512b",
-        "atlas_product_id": "recTM01YMlTcsXklz",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/eed818ce0980202a.png",
-        "sha256": "eed818ce0980202ab7643cc2268e5a6c94d7e52d469af4c7ac11c63706234e0d",
-        "atlas_product_id": "recrfXlRTCNCf8VB5",
-        "card_decision": "PN-FDR-2026-12-16-MODERN-GARDEN-ROOM-AI-CARDS",
-        "visible_caption": "AI illustration of this model. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/f17d8a856020da5e.webp",
-        "sha256": "f17d8a856020da5ef8ddabef2f0331b277500e65fe99c25dfa57175b28adef86",
-        "atlas_product_id": "rec4nfCU2DriX8FTw",
-        "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
-        "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-      },
-      {
-        "asset": "assets/img/f9375027ff42d0c0.webp",
-        "sha256": "f9375027ff42d0c0b63005c9972bddb1acc84c2afe9efb0f0e26f404e823b298",
-        "atlas_product_id": "reccrnXRZotxAmCgb",
         "card_decision": "PN-FDR-2026-12-17-GARDEN-ROOM-COVERAGE-CONCEPTS",
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
       },
@@ -349,6 +111,348 @@
         "atlas_product_id": "recjCt5vi3lQI51az",
         "card_decision": "PN-FDR-2026-12-20-MYMODULAR-GARDEN-ROOM-6-2",
         "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+      }
+    ],
+    "withdrawn": [
+      {
+        "id": null,
+        "asset": "assets/img/eed818ce0980202a.png",
+        "sha256": "eed818ce0980202ab7643cc2268e5a6c94d7e52d469af4c7ac11c63706234e0d",
+        "atlas_product_id": "recrfXlRTCNCf8VB5",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L01): supplier-derived (16 dec exception) — the illustration was generated using an uncleared supplier image as a direct reference (published under the 16 Dec 2026 founder exception). Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/a6caf288f63c8547.png",
+        "sha256": "a6caf288f63c85478af4cef13ce7ae9b7d204044f3a29c5ceb0d68a4b59c59d7",
+        "atlas_product_id": "recnBe46LKTCzLJ3P",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L02): supplier-derived (16 dec exception) — the illustration was generated using an uncleared supplier image as a direct reference (published under the 16 Dec 2026 founder exception). Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/27fdf68204777779.png",
+        "sha256": "27fdf68204777779901b62166674dd0cc8464d6721967f5a010f7eca3f91278c",
+        "atlas_product_id": "recl7aqko67sA8SGF",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L03): supplier-derived (16 dec exception) — the illustration was generated using an uncleared supplier image as a direct reference (published under the 16 Dec 2026 founder exception). Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/4c9f2e85070c3e71.png",
+        "sha256": "4c9f2e85070c3e718c294c5049a22664db4a0bc540b8206a2c06e053922b0571",
+        "atlas_product_id": "rect9ZuAtfSmjfNuE",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L04): supplier-derived (16 dec exception) — the illustration was generated using an uncleared supplier image as a direct reference (published under the 16 Dec 2026 founder exception). Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/b9588756e4628dee.png",
+        "sha256": "b9588756e4628dee8cbc47c4c9db2aca835d8c11ee1271fcc4e232d8d1de8368",
+        "atlas_product_id": "recQIhbMjC2B1EJvR",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L05): supplier-derived (16 dec exception) — the illustration was generated using an uncleared supplier image as a direct reference (published under the 16 Dec 2026 founder exception). Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/165482bcd2876c96.webp",
+        "sha256": "165482bcd2876c9663ef7d48e9b2763a22e769096ca51e305e91c438c586bece",
+        "atlas_product_id": "recS4ar9jaIFmsb8A",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L06): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/3be906f44b9e53a2.webp",
+        "sha256": "3be906f44b9e53a221b8e5b3aa116affe2c0b0725f7a79a7bdd0a2a38f834922",
+        "atlas_product_id": "recvUQBsJHuZkZpKq",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L07): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/4dc6f3feb7534a39.webp",
+        "sha256": "4dc6f3feb7534a396489256804bcc06308560fceff39a69612447e93fa355ffd",
+        "atlas_product_id": "recXLEgmjPEE8UIOP",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L08): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/90321ecfbd739c04.webp",
+        "sha256": "90321ecfbd739c04492ef1917ed824d07ccbc42cb19623159599fb292b413467",
+        "atlas_product_id": "reczbw97koaxirUiS",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L09): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/4114822b3f29d3d3.webp",
+        "sha256": "4114822b3f29d3d39f2144fadcbe8485e04a9fff9cbc81ea4e3c57f68caf9cb2",
+        "atlas_product_id": "recTtoSx6LPDVshuk",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L10): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/22dfd7de5b62fe52.webp",
+        "sha256": "22dfd7de5b62fe523651ec774472548d5df1c1ebc72dc69b8ea8832f077ac0c7",
+        "atlas_product_id": "rec6pnA2GkdMzlmPf",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L11): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/3ef4a36116c07ce0.webp",
+        "sha256": "3ef4a36116c07ce0fda8c5e955dd2f6b9758305fba3fa47bff37ef76b387860b",
+        "atlas_product_id": "recJ7l2wnNtqA81Di",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L13): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/2c26b78f210cd596.webp",
+        "sha256": "2c26b78f210cd5968cd7c55e258f022428369bc912b7364e4461d183d579b9f3",
+        "atlas_product_id": "recpYA6pQlRsFUfIm",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L14): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/acd2f6dabca0fe89.webp",
+        "sha256": "acd2f6dabca0fe899cdac6c917aaf21903789840303114077730c1d103d60e45",
+        "atlas_product_id": "recVNmE92vIrF71er",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L15): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/8bc60873d5b31261.webp",
+        "sha256": "8bc60873d5b31261efa7141d7cf1f4b76df7ffeca4af282caf65e64ef55c79d3",
+        "atlas_product_id": "recwd3uklYw7vQtRA",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L16): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/88ffb05e3d2a484c.webp",
+        "sha256": "88ffb05e3d2a484c346d6bd049d2710cd13a909eb78dd122758f9830ce86558d",
+        "atlas_product_id": "rec6JXaajiwtnUdwY",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L17): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/e439d7a7e2bbde39.webp",
+        "sha256": "e439d7a7e2bbde39fed3702ca3590e8769622859c9c2e9f117ab3d00778b175b",
+        "atlas_product_id": "rec45XRwQ4qqGCQbv",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L18): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/49cc5c067efd0725.webp",
+        "sha256": "49cc5c067efd07257a8e637c65fa23d08bd0b5194aecf1faaa0409d94d91ac40",
+        "atlas_product_id": "recAn8tKcQ79cym3o",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L19): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/ee5665033829fde0.webp",
+        "sha256": "ee5665033829fde08aab685d03c1a88be4d3b8dbcee2aecc178bb6471929512b",
+        "atlas_product_id": "recTM01YMlTcsXklz",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L21): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/1a92d2bfca85328a.webp",
+        "sha256": "1a92d2bfca85328a100524f5c13d0ae04017944de92f2f94c41b495fd3d7e487",
+        "atlas_product_id": "rec8zBaDcwc4rl8Hs",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L22): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/f9375027ff42d0c0.webp",
+        "sha256": "f9375027ff42d0c0b63005c9972bddb1acc84c2afe9efb0f0e26f404e823b298",
+        "atlas_product_id": "reccrnXRZotxAmCgb",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L23): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/0bc197659d07b49c.webp",
+        "sha256": "0bc197659d07b49c13eff25d11d077abc54d37d4d095be856b7601c3dcb74ae0",
+        "atlas_product_id": "recz1fNk9SoCzF2QN",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L24): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/f17d8a856020da5e.webp",
+        "sha256": "f17d8a856020da5ef8ddabef2f0331b277500e65fe99c25dfa57175b28adef86",
+        "atlas_product_id": "rec4nfCU2DriX8FTw",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L25): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/bacabcf8d07bfdd8.webp",
+        "sha256": "bacabcf8d07bfdd8bb3d60f85e796ecbf2f2c71e984886ce93323ea8c3969c1f",
+        "atlas_product_id": "recF4NhyAPpE9QisD",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L26): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/cfc482f1e449ee22.webp",
+        "sha256": "cfc482f1e449ee22f77ed67d7861048125f6a189def3c8a75479bad7a80a297f",
+        "atlas_product_id": "recMEoBeFD3t9qknz",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L27): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/8d9c52ccb2dee954.webp",
+        "sha256": "8d9c52ccb2dee9543ee9eef36fe6cc6550c5e8273bbab6aeb4261ca637686d17",
+        "atlas_product_id": "recLFcbd91L8vYyeC",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L28): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/8825a222eaba85cf.webp",
+        "sha256": "8825a222eaba85cf4e018cad5a61e6221715530616faa595d745d53c39135689",
+        "atlas_product_id": "recoyHTOe3a23d2xv",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L29): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/b79b941c6b0d2b6a.webp",
+        "sha256": "b79b941c6b0d2b6a38fddad6fc23cbec903315062cfbfc4be57ed6e8e4618cb7",
+        "atlas_product_id": "recJSRoTiZ7nXLGOq",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L31): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/27f525ed54f402a0.webp",
+        "sha256": "27f525ed54f402a07496b7c44fa2b37faa985606d17774960190ebf65eda19d0",
+        "atlas_product_id": "recbwAaAUFUWj5OvT",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L32): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/0bd4230e09de779c.webp",
+        "sha256": "0bd4230e09de779ccaca3e2073556a3e8373ebf06c3da7b4ff1ff322df462add",
+        "atlas_product_id": "recMklMPlZN6DAmwc",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L35): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/67de169af9ed90b1.webp",
+        "sha256": "67de169af9ed90b11d6d62a3ec1a7d07ae267ed3010760bc8a4240e77b3f5cba",
+        "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L36): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/3855352c146bc79b.webp",
+        "sha256": "3855352c146bc79b1003adfffaf7dc3c11c6ec7f692245ba7240c9b47a251045",
+        "atlas_product_id": "rechrLK9CR0ukDXrY",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L37): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/de3be07a3144e5e8.webp",
+        "sha256": "de3be07a3144e5e8ed421eab9ceea6d868426c33a049c2c9df5565f5140b9583",
+        "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L38): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+      },
+      {
+        "id": null,
+        "asset": "assets/img/03ecc78a0bc62de6.webp",
+        "sha256": "03ecc78a0bc62de653eba92e22fce66811d0b9bb69fa8518b99d9ddeb17b169b",
+        "atlas_product_id": "recMoOtahhXPEK7xM",
+        "withdrawn_by": "Colin MacAulay (founder)",
+        "date": "2026-12-24",
+        "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+        "reason": "Visual accuracy audit (24 Dec 2026, Part 6 L43): materially different — the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
       }
     ]
   },

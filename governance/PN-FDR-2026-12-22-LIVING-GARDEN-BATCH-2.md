@@ -10,7 +10,7 @@
 
 **Not approved:** B3-doolin.jpg, B4-green-retreats-g2.jpg, B7-waltons-classic.jpg and B8-sweden-c.jpg; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.
 
-**Machine-readable record:** `governance/living-garden-batch-2-use-2026-12-22.json`, pinned by SHA-256 `37aa7071da7819d8ea45c5c6ea7a4aafb30ee835cf7901db8cdbab0c93dd7452` in `atlas-tools/validate-image-provenance.js`. P16 binds each file to its own building and collection (`lgUseBatch`). P5, P6 and P8 bind each file to its provenance record through `FOUNDER_LG_BATCH2_CARDS`.
+**Machine-readable record:** `governance/living-garden-batch-2-use-2026-12-22.json`, pinned by SHA-256 `7f739053fb5b681b3973447bb368e61e04fd718cd61c2bbdc08ffd8ab46ab106` in `atlas-tools/validate-image-provenance.js`. P16 binds each file to its own building and collection (`lgUseBatch`). P5, P6 and P8 bind each file to its provenance record through `FOUNDER_LG_BATCH2_CARDS`.
 
 | ID | Maker · building | Atlas | Approved file | Original (ChatGPT) | Web asset |
 |---|---|---|---|---|---|
@@ -32,3 +32,7 @@
 **Replacement:** `atlas-tools/prototypes/garden-buildings/lg-tile-illustrations.json` (applied by `build.py`) places each illustration only while its building has no cleared image of its own. A supplier image cleared for that building replaces it on the next build.
 
 **Atlas:** unchanged.
+
+**Withdrawal, 24 Dec 2026 (PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3):** 2 item(s) withdrawn by the founder after the visual accuracy audit: `recOouN9E03OAvBh4` Berko Pod Systems — The Aurora Garden Room (`8990a0b83e540472.webp`); `recv567ypoUWHSHgD` Concept Office (`cec3a937ec1a3022.webp`). The machine-readable record moves them to `withdrawn` and is re-pinned (previously `37aa7071da7819d8…`).
+
+**Withdrawal, 24 Dec 2026 (PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3):** `recOouN9E03OAvBh4` Berko Pod Systems — The Aurora Garden Room (`8990a0b83e540472.webp`); `recv567ypoUWHSHgD` Concept Office (`cec3a937ec1a3022.webp`) withdrawn by the founder after the visual accuracy audit. Provenance record and pinned card removed; the listing is text-only on Living in the Garden and, where used, on the Your Plot shortlist. The image file is kept on disk for now (deletion is a separate step).

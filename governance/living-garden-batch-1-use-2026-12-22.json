@@ -39,86 +39,6 @@
       "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2",
       "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
       "accepted_uncertainty": "KODA Loft regional configuration (drawn to the US Loft Classic dimensions; Irish/EU specification unconfirmed) accepted by the founder for temporary use as an illustration."
-    },
-    {
-      "id": "R1",
-      "asset": "assets/img/54779e036870e262.webp",
-      "sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e",
-      "atlas_product_id": "reca6osEFyjYGJIHr",
-      "collection": "rooms",
-      "organisation": "All About Outdoors",
-      "product": "Gila Timber Cabin Home",
-      "source_file": "R1-gila.jpg",
-      "original_file": "exec-dc39faa1-bbc9-4123-a616-b51982d8b23c.png",
-      "original_sha256": "3f3a638fbf8aa368041bf069ab051b43160ef36f4e23f25ca34b59a51cfdc479",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
-      "id": "R2",
-      "asset": "assets/img/4224e1b1e62b2b32.webp",
-      "sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f",
-      "atlas_product_id": "recH01pLG7Ge59UPk",
-      "collection": "rooms",
-      "organisation": "Ecohouse Building Systems",
-      "product": "Eco Garden Room 3 x 3m",
-      "source_file": "R2-ecohouse-3x3.jpg",
-      "original_file": "exec-f481723f-27ed-49d2-bd0a-d7348b29bd46.png",
-      "original_sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "accepted_uncertainty": "Ecohouse 3 \u00d7 3 m size (supplier files named 3.0 \u00d7 3.3 m) and roof form unverified; accepted by the founder for temporary use as an illustration."
-    },
-    {
-      "id": "R3",
-      "asset": "assets/img/b6444c500ae481f3.webp",
-      "sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb",
-      "atlas_product_id": "rec3GvJzP3GvAZYPk",
-      "collection": "rooms",
-      "organisation": "Timber Living",
-      "product": "Havana Garden Office Cabin",
-      "source_file": "R3-havana.jpg",
-      "original_file": "exec-a338b9ee-6bf5-489c-bbfa-65f71c191fa0.png",
-      "original_sha256": "67b299bca7f17487a95be699c9c9cdcc4f3974bb686853577e43830b9990d809",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
-      "id": "R4",
-      "asset": "assets/img/c0b66af14907415e.webp",
-      "sha256": "c0b66af14907415e35272e64ccdecee6a0af35c42faf9a76d55024cce0174294",
-      "atlas_product_id": "rechlK4GR8rJceNhR",
-      "collection": "rooms",
-      "organisation": "Elevate Modular",
-      "product": "The Ember Garden Room",
-      "source_file": "R4-ember.jpg",
-      "original_file": "exec-3b5e182a-f9db-4266-acad-29ce348eed6c.png",
-      "original_sha256": "92b6ddc7ca83dec13a727ceb0343ab45495a94e4ff88e0ff2d331c4dbf51ef71",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
-      "id": "R5",
-      "asset": "assets/img/1424617d786297a1.webp",
-      "sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7",
-      "atlas_product_id": "recW0YAPA867cz0GC",
-      "collection": "rooms",
-      "organisation": "Garden Solutions 4U",
-      "product": "Garden Solutions 4U \u2014 THE HOP 10ft x 8ft",
-      "source_file": "R5-the-hop.jpg",
-      "original_file": "exec-8e48c618-bb01-40ed-b458-6cc7cce2e6ae.png",
-      "original_sha256": "a5f2139871c38397c28e82438cfb974dd091bf03ffd6c5aac7ecca426fbe7dbc",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "accepted_uncertainty": "THE HOP 10 \u00d7 8 ft exact-size exterior unverified; accepted by the founder for temporary use as an illustration."
-    },
-    {
-      "id": "R6",
-      "asset": "assets/img/580dee3cae0c3b9c.webp",
-      "sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd",
-      "atlas_product_id": "recbCzoK4cORY3W4c",
-      "collection": "rooms",
-      "organisation": "MCD Garden Sheds",
-      "product": "MCD Apex Cabin",
-      "source_file": "R6-mcd-apex.jpg",
-      "original_file": "exec-3c345149-2b2e-4e17-b943-4609500d89ec.png",
-      "original_sha256": "2e1bb34a1830e00b48d8f664b307bc937acf8115280db4e67effbbac5cfd8682",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
     }
   ],
   "withdrawn": [
@@ -131,6 +51,66 @@
       "date": "2026-12-23",
       "decision": "PN-FDR-2026-12-23-VAN-XL-WITHDRAWN",
       "reason": "The illustration materially differs from the supplier's published exterior of the Van XL Family Timber Cabin (https://allaboutoutdoors.ie/product/van-xl-family-timber-cabin/). Removed from the gallery card, range and detail views; text-only fallback (no cleared supplier image for this model)."
+    },
+    {
+      "id": "R5",
+      "asset": "assets/img/1424617d786297a1.webp",
+      "sha256": "1424617d786297a15b0a72b177ab70792f68e4a9ac4770ef5eaab948a930a7c7",
+      "atlas_product_id": "recW0YAPA867cz0GC",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "R6",
+      "asset": "assets/img/580dee3cae0c3b9c.webp",
+      "sha256": "580dee3cae0c3b9c02edf532ab07d380466ee24b0d40f7239ae26b2bd6001afd",
+      "atlas_product_id": "recbCzoK4cORY3W4c",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "R4",
+      "asset": "assets/img/c0b66af14907415e.webp",
+      "sha256": "c0b66af14907415e35272e64ccdecee6a0af35c42faf9a76d55024cce0174294",
+      "atlas_product_id": "rechlK4GR8rJceNhR",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "R2",
+      "asset": "assets/img/4224e1b1e62b2b32.webp",
+      "sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f",
+      "atlas_product_id": "recH01pLG7Ge59UPk",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "R1",
+      "asset": "assets/img/54779e036870e262.webp",
+      "sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e",
+      "atlas_product_id": "reca6osEFyjYGJIHr",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "R3",
+      "asset": "assets/img/b6444c500ae481f3.webp",
+      "sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb",
+      "atlas_product_id": "rec3GvJzP3GvAZYPk",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
+      "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
     }
   ]
 }
