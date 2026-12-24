@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/fonts/pn-fonts.css">
+  <link rel="stylesheet" href="/assets/identity/customer-account.css">
+  <script src="/assets/identity/customer-account.js" defer></script>
+  <title>My account | PlotNua</title>
+</head>
+<body>
+  <header class="account-header">
+    <a class="brand" href="/"><img src="/assets/brand/plotnua-mark-master.svg" alt="" width="32" height="32">PlotNua</a>
+    <nav aria-label="Main"><a href="/your-plot.html?myplot=1">My Plot</a><a href="https://plotart.ie/">PlotArt</a></nav>
+  </header>
+  <main>
+    <h1>My account</h1>
+    <p id="account-status" role="status">Opening your account…</p>
+    <noscript><p>Enable JavaScript to sign in and view your account.</p></noscript>
+    <section class="panel sign-in" id="account-sign-in" hidden aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title">Sign in</h2>
+      <p>Use your email to access saved ideas and PlotArt orders. We’ll send you a one-time code.</p>
+      <form id="account-email" method="post">
+        <label for="customer-email">Email address</label>
+        <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <button type="submit">Send sign-in code</button>
+      </form>
+      <form id="account-code" method="post" hidden>
+        <p id="code-recipient"></p>
+        <label for="customer-code">Six-digit code</label>
+        <input id="customer-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <div class="actions"><button type="submit">Sign in</button><button type="button" class="quiet" id="change-email">Use a different email or request a new code</button></div>
+      </form>
+    </section>
+    <div id="account-content" hidden>
+      <nav class="account-nav" aria-label="Account"><a href="#saved">Saved items</a><a href="#orders">Orders</a><a href="#details">Account details</a></nav>
+      <section id="saved" class="panel">
+        <h2>Saved items</h2>
+        <p>Your saved ideas, buildings and links, available whenever you sign in.</p>
+        <div id="import-panel" class="import" hidden>
+          <p>Import items you’ve already saved in My Plot on this browser.</p>
+          <button type="button" id="import-saves">Import from this browser</button>
+        </div>
+        <ul class="account-list" id="saved-list"></ul>
+        <p id="saved-empty" hidden>You haven’t added anything to your account yet.</p>
+      </section>
+      <section id="orders" class="panel">
+        <h2>Orders</h2>
+        <p>PlotArt purchases made with your account email.</p>
+        <p id="order-status" role="status"></p>
+        <ul class="account-list" id="order-list"></ul>
+        <button type="button" class="quiet" id="more-orders" hidden>Show older orders</button>
+        <p><a href="mailto:hello@plotnua.ie">Get help with an order</a></p>
+      </section>
+      <section id="details" class="panel">
+        <h2>Account details</h2>
+        <p>Sign-in email <strong id="account-address"></strong></p>
+        <form id="account-name" method="post">
+          <label for="customer-name">Display name</label>
+          <input id="customer-name" name="name" autocomplete="name" maxlength="80">
+          <div class="actions"><button type="submit">Save name</button><button type="button" class="quiet" id="sign-out">Sign out</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer><a href="/privacy.html">Privacy</a><a href="mailto:hello@plotnua.ie">Contact</a></footer>
+</body>
+</html>

@@ -7,6 +7,7 @@
 // PLOTART_ADDRESS = "plotart.ie" (only at the founder-approved cutover) answers /plotart and /plotart/<path> with an
 // exact 301 to https://plotart.ie/<path>, query kept. Paths that merely begin with the same letters are never matched.
 import { createSite } from '../../site-common/serve.js';
+import { customerAccount } from './customer-account.js';
 import { retiredArtist, retiredGallery } from '../../plotart-site/src/index.js';   // retired addresses: one hop, not two (30 Nov / 1 Dec 2026)
 
 // `launch` (optional, proofs only) stands in for the launch switches; the Worker itself always uses the shipped switches.
@@ -30,5 +31,11 @@ export function plotartMove(url, env, launch) {
 }
 
 const site = createSite({ apex: 'plotnua.ie', redirect: plotartMove, cacheControl: 'max-age=600' }); // as GitHub Pages
-export const handle = site.handle;
-export default { fetch: site.fetch };
+export function handle(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith('/api/customer/') && url.origin === env.CUSTOMER_ACCOUNT_ORIGIN) {
+    return customerAccount(request, env, url);
+  }
+  return site.handle(request, env);
+}
+export default { fetch: handle };

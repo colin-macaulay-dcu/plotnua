@@ -1,0 +1,11 @@
+# Internal service binding only. Use a test checkout database for staging.
+name = "plotart-customer-orders"
+main = "src/customer-orders.js"
+compatibility_date = "2026-08-01"
+workers_dev = false
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "plotart-studio"
+database_id = "NOT-CONFIGURED"
