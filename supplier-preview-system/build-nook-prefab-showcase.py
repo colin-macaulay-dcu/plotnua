@@ -242,7 +242,7 @@ def page():
 
 <section class="nk-sec nk-route" id="enquire" aria-labelledby="nk-en-h"><div class="nk-w">
   <div class="nk-head"><div><p class="nk-k">Next step</p><h2 class="nk-h2" id="nk-en-h">Is a NOOK right for your garden?</h2></div>
-  <p class="nk-p">Before you contact any maker, PlotNua can help you work out what your garden can take and which options fit how you&rsquo;d use it. It&rsquo;s free.</p></div>
+  <p class="nk-p">Take a closer look at this maker&rsquo;s garden rooms to see what might suit your space.</p></div>
   <div class="pn-two" role="group" aria-label="Two ways to explore">
     <div class="pn-two-opt"><p class="pn-two-k">Explore yourself</p><p class="pn-two-t">Compare NOOK with other garden-room makers on PlotNua, side by side.</p>
       <a class="pn-two-a" href="{PN}discovery-living-in-the-garden.html#explore-makers">Browse makers and products <span aria-hidden="true">&rarr;</span></a></div>
