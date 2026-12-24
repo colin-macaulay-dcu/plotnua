@@ -45,3 +45,7 @@
 - **Downstream:** the header digest and search pin are re-frozen and logged in governance/SEARCH-V1-CONTRACT.md. The search index and evidence file are updated for Monaco 28 only.
 - **Unchanged:** the Gardenhouse24 supplier entry (shared by its eight listings), every other product, and Your Plot's code and behaviour.
 - **Atlas:** Delivery Basis `rec3N10PsO70TJtv4` Evidence Scope corrected to Organisation-Wide, because the free-delivery basis is company-wide terms.
+
+**Wording correction (founder request, 24 Dec 2026, after release `c56fda7`):** on Monaco 28 only, "Price includes" now reads "Free kerbside delivery" instead of "Delivery". The wording comes from the existing verified Atlas Delivery Basis `rec3N10PsO70TJtv4` ("FREE DELIVERY — kerbside delivery included in the €3,805 kit price …"), which rests on the supplier's product page and Terms & Conditions.
+
+`build.py` names kerbside-only free delivery when the Delivery Basis starts with "FREE DELIVERY" and mentions "kerbside", so a rebuild keeps the wording. Today that matches only Monaco 28: 1 of 641 garden rooms and 0 of 140 garden homes. Price, image, credit and every other listing are unchanged.

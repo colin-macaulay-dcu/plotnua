@@ -189,10 +189,14 @@ def costs(c, u, excl):
     elif any(iu.startswith(k) for k in EXTRA_INSTALL) or scope in ('kit', 'supply'): inst_s = 'add'
     else: inst_s = 'ns'
     # delivery
+    dlabel = None
     loghouse_out = 'delivery extra' in tag.lower()
     if loghouse_out: del_s = 'add'
     elif re.match(r'(INCLUDED|DELIVERY INCLUDED|FREE DELIVERY)', du):
         del_s = 'inc'; dq = ' within Dublin and Wicklow' if 'DUBLIN AND WICKLOW' in du[:60] else ' in Leinster' if 'LEINSTER' in du[:40] else ''
+        # Kerbside-only free delivery is named as such (Monaco 28, founder request 24 Dec 2026): the Atlas Delivery Basis
+        # reads 'FREE DELIVERY — kerbside delivery included …', so the line says what the homeowner actually gets.
+        if du.startswith('FREE DELIVERY') and 'KERBSIDE' in du[:60]: dlabel = 'Free kerbside delivery'
     elif du.startswith('NOT INCLUDED') or re.search(r'DELIVERY( AND FITTING)?: NOT INCLUDED', X) or 'Delivery, assembly and any base are not in this price' in card:
         del_s = 'add'
     elif re.search(r'FREE (NATIONWIDE )?DELIVERY|DELIVERY AND (PROFESSIONAL )?INSTALLATION (ARE )?INCLUDED|INCLUDING DELIVERY', iu) \
@@ -200,7 +204,7 @@ def costs(c, u, excl):
         del_s = 'inc'; dq = ''
     else: del_s = 'ns'
     if inst_s == 'inc': inc.append('Installation')
-    if del_s == 'inc': inc.append('Delivery' + dq)
+    if del_s == 'inc': inc.append(dlabel or ('Delivery' + dq))
     priced = next((n for n in card_notes if '\u20ac' in n and re.search(r'deliver|install', n, re.I)), '')
     unpriced = 'Available at an extra cost the maker does not publish.' if re.search(r'NOT PRICED|ADDITIONAL COST', X + ' ' + du + ' ' + iu) else ''
     if inst_s == 'add' and del_s == 'add' and not loghouse_out:
