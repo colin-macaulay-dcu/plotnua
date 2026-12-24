@@ -146,7 +146,10 @@
         (c.ns.length ? sec('Not stated by the maker', '<ul>' + c.ns.map(x => '<li>' + esc(x) + '</li>').join('') + '<li><span>Confirm before comparing totals.</span></li></ul>') : '') +
         (status ? sec('Delivery to Ireland', '<p>' + esc(status) + '</p>') : '') +
         (ev ? '<div class="dg-sec"><details class="dg-ev"><summary>What Atlas records</summary><dl>' + ev + '</dl></details></div>' : '') +
-        acts(p, g, M.get(g.key).website, '<a class="dg-btn" href="your-plot.html?product=' + esc(p.id) + '">Open in Your Plot</a>');
+        /* "Open in Your Plot" (your-plot.html?product=<id>) is withdrawn while the Your Plot garden-room shortlist is
+           retired from public access (founder instruction, 24 Dec 2026). To restore it, pass
+           '<a class="dg-btn" href="your-plot.html?product=' + esc(p.id) + '">Open in Your Plot</a>' as acts()'s fourth argument. */
+        acts(p, g, M.get(g.key).website);
     },
     foot: () => (PARTNERS.size ? partnerNote : '') + 'The default order mixes makers, with pictures first; it is not a ranking. A\u2013Z and the price sorts give exactly that order. Prices are as each maker publishes them, with what the price covers beside it. The Price filter uses each advertised figure, whether installed, kit or supply only, and the scope is shown beside it. A figure published without VAT, or without saying, must fit the range even at 23%; buildings without a shown euro price appear only when no price range is chosen.',
   };
@@ -223,6 +226,19 @@
   /* A range, a detail or a choice opens at the gallery: at its switch where the switch is in the gallery (desktop),
      otherwise at the collection's filters (phones, where the choices sit under the page title). */
   const anchor = () => { const d = document.getElementById('lg-gx-switch'); return d && d.offsetParent !== null ? d : root; };
+  /* RETIRED YOUR PLOT SHORTLIST (24 Dec 2026): an old your-plot.html?product=<Atlas id> link or bookmark arrives here as
+     ?yp=<id>. Open that building's own view when it is on this page, otherwise the Garden Rooms gallery; ?yp= is then
+     removed from the address. Nothing is stored. */
+  try {
+    const yp = new URLSearchParams(location.search).get('yp');
+    if (yp !== null) {
+      const ok = /^rec[A-Za-z0-9]{14,17}$/.test(yp);
+      const r = ok && D.products.find(x => x.id === yp), hm = ok && !r && D.homes && D.homes.products.find(x => x.id === yp);
+      const it = r || hm, route = it ? '#/' + (r ? 'rooms' : 'homes') + '/g/' + encodeURIComponent(it.m) + '/' + encodeURIComponent(it.id) : '#/rooms/';
+      history.replaceState(null, '', location.pathname + route);
+    }
+  } catch (e) { /* the page opens as it would without the parameter */ }
+
   PNDiscoveryGallery.mountInline(root, {
     collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
     top: () => anchor().getBoundingClientRect().top + window.scrollY - off()

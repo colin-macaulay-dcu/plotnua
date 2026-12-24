@@ -246,8 +246,6 @@ def page():
   <div class="pn-two" role="group" aria-label="Two ways to explore">
     <div class="pn-two-opt"><p class="pn-two-k">Explore yourself</p><p class="pn-two-t">Compare NOOK with other garden-room makers on PlotNua, side by side.</p>
       <a class="pn-two-a" href="{PN}discovery-living-in-the-garden.html#explore-makers">Browse makers and products <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="pn-two-opt is-help"><p class="pn-two-k">Let PlotNua do the homework</p><p class="pn-two-t">Tell us what you&rsquo;re looking for. We&rsquo;ll use our Atlas research to help you find options that match your preferences and budget.</p>
-      <ul class="pn-two-btns" role="list"><li><a class="pn-two-b" href="{PN}your-plot.html?discovery=garden-room&amp;via=nook-prefab">A garden room <span aria-hidden="true">&rarr;</span></a></li></ul></div>
   </div>
   <p class="nk-fine">PlotNua is free for homeowners. Inclusion here is not a recommendation, there is no paid placement, and recommendations cannot be bought.</p>
 </div></section>

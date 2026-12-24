@@ -293,7 +293,10 @@ def wellness_section(bundle):
 
 
 def journeys(prefix):
-    return [("A garden room", f"{prefix}your-plot.html?discovery=garden-room&{VIA}")]
+    # garden-room route withdrawn 24 Dec 2026 (Your Plot garden-room shortlist retired from public access); the
+    # "Let PlotNua do the homework" option is not rendered while this is empty. To restore it, return
+    # [("A garden room", f"{prefix}your-plot.html?discovery=garden-room&{VIA}")] and the option markup.
+    return []
 
 
 def showcase():
@@ -345,8 +348,6 @@ f"""<link rel="stylesheet" href="../assets/components/pn-two-option.css?v=1">
   <div class="pn-two" role="group" aria-label="Two ways to explore">
     <div class="pn-two-opt"><p class="pn-two-k">Explore yourself</p><p class="pn-two-t">Compare Elm Landscaping with the other garden-room makers on PlotNua, side by side.</p>
       <a class="pn-two-a" href="../discovery-living-in-the-garden.html#explore-makers">Garden rooms and log cabins, compared <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="pn-two-opt is-help"><p class="pn-two-k">Let PlotNua do the homework</p><p class="pn-two-t">Tell us what you&rsquo;re looking for. We&rsquo;ll use our Atlas research to help you find options that match your preferences and budget.</p>
-      <ul class="pn-two-btns" role="list">{j}</ul></div>
   </div>
   <p class="mp-fine">PlotNua is free for homeowners. Inclusion here is not a recommendation, there is no paid placement, and recommendations cannot be bought.</p>
   <nav class="mp-more" aria-label="Other garden room maker profiles on PlotNua"><p class="mp-more-k">More garden room makers on PlotNua, A to Z</p><p class="mp-more-l"><a href="../all-in-one-cabins-garden-rooms.html">All In One Cabins garden cabins</a> &middot; <a href="../concept-modular-garden-offices.html">Concept Modular garden offices</a> &middot; <a href="../suppliers/don-modular-homes.html">Don Modular Homes</a> &middot; <a href="../suppliers/garden-room-ireland.html">Garden Room Ireland steel-clad garden rooms</a> &middot; <a href="../suppliers/gardenhouse24.html">Gardenhouse24 garden rooms and saunas</a> &middot; <a href="../shomera-garden-rooms.html">Shomera garden rooms</a> &middot; <a href="../suppliers/the-mobile-pods.html">The Mobile Pods garden pods</a></p></nav>

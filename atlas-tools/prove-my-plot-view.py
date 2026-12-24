@@ -22,8 +22,13 @@ My Plot view"). Prints "MY PLOT VIEW · OK" only when:
   M6  the Eircode journey is unchanged: its title and heading stay "Your Plot", the
       Eircode form and its button are present, and the journey keeps its own empty message
   M7  the in-page count is saved products + added links (the header's count)
-  M8  every link labelled "My Plot" anywhere on the site opens your-plot.html?myplot=1;
-      footer "Your Plot" links still open the Eircode journey (plain your-plot.html)
+  M8  every link labelled "My Plot" anywhere on the site opens your-plot.html?myplot=1; the
+      footers carry "My Plot" (your-plot.html?myplot=1), and no page links to the retired Eircode
+      journey (plain your-plot.html, ?discovery=garden-room or ?product=) (24 Dec 2026)
+  M9  the Your Plot garden-room shortlist is retired from public access (founder instruction,
+      24 Dec 2026): the first script in <head> sends every public visit except My Plot
+      (?myplot=1) and the garden-home route (?discovery=residential) to Living in the Garden,
+      before anything paints; the journey code below it is kept, so the shortlist can return
 """
 import glob, os, re, shutil, subprocess, sys, tempfile
 
@@ -79,12 +84,23 @@ def check(root):
             name = label or (aria.group(1) if aria else "")
             if re.search(r"\bMy Plot\b", name) and not m2.group(2).lstrip("/").startswith("your-plot.html?myplot=1"):
                 wrong.append("%s %s (%s)" % (os.path.basename(f), m2.group(2), name))
-            if name == "Your Plot":
+            if name == "My Plot" and m2.group(2).lstrip("/") == "your-plot.html?myplot=1":
                 footers += 1
-                if m2.group(2).lstrip("/") != "your-plot.html":
-                    wrong.append("%s footer Your Plot -> %s" % (os.path.basename(f), m2.group(2)))
-    need(not wrong, "M8 links labelled My Plot that do not open My Plot: %s" % wrong[:5])
-    need(footers > 0, "M8 no footer 'Your Plot' link to the Eircode journey was found")
+            u = m2.group(2).lstrip("/")
+            if u == "your-plot.html" or "discovery=garden-room" in u or "product=" in u or name == "Your Plot":
+                wrong.append("%s links to the retired journey: %s (%s)" % (os.path.basename(f), m2.group(2), name))
+    need(not wrong, "M8 links labelled My Plot that do not open My Plot, or links to the retired journey: %s" % wrong[:5])
+    need(footers > 0, "M8 no 'My Plot' footer link was found")
+    # M9
+    head9 = t[:t.find("</head>")]
+    first = head9.find("<script")
+    need(first >= 0 and head9[first:first + 200].startswith('<script data-cookieconsent="ignore">\n(function(){\n  var RETIRED = true;'),
+         "M9 the retirement redirect is not the first script in <head>, or RETIRED is not true")
+    blk = head9[first:head9.find("</script>", first)]
+    need("q.get('myplot') === '1') return;" in blk and "q.get('discovery') === 'residential') return;" in blk
+         and "location.replace(to)" in blk and "'discovery-living-in-the-garden.html'" in blk,
+         "M9 the retirement redirect no longer exempts My Plot and the garden-home route, or no longer redirects")
+    need('<form id="entryForm" novalidate>' in t, "M9 the journey code was removed (it must stay recoverable)")
     return bad, footers
 
 
@@ -107,6 +123,10 @@ def main():
             ("Back to results shown in the view", Y, "#pnReturn{display:none !important}", "#pnReturn{display:block}"),
             ("empty wording changed", Y, "Your ideas, all in one place.", "Your ideas, in one place."),
             ("CTA points elsewhere", Y, 'href="discoveries.html">Explore Discoveries</a>', 'href="your-plot.html">Explore Discoveries</a>'),
+            ("shortlist reopened", Y, "  var RETIRED = true;", "  var RETIRED = false;"),
+            ("My Plot caught by the retirement", Y, "    if (q.get('myplot') === '1') return;\n", ""),
+            ("garden-home route caught by the retirement", Y, "    if (q.get('discovery') === 'residential') return;\n", ""),
+            ("footer link back to the Eircode journey", "about.html", '<a href="your-plot.html?myplot=1">My Plot</a>', '<a href="your-plot.html">Your Plot</a>'),
             ("journey renamed", Y, "<title>Your Plot | PlotNua</title>", "<title>My Plot | PlotNua</title>"),
             ("in-page count drops added links", Y, "const count = savedProductIds.size + addedCount;", "const count = savedProductIds.size;"),
             ("journey exit My Plot link restarts the journey", "disc014-driveway-income.html", 'class="pnx-go" href="your-plot.html?myplot=1">My Plot<', 'class="pnx-go" href="your-plot.html">My Plot<'),
@@ -131,8 +151,8 @@ def main():
             print("MY PLOT VIEW · CAPABILITY FAILED — %d of %d not caught" % (missed, len(F)))
             return 1
         print("MY PLOT VIEW · CAPABILITY OK — %d planted faults, 0 not caught" % len(F))
-    print("MY PLOT VIEW · OK — M1-M8 · My Plot always opens its own view; the Eircode journey is unchanged; "
-          "every My Plot link opens the view; %d footer Your Plot links still open the journey" % footers)
+    print("MY PLOT VIEW · OK — M1-M9 · My Plot always opens its own view; the Eircode journey is unchanged; "
+          "every My Plot link opens the view; %d footer My Plot links; the garden-room shortlist is retired" % footers)
     return 0
 
 

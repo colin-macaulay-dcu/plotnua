@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="en" data-pn-skin="your-plot">
 <head>
+<!-- ===========================================================================
+     YOUR PLOT GARDEN-ROOM SHORTLIST: RETIRED FROM PUBLIC ACCESS (founder instruction, 24 Dec 2026).
+     The Eircode form and the garden-room shortlist it leads to (plain your-plot.html,
+     ?discovery=garden-room or any older ?discovery= value, ?eircode=, ?product=) are closed to the
+     public for now. A visitor who arrives by an old link or bookmark is sent, before anything paints,
+     to the Garden Rooms listing on Living in the Garden; an old ?product=<Atlas id> link opens that
+     building there (lg-gallery.js reads ?yp=).
+     NOT affected: My Plot (?myplot=1), which keeps every saved Discovery and all saved data on the
+     device; and the separate garden-home route (?discovery=residential).
+     Nothing below this block is changed or removed, and local development hosts are exempt so the
+     journey's own tests still run. TO BRING THE SHORTLIST BACK: set RETIRED to false (or delete this
+     block), restore the footer and Living in the Garden links listed in
+     governance/YOUR-PLOT-SHORTLIST-RETIREMENT-2026-12-24.md, and release.
+     =========================================================================== -->
+<script data-cookieconsent="ignore">
+(function(){
+  var RETIRED = true;
+  try {
+    if (!RETIRED) return;
+    var host = location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1') return;
+    var q = new URLSearchParams(location.search);
+    if (q.get('myplot') === '1') return;
+    if (q.get('discovery') === 'residential') return;
+    var id = q.get('product');
+    var to = 'discovery-living-in-the-garden.html' +
+      ((id && /^rec[A-Za-z0-9]{14,17}$/.test(id)) ? '?yp=' + encodeURIComponent(id) : '#/rooms/');
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(to);
+  } catch (e) { /* an error leaves the page as it was */ }
+}());
+</script>
 <!-- LAUNCH-INT-002 — data-cookieconsent="ignore" is Cookiebot's own opt-out.
      This script sets no cookie and reads no storage; it only prevents a screen
      from painting, and it must not wait for a consent decision. -->

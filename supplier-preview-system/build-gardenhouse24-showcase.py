@@ -236,8 +236,8 @@ def build():
     costs = "".join(f'<div class="gh-cost"><h3>{E(k)}</h3><p>{E(v)}</p></div>' for k, v in DATA["costs"]["items"])
     notes = "".join(f'<div class="gh-note"><h3>{E(k)}</h3><p>{E(v)}</p></div>' for k, v in DATA["considerations"])
     wa = WHATSAPP + "?text=" + quote("Hi PlotNua, I'm looking at Gardenhouse24 saunas and hot tubs on PlotNua and would like some help (ref GH24).")
-    routes = (f'<li><a class="pn-two-b" href="../your-plot.html?discovery=garden-room&amp;{VIA}">A garden room or cabin <span aria-hidden="true">&rarr;</span></a></li>'
-              f'<li><a class="pn-two-b" href="{E(wa)}" target="_blank" rel="noopener">A sauna or hot tub, on WhatsApp <span aria-hidden="true">&rarr;</span></a></li>')
+  # garden-room route withdrawn 24 Dec 2026: the Your Plot garden-room shortlist is retired from public access
+    routes = (f'<li><a class="pn-two-b" href="{E(wa)}" target="_blank" rel="noopener">A sauna or hot tub, on WhatsApp <span aria-hidden="true">&rarr;</span></a></li>')
     return (HEAD.replace("{og}", E(hero["origin"])) + CSS + f"""</head>
 <body class="pn-id pn-id--dark pn-pd">
 <main id="pn-main" class="gh">

@@ -429,8 +429,8 @@ FOOT_P = ("Sizes, specifications and prices as published on the supplier&rsquo;s
 
 
 def journeys(prefix):
-    return [("A garden room", f"{prefix}your-plot.html?discovery=garden-room&{VIA}"),
-            ("A garden home", f"{prefix}your-plot.html?discovery=residential&{VIA}")]
+  # garden-room route withdrawn 24 Dec 2026: the Your Plot garden-room shortlist is retired from public access
+    return [("A garden home", f"{prefix}your-plot.html?discovery=residential&{VIA}")]
 
 
 def main():

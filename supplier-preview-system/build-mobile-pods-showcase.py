@@ -303,8 +303,8 @@ def wellness_section(bundle):
 
 
 def journeys(prefix):
-    return [("A garden home", f"{prefix}your-plot.html?discovery=residential&{VIA}"),
-            ("A garden room", f"{prefix}your-plot.html?discovery=garden-room&{VIA}")]
+  # garden-room route withdrawn 24 Dec 2026: the Your Plot garden-room shortlist is retired from public access
+    return [("A garden home", f"{prefix}your-plot.html?discovery=residential&{VIA}")]
 
 
 # SEO-GR3 (founder, 8 Nov 2026): the public page links to the garden room prices guide.
