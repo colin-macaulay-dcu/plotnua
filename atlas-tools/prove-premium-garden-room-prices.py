@@ -46,7 +46,7 @@ ROOT = pathlib.Path(sys.argv[sys.argv.index("--dir") + 1]).resolve() if "--dir" 
 PAGE = "garden-room-prices-ireland.html"
 BASE = "d9db752c72f1b6b0dda4240e17f957e89074cad6"
 SNAP = TOOLS / "premium-discovery" / "garden-room-prices-ireland-base.json"
-BASE_SNAPSHOT_SHA256 = "ebcc7f9eb5c49beaa074c1c668fa91816dadd0a245ce1b40bcb433ae99a292e0"
+BASE_SNAPSHOT_SHA256 = "72ddc268ce7be1ba6693cf6719ca2de41a9dd97cdaad17c06318e0e559a24a96"   # re-pinned 24 Dec 2026: footer Your Plot -> My Plot only (YOUR-PLOT-RETIREMENT-2026-12-24-REPIN.md)
 REGIONS = ["JSONLD", "ASOF", "UPDATED", "LEAD", "SPECIALISED", "TABLE", "HELD", "NOAVG", "COMPARE", "FAQ", "METHOD",
            "CHECKED", "VAT", "EXTRAS"]   # the last three: Stage 2 pricing refresh (founder decision, 6 Nov 2026)
 

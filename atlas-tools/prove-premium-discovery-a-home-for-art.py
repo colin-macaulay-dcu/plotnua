@@ -58,6 +58,7 @@ EDITORIAL = {
     "If you have space, five short questions come first; at the end, you can choose to join the Art Space Register.": ("New homeowner registrations are paused.", "homeowner registrations paused (founder, 3 Dec 2026 17:43): the check no longer ends with the Art Space Register"),
     "PlotArt is in development.": ("Discover original Irish art with PlotArt.", "Public gallery status and buyer links, visibility work authorised 8 Nov 2026; home matching stays in development"),
     "PlotNua does not publish price guides.": ("Published asking prices describe individual works, rather than market-wide price ranges.", "Published artist-supplied prices are live; no market-wide valuation is offered, 8 Nov 2026"),
+    "Your Plot": ("My Plot", "footer link: the Eircode journey is retired from public access and the footer now opens My Plot (founder instruction, 24 Dec 2026)"),
     "Company": ("PlotNua", "footer heading: PlotNua is a registered business name, not a company (legal information, founder decision A1-a, 28 Oct 2026)"),
     # round 1 (prototype, 23 Oct 2026)
     "Why This Discovery?": ("Why it matters", "kicker under Possibility three read as a page-level label"),
@@ -97,6 +98,7 @@ EDITORIAL = {
 # until the founder approves this change). Each is a sentence and a link target
 # added on purpose, with its reason; P3 and P6 accept exactly these and nothing else.
 ADDED_SENTENCES = {
+    "My Plot": "footer link to My Plot; the Eircode journey (Your Plot) is retired from public access, 24 Dec 2026 (BASE text recorded in EDITORIAL)",
     "Explore my space I’m an artist looking for space": "the two PlotArt buttons; Host Art retired 3 Dec 2026 (BASE text recorded in EDITORIAL)",
     "The artist register is an expression of interest only: free, private and non-binding.": "homeowner registrations paused, 3 Dec 2026 (BASE text recorded in EDITORIAL)",
     "New homeowner registrations are paused.": "homeowner registrations paused, 3 Dec 2026 (BASE text recorded in EDITORIAL)",
@@ -170,6 +172,9 @@ def seo_gr2_home(h):
     h = "/" + h[len("index.html"):] if h == "index.html" or h.startswith(("index.html#", "index.html?")) else h
     # PlotNua Instagram correction (founder approval 29 Nov 2026): the footer link to the old handle is now @plot.nua.
     # Declared mapping applied to the BASE links; nothing else is relaxed.
+    # Your Plot shortlist retired from public access (founder instruction 24 Dec 2026): the footer link to the Eircode
+    # journey (your-plot.html, "Your Plot") is now My Plot (your-plot.html?myplot=1). Declared mapping; nothing else is relaxed.
+    if h == "your-plot.html": return "your-plot.html?myplot=1"
     return "https://www.instagram.com/plot.nua/" if h == "https://instagram.com/plotnua" else h
 
 COOKIEBOT_OLD, COOKIEBOT_NEW = "8a5219c1-0f84-4a7e-9c17-d22fab76adc1", "b8abbc45-15b0-4d27-8f95-83ebd240a305"
