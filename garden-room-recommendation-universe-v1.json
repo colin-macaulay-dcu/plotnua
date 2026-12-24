@@ -32,7 +32,7 @@
  "quoteOnlyPriceCount": 15,
  "organisationCount": 72,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "25322e2d997ac53cb5602044ab61d25b8798bb774a372293cf964b2618a6745c",
+ "governedDigest": "2aa65804497433217bdcff45890e69834dcabeeb900cffdb987b29b384a932fa",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -64291,25 +64291,37 @@
     }
    },
    "priceEvidence": {
-    "base": 3624,
+    "base": 3805,
     "from": null,
     "to": null,
     "currency": "EUR",
     "priceType": "    Standard Price",
     "status": "Verified",
-    "includesVat": "Unknown",
-    "evidenceScope": null,
+    "includesVat": "Yes",
+    "evidenceScope": "Product-Specific",
     "adjudication": "adjudicated",
     "quoteOnly": false,
     "candidateCount": 1
    },
    "features": {
-    "externalDimensions": {
-     "text": "298 x 378 cm",
+    "deliveryBasis": {
+     "text": "FREE DELIVERY — kerbside delivery included in the €3,805 kit price (VAT included); installation is a separate paid option (€1,430).",
      "number": null,
      "unit": null,
-     "evidenceScope": null,
+     "evidenceScope": "Organisation-Wide",
      "status": "Verified"
+    },
+    "installationModel": {
+     "text": "DIY OR INSTALLED. Self-assembly kit with illustrated manual and telephone support during the build; professional installation available as a purchasable add-on carried out by a qualified Ireland-based installation provider; foundation service separately available on the same basis. Nothing inferred. HOMEOWNER IMPLICATION: the published figure is a kit price. Add installation and base as separate lines before any comparison.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
+    },
+    "insulationRating": {
+     "text": "UNINSULATED. Recorded exactly as published: 28mm log profile as standard, with an upgrade to 44mm and double glazing offered at EUR 1,117; flat roof; no roof covering as standard; natural untreated finish; terrace included. Gardenhouse24's own quality panel states its profiles 'start from 28 mm (for garden sheds)', and the product description repeatedly calls this a garden SHED that 'can be a small home office WHEN INSULATED PROPERLY'. Nothing inferred — the supplier itself makes the point. HOMEOWNER IMPLICATION: this is a shed as supplied. At 28mm with single glazing it is the thinnest and least thermally capable specification in the range, and the supplier's own wording conditions office use on insulation the buyer must add. It should not appear alongside insulated garden rooms in a workspace comparison without that condition attached.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Product-Specific"
     },
     "floorArea": {
      "text": "VERIFIED INTERNAL FLOOR AREA — SAFE TO RANK ON INTERNAL AREA. Recorded exactly as published: Indoor area 8.55; Room dimensions 292 x 292 cm; Base dimensions 298 x 378 cm; Terrace m2 2.38 (terrace included); Roof area 14 m2; Log profile 28 mm (44 mm and double glazing offered as a EUR 1,117 upgrade); Flat roof; Ridge height 234.5 cm; Eaves 209.5 cm. Nothing estimated or converted. All three area statements reconcile: 292 x 292 cm is 8.53 m2 against a stated 8.55; and the 378 cm base depth less the 292 cm room depth leaves an 86 cm terrace strip, which is 2.51 m2 against a stated 2.38 — so the enclosed room is only about 8.5 m2 of the 11.26 m2 base. A buyer reading the headline '2.98 x 3.78m' would over-estimate the usable room by roughly a third. PLANNING: total base 11.26 m2 including terrace, well inside the 30 m2 combined back-garden allowance (raised from 25 m2 on 27 July 2026). Flat roof at 234.5 cm is inside the 3 m Class 3 limit. SPECIFICATION CAVEAT — MATERIAL TO CATEGORY: the standard build is a 28 mm log profile, and Gardenhouse24's own quality panel states its profiles 'start from 28 mm (for garden sheds)'. The page body repeatedly calls this a garden SHED and says it 'can be a small home office WHEN INSULATED PROPERLY'. At 28 mm with single glazing it is not a year-round garden room as standard; it becomes one only with the 44 mm and double-glazing upgrade plus an insulation package. It should not be ranked against insulated garden rooms on price without that distinction being carried. NAMING INTEGRITY recorded, not corrected: the page's own image asset and product description refer to 'Monaco 44', and the meta keywords describe a '3x3m' unit, neither of which matches the 2.98 x 3.78 m product being sold. A separate 'Monaco 28 B | 3.38 x 3.98m' also exists. This record is matched to the 2.98 x 3.78 m Monaco 28.",
@@ -64335,6 +64347,18 @@
       }
      ]
     },
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. ABC Gardenhouse IRL Ltd (Irish company no. 691098, VAT IE3750783CH); free delivery and installation across Ireland; showrooms Limerick and Wexford. No Northern Ireland terms published. Homeowner implication: registered Irish company with Irish VAT and included delivery and installation.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
+    },
+    "insulation": {
+     "text": "NOT INSULATED AS STANDARD — THREE-SEASON, AND THE THINNEST GARDENHOUSE24 PRODUCT IN ATLAS. Solid single-skin 28mm Nordic spruce wall planks. Insulation sold separately. Double glazed as standard. No U-values published. HOMEOWNER IMPLICATION: at 28mm this is a summer-use building as supplied — thinner than every other Gardenhouse24 Garden Room in Atlas and comparable to the Bertilo cohort reclassified out of Garden Rooms in Session 6. Substantial additional insulation would be required for year-round occupation. Should not be presented alongside insulated garden rooms without that distinction.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level"
+    },
     "electricalIncluded": {
      "text": "Not included as standard; optional paid extra (Electrical Package, €3000)",
      "number": null,
@@ -64350,38 +64374,21 @@
      "evidenceScope": "Organisation-Wide",
      "status": "Verified"
     },
-    "insulation": {
-     "text": "NOT INSULATED AS STANDARD — THREE-SEASON, AND THE THINNEST GARDENHOUSE24 PRODUCT IN ATLAS. Solid single-skin 28mm Nordic spruce wall planks. Insulation sold separately. Double glazed as standard. No U-values published. HOMEOWNER IMPLICATION: at 28mm this is a summer-use building as supplied — thinner than every other Gardenhouse24 Garden Room in Atlas and comparable to the Bertilo cohort reclassified out of Garden Rooms in Session 6. Substantial additional insulation would be required for year-round occupation. Should not be presented alongside insulated garden rooms without that distinction.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Range-Level"
-    },
     "warranty": {
      "text": "CONDITIONAL WARRANTY. DURATION: 5 years anti-rot, up to 10 years on some products subject to assembly and maintenance per supplier guidelines. Term varies by product; cover is rot-only and conditional. Homeowner implication: keep assembly and treatment records; confirm which term applies to this model — particularly relevant on a 28mm single-skin building.",
      "number": null,
      "unit": null,
      "evidenceScope": "Organisation-Wide"
     },
-    "irishAvailability": {
-     "text": "AVAILABLE IN REPUBLIC OF IRELAND. ABC Gardenhouse IRL Ltd (Irish company no. 691098, VAT IE3750783CH); free delivery and installation across Ireland; showrooms Limerick and Wexford. No Northern Ireland terms published. Homeowner implication: registered Irish company with Irish VAT and included delivery and installation.",
+    "externalDimensions": {
+     "text": "298 x 378 cm",
      "number": null,
      "unit": null,
-     "evidenceScope": "Organisation-Wide"
-    },
-    "insulationRating": {
-     "text": "UNINSULATED. Recorded exactly as published: 28mm log profile as standard, with an upgrade to 44mm and double glazing offered at EUR 1,117; flat roof; no roof covering as standard; natural untreated finish; terrace included. Gardenhouse24's own quality panel states its profiles 'start from 28 mm (for garden sheds)', and the product description repeatedly calls this a garden SHED that 'can be a small home office WHEN INSULATED PROPERLY'. Nothing inferred — the supplier itself makes the point. HOMEOWNER IMPLICATION: this is a shed as supplied. At 28mm with single glazing it is the thinnest and least thermally capable specification in the range, and the supplier's own wording conditions office use on insulation the buyer must add. It should not appear alongside insulated garden rooms in a workspace comparison without that condition attached.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Product-Specific"
-    },
-    "installationModel": {
-     "text": "DIY OR INSTALLED. Self-assembly kit with illustrated manual and telephone support during the build; professional installation available as a purchasable add-on carried out by a qualified Ireland-based installation provider; foundation service separately available on the same basis. Nothing inferred. HOMEOWNER IMPLICATION: the published figure is a kit price. Add installation and base as separate lines before any comparison.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide"
+     "evidenceScope": null,
+     "status": "Verified"
     }
    },
-   "price": 3624,
+   "price": 3805,
    "currency": "EUR",
    "priceBasis": "Verified",
    "floorAreaM2": null,
@@ -64405,8 +64412,8 @@
    "priceRecordIdsAvailable": 1,
    "priceStatus": "Verified",
    "priceType": "Standard Price",
-   "priceScope": null,
-   "vatStatus": "Unknown",
+   "priceScope": "Product-Specific",
+   "vatStatus": "Yes",
    "vatRate": null,
    "priceBasisAxes": {
     "erection": "UNKNOWN",
@@ -64417,7 +64424,7 @@
    "priceBasisConfidence": "NOT_CONFIRMED",
    "priceIsRangeFloor": false,
    "priceSafeForMatching": true,
-   "priceFreshUntil": "2027-04-24",
+   "priceFreshUntil": "2027-06-22",
    "priceEvidenceRef": {
     "recordIds": [
      "recMPzFM2EUVnYwRC"
@@ -64426,8 +64433,8 @@
     "candidateCount": 1,
     "status": "Verified",
     "priceType": "Standard Price",
-    "evidenceScope": null,
-    "lastPriceCheck": "2026-10-26",
+    "evidenceScope": "Product-Specific",
+    "lastPriceCheck": "2026-12-24",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "DIY OR INSTALLED"
    },
