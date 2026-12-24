@@ -318,15 +318,34 @@ HAND_ASSETS = [
         # product. Two independent signals agree.
         "products": ["receaph6vCI7xtS5K"],
     },
+    # 24 Dec 2026 (founder-approved Vancouver release): brought into line with
+    # Atlas. Asset recOwRs3TWWSUyiOr was repointed IN ATLAS on 29 Sep 2026 from
+    # the models-page composite to the photograph-only file on yardbox.co.uk/
+    # gallery ("Preferred Results Hero (photograph only)", Approved, Supplier
+    # Provided); this list still carried the composite URL. Same photograph:
+    # the composite's lower 2500 x 1667 band matches this file pixel for pixel
+    # (re-checked 24 Dec: offset 1210 px, mean abs. difference 2.8/255; control
+    # 112). The association is Yard Box's own card, carried to the clean file.
+    # Referenced from Yard Box's site under IPO-032, never copied.
     {
         "asset": "recOwRs3TWWSUyiOr",
         "organisation": "Yard Box",
         "url": "https://images.squarespace-cdn.com/content/v1/"
+               "619124cac9d9895faff3d303/7f5b5d4a-257d-4f76-835c-dead47d12f0c/"
+               "854A5433.JPG",
+        "alt": "The Yard Box Vancouver, a cedar-clad garden room with sliding doors",
+        "products": ["reckMDqp4tVjAjM7b"],
+    },
+    # The composite stays as SECONDARY imagery, as Atlas holds it
+    # (rec8PJVLlT5fytpnX, "Models Page Card Composite (SECONDARY, drawing +
+    # photo)"): Yard Box's own card association; never the lead image.
+    {
+        "asset": "rec8PJVLlT5fytpnX",
+        "organisation": "Yard Box",
+        "url": "https://images.squarespace-cdn.com/content/v1/"
                "619124cac9d9895faff3d303/8d487648-027f-4435-89d9-ae906fe9a790/"
                "854A5433+copy-2.jpg",
-        "alt": "The Yard Box Vancouver, a mid-range garden room",
-        # Card containment only; the filename is a camera code. Recorded as the
-        # weaker association in the Atlas note rather than levelled up.
+        "alt": "The Yard Box Vancouver, a mid-range garden room (elevation drawing above a photograph)",
         "products": ["reckMDqp4tVjAjM7b"],
     },
     {

@@ -98146,8 +98146,8 @@
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
    "imagery": {
-    "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/8d487648-027f-4435-89d9-ae906fe9a790/854A5433+copy-2.jpg",
-    "alt": "The Yard Box Vancouver, a mid-range garden room",
+    "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/7f5b5d4a-257d-4f76-835c-dead47d12f0c/854A5433.JPG",
+    "alt": "The Yard Box Vancouver, a cedar-clad garden room with sliding doors",
     "credit": "Image: Yard Box",
     "supplier": "Yard Box",
     "rightsRecord": "IPO-032",
@@ -98156,7 +98156,31 @@
     "linkBack": null,
     "presentationTier": "A"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagerySet": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/7f5b5d4a-257d-4f76-835c-dead47d12f0c/854A5433.JPG",
+     "alt": "The Yard Box Vancouver, a cedar-clad garden room with sliding doors",
+     "credit": "Image: Yard Box",
+     "supplier": "Yard Box",
+     "rightsRecord": "IPO-032",
+     "assetRecord": "recOwRs3TWWSUyiOr",
+     "permittedPrefix": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/",
+     "linkBack": null,
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/8d487648-027f-4435-89d9-ae906fe9a790/854A5433+copy-2.jpg",
+     "alt": "The Yard Box Vancouver, a mid-range garden room (elevation drawing above a photograph)",
+     "credit": "Image: Yard Box",
+     "supplier": "Yard Box",
+     "rightsRecord": "IPO-032",
+     "assetRecord": "rec8PJVLlT5fytpnX",
+     "permittedPrefix": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/",
+     "linkBack": null,
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "receaph6vCI7xtS5K",
