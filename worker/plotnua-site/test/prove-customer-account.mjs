@@ -129,3 +129,19 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) test('customer account: 
   assert.equal((await get('profile', session)).status, 401);
   assert.equal((await get('profile', secondDevice)).status, 200);
 });
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) test('staging sign-in requires an approved test inbox', async t => {
+  const { env, mockAuth } = fixture();
+  const auth = t.mock.method(globalThis, 'fetch', mockAuth);
+  const code = email => site.fetch(new Request(origin + '/api/customer/code', {
+    method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  }), env);
+  env.CUSTOMER_ACCOUNTS_STAGE_ONLY = 'true';
+  assert.equal((await code(buyer)).status, 503);
+  env.CUSTOMER_ACCOUNT_TEST_EMAILS = buyer;
+  assert.equal((await code(other)).status, 403);
+  assert.equal(auth.mock.callCount(), 0);
+  assert.equal((await code(buyer)).status, 200);
+  assert.equal(auth.mock.callCount(), 1);
+});

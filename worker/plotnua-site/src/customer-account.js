@@ -64,9 +64,11 @@ async function orderHistory(env, email, before) {
 
 export async function customerAccount(request, env, url) {
   const action = url.pathname.slice('/api/customer/'.length);
+  const stageOnly = env.CUSTOMER_ACCOUNTS_STAGE_ONLY === 'true';
+  const testEmails = new Set(String(env.CUSTOMER_ACCOUNT_TEST_EMAILS || '').split(',').map(emailAddress).filter(email => EMAIL.test(email)));
   if (env.CUSTOMER_ACCOUNTS_ENABLED !== 'true' || !env.CUSTOMER_DATA ||
       !env.CUSTOMER_ORDER_SERVICE || !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(env.CUSTOMER_AUTH_URL || '') ||
-      !env.CUSTOMER_AUTH_KEY) return error('Customer accounts are currently unavailable.', 503);
+      !env.CUSTOMER_AUTH_KEY || (stageOnly && !testEmails.size)) return error('Customer accounts are currently unavailable.', 503);
 
   const db = env.CUSTOMER_DATA;
   try {
@@ -97,6 +99,7 @@ export async function customerAccount(request, env, url) {
     if (request.method === 'POST' && ['code', 'verify'].includes(action)) {
       const email = emailAddress(input.email);
       if (email.length > 254 || !EMAIL.test(email)) return error('Enter a valid email address.', 400);
+      if (stageOnly && !testEmails.has(email)) return error('Use an approved staging email address.', 403);
       if (action === 'code') {
         const response = await auth(env, 'otp', { email, create_user: true });
         if (response.status === 429) return error('Wait a minute before requesting another code.', 429);
@@ -129,7 +132,7 @@ export async function customerAccount(request, env, url) {
     }
     const session = key && await db.prepare('SELECT customer_id, email FROM customer_sessions WHERE token_hash = ? AND expires_at > ?')
       .bind(key, seconds()).first();
-    if (!session) return error('Sign in to continue.', 401);
+    if (!session || (stageOnly && !testEmails.has(session.email))) return error('Sign in to continue.', 401);
     const { customer_id: customer, email } = session;
     if (request.method === 'GET') {
       if (action === 'orders') {

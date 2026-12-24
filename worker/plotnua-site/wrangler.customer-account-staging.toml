@@ -1,0 +1,28 @@
+name = "plotnua-customer-account-staging"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"
+
+[vars]
+INDEXING = "noindex"
+PLOTART_ADDRESS = "plotart.ie"
+CUSTOMER_ACCOUNTS_ENABLED = "true"
+CUSTOMER_ACCOUNTS_STAGE_ONLY = "true"
+CUSTOMER_ACCOUNT_ORIGIN = "https://plotnua-customer-account-staging.colin-a41.workers.dev"
+
+[[d1_databases]]
+binding = "CUSTOMER_DATA"
+database_name = "plotnua-customer-accounts-staging"
+database_id = "876bf07c-32ca-4fde-98cf-63f2aaf3c8bd"
+
+[[services]]
+binding = "CUSTOMER_ORDER_SERVICE"
+service = "plotart-customer-orders-staging"

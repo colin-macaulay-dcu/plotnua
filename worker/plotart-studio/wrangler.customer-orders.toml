@@ -9,3 +9,13 @@ preview_urls = false
 binding = "DB"
 database_name = "plotart-studio"
 database_id = "NOT-CONFIGURED"
+
+[env.staging]
+name = "plotart-customer-orders-staging"
+workers_dev = false
+preview_urls = false
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "plotart-customer-orders-staging"
+database_id = "f3d7f3e6-ba6d-4ffa-9d77-83a892b5a2de"

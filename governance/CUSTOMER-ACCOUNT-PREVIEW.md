@@ -1,6 +1,6 @@
 # Customer account preview
 
-The customer account lives at `plotnua.ie/account.html` and is reachable from My Plot and the PlotArt homepage footer. The account lists paid PlotArt artwork orders, including items bought as part of a basket. Orders are read by the verified checkout email. Sample orders exist only in the local test fixture.
+The customer account lives at `plotnua.ie/account.html` and is reachable from My Plot and the PlotArt homepage. The account lists paid PlotArt artwork orders, including items bought as part of a basket. Orders are read by the verified checkout email. Staging uses a separate database of sample orders.
 
 My Plot continues to work for guests. An account holder can explicitly import building names, saved discovery titles and links from this browser. Import deduplicates items and leaves the original browser data intact. The saved property-check answers and recommendation notes do not move into the account. To copy later guest saves, use the same import button again.
 
@@ -17,3 +17,5 @@ My Plot continues to work for guests. An account holder can explicitly import bu
 - Deploy the separate order reader as a Worker with no public routes, workers.dev hostname, or preview URLs, using `worker/plotart-studio/wrangler.customer-orders.toml` with the correct checkout database binding. Verify external requests cannot reach it. Stage against fixture orders before any production access.
 - Bind the account database as `CUSTOMER_DATA` and the internal order reader as `CUSTOMER_ORDER_SERVICE` on the appropriate PlotNua Worker. Set `CUSTOMER_AUTH_URL`, `CUSTOMER_AUTH_KEY`, and the exact `CUSTOMER_ACCOUNT_ORIGIN`. Set `CUSTOMER_ACCOUNTS_ENABLED=true` only after those dependencies are ready. Keep staging and production resources separate.
 - Review the privacy notice and account retention/deletion process before public launch. Confirm that historical orders were issued to the stored checkout email, test delivery to real test mailboxes in staging, and run the existing release gates before promoting the public entry points.
+
+The customer staging site uses `worker/plotnua-site/wrangler.customer-account-staging.toml`. Its order reader uses the `staging` environment in `worker/plotart-studio/wrangler.customer-orders.toml`, which binds only to the sample-order database. Supply the Auth project URL and publishable key as staging Worker settings, then add the approved test inboxes to the `CUSTOMER_ACCOUNT_TEST_EMAILS` secret. The staging API remains disabled until all three are present.
