@@ -217,9 +217,16 @@ def costs(c, u, excl):
     if inst_s == 'ns': ns.append('Installation')
     if del_s == 'ns': ns.append('Delivery')
     # base or foundation
+    # A price record whose Known Exclusions quote the maker's own 'Prices exclude groundworks' (Yardbox, founder-approved
+    # wording 24 Dec 2026): the base is customer-provided or quoted separately by the maker, so it is named as excluded,
+    # never left 'not stated'. Today that matches the three Yardbox price records only.
+    groundworks_out = 'PRICES EXCLUDE GROUNDWORKS' in X
     req_src = next((n for n in card_notes if re.search(r'base required', n, re.I)), '')
     m_inst = re.search(r'[^.]*\b(concrete base (is )?required|base required and not included|BASE IS REQUIRED AND EXCLUDED)[^.]*\.', inst, re.I)
-    if re.match(r'(INCLUDED|CONCRETE BASE AND RADON BARRIER ARE PROVIDED|FOUNDATION IS INCLUDED|100MM SOLID BLOCK)', bu):
+    if groundworks_out:
+        base_s = 'required'; tile_extra = 'Groundworks and base not included'
+        add.append({'l': 'Groundworks and base', 'd': 'Excluded from the price: the base is provided by the customer or quoted separately by the maker.'})
+    elif re.match(r'(INCLUDED|CONCRETE BASE AND RADON BARRIER ARE PROVIDED|FOUNDATION IS INCLUDED|100MM SOLID BLOCK)', bu):
         base_s = 'inc'; inc.append('Base or foundation'); tile_extra = ''
     elif req_src or m_inst or re.match(r'(REQUIRES|MUST BE INSTALLED ON|SEPARATE BASE COST)', bu) or re.search(r'\b(BUYER|CUSTOMER|CLIENT) (MUST|MAY SUPPLY)', bu):
         base_s = 'required'
@@ -235,7 +242,10 @@ def costs(c, u, excl):
         add.append({'l': 'Base or foundation', 'd': 'Not included in the price. The maker has not confirmed whether one is needed.'})
     else:
         base_s = 'ns'; tile_extra = ''; ns.append('Base or foundation')
-    if re.search(r'mains[^.]{0,40}(extra|quoted separately|not included)', card + ' ' + inst, re.I):
+    if re.search(r'SOLELY RESPONSIBLE[^.]{0,80}ELECTRICITY MAINS', X):
+        # The maker's terms put the mains connection on the customer (Yardbox T&C 7.8), so it is not 'quoted separately'.
+        add.append({'l': 'Mains electrical connection', 'd': 'Arranged and paid for by the customer.'})
+    elif re.search(r'mains[^.]{0,40}(extra|quoted separately|not included)', card + ' ' + inst, re.I):
         add.append({'l': 'Mains electrical connection', 'd': 'Quoted separately.'})
     return {'inc': inc, 'add': add, 'ns': ns, 'base': base_s, 'tileExtra': tile_extra}
 
@@ -398,6 +408,27 @@ def wanderlust_region():
             '<template id="lg-wl-media">\n' + '\n'.join(figs) + '\n</template>\n' + WL_END)
 
 
+EDITORIAL_LEADS = pathlib.Path(__file__).parent / 'lg-editorial-leads.json'
+
+
+def editorial_leads(data, path=EDITORIAL_LEADS):
+    """Founder-approved default leads (lg-editorial-leads.json): {maker key: product id} for the Garden Rooms default
+    sort. Fails loudly if a listed building is no longer in that maker's Garden Rooms list, so a stale entry can never
+    silently point at nothing or at another maker's building."""
+    if not pathlib.Path(path).exists():
+        return {}
+    spec = json.load(open(path, encoding='utf-8'))
+    makers = {m['key']: set(m['products']) for m in data['makers']}
+    out = {}
+    for e in spec.get('leads', []):
+        if e.get('collection') != 'rooms':
+            raise SystemExit('editorial lead %s: only the Garden Rooms collection is supported' % e.get('product'))
+        if e['product'] not in makers.get(e['maker'], set()):
+            raise SystemExit('editorial lead %s: not in maker %s\'s Garden Rooms list' % (e['product'], e['maker']))
+        out[e['maker']] = e['product']
+    return out
+
+
 def active_partners(makers):
     """Maker keys with an ACTIVE commercial arrangement: the Atlas Partners records mirrored, by opaque key, in
     atlas-tools/commercial-arrangements-register.json (Partnership Status = Active). Image permission, Negotiating,
@@ -481,6 +512,9 @@ def write_living(data):
     data['homesMedia'] = HOMES_MEDIA
     allm = data['makers'] + data['homes']['makers']
     data['partners'] = active_partners(allm)
+    leads = editorial_leads(data)
+    if leads: data['leads'] = leads
+    else: data.pop('leads', None)
     data['offers'] = live_offers(allm)
     q = quote_products(data['products'] + data['homes']['products'])
     if q: data['intro'] = q

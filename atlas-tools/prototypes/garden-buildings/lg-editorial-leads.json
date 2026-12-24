@@ -1,0 +1,16 @@
+{
+  "schema": "plotnua.lg.editorial-leads",
+  "version": 1,
+  "rule": "Each entry names the building that represents a maker on the Garden Rooms DEFAULT sort, when it is among the matching buildings. A-Z, the price sorts and every filter are unchanged. Only founder-approved entries belong here; build.py fails if a listed building is no longer in that maker's Garden Rooms list.",
+  "leads": [
+    {
+      "maker": "yardbox",
+      "product": "reckMDqp4tVjAjM7b",
+      "name": "Yardbox The Vancouver",
+      "collection": "rooms",
+      "decision": "PN-FDR-2026-12-24-LG-YARDBOX-VANCOUVER-LEAD",
+      "approved": "Colin MacAulay (founder), 24 Dec 2026",
+      "why": "The mid-size Yardbox model (5.2 x 3.2 m footprint, 15 m2 living), shown with Yard Box's own photograph-only image under IPO-032. Without an entry, the default rule picks The Toronto by name, because all three Yardbox models carry a supplier photo and no published price."
+    }
+  ]
+}
