@@ -1020,8 +1020,6 @@ const FOUNDER_CONTAIN_20X8_CARDS = [
    text-only: governance/PN-FDR-2026-12-23-VAN-XL-WITHDRAWN.md. */
 const FOUNDER_LG_BATCH1_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1";
 const FOUNDER_LG_BATCH1_CARDS = [
-  {"sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f", "asset": "assets/img/0f8ca724fb229c6c.webp", "original_sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46", "product_id": "recO17811xKx4D2d8", "organisation": "All In One Cabins", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86", "asset": "assets/img/3d40ebf5a0842565.webp", "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2", "product_id": "recQD8jUOrgNw8sX4", "organisation": "Kodasema", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "54779e036870e262a162b2a656b6add5ae34c7f0fb7c64c87500f1bf19e3ca1e", "asset": "assets/img/54779e036870e262.webp", "original_sha256": "3f3a638fbf8aa368041bf069ab051b43160ef36f4e23f25ca34b59a51cfdc479", "product_id": "reca6osEFyjYGJIHr", "organisation": "All About Outdoors", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "4224e1b1e62b2b32f2bc45aa340091b6f7d587f7b1b1f19bf88a34359ac2cb6f", "asset": "assets/img/4224e1b1e62b2b32.webp", "original_sha256": "c75b8f418786ff346bef9434f73b3a780dc665fe4d69e4c5c0a3510838567112", "product_id": "recH01pLG7Ge59UPk", "organisation": "Ecohouse Building Systems", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
   {"sha256": "b6444c500ae481f32cd55ab235115c8be48fe11dccd1eac69b0cbb2ca84eb8fb", "asset": "assets/img/b6444c500ae481f3.webp", "original_sha256": "67b299bca7f17487a95be699c9c9cdcc4f3974bb686853577e43830b9990d809", "product_id": "rec3GvJzP3GvAZYPk", "organisation": "Timber Living", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
@@ -1113,8 +1111,10 @@ const FOUNDER_LG_BATCH8_CARDS = [
    temporary until verified supplier images are cleared. Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9.md. */
 const FOUNDER_LG_BATCH9_DECISION = "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9";
 const FOUNDER_LG_BATCH9_CARDS = [
-  {"sha256": "412fd1d90c9cac170c7afb64659d67001613613756df7a5c58e3dd1268bdb8de", "asset": "assets/img/412fd1d90c9cac17.webp", "original_sha256": "e4064c91a9eac028ad67c72947482328d92569c284ef8af04147b2766b663509", "product_id": "recDIcUb7S6pP8JCx", "organisation": "Rayco Modular Homes", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH9_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
+/* PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2 (24 Dec 2026): KODA Loft (3d40ebf5a0842565), The Bofin (0f8ca724fb229c6c) and Rayco entry range
+   (412fd1d90c9cac17) were withdrawn by the founder after the visual accuracy audit; record, pin and file removed, listings
+   text-only, decision records re-pinned. See governance/PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2.md. */
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION];
 const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
@@ -1287,7 +1287,7 @@ const lgUse = (r) => {
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: the second Living in the Garden gallery use, pinned by SHA-256 like the first. Its
    items name their collection: an image may stand only on its own building, in that collection, labelled, with its caption. */
 const LG_B1_FILE = 'governance/living-garden-batch-1-use-2026-12-22.json';
-const LG_B1_SHA = '02c3b52f78bf79d599b368c375ff21c776b7fd46b1a9caba6b4d6bb423854861';
+const LG_B1_SHA = '7a28d5a1a1c0a8d1e234a4395867e13540c781cad3fcfff53708046240ce4bc4';
 const LG_B1 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {
@@ -1473,7 +1473,7 @@ const LG_B8 = (() => {
 })();
 /* PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
 const LG_B9_FILE = 'governance/living-garden-batch-9-use-2026-12-23.json';
-const LG_B9_SHA = 'be5ea6b6ccb88df27eaa8397ab2dec108f2250100020540a9aedac4b39caab92';
+const LG_B9_SHA = '137b12a243519c6df4463a5756e08912951423273202091a9c78bc418e5df004';
 const LG_B9 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {

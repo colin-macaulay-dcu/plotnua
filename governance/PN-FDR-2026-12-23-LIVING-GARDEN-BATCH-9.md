@@ -21,7 +21,7 @@
 - Atlas changes.
 
 **Machine-readable record:** `governance/living-garden-batch-9-use-2026-12-23.json`.
-- It is pinned by SHA-256 `be5ea6b6ccb88df27eaa8397ab2dec108f2250100020540a9aedac4b39caab92` in `atlas-tools/validate-image-provenance.js`.
+- It is pinned by SHA-256 `137b12a243519c6df4463a5756e08912951423273202091a9c78bc418e5df004` in `atlas-tools/validate-image-provenance.js`.
 - P16 binds each file to its own building and collection (`lgUseBatch`).
 - P5, P6 and P8 bind each file to its provenance record through `FOUNDER_LG_BATCH9_CARDS`.
 - `depicts_named_product` stays true (each image illustrates the named maker's listing) under this founder card exception. `reference_inputs` is empty.
@@ -48,3 +48,5 @@
 **Supplier permission:** NOT_GRANTED.
 
 **Atlas:** unchanged.
+
+**Withdrawal, 24 Dec 2026 (PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2):** `recDIcUb7S6pP8JCx` Rayco Modular Homes Garden Room (entry range) (`412fd1d90c9cac17.webp`) has been withdrawn by the founder after the visual accuracy audit. The machine-readable record moves it to `withdrawn` and is re-pinned (previously `be5ea6b6ccb88df2…`).

@@ -6,7 +6,7 @@
 
 **Not approved:** Any other page, building, image, crop or derivative. Atlas changes.
 
-**Machine-readable record:** `governance/living-garden-batch-1-use-2026-12-22.json`, pinned by SHA-256 `02c3b52f78bf79d599b368c375ff21c776b7fd46b1a9caba6b4d6bb423854861` in `atlas-tools/validate-image-provenance.js`. Check P16 binds each file to its own building and collection (`lgUseB1`). P5, P6 and P8 bind each file to its provenance record through `FOUNDER_LG_BATCH1_CARDS`.
+**Machine-readable record:** `governance/living-garden-batch-1-use-2026-12-22.json`, pinned by SHA-256 `7a28d5a1a1c0a8d1e234a4395867e13540c781cad3fcfff53708046240ce4bc4` in `atlas-tools/validate-image-provenance.js`. Check P16 binds each file to its own building and collection (`lgUseB1`). P5, P6 and P8 bind each file to its provenance record through `FOUNDER_LG_BATCH1_CARDS`.
 
 | ID | Collection | Maker · building | Atlas | Approved file | Original (ChatGPT) | Web asset |
 |---|---|---|---|---|---|---|
@@ -39,3 +39,5 @@
 **Atlas:** unchanged.
 
 **Withdrawal, 23 Dec 2026 (PN-FDR-2026-12-23-VAN-XL-WITHDRAWN):** H2 Van XL Family Timber Cabin (`recPRGtH0ycJzbxYw`, `ee564ebdf2bc1aba.webp`) has been withdrawn by the founder because it materially differs from the supplier's published exterior. Eight illustrations remain. The machine-readable record moves H2 to `withdrawn`, and its SHA-256 pin is updated (previously `855f18fcc9d5b309…`).
+
+**Withdrawal, 24 Dec 2026 (PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2):** `recQD8jUOrgNw8sX4` Kodasema KODA Loft (`3d40ebf5a0842565.webp`); `recO17811xKx4D2d8` All In One Cabins The Bofin (One Bed Cabin) (`0f8ca724fb229c6c.webp`) has been withdrawn by the founder after the visual accuracy audit. The machine-readable record moves it to `withdrawn` and is re-pinned (previously `02c3b52f78bf79d5…`).
