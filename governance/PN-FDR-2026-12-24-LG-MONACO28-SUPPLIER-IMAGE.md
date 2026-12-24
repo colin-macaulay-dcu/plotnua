@@ -32,3 +32,16 @@
 - **Rights records:** the IPO-024 note in `image-rights-records.json` lists this use, and `image-rights-manifest.json` is regenerated.
 
 **Unchanged:** every other listing, `your-plot.html`, the recommendation universe, Atlas beyond the four Monaco 28 records, and the gallery ordering rules (supplier-image-first moves the Gardenhouse24 tile up). No supplier contact.
+
+**Price parity (added 24 Dec 2026, on instruction):** the gallery price parity gate requires the gallery figure to equal Your Plot's figure. The Monaco 28 record in the recommendation universe was brought into line through the established single-product tool. Command: `publish-targeted-update.py --organisation reclA5R4kPCCwc8Pc --product recQmO34TajMZh10v`. Report: `atlas-tools/targeted-updates/20261224-145002-gardenhouse24-ireland.md`.
+- **Read-back:** Atlas, 24 Dec 2026. Assets were omitted, so Your Plot imagery is unchanged.
+- **Monaco 28 record:**
+  - price 3624 → 3805;
+  - VAT Unknown → Yes;
+  - price evidence scope → Product-Specific;
+  - deliveryBasis added (Organisation-Wide);
+  - last price check 2026-12-24;
+  - priceFreshUntil 2027-06-22.
+- **Downstream:** the header digest and search pin are re-frozen and logged in governance/SEARCH-V1-CONTRACT.md. The search index and evidence file are updated for Monaco 28 only.
+- **Unchanged:** the Gardenhouse24 supplier entry (shared by its eight listings), every other product, and Your Plot's code and behaviour.
+- **Atlas:** Delivery Basis `rec3N10PsO70TJtv4` Evidence Scope corrected to Organisation-Wide, because the free-delivery basis is company-wide terms.
