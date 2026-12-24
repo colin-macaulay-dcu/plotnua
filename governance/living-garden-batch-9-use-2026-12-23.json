@@ -13,25 +13,17 @@
     "building-detail"
   ],
   "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
-  "items": [
+  "items": [],
+  "withdrawn": [
     {
       "id": "I2",
       "asset": "assets/img/412fd1d90c9cac17.webp",
       "sha256": "412fd1d90c9cac170c7afb64659d67001613613756df7a5c58e3dd1268bdb8de",
       "atlas_product_id": "recDIcUb7S6pP8JCx",
-      "collection": "rooms",
-      "organisation": "Rayco Modular Homes",
-      "product": "Rayco Modular Homes Garden Room (entry range)",
-      "source_file": "exec-52c5a92d-c0b3-49f2-8853-a39884bf0e4e.png",
-      "original_file": "exec-52c5a92d-c0b3-49f2-8853-a39884bf0e4e.png",
-      "original_sha256": "e4064c91a9eac028ad67c72947482328d92569c284ef8af04147b2766b663509",
-      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
-      "reference_inputs": [],
-      "visual_check_sources": "Concept of one possible configuration (entry range); https://raycomodularhomes.ie/homes/garden-rooms",
-      "visible_differences_recorded": [
-        "Framing: the building spans about 77% of the image width, slightly above the brief's central 74%; fully in frame with about 13.6% clear left and 9.4% right.",
-        "Dimensions and layout are illustrative; no specific named Studio Pod or installation is implied (as briefed)."
-      ]
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2",
+      "reason": "Visual accuracy audit (24 Dec 2026): the illustration materially differs from, or is not supported by, the supplier's official evidence (https://raycomodularhomes.ie/homes/garden-rooms). No official entry-range configuration supports the pictured design; the one official installation photo shows a shallow-pitched roof, centred French doors in a flush cedar surround and a square window each side, against a flat roof, a recessed side door and a full-width glazing wall. Removed wherever it appeared; text-only fallback (no cleared supplier image)."
     }
   ]
 }

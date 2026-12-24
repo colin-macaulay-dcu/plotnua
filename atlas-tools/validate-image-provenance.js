@@ -770,8 +770,6 @@ const FOUNDER_CONTAIN_20X8_CARDS = [
    text-only: governance/PN-FDR-2026-12-23-VAN-XL-WITHDRAWN.md. */
 const FOUNDER_LG_BATCH1_DECISION = "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1";
 const FOUNDER_LG_BATCH1_CARDS = [
-  {"sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f", "asset": "assets/img/0f8ca724fb229c6c.webp", "original_sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46", "product_id": "recO17811xKx4D2d8", "organisation": "All In One Cabins", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []},
-  {"sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86", "asset": "assets/img/3d40ebf5a0842565.webp", "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2", "product_id": "recQD8jUOrgNw8sX4", "organisation": "Kodasema", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH1_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2 (Colin MacAulay, 22 Dec 2026): four founder-approved OpenAI ImageGen illustrations (B1, B2,
    B5, B6), each on its own Garden Rooms building's Living in the Garden gallery listing only; temporary until a verified supplier image
@@ -855,12 +853,14 @@ const FOUNDER_LG_BATCH8_CARDS = [
    temporary until verified supplier images are cleared. Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9.md. */
 const FOUNDER_LG_BATCH9_DECISION = "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9";
 const FOUNDER_LG_BATCH9_CARDS = [
-  {"sha256": "412fd1d90c9cac170c7afb64659d67001613613756df7a5c58e3dd1268bdb8de", "asset": "assets/img/412fd1d90c9cac17.webp", "original_sha256": "e4064c91a9eac028ad67c72947482328d92569c284ef8af04147b2766b663509", "product_id": "recDIcUb7S6pP8JCx", "organisation": "Rayco Modular Homes", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH9_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
 /* PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3 (24 Dec 2026): 42 Living in the Garden AI illustrations (30 materially different, 7 insufficient evidence,
    5 supplier-derived under the 16 Dec exception) were withdrawn by the founder after the visual accuracy audit, with their 34
    uses on the Your Plot shortlist. Records and pinned cards removed, listings text-only, use records re-pinned. Image files
    are kept on disk (deletion is a separate step). See governance/PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3.md. */
+/* PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2 (24 Dec 2026): KODA Loft (3d40ebf5a0842565), The Bofin (0f8ca724fb229c6c) and Rayco entry range
+   (412fd1d90c9cac17) were withdrawn by the founder after the visual accuracy audit; record, pin and file removed, listings
+   text-only, decision records re-pinned. See governance/PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2.md. */
 const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION];
 const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
@@ -1033,7 +1033,7 @@ const lgUse = (r) => {
 /* PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: the second Living in the Garden gallery use, pinned by SHA-256 like the first. Its
    items name their collection: an image may stand only on its own building, in that collection, labelled, with its caption. */
 const LG_B1_FILE = 'governance/living-garden-batch-1-use-2026-12-22.json';
-const LG_B1_SHA = '650440cb786cf5e04d7d17d03c330fe4b94142932858923d1f9efeaa9cf6daaf';
+const LG_B1_SHA = '37b28742620af0a2f2ac78c3ffb96b5d238f1d22e3a090fcfd085deb8839ac03';
 const LG_B1 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {
@@ -1219,7 +1219,7 @@ const LG_B8 = (() => {
 })();
 /* PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
 const LG_B9_FILE = 'governance/living-garden-batch-9-use-2026-12-23.json';
-const LG_B9_SHA = 'be5ea6b6ccb88df27eaa8397ab2dec108f2250100020540a9aedac4b39caab92';
+const LG_B9_SHA = '137b12a243519c6df4463a5756e08912951423273202091a9c78bc418e5df004';
 const LG_B9 = (() => {
   if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
   try {

@@ -12,35 +12,7 @@
     "building-detail"
   ],
   "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
-  "items": [
-    {
-      "id": "H1",
-      "asset": "assets/img/0f8ca724fb229c6c.webp",
-      "sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f",
-      "atlas_product_id": "recO17811xKx4D2d8",
-      "collection": "homes",
-      "organisation": "All In One Cabins",
-      "product": "The Bofin (One Bed Cabin)",
-      "source_file": "H1-bofin.jpg",
-      "original_file": "exec-b9c033ee-6f8b-4874-8cfc-385c7c5afd8a.png",
-      "original_sha256": "8c53272e6b3b28931e969460c0746171f0017005f2b40c83423b808550662d46",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
-      "id": "H3",
-      "asset": "assets/img/3d40ebf5a0842565.webp",
-      "sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86",
-      "atlas_product_id": "recQD8jUOrgNw8sX4",
-      "collection": "homes",
-      "organisation": "Kodasema",
-      "product": "Kodasema KODA Loft",
-      "source_file": "H3-koda-loft.jpg",
-      "original_file": "exec-d93d7b5a-aed5-4bd7-abe4-1dcc8f931196.png",
-      "original_sha256": "e8639cfc90ce157e72023ae2bd08b66331b9b65f3d5ba2319946f4bc8abb9ee2",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "accepted_uncertainty": "KODA Loft regional configuration (drawn to the US Loft Classic dimensions; Irish/EU specification unconfirmed) accepted by the founder for temporary use as an illustration."
-    }
-  ],
+  "items": [],
   "withdrawn": [
     {
       "id": "H2",
@@ -111,6 +83,26 @@
       "date": "2026-12-24",
       "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
       "reason": "Visual accuracy audit (24 Dec 2026, Part 2): materially different \u2014 the illustration materially differs from the supplier's official evidence for the named model. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "H3",
+      "asset": "assets/img/3d40ebf5a0842565.webp",
+      "sha256": "3d40ebf5a0842565fd57b44d9fe41a6d8ca76595f2e2781dd6f0fb0a2fc5ef86",
+      "atlas_product_id": "recQD8jUOrgNw8sX4",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2",
+      "reason": "Visual accuracy audit (24 Dec 2026): the illustration materially differs from, or is not supported by, the supplier's official evidence (https://kodasema.com/en/koda-loft/). The official signature front (deep recessed frame around a covered terrace, upper loft glazing over lower glazing with a door) is absent; vertical instead of horizontal cladding; proportions taller and narrower. Removed wherever it appeared; text-only fallback (no cleared supplier image)."
+    },
+    {
+      "id": "H1",
+      "asset": "assets/img/0f8ca724fb229c6c.webp",
+      "sha256": "0f8ca724fb229c6cbfe1b9ba05a07e2851d54c32ac126da6e42441b93dbc4e0f",
+      "atlas_product_id": "recO17811xKx4D2d8",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2026-12-24",
+      "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2",
+      "reason": "Visual accuracy audit (24 Dec 2026): the illustration materially differs from, or is not supported by, the supplier's official evidence (https://allinonecabins.ie/one-bed-cabins/). Roof far shallower than the official steep gable to a 4 m ridge; gable front shows a centred door with a window either side and square gable windows, where the official has the door left, one window right and two triangular loft windows. Removed wherever it appeared; text-only fallback (no cleared supplier image)."
     }
   ]
 }
