@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-13",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Private QA (verdict READY with framing note): claude/living-in-the-garden-batch-12-live-and-private-qa-ecc-jeszara-2026-12-25.md.",
+ "statement": "Colin explicitly approves the exact East Coast Carpentry Premium Composite 3×3 m concept PNG /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png for its existing default unfiltered gallery maker card. Use existing protected release, approved original, AI illustration badge/caption.",
+ "held": "Every other card, including the private Jeszara 8 ft x 8 ft draft exec-076c8b14-4f84-4e85-b543-06657f3ef70b.png (blocked: scale reads larger than 8 ft)",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "C1",
+   "asset": "assets/img/88b1b2e36bfe5def.webp",
+   "sha256": "88b1b2e36bfe5defad56b3be2ba8cc86dc468f9f99083dd248b27c2eb904c9c1",
+   "atlas_product_id": "rec45XRwQ4qqGCQbv",
+   "collection": "rooms",
+   "organisation": "East Coast Carpentry",
+   "product": "Premium Composite Garden Room 3m × 3m",
+   "source_file": "exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png",
+   "original_file": "exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png",
+   "original_sha256": "f3d8cfda33f2e11ebabfb1ca64a59b2122e20a919b0c091ad632d014311f2ffe",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://eastcoastcarpentry.ie/services/garden-rooms/ (specification list; installed single-door model photo wp-content/uploads/2026/07/garden-room-3.png)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Anthracite castellated composite cladding, flat EPDM roof with dark fascia and three soffit downlights, one half-glazed anthracite uPVC single door in the left third and one two-pane window to its right, and the composite step follow the published specification and the maker's installed single-door model photo (garden-room-3.png).",
+    "No continuous dark plinth band (slim base trim on gravel); cladding anthracite grey where the photo reads near black (the specification says Anthracite Grey); which pane opens is not visible; sides and rear not shown; heights and opening sizes illustrative (not published). Straight-on front view; setting differs from the maker photo."
+   ]
+  }
+ ]
+}

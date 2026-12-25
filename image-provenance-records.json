@@ -55399,6 +55399,61 @@
         "date": "2026-12-25",
         "attests": "Reviewed exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png (web file c5c5ba08cf7fc565.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-12). Private QA verdict READY against the official Havana 20 plan and renders. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Stepped L-shaped covered terrace, door beside the solid return with one fixed panel facing forward, third full-height panel on the side wall of the deeper corner pocket, solid pocket back wall, vertical spruce boards and square flat roof with one corner post follow the official plan Garden-Office_HAVANA-20-302-x-302-45mm and the official renders. Frames shown natural timber where the renders show dark frames; the corner pocket reads about 1 m wide against 0.70 m on the plan; a small step shows between the front deck strip and the pocket deck; heights illustrative (not published)."
       }
+    },
+    {
+      "asset": "assets/img/88b1b2e36bfe5def.webp",
+      "sha256": "88b1b2e36bfe5defad56b3be2ba8cc86dc468f9f99083dd248b27c2eb904c9c1",
+      "bytes": 218724,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 13 default maker-card concept illustration (C1), Garden Rooms: Premium Composite Garden Room 3m × 3m (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-13",
+      "atlas_product_id": "rec45XRwQ4qqGCQbv",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic AI architectural concept for East Coast Carpentry Premium Composite Garden Room 3 m × 3 m. Compact square single-storey structure, entirely anthracite grey vertical castellated ribbed composite cladding. Very low-profile flat EPDM rubber roof with simple dark fascia and three small recessed downlights in front soffit. One anthracite RAL 7016 uPVC single person door in the LEFT third of the front facade, half glazed above with a solid lower panel, and one rectangular TWO-PANE window to its RIGHT, its lower sill well above the floor, same anthracite frame. Keep the two separate with cladding between them. Simple low entrance step. Camera mostly straight-on from slight front-left at eye height, do not reveal undocumented side details, all front edges visible, centre the whole unit with margins for a horizontal 4:3 crop. Generic original Irish suburban garden, natural soft light and physically plausible textures. No extra doors or windows, logos, text, people, furniture or decks.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from a written specification only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png",
+        "sha256": "f3d8cfda33f2e11ebabfb1ca64a59b2122e20a919b0c091ad632d014311f2ffe",
+        "bytes": 2838404,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-25T18:07:22.099157+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "88b1b2e36bfe5defad56b3be2ba8cc86dc468f9f99083dd248b27c2eb904c9c1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record rec45XRwQ4qqGCQbv on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png (web file 88b1b2e36bfe5def.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-13). Private QA verdict READY against the published specification and the maker's installed single-door model photo. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Anthracite castellated composite cladding, flat EPDM roof with dark fascia and three soffit downlights, one half-glazed anthracite uPVC single door in the left third and one two-pane window to its right, and the composite step follow the published specification and the maker's installed single-door model photo (garden-room-3.png). No continuous dark plinth band (slim base trim on gravel); cladding anthracite grey where the photo reads near black (the specification says Anthracite Grey); which pane opens is not visible; sides and rear not shown; heights and opening sizes illustrative (not published). Straight-on front view; setting differs from the maker photo."
+      }
     }
   ],
   "legacy_undeclared": [

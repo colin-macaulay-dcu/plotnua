@@ -433,6 +433,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-13",
+      "record": "governance/living-garden-batch-13-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "C1",
+          "atlas_product_id": "rec45XRwQ4qqGCQbv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/88b1b2e36bfe5def.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact flat-roofed garden room clad in anthracite grey vertical ribbed composite, with three downlights in the front soffit, a half-glazed anthracite door in the left third of the front, a two-pane anthracite window to its right and a low entrance step",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
