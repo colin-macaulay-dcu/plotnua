@@ -278,6 +278,17 @@ HAND_ASSETS = [
     # product leads with a photograph; the CGI stays, last. They show
     # customers' Apex Log Cabins, not necessarily the 16x12 size, so the alt
     # text names no size.
+    # ---- POWERSHEDS 16x12 APEX LOG CABIN · EXACT-MODEL RENDER (25 Dec 2026) ----
+    # Founder approval PN-FDR-2026-12-25-LG-EXACT-BUNDLE-1. The variant image
+    # Power Sheds publish for 'Apex Log Cabin | 16x12 / Doors central' (SKU
+    # 1612PALCWDDW, GTIN 5060916854284) in the product page JSON-LD. Listed
+    # BEFORE the customer photographs so the 16x12 leads with an image of its
+    # own size; the customer photographs (size unconfirmed) stay below it.
+    {"asset": "recQSh8x1dWvDAMUp", "organisation": "Powersheds",
+     "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/"
+            "1612PALCWDDW-scaled_49d49a95-3698-493a-926c-cb02c2b9d841.jpg",
+     "alt": "Visualisation: a Powersheds 16x12 Apex Log Cabin with central glazed double doors flanked by windows",
+     "products": ["recrmlUXvX9TbgTj7"]},
     {
         "asset": "PN-ASSET-POWERSHEDS-APEX-CP-01",
         "organisation": "Powersheds",

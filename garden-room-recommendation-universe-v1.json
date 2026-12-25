@@ -647,18 +647,29 @@
     "basisLeadPhrase": "DIY OR INSTALLED"
    },
    "imagery": {
-    "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
-    "alt": "A customer's Powersheds Apex Log Cabin with glazed double doors, behind a gravel garden with a picnic table",
-    "credit": "Photo: Powersheds",
+    "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/1612PALCWDDW-scaled_49d49a95-3698-493a-926c-cb02c2b9d841.jpg",
+    "alt": "Visualisation: a Powersheds 16x12 Apex Log Cabin with central glazed double doors flanked by windows",
+    "credit": "Image: Powersheds",
     "supplier": "Powersheds",
     "rightsRecord": "IPO-POWERSHEDS-0001",
-    "assetRecord": "PN-ASSET-POWERSHEDS-APEX-CP-01",
-    "permittedPrefix": "https://cdn.sanity.io/images/h2jacbbf/production_intl/",
+    "assetRecord": "recQSh8x1dWvDAMUp",
+    "permittedPrefix": "https://cdn.shopify.com/s/files/1/0601/8967/1489/",
     "linkBack": null,
     "presentationTier": "A"
    },
    "priceState": "eligible",
    "imagerySet": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/1612PALCWDDW-scaled_49d49a95-3698-493a-926c-cb02c2b9d841.jpg",
+     "alt": "Visualisation: a Powersheds 16x12 Apex Log Cabin with central glazed double doors flanked by windows",
+     "credit": "Image: Powersheds",
+     "supplier": "Powersheds",
+     "rightsRecord": "IPO-POWERSHEDS-0001",
+     "assetRecord": "recQSh8x1dWvDAMUp",
+     "permittedPrefix": "https://cdn.shopify.com/s/files/1/0601/8967/1489/",
+     "linkBack": null,
+     "presentationTier": "A"
+    },
     {
      "url": "https://cdn.sanity.io/images/h2jacbbf/production_intl/f5e0c2efd5ebede6cba8e54eb1fbb8bb9e1d3078-2048x1536.jpg",
      "alt": "A customer's Powersheds Apex Log Cabin with glazed double doors, behind a gravel garden with a picnic table",
