@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-16",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Private QA (READY, inferences recorded): claude/living-in-the-garden-batch-17-private-briefs-iglu-dunster-dingle-2026-12-25.md.",
+ "statement": "Colin approves publishing revised Dingle 4×4 only, exact original /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ca217841-9690-4d5e-b53f-b36e9a89d2ae.png. Use existing protected release, default card, AI disclosure and known limitations. Zero image inputs.",
+ "held": "Every other card, including the earlier Dingle draft exec-3b3f94b0-3dd2-49ad-920e-504887a814a1.png (held: shingle roof the listing says is unavailable).",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "L1",
+   "asset": "assets/img/6f3d1938e2d21499.webp",
+   "sha256": "6f3d1938e2d21499135d816a0d4ef7590c4f2f11fead15204585c875810f32c8",
+   "atlas_product_id": "rec8zBaDcwc4rl8Hs",
+   "collection": "rooms",
+   "organisation": "Irish Log Cabins",
+   "product": "Irish Log Cabins — Dingle Log Cabin 4m x 4m (1 Room), optional steel roof",
+   "source_file": "exec-ca217841-9690-4d5e-b53f-b36e9a89d2ae.png",
+   "original_file": "exec-ca217841-9690-4d5e-b53f-b36e9a89d2ae.png",
+   "original_sha256": "a69925d5eea38a7153b665c04b861328ec91b4fa7acd3ef13b317d9936d61b2f",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://www.irishlogcabins.ie/cabins/in-stock-cabins/dingle-log-cabin-4m-x-4m-1-room (product code ECK115xl; render media/com_eshop/products/resized/Dingle%204x4-cr-550x350.png; roof options on the listing)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Notched-corner horizontal spruce logs, an apex roof with the ridge parallel to the front and a plain gable end, French doors left of centre and a narrower left and wider right three-quarter-length window follow the product render (Dingle 4x4-cr). The roof is shown as the listed optional steel roof with gutters and downpipe, because the listing states shingle roof tiles are not currently available.",
+    "No official image shows the Dingle with the steel roof: its dark charcoal colour and ribbed profile are inferred. The only model render is 550 x 350 px and may serve all five listed sizes (4x3 to 6x4), so exact 4 m x 4 m proportions cannot be verified. The listing itself is inconsistent on the roof (it also lists free shingle tiles)."
+   ]
+  }
+ ]
+}

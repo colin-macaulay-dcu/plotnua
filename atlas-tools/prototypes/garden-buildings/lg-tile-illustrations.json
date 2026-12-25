@@ -503,6 +503,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-16",
+      "record": "governance/living-garden-batch-16-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "L1",
+          "atlas_product_id": "rec8zBaDcwc4rl8Hs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6f3d1938e2d21499.webp",
+            "alt": "AI concept illustration of one possible configuration of a one-room spruce log cabin with notched corners and an apex roof in dark profiled steel with a gutter, glazed French doors left of centre and a three-quarter-length window either side",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
