@@ -24,13 +24,23 @@ function readSessionToken(request) {
 }
 
 async function auth(env, endpoint, payload) {
-  const response = await fetch(`${env.CUSTOMER_AUTH_URL}/auth/v1/${endpoint}`, {
-    method: 'POST',
-    redirect: 'error',
-    headers: { apikey: env.CUSTOMER_AUTH_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (response.status >= 500) throw new Error('Customer authentication provider unavailable');
+  let response;
+  try {
+    response = await fetch(`${env.CUSTOMER_AUTH_URL}/auth/v1/${endpoint}`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { apikey: env.CUSTOMER_AUTH_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    // Never log a provider response body, email address, code or secret.
+    console.warn('Customer auth connection failed', { operation: endpoint, errorType: error?.name });
+    throw error;
+  }
+  if (response.status >= 500 || (response.status >= 300 && response.status < 400)) {
+    console.warn('Customer auth provider unavailable', { operation: endpoint, status: response.status });
+    throw new Error('Customer authentication provider unavailable');
+  }
   return response;
 }
 
