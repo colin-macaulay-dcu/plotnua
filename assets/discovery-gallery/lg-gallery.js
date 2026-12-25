@@ -122,9 +122,16 @@
     sortValue,
     /* The matching building that represents a maker: with a price sort, the cheapest (or dearest) match; otherwise
        a match with a supplier image first, then an AI illustration, then the lowest shown price, then the name. */
-    pick: (list, s) => list.slice().sort((a, b) => (s.sort === 'asc' || s.sort === 'desc')
+    /* FOUNDER-APPROVED DEFAULT LEAD (24 Dec 2026, Yardbox only): D.leads names, per maker key, the building that
+       represents the maker on the DEFAULT sort, when it is among the matching buildings (built from
+       atlas-tools/prototypes/garden-buildings/lg-editorial-leads.json). A-Z keeps the rule below; the price sorts and
+       every filter are unchanged, and a maker without an entry is untouched. */
+    pick: (list, s) => {
+      const L = (!s.sort || s.sort === 'rec') && (D.leads || {})[list[0] && list[0].m], x = L && list.find(p => p.id === L);
+      return x || list.slice().sort((a, b) => (s.sort === 'asc' || s.sort === 'desc')
         ? sortValue(a, s) - sortValue(b, s) || a.name.localeCompare(b.name)
-        : imgTier(b) - imgTier(a) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0],
+        : imgTier(b) - imgTier(a) || sortValue(a, Object.assign({}, s, { sort: 'asc' })) - sortValue(b, Object.assign({}, s, { sort: 'asc' })) || a.name.localeCompare(b.name))[0];
+    },
     tile: (p, g, s) => ({ itemName: p.name, price: price(p, s), note: esc(priceNote(p, s)), meta: PARTNERS.has(g.key) ? 'PlotNua partner' : '' }),
     rangeFacts: (g) => {
       const m = M.get(g.key);
