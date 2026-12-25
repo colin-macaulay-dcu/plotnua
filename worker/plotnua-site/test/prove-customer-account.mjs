@@ -12,6 +12,7 @@ const buyer = 'buyer@example.test';
 const other = 'other@example.test';
 const buyerId = 'c03f4860-2a7b-4b15-a8b4-6fc390a85944';
 const otherId = '3799c73e-e719-47c2-9dc8-bc4303eb7bcc';
+const codeFor = email => email === buyer ? '123456' : '01234567';
 
 function database(sql) {
   const sqlite = new DatabaseSync(':memory:');
@@ -62,7 +63,7 @@ export function fixture() {
       pending.add(body.email);
       return Response.json({});
     }
-    if (body.token !== '123456' || !pending.delete(body.email)) return Response.json({}, { status: 400 });
+    if (body.token !== codeFor(body.email) || !pending.delete(body.email)) return Response.json({}, { status: 400 });
     return Response.json({ user: {
       id: body.email === buyer ? buyerId : otherId,
       email: body.email,
@@ -91,7 +92,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) test('customer account: 
   const signIn = async email => {
     assert.equal((await post('code', { email })).status, 200);
     assert.equal((await post('verify', { email, code: '654321' })).status, 400);
-    const result = await post('verify', { email, code: '123456' });
+    const result = await post('verify', { email, code: codeFor(email) });
     assert.equal(result.status, 200);
     const cookie = result.headers.get('Set-Cookie');
     assert.match(cookie, /Secure; HttpOnly; SameSite=Lax/);

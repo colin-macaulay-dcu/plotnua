@@ -106,7 +106,7 @@ export async function customerAccount(request, env, url) {
         if (!response.ok) return error('A code could not be sent. Please try again shortly.', 503);
         return json({ ok: true });
       }
-      if (!/^\d{6}$/.test(input.code)) return error('Enter the six-digit code from your email.', 400);
+      if (typeof input.code !== 'string' || !/^\d{6,10}$/.test(input.code)) return error('Enter the code from your email.', 400);
       const response = await auth(env, 'verify', { email, token: input.code, type: 'email' });
       if (response.status === 429) return error('Too many attempts. Please try again shortly.', 429);
       if (!response.ok) return error('That code could not be verified. Request a fresh one.', 400);
