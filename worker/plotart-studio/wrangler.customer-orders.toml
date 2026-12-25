@@ -8,7 +8,7 @@ preview_urls = false
 [[d1_databases]]
 binding = "DB"
 database_name = "plotart-studio"
-database_id = "NOT-CONFIGURED"
+database_id = "acf6ed84-4663-4bac-b505-63f88ddef804"
 
 [env.staging]
 name = "plotart-customer-orders-staging"

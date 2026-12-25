@@ -23,6 +23,18 @@ not_found_handling = "none"
 [vars]
 INDEXING = "index"            # plotnua.ie is the live site; workers.dev and any test host stay noindex regardless
 PLOTART_ADDRESS = "plotart.ie" # "plotart.ie" only at the approved cutover (the /plotart 301s)
+CUSTOMER_ACCOUNTS_ENABLED = "true"
+CUSTOMER_ACCOUNT_ORIGIN = "https://plotnua.ie"
+CUSTOMER_AUTH_URL = "https://jvfuxmgufqfwfbbhrekr.supabase.co"
+
+[[d1_databases]]
+binding = "CUSTOMER_DATA"
+database_name = "plotnua-customer-accounts"
+database_id = "b35af8c4-51e6-400c-941d-ac2ced260dc5"
+
+[[services]]
+binding = "CUSTOMER_ORDER_SERVICE"
+service = "plotart-customer-orders"
 
 # STAGING (A4/A5 preparation, 28 Nov 2026). Once plotnua.ie is attached to the "plotnua-site" Worker (A4), a deploy of
 # that Worker IS a production deploy. Every test deploy, parity compare and A5 rehearsal therefore goes to this separate
