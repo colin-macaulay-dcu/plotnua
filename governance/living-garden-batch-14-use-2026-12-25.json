@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-14",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Private QA (v2 verdict READY): claude/living-in-the-garden-batch-13-live-jeszara-v2-and-next-batch-2026-12-25.md.",
+ "statement": "Colin approves publishing the revised Jeszara 8 × 8 ft Deluxe image on the default unfiltered Garden Rooms maker card through the existing protected release. Use the original zero-input AI generation at /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png that you reviewed as v2. Keep the existing AI illustration disclosure and record provenance.",
+ "held": "Every other card, including the earlier Jeszara draft exec-076c8b14-4f84-4e85-b543-06657f3ef70b.png (blocked: scale read about 10 ft)",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "J1",
+   "asset": "assets/img/ee715bac0da825a2.webp",
+   "sha256": "ee715bac0da825a21cc9a02f72aca7297ee9c6c09326e024a42110b3fbe73594",
+   "atlas_product_id": "recF4NhyAPpE9QisD",
+   "collection": "rooms",
+   "organisation": "Jeszara Farm & Timber Products",
+   "product": "Jeszara Insulated Garden Room 8ft x 8ft — Deluxe",
+   "source_file": "exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png",
+   "original_file": "exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png",
+   "original_sha256": "0e594066fee5077aa8a9bc3e4f5c9c1ebf4d7f39ffafb7b8dc4662d887ed7ff9",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://jeszaratimberproducts.ie/product/garden-room/ (product description; images wp-content/uploads/2026/10/Timber-garden-room-in-an-Irish-garden.webp and Clean-timber-garden-room-with-French-doors.webp)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Configuration follows the product page (every size has PVC double doors and two windows; Deluxe adds a steel fascia) and the maker's exterior and interior images (white French doors centred between two tall narrow windows; horizontal tanalised boards; near-flat pent roof).",
+    "Jeszara publishes only the 8 ft x 8 ft footprint: opening widths and all heights are illustrative estimates (front about 2.44 m wide x 2.4 m high; doors about 1.07 m x 2.0 m; window frames about 0.4 m). Door pair slightly narrower than a typical 1.2 m French door; small paving pad; gutter at rear not visible. The earlier draft exec-076c8b14-4f84-4e85-b543-06657f3ef70b.png was blocked for reading about 10 ft wide."
+   ]
+  }
+ ]
+}

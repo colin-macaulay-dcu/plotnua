@@ -55454,6 +55454,61 @@
         "date": "2026-12-25",
         "attests": "Reviewed exec-15877e19-9e88-4f60-80d0-4bc0d2af71ea.png (web file 88b1b2e36bfe5def.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-13). Private QA verdict READY against the published specification and the maker's installed single-door model photo. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Anthracite castellated composite cladding, flat EPDM roof with dark fascia and three soffit downlights, one half-glazed anthracite uPVC single door in the left third and one two-pane window to its right, and the composite step follow the published specification and the maker's installed single-door model photo (garden-room-3.png). No continuous dark plinth band (slim base trim on gravel); cladding anthracite grey where the photo reads near black (the specification says Anthracite Grey); which pane opens is not visible; sides and rear not shown; heights and opening sizes illustrative (not published). Straight-on front view; setting differs from the maker photo."
       }
+    },
+    {
+      "asset": "assets/img/ee715bac0da825a2.webp",
+      "sha256": "ee715bac0da825a21cc9a02f72aca7297ee9c6c09326e024a42110b3fbe73594",
+      "bytes": 214048,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 14 default maker-card concept illustration (J1), Garden Rooms: Jeszara Insulated Garden Room 8ft x 8ft — Deluxe (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-14",
+      "atlas_product_id": "recF4NhyAPpE9QisD",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic concept illustration based on the 8 ft by 8 ft Jeszara Deluxe timber garden room, a genuinely very compact square 2.44 m × 2.44 m garden cabin. Include ordinary full-height 2.0 m white uPVC paired glazed doors on the 2.44 m front, with one tall slim white window on either side. The entire front is only 22 percent wider than the full door height, so the unit looks compact and almost square in front elevation. Make the pair of doors relatively narrow in overall width, about 1.15 m, and leave slim but visible timber piers and margins. Pale honey-green horizontal pressure-treated timber boards, very shallow pent roof sloping backwards with dark slim Deluxe steel fascia. View at eye height from a gentle front-left three-quarter angle just enough to communicate equal depth and width. Avoid any indication the windows' sizes are official; this is a plausible visual concept. Entire building with margin in a 4:3 landscape image, restrained original Irish garden setting and overcast daylight, no furniture, script, logos, additional openings or décor.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from a written specification only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://jeszaratimberproducts.ie/product/garden-room/",
+      "original": {
+        "filename": "exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png",
+        "sha256": "0e594066fee5077aa8a9bc3e4f5c9c1ebf4d7f39ffafb7b8dc4662d887ed7ff9",
+        "bytes": 2785270,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-25T18:54:53.084123+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "ee715bac0da825a21cc9a02f72aca7297ee9c6c09326e024a42110b3fbe73594"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record recF4NhyAPpE9QisD on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png (web file ee715bac0da825a2.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-14). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Configuration follows the product page (every size has PVC double doors and two windows; Deluxe adds a steel fascia) and the maker's exterior and interior images (white French doors centred between two tall narrow windows; horizontal tanalised boards; near-flat pent roof). Jeszara publishes only the 8 ft x 8 ft footprint: opening widths and all heights are illustrative estimates (front about 2.44 m wide x 2.4 m high; doors about 1.07 m x 2.0 m; window frames about 0.4 m). Door pair slightly narrower than a typical 1.2 m French door; small paving pad; gutter at rear not visible. The earlier draft exec-076c8b14-4f84-4e85-b543-06657f3ef70b.png was blocked for reading about 10 ft wide."
+      }
     }
   ],
   "legacy_undeclared": [

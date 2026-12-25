@@ -452,6 +452,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-14",
+      "record": "governance/living-garden-batch-14-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "J1",
+          "atlas_product_id": "recF4NhyAPpE9QisD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ee715bac0da825a2.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact square timber garden room in horizontal pressure-treated boards with a shallow pent roof and dark steel fascia, white glazed French doors centred on the front between two tall slim white windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
