@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import site from '../src/index.js';
-import orders from '../../plotart-studio/src/customer-orders.js';
+import orders from '../../plotart-customer-orders/src/index.mjs';
 
 const origin = 'https://plotnua.ie';
 const authOrigin = 'https://customerpreview.supabase.co';

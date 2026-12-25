@@ -1,6 +1,6 @@
 # Internal service binding only. Use a test checkout database for staging.
 name = "plotart-customer-orders"
-main = "src/customer-orders.js"
+main = "src/index.mjs"
 compatibility_date = "2026-08-01"
 workers_dev = false
 preview_urls = false
