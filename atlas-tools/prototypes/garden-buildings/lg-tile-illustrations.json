@@ -395,6 +395,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-11",
+      "record": "governance/living-garden-batch-11-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "E1",
+          "atlas_product_id": "rechlK4GR8rJceNhR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a2c45e50e205ea19.webp",
+            "alt": "AI concept illustration of one possible configuration of a flat-roofed modular garden room with a slim anthracite steel frame and light grey horizontal composite cladding, a pair of glazed double doors centred between two full-height fixed glazed panels on the long front, and one window centred in the end wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

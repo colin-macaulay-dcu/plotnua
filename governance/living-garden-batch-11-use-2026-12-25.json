@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-11",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Brief: claude/living-in-the-garden-havana-hold-and-batch-b-briefs-2026-12-25.md.",
+ "statement": "Colin explicitly approves publishing the Elevate Modular Ember concept on its existing default unfiltered Garden Rooms maker card through the protected workflow. Approved exact original /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-21ae1644-f244-4ad0-a59f-2a7a65f253ae.png. Caption: AI concept illustration of one possible configuration.",
+ "held": "Every other card, including Havana 20 (held after the likeness check).",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "E1",
+   "asset": "assets/img/a2c45e50e205ea19.webp",
+   "sha256": "a2c45e50e205ea198d0260356ba8e2df586e95b034878f07d079b81c6d7c3eab",
+   "atlas_product_id": "rechlK4GR8rJceNhR",
+   "collection": "rooms",
+   "organisation": "Elevate Modular",
+   "product": "The Ember Garden Room",
+   "source_file": "exec-21ae1644-f244-4ad0-a59f-2a7a65f253ae.png",
+   "original_file": "exec-21ae1644-f244-4ad0-a59f-2a7a65f253ae.png",
+   "original_sha256": "4f65e3e1da375996c39b645ae208c35c6c569df603914d7f05a09ee044c44cfa",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://elevatemodular.com/units/the-ember/ (floor plan wp-content/uploads/2024/02/14x8ft-garden-room-floor-plan.webp; installed photo wp-content/uploads/2025/03/home-office.webp)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Front (1,054 mm fixed glazed panel, 1,800 mm glazed double doors, 1,054 mm fixed glazed panel, with narrow solid strips at each end) and the one centred end-wall window follow the official 14x8 ft floor plan; heights and glazing heights are illustrative (not published).",
+    "Cladding is the buyer's choice; shown in the light grey horizontal composite panel and anthracite frame finish of the maker's own installed photo (home-office.webp). Opposite end window not visible from this angle."
+   ]
+  }
+ ]
+}
