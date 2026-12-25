@@ -1,0 +1,78 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image originals in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from written specifications only (no supplier photo inputs; each original's C2PA manifest records 0 ingredients). Specification note: claude/living-in-the-garden-ai-flagship-batch-a-specs-2026-12-25.md.",
+ "statement": "Colin explicitly approves the following exact ChatGPT text-to-image files for the LIVE default Living in the Garden maker grid via protected release: Modular House Compact 15m² exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png; Pineca POOLHOUSE 34mm 4×3 exec-f302f84e-6336-442a-8e86-d9c607580f8d.png; Hansa24 Nora D G0122 exec-6b503ca0-5704-4623-8e80-304889f76651.png (the last two are the revised side-gable versions). Credible model likeness with realistic roof style, cladding and openings is sufficient; not an exact replica. Label clearly as an AI concept illustration.",
+ "held": "No earlier drafts. Every other card.",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "A1",
+   "asset": "assets/img/cf5f8c66117d3ae0.webp",
+   "sha256": "cf5f8c66117d3ae0194dd4e53e441b47187db96f34069ea45d010b056579756d",
+   "atlas_product_id": "recm4ShGKIAWDlgg9",
+   "collection": "rooms",
+   "organisation": "Modular House",
+   "product": "Modular House — The Compact 15m²",
+   "source_file": "exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png",
+   "original_file": "exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png",
+   "original_sha256": "9e9407b6d280ca06b7000b6084c163b70634b0188447dc2353e2bef407223539",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from written specifications; https://modularhouse.ie/garden-rooms/configure/compact-15",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Front-wall order matches the configurator (narrow plain section, tall window with top-hung pane, wider plain section, French doors, short plain section); proportions and overall height are illustrative (height not published).",
+    "Side wall shown plain, as in the floor plan."
+   ]
+  },
+  {
+   "id": "A2",
+   "asset": "assets/img/0e1b85229b716f72.webp",
+   "sha256": "0e1b85229b716f720baf70e49b9ad7047e4137dbb3f44958b2283254dfe373f3",
+   "atlas_product_id": "rec3kF9a2ilxfDwdK",
+   "collection": "rooms",
+   "organisation": "Pineca Ireland",
+   "product": "Garden Office Shed POOLHOUSE 34 mm — 4 × 3 m, 12 m²",
+   "source_file": "exec-f302f84e-6336-442a-8e86-d9c607580f8d.png",
+   "original_file": "exec-f302f84e-6336-442a-8e86-d9c607580f8d.png",
+   "original_sha256": "83fae53dec6d5de390baf342a8379423acf5e30f46a9552b4876b5024b50d9bf",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from written specifications; https://www.pineca.ie/garden-office-shed-poolhouse-34-mm-4x3-m-13x10-12-m2.html",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Roof shown as bare timber boards; the supplier lists roof covering as optional.",
+    "Front (glazed double door between two tall narrow windows) and the side-wall window near the front corner follow the official drawings; proportions are illustrative."
+   ]
+  },
+  {
+   "id": "A3",
+   "asset": "assets/img/1ebf359ea3821196.webp",
+   "sha256": "1ebf359ea3821196e068258e98d06d7e256c9c67801a64610594edf62db69b8f",
+   "atlas_product_id": "recgE5ZH8K0BHs2UU",
+   "collection": "rooms",
+   "organisation": "Hansa24 Group",
+   "product": "Small garden house Nora D (G0122)",
+   "source_file": "exec-6b503ca0-5704-4623-8e80-304889f76651.png",
+   "original_file": "exec-6b503ca0-5704-4623-8e80-304889f76651.png",
+   "original_sha256": "4a3d7ee656ba18f78cc19544855b87df4ad6528a0f9adb5b1ae6a1b277709b96",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from written specifications; https://summerhouse24.ie/garden-house-nora-d-g0122/",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "The footprint reads somewhat wider than deep, whereas the model is 3 m x 3 m; roof shown as bare boards (roofing is an extra).",
+    "Front (window at left, part-glazed double door with boarded lower panels at right) and the side-gable roof follow the official ground plan and 3D model."
+   ]
+  }
+ ]
+}

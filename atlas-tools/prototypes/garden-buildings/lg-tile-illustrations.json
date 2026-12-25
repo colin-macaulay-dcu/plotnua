@@ -350,6 +350,51 @@
       "decision": "PN-FDR-2026-12-23-LIVING-GARDEN-BATCH-9",
       "record": "governance/living-garden-batch-9-use-2026-12-23.json",
       "items": []
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10",
+      "record": "governance/living-garden-batch-10-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "A1",
+          "atlas_product_id": "recm4ShGKIAWDlgg9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cf5f8c66117d3ae0.webp",
+            "alt": "AI concept illustration of one possible configuration of a flat-roofed garden room clad in dark charcoal vertical boards, with a tall black-framed window with a top-hung pane and black-framed glazed French doors on the front",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "A2",
+          "atlas_product_id": "rec3kF9a2ilxfDwdK",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0e1b85229b716f72.webp",
+            "alt": "AI concept illustration of one possible configuration of a pale natural spruce log cabin with a shallow apex roof running parallel to the front, glazed double doors between two tall narrow windows, and a window near the front of the side wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "A3",
+          "atlas_product_id": "recgE5ZH8K0BHs2UU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1ebf359ea3821196.webp",
+            "alt": "AI concept illustration of one possible configuration of a small natural spruce log cabin with a low apex roof running parallel to the front, one tall window on the left and a part-glazed double door with boarded lower panels",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

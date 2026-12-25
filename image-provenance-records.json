@@ -55124,6 +55124,171 @@
       "source_sha256": "e31e1d948a5234a61fea0c899e17fa9c742a3469de5e7765562591e173d7a514",
       "subject": "artwork",
       "work_slug": "the-boy-who-saw-the-future"
+    },
+    {
+      "asset": "assets/img/cf5f8c66117d3ae0.webp",
+      "sha256": "cf5f8c66117d3ae0194dd4e53e441b47187db96f34069ea45d010b056579756d",
+      "bytes": 201958,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 10 default maker-card concept illustration (A1), Garden Rooms: Modular House — The Compact 15m² (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10",
+      "atlas_product_id": "recm4ShGKIAWDlgg9",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Create one new photorealistic architectural concept image of the Modular House Compact 15 m², derived from this specification: 5 m wide, 3 m deep, rectangular box, low flat black EPDM roof, dark charcoal vertical timber slats and black frames. Left to right on the front at eye level: 0.68 m solid, exactly one 0.7 m wide × 2.1 m high narrow window with a top-hung pane, 1.35 m solid, exactly one 1.6 m wide × 2.1 m high set of glazed French double doors, 0.45 m solid. Left side entirely solid. No lights or porch. Accurate scale, façade aperture count, positioning and proportions are critical. Gentle front-left three-quarter angle close to straight-on, eye-level 45 mm lens, entire cabin and roof fully contained in the centre of a horizontal 4:3 crop with margin all around. Simple Irish suburban garden, short grass, contrasting hedge behind without covering the building, natural diffuse overcast daylight, physically plausible material texture. Generic original scene and composition. No logos, signage, text, people, furniture, path blocking view, or extra windows.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from written specifications only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://modularhouse.ie/garden-rooms/configure/compact-15",
+      "original": {
+        "filename": "exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png",
+        "sha256": "9e9407b6d280ca06b7000b6084c163b70634b0188447dc2353e2bef407223539",
+        "bytes": 2783848,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC, signed 2026-12-25T15:20:43.060993+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "cf5f8c66117d3ae0194dd4e53e441b47187db96f34069ea45d010b056579756d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record recm4ShGKIAWDlgg9 on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-9b68225f-bd1b-40c9-9437-781bfbf85bcd.png (web file cf5f8c66117d3ae0.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness with realistic roof style, cladding and openings, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10). Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Front-wall order matches the configurator (narrow plain section, tall window with top-hung pane, wider plain section, French doors, short plain section); proportions and overall height are illustrative (height not published). Side wall shown plain, as in the floor plan."
+      }
+    },
+    {
+      "asset": "assets/img/0e1b85229b716f72.webp",
+      "sha256": "0e1b85229b716f720baf70e49b9ad7047e4137dbb3f44958b2283254dfe373f3",
+      "bytes": 231598,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 10 default maker-card concept illustration (A2), Garden Rooms: Garden Office Shed POOLHOUSE 34 mm — 4 × 3 m, 12 m² (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10",
+      "atlas_product_id": "rec3kF9a2ilxfDwdK",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic AI architectural concept for Pineca POOLHOUSE 34 mm. front wall is 4 m wide, 3 m deep left wall, with central fully glazed paired doors 1.30 m × 1.92 m and exactly one narrow portrait window 0.60 m × 1.44 m each side; left wall one identical window close to front. Pale untreated spruce horizontal interlocking log boards with projecting corners. CRITICAL ROOF GEOMETRY: traditional low 11–12 degree two-sided apex roof turned sideways, ridge across the width, running LEFT TO RIGHT PARALLEL to the entrance facade, so the FRONT facade is rectangular, with a SINGLE STRAIGHT HORIZONTAL front eave across all doors and front windows; no triangular shape anywhere above the front door. The ONLY visible triangular gable is at the LEFT SIDE WALL of the cabin. The front sloping roof plane is above the continuous horizontal front eave; bare pale wood roof panels. Three-quarter front-left view, showing the triangular gable at left and the rectangular entry facade at right, entire object in centre of 4:3 landscape image, no clipping. High fidelity natural timber. Original simple garden and soft daylight. No logos, extra openings, or furniture.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from written specifications only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/garden-office-shed-poolhouse-34-mm-4x3-m-13x10-12-m2.html",
+      "original": {
+        "filename": "exec-f302f84e-6336-442a-8e86-d9c607580f8d.png",
+        "sha256": "83fae53dec6d5de390baf342a8379423acf5e30f46a9552b4876b5024b50d9bf",
+        "bytes": 2827553,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-f302f84e-6336-442a-8e86-d9c607580f8d.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC, signed 2026-12-25T15:22:36.285183+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "0e1b85229b716f720baf70e49b9ad7047e4137dbb3f44958b2283254dfe373f3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record rec3kF9a2ilxfDwdK on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-f302f84e-6336-442a-8e86-d9c607580f8d.png (web file 0e1b85229b716f72.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness with realistic roof style, cladding and openings, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10). Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Roof shown as bare timber boards; the supplier lists roof covering as optional. Front (glazed double door between two tall narrow windows) and the side-wall window near the front corner follow the official drawings; proportions are illustrative."
+      }
+    },
+    {
+      "asset": "assets/img/1ebf359ea3821196.webp",
+      "sha256": "1ebf359ea3821196e068258e98d06d7e256c9c67801a64610594edf62db69b8f",
+      "bytes": 223678,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 10 default maker-card concept illustration (A3), Garden Rooms: Small garden house Nora D (G0122) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10",
+      "atlas_product_id": "recgE5ZH8K0BHs2UU",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic AI architectural concept for Hansa24 Nora D G0122. 3 m × 3 m footprint, ridge height 2.45 m, untreated spruce horizontal boards. Front wall has one narrow tall 65 × 143 cm window at left and one 143 × 199 cm double door at right, glass upper panels and timber lower panels. Left wall blank. Deeper front eave. CRITICAL ROOF GEOMETRY: traditional low 11–12 degree two-sided apex roof turned sideways, ridge across the width, running LEFT TO RIGHT PARALLEL to the entrance facade, so the FRONT facade is rectangular, with a SINGLE STRAIGHT HORIZONTAL front eave across all doors and front windows; no triangular shape anywhere above the front door. The ONLY visible triangular gable is at the LEFT SIDE WALL of the cabin. The front sloping roof plane is above the continuous horizontal front eave; bare pale wood roof panels. Three-quarter front-left view, showing the triangular gable at left and the rectangular entry facade at right, entire object in centre of 4:3 landscape image, no clipping. High fidelity natural timber. Original simple garden and soft daylight. No logos, extra openings, or furniture.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from written specifications only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/garden-house-nora-d-g0122/",
+      "original": {
+        "filename": "exec-6b503ca0-5704-4623-8e80-304889f76651.png",
+        "sha256": "4a3d7ee656ba18f78cc19544855b87df4ad6528a0f9adb5b1ae6a1b277709b96",
+        "bytes": 2805191,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-6b503ca0-5704-4623-8e80-304889f76651.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC, signed 2026-12-25T15:22:17.213651+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "1ebf359ea3821196e068258e98d06d7e256c9c67801a64610594edf62db69b8f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record recgE5ZH8K0BHs2UU on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-6b503ca0-5704-4623-8e80-304889f76651.png (web file 1ebf359ea3821196.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness with realistic roof style, cladding and openings, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10). Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). The footprint reads somewhat wider than deep, whereas the model is 3 m x 3 m; roof shown as bare boards (roofing is an extra). Front (window at left, part-glazed double door with boarded lower panels at right) and the side-gable roof follow the official ground plan and 3D model."
+      }
     }
   ],
   "legacy_undeclared": [

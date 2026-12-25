@@ -861,15 +861,24 @@ const FOUNDER_LG_BATCH9_CARDS = [
 /* PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2 (24 Dec 2026): KODA Loft (3d40ebf5a0842565), The Bofin (0f8ca724fb229c6c) and Rayco entry range
    (412fd1d90c9cac17) were withdrawn by the founder after the visual accuracy audit; record, pin and file removed, listings
    text-only, decision records re-pinned. See governance/PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-2.md. */
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS].find(card =>
+/* PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10 (Colin MacAulay, 25 Dec 2026): three founder-approved OpenAI ImageGen concept illustrations (credible model likeness, not exact
+   replicas: Modular House The Compact 15m², Pineca POOLHOUSE 34 mm 4 x 3 m, Hansa24 Nora D G0122) on their own buildings' Living in the Garden gallery listings only
+   (Garden Rooms default cards); temporary until verified supplier images are cleared. Text prompts only, no image inputs. Record: governance/PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10.md. */
+const FOUNDER_LG_BATCH10_DECISION = "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10";
+const FOUNDER_LG_BATCH10_CARDS = [
+  {"sha256": "cf5f8c66117d3ae0194dd4e53e441b47187db96f34069ea45d010b056579756d", "asset": "assets/img/cf5f8c66117d3ae0.webp", "original_sha256": "9e9407b6d280ca06b7000b6084c163b70634b0188447dc2353e2bef407223539", "product_id": "recm4ShGKIAWDlgg9", "organisation": "Modular House", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []},
+  {"sha256": "0e1b85229b716f720baf70e49b9ad7047e4137dbb3f44958b2283254dfe373f3", "asset": "assets/img/0e1b85229b716f72.webp", "original_sha256": "83fae53dec6d5de390baf342a8379423acf5e30f46a9552b4876b5024b50d9bf", "product_id": "rec3kF9a2ilxfDwdK", "organisation": "Pineca Ireland", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []},
+  {"sha256": "1ebf359ea3821196e068258e98d06d7e256c9c67801a64610594edf62db69b8f", "asset": "assets/img/1ebf359ea3821196.webp", "original_sha256": "4a3d7ee656ba18f78cc19544855b87df4ad6528a0f9adb5b1ae6a1b277709b96", "product_id": "recgE5ZH8K0BHs2UU", "organisation": "Hansa24 Group", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []}
+].map(card => ({ ...card, decision: FOUNDER_LG_BATCH10_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
@@ -1233,6 +1242,23 @@ const LG_B9 = (() => {
     if (rec.items.length !== FOUNDER_LG_BATCH9_CARDS.length) return { error: 'Batch 9 record and pinned cards differ in number' };
     return { rec };
   } catch (e) { return { error: 'Batch 9 record unreadable (' + e.message + ')' }; }
+})();
+/* PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
+const LG_B10_FILE = 'governance/living-garden-batch-10-use-2026-12-25.json';
+const LG_B10_SHA = 'a33bd4c33eb3fde94209c4cf3ad2d6f92d050affc77701c82f4927dfec767e44';
+const LG_B10 = (() => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
+  try {
+    const raw = readFileSync(join(ROOT, LG_B10_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_B10_SHA) return { error: 'Batch 10 record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== FOUNDER_LG_BATCH10_DECISION || rec.page !== LG_PAGE || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-25')
+      return { error: 'Batch 10 record is not the pinned decision' };
+    for (const i of rec.items) if (!FOUNDER_LG_BATCH10_CARDS.some(c => c.asset === i.asset && c.sha256 === i.sha256 && c.product_id === i.atlas_product_id))
+      return { error: `Batch 10 record names ${i.asset}, which the pinned cards do not` };
+    if (rec.items.length !== FOUNDER_LG_BATCH10_CARDS.length) return { error: 'Batch 10 record and pinned cards differ in number' };
+    return { rec };
+  } catch (e) { return { error: 'Batch 10 record unreadable (' + e.message + ')' }; }
 })();
 /* The same binding as lgUseB1, for a pinned batch record. */
 const lgUseBatch = (B, r) => {
@@ -2039,6 +2065,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const g = lgUseBatch(LG_B9, records.find(x => x.asset === i.asset));
       if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
     }
+    /* PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-10: three more, bound the same way. */
+    if (!LG_B10 || LG_B10.error) problems.push((LG_B10 && LG_B10.error) || 'Batch 10 record unreadable');
+    else for (const i of LG_B10.rec.items) {
+      const g = lgUseBatch(LG_B10, records.find(x => x.asset === i.asset));
+      if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
+    }
     const all = [...(LG_USE.data.products || []), ...((LG_USE.data.homes || {}).products || [])].map(p => p.img).filter(Boolean);
     for (const im of all) if (im.kind === 'ai' && !named.includes(im.src)) problems.push(`${im.src}: an AI illustration the decision does not name`);
     /* The founder's BIOBUILDS Wanderlust exterior 04 confirmation: its own listing only (Garden Homes), as a photograph,
@@ -2054,7 +2086,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     }
     for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
     if (problems.length) bad(N, problems.slice(0, 5).join('; '));
-    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
+    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9 + Batch 10), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
   }
 }
 
