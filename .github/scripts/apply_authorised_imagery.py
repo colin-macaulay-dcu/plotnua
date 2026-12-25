@@ -214,6 +214,22 @@ def permitted(grant, url):
 # never enough; the live grant, scoped prefix and product link are still
 # checked in resolve() exactly as for the hand list.
 HAND_ASSETS = [
+    # ---- POWERSHEDS 12x12 APEX CLASSIC · EXACT-MODEL RENDER (25 Dec 2026) ----
+    # Founder-approved exact-model image correction (Colin, 25 Dec 2026). The
+    # variant image Power Sheds publish for "Apex Classic Log Cabin | 12x12 /
+    # Doors central" (SKU 1212PALCTIMDD) in the structured data of
+    # ie.powersheds.com/products/apex-classic-log-cabin-44mm. Atlas asset
+    # recPe7aUqr0KPVjux, linked to the 12x12 product only. Same grant
+    # (IPO-POWERSHEDS-0001), same scoped Shopify prefix, same credit. A
+    # supplier render, so its alt begins "Visualisation:".
+    {
+        "asset": "recPe7aUqr0KPVjux",
+        "organisation": "Powersheds",
+        "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/"
+               "1212PALCTIMDD.png",
+        "alt": "Visualisation: A Powersheds 12x12 Apex Classic Log Cabin with central double doors, on a timber deck in a garden",
+        "products": ["recLcmGihJ0mrfdwV"],
+    },
     {
         "asset": "rec4Kr7TpqB6j15J1",
         "organisation": "Powersheds",
@@ -224,7 +240,11 @@ HAND_ASSETS = [
         # (Results, Maker Explorer, supplier gallery) labels it "Visualisation".
         # Image, credit, grant and product link unchanged.
         "alt": "Visualisation: A Powersheds Apex Classic Log Cabin in a garden",
-        "products": ["recLcmGihJ0mrfdwV", "recYM6hUVXceIrmmv"],
+        # NARROWED 25 Dec 2026: Atlas still links this 16x10 range render to
+        # the 12x12 as well, but the 12x12 now shows only its exact-model file
+        # above, so a different size is never shown beside its name. A subset
+        # of the Atlas link is the conservative direction. 14x14 unchanged.
+        "products": ["recYM6hUVXceIrmmv"],
     },
     # ---- POWERSHEDS APEX LOG CABIN · CUSTOMER PHOTOGRAPHS (2 Dec 2026) ----
     # Four photographs from the customer gallery ("Made by us, shared by
