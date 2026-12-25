@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-12",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Private QA (v2 verdict READY): claude/living-in-the-garden-batch-11-live-havana-v2-and-next-batch-2026-12-25.md.",
+ "statement": "Colin explicitly approves release of revised Havana 20 exact PNG /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png on the existing default maker card. Use protected workflow and AI concept illustration label.",
+ "held": "Every other card; the earlier Havana 20 draft exec-7be7b2ac-062a-473c-b625-cb23732ca8d4.png (held after its likeness check).",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "H1",
+   "asset": "assets/img/c5c5ba08cf7fc565.webp",
+   "sha256": "c5c5ba08cf7fc56541eaed0022221d8d44b237835e0a1ff91597adf403ba492c",
+   "atlas_product_id": "rec3GvJzP3GvAZYPk",
+   "collection": "rooms",
+   "organisation": "Timber Living",
+   "product": "Havana Garden Office Cabin (Havana 20, 3.02 x 3.02 m)",
+   "source_file": "exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png",
+   "original_file": "exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png",
+   "original_sha256": "d30f2d0a29d04737b6ef07ce79017724332d11ce80ac1f369ebc737d55751c75",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://timberliving.ie/product/havana-garden-office-cabin/ (plan wp-content/uploads/2022/12/Garden-Office_HAVANA-20-302-x-302-45mm.jpg; renders HAVANA-20_Garden-Office-Side.jpg and HAVANA-20_005-Garden-Office-Decking.jpg)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Stepped L-shaped covered terrace, door beside the solid return with one fixed panel facing forward, third full-height panel on the side wall of the deeper corner pocket, solid pocket back wall, vertical spruce boards and square flat roof with one corner post follow the official plan Garden-Office_HAVANA-20-302-x-302-45mm and the official renders.",
+    "Frames shown natural timber where the renders show dark frames; the corner pocket reads about 1 m wide against 0.70 m on the plan; a small step shows between the front deck strip and the pocket deck; heights illustrative (not published)."
+   ]
+  }
+ ]
+}

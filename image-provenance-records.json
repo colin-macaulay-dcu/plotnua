@@ -55344,6 +55344,61 @@
         "date": "2026-12-25",
         "attests": "Reviewed exec-21ae1644-f244-4ad0-a59f-2a7a65f253ae.png (web file a2c45e50e205ea19.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-11). Likeness checked against the official 14x8 ft floor plan and the maker's installed-photo finish. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Front (1,054 mm fixed glazed panel, 1,800 mm glazed double doors, 1,054 mm fixed glazed panel, with narrow solid strips at each end) and the one centred end-wall window follow the official 14x8 ft floor plan; heights and glazing heights are illustrative (not published). Cladding is the buyer's choice; shown in the light grey horizontal composite panel and anthracite frame finish of the maker's own installed photo (home-office.webp). Opposite end window not visible from this angle."
       }
+    },
+    {
+      "asset": "assets/img/c5c5ba08cf7fc565.webp",
+      "sha256": "c5c5ba08cf7fc56541eaed0022221d8d44b237835e0a1ff91597adf403ba492c",
+      "bytes": 233282,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 12 default maker-card concept illustration (H1), Garden Rooms: Havana Garden Office Cabin, Havana 20 (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-12",
+      "atlas_product_id": "rec3GvJzP3GvAZYPk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic concept illustration based on a measured Havana 20 garden-office floor plan. One small 3.02m square cube, flat square roof, pale natural VERTICAL spruce boards, slim natural spruce support post at outer front-right roof corner. Build a stepped L-shaped sheltered deck within the square footprint: the front façade begins with 0.59m of solid wall on the left. The next 1.73m-wide facade segment is set back ONLY 0.70m from the front roof edge. This shallow recess carries a pair of tall identical circa 0.8m-width units (one full glass door and one full-height fixed window), side by side and facing the viewer. The rightmost 0.70m width of the plan is an open, deeper deck pocket, extending to 1.62m from the front edge. Its narrow rear wall is blank vertical spruce. The SIDE wall of that pocket, immediately to the right of the two forward-facing glazed units, perpendicular to them, facing right, has the third tall narrow glazed panel, 0.8m wide measured front-to-back. From the camera, glass of the third panel is set into the left-hand return wall of the deep pocket; its blank rear wall must be visible behind it. No glazing on the pocket's back wall. Deck flush within footprint, no railing. Frame from front-right at a clear 35-degree angle so the stepped pocket and side-facing third pane are visible. Original landscaped Irish garden, diffuse daylight, entire office within 4:3 landscape frame with generous margins, no text, brands, people or furniture.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from a written specification only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source page is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://timberliving.ie/product/havana-garden-office-cabin/",
+      "original": {
+        "filename": "exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png",
+        "sha256": "d30f2d0a29d04737b6ef07ce79017724332d11ce80ac1f369ebc737d55751c75",
+        "bytes": 2882243,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-25T17:41:43.512723+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "c5c5ba08cf7fc56541eaed0022221d8d44b237835e0a1ff91597adf403ba492c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record rec3GvJzP3GvAZYPk on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-647dbdd8-8d00-454d-8d2c-c0dfa0ca9a75.png (web file c5c5ba08cf7fc565.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-12). Private QA verdict READY against the official Havana 20 plan and renders. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Stepped L-shaped covered terrace, door beside the solid return with one fixed panel facing forward, third full-height panel on the side wall of the deeper corner pocket, solid pocket back wall, vertical spruce boards and square flat roof with one corner post follow the official plan Garden-Office_HAVANA-20-302-x-302-45mm and the official renders. Frames shown natural timber where the renders show dark frames; the corner pocket reads about 1 m wide against 0.70 m on the plan; a small step shows between the front deck strip and the pocket deck; heights illustrative (not published)."
+      }
     }
   ],
   "legacy_undeclared": [
