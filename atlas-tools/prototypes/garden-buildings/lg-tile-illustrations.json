@@ -471,6 +471,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15",
+      "record": "governance/living-garden-batch-15-use-2026-12-25.json",
+      "items": [
+        {
+          "id": "D1",
+          "atlas_product_id": "recsmHaT00C5d62O0",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c7f75fe22e907189.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact garden cabin in pale vertical spruce boards with a low mono-pitch roof and slim dark fascia, and a wide front opening of four tall timber-framed glazed leaves, one of them a door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "T1",
+          "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d53c24708841f3d1.webp",
+            "alt": "AI concept illustration of one possible configuration of a white rounded capsule-style garden pod with one long side glazed from corner to corner in slim black frames, including a glazed door, and a solid white end",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,58 @@
+{
+ "decision": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-25",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image originals in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from written specifications only (no supplier photo inputs; each original's C2PA manifest records 0 ingredients). Private QA (both READY): claude/living-in-the-garden-private-qa-elm-doolin-teachnua-2026-12-25.md.",
+ "statement": "Colin approves the two exact private AI illustrations just reviewed: revised Elm Doolin 4×3 exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png and TeachNua 20ft exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png in the project generated_images folder. Prepare their default maker cards via the existing protected release, with AI labels and recorded limitations, zero image inputs, exact original generation prompts/provenance, and the same gates as Jeszara.",
+ "held": "Every other card, including the earlier Elm Doolin draft exec-cfdbbe01-cafa-4a9e-8f6f-9797e1019dbe.png (held: dark frames and cedar-toned cladding).",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "D1",
+   "asset": "assets/img/c7f75fe22e907189.webp",
+   "sha256": "c7f75fe22e907189ff41acd2c7743c7cd28077fc941650121b6cc57550ef9c3e",
+   "atlas_product_id": "recsmHaT00C5d62O0",
+   "collection": "rooms",
+   "organisation": "Elm Landscaping",
+   "product": "Elm Doolin Contemporary Log Cabin (4 m x 3 m shown)",
+   "source_file": "exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png",
+   "original_file": "exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png",
+   "original_sha256": "10aa2e97a69d47a4346ec7d7220614fe4728b74e4c515e88983842c68139b310",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; Elm Landscaping Log Cabin Brochure 2025, p.19 (cabin details, 4 m x 3 m plan and render), https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "Pale whitish spruce vertical boards, natural pale timber frames, four equal glazed leaves with the third a door, an opening of about 2.8 m with solid returns either side, and a low mono-pitch steel roof follow the brochure p.19 cabin details, 4 m x 3 m plan and render.",
+    "The tile names no size: 4 m x 3 m is shown, matching the plan. The roof fall (2,470 to 2,210 mm) is barely visible; the 1,350 x 910 mm side window is on the side not shown; heights and leaf widths illustrative. AI concept only: Elm's image grant (IPO-046) does not cover brochure pictures, and no brochure picture was an input."
+   ]
+  },
+  {
+   "id": "T1",
+   "asset": "assets/img/d53c24708841f3d1.webp",
+   "sha256": "d53c24708841f3d11df626e7cf6830b634250f5893f16ac4aa180e9997e0ea66",
+   "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+   "collection": "rooms",
+   "organisation": "TeachNua Modular Living",
+   "product": "TeachNua 20ft Garden Room",
+   "source_file": "exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png",
+   "original_file": "exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png",
+   "original_sha256": "fe4bdc3dd0652901f2a7072356ec01f6d841160128f3875e19056147549903f9",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://infoteachnua.com/our-units/20ft-garden-room/ (5,800 x 2,200 x 2,450 mm; unit gallery wp-content/uploads/2026/09/Garden-Rooms-13, -14, -16, -17)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026).",
+    "White rounded aluminium shell, one long side glazed corner to corner in black frames with narrower sections and a single glazed door at one end and wide fixed panes towards the other, and a solid short end follow the unit page dimensions and the unit gallery (Garden-Rooms-13, -14, -16, -17).",
+    "Seven glazed sections shown against about six estimated from the photos (count and widths not published); the corner glass is not curved; the window end and rear long side are not shown; set on a slab. The gallery also shows a second fit-out (Garden-Rooms-18, -19), not used."
+   ]
+  }
+ ]
+}

@@ -55509,6 +55509,116 @@
         "date": "2026-12-25",
         "attests": "Reviewed exec-8d5fe17e-4a7c-49d6-8833-249da702e8ab.png (web file ee715bac0da825a2.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-14). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Configuration follows the product page (every size has PVC double doors and two windows; Deluxe adds a steel fascia) and the maker's exterior and interior images (white French doors centred between two tall narrow windows; horizontal tanalised boards; near-flat pent roof). Jeszara publishes only the 8 ft x 8 ft footprint: opening widths and all heights are illustrative estimates (front about 2.44 m wide x 2.4 m high; doors about 1.07 m x 2.0 m; window frames about 0.4 m). Door pair slightly narrower than a typical 1.2 m French door; small paving pad; gutter at rear not visible. The earlier draft exec-076c8b14-4f84-4e85-b543-06657f3ef70b.png was blocked for reading about 10 ft wide."
       }
+    },
+    {
+      "asset": "assets/img/c7f75fe22e907189.webp",
+      "sha256": "c7f75fe22e907189ff41acd2c7743c7cd28077fc941650121b6cc57550ef9c3e",
+      "bytes": 246094,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 15 default maker-card concept illustration (D1), Garden Rooms: Elm Doolin Contemporary Log Cabin (4 m x 3 m shown) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15",
+      "atlas_product_id": "recsmHaT00C5d62O0",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic gallery concept illustration of the Elm Landscaping Doolin Contemporary Log Cabin, nominal 4 × 3 m, actual footprint 4.09 m wide × 3.09 m deep. CRITICAL FINISH: natural unfinished very pale WHITISH SPRUCE, light ivory straw subtle cold undertones, finely grained narrow vertical exterior boards. All four glazing frames, outer jambs and mullions must be slim PALE NATURAL SPRUCE TIMBER the same colour as the cladding. Absolutely no black or charcoal glazing frames and no orange or honey cedar cladding. Only the slim roof edge is dark steel. Single 2.8 m wide × 1.95 m tall opening centred on 4.09 m façade, exactly FOUR equal tall glazing leaves; third leaf from left is a door with discreet small handle. Opening is 68 percent of frontage; each solid spruce flank is about 0.65 m wide, close to the width of one glazed leaf. One solid bay, four glass bays, one solid bay. Slim steel mono-pitch roof falls from 2.47 m high at front to 2.21 m at rear. Camera slightly right of straight-on, front dominant, show only plain windowless right gable end. Original quiet Irish garden, lawn and fine gravel approach, bright neutral overcast daylight, no furniture, people, decoration, text or deck. Entire cabin in frame with comfortable margins, 4:3 landscape.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from a written specification only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf",
+      "original": {
+        "filename": "exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png",
+        "sha256": "10aa2e97a69d47a4346ec7d7220614fe4728b74e4c515e88983842c68139b310",
+        "bytes": 3006011,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-25T20:57:11.938296+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "c7f75fe22e907189ff41acd2c7743c7cd28077fc941650121b6cc57550ef9c3e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record recsmHaT00C5d62O0 on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-d83cc72b-e382-4f99-b001-79f31ed8a591.png (web file c7f75fe22e907189.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). Pale whitish spruce vertical boards, natural pale timber frames, four equal glazed leaves with the third a door, an opening of about 2.8 m with solid returns either side, and a low mono-pitch steel roof follow the brochure p.19 cabin details, 4 m x 3 m plan and render. The tile names no size: 4 m x 3 m is shown, matching the plan. The roof fall (2,470 to 2,210 mm) is barely visible; the 1,350 x 910 mm side window is on the side not shown; heights and leaf widths illustrative. AI concept only: Elm's image grant (IPO-046) does not cover brochure pictures, and no brochure picture was an input."
+      }
+    },
+    {
+      "asset": "assets/img/d53c24708841f3d1.webp",
+      "sha256": "d53c24708841f3d11df626e7cf6830b634250f5893f16ac4aa180e9997e0ea66",
+      "bytes": 218916,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 15 default maker-card concept illustration (T1), Garden Rooms: TeachNua 20ft Garden Room (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15",
+      "atlas_product_id": "rectk6hnN6eQRZ0rZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-25"
+      },
+      "prompt": "Photorealistic concept illustration of the documented TeachNua 20ft Garden Room configuration, 5.80 m long × 2.20 m wide × 2.45 m high. A rectangular white prefab cabin like a compact container with smooth rounded edges, no legs showing, thin horizontal seams in the metal panels and flat unbroken roof. The 5.80 m LONG elevation is almost entirely occupied by black-framed full-height tinted glazing from rounded corner to rounded corner, roughly six vertical glazed bays. From left to right, narrow curved corner pane then two narrower bays including one single full-height glazed door with subtle handle, then three progressively wider fixed bays, with the two widest at the right. No transoms, no double doors. A calm near end, at right, is a short 2.20 m blank solid white end wall with soft rounded edges and faint horizontal joints. Show the long glazed front and the much narrower plain short right end from a modest eye-level front three-quarter angle, front dominant, full unit visible with comfortable margins. The far end with a window is out of sight. Empty interior with neutral finish visible subtly through glazing. Place the unit on a discreet pad in an original quiet Irish garden with soft overcast daylight. No logos, text, props, ornate planting or deck. Landscape 4:3 gallery composition.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact full prompt text supplied by Colin MacAulay (founder) on 25 Dec 2026, stored word for word. Made from a written specification only; zero image inputs (reference_inputs []), consistent with the original's C2PA manifest (0 ingredients). The product source is recorded for the product only; it was not an image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://infoteachnua.com/our-units/20ft-garden-room/",
+      "original": {
+        "filename": "exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png",
+        "sha256": "fe4bdc3dd0652901f2a7072356ec01f6d841160128f3875e19056147549903f9",
+        "bytes": 2886336,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png (hash verified in the build workspace, 25 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-25T20:54:19.827302+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "d53c24708841f3d11df626e7cf6830b634250f5893f16ac4aa180e9997e0ea66"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending. Generated from a text prompt only; no supplier image was an input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 25 Dec 2026, for Atlas record rectk6hnN6eQRZ0rZ on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-25",
+        "attests": "Reviewed exec-02f8c961-23f9-4fa9-9a31-1e2541223c1a.png (web file d53c24708841f3d1.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-25-LIVING-GARDEN-BATCH-15). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25 Dec 2026). White rounded aluminium shell, one long side glazed corner to corner in black frames with narrower sections and a single glazed door at one end and wide fixed panes towards the other, and a solid short end follow the unit page dimensions and the unit gallery (Garden-Rooms-13, -14, -16, -17). Seven glazed sections shown against about six estimated from the photos (count and widths not published); the corner glass is not curved; the window end and rear long side are not shown; set on a slab. The gallery also shows a second fit-out (Garden-Rooms-18, -19), not used."
+      }
     }
   ],
   "legacy_undeclared": [
