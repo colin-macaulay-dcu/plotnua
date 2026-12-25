@@ -230,6 +230,23 @@ HAND_ASSETS = [
         "alt": "Visualisation: A Powersheds 12x12 Apex Classic Log Cabin with central double doors, on a timber deck in a garden",
         "products": ["recLcmGihJ0mrfdwV"],
     },
+    # ---- POWERSHEDS 14x14 APEX CLASSIC · EXACT-MODEL RENDER (25 Dec 2026) ----
+    # Founder-approved exact-model image correction (Colin, 25 Dec 2026, after
+    # the Batch 9 report). The variant image Power Sheds publish for "Apex
+    # Classic Log Cabin | 14x14 / Doors central" (SKU 1414PALCTIMDD, list
+    # EUR 6,959 = the listing's lower price) in the structured data of
+    # ie.powersheds.com/products/apex-classic-log-cabin-44mm. Atlas asset
+    # recYXY0qIinPCSEc1, linked to the 14x14 product only. Same grant
+    # (IPO-POWERSHEDS-0001), same scoped Shopify prefix, same credit. A
+    # supplier render, so its alt begins "Visualisation:".
+    {
+        "asset": "recYXY0qIinPCSEc1",
+        "organisation": "Powersheds",
+        "url": "https://cdn.shopify.com/s/files/1/0601/8967/1489/files/"
+               "1414PALCTIMDD_c4d0c54d-377e-490b-a8c2-50594be699ab.png",
+        "alt": "Visualisation: A Powersheds 14x14 Apex Classic Log Cabin with central double doors, on a timber deck in a garden",
+        "products": ["recYM6hUVXceIrmmv"],
+    },
     {
         "asset": "rec4Kr7TpqB6j15J1",
         "organisation": "Powersheds",
@@ -243,8 +260,12 @@ HAND_ASSETS = [
         # NARROWED 25 Dec 2026: Atlas still links this 16x10 range render to
         # the 12x12 as well, but the 12x12 now shows only its exact-model file
         # above, so a different size is never shown beside its name. A subset
-        # of the Atlas link is the conservative direction. 14x14 unchanged.
-        "products": ["recYM6hUVXceIrmmv"],
+        # of the Atlas link is the conservative direction.
+        # NARROWED AGAIN 25 Dec 2026: the 14x14 now shows only its own
+        # exact-model file (recYXY0qIinPCSEc1), so this 16x10 render is shown
+        # beside no product. Kept, linked to nothing, so the record and its
+        # medium correction stay traceable; the Atlas link is untouched.
+        "products": [],
     },
     # ---- POWERSHEDS APEX LOG CABIN · CUSTOMER PHOTOGRAPHS (2 Dec 2026) ----
     # Four photographs from the customer gallery ("Made by us, shared by
