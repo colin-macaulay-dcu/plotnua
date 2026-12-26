@@ -1,0 +1,188 @@
+(() => {
+  'use strict';
+  const config = JSON.parse(document.getElementById('mx-data').textContent);
+  const gallery = document.getElementById('retreat-gallery');
+  const grid = gallery.querySelector('.dg-grid');
+  const makerSelect = gallery.querySelector('[name="maker"]');
+  const priceSelect = gallery.querySelector('[name="price"]');
+  const sortSelect = gallery.querySelector('[name="sort"]');
+  const count = gallery.querySelector('[data-results]');
+  const more = gallery.querySelector('[data-more]');
+  const clear = gallery.querySelector('[data-clear]');
+  const routeLinks = [...document.querySelectorAll('[data-category]')];
+  const makers = JSON.parse(document.getElementById('retreat-maker-links').textContent);
+  const keys = ['saunas', 'hot-tubs', 'cold-plunges'];
+  const labels = ['Saunas', 'Hot tubs', 'Cold plunges'];
+  const byName = (a, b) => a.name.localeCompare(b.name, 'en-IE');
+  const pageSize = 12;
+  const bands = { under2: [0, 2000], '2to5': [2000, 5000], '5to10': [5000, 10000], '10plus': [10000, Infinity] };
+  const collections = Object.fromEntries(config.tabs.map((tab, index) => {
+    const products = tab.makers.flatMap(maker => maker.p.map(([id, name, type, status, price, extra]) => {
+      const [figure, ...terms] = price.split(' · ');
+      const euro = figure.match(/€\s*([\d,]+(?:\.\d+)?)/);
+      return {
+        id, name, type, maker: maker.m, figure, terms: terms.join(' · '),
+        amount: euro ? Number(euro[1].replaceAll(',', '')) : null,
+        image: extra?.img?.[0], productUrl: extra?.href
+      };
+    }));
+    return [keys[index], { label: labels[index], products, makers: tab.makers.map(maker => maker.m) }];
+  }));
+  let category = '';
+  let visible = pageSize;
+
+  function link(href, label, className) {
+    const element = document.createElement('a');
+    element.className = className;
+    element.href = href;
+    element.textContent = label;
+    if (new URL(href, location.href).origin !== location.origin) {
+      element.target = '_blank';
+      element.rel = 'noopener noreferrer';
+    }
+    return element;
+  }
+
+  function card(product) {
+    const item = document.createElement('li');
+    const tile = document.createElement('article');
+    tile.className = 'dg-tile' + (product.image ? '' : ' is-text');
+    tile.dataset.product = product.id;
+    item.append(tile);
+
+    if (product.image) {
+      const media = document.createElement('figure');
+      media.className = 'dg-media';
+      const img = document.createElement('img');
+      img.alt = product.image.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const chip = document.createElement('span');
+      chip.className = 'dg-chip';
+      chip.textContent = product.image.kind;
+      const credit = link(product.image.creditHref, product.image.credit, 'dg-cap');
+      img.addEventListener('error', () => {
+        media.remove();
+        credit.remove();
+        tile.classList.add('is-text');
+      }, { once: true });
+      img.src = product.image.src;
+      media.append(img, chip);
+      tile.append(media, credit);
+    }
+
+    const name = document.createElement('h3');
+    name.className = 'dg-name';
+    name.textContent = product.name;
+    const maker = document.createElement('p');
+    maker.className = 'dg-meta';
+    maker.textContent = product.maker;
+    const row = document.createElement('div');
+    row.className = 'dg-row';
+    const price = document.createElement('div');
+    price.className = 'dg-price';
+    const figure = document.createElement('span');
+    figure.className = 'dg-fig' + (product.amount === null ? ' is-muted' : '');
+    figure.textContent = product.figure;
+    price.append(figure);
+    if (product.terms) {
+      const terms = document.createElement('span');
+      terms.className = 'dg-scope';
+      terms.textContent = product.terms;
+      price.append(terms);
+    }
+    row.append(price);
+    tile.append(name, maker, row);
+    const href = product.productUrl || makers[product.maker];
+    if (href) tile.append(link(href, product.productUrl ? 'View product' : 'View maker', 'dg-link'));
+    return item;
+  }
+
+  function route() {
+    const url = new URLSearchParams(location.hash.split('?')[1] || '');
+    const key = location.hash.match(/^#\/retreat\/(saunas|hot-tubs|cold-plunges)(?:\?|$)/)?.[1];
+    return { key, price: url.get('price'), maker: url.get('maker'), sort: url.get('sort') };
+  }
+
+  function render() {
+    const { products, label } = collections[category];
+    const band = bands[priceSelect.value];
+    const filtered = products.filter(product =>
+      (!makerSelect.value || product.maker === makerSelect.value) &&
+      (!band || (product.amount !== null && product.amount >= band[0] && product.amount < band[1]))
+    );
+    filtered.sort((a, b) => {
+      if (sortSelect.value === 'az') return byName(a, b);
+      if (sortSelect.value === 'low') return (a.amount ?? Infinity) - (b.amount ?? Infinity) || byName(a, b);
+      if (sortSelect.value === 'high') return (b.amount ?? -Infinity) - (a.amount ?? -Infinity) || byName(a, b);
+      return Number(Boolean(b.image)) - Number(Boolean(a.image)) || byName(a, b);
+    });
+    grid.replaceChildren(...filtered.slice(0, visible).map(card));
+    count.textContent = filtered.length
+      ? 'Showing ' + Math.min(filtered.length, visible) + ' of ' + filtered.length + ' ' + label.toLowerCase()
+      : 'No products match these filters.';
+    clear.hidden = !makerSelect.value && !priceSelect.value;
+    more.hidden = visible >= filtered.length;
+  }
+
+  function applyRoute() {
+    const state = route();
+    if (!state.key && category) return;
+    category = state.key || keys[0];
+    visible = pageSize;
+    const collection = collections[category];
+    makerSelect.replaceChildren(new Option('Maker', ''), ...collection.makers.map(name => new Option(name, name)));
+    makerSelect.value = collection.makers.includes(state.maker) ? state.maker : '';
+    priceSelect.value = Object.hasOwn(bands, state.price) ? state.price : '';
+    sortSelect.value = ['az', 'low', 'high'].includes(state.sort) ? state.sort : '';
+    gallery.querySelector('[data-sauna-guide]').hidden = category !== 'saunas';
+    routeLinks.forEach(element => {
+      const selected = element.dataset.category === category;
+      element.classList.toggle('is-on', selected);
+      if (selected) element.setAttribute('aria-current', 'true');
+      else element.removeAttribute('aria-current');
+    });
+    render();
+  }
+
+  function setFilters() {
+    const params = new URLSearchParams();
+    for (const select of [priceSelect, makerSelect, sortSelect]) {
+      if (select.value) params.set(select.name, select.value);
+    }
+    location.hash = '#/retreat/' + category + (params.size ? '?' + params : '');
+  }
+
+  const scrollToGallery = () => gallery.querySelector('.gr-gallery-controls').scrollIntoView({ block: 'start' });
+  routeLinks.forEach(element => {
+    const collection = collections[element.dataset.category];
+    const caption = element.querySelector('.lg-gx-n');
+    if (caption) caption.textContent = collection.products.length + ' ' + collection.label.toLowerCase() + ' · ' + collection.makers.length + ' makers';
+    element.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!gallery.contains(element)) {
+        requestAnimationFrame(() => {
+          scrollToGallery();
+          gallery.querySelector('.gr-gallery-controls').focus({ preventScroll: true });
+        });
+      }
+    });
+  });
+  [priceSelect, makerSelect, sortSelect].forEach(select => select.addEventListener('change', setFilters));
+  clear.addEventListener('click', () => {
+    makerSelect.value = '';
+    priceSelect.value = '';
+    setFilters();
+    priceSelect.focus();
+  });
+  more.addEventListener('click', () => {
+    const previous = visible;
+    visible += pageSize;
+    render();
+    const firstNewLink = grid.children[previous]?.querySelector('.dg-link');
+    if (firstNewLink) firstNewLink.focus();
+  });
+  window.addEventListener('hashchange', applyRoute);
+  applyRoute();
+  if (route().key) requestAnimationFrame(scrollToGallery);
+})();
