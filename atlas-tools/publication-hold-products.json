@@ -1,0 +1,17 @@
+{
+  "schema": "plotnua.publication-hold-products.v1",
+  "what_this_is": "Atlas products held out of PlotNua's public garden-room catalogue by founder decision, one row per Atlas product id, enumerated by hand. Read by .github/scripts/generate_garden_room_universe.py (Blocker H: the product is excluded from the garden-room universe, so it cannot reach the Living in the Garden gallery, Your Plot, search or matching).",
+  "what_this_is_not": "Not a safety hold (atlas-tools/safety-hold-products.json is for links that are not safe to follow), not a supplier-wide preview hold (atlas-tools/preview-only-suppliers.json), not a quality judgement and not a way to change a published figure. It holds one named product until the founder's stated condition is met.",
+  "adding_or_removing": "Founder decision only. Adding a row lowers the garden-room universe count; removing one raises it. Say which and why in the commit.",
+  "holds": [
+    {
+      "productId": "recDszVQLMHcrrroZ",
+      "name": "Garden Pod Solutions — 12 m² Garden Room",
+      "organisation": "Garden Pod Solutions",
+      "since": "2026-12-26",
+      "approved": "Founder direction, 26 Dec 2026 (Colin MacAulay): 'Implement a governed product-level publication hold for Garden Pod Solutions' 12 m² product.' and 'Keep the GPS 12 m² product ... on [its] existing hold.'",
+      "reason": "Atlas record notes (26 Dec 2026): supplier image permission not granted; no confirmed measurement basis, model-specific photo or complete specification; the published price guide is not a fixed quote; no public listing until founder-confirmed rights, product/journey and publication gate. The separate Co. Meath project record (recdTH3snJFYUPZdl) is not held and is never to be merged with this product.",
+      "lift_when": "The founder confirms image rights, the product evidence and the publication gate for this exact 12 m² configuration, and agrees to lift the hold."
+    }
+  ]
+}

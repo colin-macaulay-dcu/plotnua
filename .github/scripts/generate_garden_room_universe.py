@@ -967,6 +967,24 @@ def safety_held():
     return _SAFETY_HOLD
 
 
+PUBLICATION_HOLD_REGISTER = Path(_ac.__file__).resolve().parent.parent.parent / "atlas-tools" / "publication-hold-products.json"
+_PUBLICATION_HOLD = None
+
+
+def publication_held():
+    """Atlas product ids held out of the public garden-room catalogue by founder
+    decision (atlas-tools/publication-hold-products.json, 26 Dec 2026). An
+    unreadable register refuses the run, for the same reason as the safety hold."""
+    global _PUBLICATION_HOLD
+    if _PUBLICATION_HOLD is None:
+        try:
+            doc = json.loads(PUBLICATION_HOLD_REGISTER.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            fail("the publication-hold register could not be read (%s)" % e)
+        _PUBLICATION_HOLD = {r["productId"] for r in doc.get("holds") or []}
+    return _PUBLICATION_HOLD
+
+
 PRICE_PRESENTATION_HOLD_REGISTER = Path(_ac.__file__).resolve().parent.parent.parent / "atlas-tools" / "price-presentation-holds.json"
 _PRICE_PRESENTATION_HOLD = None
 
@@ -1316,6 +1334,18 @@ def qualify(product, orgs, price_rows, avail_rows, feat_rows,
                      "reason": "Temporarily held: the supplier's product link is not currently safe to follow",
                      "sourceFields": ["atlas-tools/safety-hold-products.json"],
                      "evidence": "Founder-approved safety hold, 19 October 2026"})
+
+    # ---- BLOCKER H (26 Dec 2026) — A FOUNDER PUBLICATION HOLD ON ONE PRODUCT --
+    # Founder direction, 26 Dec 2026: "Implement a governed product-level
+    # publication hold for Garden Pod Solutions' 12 m² product." A named product
+    # stays out of the public catalogue until the founder lifts it
+    # (atlas-tools/publication-hold-products.json, 'lift_when'). That is evidence
+    # of a reason -- a recorded founder decision -- so it excludes, by product id.
+    if product.get("id") in publication_held():
+        hard.append({"code": "H",
+                     "reason": "Held from publication by founder decision",
+                     "sourceFields": ["atlas-tools/publication-hold-products.json"],
+                     "evidence": "Founder publication hold, 26 December 2026"})
 
     # ---- evidence signals ----
     scopes = [cell(r, "Evidence Scope") for r in feat_rows if cell(r, "Evidence Scope")]

@@ -122,6 +122,9 @@ def snapshot():
             e3n( "recE3A00000000007", "ECO Garden Room 6.0m x 3.0m"),
             e3n( "recE3A00000000008", "TimberIN Nordic Rojal"),
             e3n( "recE3A00000000009", "Auroom Quu"),
+            # ---- 26 Dec 2026 — BLOCKER H: the one id in the real publication-hold
+            # register (atlas-tools/publication-hold-products.json), otherwise eligible.
+            e3("recDszVQLMHcrrroZ", "Held 12 m2 Room"),
             rec("recPROD0000000005", {"Product Name": "Epsilon Room",
                                       "Product Category": "Garden Rooms",
                                       "Product Code": "EPSILON-ROOM", "Status": "Active",
@@ -396,6 +399,13 @@ with tempfile.TemporaryDirectory() as td:
     ck("E3a: blockers A-D still fire independently (the pre-existing blocked product)",
        "recPROD0000000004" in exc_by_id and "E" not in blocker_codes("recPROD0000000004"),
        sorted(blocker_codes("recPROD0000000004")))
+    # ── 26 Dec 2026 — BLOCKER H (founder publication hold) ──────────────────
+    ck("H: the held product is not in the recommendation universe", "recDszVQLMHcrrroZ" not in elig_ids)
+    ck("H: the held product carries Blocker H and nothing else", blocker_codes("recDszVQLMHcrrroZ") == {"H"},
+       sorted(blocker_codes("recDszVQLMHcrrroZ")))
+    ck("H: no other product carries Blocker H",
+       not [e["productId"] for e in exc["excluded"] if e["productId"] != "recDszVQLMHcrrroZ"
+            and any(b["code"] == "H" for b in e["qualification"]["hardBlockers"])])
     ck("E3a: totals reconcile", len(uni["products"]) + exc["excludedCount"]
        == uni["sourceGardenRoomCount"],
        (len(uni["products"]), exc["excludedCount"], uni["sourceGardenRoomCount"]))
