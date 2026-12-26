@@ -202,6 +202,11 @@ MEDIUM_PHRASE_MAX = 40
 
 def medium_phrase(w):
     """The artist's medium for use mid-sentence; a long materials list is named by its kind instead ("mixed-media work")."""
+    label = print_label(w["medium"])
+    if label:
+        return label.lower()
+    if artwork_kind(w["medium"]) == "Print":
+        return "print"
     m = _lower_first(w["medium"])
     if len(m) <= MEDIUM_PHRASE_MAX:
         return m
@@ -332,7 +337,7 @@ def work_tile(pkg, w, sizes, track="artist_artwork"):
             '<span class="pa-ag-cap"><span class="pa-ag-title">%s</span><span class="pa-ag-sub">%s</span>'
             '<span class="pa-ag-status">%s%s</span></span></a></li>' % (
                 cls, E(w["slug"]), track, E(d["file"]), E(srcset(im, "img/")), sizes, d["pixels"][0], d["pixels"][1], E(display_alt(pkg, w, im)),
-                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, w["medium"], size_line(w)[0]) if x)),
+                E(w["title"]), E(" · ".join(x for x in (str(w["year"]) if w.get("year") else None, display_medium(w["medium"]), size_line(w)[0]) if x)),
                 E(price_line(w)), klarna_card_badge(pkg["artist"], w)))
 
 
@@ -647,12 +652,40 @@ def services_note(avail):
     return SERVICES_NOTE if avail in ("available", "reserved") and SEO.switches().get("services_page") is True else ""
 
 
+PRINT_LABEL = re.compile(r"^\s*(original print|reproduction print)\b\s*(?:[·:–—-]\s*)?", re.I)
+PRINTMAKING_PROCESS = re.compile(
+    r"\b(?:screen[- ]?prints?|monoprints?|mono[- ]?types?|mono-prints?|intaglio|etch(?:ed|ing|ings)?|"
+    r"lino[- ]?cuts?|woodcuts?|lithographs?|silkscreens?|serigraphs?|drypoint)\b", re.I
+)
+
+
+def print_label(medium):
+    """Use the declared type, or a clearly named traditional printmaking process on legacy listings."""
+    if re.search(r"\breproductions?\b", medium or "", re.I):
+        return "Reproduction print"
+    if PRINT_LABEL.match(medium or ""):
+        return "Original print"
+    if re.search(r"\bgicl[eé]e\b", medium or "", re.I):
+        return None
+    if PRINTMAKING_PROCESS.search(medium or ""):
+        return "Original print"
+    return None
+
+
+def display_medium(medium):
+    label = print_label(medium)
+    if not label:
+        return medium
+    process = PRINT_LABEL.sub("", medium, count=1)
+    return " · ".join(filter(None, (label, process)))
+
+
 def artwork_kind(medium):
     """Painting, Print, Mixed Media or Drawing, read from the artist's own medium wording (None when it says none of
     these). A printmaking process names a print even with added paint or collage (an intaglio with collage is still an
     original print); several processes together, or mixed media named as such, are Mixed Media."""
     m = str(medium or "").lower()
-    if re.search(r"screen ?print|monoprint|mono-print|intaglio|etch|lino ?cut|woodcut|lithograph|silkscreen|serigraph|drypoint|giclee", m):
+    if print_label(medium) or re.match(r"\s*(?:digital |fine art )?print\b", m) or re.search(r"\bgicl[eé]e\b", m):
         return "Print"
     if "mixed media" in m or "collage" in m or ("print" in m and re.search(r"paint|ink|pen|pencil", m)):
         return "Mixed Media"
@@ -684,7 +717,8 @@ def artwork_title(pkg, w, search_number=None):
     title = _search_work_title(w, search_number)
     base = "%s by %s" % (title, pkg["artist"]["display_name"])
     kind = artwork_kind(w["medium"])
-    options = (["%s | Original %s | PlotArt" % (base, kind), "%s | Original %s" % (base, kind)] if kind else []) + \
+    descriptor = print_label(w["medium"]) if kind == "Print" else ("Original " + kind if kind else None)
+    options = (["%s | %s | PlotArt" % (base, descriptor), "%s | %s" % (base, descriptor)] if descriptor else []) + \
         ["%s | PlotArt" % base, base, title]
     if len(title) > TITLE_MAX:
         suffix = " (%d)" % search_number if search_number is not None else ""
@@ -727,8 +761,13 @@ def artwork_description(pkg, w, search_number=None):
     medium = _lower_first(w["medium"])
     kind = {"Painting": "original painting", "Print": "original print", "Mixed Media": "original mixed-media work",
             "Drawing": "original drawing"}.get(artwork_kind(w["medium"]), "original work")
-    for text in ("%s: original %s, %s. %s %s" % (head, medium, size, status, tail),
-                 "%s: original %s, %s. %s" % (head, medium, size, status),
+    if artwork_kind(w["medium"]) == "Print":
+        kind = (print_label(w["medium"]) or "Print").lower()
+        medium = kind
+    else:
+        medium = "original " + medium
+    for text in ("%s: %s, %s. %s %s" % (head, medium, size, status, tail),
+                 "%s: %s, %s. %s" % (head, medium, size, status),
                  "%s: %s, %s. %s %s" % (head, kind, size, status, tail),
                  "%s: %s, %s. %s" % (head, kind, size, status)):
         if len(text) <= DESCRIPTION_MAX:
@@ -742,7 +781,7 @@ def artwork_body(pkg, w, prev_w, next_w, preview=False, enquiry_endpoint=None, b
     im = imgs[0]
     d = pick(im, 2000)
     cm, inch = size_line(w)
-    rows = [("Medium", w["medium"])]
+    rows = [("Medium", display_medium(w["medium"]))]
     if w.get("materials"):
         rows.append(("Materials", w["materials"]))
     rows.append(("Size", "%s (%s)" % (cm, inch)))

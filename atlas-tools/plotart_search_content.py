@@ -179,7 +179,7 @@ def size_note(rows):
 COLLECTIONS = {
     "artworks/index.html": {"keep": lambda w: True, "name": "Original Irish art for sale",
                             "crumbs": [("Artworks", "artworks/index.html")], "label": "Available artworks",
-                            "count": "original %s", "empty": "No artworks are available just now.",
+                            "count": "%s", "empty": "No artworks are available just now.",
                             "refine": True, "price_sort": True},
     "large-artworks/index.html": {"keep": is_large, "name": "Large original artworks for sale in Ireland",
                                   "crumbs": [("Artworks", "artworks/index.html"), ("Large artworks", "large-artworks/index.html")],
@@ -323,8 +323,21 @@ def collection_card(pkg, w, n, refine=False, price_sort=False, county_filter=Fal
             '<p class="pa-coll-price">%s%s</p>%s</div></li>') % (
         E(url), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
         ' fetchpriority="high"' if n == 1 else ("" if eager else ' loading="lazy"'),
-        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)),
+        E(url), E(w["title"]), E(a["slug"]), E(a["display_name"]), E(P.display_medium(w["medium"])), E(P.size_line(w)[0]), E(P.price_line(w)),
         P.klarna_card_badge(a, w), credit)
+
+
+ORIGINAL_ONLY_COLLECTIONS = {
+    "art-for-offices/index.html", "art-gifts-ireland/index.html", "collecting-art-ireland/index.html",
+    "large-artworks/index.html", "mixed-media-art-ireland/index.html", "original-art-under-500/index.html",
+    "original-art-under-1000/index.html", "small-artworks/index.html",
+}
+
+
+def collection_work_matches(path, spec, work):
+    if path in ORIGINAL_ONLY_COLLECTIONS and P.artwork_kind(work["medium"]) == "Print":
+        return P.print_label(work["medium"]) == "Original print" and spec["keep"](work)
+    return spec["keep"](work)
 
 
 def collection_data(rows, path="artworks/index.html"):
@@ -348,7 +361,7 @@ def collection_data(rows, path="artworks/index.html"):
 
 def collection(packages, path="artworks/index.html"):
     spec = COLLECTIONS[path]
-    rows = collection_order(packages, spec["keep"])
+    rows = collection_order(packages, lambda work: collection_work_matches(path, spec, work))
     if spec.get("sort"):
         rows = sorted(rows, key=spec["sort"])     # stable: equal keys keep the fair collection order
     full = rows
@@ -649,7 +662,7 @@ def content(path, packages):
     # Sprint 1 (26 Nov 2026): the selection stays editorial (abstract only, never auto-classified); one generated line
     # points to every available work, at every price, without calling any of it abstract.
     works, _artists, low = home_figures(packages)
-    every = ('<p class="pa-band-more">Looking across every style and price? Browse <a href="artworks/">all %d available original %s</a>%s.</p>' % (
+    every = ('<p class="pa-band-more">Looking across every style and price? Browse <a href="artworks/">all %d available %s</a>%s.</p>' % (
         works, "work" if works == 1 else "works", (", from " + E(P.euro(low))) if low is not None else "")) if works else ""
     if not rows:
         return '<p>No available works are currently featured in this selection. <a href="gallery/">Explore the artist galleries</a> for the latest work.</p>' + every
@@ -664,7 +677,7 @@ def content(path, packages):
                      '<h3><a href="%s">%s</a></h3><p><a href="artists/%s/">%s</a>%s</p><p>%s · %s</p><p>%s%s</p></li>' % (
                          sort_price_attr(w), county_attr(pkg), E(work_url(pkg, w)), E(prefix + d["file"]), E(P.srcset(im, prefix)), d["pixels"][0], d["pixels"][1], E(P.display_alt(pkg, w, im)),
                          E(work_url(pkg, w)), E(w["title"]), E(pkg["artist"]["slug"]), E(pkg["artist"]["display_name"]), credit,
-                         E(w["medium"]), E(P.size_line(w)[0]), E(P.price_line(w)), P.klarna_card_badge(pkg["artist"], w)))
+                         E(P.display_medium(w["medium"])), E(P.size_line(w)[0]), E(P.price_line(w)), P.klarna_card_badge(pkg["artist"], w)))
     n_art = len({pkg["artist"]["slug"] for pkg, _ in rows})
     return ('<p><strong>%s by %s</strong>, available on PlotArt.</p>'
             '<p>Every available abstract work published on PlotArt, by artists based or working in Ireland, one artist at a time. '
@@ -856,11 +869,8 @@ def is_under_1000(w):
 
 
 def is_print(w):
-    """An original print: the artist's medium names a printmaking process (P.artwork_kind "Print": screen print,
-    monoprint, intaglio, etching, linocut, woodcut, lithograph, drypoint...). Giclée is refused: it is a digital
-    reproduction method, not an original print."""
-    m = str(w.get("medium") or "").lower()
-    return P.artwork_kind(w.get("medium")) == "Print" and "giclee" not in m and "giclée" not in m
+    """Only original prints belong in the original prints collection."""
+    return P.print_label(w.get("medium")) == "Original print"
 
 
 def is_oil(w):
@@ -1131,7 +1141,7 @@ def _fit(*options):
 
 def _stats(packages, path):
     spec = COLLECTIONS[path]
-    rows = collection_order(packages, spec["keep"])
+    rows = collection_order(packages, lambda work: collection_work_matches(path, spec, work))
     if spec.get("select"):
         rows = spec["select"](rows)
     prices = [w["price_eur"] for _, w in rows if priced(w)]
