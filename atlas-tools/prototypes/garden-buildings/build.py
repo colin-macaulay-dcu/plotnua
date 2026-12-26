@@ -581,35 +581,9 @@ def write_living(data):
           % (len(R), nR, len(Hm), nH, len(json.dumps(data, ensure_ascii=False, separators=(',', ':')))))
 
 
-def from_page():
-    """--from-page: rewrite the gallery and the Wanderlust region from the data already on the page (no Atlas read), so a
-    presentation change cannot alter any listing, price or approved tile image (e.g. the Batch 1 and 2 illustrations)."""
-    src = LIVING.read_text(encoding='utf-8')
-    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
-    return write_living(json.loads(m.group(1).replace('<\\/', '</')))
-
-
-def main():
-    import sys as _s
-    if '--from-page' in _s.argv[1:]:
-        return from_page()
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--cards', required=True)
-    ap.add_argument('--snapshot', required=True)
-    ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
-    ap.add_argument('--homes', default=str(ROOT / 'additional-home-universe-v1.json'))
-    # 21 Dec 2026 (founder instruction): the gallery is part of Living in the Garden; this writes it into that page. (The
-    # standalone garden-buildings.html of held draft PR #289 is not part of this release; its template stays on that branch.)
-    ap.add_argument('--target', choices=['living'], default='living')
-    a = ap.parse_args()
-    cards = json.load(open(a.cards, encoding='utf-8'))
-    uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
-    snap = json.load(open(a.snapshot, encoding='utf-8'))
-    orgs = {r['id']: r['fields'] for r in snap['organisations']}
-    prod_org = {r['id']: link_id((r['fields'].get('Organisation') or [None])[0]) for r in snap['products'] if r['fields'].get('Organisation')}
-    pricing = {r['id']: r['fields'] for r in snap['pricing']}
-    assert len(cards) == len(uni), (len(cards), len(uni))
-
+def room_entries(cards, uni, orgs, prod_org, pricing):
+    """The Garden Rooms makers and products for the given cards, exactly as the full build makes them. Shared by the
+    full build and by --add-products (26 Dec 2026), so an added building is built by the same code as every other."""
     makers, products = {}, []
     for c in cards:
         u = uni[c['id']]
@@ -669,6 +643,100 @@ def main():
         m['coverage'] = (reg[1] if reg else ('Delivers across Ireland. ' + NATIONAL_NOTES.get(m['name'], '')).strip()) if conf else \
             ('Delivery to Ireland not confirmed: published delivery covers the UK only.' if all(p['st'] == 'no-published-irish-route' for p in ps)
              else 'Delivery to Ireland not yet confirmed.')
+    return makers, products
+
+
+def add_products():
+    """--add-products (26 Dec 2026): add NEW Garden Rooms buildings to the gallery already on the page, without
+    rebuilding any other listing. The added buildings are built by room_entries() -- the full build's own code -- from
+    Your Plot's card output for those buildings only (--cards), the published universe and a scoped Atlas read of their
+    organisations and pricing (--snapshot). Every existing maker, building and home is carried over unchanged; the run
+    refuses if a card names a building that is already listed, that the published universe does not hold, or that would
+    join a maker already in the gallery (that maker's range needs a full build). Founder-approved tile illustrations
+    are then applied by apply_tile_illustrations() exactly as in the full build."""
+    import copy
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--add-products', action='store_true', required=True)
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--snapshot', required=True)
+    ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
+    a = ap.parse_args()
+    src = LIVING.read_text(encoding='utf-8')
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
+    data = json.loads(m.group(1).replace('<\\/', '</'))
+    before = copy.deepcopy(data)
+    cards = json.load(open(a.cards, encoding='utf-8'))
+    uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
+    snap = json.load(open(a.snapshot, encoding='utf-8'))
+    orgs = {r['id']: r['fields'] for r in snap['organisations']}
+    prod_org = {r['id']: link_id((r['fields'].get('Organisation') or [None])[0]) for r in snap['products'] if r['fields'].get('Organisation')}
+    pricing = {r['id']: r['fields'] for r in snap['pricing']}
+    listed = {p['id'] for p in data['products']} | {p['id'] for p in data['homes']['products']}
+    keys = {mk['key'] for mk in data['makers']}
+    for c in cards:
+        if c.get('err'):
+            raise SystemExit('add: card %s could not be built by Your Plot (%s)' % (c['id'], c['err']))
+        if c['id'] in listed:
+            raise SystemExit('add: %s is already in the gallery; a change to a listed building needs a full build' % c['id'])
+        if c['id'] not in uni:
+            raise SystemExit('add: %s is not in the published universe' % c['id'])
+        if c['id'] not in prod_org:
+            raise SystemExit('add: %s is not in the Atlas read' % c['id'])
+    new_makers, new_products = room_entries(cards, uni, orgs, prod_org, pricing)
+    clash = sorted(set(new_makers) & keys)
+    if clash:
+        raise SystemExit('add: maker(s) %s are already in the gallery; adding to an existing range needs a full build' % clash)
+    data['makers'] = sorted(data['makers'] + list(new_makers.values()), key=lambda mk: mk['name'].lower())
+    data['products'] = data['products'] + new_products
+    # An illustration already applied on the page is not applied twice: only buildings without an image are touched.
+    apply_tile_illustrations(data)
+    # BOUNDARY: everything that was on the page is unchanged, and only the new makers and buildings were added.
+    old_m = {mk['key']: mk for mk in before['makers']}
+    old_p = {p['id']: p for p in before['products']}
+    for mk in data['makers']:
+        if mk['key'] in old_m and mk != old_m[mk['key']]:
+            raise SystemExit('add: existing maker %s would change' % mk['key'])
+    for p in data['products']:
+        if p['id'] in old_p and p != old_p[p['id']]:
+            raise SystemExit('add: existing building %s would change' % p['id'])
+    if data['homes'] != before['homes'] or any(data.get(k) != before.get(k) for k in before if k not in ('makers', 'products', 'choices')):
+        raise SystemExit('add: something outside the Garden Rooms makers and buildings would change')
+    print('added %d maker(s), %d building(s): %s' % (len(new_makers), len(new_products), ', '.join(sorted(new_makers))))
+    return write_living(data)
+
+
+def from_page():
+    """--from-page: rewrite the gallery and the Wanderlust region from the data already on the page (no Atlas read), so a
+    presentation change cannot alter any listing, price or approved tile image (e.g. the Batch 1 and 2 illustrations)."""
+    src = LIVING.read_text(encoding='utf-8')
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
+    return write_living(json.loads(m.group(1).replace('<\\/', '</')))
+
+
+def main():
+    import sys as _s
+    if '--from-page' in _s.argv[1:]:
+        return from_page()
+    if '--add-products' in _s.argv[1:]:
+        return add_products()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--snapshot', required=True)
+    ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
+    ap.add_argument('--homes', default=str(ROOT / 'additional-home-universe-v1.json'))
+    # 21 Dec 2026 (founder instruction): the gallery is part of Living in the Garden; this writes it into that page. (The
+    # standalone garden-buildings.html of held draft PR #289 is not part of this release; its template stays on that branch.)
+    ap.add_argument('--target', choices=['living'], default='living')
+    a = ap.parse_args()
+    cards = json.load(open(a.cards, encoding='utf-8'))
+    uni = {p['id']: p for p in json.load(open(a.universe, encoding='utf-8'))['products']}
+    snap = json.load(open(a.snapshot, encoding='utf-8'))
+    orgs = {r['id']: r['fields'] for r in snap['organisations']}
+    prod_org = {r['id']: link_id((r['fields'].get('Organisation') or [None])[0]) for r in snap['products'] if r['fields'].get('Organisation')}
+    pricing = {r['id']: r['fields'] for r in snap['pricing']}
+    assert len(cards) == len(uni), (len(cards), len(uni))
+
+    makers, products = room_entries(cards, uni, orgs, prod_org, pricing)
     orgs_by_name = {(f.get('Organisation Name') or '').strip(): f for f in orgs.values()}
     reg = json.load(open(ROOT / 'image-provenance-records.json', encoding='utf-8'))
     ai_label = reg['labels']['AI_ILLUSTRATION']

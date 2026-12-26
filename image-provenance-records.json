@@ -55886,6 +55886,61 @@
         "date": "2026-12-26",
         "attests": "Reviewed exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png (web file 7dfaa5e6e8587c09.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026). Window positions (one on the left end wall near the front corner; two tall windows left of centre and one at the right end of the front), half-glazed timber French doors over boarded panels right of centre, pale unpainted horizontal boards, no canopy, near-flat pent roof with a plain pale fascia and front proportions of about 0.46 height to length (elevation 2443/5400 = 0.45) follow the official render and technical sheet. Window glass reads slightly taller (about 75% of wall height) than in the official render (about 69%); doors and windows are shown closed (the render shows them open); no props. Exterior finish is a buyer's choice; the unpainted variant is shown. Irish availability of the Classic is not confirmed (Shed Factory Ireland lists only the Pressure Treated Dominator)."
       }
+    },
+    {
+      "asset": "assets/img/f802c5d474fd6716.webp",
+      "sha256": "f802c5d474fd6716fed67fd710078367ff7cd4d2932eb038f729b1aaf19394eb",
+      "bytes": 233914,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden default maker-card concept illustration (G1), Garden Rooms: Garden Pod Solutions Co. Meath garden entertainment project (project-level concept, not a replica; not the 12 m² product)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH",
+      "atlas_product_id": "recdTH3snJFYUPZdl",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-26"
+      },
+      "prompt": "Create an original photorealistic architectural concept illustration in a 4:3 landscape composition of a contemporary bespoke Irish garden entertainment outbuilding. Make a new, general design configuration rather than reproducing a specific supplier photograph or project. Broad design cues: single-storey rectangular building, low hipped dark standing-seam metal roof, black vertical timber board cladding across the exterior, an understated single black glazed entrance door and a wider four-leaf folding glazed opening on the long wall, small black cube wall lights. The building is seen from a gentle three-quarter viewpoint in a different garden setting with stone paving, soft natural greenery and a simple outdoor seating area. Contemporary and inviting but unstaged, no people, no logos, no text, no stated dimensions or exact model claims. Neutral overcast Irish daylight, realistic material textures and architectural photography aesthetic. Show the complete building with comfortable margins for a 4:3 gallery crop. No contrasting cedar slats, no flat roof, no grey fascia band, no unrelated design additions.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 in generation-prompts.json (PlotNua-GPS-Project-Concept-and-Prompts-2026-12-26.zip) and stored word for word in the prompt field. The package states that no reference images were supplied; the C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://gardenpodsolutions.ie/projects",
+      "original": {
+        "filename": "gps-meath-entertainment-concept.png",
+        "sha256": "d04ce6f4f5b965ee6f5616bb0fc4ab75298a43ab8e68ba56ecd196af8a290c77",
+        "bytes": 2894821,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Google Drive (colin@plotnua.ie) My Drive > ChatGPT > PlotNua-GPS-Project-Concept-and-Prompts-2026-12-26.zip (file id 1BIoBHkgEFHqhNEDtbWy7v2Cp60JQdJid; zip sha256 c269884caa3e2aabafd95b93110025d881dda289bc7d0f5ce9eecec5d0b86459; package SHA256SUMS verified)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-26T12:02:36.280016+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "f802c5d474fd6716fed67fd710078367ff7cd4d2932eb038f729b1aaf19394eb"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-GARDENPODSOLUTIONS-20261225 awaiting reply). No supplier image was an image-generation input."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recdTH3snJFYUPZdl on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed gps-meath-entertainment-concept.png (web file f802c5d474fd6716.webp) and approved it for the Living in the Garden Garden Rooms grid as a clearly labelled project-level AI concept illustration on the Co. Meath project building only (PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH). Recorded differences: Project-level concept, not a replica: black vertical timber boards, a hipped dark standing-seam metal roof, a single glazed door on the left of the long wall, a wider four-leaf black folding glazed opening, small black wall lights and a paved terrace follow the two official Co. Meath project photos on https://gardenpodsolutions.ie/projects. The roof is visibly steeper and taller than the very low hip in the photos; the photos show taller up-and-down wall lights, not cube lights; the amber-lit feature panel by the door is not shown; the garden setting (lawn, stone wall, hydrangeas, wicker seating) is new. No size is shown or implied. It does not depict the separate 12 m² product (recDszVQLMHcrrroZ), which stays on its founder publication hold."
+      }
     }
   ],
   "legacy_undeclared": [

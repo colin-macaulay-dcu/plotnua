@@ -1,0 +1,37 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Garden Pod Solutions Co. Meath garden entertainment project concept, delivered by the founder in Google Drive (PlotNua-GPS-Project-Concept-and-Prompts-2026-12-26.zip, sha256 c269884c..., checksums verified). One OpenAI ImageGen generation from a text prompt only (package statement: no reference images supplied); its C2PA manifest records trainedAlgorithmicMedia and 0 ingredients. The exact prompt was supplied by the founder and is stored word for word in the provenance record. The supplier's two project photos were used for side-by-side visual QA only. Atlas record recdTH3snJFYUPZdl was created on founder instruction on 26 Dec 2026 and published by targeted update.",
+ "statement": "Founder, 26 Dec 2026: 'Publish the four approved Garden Rooms illustrations: ... Garden Pod Solutions — Co. Meath entertainment project. Retain all AI illustration disclosures and provenance records. Maintain one card per supplier. Keep the GPS 12 m² product ... on [its] existing hold.'",
+ "held": "The GPS 12 m² product (recDszVQLMHcrrroZ, founder publication hold) and every other card.",
+ "not_approved": "Any other card; the 12 m² product; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "G1",
+   "asset": "assets/img/f802c5d474fd6716.webp",
+   "sha256": "f802c5d474fd6716fed67fd710078367ff7cd4d2932eb038f729b1aaf19394eb",
+   "atlas_product_id": "recdTH3snJFYUPZdl",
+   "collection": "rooms",
+   "organisation": "Garden Pod Solutions",
+   "product": "Co. Meath garden entertainment project (completed bespoke build)",
+   "source_file": "gps-meath-entertainment-concept.png",
+   "original_file": "gps-meath-entertainment-concept.png",
+   "original_sha256": "d04ce6f4f5b965ee6f5616bb0fc4ab75298a43ab8e68ba56ecd196af8a290c77",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "Two official project photos on https://gardenpodsolutions.ie/projects (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Project-level concept, not a replica: black vertical timber boards, a hipped dark standing-seam metal roof, a single glazed door on the left of the long wall, a wider four-leaf black folding glazed opening, small black wall lights and a paved terrace follow the two official Co. Meath project photos on https://gardenpodsolutions.ie/projects.",
+    "The roof is visibly steeper and taller than the very low hip in the photos; the photos show taller up-and-down wall lights, not cube lights; the amber-lit feature panel by the door is not shown; the garden setting (lawn, stone wall, hydrangeas, wicker seating) is new. No size is shown or implied. It does not depict the separate 12 m² product (recDszVQLMHcrrroZ), which stays on its founder publication hold."
+   ]
+  }
+ ]
+}

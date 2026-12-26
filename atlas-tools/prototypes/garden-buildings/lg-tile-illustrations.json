@@ -579,6 +579,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH",
+      "record": "governance/living-garden-gps-meath-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "G1",
+          "atlas_product_id": "recdTH3snJFYUPZdl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f802c5d474fd6716.webp",
+            "alt": "AI concept illustration of a black timber-clad garden entertainment building with a low hipped dark standing-seam roof, a single glazed door, a four-leaf folding glazed opening and small black wall lights, on a paved terrace",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
