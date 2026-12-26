@@ -7,7 +7,7 @@ B1  the page is exactly what build-plotart-artworks.py makes from the approved p
 B2  the threshold: every published, AVAILABLE work whose published height or width is 100 cm or more appears exactly
     once, and no other work does; exactly 100 cm is in, 99.9 cm is out, depth never counts; reserved, sold,
     not-for-sale and withdrawn works never appear; an unapproved (draft) export is refused
-B3  title, artist, medium (verbatim), dimensions, price and alt text match each export exactly
+B3  title, artist, medium (artist-supplied with a print label where applicable), dimensions, price and alt text match each export exactly
 B4  every card links to its existing canonical artwork page and artist gallery; every image is an approved derivative
 B5  structured data: CollectionPage + ItemList + BreadcrumbList (PlotArt > Artworks > Large artworks), numberOfItems =
     cards, item URLs = artwork canonicals, no Offer, price or availability claim
@@ -103,12 +103,12 @@ for p in packages:
         if c is None:
             continue
         exp = [">%s</a></h3>" % html.escape(w["title"], quote=True), ">%s</a></p>" % html.escape(p["artist"]["display_name"], quote=True),
-               '<p class="pa-coll-meta">%s<' % html.escape(w["medium"], quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
+               '<p class="pa-coll-meta">%s<' % html.escape(P.display_medium(w["medium"]), quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
                '<p class="pa-coll-price">%s' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, P.main_image(w)), quote=True)]   # C6
         miss = [e for e in exp if e not in c]
         if miss:
             mism.append((w["slug"], miss))
-check("B3 title, artist, medium (verbatim), size, price and alt text match each export", not mism, mism[:2])
+check("B3 title, artist, medium (artist-supplied with a print label where applicable), size, price and alt text match each export", not mism, mism[:2])
 
 # B4
 base = ROOT / "plotart" / "large-artworks"

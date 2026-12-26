@@ -83,7 +83,7 @@ BODY = '''
 <section class="pa-coll-hero"><div class="pa-wrap">
 <p class="pa-eyebrow">PlotArt · Available artworks</p>
 <h1>Discover original Irish art for sale.</h1>
-<p class="pa-lede">Browse original Irish paintings, prints and mixed-media work by artists based or working in Ireland. Every piece is shown whole, with the artist’s own description, dimensions and asking price. When a work stays with you, enquire directly with the artist about buying it.</p>
+<p class="pa-lede">Browse original art by artists based or working in Ireland, including original printmaking, alongside selected reproduction prints. Each listing shows the medium, dimensions and asking price. When a work stays with you, enquire directly with the artist about buying it.</p>
 <p class="pa-coll-how">Each artist is the seller of their own work. Selected works can be bought online through PlotArt’s secure checkout, with delivery and returns shown before you pay; for any work, you can enquire with the artist.</p>
 <div class="pa-coll-actions"><a class="pa-btn pa-btn--ghost" href="../gallery/">Meet the artists →</a><a class="pa-btn pa-btn--ghost" href="../buy-original-art-ireland.html">Buying art &amp; prices →</a></div>
 <nav class="pa-coll-actions" aria-label="Browse by style">
@@ -102,7 +102,7 @@ BODY = '''
 <p class="pa-coll-how">Buying within a budget? Browse <a href="../original-art-under-500/">original art under 500 euro</a> or <a href="../original-art-under-1000/">original art under 1,000 euro</a>.</p>
 </div></section>
 <section class="pa-coll-wall" aria-labelledby="collH"><div class="pa-wrap">
-<h2 id="collH" class="pa-sr">Available original artworks</h2>
+<h2 id="collH" class="pa-sr">Available artworks</h2>
 COLLECTION
 </div></section>
 <section class="pa-coll-more"><div class="pa-wrap">
@@ -263,7 +263,7 @@ PRINTS_BODY = _hero("Original prints", "Original prints and limited editions.", 
     '<p class="pa-coll-how">Prints sit across a wide range: small editioned screen prints on fine paper make a natural first original, while large hand-embellished monoprints hold a wall like a painting. The medium line under each work gives the artist’s own process.</p>']) + _wall(
     "Available original prints") + _more([
         "<h2>What makes a print original.</h2>",
-        "<p>An original print starts on a screen, a plate or a block that the artist prepares. Each colour or layer is printed by hand, so every sheet is made separately and can differ slightly from the next. A reproduction, by contrast, copies an existing artwork by photographic or digital means.</p>",
+        "<p>An <strong>Original print</strong> is a work the artist created as a print. This includes processes such as screenprinting, etching and linocut, as well as work created specifically as a digital print. A <strong>Reproduction print</strong> reproduces an existing artwork, whether it is open edition or signed and numbered.</p>",
         "<p>Screen prints build an image in flat, saturated layers of colour, one stencil at a time. Intaglio prints are etched into a metal plate and inked into its grooves, which gives a fine, slightly embossed line. A monoprint is printed once and cannot be repeated: like a painting, it is one of a kind.</p>",
         "<h2>Editions and numbers.</h2>",
         "<p>An edition is the number of impressions the artist chooses to print. A pencilled number such as 3/10 means the third of ten. A smaller edition makes each impression scarcer, but size alone does not make a print better: look at the image, the paper and the printing.</p>",

@@ -269,6 +269,17 @@ def policy_page():
   <p>Our first artists joined through the Founding 25, our introductory programme. The gallery continues to grow carefully, through individual invitations.</p></div>
 </div></section>
 
+<section class="pa-jn-sec" id="prints"><div class="pa-wrap pa-jn-grid">
+  <p class="pa-jn-k">Prints</p>
+  <div><h2>Original prints and reproductions</h2>
+  <p>PlotArt focuses on original art, including original printmaking, and also shows selected reproduction prints.</p>
+  <ul class="pa-jn-list">
+    <li><h3>Original print</h3><p>The artist created the work as a print, such as a linocut, etching, screenprint or work made specifically as a digital print. It may be unique or part of an edition.</p></li>
+    <li><h3>Reproduction print</h3><p>The print reproduces an existing artwork, such as a giclée of a painting. A signature, edition number or limited run does not change this classification.</p></li>
+  </ul>
+  <p>Artists should identify the print type and process in the Medium field in Artist Studio and include edition details where applicable. If the distinction is unclear, we confirm it with the artist before assigning a label.</p></div>
+</div></section>
+
 <section class="pa-jn-sec"><div class="pa-wrap pa-jn-grid">
   <p class="pa-jn-k">Criteria</p>
   <div><h2>Five considerations.</h2>

@@ -6,7 +6,7 @@
 A1  the page is exactly what build-plotart-artworks.py makes from the approved public exports (no stale region)
 A2  every published, AVAILABLE work appears exactly once; reserved, sold, not-for-sale and withdrawn works never do;
     an unapproved (draft) export is refused outright
-A3  title, artist, medium (artist-supplied, verbatim), dimensions, price and image alt text match the export exactly
+A3  title, artist, medium (artist-supplied with a print label where applicable), dimensions, price and image alt text match the export exactly
 A4  every card links to its existing canonical artwork page and artist gallery; every image is an approved derivative
 A5  structured data: CollectionPage + ItemList + BreadcrumbList, parses, numberOfItems = cards, item URLs = the
     artwork pages' own canonicals, and no Offer, price or availability claim
@@ -96,7 +96,7 @@ for p, w in available:
     c = by_href.get("../artists/%s/%s.html" % (p["artist"]["slug"], w["slug"]), "")
     im = P.main_image(w)
     exp = [">%s</a></h3>" % html.escape(w["title"], quote=True), ">%s</a></p>" % html.escape(p["artist"]["display_name"], quote=True),
-           '<p class="pa-coll-meta">%s<' % html.escape(w["medium"], quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
+           '<p class="pa-coll-meta">%s<' % html.escape(P.display_medium(w["medium"]), quote=True), ">%s</span>" % html.escape(P.size_line(w)[0], quote=True),
            '<p class="pa-coll-price">%s' % html.escape(P.price_line(w), quote=True), 'alt="%s"' % html.escape(P.display_alt(p, w, im), quote=True)]   # C6: the artist's alt, composed when weak
     miss = [e for e in exp if e not in c]
     if miss:
@@ -529,6 +529,13 @@ check("G3 under €1,000: public prices below the threshold only (never price on
 check("G3 prints: printmaking processes only; a giclée is refused; mixed media is not a print",
       C.is_print({"medium": "Screen print"}) and C.is_print({"medium": "Multi Layered Etched Intaglio Print"})
       and not C.is_print({"medium": "Giclee print"}) and not C.is_print({"medium": "Mixed Media"}))
+check("G3 print labels distinguish process, edition and source artwork",
+      P.display_medium("Screen print") == "Original print · Screen print"
+      and C.is_print({"medium": "Original print · Digital pigment print"})
+      and P.display_medium("Reproduction print · Giclée, signed edition of 25")
+      == "Reproduction print · Giclée, signed edition of 25"
+      and not C.is_print({"medium": "Reproduction print · Screen print"})
+      and P.display_medium("Giclée") == "Giclée")
 check("G3 prints: editions read from the artist's own words", C.edition_label({"materials": "300 gsm paper, eidtion of 10."}) == "edition of 10"
       and C.edition_label({"medium": "Monoprint/Acrylic"}) == "one of a kind" and C.edition_label({"medium": "Screen print"}) is None)
 check("G3 oil: oil paintings only; mixed media with oil stays mixed media",
