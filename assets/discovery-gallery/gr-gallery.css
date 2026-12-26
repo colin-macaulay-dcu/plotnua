@@ -1,0 +1,31 @@
+body.pn-id.pn-pd .d-hero.gr-preview.litg-hero.pn-hero-compare .pn-compare__note { display: none; }
+body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gr-gallery .lg-gx-opt[data-category="hot-tubs"] { --acc: #F2B04E; }
+.gr-gallery .lg-gx-opt[data-category="cold-plunges"] { --acc: #9BD4EA; }
+.gr-gallery .gr-gallery-status { min-height: 1.5em; margin: 14px 0 0; color: #D0DACF; font-size: .9rem; }
+.gr-gallery .pn-dg .dg-sel { max-width: 100%; }
+.gr-gallery .pn-dg .dg-grid { margin-top: 16px; }
+.gr-gallery .pn-dg .dg-tile > .dg-media { aspect-ratio: 4 / 3; }
+.gr-gallery .pn-dg .dg-tile > .dg-name { overflow-wrap: anywhere; }
+.gr-gallery .pn-dg .dg-tile > .dg-meta { margin: 4px 0 0; color: #DBE2D9; font-size: .95rem; }
+.gr-gallery .pn-dg .dg-tile.is-text { height: 100%; padding-top: 5px; }
+.gr-gallery .pn-dg .dg-tile .dg-fig { white-space: normal; }
+.gr-gallery .pn-dg .dg-tile .dg-scope { margin-top: 3px; }
+.gr-gallery .pn-dg .dg-tile .dg-link { align-self: flex-start; }
+.gr-gallery .pn-dg .dg-tile .dg-link:focus-visible { outline: 2px solid #F2EBE0; outline-offset: 4px; }
+.gr-gallery .gr-gallery-status button { margin-left: .75rem; }
+.gr-gallery .gr-gallery-more { display: flex; justify-content: center; margin: 26px 0 0; }
+.gr-gallery [hidden] { display: none !important; }
+.gr-gallery .gr-gallery-navigation { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
+.gr-gallery .gr-gallery-navigation a { color: #F2EBE0; }
+.gr-guide-jump { scroll-margin-top: 124px; }
+.gr-guide-jump nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 1rem; }
+.gr-guide-jump nav a { color: #EDD4B9; }
+@media (min-width:1025px), (orientation:landscape) and (min-width:720px) {
+  body.pn-id.pn-pd .d-hero.gr-hero.gr-preview.pn-hero-compare { height: clamp(440px, 54svh, 600px); min-height: 0; }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px) {
+  body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-gallery-switch .lg-gx-t { font-size: clamp(19px, 5.3vw, 24px); }
+}
+.gr-gallery-controls { scroll-margin-top: 88px; }

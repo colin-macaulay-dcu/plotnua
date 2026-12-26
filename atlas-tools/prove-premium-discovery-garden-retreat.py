@@ -41,6 +41,7 @@ from premium_discovery_header_exemption import strip_global_header
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-garden-retreat.html"
 BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "garden-retreat-base.json")
+APPROVED_GALLERY = os.path.join(ROOT, "atlas-tools", "premium-discovery", "garden-retreat-gallery-approved.json")
 MAIN = '<main id="pn-main">'
 CLOSE_END = '<section class="related reveal">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-gr-editorial.css?v=1">']
@@ -200,7 +201,14 @@ def text(s):
 
 
 def check(src, base):
+    # Reverse only the exact, declared layout changes before checking the existing
+    # published prose, source links, slider and generated directory against their baseline.
+    with open(APPROVED_GALLERY, encoding="utf-8") as file:
+        changes = json.load(file)["replacements"]
     bad = []
+    src = apply_edits(src, [(new, old) for old, new in reversed(changes)], "approved Garden Retreat gallery", bad)
+    if bad:
+        return ["H " + issue for issue in bad]
     added, added_imgs = load_added()
     try:
         head, pre, body, post = regions(src)
@@ -344,14 +352,16 @@ def check(src, base):
 
 FAULTS = [
     ("hero start moved to POSSIBLE", lambda s: s.replace('data-start="100" data-subject="the garden"', 'data-start="0" data-subject="the garden"', 1), "S"),
-    ("hero copy edited", lambda s: s.replace(">Compare the options</a>", ">Compare options</a>", 1), "H"),
+    ("hero title edited", lambda s: s.replace("<h1>Garden Retreat</h1>", "<h1>Garden</h1>", 1), "H"),
+    ("gallery removed from below the hero", lambda s: s.replace('<section class="lg-gx gr-gallery"', '<section class="gr-gallery"', 1), "H"),
+    ("guide destination changed", lambda s: s.replace('href="#before-you-install"', 'href="#compare"', 1), "H"),
     ("a price edited", lambda s: s.replace("&euro;1,699 &mdash; Timbertrove", "&euro;1,599 &mdash; Timbertrove", 1), "C"),
     ("the referral disclosure removed", lambda s: s.replace("Current commercial relationship: TimberIN", "TimberIN", 1), "G"),
     ("a gallery card reordered", lambda s: s.replace('data-sg-placement="editorial"', 'data-sg-placement="lead"', 1), "G"),
     ("a source link dropped", lambda s: s.replace('href="https://www.safeelectric.ie/"', 'href="https://example.com/"', 1), "L"),
     ("an inbound anchor renamed", lambda s: s.replace('id="could-it-work"', 'id="could-it"', 1), "L"),
     ("chapters reordered", lambda s: s.replace('id="lg-ch02"', 'id="lg-chX"', 1).replace('id="lg-ch05"', 'id="lg-ch02"', 1).replace('id="lg-chX"', 'id="lg-ch05"', 1), "O"),
-    ("Could it work moved back above the makers", lambda s: s.replace('id="could-it-work"', 'id="cw-tmp"', 1).replace('id="three-ways-in"', 'id="could-it-work"', 1), "O"),
+    ("Could it work moved back above the makers", lambda s: s.replace('id="could-it-work"', 'id="cw-tmp"', 1).replace('id="option-sauna"', 'id="could-it-work"', 1), "O"),
     ("guidance group placed before rules", lambda s: s.replace("lg-group is-req", "lg-group is-tmp", 1).replace("lg-group is-guide", "lg-group is-req", 1).replace("lg-group is-tmp", "lg-group is-guide", 1), "O"),
     ("route A dropped", lambda s: s.replace("Explore yourself", "Explore", 99), "O"),
     ("free statement removed", lambda s: s.replace("Free for homeowners", "For homeowners", 99), "F"),

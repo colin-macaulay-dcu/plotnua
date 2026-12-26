@@ -47,8 +47,8 @@ mutates each page in memory to prove each guard can fail.
       offer is labelled beside its link
   G18 no-JavaScript access: a unified page carries the explorer's A-Z maker index
   G19 (founder refinement, 31 Oct 2026) no "View all" beside the header figures: the closing
-      directory card holds the only link to the explorer; on Garden Retreat the hero's
-      "Meet the makers" button opens the supplier section (#suppliers), and
+      directory card links to the explorer; on Garden Retreat the gallery navigation
+      links to the supplier section (#suppliers), and
       #explore-makers stays for existing deep links
 
   SHOWCASE MAKERS (founder publication decision, 3 Nov 2026: The Mobile Pods on Living in
@@ -326,10 +326,14 @@ def unified_checks(name, full, page, names, offers, cfgp):
     if not re.search(r'<li data-sg-end><div class="pn-sg-card pn-sg-card--end">.*?<a class="pn-sg-all" href="#explore-makers" data-sg-jump>', page, re.S):
         fails.append(f"G19 {name}: the closing directory card does not link to the explorer")
     if name == "discovery-garden-retreat.html":
-        hero = re.search(r'<div class="gr-hero-actions">(.*?)</div>', full, re.S)
-        if not hero or '<a class="is-secondary" href="#suppliers">Meet the makers</a>' not in hero.group(1) \
-                or "Explore makers and products" in hero.group(1) or full.count('id="suppliers"') != 1:
-            fails.append(f"G19 {name}: the hero button does not open the supplier section as 'Meet the makers'")
+        if 'id="retreat-gallery"' in full:
+            links = re.search(r'<p class="lg-gx-show gr-gallery-navigation">(.*?)</p>', full, re.S)
+            maker_link = '<a href="#suppliers">Meet the makers</a>'
+        else:
+            links = re.search(r'<div class="gr-hero-actions">(.*?)</div>', full, re.S)
+            maker_link = '<a class="is-secondary" href="#suppliers">Meet the makers</a>'
+        if not links or links.group(1).count(maker_link) != 1 or full.count('id="suppliers"') != 1:
+            fails.append(f"G19 {name}: 'Meet the makers' does not reach the supplier section")
     if full.count('id="explore-makers"') != 1:
         fails.append(f"G19 {name}: #explore-makers is missing or duplicated")
     # G18 no-JavaScript access to every maker
@@ -376,7 +380,10 @@ MUTATIONS = {
         "G17 referral label removed": (re.sub(r' <span class="pn-sg-sites-rel">[^<]*</span>', "", p, count=1), c),
         "G18 A-Z index removed": (p.replace('id="maker-index"', 'id="maker-list"', 1), c),
         "G19 View all back beside the figures": (p.replace('aria-controls="sg-track">' + _b.ARROW_R + '</button>', 'aria-controls="sg-track">' + _b.ARROW_R + '</button>\n        <a class="pn-sg-all" href="#explore-makers" data-sg-jump><span data-sg-label>View all suppliers</span></a>', 1), c),
-        "G19 hero button reverted": (p.replace('<a class="is-secondary" href="#suppliers">Meet the makers</a>', '<a class="is-secondary" href="#explore-makers">Explore makers and products</a>', 1), c),
+        "G19 Meet the makers points at the product directory": (p.replace(
+            '<a href="#suppliers">Meet the makers</a>' if 'id="retreat-gallery"' in p
+            else '<a class="is-secondary" href="#suppliers">Meet the makers</a>',
+            '<a href="#explore-makers">Meet the makers</a>', 1), c),
         "G19 explorer anchor renamed": (p.replace('id="explore-makers" data-pn-maker-explorer', 'id="makers-products" data-pn-maker-explorer', 1), c),
         "G20 showcase Explore link sent off-site": (p.replace('<a href="suppliers/gardenhouse24.html" aria-label=', '<a href="https://gardenhouse24.ie/" aria-label=', 1), c),
         "G1 showcase image outside its grant": (p.replace('<img src="https://d1l23c7hiawhq3.cloudfront.net/media/catalog/product/', '<img src="https://d1l23c7hiawhq3.cloudfront.net/elsewhere/', 1), c),
