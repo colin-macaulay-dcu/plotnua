@@ -32,6 +32,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-natural-swimming-garden.html"
 BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "natural-swimming-base.json")
+APPROVED_GALLERY = os.path.join(ROOT, "atlas-tools", "premium-discovery", "natural-swimming-gallery-approved.json")
 MAIN = '<main id="pn-main">'
 CLOSE_END = '<section class="related reveal">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v=2">',
@@ -139,7 +140,22 @@ def load_added():
 
 
 def check(src, base):
+    # Reverse only the declared gallery additions. All original content and hero
+    # invariants continue to be checked against the pinned editorial baseline.
+    with open(APPROVED_GALLERY, encoding="utf-8") as file:
+        changes = json.load(file)["replacements"]
     bad = []
+    for original, approved in reversed(changes):
+        if src.count(approved) != 1:
+            bad.append("H approved gallery component missing or edited: " + approved.splitlines()[0][:100])
+        else:
+            src = src.replace(approved, original, 1)
+    if bad:
+        return bad
+    try:
+        src = strip_homeowner_answer(PAGE, src)
+    except ValueError as err:
+        return ["H " + str(err)]
     added, added_imgs = load_added()
     try:
         head, body, post = regions(src)
@@ -239,6 +255,8 @@ def check(src, base):
 
 
 FAULTS = [
+    ("gallery option renamed", lambda s: s.replace(">Hybrid pond</span>", ">Hybrid pool</span>", 1), "H"),
+    ("gallery guide link changed", lambda s: s.replace('lg-gx-opt--guide" href="#the-space-it-needs"', 'lg-gx-opt--guide" href="#sources"', 1), "H"),
     ("hero start moved to POSSIBLE", lambda s: s.replace('data-start="100"', 'data-start="0"', 1), "S"),
     ("the space figure edited", lambda s: s.replace("for around 20&nbsp;m", "for around 25&nbsp;m", 1), "C"),
     ("a source dropped", lambda s: s.replace('href="https://watersafety.ie/?p=2505"', 'href="https://example.com/"', 1), "L"),
@@ -264,7 +282,7 @@ def main():
     if "--snapshot" in sys.argv:
         return snapshot(sys.argv[sys.argv.index("--snapshot") + 1])
     base = json.load(open(BASE, encoding="utf-8"))
-    src = strip_homeowner_answer(PAGE, open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
+    src = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
     if "--faults" in sys.argv:
         if check(src, base):
             print("FAULTS · the real page must pass first"); return 1

@@ -491,6 +491,9 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
 }
 </script>
 <link rel="stylesheet" href="assets/identity/pn-ns-editorial.css?v=1">
+<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">
+<link rel="stylesheet" href="assets/discovery-gallery/ns-gallery.css?v=1">
+<script src="assets/discovery-gallery/ns-gallery.js?v=1" defer></script>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -550,7 +553,7 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
      revised A7/A8/A9/A12, edits 1 and 2) and the founder's later decision on the
      three natural swimming approaches. Governance record:
      governance/DISC-031-NATURAL-SWIMMING-GARDEN-BUILD-2026-10-26.md -->
-<header class="d-hero ns-hero pn-hero-compare pn-hero-compare--std">
+<header class="d-hero ns-hero swim-preview litg-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">The Natural Swimming Garden</span></div>
   <!-- Pass 2 hero slider pilot (founder approval D1, 30 Oct 2026): the shared Before -> Possible
        component pn-compare v1.1, hero standard. Same approved pair as the flagship further down
@@ -585,7 +588,7 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
              aria-label="Compare the garden before and with a natural swimming pond. Higher values show more of the garden before."
              aria-valuetext="Showing the garden before">
     </div>
-    <div class="pn-compare__bar">
+    <div class="pn-compare__bar"><span aria-hidden="true">AI-generated illustration</span>
       <p class="pn-compare__help"><span class="pn-compare__help-touch" aria-hidden="true">Slide to discover what&rsquo;s possible.</span><span class="pn-compare__help-pointer" aria-hidden="true">Drag the handle, or use the arrow keys, to compare.</span><span class="pn-compare__sr" id="nsHeroCompareKeys">Use the left and right arrow keys to move the divider. Home shows the garden as it could be; End shows the garden before.</span></p>
       <div class="pn-compare__jump" role="group" aria-label="Show">
         <button type="button" data-to="100" aria-pressed="false">Before</button>
@@ -605,6 +608,62 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
 <p class="pn-hero-note pn-hero-note--centre">Illustrative AI-generated visualisation. Not an actual installation.</p>
 
 <main id="pn-main">
+<section id="swimming-gallery" class="lg-gx swim-gallery" aria-labelledby="swimming-gallery-title">
+  <h2 class="lg-gx-h" id="swimming-gallery-title">Explore natural swimming gardens</h2>
+  <nav class="lg-gx-switch" aria-label="Natural swimming options">
+    <a class="lg-gx-opt" href="#swim-plant-led" data-swim-choice>
+      <span class="lg-gx-t">Plant-led pond</span>
+      <span class="lg-gx-d">A swimming area beside a planted zone.</span>
+      <span class="lg-gx-n">Explore the design</span>
+    </a>
+    <a class="lg-gx-opt" href="#swim-hybrid" data-swim-choice>
+      <span class="lg-gx-t">Hybrid pond</span>
+      <span class="lg-gx-d">Planting with pumps or extra filtration.</span>
+      <span class="lg-gx-n">Explore the design</span>
+    </a>
+    <a class="lg-gx-opt" href="#swim-compact" data-swim-choice>
+      <span class="lg-gx-t">Compact biofiltered pool</span>
+      <span class="lg-gx-d">A pool profile with less visible planting.</span>
+      <span class="lg-gx-n">Explore the design</span>
+    </a>
+    <a class="lg-gx-opt lg-gx-opt--guide" href="#the-space-it-needs">
+      <span class="lg-gx-t">Before you dig</span>
+      <span class="lg-gx-d">Check space, access, planning and safety.</span>
+      <span class="lg-gx-n">Read the guide <span aria-hidden="true">↓</span></span>
+    </a>
+  </nav>
+
+  <div class="pn-dg lg-dg">
+    <section id="swim-plant-led" class="dg-tile swim-panel swim-panel--illustrated" aria-labelledby="swim-plant-title" data-swim-panel>
+      <figure class="dg-media">
+        <img src="assets/disc031/img/DISC-031-reveal-960.webp" width="960" height="640" alt="A swimming pond with planted edges, stone steps and a timber jetty.">
+        <span class="dg-chip">AI concept illustration</span>
+      </figure>
+      <div class="swim-panel-copy">
+        <h3 class="dg-name" id="swim-plant-title">Plant-led natural swimming pond</h3>
+        <p>Plants and microorganisms in a separate planted zone help filter the water. A generous garden gives both the swimming area and the planting room.</p>
+        <a class="dg-link" href="#nsWay1">Read about plant-led ponds</a>
+        <a class="dg-link" href="#the-space-it-needs">See how much space it takes</a>
+      </div>
+    </section>
+    <section id="swim-hybrid" class="dg-tile is-text swim-panel" aria-labelledby="swim-hybrid-title" data-swim-panel>
+      <div class="swim-panel-copy">
+        <h3 class="dg-name" id="swim-hybrid-title">Hybrid natural swimming pond</h3>
+        <p>A planted regeneration zone works alongside pumps or additional biological filtration. The north Cork and Co. Laois examples both combine planting with a pump.</p>
+        <a class="dg-link" href="#nsWay2">Read about hybrid ponds</a>
+        <a class="dg-link" href="#nsExCork">See the north Cork example</a>
+      </div>
+    </section>
+    <section id="swim-compact" class="dg-tile is-text swim-panel" aria-labelledby="swim-compact-title" data-swim-panel>
+      <div class="swim-panel-copy">
+        <h3 class="dg-name" id="swim-compact-title">Compact biologically filtered pool</h3>
+        <p>Engineered biological filtration allows for a more conventional pool shape and less visible planting. Installation availability in the Republic of Ireland is unverified.</p>
+        <a class="dg-link" href="#nsWay3">Read about compact pools</a>
+      </div>
+    </section>
+  </div>
+  <p class="lg-gx-show swim-gallery-links"><a href="#in-ireland">See three Irish projects</a><a href="#what-does-it-cost">What shapes the cost</a><a href="#before-you-go-further">Planning and safety</a></p>
+</section>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">Can you have a natural swimming pool in your garden in Ireland?</h2>
