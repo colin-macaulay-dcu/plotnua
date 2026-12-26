@@ -1,0 +1,62 @@
+body.pn-id.pn-pd .pn-route-gallery {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--pd-max, 1280px);
+  margin: 0 auto;
+  padding: clamp(24px, 3.4vw, 48px) clamp(16px, 3vw, 40px) clamp(30px, 4vw, 54px);
+  background: #1e2721;
+  box-shadow: 0 0 0 100vmax #1e2721;
+  clip-path: inset(0 -100vmax);
+}
+body.pn-id.pn-pd .pn-route-gallery h2 {
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  color: #f2ebe0;
+  font: 400 clamp(36px, 4.2vw, 60px)/1.02 var(--p4-serif, Georgia, serif);
+}
+.pn-route-gallery .pn-route-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 1.4vw, 18px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.pn-route-gallery .pn-route-cards > li { min-width: 0; margin: 0; padding: 0; }
+body.pn-id.pn-pd .pn-route-gallery .pn-route-card {
+  --route-accent: #7ddb8f;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: clamp(14px, 1.6vw, 20px);
+  border: 1.5px solid color-mix(in srgb, var(--route-accent) 48%, #33453a);
+  border-radius: 16px;
+  background: #26302a;
+  box-shadow: inset 0 3px var(--route-accent);
+  color: #f2ebe0;
+  text-decoration: none;
+}
+body.pn-id.pn-pd .pn-route-gallery li:nth-child(2) .pn-route-card { --route-accent: #f2b04e; }
+body.pn-id.pn-pd .pn-route-gallery li:nth-child(3) .pn-route-card { --route-accent: #9adbe5; }
+body.pn-id.pn-pd .pn-route-gallery li:nth-child(4) .pn-route-card { --route-accent: #d4f25c; }
+body.pn-id.pn-pd .pn-route-gallery .pn-route-card:hover {
+  border-color: var(--route-accent);
+  background: color-mix(in srgb, var(--route-accent) 12%, #26302a);
+}
+body.pn-id.pn-pd .pn-route-gallery .pn-route-card:focus-visible { outline: 3px solid #f2ebe0; outline-offset: -5px; }
+.pn-route-gallery .pn-route-label { font: 400 clamp(23px, 2.4vw, 34px)/1.05 var(--p4-serif, Georgia, serif); }
+.pn-route-gallery .pn-route-label::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: .32em;
+  height: .32em;
+  margin: 0 .32em .12em 0;
+  border-radius: 50%;
+  background: var(--route-accent);
+}
+.pn-route-gallery .pn-route-description { font-size: .94rem; line-height: 1.45; color: #e7ded0; }
+@media (max-width: 850px) {
+  .pn-route-gallery .pn-route-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
