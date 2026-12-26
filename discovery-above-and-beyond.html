@@ -1697,6 +1697,9 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
 </style>
 <link rel="stylesheet" href="assets/identity/pn-ab-editorial.css?v=1">
 <link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">
+<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">
+<link rel="stylesheet" href="assets/discovery-gallery/ab-gallery.css?v=1">
+<script src="assets/discovery-gallery/ab-gallery.js?v=1" defer></script>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -1756,7 +1759,7 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
 <nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 
-<header class="d-hero ab-hero pn-hero-compare pn-hero-compare--std">
+<header class="d-hero ab-hero ab-preview litg-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">Above and Beyond</span></div>
   <!-- Pass 2 Release 3 (founder approval, 30 Oct 2026): the shared Before -> Possible component
        pn-compare v1.2, hero standard. Same garden, one framing (0 px): as it is, then two pods.
@@ -1786,7 +1789,7 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
              aria-label="Compare the garden as it is and with raised timber pods above the lawn. Higher values show more of the garden before."
              aria-valuetext="Showing the garden before">
     </div>
-    <div class="pn-compare__bar">
+    <div class="pn-compare__bar"><span>AI-generated illustration</span>
       <p class="pn-compare__help"><span class="pn-compare__help-touch" aria-hidden="true">Slide to discover what&rsquo;s possible.</span><span class="pn-compare__help-pointer" aria-hidden="true">Drag the handle, or use the arrow keys, to compare.</span><span class="pn-compare__sr" id="abHeroCompareKeys">Use the left and right arrow keys to move the divider. Home shows the garden as it could be; End shows the garden before.</span></p>
       <div class="pn-compare__jump" role="group" aria-label="Show">
         <button type="button" data-to="100" aria-pressed="false">Before</button>
@@ -1796,15 +1799,96 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
     <p class="pn-compare__note">Illustrative AI-generated visualisation. Not an actual installation.</p>
   </figure>
   <div class="d-hero-scrim"></div>
-  <div class="d-hero-copy in" id="dHeroCopy">
-    <div class="eyebrow">PlotNua Discovery</div>
-    <h1>Above and Beyond</h1>
-    <p class="subtitle">Imagine if your garden had a second level.</p>
-  </div>
-</header>
-<p class="pn-hero-note">Illustrative AI-generated visualisation. Not an actual installation.</p>
+  <div class="d-hero-copy in" id="dHeroCopy"><h1>Above and Beyond</h1></div></header>
 
 <main id="pn-main">
+<section id="raised-gallery" class="lg-gx ab-gallery" aria-labelledby="raised-gallery-title">
+  <h2 class="lg-gx-h" id="raised-gallery-title">Explore raised garden structures</h2>
+  <nav class="lg-gx-switch ab-gallery-switch" aria-label="Choose a raised garden structure route">
+    <a class="lg-gx-opt is-on" href="#raised-ready" aria-current="true" data-raised-choice="ready"><span class="lg-gx-t">Published models</span><span class="lg-gx-d">Treehouses and raised playhouses with listed prices.</span><span class="lg-gx-n">7 makers</span></a>
+    <a class="lg-gx-opt" href="#raised-custom" data-raised-choice="custom"><span class="lg-gx-t">Custom Treehouses</span><span class="lg-gx-d">Get a build quote or commission a design.</span><span class="lg-gx-n">2 ways to proceed</span></a>
+    <a class="lg-gx-opt lg-gx-opt--guide" href="#practical-questions"><span class="lg-gx-t">Before you build</span><span class="lg-gx-d">Check height, access, trees and planning.</span><span class="lg-gx-n">Read the guide <span aria-hidden="true">↓</span></span></a>
+  </nav>
+
+  <div class="pn-dg lg-dg">
+    <section id="raised-ready" class="ab-gallery-panel" aria-label="Published models" data-raised-panel="ready">
+      <div class="dg-bar ab-sort" hidden><label for="ab-sort-order">Sort</label>
+        <select class="dg-sel" id="ab-sort-order"><option value="maker">Maker A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select>
+      </div>
+      <ul class="dg-grid">
+        <li data-maker="Abwood" data-price="950"><article class="dg-tile is-text">
+          <h3 class="dg-name">Kids Timber Tower</h3><p class="dg-meta">Abwood</p>
+          <div class="dg-row"><span class="dg-fig">€950</span><span class="dg-scope">Confirm stock and fitting</span></div>
+          <p>Compact timber platform with steps and a slide.</p>
+          <a class="dg-link" href="https://shop.abwood.ie/products/copy-of-kids-wooden-tower-playhouse">View product</a>
+        </article></li>
+        <li data-maker="Bennett Wood" data-price="2600"><article class="dg-tile is-text">
+          <h3 class="dg-name">Serena Playhouse on Stilts</h3><p class="dg-meta">Bennett Wood</p>
+          <div class="dg-row"><span class="dg-fig">€2,600</span></div>
+          <p>A larger stilt playhouse from a Limerick maker.</p>
+          <a class="dg-link" href="https://www.gardenplayhouses.ie/product/serena-playhouse-on-stilts/">View product</a>
+        </article></li>
+        <li data-maker="East Coast Timber Engineering" data-price="1000"><article class="dg-tile is-text">
+          <h3 class="dg-name">Standard 6 × 6 ft Treehouse</h3><p class="dg-meta">East Coast Timber Engineering</p>
+          <div class="dg-row"><span class="dg-fig">€1,000</span><span class="dg-scope">Maker lists delivery and assembly as included</span></div>
+          <p>A raised timber treehouse with a veranda.</p>
+          <a class="dg-link" href="https://ecte.ie/store/product/standard-6x6-treehouse-1">View product</a>
+        </article></li>
+        <li data-maker="Garden Sheds Dublin" data-price="700"><article class="dg-tile is-text">
+          <h3 class="dg-name">Small Tree House, Flat Packed</h3><p class="dg-meta">Garden Sheds Dublin / Abbeylawn</p>
+          <div class="dg-row"><span class="dg-fig">From €700</span><span class="dg-scope">Rustic timber, collection</span></div>
+          <p>Fitting in Leinster was listed separately.</p>
+          <a class="dg-link" href="https://www.gardensheds-dublin.com/play-houses-and-tree-houses/">View range</a>
+        </article></li>
+        <li data-maker="Geppetto Land" data-price="1350"><article class="dg-tile is-text">
+          <h3 class="dg-name">Bella House, Rustic Type</h3><p class="dg-meta">Geppetto Land</p>
+          <div class="dg-row"><span class="dg-fig">€1,350</span></div>
+          <p>A timber playhouse from the maker’s Bella range.</p>
+          <a class="dg-link" href="https://geppettoland.ie/product/bella-house-rustic-type/">View product</a>
+        </article></li>
+        <li data-maker="Green Tree Play" data-price="1450"><article class="dg-tile is-text">
+          <h3 class="dg-name">Playhouse on Stilts with Swing</h3><p class="dg-meta">Green Tree Play</p>
+          <div class="dg-row"><span class="dg-fig">€1,450</span></div>
+          <p>A raised playhouse with a ladder and space underneath.</p>
+          <a class="dg-link" href="https://www.greentreeplay.ie/product-page/owl-3-279">View product</a>
+        </article></li>
+        <li data-maker="Timbertrove" data-price="2339"><article class="dg-tile is-text">
+          <h3 class="dg-name">Hide Out Treehouse</h3><p class="dg-meta">Timbertrove</p>
+          <div class="dg-row"><span class="dg-fig">€2,339</span></div>
+          <p>The maker publishes a deck height of 1.2 m and an overall height of 2.7 m.</p>
+          <a class="dg-link" href="https://timbertrove.com/collections/playhouses-treehouses/products/hide-out-treehouse">View product</a>
+        </article></li>
+      </ul>
+    </section>
+    <section id="raised-custom" class="ab-gallery-panel" aria-label="Custom Treehouses" data-raised-panel="custom">
+      <div class="ab-custom-options">
+        <section id="raised-quote" aria-labelledby="raised-quote-label">
+          <h3 id="raised-quote-label" class="ab-custom-label">Build quote</h3>
+          <article class="dg-tile is-text">
+            <h4 class="dg-name">Raised Playhouse to Order</h4><p class="dg-meta">WoodEver Carpentry &amp; Joinery</p>
+            <div class="dg-row"><span class="dg-fig is-muted">Estimate on request</span></div>
+            <p>Ask WoodEver to price and build a raised playhouse. The Longford maker serves Leinster and Connaught. Confirm availability directly.</p>
+            <a class="dg-link" href="#who-builds-these">Read maker notes</a>
+          </article>
+        </section>
+        <section id="raised-design" aria-labelledby="raised-design-label">
+          <h3 id="raised-design-label" class="ab-custom-label">Design only</h3>
+          <article class="dg-tile">
+            <figure class="dg-media"><img src="assets/img/3884a467015a395a.jpg" width="1280" height="1175" loading="lazy" decoding="async" alt="A raised timber retreat among mature trees, with a wraparound deck and branch balustrade."><span class="dg-chip">Completed project</span></figure>
+            <p class="dg-cap">Photograph courtesy of <a href="https://www.forestwildtreehouses.ie/">Forest Wild / Plan Eden</a></p>
+            <h4 class="dg-name">Raised Retreat with Wraparound Deck</h4><p class="dg-meta">Forest Wild / Plan Eden</p>
+            <div class="dg-row"><span class="dg-fig">From €30,000</span><span class="dg-scope">Indicative starting build budget for a basic structure</span></div>
+            <p>Commission a design from Forest Wild and arrange construction with a separate builder. The photo shows a previously built project.</p>
+            <a class="dg-link" href="https://www.forestwildtreehouses.ie/">Visit designer</a>
+          </article>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <p class="lg-gx-foot">One example per maker. Prices are published examples and can change. Confirm the price, delivery, fitting and availability with the maker.</p>
+  <p class="lg-gx-show ab-gallery-links"><a href="#garden-brief">Try the maker finder</a><a href="#who-builds-these">Read all maker notes</a></p>
+</section>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">Can you build a treehouse in an Irish garden?</h2>

@@ -33,6 +33,7 @@ from premium_discovery_header_exemption import strip_global_header
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-above-and-beyond.html"
 BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "above-and-beyond-base.json")
+APPROVED_GALLERY = os.path.join(ROOT, "atlas-tools", "premium-discovery", "above-and-beyond-gallery-approved.json")
 MAIN = '<main id="pn-main">'
 CLOSE_END = '<section class="related reveal">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-ab-editorial.css?v=1">',
@@ -143,7 +144,22 @@ def load_added():
 
 
 def check(src, base):
+    # Reverse only the exact, declared layout changes. The editorial baseline
+    # still checks all original links, images, planning caveats and finder.
+    with open(APPROVED_GALLERY, encoding="utf-8") as file:
+        changes = json.load(file)["replacements"]
     bad = []
+    for original, approved in reversed(changes):
+        if src.count(approved) != 1:
+            bad.append("H approved gallery component missing, moved or edited: " + approved.splitlines()[0][:100])
+        else:
+            src = src.replace(approved, original, 1)
+    if bad:
+        return bad
+    try:
+        src = strip_homeowner_answer(PAGE, src)
+    except ValueError as err:
+        return ["H " + str(err)]
     added, added_imgs = load_added()
     try:
         head, body, post = regions(src)
@@ -258,7 +274,10 @@ FAULTS = [
     ("placeholder published", lambda s: s.replace("</main>", "<p>To research</p></main>", 1), "F"),
     ("details opened", lambda s: s.replace('<details class="pn-disc">', '<details class="pn-disc" open>', 1), "D"),
     ("footer edited", lambda s: s.replace("Related Discoveries", "Related", 1), "H"),
-    ("hero copy edited", lambda s: s.replace("Imagine if your garden had a second level.", "Imagine a second level.", 1), "H"),
+    ("hero title edited", lambda s: s.replace("<h1>Above and Beyond</h1>", "<h1>Above the Garden</h1>", 1), "H"),
+    ("custom gallery route renamed", lambda s: s.replace(">Custom Treehouses</span>", ">Treehouses</span>", 1), "H"),
+    ("custom build quote option lost", lambda s: s.replace(">Build quote</h3>", ">Quote</h3>", 1), "H"),
+    ("custom design-only option lost", lambda s: s.replace(">Design only</h3>", ">Design and build</h3>", 1), "H"),
     ("undeclared stylesheet", lambda s: s.replace("</head>", '<link rel="stylesheet" href="x.css">\n</head>', 1), "H"),
 ]
 
@@ -270,7 +289,7 @@ def main():
     if "--snapshot" in sys.argv:
         return snapshot(sys.argv[sys.argv.index("--snapshot") + 1])
     base = json.load(open(BASE, encoding="utf-8"))
-    src = strip_homeowner_answer(PAGE, open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
+    src = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
     if "--faults" in sys.argv:
         if check(src, base):
             print("FAULTS · the real page must pass first"); return 1
