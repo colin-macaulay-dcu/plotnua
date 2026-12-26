@@ -542,6 +542,9 @@ body.pn-id.pn-pd .ww-diagram .ww-dg-tall{ display:none; }
 @media (max-width:719px){ body.pn-id.pn-pd .ww-diagram .ww-dg-wide{ display:none; } body.pn-id.pn-pd .ww-diagram .ww-dg-tall{ display:block; max-width:420px; margin:0 auto; } }
 body.pn-id.pn-pd .lg-route-n a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
 </style>
+<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">
+<link rel="stylesheet" href="assets/discovery-gallery/ww-gallery.css?v=1">
+<script src="assets/discovery-gallery/ww-gallery.js?v=1" defer></script>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -602,7 +605,7 @@ body.pn-id.pn-pd .lg-route-n a{ color:inherit; text-decoration:underline; text-u
      PlotNua is not a supplier, dealer, importer or installer of any product named here, and no maker is a
      PlotNua partner. No manufacturer photograph is used. No payment, order or new data collection: the
      interest route is the existing free WhatsApp link (ref WW), the contact page and My Plot. -->
-<header class="d-hero ns-hero ww-hero pn-hero-compare pn-hero-compare--std">
+<header class="d-hero ns-hero ww-hero rain-preview litg-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">The Water Wall</span></div>
   <figure class="pn-compare pn-compare--hero" id="wwHeroCompare" data-start="100" data-subject="the garden" data-line-fade-under="#dHeroCopy" style="--pnc-focus:64% 55%">
     <div class="pn-compare__stage">
@@ -628,7 +631,7 @@ body.pn-id.pn-pd .lg-route-n a{ color:inherit; text-decoration:underline; text-u
              aria-label="Compare the garden as it is today with the same garden with a rainwater-storage wall. Higher values show more of the garden as it is today."
              aria-valuetext="Showing the garden before">
     </div>
-    <div class="pn-compare__bar">
+    <div class="pn-compare__bar"><span aria-hidden="true">AI-generated illustration</span>
       <p class="pn-compare__help"><span class="pn-compare__help-touch" aria-hidden="true">Slide to discover what&rsquo;s possible.</span><span class="pn-compare__help-pointer" aria-hidden="true">Drag the handle, or use the arrow keys, to compare.</span><span class="pn-compare__sr" id="wwHeroCompareKeys">Use the left and right arrow keys to move the divider. Home shows the garden with the storage wall; End shows the garden as it is today.</span></p>
       <div class="pn-compare__jump" role="group" aria-label="Show">
         <button type="button" data-to="100" aria-pressed="false">Before</button>
@@ -648,6 +651,63 @@ body.pn-id.pn-pd .lg-route-n a{ color:inherit; text-decoration:underline; text-u
 <p class="pn-hero-note pn-hero-note--inset" style="--pnn-inset:4vw">AI-generated illustration — not a real installation.</p>
 
 <main id="pn-main">
+<section id="rainwater-gallery" class="lg-gx rain-gallery" aria-labelledby="rainwater-gallery-title">
+  <h2 class="lg-gx-h" id="rainwater-gallery-title">Explore rainwater storage</h2>
+  <nav class="lg-gx-switch" aria-label="Rainwater storage options">
+    <a class="lg-gx-opt" href="#rain-modular" data-rain-choice>
+      <span class="lg-gx-t">Modular water walls</span>
+      <span class="lg-gx-d">Linked panels along a boundary or façade.</span>
+      <span class="lg-gx-n">European examples</span>
+    </a>
+    <a class="lg-gx-opt" href="#rain-slimline" data-rain-choice>
+      <span class="lg-gx-t">Slimline tanks</span>
+      <span class="lg-gx-d">Narrow tanks for walls and side passages.</span>
+      <span class="lg-gx-n">Irish retail example</span>
+    </a>
+    <a class="lg-gx-opt" href="#rain-butts" data-rain-choice>
+      <span class="lg-gx-t">Water butts</span>
+      <span class="lg-gx-d">A compact option beside a downpipe.</span>
+      <span class="lg-gx-n">Explore the option</span>
+    </a>
+    <a class="lg-gx-opt lg-gx-opt--guide" href="#the-practical-side">
+      <span class="lg-gx-t">Before you install</span>
+      <span class="lg-gx-d">Check the footing, fixings, overflow and planning.</span>
+      <span class="lg-gx-n">Read the guide <span aria-hidden="true">↓</span></span>
+    </a>
+  </nav>
+
+  <div class="pn-dg lg-dg">
+    <section id="rain-modular" class="dg-tile rain-panel rain-panel--illustrated" aria-labelledby="rain-modular-title" data-rain-panel>
+      <figure class="dg-media">
+        <img src="assets/disc034/img/DISC-034-POSSIBLE-768.webp" width="768" height="512" alt="A charcoal rainwater-storage wall standing in front of a garden boundary.">
+        <span class="dg-chip">AI concept illustration</span>
+      </figure>
+      <div class="rain-panel-copy">
+        <h3 class="dg-name" id="rain-modular-title">Modular rainwater-storage walls</h3>
+        <p>Purpose-designed panels can store rainwater along a garden boundary. The original guide documents European examples from Harves and ThinTanks. An Irish distributor has yet to be confirmed.</p>
+        <a class="dg-link" href="#wwExHarves">See the Harves example</a>
+        <a class="dg-link" href="#wwExThin">See the ThinTanks example</a>
+      </div>
+    </section>
+    <section id="rain-slimline" class="dg-tile is-text rain-panel" aria-labelledby="rain-slimline-title" data-rain-panel>
+      <div class="rain-panel-copy">
+        <h3 class="dg-name" id="rain-slimline-title">Slimline tanks for tight spaces</h3>
+        <p>A narrow tank can sit beside a house or shed downpipe. The guide includes a 650-litre GRAF Classico wall tank listed by an Irish supplier.</p>
+        <a class="dg-link" href="#wwExIrl">See the Irish retail example</a>
+        <a class="dg-link" href="#more-than-a-water-butt">Compare the two layouts</a>
+      </div>
+    </section>
+    <section id="rain-butts" class="dg-tile is-text rain-panel" aria-labelledby="rain-butts-title" data-rain-panel>
+      <div class="rain-panel-copy">
+        <h3 class="dg-name" id="rain-butts-title">A water butt by the downpipe</h3>
+        <p>A familiar way to collect rain for watering pots and beds. The guide illustrates a tank on a stand with a tap, connected to a downpipe.</p>
+        <a class="dg-link" href="#wwButtH">See the water butt layout</a>
+        <a class="dg-link" href="#how-it-works">Follow the water from roof to garden</a>
+      </div>
+    </section>
+  </div>
+  <p class="lg-gx-show rain-gallery-links"><a href="#how-it-works">How it works</a><a href="#whats-out-there">Products and published prices</a></p>
+</section>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">How can you store rainwater in a small garden?</h2>
