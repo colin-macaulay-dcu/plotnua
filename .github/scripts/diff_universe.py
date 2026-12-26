@@ -34,6 +34,26 @@ def _changed_keys(a, b):
     return sorted(k for k in set(a) | set(b) if json.dumps(a.get(k), sort_keys=True) != json.dumps(b.get(k), sort_keys=True))
 
 
+# 26 Dec 2026 (founder request): the material fields, shown old -> new for every changed product, so a verify-only run
+# can be reviewed for price, VAT, availability and qualification changes without the artefact.
+MATERIAL = ("price", "currency", "priceType", "priceScope", "priceStatus", "priceState", "priceSafeForMatching",
+            "priceIsRangeFloor", "priceFreshUntil", "vatStatus", "vatRate", "availabilityStatus", "irishAvailability",
+            "irishAvailabilityConfirmationState", "noPublishedIrishRoute", "qualificationTier", "verificationStatus",
+            "productUrl")
+
+
+def _short(v, n=70):
+    t = json.dumps(v, ensure_ascii=False, sort_keys=True) if not isinstance(v, str) else v
+    return t if len(t) <= n else t[:n - 1] + "\u2026"
+
+
+def _qual(p):
+    q = p.get("qualification") or {}
+    sig = q.get("evidenceSignals") or {}
+    return {"tier": q.get("confidenceTier"), "blockers": sorted(b.get("code") for b in q.get("hardBlockers") or []),
+            "price": sig.get("price"), "irishAvailability": sig.get("irishAvailability"), "source": sig.get("source")}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--candidate", required=True)
@@ -66,6 +86,20 @@ def main():
         ks = _changed_keys(ci[i], pi[i])
         more = f" (+{len(ks) - a.fields} more)" if len(ks) > a.fields else ""
         lines.append(f"  ~ {i}  {_org(ci[i])} | {_name(ci[i])}  [{', '.join(ks[:a.fields])}{more}]")
+    lines += ["", "MATERIAL VALUE CHANGES (old -> new): price, VAT, availability and qualification"]
+    nmat = 0
+    for i in changed:
+        rows = [(k, pi[i].get(k), ci[i].get(k)) for k in MATERIAL
+                if json.dumps(pi[i].get(k), sort_keys=True) != json.dumps(ci[i].get(k), sort_keys=True)]
+        qo, qn = _qual(pi[i]), _qual(ci[i])
+        rows += [("qualification." + k, qo[k], qn[k]) for k in qo if qo[k] != qn[k]]
+        if not rows:
+            continue
+        nmat += 1
+        lines.append(f"  ~ {i}  {_org(ci[i])} | {_name(ci[i])}")
+        lines += [f"      {k}: {_short(o)} -> {_short(n)}" for k, o, n in rows]
+    if not nmat:
+        lines.append("  (none)")
     text = "\n".join(lines) + "\n"
     sys.stdout.write(text)
     if a.out:
