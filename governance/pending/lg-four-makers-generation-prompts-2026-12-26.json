@@ -1,0 +1,15 @@
+{
+  "note": "Exact generation prompts available for the two named files. Other three earlier exact prompts not recoverable in current context; do not reconstruct. No reference images supplied in either call.",
+  "images": [
+    {
+      "file": "gps-meath-entertainment-concept.png",
+      "prompt": "Create an original photorealistic architectural concept illustration in a 4:3 landscape composition of a contemporary bespoke Irish garden entertainment outbuilding. Make a new, general design configuration rather than reproducing a specific supplier photograph or project. Broad design cues: single-storey rectangular building, low hipped dark standing-seam metal roof, black vertical timber board cladding across the exterior, an understated single black glazed entrance door and a wider four-leaf folding glazed opening on the long wall, small black cube wall lights. The building is seen from a gentle three-quarter viewpoint in a different garden setting with stone paving, soft natural greenery and a simple outdoor seating area. Contemporary and inviting but unstaged, no people, no logos, no text, no stated dimensions or exact model claims. Neutral overcast Irish daylight, realistic material textures and architectural photography aesthetic. Show the complete building with comfortable margins for a 4:3 gallery crop. No contrasting cedar slats, no flat roof, no grey fascia band, no unrelated design additions.",
+      "reference_inputs": []
+    },
+    {
+      "file": "pods4u-apartment-pod-black-gable.png",
+      "prompt": "Create an original photorealistic 4:3 landscape architectural concept illustration of a compact prefabricated garden apartment, inspired by broad contemporary Irish modular housing design features, not a reconstruction of a specific photographed building. Three-quarter view showing long wall and gable end at eye level. Single-storey rectangular form, readily visible shallow pitched gable roof in dark charcoal standing seam metal, slim eaves with no canopy or overhang. Black-stained vertical timber boards on every wall, subtle wood grain. Long side has anthracite framed double French glazed doors and one tall narrow glazed window; gable end one tall narrow window. Distinct original composition with gravel surround, low post-and-rail fence, native trees and distant hedgerow. Low dark base, single simple timber step. Believable subdued cloudy Irish daylight. High-end realistic architectural photography aesthetic, no people, no text, no logos, no cedar surfaces, no terrace, no deck, no dimensions or specific model claims. Building fully contained within frame with comfortable margins.",
+      "reference_inputs": []
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "status": "PRIVATE CANDIDATE - not wired into lg-tile-illustrations.json until the catalogue carries these four products",
+  "decision_ref_proposed": "PN-FDR-2026-12-26-LIVING-GARDEN-FOUR-MAKERS",
+  "page": "discovery-living-in-the-garden.html",
+  "held": [
+    {
+      "atlas_product_id": "recV4RBOuW3qkhstV",
+      "collection": "homes",
+      "organisation": "Pods4U Ireland",
+      "asset_original_sha256": "7280c58a126a186f1af62777cf1aab25c6861e02db9dbe0a992584892887217a",
+      "web_sha256": "1a8424bf8ea6e7e6d91d210cb9083502672e56cff584372d00bd82e458bea546",
+      "reason": "Garden Homes qualification holds the card until Habitation Classification is CONFIRMED RESIDENTIAL HABITATION"
+    }
+  ],
+  "items": [
+    {
+      "id": "M1",
+      "atlas_product_id": "rec9kbVHKleN9sL7U",
+      "collection": "rooms",
+      "organisation": "Nuhaus",
+      "depicts": "Outroom (range-level)",
+      "img": {
+        "src": "assets/img/b36c8428fe5101eb.webp",
+        "alt": "AI concept illustration of a flat-roofed white-rendered garden room with a slim dark fascia, vertical timber slats across the left of the front and a wide black two-panel sliding door, on a timber deck",
+        "kind": "ai",
+        "credit": null,
+        "creditLink": null,
+        "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+      },
+      "sha256": "b36c8428fe5101ebb27cccf5511e4a0c3898dab4762e7333f7410a82c9da2aac",
+      "bytes": 205722,
+      "pixels": [
+        1200,
+        900
+      ],
+      "original": {
+        "filename": "nuhaus-outroom.png",
+        "sha256": "1445c7fa326f294e2af30bd5565b1d14e9b75ba37774c21bd760e5f5658a2ef1",
+        "pixels": [
+          1448,
+          1086
+        ],
+        "content_credentials": "OpenAI C2PA manifest, trainedAlgorithmicMedia, 0 ingredients, validation Valid (c2pa-python 0.39.1, 26 Dec 2026)"
+      },
+      "prompt": null,
+      "prompt_status": "UNAVAILABLE",
+      "prompt_note": "Founder statement, 26 Dec 2026: the exact prompt is unrecoverable; it must not be reconstructed or invented.",
+      "reference_inputs_stated": "none (package statement; C2PA records 0 ingredients)",
+      "founder_review": "APPROVED by Colin MacAulay, 26 Dec 2026, as a range-level AI illustration"
+    },
+    {
+      "id": "M2",
+      "atlas_product_id": "recNzICNK2CEcgr2w",
+      "collection": "rooms",
+      "organisation": "Aeropods",
+      "depicts": "Home Office Pod (range-level, no length stated)",
+      "img": {
+        "src": "assets/img/59708d56f70cac7b.webp",
+        "alt": "AI concept illustration of an arched riveted aluminium garden office pod with a fully glazed arched end, twin glazed centre doors and a row of oval side windows, on a dark deck",
+        "kind": "ai",
+        "credit": null,
+        "creditLink": null,
+        "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+      },
+      "sha256": "59708d56f70cac7b8da666fb98af2f068b7bd76c6edea19de2babacc5b3d4481",
+      "bytes": 266294,
+      "pixels": [
+        1200,
+        900
+      ],
+      "original": {
+        "filename": "aeropods-home-office.png",
+        "sha256": "c5aa70dfe51cb0c7b69fdc6f321a938f3b6b328c893ebecfa2bd1257b46f1470",
+        "pixels": [
+          1448,
+          1086
+        ],
+        "content_credentials": "OpenAI C2PA manifest, trainedAlgorithmicMedia, 0 ingredients, validation Valid (c2pa-python 0.39.1, 26 Dec 2026)"
+      },
+      "prompt": null,
+      "prompt_status": "UNAVAILABLE",
+      "prompt_note": "Founder statement, 26 Dec 2026: the exact prompt is unrecoverable; it must not be reconstructed or invented.",
+      "reference_inputs_stated": "none (package statement; C2PA records 0 ingredients)",
+      "founder_review": "APPROVED by Colin MacAulay, 26 Dec 2026, as a range-level AI illustration"
+    },
+    {
+      "id": "M3",
+      "atlas_product_id": "recxcGTBqnS0WJbXx",
+      "collection": "rooms",
+      "organisation": "Pods4U Ireland",
+      "depicts": "Garden pods (range-level)",
+      "img": {
+        "src": "assets/img/4ae1298b572b1034.webp",
+        "alt": "AI concept illustration of a flat-roofed cedar-clad garden pod with a slim anthracite fascia, anthracite sliding doors, a letterbox window and black wall lights",
+        "kind": "ai",
+        "credit": null,
+        "creditLink": null,
+        "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+      },
+      "sha256": "4ae1298b572b10343c2eab9af86a0cd10c7435920ec2ebf969786b0607d48a03",
+      "bytes": 215184,
+      "pixels": [
+        1200,
+        900
+      ],
+      "original": {
+        "filename": "pods4u-garden-room.png",
+        "sha256": "d2e98f6aa43c4aa9884cd7873248726ebeaba1ace84ac1a4a6d04127580d7aa4",
+        "pixels": [
+          1448,
+          1086
+        ],
+        "content_credentials": "OpenAI C2PA manifest, trainedAlgorithmicMedia, 0 ingredients, validation Valid (c2pa-python 0.39.1, 26 Dec 2026)"
+      },
+      "prompt": null,
+      "prompt_status": "UNAVAILABLE",
+      "prompt_note": "Founder statement, 26 Dec 2026: the exact prompt is unrecoverable; it must not be reconstructed or invented.",
+      "reference_inputs_stated": "none (package statement; C2PA records 0 ingredients)",
+      "founder_review": "APPROVED by Colin MacAulay, 26 Dec 2026, as a range-level AI illustration"
+    },
+    {
+      "id": "M4",
+      "atlas_product_id": "recdTH3snJFYUPZdl",
+      "collection": "rooms",
+      "organisation": "Garden Pod Solutions",
+      "depicts": "Co. Meath garden entertainment project (concept, not the 12 m2 product)",
+      "img": {
+        "src": "assets/img/f802c5d474fd6716.webp",
+        "alt": "AI concept illustration of a black timber-clad garden entertainment building with a low hipped dark standing-seam roof, a single glazed door, a four-leaf folding glazed opening and small black wall lights",
+        "kind": "ai",
+        "credit": null,
+        "creditLink": null,
+        "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+      },
+      "sha256": "f802c5d474fd6716fed67fd710078367ff7cd4d2932eb038f729b1aaf19394eb",
+      "bytes": 233914,
+      "pixels": [
+        1200,
+        900
+      ],
+      "original": {
+        "filename": "gps-meath-entertainment-concept.png",
+        "sha256": "d04ce6f4f5b965ee6f5616bb0fc4ab75298a43ab8e68ba56ecd196af8a290c77",
+        "pixels": [
+          1448,
+          1086
+        ],
+        "content_credentials": "OpenAI C2PA manifest, trainedAlgorithmicMedia, 0 ingredients, validation Valid (c2pa-python 0.39.1, 26 Dec 2026)"
+      },
+      "prompt": "Create an original photorealistic architectural concept illustration in a 4:3 landscape composition of a contemporary bespoke Irish garden entertainment outbuilding. Make a new, general design configuration rather than reproducing a specific supplier photograph or project. Broad design cues: single-storey rectangular building, low hipped dark standing-seam metal roof, black vertical timber board cladding across the exterior, an understated single black glazed entrance door and a wider four-leaf folding glazed opening on the long wall, small black cube wall lights. The building is seen from a gentle three-quarter viewpoint in a different garden setting with stone paving, soft natural greenery and a simple outdoor seating area. Contemporary and inviting but unstaged, no people, no logos, no text, no stated dimensions or exact model claims. Neutral overcast Irish daylight, realistic material textures and architectural photography aesthetic. Show the complete building with comfortable margins for a 4:3 gallery crop. No contrasting cedar slats, no flat roof, no grey fascia band, no unrelated design additions.",
+      "prompt_status": "SUPPLIED_BY_FOUNDER",
+      "prompt_note": null,
+      "reference_inputs_stated": "none (package statement; C2PA records 0 ingredients)",
+      "founder_review": "PENDING founder review"
+    }
+  ]
+}
