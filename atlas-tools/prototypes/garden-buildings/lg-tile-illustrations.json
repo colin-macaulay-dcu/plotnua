@@ -701,6 +701,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-LUKA-NEST",
+      "record": "governance/living-garden-luka-nest-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "L1",
+          "atlas_product_id": "recDhCQoioUbd7pFn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9a98dbcceb940e83.webp",
+            "alt": "AI concept illustration of a Luka Nest stock modular unit with horizontal timber-effect panels and ribbed charcoal steel cladding",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }
