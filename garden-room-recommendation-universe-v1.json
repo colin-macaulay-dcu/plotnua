@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 654,
- "eligibleCount": 642,
+ "sourceGardenRoomCount": 655,
+ "eligibleCount": 643,
  "highConfidenceCount": 216,
- "withCaveatCount": 426,
+ "withCaveatCount": 427,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 332,
- "unknownIrishAvailabilityCount": 322,
+ "unknownIrishAvailabilityCount": 323,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 223,
  "priceEvidenceSummary": {
   "verified": 338,
-  "present-unverified": 66,
+  "present-unverified": 67,
   "quote-only": 15,
   "missing": 223
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 73,
+ "organisationCount": 74,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "4728dc73f7fc8945537c16315dbbb188494634698ea9075f509832b53e750652",
+ "governedDigest": "998490305cdcc9b264aa0f557a394bde67f3dd136b07cd0efe3b37b9c6a4079d",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -1011,6 +1011,120 @@
     "lastPriceCheck": "2026-12-20",
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "INSTALLATION AVAILABLE (OPTIONAL)"
+   },
+   "priceState": "not-verified"
+  },
+  {
+   "id": "recNzICNK2CEcgr2w",
+   "name": "Aeropods — Home Office Pod (range)",
+   "organisation": "Aeropods",
+   "productId": "recNzICNK2CEcgr2w",
+   "productCode": "PROD-001454",
+   "productName": "Aeropods — Home Office Pod (range)",
+   "productType": "Garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recmUDCV1P87lG6vI",
+     "name": "Aeropods"
+    }
+   ],
+   "productUrl": "https://www.aeropods.ie/home-offices",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "present-unverified",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Aeropods."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "A published price is recorded but has not been verified."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "present-unverified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": 21000,
+    "from": null,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Starting From",
+    "status": "Draft",
+    "includesVat": "Unknown",
+    "evidenceScope": "Range-Level",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {},
+   "price": 21000,
+   "currency": "EUR",
+   "priceBasis": "Draft",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "present-unverified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "A published price is recorded but has not been verified."
+   ],
+   "priceRecordIds": [
+    "rec6qFzatiW1MhANg"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Draft",
+   "priceType": "Starting From",
+   "priceScope": "Range-Level",
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": true,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "rec6qFzatiW1MhANg"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Draft",
+    "priceType": "Starting From",
+    "evidenceScope": "Range-Level",
+    "lastPriceCheck": "2026-12-26",
+    "basisSource": null,
+    "basisLeadPhrase": null
    },
    "priceState": "not-verified"
   },
