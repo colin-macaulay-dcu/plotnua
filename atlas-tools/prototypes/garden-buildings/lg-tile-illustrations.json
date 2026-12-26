@@ -560,6 +560,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19",
+      "record": "governance/living-garden-batch-19-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "I1",
+          "atlas_product_id": "recXmUXm5FxCPWIKK",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7dfaa5e6e8587c09.webp",
+            "alt": "AI concept illustration of one possible configuration of a long low pent-roofed natural spruce garden office with a pale timber fascia, one tall narrow window on the left end wall, two tall narrow windows and half-glazed timber French doors on the front, and one tall narrow window at the right end",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

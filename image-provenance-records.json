@@ -55829,6 +55829,63 @@
         "date": "2026-12-26",
         "attests": "Reviewed exec-ecd0b165-b321-4640-951e-b666a713678e.png (web file 13b6fe26427e7992.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-18). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026). Charcoal horizontal cladding, slim silver fascia overhanging the left end, deep dark band above the glazing, pale silver-grey slat screen at the left running base to fascia over the glazing edge, large glazing with an opened leaf at its right, recessed right canopy (about 40% of the front) with warm timber soffit, two downlights, wall light, warm slatted return, glazed door beside a fixed pane, and dark plinth with deck follow the official render. Daylight instead of the official dusk; no interior props, path lights, shrubs or plant pot; a more frontal viewpoint, so side depth and roof fall are not compared; side margins tight (about 2.5-3%); the leaf/post/door sequence at the junction is not legible in the 600 px official render. Cladding colour and door type (sliding or single) are buyer choices; size can be customised."
       }
+    },
+    {
+      "asset": "assets/img/7dfaa5e6e8587c09.webp",
+      "sha256": "7dfaa5e6e8587c0902542881dd50de139fa1d3116351def2154825b4e1474cc5",
+      "bytes": 220134,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 19 default maker-card concept illustration (I1), Garden Rooms: Dominator Classic Garden Office 5.5 x 2.5 m (unpainted, no canopy) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19",
+      "atlas_product_id": "recXmUXm5FxCPWIKK",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Edit only this original AI illustration of the unpainted no-canopy Dunster Dominator Classic 5.5 × 2.5 m. Preserve garden, near frontal three-quarter viewpoint, wall layout, four windows exactly (one on left end, two left of the French doors, one right of them), and the natural spruce cladding and half-glazed French doors right of centre. Lower the building's overall apparent height by about 12 percent relative to its original length; keep footing and roof slope direction fixed. Make all four tall single-pane windows visibly taller by extending the bottom of the glass, preserving each window width and keeping the tops approximately aligned with the door glass tops. Glass should be around two thirds of wall height, with a short boarded portion below approximately 30 cm rather than the tall existing panels. Keep the door glazing proportions. Make the slim plain fascia pale timber all along its visible face and conceal the black top edge from this viewpoint. Low single pitched roof, no canopy. Keep entire building with natural margins in original 4:3 view. No new objects or text.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (exec-6850fc94, PlotNua's original AI draft; its own prompt was not supplied and is not recorded here). No supplier image was ever an image-generation input; the official Dunster render and technical sheet were used for visual QA only. Neither file's C2PA manifest records an ingredient, so the edit input rests on the founder's statement, not on embedded metadata."
+      },
+      "reference_inputs": [
+        "exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png (AI-generated prior draft by PlotNua, sha256 1da8e2088ef013bc57aad703022d6916c812e6ea3387f7cacd9136fd7e0cd977; not a supplier photograph)"
+      ],
+      "product_source": "https://dunsterhouse.co.uk/garden-offices/dominator-classic-garden-office-w5-5m-x-d2-5m",
+      "original": {
+        "filename": "exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png",
+        "sha256": "efe12553776b2f660b1c7ef2309e85bddce37c5c9babaeeeb67cfb07cf244282",
+        "bytes": 2675736,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-26T11:16:34.630776+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "7dfaa5e6e8587c0902542881dd50de139fa1d3116351def2154825b4e1474cc5"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-053 unanswered; no further emails by founder decision of 16 Oct 2026). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recXmUXm5FxCPWIKK on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png (web file 7dfaa5e6e8587c09.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026). Window positions (one on the left end wall near the front corner; two tall windows left of centre and one at the right end of the front), half-glazed timber French doors over boarded panels right of centre, pale unpainted horizontal boards, no canopy, near-flat pent roof with a plain pale fascia and front proportions of about 0.46 height to length (elevation 2443/5400 = 0.45) follow the official render and technical sheet. Window glass reads slightly taller (about 75% of wall height) than in the official render (about 69%); doors and windows are shown closed (the render shows them open); no props. Exterior finish is a buyer's choice; the unpainted variant is shown. Irish availability of the Classic is not confirmed (Shed Factory Ireland lists only the Pressure Treated Dominator)."
+      }
     }
   ],
   "legacy_undeclared": [

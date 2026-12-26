@@ -1,0 +1,40 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT ImageGen edit in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/. Edit history (founder-stated, 26 Dec 2026): exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png (PlotNua's original AI draft, sha256 1da8e208...cd977) -> edited to this file exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png. The edit's only image input was PlotNua's own previous AI draft; no supplier image was ever an image-generation input. The official Dunster render and technical sheet were used for visual QA only. Neither file's C2PA manifest records an ingredient (each: 1 manifest, c2pa.created trainedAlgorithmicMedia, converted, watermarked; 0 ingredients), so the edit input is recorded from the founder's statement, not from embedded metadata. Private QA (READY): claude/living-in-the-garden-batch-22-private-review-2026-12-26.md.",
+ "statement": "Colin approves publishing only the Dunster Dominator Classic 5.5 x 2.5 m corrected AI illustration at /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png on the existing Garden Rooms card. Use protected release and AI disclosure, verify live and give counts. It edited our /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png; no supplier image input. Irish availability remains unconfirmed and no outreach.",
+ "held": "Every other card (including the All About Outdoors Honesty draft exec-c79640f3), and the earlier Dunster draft exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png (input only, not published)",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "I1",
+   "asset": "assets/img/7dfaa5e6e8587c09.webp",
+   "sha256": "7dfaa5e6e8587c0902542881dd50de139fa1d3116351def2154825b4e1474cc5",
+   "atlas_product_id": "recXmUXm5FxCPWIKK",
+   "collection": "rooms",
+   "organisation": "Dunster House",
+   "product": "Dominator Classic Garden Office 5.5 x 2.5 m (unpainted, no canopy)",
+   "source_file": "exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png",
+   "original_file": "exec-ca773fbf-04ac-4d62-a4db-cb8dd0fd87d8.png",
+   "original_sha256": "efe12553776b2f660b1c7ef2309e85bddce37c5c9babaeeeb67cfb07cf244282",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png (AI-generated prior draft by PlotNua, sha256 1da8e2088ef013bc57aad703022d6916c812e6ea3387f7cacd9136fd7e0cd977; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked side by side against the official main render https://dunsterhouse.co.uk/wp-content/uploads/2024/12/Classic-Dominator-5525-Day.webp and page 1 of the technical sheet https://dunsterhouse.co.uk/wp-content/uploads/2024/12/Dominator-Classic-Log-Cabin-5525-new.pdf (plan 5240 x 2326 mm external, 480 mm windows, 1595 mm door opening; front elevation 5400 x 2443 mm; side section 39 mm fall) (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026).",
+    "Window positions (one on the left end wall near the front corner; two tall windows left of centre and one at the right end of the front), half-glazed timber French doors over boarded panels right of centre, pale unpainted horizontal boards, no canopy, near-flat pent roof with a plain pale fascia and front proportions of about 0.46 height to length (elevation 2443/5400 = 0.45) follow the official render and technical sheet.",
+    "Window glass reads slightly taller (about 75% of wall height) than in the official render (about 69%); doors and windows are shown closed (the render shows them open); no props. Exterior finish is a buyer's choice; the unpainted variant is shown. Irish availability of the Classic is not confirmed (Shed Factory Ireland lists only the Pressure Treated Dominator)."
+   ]
+  }
+ ]
+}
