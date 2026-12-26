@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 655,
- "eligibleCount": 643,
+ "sourceGardenRoomCount": 656,
+ "eligibleCount": 644,
  "highConfidenceCount": 216,
- "withCaveatCount": 427,
+ "withCaveatCount": 428,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 332,
- "unknownIrishAvailabilityCount": 323,
+ "unknownIrishAvailabilityCount": 324,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
  "missingPriceCount": 223,
  "priceEvidenceSummary": {
-  "verified": 338,
+  "verified": 339,
   "present-unverified": 67,
   "quote-only": 15,
   "missing": 223
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 74,
+ "organisationCount": 75,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "998490305cdcc9b264aa0f557a394bde67f3dd136b07cd0efe3b37b9c6a4079d",
+ "governedDigest": "cbf7a7c0ba99223c3ca064f58b3b716b2a333a6681e4e56c7a3872787ab14a25",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -72425,6 +72425,119 @@
      "presentationTier": "A"
     }
    ]
+  },
+  {
+   "id": "recxcGTBqnS0WJbXx",
+   "name": "Pods4U Garden Pods — bespoke range (10.8–28 m²)",
+   "organisation": "Pods4U Ireland",
+   "productId": "recxcGTBqnS0WJbXx",
+   "productCode": "",
+   "productName": "Pods4U Garden Pods — bespoke range (10.8–28 m²)",
+   "productType": "Bespoke turnkey garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recHLS66OybZ2AeJv",
+     "name": "Pods4U Ireland"
+    }
+   ],
+   "productUrl": "https://www.pods4u.ie/projects-2/garden-pods",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "verified",
+    "reasons": [
+     "A verified price is recorded.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Pods4U Ireland."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "verified",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 1,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": {
+    "base": null,
+    "from": 25015,
+    "to": null,
+    "currency": "EUR",
+    "priceType": "Starting From",
+    "status": "Verified",
+    "includesVat": "Yes",
+    "evidenceScope": "Range-Level",
+    "adjudication": "adjudicated",
+    "quoteOnly": false,
+    "candidateCount": 1
+   },
+   "features": {},
+   "price": 25015,
+   "currency": "EUR",
+   "priceBasis": "Verified",
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "verified",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable."
+   ],
+   "priceRecordIds": [
+    "recVAAhDXusgc3Rm9"
+   ],
+   "priceRecordIdsAvailable": 1,
+   "priceStatus": "Verified",
+   "priceType": "Starting From",
+   "priceScope": "Range-Level",
+   "vatStatus": "Yes",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "UNSAFE",
+   "priceIsRangeFloor": true,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [
+     "recVAAhDXusgc3Rm9"
+    ],
+    "adjudication": "adjudicated",
+    "candidateCount": 1,
+    "status": "Verified",
+    "priceType": "Starting From",
+    "evidenceScope": "Range-Level",
+    "lastPriceCheck": "2026-12-26",
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "not-verified"
   },
   {
    "id": "rec45XRwQ4qqGCQbv",

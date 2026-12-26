@@ -5,7 +5,7 @@
   "categories": [
     "suppliers"
   ],
-  "productCount": 66,
+  "productCount": 67,
   "products": {
     "rec0E8ongSL0hZnZR": {
       "name": "Lasita Maja",
@@ -1276,6 +1276,20 @@
       },
       "organisationType": "Manufacturer",
       "lastReviewed": "2026-08-28"
+    },
+    "recHLS66OybZ2AeJv": {
+      "name": "Pods4U Ireland",
+      "locality": {
+        "installationModel": "Not published as a county list",
+        "irishPresence": "Irish company with a Co. Kildare industrial premises, an Irish mobile line ([phone number withheld]) and an .ie domain",
+        "deliveryCoverage": "Not published as a county list",
+        "manufacturingLocation": "Not published separately from the Ballymount industrial estate premises",
+        "jurisdiction": "Republic of Ireland",
+        "evidenceTier": "B",
+        "evidenceScope": "Organisation-Wide"
+      },
+      "organisationType": "Modular Builder",
+      "lastReviewed": "2026-12-26"
     }
   }
 }
