@@ -39,7 +39,7 @@ GUARDS (run by --check, and on the output of --apply before it is written)
   GR1 sections in the brief's order, each exactly once
       (4 Nov 2026, DISC-001 Phase 2, founder approval: the six-chapter order --
       "Could it work for your property?" moves to chapter 05, after the makers)
-  GR2 the hero offers exactly two actions, both to sections on this page
+  GR2 the gallery immediately follows the hero with four exact routes, or the legacy hero offers two in-page actions
   GR3 no OGNYX (or any supplier) image on the page; no maker image section
       (30 Oct 2026: except inside the Premium Supplier Gallery region, which is
       rights-guarded per asset by atlas-tools/prove-supplier-gallery.py)
@@ -534,9 +534,8 @@ GOVERNANCE = re.compile(r"\b(publication gate|governance|image permission|with i
                         r"what these look like|maker&rsquo;s own images|maker's own images)\b", re.I)
 
 
-def visible_default(page):
-    """Words a reader sees with every accordion closed (summaries count)."""
-    m = page[page.index('<header class="d-hero'):page.index("</main>")]
+def default_words(m):
+    """Count copy visible with every accordion closed (summaries count)."""
     m = re.sub(r"<script.*?</script>", " ", m, flags=re.S)
     m = re.sub(r"<!--.*?-->", " ", m, flags=re.S)
     m = re.sub(r"<noscript>.*?</noscript>", " ", m, flags=re.S)
@@ -548,6 +547,10 @@ def visible_default(page):
     return len(re.findall(r"[A-Za-z0-9€][\w'’€.,-]*", t))
 
 
+def visible_default(page):
+    return default_words(page[page.index('<header class="d-hero'):page.index("</main>")])
+
+
 def guards(page, before=None):
     main = page[page.index('<main id="pn-main">'):page.index("</main>")]
     errs = []
@@ -555,14 +558,26 @@ def guards(page, before=None):
     if ids != ORDER:
         errs.append("GR1 sections are %s, expected %s" % (ids, ORDER))
     hero = page[page.index('<header class="d-hero'):page.index("</header>")]
-    acts = re.findall(r'<a class="is-(primary|secondary)" href="([^"]+)"', hero)
-    if len(acts) != 2 or [a[0] for a in acts] != ["primary", "secondary"]:
-        errs.append("GR2 the hero must offer exactly one primary and one secondary action")
-    for _, h in acts:
-        if not h.startswith("#") or ('id="%s"' % h[1:]) not in page:
-            errs.append("GR2 hero action does not reach a section on this page: " + h)
-    if re.search(r"check your garden", hero, re.I):
-        errs.append("GR2 a 'Check your garden' action would promise a check that does not exist")
+    gallery = re.search(r'<main id="pn-main">\s*(<section class="lg-gx gr-gallery".*?</section>)', main, re.S)
+    guide = re.search(r'<section class="article-section gr-guide-jump" id="before-you-install".*?</section>', main, re.S)
+    gallery_layout = 'gr-preview litg-hero' in hero
+    if gallery_layout:
+        choices = re.search(r'<nav class="lg-gx-switch gr-gallery-switch".*?</nav>', gallery[1], re.S) if gallery else None
+        routes = re.findall(r'<a class="lg-gx-opt(?: lg-gx-opt--guide)?" href="([^"]+)"', choices[0]) if choices else []
+        expected_routes = ["#/retreat/saunas", "#/retreat/hot-tubs", "#/retreat/cold-plunges", "#before-you-install"]
+        if routes != expected_routes or not guide or page.count('id="retreat-gallery"') != 1:
+            errs.append("GR2 the gallery must follow the hero and offer the three categories and the installation guide")
+        if re.search(r'<a class="is-(primary|secondary)"', hero):
+            errs.append("GR2 category choices belong below the hero")
+    else:
+        acts = re.findall(r'<a class="is-(primary|secondary)" href="([^"]+)"', hero)
+        if len(acts) != 2 or [a[0] for a in acts] != ["primary", "secondary"]:
+            errs.append("GR2 the hero must offer exactly one primary and one secondary action")
+        for _, h in acts:
+            if not h.startswith("#") or ('id="%s"' % h[1:]) not in page:
+                errs.append("GR2 hero action does not reach a section on this page: " + h)
+        if re.search(r"check your garden", hero, re.I):
+            errs.append("GR2 a 'Check your garden' action would promise a check that does not exist")
     held = HELD_NAME_RE.search(page)
     if held:
         errs.append("GR10 a maker held from the directory is named on the page: " + held.group(0))
@@ -582,7 +597,12 @@ def guards(page, before=None):
     for d in re.findall(r"<details[^>]*>(.*?)</details>", main, re.S):
         if not d.strip().startswith("<summary"):
             errs.append("GR5 an accordion has no summary")
-    words = visible_default(page)
+    editorial = page
+    if gallery_layout and gallery and guide:
+        if default_words(gallery[1] + guide[0]) > 160:
+            errs.append("GR6 the gallery controls and installation guide introduction exceed 160 words")
+        editorial = editorial.replace(gallery[1], "", 1).replace(guide[0], "", 1)
+    words = visible_default(editorial)
     if words > WORDS_LIMIT:
         errs.append("GR6 default view has %d words; must be <= %d" % (words, WORDS_LIMIT))
     vis = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", " ",

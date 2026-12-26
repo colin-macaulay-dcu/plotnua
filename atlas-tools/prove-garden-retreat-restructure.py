@@ -46,10 +46,20 @@ print("=" * 78)
 case("CONTROL the published page", lambda s: s, expect_refused=False)
 case("GR1 the comparison moved below the maker directory",
      lambda s: s.replace('id="compare"', 'id="compare-x"', 1).replace('id="could-it-work"', 'id="compare"', 1))
-case("GR2 a 'Check your garden' action appears in the hero",
-     sub('>Compare the options</a>', '>Check your garden</a>'))
-case("GR2 a hero action points off the page",
-     sub('href="#compare">Compare', 'href="your-plot.html">Compare'))
+if 'gr-preview litg-hero' in SRC:
+    case("GR2 a product category is removed",
+         sub('class="lg-gx-opt" href="#/retreat/saunas"', 'class="other-option" href="#/retreat/saunas"'))
+    case("GR2 a gallery card points off the page",
+         sub('href="#before-you-install"', 'href="your-plot.html"'))
+    case("GR2 the category block is no longer immediately below the hero",
+         sub('<main id="pn-main">', '<main id="pn-main"><p>The gallery is further down.</p>'))
+    case("GR6 the gallery UI accumulates prose",
+         sub('<h2 class="lg-gx-h" id="retreat-gallery-title">', '<p>' + ("Extra gallery prose. " * 100) + '</p><h2 class="lg-gx-h" id="retreat-gallery-title">'))
+else:
+    case("GR2 a 'Check your garden' action appears in the hero",
+         sub('>Compare the options</a>', '>Check your garden</a>'))
+    case("GR2 a hero action points off the page",
+         sub('href="#compare">Compare', 'href="your-plot.html">Compare'))
 case("GR3 an OGNYX image is put back in the editorial",
      # the card's <img> keeps its src; since 20 Oct 2026 it may sit inside a WebP <picture>
      sub('<img src="assets/img/45a270b7716e4a94.jpg"',
@@ -65,8 +75,8 @@ case("GR4 the electrical warning is hidden",
 case("GR5 an accordion loses its summary",
      sub('<summary><h3>Base and weight</h3><span class="icon"></span></summary>', '<h3>Base and weight</h3>'))
 case("GR6 the long intro sections come back",
-     sub('  <section class="article-section reveal" id="three-ways-in">',
-         '<p>' + ("A long paragraph of prose. " * 400) + '</p>\n  <section class="article-section reveal" id="three-ways-in">'))
+     sub('<section class="article-section reveal" id="three-ways-in">',
+         '<p>' + ("A long paragraph of prose. " * 400) + '</p>\n<section class="article-section reveal" id="three-ways-in">'))
 # 31 Oct 2026 (supplier-gallery consolidation): the explorer's intro, which carried
 # "Makers are never ranked;", is gone; the same planted sentence goes into the footer.
 case("GR7 governance language reaches the reader",
