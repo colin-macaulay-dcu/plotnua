@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-17",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT text-to-image original in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, made from a written specification only (no supplier photo inputs; the original's C2PA manifest records 0 ingredients). Private QA (revised draft READY): claude/living-in-the-garden-batch-16-live-dingle-and-igluoffice-qa-2026-12-25.md.",
+ "statement": "Colin approves publishing revised Igluoffice 1 only: /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-676900eb-1bac-489a-8fe4-960e70ff8566.png. Use existing protected release, default card, AI disclosure and known limitations. Zero image inputs.",
+ "held": "Every other card, including the first Igluoffice draft exec-f4344cbd-1768-435d-b14f-8a83fbb3fa3a.png (held: fully glazed door, flattened window head, small uniform shingles)",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "I1",
+   "asset": "assets/img/fed943ed94a21c08.webp",
+   "sha256": "fed943ed94a21c0857a0bd6fdbd50b91ee46a5bbdc9270403619d2194be024ed",
+   "atlas_product_id": "recl7aqko67sA8SGF",
+   "collection": "rooms",
+   "organisation": "Iglucraft",
+   "product": "Igluoffice 1 (Ebony)",
+   "source_file": "exec-676900eb-1bac-489a-8fe4-960e70ff8566.png",
+   "original_file": "exec-676900eb-1bac-489a-8fe4-960e70ff8566.png",
+   "original_sha256": "483d195784ba462acf06d863449ac2df928cbcc583cf16ff6ff3f9061c923243",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "Credible model likeness from a written specification; https://iglucraft.com/en/bespoke/office-1 (2.55 x 2.35 x 6.2 m; official 360 view cdn.iglucraft.com/products/360/office-1/eben/natural/iglu_0000.png to iglu_0071.png, reference frame iglu_0006.png)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026).",
+    "Elongated rounded barrel form with rounded ends, dark Ebony hand-split shakes in broad courses, an arched door with a glazed upper half and solid lower panel near the left end, a large true round-arched window with a thick grey casing rising into the roof, solid ends and rear, and low feet follow the supplier page and its official 360 view (frames 0000, 0006, 0018, 0036).",
+    "The right end bulges slightly more and the body reads slightly taller than 2.55 m by 6.2 m; the thin top cap strip in the official frames is not shown; the crop is tight (about 2% margin each side). Exterior paint is a buyer's choice; Ebony is the configurator's displayed option."
+   ]
+  }
+ ]
+}

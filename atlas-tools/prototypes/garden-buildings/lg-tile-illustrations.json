@@ -522,6 +522,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-17",
+      "record": "governance/living-garden-batch-17-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "I1",
+          "atlas_product_id": "recl7aqko67sA8SGF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fed943ed94a21c08.webp",
+            "alt": "AI concept illustration of one possible configuration of a long rounded capsule-shaped garden office clad in dark timber shakes, with an arched half-glazed grey door near the left end and a large round-arched grey-framed picture window beside it",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
