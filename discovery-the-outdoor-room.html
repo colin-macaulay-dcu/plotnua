@@ -549,6 +549,43 @@ body.pn-id.pn-pd #meet-the-makers .pn-tr{ margin-top:clamp(8px,1vw,16px); }
 body.pn-id.pn-pd .lg-route-n a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
 body.pn-id.pn-pd #meet-the-makers .pn-sc{ padding-left:0; padding-right:0; }
 </style>
+<style id="or-gallery-css">
+body.pn-id.pn-pd .or-gallery{background:#1E2721;color:#F2EBE0;border-block:1px solid #33453A;padding:clamp(24px,4vw,48px) 0}
+.or-gallery-wrap{width:min(1360px,calc(100% - clamp(32px,8vw,112px)));margin:auto}
+body.pn-id.pn-pd .or-gallery :is(h2,h3,h4){margin:0;color:#F2EBE0;font:400 clamp(29px,3vw,43px)/1.05 var(--p4-serif,'Instrument Serif',Georgia,serif);letter-spacing:-.012em}
+body.pn-id.pn-pd .or-gallery h2{font-size:clamp(38px,5vw,62px)}
+.or-gallery-grid,.or-gallery-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.4vw,20px)}
+.or-gallery-options{margin:18px 0 25px}
+.or-gallery-option{--or-accent:#7DDB8F;display:grid;align-content:center;gap:4px;text-align:left;background:#26302A;border:1px solid color-mix(in srgb,var(--or-accent) 48%,#33453A);border-radius:16px;padding:13px clamp(10px,1.55vw,20px);color:#F2EBE0;font:inherit;min-height:84px;cursor:pointer}
+.or-gallery-option:nth-child(2){--or-accent:#F2B04E}.or-gallery-option:nth-child(3){--or-accent:#9BD4EA}.or-gallery-option:nth-child(4){--or-accent:#D7B7E0}
+.or-gallery-option strong{font:400 clamp(25px,2.4vw,35px)/1.05 var(--p4-serif,'Instrument Serif',Georgia,serif)}
+.or-gallery-option strong::before{content:"";display:inline-block;width:.27em;height:.27em;margin:0 .29em .15em 0;border-radius:50%;background:var(--or-accent)}
+.or-gallery-option span,.or-gallery-intro,.or-gallery-count,.or-gallery-card p,.or-gallery-note{color:#CBC7BE}
+.or-gallery-option span{font-size:.875rem;line-height:1.35}
+.or-gallery-option:hover,.or-gallery-option[aria-pressed="true"]{border-color:var(--or-accent)}
+.or-gallery-option[aria-pressed="true"]{box-shadow:inset 0 3px var(--or-accent);background:color-mix(in srgb,var(--or-accent) 13%,#26302A)}
+.or-gallery :is(button,a):focus-visible{outline:3px solid #F2EBE0;outline-offset:3px}
+.or-gallery-heading,.or-gallery-controls{display:flex;align-items:baseline;gap:12px}
+.or-gallery-heading{justify-content:space-between}
+.or-gallery-heading a{flex:none}
+.or-gallery-intro{margin:6px 0 0;font-size:.95rem}
+.or-gallery-controls{min-height:44px;align-items:center;margin:5px 0 15px;border-bottom:1px solid #3A4B40}
+.or-gallery-count,.or-gallery-note{font-size:.86rem}
+.or-gallery-reset{border:1px solid #526458;border-radius:8px;background:#26302A;color:#F2EBE0;padding:4px 11px;font:inherit;font-size:.84rem;cursor:pointer}
+.or-gallery-card{display:flex;flex-direction:column;min-width:0;background:#26302A;border:1px solid #3A4B40;border-radius:18px;overflow:hidden}
+.or-gallery [hidden]{display:none!important}
+.or-gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.or-gallery-card .or-gallery-card-body{display:flex;flex:1;flex-direction:column;gap:9px;padding:clamp(14px,1.75vw,23px)}
+body.pn-id.pn-pd .or-gallery-card h4{font-size:clamp(26px,2.4vw,36px)}
+.or-gallery-card p{margin:0;font-size:.93rem;line-height:1.5}
+.or-gallery-card .or-gallery-credit{font-size:.78rem;color:#B1CCAD}
+.or-gallery-card a{margin-top:auto;align-self:start}
+.or-gallery-note{margin:15px 0 0}
+.or-gallery-options[hidden]{display:none}
+@media(max-width:980px){.or-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.or-gallery-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:455px){.or-gallery-grid{grid-template-columns:1fr}.or-gallery-heading a{font-size:.85rem}}
+</style>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -659,6 +696,59 @@ body.pn-id.pn-pd #meet-the-makers .pn-sc{ padding-left:0; padding-right:0; }
 <p class="pn-hero-note pn-hero-note--inset" style="--pnn-inset:4vw">Illustrative AI-generated visualisation. Not an actual installation.</p>
 
 <main id="pn-main">
+<section class="or-gallery" aria-labelledby="or-gallery-title">
+  <div class="or-gallery-wrap">
+    <h2 id="or-gallery-title">Explore outdoor rooms</h2>
+    <div class="or-gallery-options" role="group" aria-label="Filter installers by type" hidden>
+      <button class="or-gallery-option" type="button" data-or-category="covered" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Covered patios</strong><span>Verandas and fixed roofs</span></button>
+      <button class="or-gallery-option" type="button" data-or-category="louvred" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Louvred pergolas</strong><span>Adjustable shade and shelter</span></button>
+      <button class="or-gallery-option" type="button" data-or-category="glass" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Glass rooms</strong><span>Shelter with sliding glass sides</span></button>
+      <button class="or-gallery-option" type="button" data-or-category="kitchen" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Outdoor kitchens</strong><span>Space to cook and eat outside</span></button>
+    </div>
+    <div class="or-gallery-heading">
+      <h3 id="or-installers-title">Meet the installers</h3>
+      <a href="#lg-ch03">Before you build</a>
+    </div>
+    <p class="or-gallery-intro">Browse by what each installer offers. Each card features one installation from their portfolio.</p>
+    <div class="or-gallery-controls">
+      <p class="or-gallery-count" role="status">4 installers</p>
+      <button class="or-gallery-reset" type="button" hidden>Clear filter</button>
+    </div>
+    <div class="or-gallery-grid" id="or-installer-gallery" aria-labelledby="or-installers-title">
+      <article class="or-gallery-card" data-or-services="covered glass">
+        <img src="https://b3819663.assetcdn.net/2.0/3819663/wp-content/uploads/2026/02/WhatsApp-Image-2025-12-03-at-15.47.36.jpeg" alt="Clear glass-roofed aluminium pergola sheltering a patio." loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <div class="or-gallery-card-body">
+          <p class="or-gallery-credit">Photograph &copy; Superior Pergola Ireland</p>
+          <h4>Superior Pergola Ireland</h4>
+          <p>Clear-glass veranda over a patio, with slim aluminium posts and open sides.</p>
+          <a href="suppliers/superior-pergola-ireland.html">View PlotNua showcase</a>
+        </div>
+      </article>
+      <article class="or-gallery-card" data-or-services="covered louvred glass">
+        <div class="or-gallery-card-body">
+          <h4>Apex Verandas</h4>
+          <p>A 6 &times; 3.5 m glass room across the back of a Dublin terrace, with sliding doors opening onto the garden.</p>
+          <a href="https://www.apexverandas.ie/recent-jobs/bespoke-glass-room-terrace-dublin/">View the Dublin installation</a>
+        </div>
+      </article>
+      <article class="or-gallery-card" data-or-services="covered louvred glass kitchen">
+        <div class="or-gallery-card-body">
+          <h4>The Outdoor Scene</h4>
+          <p>A freestanding louvred pergola with sliding glass doors, featured in the installer&rsquo;s Previous Installations gallery.</p>
+          <a href="https://www.outdoor.ie/product-category/garden-pergolas/#production">View installation gallery</a>
+        </div>
+      </article>
+      <article class="or-gallery-card" data-or-services="covered louvred glass">
+        <div class="or-gallery-card-body">
+          <h4>QOLA</h4>
+          <p>A completed veranda with sliding glass sides, featured in the Galway installer&rsquo;s project portfolio.</p>
+          <a href="https://qolaireland.com/">View installation portfolio</a>
+        </div>
+      </article>
+    </div>
+    <p class="or-gallery-note">PlotNua may receive a referral fee from Superior Pergola Ireland for qualifying introductions.</p>
+  </div>
+</section>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">What does a pergola or veranda cost in Ireland?</h2>
@@ -1339,5 +1429,44 @@ body.pn-id.pn-pd #meet-the-makers .pn-sc{ padding-left:0; padding-right:0; }
 </script>
 <script src="assets/identity/pn-compare.js?v=1.3" defer></script>
 <script src="assets/identity/pn-premium.js" defer></script>
+<script id="or-gallery-script">
+(function () {
+  const gallery = document.querySelector('.or-gallery');
+  const controls = gallery.querySelector('.or-gallery-options');
+  const buttons = Array.from(controls.querySelectorAll('[data-or-category]'));
+  const installers = Array.from(gallery.querySelectorAll('[data-or-services]'));
+  const reset = gallery.querySelector('.or-gallery-reset');
+  const count = gallery.querySelector('.or-gallery-count');
+  let activeCategory = '';
+
+  function selectCategory(category) {
+    activeCategory = category;
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.orCategory === category));
+    });
+    let shown = 0;
+    installers.forEach(card => {
+      const match = !category || card.dataset.orServices.split(' ').includes(category);
+      card.hidden = !match;
+      shown += Number(match);
+    });
+    count.textContent = shown + (shown === 1 ? ' installer' : ' installers');
+    reset.hidden = !category;
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.orCategory;
+      selectCategory(category === activeCategory ? '' : category);
+    });
+  });
+  reset.addEventListener('click', () => {
+    const active = buttons.find(button => button.dataset.orCategory === activeCategory);
+    selectCategory('');
+    if (active) active.focus();
+  });
+  controls.hidden = false;
+}());
+</script>
 </body>
 </html>
