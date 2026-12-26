@@ -1,0 +1,39 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-LUKA-NEST",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Luka Nest range-level concept illustration delivered by the founder in Google Drive (PlotNua-Luka-Nest-Approved-Handoff-2026-12-26.zip, file id 1X2AgEiZUBIfLry7upjwTOXYxGE87c9cw, zip sha256 ac150e71dcc5429ea94a49b7119bb8f84e828494ccab896ab191e0bb468c92b9; original PNG sha256 matches the package's stated 0364d157…ce50). One OpenAI ImageGen generation from a text prompt only (reference_inputs: []); its C2PA manifest records trainedAlgorithmicMedia and 0 ingredients. The exact prompt is stored word for word in the provenance record. The supplier's listing image was used for side-by-side visual QA only and is not hosted.",
+ "statement": "Founder, 26 Dec 2026: 'Proceed with publication of the five Luka Nest products, using 73CBRT as the representative gallery building and the approved AI illustration at range level. Record the supplier's conflicting size badge in provenance. Do not claim an exact manufacturer-approved visual.'",
+ "held": "Every other card; the Irish Garden Rooms products; the GPS 12 m² product and the Pods4U apartment pod.",
+ "not_approved": "Any other card, page, image, crop or derivative; any exact-model or manufacturer-approved claim; supplier images; Atlas changes beyond the recorded review notes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "L1",
+   "asset": "assets/img/9a98dbcceb940e83.webp",
+   "sha256": "9a98dbcceb940e83a4fc265c37f22ce2482f43a7d88cab93d5b62f1a4027605d",
+   "atlas_product_id": "recDhCQoioUbd7pFn",
+   "collection": "rooms",
+   "organisation": "Luka Nest",
+   "product": "73CBRT (representative building; range-level concept)",
+   "source_file": "luka-nest-73cbrt-concept.png",
+   "original_file": "luka-nest-73cbrt-concept.png",
+   "original_sha256": "0364d15700607bcd3d2d99de405163060ade0eade82ffc59a44dffa781c9ce50",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://lukanest.ie/available-now listing images zrzut-ekranu-2026-08-23-o-17.36.55 (placed with 73CBRT) and zrzut-ekranu-2026-08-23-o-17.43.18 (placed with 83CPCTS) — visual QA only, never an image input",
+   "supplier_size_badge_conflict": "The image the supplier places with 83CPCTS (8 × 3 m, 24 m²) carries a '21 m² / 226 sq ft' badge; the image placed with 73CBRT has no badge. Exact configuration unconfirmed.",
+   "visible_differences_recorded": [
+    "Range-level concept of Luka Nest's stock modular units, not an exact-model or manufacturer-approved visual. Its front rhythm (ribbed charcoal corner piers and deep ribbed fascia; glazed bays alternating with horizontal timber-effect board panels; a single glazed door) follows the supplier listing image zrzut-ekranu-2026-08-23-o-17.36.55 on https://lukanest.ie/available-now, which the supplier places with 73CBRT (7 × 3 m, 21 m²) at desktop (1440 px, image directly above its heading) and mobile (375 px, image directly below its heading) widths, read 26 Dec 2026.",
+    "Size-badge conflict recorded: the adjacent image the supplier places with 83CPCTS (8 × 3 m, 24 m²; zrzut-ekranu-2026-08-23-o-17.43.18, diagonal timber slats) carries a '21 m² / 226 sq ft' badge that conflicts with its 24 m² heading, so the supplier may have swapped the two images; the exact configuration shown is therefore unconfirmed.",
+    "Side elevation, interior furnishing and garden setting are invented; the building's proportions are illustrative and no size is shown or implied on the card."
+   ]
+  }
+ ]
+}
