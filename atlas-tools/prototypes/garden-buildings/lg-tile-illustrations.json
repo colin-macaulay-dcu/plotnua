@@ -541,6 +541,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-18",
+      "record": "governance/living-garden-batch-18-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "I1",
+          "atlas_product_id": "recOouN9E03OAvBh4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/13b6fe26427e7992.webp",
+            "alt": "AI concept illustration of one possible configuration of a long flat-roofed charcoal-clad garden room with a slim silver fascia, a pale timber slat screen at the left, a large glazed opening with an open glazed leaf, and a recessed right-hand canopy with a warm timber soffit, a slatted timber return and a glazed door beside a fixed pane",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

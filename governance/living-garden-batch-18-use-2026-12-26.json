@@ -1,0 +1,40 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-18",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Founder-approved ChatGPT ImageGen edit in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/. Actual edit history (founder-stated, 26 Dec 2026): exec-170f3b2d-5940-48e0-917e-4870310d1582.png (v1, sha256 c984a8ce...0d7) -> edited to exec-fa928753-4025-4650-9c39-5c2a25ef04db.png (v2, sha256 f03c14f6...55a) -> edited to exec-f7fe83d9-8c8b-4022-a3fc-516540e73e39.png (sha256 d93d8b37...fc0) -> edited to this file exec-ecd0b165-b321-4640-951e-b666a713678e.png (v3). Each step's only image input was PlotNua's own previous AI draft; no supplier image was ever an image-generation input. The official Berko render was used for visual QA only. None of the four files' C2PA manifests records an ingredient (each: 1 manifest, c2pa.created trainedAlgorithmicMedia, converted, watermarked; 0 ingredients), so the edit inputs are recorded from the founder's statement, not from embedded metadata. Private QA (v3 READY): claude/living-in-the-garden-batch-21-near-miss-closure-2026-12-26.md.",
+ "statement": "Colin explicitly approves publishing the corrected Berko Aurora AI illustration v3 on the existing Garden Rooms Berko card, for the confirmed 3 x 6 m configuration. Use only /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ecd0b165-b321-4640-951e-b666a713678e.png (SHA prefix 228a4db4). No supplier image was an image-generation input; the official Berko render was used for visual QA only. Use the existing AI disclosure and protected release workflow. This approval covers Berko only.",
+ "held": "Every other card, and the earlier Berko drafts exec-170f3b2d-5940-48e0-917e-4870310d1582.png, exec-fa928753-4025-4650-9c39-5c2a25ef04db.png and exec-f7fe83d9-8c8b-4022-a3fc-516540e73e39.png (inputs only, not published)",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "I1",
+   "asset": "assets/img/13b6fe26427e7992.webp",
+   "sha256": "13b6fe26427e799232fa50bbfa0e7110daa0aa33802b456c743e64282aa53cf2",
+   "atlas_product_id": "recOouN9E03OAvBh4",
+   "collection": "rooms",
+   "organisation": "Berko Pod Systems Ltd",
+   "product": "The Aurora Garden Room (3.0 x 6.0 m exterior)",
+   "source_file": "exec-ecd0b165-b321-4640-951e-b666a713678e.png",
+   "original_file": "exec-ecd0b165-b321-4640-951e-b666a713678e.png",
+   "original_sha256": "228a4db4a1a8de2dfccb6dbfd84200d7a30608e46cf967fea2cd658e5ceaebef",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-f7fe83d9-8c8b-4022-a3fc-516540e73e39.png (AI-generated prior draft by PlotNua, sha256 d93d8b37a505ce1b58c417f3848d3cf7c7f7bb3e2296847b52856a0ac7ec1fc0; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked side by side against the official render https://berkopodsystems.com/wp-content/uploads/2023/05/The-Aurora-Modular-Garden-Room-Berko-Pod-Systems-Derry.webp (visual QA only, never an image input), shown with the Aurora text \"Exterior 3.0m x 6.0m, Interior 2.6m x 5.6m ... full glazing\" on https://berkopodsystems.com/garden-rooms-manufacturer-ireland/",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026).",
+    "Charcoal horizontal cladding, slim silver fascia overhanging the left end, deep dark band above the glazing, pale silver-grey slat screen at the left running base to fascia over the glazing edge, large glazing with an opened leaf at its right, recessed right canopy (about 40% of the front) with warm timber soffit, two downlights, wall light, warm slatted return, glazed door beside a fixed pane, and dark plinth with deck follow the official render.",
+    "Daylight instead of the official dusk; no interior props, path lights, shrubs or plant pot; a more frontal viewpoint, so side depth and roof fall are not compared; side margins tight (about 2.5-3%); the leaf/post/door sequence at the junction is not legible in the 600 px official render. Cladding colour and door type (sliding or single) are buyer choices; size can be customised."
+   ]
+  }
+ ]
+}

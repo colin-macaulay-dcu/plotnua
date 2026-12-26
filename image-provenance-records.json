@@ -55772,6 +55772,63 @@
         "date": "2026-12-26",
         "attests": "Reviewed exec-676900eb-1bac-489a-8fe4-960e70ff8566.png (web file fed943ed94a21c08.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-17). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026). Elongated rounded barrel form with rounded ends, dark Ebony hand-split shakes in broad courses, an arched door with a glazed upper half and solid lower panel near the left end, a large true round-arched window with a thick grey casing rising into the roof, solid ends and rear, and low feet follow the supplier page and its official 360 view (frames 0000, 0006, 0018, 0036). The right end bulges slightly more and the body reads slightly taller than 2.55 m by 6.2 m; the thin top cap strip in the official frames is not shown; the crop is tight (about 2% margin each side). Exterior paint is a buyer's choice; Ebony is the configurator's displayed option."
       }
+    },
+    {
+      "asset": "assets/img/13b6fe26427e7992.webp",
+      "sha256": "13b6fe26427e799232fa50bbfa0e7110daa0aa33802b456c743e64282aa53cf2",
+      "bytes": 219110,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 18 default maker-card concept illustration (I1), Garden Rooms: The Aurora Garden Room (3.0 x 6.0 m exterior) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-18",
+      "atlas_product_id": "recOouN9E03OAvBh4",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Surgical edit to this original daylit garden room illustration, preserving camera, lawn, the full composition, dark plank cladding, opening count, door/window lateral positions, deck and right canopy lights. Make leftmost timber screen only PALE COOL SILVER GREY weathered timber, full height from the base to roof, same count and spacing. Keep right canopy soffit and right slats warm wood. Lower the top horizontal edge of the large left glazed opening and its opening leaf by about 7% of facade height, preserving the sill height so the glazing becomes slightly shorter. This creates a notably deeper continuous dark horizontal cladding band above the large glazed opening. Lower the top of the right-side door and fixed pane by about 3% as well to deepen the dark lintel band, preserving the right wall light location. Keep existing slim silver metal fascia, but extend its left end slightly past the end wall, visually about 150 mm (small overhang). Keep short right overhang. Only these precise changes. No text. Entire building visible with original framing; landscape 4:3.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (exec-f7fe83d9). Founder-stated edit history: exec-170f3b2d (v1, sha256 c984a8cee526e2de63ddc1d85d5f13541f88a0bf99a6b7dd5e792587da8e50d7) -> exec-fa928753 (v2, sha256 f03c14f6a009f7a87d10f477d865340c52a194271593baf3315dd619fe03355a) -> exec-f7fe83d9 (sha256 d93d8b37a505ce1b58c417f3848d3cf7c7f7bb3e2296847b52856a0ac7ec1fc0) -> exec-ecd0b165 (this original). Each step's only image input was PlotNua's own previous AI draft; the earlier steps' prompts were not supplied and are not recorded here. No supplier image was ever an image-generation input; the official Berko render was used for visual QA only. None of the four files' C2PA manifests records an ingredient, so the edit inputs rest on the founder's statement, not on embedded metadata."
+      },
+      "reference_inputs": [
+        "exec-f7fe83d9-8c8b-4022-a3fc-516540e73e39.png (AI-generated prior draft by PlotNua, sha256 d93d8b37a505ce1b58c417f3848d3cf7c7f7bb3e2296847b52856a0ac7ec1fc0; not a supplier photograph)"
+      ],
+      "product_source": "https://berkopodsystems.com/the-aurora-garden-room/",
+      "original": {
+        "filename": "exec-ecd0b165-b321-4640-951e-b666a713678e.png",
+        "sha256": "228a4db4a1a8de2dfccb6dbfd84200d7a30608e46cf967fea2cd658e5ceaebef",
+        "bytes": 2632259,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-ecd0b165-b321-4640-951e-b666a713678e.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-26T10:10:07.359246+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); 1 manifest; validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "13b6fe26427e799232fa50bbfa0e7110daa0aa33802b456c743e64282aa53cf2"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-010 unanswered). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recOouN9E03OAvBh4 on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-ecd0b165-b321-4640-951e-b666a713678e.png (web file 13b6fe26427e7992.webp) and approved it for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-18). Private QA verdict READY. Recorded differences: Credible model likeness, not an exact replica (founder clarification, 25-26 Dec 2026). Charcoal horizontal cladding, slim silver fascia overhanging the left end, deep dark band above the glazing, pale silver-grey slat screen at the left running base to fascia over the glazing edge, large glazing with an opened leaf at its right, recessed right canopy (about 40% of the front) with warm timber soffit, two downlights, wall light, warm slatted return, glazed door beside a fixed pane, and dark plinth with deck follow the official render. Daylight instead of the official dusk; no interior props, path lights, shrubs or plant pot; a more frontal viewpoint, so side depth and roof fall are not compared; side margins tight (about 2.5-3%); the leaf/post/door sequence at the junction is not legible in the 600 px official render. Cladding colour and door type (sliding or single) are buyer choices; size can be customised."
+      }
     }
   ],
   "legacy_undeclared": [
