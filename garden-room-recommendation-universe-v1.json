@@ -34,7 +34,7 @@
  "governedPriceContractVersion": "garden-room-price-contract-v1",
  "governedDigest": "994b930d2b6f1bea9f3903f30765cd8a4d94b1fbbc31a7a375ed7e7a3ce324a0",
  "sourceKind": "airtable-live",
- "missingProductUrlCount": 163,
+ "missingProductUrlCount": 162,
  "products": [
   {
    "id": "recrZuGDCLuEY9w70",
@@ -72217,7 +72217,7 @@
      "name": "The Pod Factory"
     }
    ],
-   "productUrl": null,
+   "productUrl": "https://www.thepodfactory.ie/garden-office/pod-17-home-office-garden-studio/",
    "verificationStatus": "Partially Verified",
    "qualification": {
     "status": "ELIGIBLE — WITH CAVEAT",
@@ -72225,12 +72225,11 @@
     "priceEvidence": "missing",
     "reasons": [
      "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
      "Supplier attribution is confirmed: The Pod Factory."
     ],
     "caveats": [
-     "No usable price is recorded.",
-     "Evidence reaches supplier-level rather than this exact product.",
-     "Product URL is missing; product identity is established by other evidence."
+     "No usable price is recorded."
     ],
     "hardBlockers": [],
     "evidenceSignals": {
@@ -72240,12 +72239,12 @@
      "irishAvailabilityClassified": true,
      "noPublishedIrishRoute": false,
      "price": "missing",
-     "source": "supplier-level",
+     "source": "product-level",
      "supplierAttribution": "confirmed",
      "manufacturerAttribution": "unknown",
-     "productUrl": "missing",
+     "productUrl": "present",
      "contradiction": "none",
-     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
      "featureValueCount": 1,
      "pricingRecordCount": 0,
      "availabilityRecordCount": 1
@@ -72253,29 +72252,12 @@
    },
    "priceEvidence": null,
    "features": {
-    "insulationRating": {
-     "text": "YEAR-ROUND INSULATED. Published for The Pod Factory range: 'The Pods are built from a strong light gauge steel frame, with multiple layers of insulation and a finish of your choosing', and each Pod is 'made with recyclable materials, with layers of insulation and an AIR TIGHTNESS MEMBRANE that keeps the heat in the Pod where it's supposed to be, making it more energy efficient'. This model is published at 3.6 m x 5.8 m and is suggested by the supplier for a home office, yoga, gym or music studio. Nothing inferred. SITE ACCESS LIMITATION: thepodfactory.ie was not read directly this session; the specification is attributed to thepodfactory.ie via search index — Tier B. THE AIRTIGHTNESS MEMBRANE IS THE NOTABLE DETAIL: uncontrolled air leakage is a major heat-loss path in small buildings and very few suppliers in this catalogue name a measure against it. Booths mentions surface-mounted electrics for the same reason; Sonic Box does the same. LIMITATIONS: no insulation material, thickness or U-value is published, and 'multiple layers' is not a specification. The supplier also states that 'the level of insulation' is CUSTOMISABLE per pod — so what a given building carries depends on the order, not on a published standard. The frame is light gauge STEEL with no thermal break stated. HOMEOWNER IMPLICATION: confirm the insulation level specified on your quotation, because it is a variable rather than a fixed feature of the product.",
+    "externalDimensions": {
+     "text": "3.6m x 5.8m",
      "number": null,
      "unit": null,
-     "evidenceScope": "Range-Level"
-    },
-    "warranty": {
-     "text": "STRUCTURAL WARRANTY. DURATION: 10 years structural, with a separate 3 year appliance warranty. Recorded as published: the supplier provides a 10-year structural warranty and a 3-year appliance warranty. Nothing inferred. THE APPLIANCE TERM IS THE UNUSUAL PART AND IT IS UNUSUALLY GENEROUS: across this layer, fitted equipment is normally where cover collapses — Sanctum drops fixtures and fittings to twelve months, Garden Rooms drops window and door mechanicals to twelve months, Timber Living excludes appliance manufacturer terms entirely. Three years on appliances is the longest non-structural component term recorded from an Irish supplier. Not inferred. HOMEOWNER IMPLICATION: on a studio pod the appliances are the parts that fail first and the parts most suppliers exclude. Three years is worth having in writing — ask which items count as appliances.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide"
-    },
-    "insulation": {
-     "text": "INSULATED, SPECIFICATION NOT PUBLISHED. The Pod Factory builds on a light gauge steel frame supplied by its sister company Metal Frame Construction, built off-site in Co. Meath and delivered complete. Insulation is indicated as part of the build but NO thickness, material or U-value is published that could be located. RECORDED AS AN EXPLICIT UNKNOWN rather than left empty or assumed. Steel-frame construction makes thermal bridging at the frame a material question, and no source addresses it. HOMEOWNER IMPLICATION: likely suitable for year-round use, but the thermal specification cannot be compared against Modern Garden Rooms (150mm), Loghouse ECO (100mm) or Concept Modular (100mm) because none is published. Ask the supplier for wall, roof and floor insulation thickness and how the steel frame is thermally broken.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide"
-    },
-    "irishAvailability": {
-     "text": "AVAILABLE IN REPUBLIC OF IRELAND. The Pod Factory is an Irish garden pod manufacturer trading into the Republic. Nothing inferred. HOMEOWNER IMPLICATION: confirm delivery, siting and installation for your county — pods are delivered complete, so access matters.",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Organisation-Wide"
+     "evidenceScope": "Product-Specific",
+     "status": "Verified"
     },
     "construction": {
      "text": "Metal frame construction, factory-built. Company operates a dedicated 'Metal Frame Construction' page (not separately verified this sprint). Fully bespoke/customisable, including insulation level and optional solar panels.",
@@ -72284,15 +72266,8 @@
      "evidenceScope": "Organisation-Wide",
      "status": "Partially Verified"
     },
-    "externalDimensions": {
-     "text": "3.6m x 5.8m",
-     "number": null,
-     "unit": null,
-     "evidenceScope": "Product-Specific",
-     "status": "Verified"
-    },
-    "installationModel": {
-     "text": "TURNKEY INSTALLATION INCLUDED — FOUNDATIONS INSIDE THE SCOPE. Recorded as published: quotations INCLUDE DELIVERY, INSTALLATION AND TRANSPORTATION. Each pod is completely finished at the supplier's purpose-built factory in Co. Meath and delivered by lorry and crane onto site, then installed by qualified installers. THE PAD FOUNDATIONS ARE PUT INTO THE GROUND BY THE POD FACTORY — the floors are designed not to need a concrete slab, which the supplier states results in lower groundworks cost for the client and a quicker installation. Pods are constructed indoors, ready in eight weeks regardless of weather, with 50 per cent payable up front as a deposit. Nothing inferred. WHY THE FOUNDATION DETAIL IS THE STRONGEST PART: the supplier does not merely include the base — it has engineered the floor so that a slab is unnecessary, then installs the pad foundations itself. Only Sprout Pod (no foundation at all), NOOK Prefab (included helical piles) and ModPod (free hardcore base) occupy comparable ground, and of the Irish suppliers this is the most complete groundworks position recorded. HOMEOWNER IMPLICATION: delivery, transport, foundations and installation are all inside the quotation, and the eight-week factory build is weather-independent. The gating condition is crane access, since the pod arrives finished. Confirm what interior fit-out and electrical work the quotation covers, as the published material addresses the building and its base rather than the fit-out.",
+    "insulation": {
+     "text": "INSULATED, SPECIFICATION NOT PUBLISHED. The Pod Factory builds on a light gauge steel frame supplied by its sister company Metal Frame Construction, built off-site in Co. Meath and delivered complete. Insulation is indicated as part of the build but NO thickness, material or U-value is published that could be located. RECORDED AS AN EXPLICIT UNKNOWN rather than left empty or assumed. Steel-frame construction makes thermal bridging at the frame a material question, and no source addresses it. HOMEOWNER IMPLICATION: likely suitable for year-round use, but the thermal specification cannot be compared against Modern Garden Rooms (150mm), Loghouse ECO (100mm) or Concept Modular (100mm) because none is published. Ask the supplier for wall, roof and floor insulation thickness and how the steel frame is thermally broken.",
      "number": null,
      "unit": null,
      "evidenceScope": "Organisation-Wide"
@@ -72302,6 +72277,30 @@
      "number": null,
      "unit": null,
      "evidenceScope": "Product-Specific"
+    },
+    "insulationRating": {
+     "text": "YEAR-ROUND INSULATED. Published for The Pod Factory range: 'The Pods are built from a strong light gauge steel frame, with multiple layers of insulation and a finish of your choosing', and each Pod is 'made with recyclable materials, with layers of insulation and an AIR TIGHTNESS MEMBRANE that keeps the heat in the Pod where it's supposed to be, making it more energy efficient'. This model is published at 3.6 m x 5.8 m and is suggested by the supplier for a home office, yoga, gym or music studio. Nothing inferred. SITE ACCESS LIMITATION: thepodfactory.ie was not read directly this session; the specification is attributed to thepodfactory.ie via search index — Tier B. THE AIRTIGHTNESS MEMBRANE IS THE NOTABLE DETAIL: uncontrolled air leakage is a major heat-loss path in small buildings and very few suppliers in this catalogue name a measure against it. Booths mentions surface-mounted electrics for the same reason; Sonic Box does the same. LIMITATIONS: no insulation material, thickness or U-value is published, and 'multiple layers' is not a specification. The supplier also states that 'the level of insulation' is CUSTOMISABLE per pod — so what a given building carries depends on the order, not on a published standard. The frame is light gauge STEEL with no thermal break stated. HOMEOWNER IMPLICATION: confirm the insulation level specified on your quotation, because it is a variable rather than a fixed feature of the product.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Range-Level"
+    },
+    "installationModel": {
+     "text": "TURNKEY INSTALLATION INCLUDED — FOUNDATIONS INSIDE THE SCOPE. Recorded as published: quotations INCLUDE DELIVERY, INSTALLATION AND TRANSPORTATION. Each pod is completely finished at the supplier's purpose-built factory in Co. Meath and delivered by lorry and crane onto site, then installed by qualified installers. THE PAD FOUNDATIONS ARE PUT INTO THE GROUND BY THE POD FACTORY — the floors are designed not to need a concrete slab, which the supplier states results in lower groundworks cost for the client and a quicker installation. Pods are constructed indoors, ready in eight weeks regardless of weather, with 50 per cent payable up front as a deposit. Nothing inferred. WHY THE FOUNDATION DETAIL IS THE STRONGEST PART: the supplier does not merely include the base — it has engineered the floor so that a slab is unnecessary, then installs the pad foundations itself. Only Sprout Pod (no foundation at all), NOOK Prefab (included helical piles) and ModPod (free hardcore base) occupy comparable ground, and of the Irish suppliers this is the most complete groundworks position recorded. HOMEOWNER IMPLICATION: delivery, transport, foundations and installation are all inside the quotation, and the eight-week factory build is weather-independent. The gating condition is crane access, since the pod arrives finished. Confirm what interior fit-out and electrical work the quotation covers, as the published material addresses the building and its base rather than the fit-out.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
+    },
+    "warranty": {
+     "text": "STRUCTURAL WARRANTY. DURATION: 10 years structural, with a separate 3 year appliance warranty. Recorded as published: the supplier provides a 10-year structural warranty and a 3-year appliance warranty. Nothing inferred. THE APPLIANCE TERM IS THE UNUSUAL PART AND IT IS UNUSUALLY GENEROUS: across this layer, fitted equipment is normally where cover collapses — Sanctum drops fixtures and fittings to twelve months, Garden Rooms drops window and door mechanicals to twelve months, Timber Living excludes appliance manufacturer terms entirely. Three years on appliances is the longest non-structural component term recorded from an Irish supplier. Not inferred. HOMEOWNER IMPLICATION: on a studio pod the appliances are the parts that fail first and the parts most suppliers exclude. Three years is worth having in writing — ask which items count as appliances.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
+    },
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. The Pod Factory is an Irish garden pod manufacturer trading into the Republic. Nothing inferred. HOMEOWNER IMPLICATION: confirm delivery, siting and installation for your county — pods are delivered complete, so access matters.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
     }
    },
    "price": null,
@@ -72319,9 +72318,7 @@
    "qualificationTier": "WITH_CAVEAT",
    "priceEvidenceState": "missing",
    "qualificationCaveats": [
-    "No usable price is recorded.",
-    "Evidence reaches supplier-level rather than this exact product.",
-    "Product URL is missing; product identity is established by other evidence."
+    "No usable price is recorded."
    ],
    "priceRecordIds": [],
    "priceRecordIdsAvailable": 0,
