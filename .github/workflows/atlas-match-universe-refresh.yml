@@ -214,6 +214,17 @@ jobs:
       # ISSUE 005 PIECE D4b — THE SECOND GATE, AND IT RUNS BEFORE ANY COPY.
       # A separate validator for a separate contract. The core validator above
       # is untouched: this neither weakens it nor re-points it.
+      # 26 Dec 2026: the exact review list (added, removed and changed products by id and name), printed to the run
+      # log so the founder can review a verify-only run without downloading the artefact. Output only.
+      - name: Print the catalogue review list
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/diff_universe.py \
+            --candidate "${{ steps.outdir.outputs.path }}/$PRODUCTION_FILE" \
+            --production "$PRODUCTION_FILE" \
+            --out "${{ steps.outdir.outputs.path }}/review-list.txt"
+
       - name: Validate the detail evidence candidate
         id: validate_detail
         run: |
@@ -361,6 +372,7 @@ jobs:
             ${{ steps.outdir.outputs.path }}/garden-room-detail-index-v1.json
             ${{ steps.outdir.outputs.path }}/garden-room-detail-suppliers-v1.json
             ${{ steps.outdir.outputs.path }}/partition-validation-summary.txt
+            ${{ steps.outdir.outputs.path }}/review-list.txt
           if-no-files-found: warn
           retention-days: 7
 
