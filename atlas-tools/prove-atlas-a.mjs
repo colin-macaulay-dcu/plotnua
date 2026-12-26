@@ -316,8 +316,13 @@ else {
     // 26 Dec 2026 (founder authorisation, Colin MacAulay, Batch 23 all-four release): the new All About Outdoors Honesty record
     // (recdVIxRHcL2ywdCm) carries one irishAvailability read, Organisation-Wide (the same company-wide evidence as Gila), a
     // scope-limited read: +1. Measured before and after the targeted publication: 1,528 -> 1,529; no other record moved.
-    refused === 1529 ? ok('1,529 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,529 scope-limited refusals, measured ' + refused);
+    // 26 Dec 2026 (founder authorisation, Colin MacAulay, Luka Nest release): the five new Luka Nest stock units
+    // (recY12550NkiyflNF, recDhCQoioUbd7pFn, recTGrsBDjU6KhtEi, recbGwBpDUBdf8pZx, recJlnjk0an4BMApk) each carry one
+    // irishAvailability read, Organisation-Wide (lukanest.ie: 'delivery across Ireland in approximately 2 weeks'), a
+    // scope-limited read: +5. Decomposed before the number moved: the same five records published without those feature
+    // values measured 1,529 (targeted update 20261226-222100, superseded release candidate cb10a623); with them, 1,534. No other record moved.
+    refused === 1534 ? ok('1,534 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,534 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
     // Twelve Steeltech configurations add three model-level evidence reads each.
     allowed === 733 ? ok('733 model-level established reads allowed')
