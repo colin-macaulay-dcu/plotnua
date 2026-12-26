@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 657,
- "eligibleCount": 645,
+ "sourceGardenRoomCount": 658,
+ "eligibleCount": 646,
  "highConfidenceCount": 216,
- "withCaveatCount": 429,
+ "withCaveatCount": 430,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -17,22 +17,22 @@
   "G": 5,
   "C": 3
  },
- "confirmedIrishAvailabilityCount": 332,
+ "confirmedIrishAvailabilityCount": 333,
  "unknownIrishAvailabilityCount": 325,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
- "missingPriceCount": 224,
+ "missingPriceCount": 225,
  "priceEvidenceSummary": {
   "verified": 339,
   "present-unverified": 67,
   "quote-only": 15,
-  "missing": 224
+  "missing": 225
  },
  "quoteOnlyPriceCount": 15,
  "organisationCount": 76,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "eb3bd97d9770c91dc783d9a02dcfc7b0115f4847586c904d9fb3fd72ca0def3c",
+ "governedDigest": "994b930d2b6f1bea9f3903f30765cd8a4d94b1fbbc31a7a375ed7e7a3ce324a0",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -52651,6 +52651,110 @@
     "basisLeadPhrase": null
    },
    "priceState": "not-verified"
+  },
+  {
+   "id": "recdVIxRHcL2ywdCm",
+   "name": "Honesty Timber Garden Room 4 × 4 m Apex",
+   "organisation": "All About Outdoors",
+   "productId": "recdVIxRHcL2ywdCm",
+   "productCode": "",
+   "productName": "Honesty Timber Garden Room 4 × 4 m Apex",
+   "productType": "Log Cabin",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "reccM9Gg66ZuZC0m3",
+     "name": "All About Outdoors"
+    }
+   ],
+   "productUrl": "https://allaboutoutdoors.ie/product/honesty-timber-garden-room-apex-roof/",
+   "verificationStatus": "Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "Irish availability is confirmed by recorded evidence.",
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: All About Outdoors."
+    ],
+    "caveats": [
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "confirmed",
+     "irishAvailabilityBasis": "AVAILABLE IN REPUBLIC OF IRELAND. Irish timber cabin supplier. Nothing inferred. LIMITATION: no county coverage list published. HOMEOWNER IMPLICATION: confirm delivery, assembly and base requirements.",
+     "irishAvailabilityScope": "Organisation-Wide",
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 1,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {
+    "irishAvailability": {
+     "text": "AVAILABLE IN REPUBLIC OF IRELAND. Irish timber cabin supplier. Nothing inferred. HOMEOWNER IMPLICATION: confirm delivery, assembly and base requirements.",
+     "number": null,
+     "unit": null,
+     "evidenceScope": "Organisation-Wide"
+    }
+   },
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": "Yes",
+   "irishAvailability": true,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
   },
   {
    "id": "recYDEfa3KQoMd5Sd",

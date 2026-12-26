@@ -660,6 +660,11 @@ def add_products():
     ap.add_argument('--cards', required=True)
     ap.add_argument('--snapshot', required=True)
     ap.add_argument('--universe', default=str(ROOT / 'garden-room-recommendation-universe-v1.json'))
+    # --join-maker (26 Dec 2026, founder instruction, Batch 23): add exactly ONE named building to ONE named maker that is
+    # already in the gallery. The maker's own record may change only by its products list gaining that one building at the
+    # end; its name, website, location and coverage are carried over unchanged. Every other maker, building and home is
+    # still carried over byte-for-byte (the boundary check below is unchanged except for that one list).
+    ap.add_argument('--join-maker', default=None, help='existing maker key that the single added building joins')
     a = ap.parse_args()
     src = LIVING.read_text(encoding='utf-8')
     m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
@@ -684,7 +689,19 @@ def add_products():
             raise SystemExit('add: %s is not in the Atlas read' % c['id'])
     new_makers, new_products = room_entries(cards, uni, orgs, prod_org, pricing)
     clash = sorted(set(new_makers) & keys)
-    if clash:
+    joined = None
+    if a.join_maker:
+        if len(cards) != 1 or len(new_products) != 1:
+            raise SystemExit('add: --join-maker adds exactly one building; %d given' % len(cards))
+        if sorted(new_makers) != [a.join_maker] or clash != [a.join_maker]:
+            raise SystemExit('add: --join-maker %s: the building belongs to %s, not to that existing maker'
+                             % (a.join_maker, sorted(new_makers)))
+        joined = (a.join_maker, new_products[0]['id'])
+        for mk in data['makers']:
+            if mk['key'] == a.join_maker:
+                mk['products'] = mk['products'] + [joined[1]]
+        new_makers = {}
+    elif clash:
         raise SystemExit('add: maker(s) %s are already in the gallery; adding to an existing range needs a full build' % clash)
     data['makers'] = sorted(data['makers'] + list(new_makers.values()), key=lambda mk: mk['name'].lower())
     data['products'] = data['products'] + new_products
@@ -695,13 +712,18 @@ def add_products():
     old_p = {p['id']: p for p in before['products']}
     for mk in data['makers']:
         if mk['key'] in old_m and mk != old_m[mk['key']]:
+            if joined and mk['key'] == joined[0] and mk == dict(old_m[mk['key']], products=old_m[mk['key']]['products'] + [joined[1]]):
+                continue
             raise SystemExit('add: existing maker %s would change' % mk['key'])
+    if joined and len(data['makers']) != len(before['makers']):
+        raise SystemExit('add: --join-maker must not add or remove a maker')
     for p in data['products']:
         if p['id'] in old_p and p != old_p[p['id']]:
             raise SystemExit('add: existing building %s would change' % p['id'])
     if data['homes'] != before['homes'] or any(data.get(k) != before.get(k) for k in before if k not in ('makers', 'products', 'choices')):
         raise SystemExit('add: something outside the Garden Rooms makers and buildings would change')
-    print('added %d maker(s), %d building(s): %s' % (len(new_makers), len(new_products), ', '.join(sorted(new_makers))))
+    print('added %d maker(s), %d building(s): %s%s' % (len(new_makers), len(new_products), ', '.join(sorted(new_makers)),
+          (' (joined existing maker %s: %s)' % joined) if joined else ''))
     return write_living(data)
 
 

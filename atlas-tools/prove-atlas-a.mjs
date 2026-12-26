@@ -313,8 +313,11 @@ else {
     // 24 Dec 2026 (founder authorisation, Colin MacAulay): Monaco 28 (recQmO34TajMZh10v) gains one deliveryBasis read,
     // Organisation-Wide (Gardenhouse24's company-wide delivery terms), a scope-limited read: +1 (Organisation-Wide 1211 -> 1212).
     // Decomposed before the number moved: with that read removed the corpus measures 1,527 and 733; no other record moved.
-    refused === 1528 ? ok('1,528 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
-                     : bad('expected 1,528 scope-limited refusals, measured ' + refused);
+    // 26 Dec 2026 (founder authorisation, Colin MacAulay, Batch 23 all-four release): the new All About Outdoors Honesty record
+    // (recdVIxRHcL2ywdCm) carries one irishAvailability read, Organisation-Wide (the same company-wide evidence as Gila), a
+    // scope-limited read: +1. Measured before and after the targeted publication: 1,528 -> 1,529; no other record moved.
+    refused === 1529 ? ok('1,529 scope-limited established reads REFUSED ' + JSON.stringify(byScope))
+                     : bad('expected 1,529 scope-limited refusals, measured ' + refused);
     // Eight Sprout Pod configurations add three model-level evidence reads each.
     // Twelve Steeltech configurations add three model-level evidence reads each.
     allowed === 733 ? ok('733 model-level established reads allowed')

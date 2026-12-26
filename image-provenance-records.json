@@ -56145,6 +56145,234 @@
         "date": "2026-12-26",
         "attests": "Reviewed pods4u-garden-room.png (web file 4ae1298b572b1034.webp) and approved it as a range-level AI illustration (founder approval of the Nuhaus, Aeropods and Pods4U Garden Rooms visual previews, 26 Dec 2026) and approved the narrow prompt-unavailable exception for exactly this file (PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3). Recorded differences: Range-level concept, not a replica: vertical red-cedar boards, a flat roof with a slim anthracite fascia, anthracite sliding doors, a letterbox window with a sill and black wall lights follow the official Pods4U garden-pod photos on https://www.pods4u.ie/projects-2/garden-pods. No cedar-framed overhang is shown (the range includes both variants); no size is shown or implied. The garden pods are not dwellings; the separate apartment pod stays held from Garden Homes."
       }
+    },
+    {
+      "asset": "assets/img/68be441f4fa2e18e.webp",
+      "sha256": "68be441f4fa2e18ead9e8b2385771e048a34a6cffe4cbfaf7e26ab9d70136010",
+      "bytes": 184410,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 23 default maker-card concept illustration (I1), Garden Rooms: Honesty Timber Garden Room 4 x 4 m Apex (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+      "atlas_product_id": "recdVIxRHcL2ywdCm",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Edit this existing original private Garden Rooms editorial illustration. Keep the original cabin and perspective. Change each sash in the paired front window and the visible side windows from two columns by three rows to exactly two columns by two rows of panes per sash: one vertical and one horizontal muntin per sash. Do the same for the single door's upper glazing, keeping lower timber solid. Slightly widen door to visually represent 850 mm against 4 m frontage. Add a subtle second downpipe to opposite roof corner and a small timber finial at the front gable ridge. Keep neutral grey roof low-key as illustrative finish. Entire building with margin. Maintain photoreal editorial quality; no labels or watermarks.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (its own earlier prompts are not recorded here). No supplier image was ever an image-generation input; official supplier images, plans and specifications were used for visual QA only. The C2PA manifest records no ingredient, so the edit input rests on the founder's statement, not on embedded metadata."
+      },
+      "reference_inputs": [
+        "exec-29eac816-7294-4c49-80a8-1c444f2d4a7d.png (AI-generated prior draft by PlotNua, sha256 6b7a1fba9a4e0e01b6cf92a70145e4c2ecc6855d351231f7c689387237430849; not a supplier photograph)"
+      ],
+      "product_source": "https://allaboutoutdoors.ie/product/honesty-timber-garden-room-apex-roof/",
+      "original": {
+        "filename": "exec-84f379d7-0750-48f1-b49f-b255b7b706b1.png",
+        "sha256": "127e73a7f617b4e50083d4cbaf7c20bd2d13faf27e63d39bb1c618d4bb41600f",
+        "bytes": 2512957,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-84f379d7-0750-48f1-b49f-b255b7b706b1.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC, signed 2026-12-26T19:40:20 UTC; actions c2pa.created, c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "68be441f4fa2e18ead9e8b2385771e048a34a6cffe4cbfaf7e26ab9d70136010"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-008, All About Outdoors, unanswered). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recdVIxRHcL2ywdCm on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-84f379d7-0750-48f1-b49f-b255b7b706b1.png (web file 68be441f4fa2e18e.webp) and approved it, with the other three Batch 23 illustrations, for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23). Recorded differences: Credible model likeness, not an exact replica. Front window of two sashes with 2 x 2 panes each, door with a 2 x 2 glazed upper half over vertical boards (leaf reads about 0.85 m, estimated), apex roof with purlin ends, finial and bronze-coloured gutters follow the official renders and specification. The side window reads 2 x 3 panes per sash (render 2 shows 1 x 3); the finial is turned rather than simply pointed; downpipes sit at the front ends of both eaves (render 2 shows both ends of one eaves side). The roof finish is illustrative: the base guide price includes no roof covering (none, bitumen shingles or steel are options)."
+      }
+    },
+    {
+      "asset": "assets/img/16ba3a86c9a5cec7.webp",
+      "sha256": "16ba3a86c9a5cec79727f274a19f5235d30d249293cd9a6464295e31d81429f2",
+      "bytes": 260730,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 23 default maker-card concept illustration (I2), Garden Rooms: Eco Garden Room 3 x 3 m (Thermowood finish) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+      "atlas_product_id": "recH01pLG7Ge59UPk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Edit this existing original private Garden Rooms editorial illustration. Keep architecture, camera and warm vertical Thermowood. Move the French double doors horizontally to exactly centre of the facade inside the timber frame, visibly equal timber widths on either side in facade plane, and widen to approx 1.4m of 3m frontage. Replace narrow slot in left side wall with two-pane taupe grey window, about 1.2m wide by 1.0m high with one vertical divider and no horizontal divider, near middle of side wall, top aligned to door head. Keep full building in frame. Maintain photoreal editorial quality; no labels or watermarks.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (its own earlier prompts are not recorded here). No supplier image was ever an image-generation input; official supplier images, plans and specifications were used for visual QA only. The C2PA manifest records no ingredient, so the edit input rests on the founder's statement, not on embedded metadata."
+      },
+      "reference_inputs": [
+        "exec-49fc5c24-baab-4c40-ba34-7cb19f0b0df8.png (AI-generated prior draft by PlotNua, sha256 bb7aba53dce6940df487170cbc542686d49304d9be03b3578b0e1e0546a33014; not a supplier photograph)"
+      ],
+      "product_source": "https://ecohouse.ie/product/garden-room-3x3m/",
+      "original": {
+        "filename": "exec-78ad9ed7-a932-43e1-9b6d-d97cc134f2b1.png",
+        "sha256": "0e0aec953748e774e12ddf379aeba862b8e04c57ed810288b4012fcb6248597b",
+        "bytes": 2896703,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-78ad9ed7-a932-43e1-9b6d-d97cc134f2b1.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC, signed 2026-12-26T19:41:13 UTC; actions c2pa.created, c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "16ba3a86c9a5cec79727f274a19f5235d30d249293cd9a6464295e31d81429f2"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (C2-FIRST-ECOHOUSE-20261002, unanswered). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recH01pLG7Ge59UPk on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-78ad9ed7-a932-43e1-9b6d-d97cc134f2b1.png (web file 16ba3a86c9a5cec7.webp) and approved it, with the other three Batch 23 illustrations, for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23). Recorded differences: Credible model likeness, not an exact replica. Vertical thermowood cladding, a deep projecting picture-frame surround, grey glazed French doors centred within it (as in the front-on render), a two-pane grey casement on the left wall with its head level with the door head, and a flat roof with a dark edge follow the official renders. The doors read about 1.6 m wide (estimated) against about 1.4 m in the front-on render; the left window reads large and sits towards the front half of the wall. The product is sold as 3 m x 3 m while the render files are labelled 3.0m x 3.3m (unconfirmed; probably including the projecting frame)."
+      }
+    },
+    {
+      "asset": "assets/img/25921ec9e4cc7d69.webp",
+      "sha256": "25921ec9e4cc7d695d3a026e9b7ac83ba31967f70e8d42fb1068006d71523e33",
+      "bytes": 171402,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 23 default maker-card concept illustration (I3), Garden Rooms: Studio / Office 18 m2 (NuaPod 18 m2, one room) (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+      "atlas_product_id": "recMhBmKexZEDt9nL",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Edit ONLY the position of the sliding glass door on the broad charcoal front wall. Shift the entire intact two-panel silver sliding door horizontally right by approximately one quarter of its own width, so the door frame centre is at 47% of the front facade’s width measured between the left and right front corners. Leave size, grey frame, floor and all other features unchanged. Continue charcoal siding where the door was. Keep the two-pane window on right end wall, roof, crop, landscape and camera position unchanged.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (its own earlier prompts are not recorded here). No supplier image was ever an image-generation input; official supplier images, plans and specifications were used for visual QA only. The C2PA manifest records no ingredient, so the edit input rests on the founder's statement, not on embedded metadata. Two-step edit history (founder-stated): exec-cd43fcdf-1b6c-4cbd-8c70-05d8ebd3cf0c.png -> exec-8d2c441c-1749-4867-97da-d0db1bbcd41b.png (intermediate, not published; its prompt, supplied by the founder: \"Edit this existing original private Garden Rooms editorial illustration. Keep charcoal cladding, building and setting. Move existing front sliding glazed door slightly left of wall centre by approx 0.15m, keep 2m width by 2.1m. Move the existing RIGHT end-wall window noticeably toward the back away from the front corner, near right side of image. It must have precisely two side-by-side panes, one subtly wider opening sash (600 mm) and one fixed pane (530 mm); a clearly visible vertical mullion, no horizontal bars. 1.13m × 1.10m with sill 1.00m above floor. Keep full building in frame. Maintain photoreal editorial quality; no labels or watermarks.\") -> this file."
+      },
+      "reference_inputs": [
+        "exec-8d2c441c-1749-4867-97da-d0db1bbcd41b.png (AI-generated prior draft by PlotNua, sha256 1be7cd26d82623704b4ec43053d4cf33858aeb4752b7bdcef9f0f162d278c7df; not a supplier photograph)"
+      ],
+      "product_source": "https://homemodular.ie/nuapod/",
+      "original": {
+        "filename": "exec-bf38b4aa-642e-4551-b0c7-5b46abec99fb.png",
+        "sha256": "c3a052ca72bd26d3aa19e2dd4728389e54dc2f94f8ecfd99f172f81cfb7382fa",
+        "bytes": 2358023,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-bf38b4aa-642e-4551-b0c7-5b46abec99fb.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC, signed 2026-12-26T19:43:31 UTC; actions c2pa.created, c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "25921ec9e4cc7d695d3a026e9b7ac83ba31967f70e8d42fb1068006d71523e33"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-044, Home Modular, unanswered). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recMhBmKexZEDt9nL on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-bf38b4aa-642e-4551-b0c7-5b46abec99fb.png (web file 25921ec9e4cc7d69.webp) and approved it, with the other three Batch 23 illustrations, for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23). Recorded differences: Credible model likeness, not an exact replica. Charcoal horizontal panels, flat roof with fascia, gutter and downpipe, a grey two-panel sliding door about 2.0 m wide and a two-light grey window set behind mid-wall on the right end wall with its sill about 1.0-1.2 m above the floor (estimated) follow the official plan and specification. The door centre sits about 0.3 m right of the front centre (estimated, about 56% of the frontage; the final prompt asked for 47%); the illustrative plan reads about 0.15 m left of centre. Openings are fitted 'to the approved layout for each project'; the sash side and floor height are not published. A lit, empty interior shows through the door."
+      }
+    },
+    {
+      "asset": "assets/img/56e8936b22dde617.webp",
+      "sha256": "56e8936b22dde6176eb9a61ebb33e7c0f38cc8b6057979059e14e252fa484306",
+      "bytes": 226830,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Batch 23 default maker-card concept illustration (I4), Garden Rooms: 2m Cedar home office (credible model likeness of one possible configuration, not an exact replica)",
+      "decision_ref": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+      "atlas_product_id": "recToZjhvh3r0TiFa",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT), image edit",
+        "date": "2026-12-26"
+      },
+      "prompt": "Edit this existing original private Garden Rooms editorial illustration. Retain cedar and charcoal low single pitch roof. Separate the existing tall narrow front sidelight from the door: replace the joined frame by a continuous visible strip of vertical cedar cladding between the independent dark framed tall sidelight on the left and full-height glazed door to its right. Mount one small dark wall light on the cedar strip between these openings, moving the existing far-left light there. Add one low simple entrance step directly below the door. Increase apparent right-wall depth relative to 2m frontage, preserve slender high right side slot. Entire building in frame. Maintain photoreal editorial quality; no labels or watermarks.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact final generation prompt supplied by Colin MacAulay (founder) on 26 Dec 2026 and stored word for word in the prompt field. The final call was an edit: its only image input was the AI-generated prior draft named in reference_inputs (its own earlier prompts are not recorded here). No supplier image was ever an image-generation input; official supplier images, plans and specifications were used for visual QA only. The C2PA manifest records no ingredient, so the edit input rests on the founder's statement, not on embedded metadata."
+      },
+      "reference_inputs": [
+        "exec-18a7629f-33c3-40e4-bb41-29fad57127f5.png (AI-generated prior draft by PlotNua, sha256 678687ea6d99ff1b3ee8dadb09eb0d0b7e86e664647eaa5916a33f5d40da6372; not a supplier photograph)"
+      ],
+      "product_source": "https://sproutpod.ie/gallery",
+      "original": {
+        "filename": "exec-5016d3eb-57e9-48f0-8760-fe89f148614b.png",
+        "sha256": "44361e23f779190f5515e0e4ac17bb2512b930dd24627c78ccef5d71f2c944bc",
+        "bytes": 2923274,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-5016d3eb-57e9-48f0-8760-fe89f148614b.png (hash verified in the build workspace, 26 Dec 2026)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC, signed 2026-12-26T19:40:47 UTC; actions c2pa.created, c2pa.converted, c2pa.watermarked.unbound; 0 ingredients (the edit input is not recorded in the embedded manifest); validation Valid."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1536 x 1024, 3:2) RGB, centre crop to 4:3 (box [85, 0, 1450, 1024]), LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "56e8936b22dde6176eb9a61ebb33e7c0f38cc8b6057979059e14e252fa484306"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (OUTREACH-SPROUT-POD-20261002, unanswered). No supplier image was an image-generation input at any step."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 26 Dec 2026, for Atlas record recToZjhvh3r0TiFa on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-26",
+        "attests": "Reviewed exec-5016d3eb-57e9-48f0-8760-fe89f148614b.png (web file 56e8936b22dde617.webp) and approved it, with the other three Batch 23 illustrations, for the live default Living in the Garden maker grid as a clearly labelled AI concept illustration on that building only; credible model likeness, not an exact replica (PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23). Recorded differences: Credible model likeness, not an exact replica. Vertical cedar cladding, a flat single-pitch roof with a dark fascia, a separate tall narrow fixed light and a full-height dark glazed door right of centre divided by a cedar strip carrying a wall light, a high slot window on the side wall and a low step follow the official gallery image. A second front wall light sits right of the door (the gallery shows one front light); there are no wall lights beside the side slot (the gallery shows two); the step has a timber tread (the gallery step is grey). Depth and height are not published; 'Compact Office' is not a published configuration."
+      }
     }
   ],
   "legacy_undeclared": [

@@ -951,6 +951,18 @@ const FOUNDER_LG_BATCH19_DECISION = "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-19";
 const FOUNDER_LG_BATCH19_CARDS = [
   {"sha256": "7dfaa5e6e8587c0902542881dd50de139fa1d3116351def2154825b4e1474cc5", "asset": "assets/img/7dfaa5e6e8587c09.webp", "original_sha256": "efe12553776b2f660b1c7ef2309e85bddce37c5c9babaeeeb67cfb07cf244282", "product_id": "recXmUXm5FxCPWIKK", "organisation": "Dunster House", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": ["exec-6850fc94-084f-437f-8ba4-3f6f2a90bdea.png (AI-generated prior draft by PlotNua, sha256 1da8e2088ef013bc57aad703022d6916c812e6ea3387f7cacd9136fd7e0cd977; not a supplier photograph)"]}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH19_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
+/* PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23 (Colin MacAulay, 26 Dec 2026): four founder-approved OpenAI ImageGen concept illustrations, published together
+   (credible model likenesses, not exact replicas: All About Outdoors Honesty 4 x 4 m Apex, Ecohouse Eco Garden Room 3 x 3 m Thermowood, Home Modular
+   Studio / Office 18 m2, Sprout Pod 2m Cedar) each on its own building's Living in the Garden gallery listing only (Garden Rooms default card); temporary
+   until verified supplier images are cleared. Each is an image edit whose only input was one PlotNua AI draft (ai_inputs); no supplier image was an
+   input (founder-stated; the C2PA manifests record 0 ingredients). Record: governance/PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23.md. */
+const FOUNDER_LG_BATCH23_DECISION = "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23";
+const FOUNDER_LG_BATCH23_CARDS = [
+  {"sha256": "68be441f4fa2e18ead9e8b2385771e048a34a6cffe4cbfaf7e26ab9d70136010", "asset": "assets/img/68be441f4fa2e18e.webp", "original_sha256": "127e73a7f617b4e50083d4cbaf7c20bd2d13faf27e63d39bb1c618d4bb41600f", "product_id": "recdVIxRHcL2ywdCm", "organisation": "All About Outdoors", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": ["exec-29eac816-7294-4c49-80a8-1c444f2d4a7d.png (AI-generated prior draft by PlotNua, sha256 6b7a1fba9a4e0e01b6cf92a70145e4c2ecc6855d351231f7c689387237430849; not a supplier photograph)"]},
+  {"sha256": "16ba3a86c9a5cec79727f274a19f5235d30d249293cd9a6464295e31d81429f2", "asset": "assets/img/16ba3a86c9a5cec7.webp", "original_sha256": "0e0aec953748e774e12ddf379aeba862b8e04c57ed810288b4012fcb6248597b", "product_id": "recH01pLG7Ge59UPk", "organisation": "Ecohouse Building Systems", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": ["exec-49fc5c24-baab-4c40-ba34-7cb19f0b0df8.png (AI-generated prior draft by PlotNua, sha256 bb7aba53dce6940df487170cbc542686d49304d9be03b3578b0e1e0546a33014; not a supplier photograph)"]},
+  {"sha256": "25921ec9e4cc7d695d3a026e9b7ac83ba31967f70e8d42fb1068006d71523e33", "asset": "assets/img/25921ec9e4cc7d69.webp", "original_sha256": "c3a052ca72bd26d3aa19e2dd4728389e54dc2f94f8ecfd99f172f81cfb7382fa", "product_id": "recMhBmKexZEDt9nL", "organisation": "Home Modular", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": ["exec-8d2c441c-1749-4867-97da-d0db1bbcd41b.png (AI-generated prior draft by PlotNua, sha256 1be7cd26d82623704b4ec43053d4cf33858aeb4752b7bdcef9f0f162d278c7df; not a supplier photograph)"]},
+  {"sha256": "56e8936b22dde6176eb9a61ebb33e7c0f38cc8b6057979059e14e252fa484306", "asset": "assets/img/56e8936b22dde617.webp", "original_sha256": "44361e23f779190f5515e0e4ac17bb2512b930dd24627c78ccef5d71f2c944bc", "product_id": "recToZjhvh3r0TiFa", "organisation": "Sprout Pod", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": ["exec-18a7629f-33c3-40e4-bb41-29fad57127f5.png (AI-generated prior draft by PlotNua, sha256 678687ea6d99ff1b3ee8dadb09eb0d0b7e86e664647eaa5916a33f5d40da6372; not a supplier photograph)"]}
+].map(card => ({ ...card, decision: FOUNDER_LG_BATCH23_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
 /* PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH (Colin MacAulay, 26 Dec 2026): one founder-approved OpenAI ImageGen project-level concept illustration (Garden Pod
    Solutions, Co. Meath garden entertainment project; not a replica, and not the separate 12 m2 product, which stays on its founder publication hold) on its own
    building's Living in the Garden gallery listing only (Garden Rooms default card); temporary until a verified supplier image is cleared. Text prompt only, no image
@@ -975,15 +987,15 @@ const FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS = Object.freeze([
 ].map(card => Object.freeze({ ...card, decision: FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' })));
 const promptUnavailableCard = r => r && FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS.find(c => r.sha256 === c.sha256 && r.asset === c.asset
   && r.decision_ref === c.decision && r.atlas_product_id === c.product_id);
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, FOUNDER_RETREAT_C11].find(card =>
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, FOUNDER_RETREAT_C11].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
@@ -1517,6 +1529,23 @@ const LG_B19 = (() => {
     if (rec.items.length !== FOUNDER_LG_BATCH19_CARDS.length) return { error: 'Batch 19 record and pinned cards differ in number' };
     return { rec };
   } catch (e) { return { error: 'Batch 19 record unreadable (' + e.message + ')' }; }
+})();
+/* PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
+const LG_B23_FILE = 'governance/living-garden-batch-23-use-2026-12-26.json';
+const LG_B23_SHA = '85dae7fb55c7816f5547806d6d484a7fcd5b45c2b2c20a6687f3015d5390683c';
+const LG_B23 = (() => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
+  try {
+    const raw = readFileSync(join(ROOT, LG_B23_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_B23_SHA) return { error: 'Batch 23 record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== FOUNDER_LG_BATCH23_DECISION || rec.page !== LG_PAGE || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-26')
+      return { error: 'Batch 23 record is not the pinned decision' };
+    for (const i of rec.items) if (!FOUNDER_LG_BATCH23_CARDS.some(c => c.asset === i.asset && c.sha256 === i.sha256 && c.product_id === i.atlas_product_id))
+      return { error: `Batch 23 record names ${i.asset}, which the pinned cards do not` };
+    if (rec.items.length !== FOUNDER_LG_BATCH23_CARDS.length) return { error: 'Batch 23 record and pinned cards differ in number' };
+    return { rec };
+  } catch (e) { return { error: 'Batch 23 record unreadable (' + e.message + ')' }; }
 })();
 /* PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
 const LG_GPS_FILE = 'governance/living-garden-gps-meath-use-2026-12-26.json';
@@ -2457,6 +2486,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const g = lgUseBatch(LG_B19, records.find(x => x.asset === i.asset));
       if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
     }
+    /* PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23: four more, bound the same way. */
+    if (!LG_B23 || LG_B23.error) problems.push((LG_B23 && LG_B23.error) || 'Batch 23 record unreadable');
+    else for (const i of LG_B23.rec.items) {
+      const g = lgUseBatch(LG_B23, records.find(x => x.asset === i.asset));
+      if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
+    }
     /* PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3: three more, bound the same way. */
     if (!LG_PU || LG_PU.error) problems.push((LG_PU && LG_PU.error) || 'Prompt-unavailable record unreadable');
     else for (const i of LG_PU.rec.items) {
@@ -2484,7 +2519,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     }
     for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
     if (problems.length) bad(N, problems.slice(0, 5).join('; '));
-    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9 + Batch 10 + Batch 11 + Batch 12 + Batch 13 + Batch 14 + Batch 15 + Batch 16 + Batch 17 + Batch 18 + Batch 19 + GPS Co. Meath + 3 prompt-unavailable), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
+    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9 + Batch 10 + Batch 11 + Batch 12 + Batch 13 + Batch 14 + Batch 15 + Batch 16 + Batch 17 + Batch 18 + Batch 19 + Batch 23 + GPS Co. Meath + 3 prompt-unavailable), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
   }
 }
 

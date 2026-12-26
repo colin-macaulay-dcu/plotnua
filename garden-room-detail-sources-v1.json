@@ -6,9 +6,9 @@
   "categories": [
     "sources"
   ],
-  "productCount": 349,
+  "productCount": 350,
   "recordCounts": {
-    "sources": 349
+    "sources": 350
   },
   "products": {
     "recrZuGDCLuEY9w70": {
@@ -1214,6 +1214,12 @@
     "recerG20eefrISl2y": {
       "sources": {
         "text": "DoneDeal trader listing 36662852 (Contain Yourself, Limerick), state Published, '\u20ac7,400 + VAT', rechecked live 20 Dec 2026. Marketplace evidence, not a first-party page.",
+        "evidenceScope": null
+      }
+    },
+    "recdVIxRHcL2ywdCm": {
+      "sources": {
+        "text": "https://allaboutoutdoors.ie/product/honesty-timber-garden-room-apex-roof/ (official product page, read 26 Dec 2026: technical specification table)",
         "evidenceScope": null
       }
     },

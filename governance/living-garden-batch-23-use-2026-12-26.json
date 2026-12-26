@@ -1,0 +1,106 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Four founder-approved ChatGPT ImageGen edits in /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/, each an edit whose only image input was one earlier PlotNua AI draft (reference_inputs; founder-stated, 26 Dec 2026). No supplier image was ever an image-generation input; official supplier images, plans and specifications were used for side-by-side visual QA only. Each file carries one valid OpenAI C2PA manifest (created, trainedAlgorithmicMedia; converted; watermarked) with 0 ingredients, so the edit input is recorded from the founder's statement, not from embedded metadata. Private QA: claude/living-in-the-garden-batch-23-private-review-2026-12-26.md. Honesty (recdVIxRHcL2ywdCm) was added to Atlas and the gallery on 26 Dec 2026 by founder instruction so its illustration binds to the correct model; it is the All About Outdoors default lead (lg-editorial-leads.json) and Gila stays in the range.",
+ "statement": "Colin explicitly approves all four final Batch 23 illustrations for publication together: Honesty exec-84f379d7, Ecohouse exec-78ad9ed7, NuaPod exec-bf38b4aa, Sprout exec-5016d3eb. Use exact reviewed files and AI disclosure. ... Keep scope Batch 23, preserve holds and unrelated catalogue data. If Honesty needs catalogue registration use reviewed draft under existing All About Outdoors maker without altering Gila or publishing unverified fields.",
+ "held": "Every other card and image, including the earlier drafts named in reference_inputs (inputs only, not published) and the intermediate NuaPod edit exec-8d2c441c (input only).",
+ "not_approved": "Any other card; individual maker pages; any other page, building, image, crop or derivative; Atlas changes beyond the minimal Honesty record.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "I1",
+   "asset": "assets/img/68be441f4fa2e18e.webp",
+   "sha256": "68be441f4fa2e18ead9e8b2385771e048a34a6cffe4cbfaf7e26ab9d70136010",
+   "atlas_product_id": "recdVIxRHcL2ywdCm",
+   "collection": "rooms",
+   "organisation": "All About Outdoors",
+   "product": "Honesty Timber Garden Room 4 x 4 m Apex",
+   "source_file": "exec-84f379d7-0750-48f1-b49f-b255b7b706b1.png",
+   "original_file": "exec-84f379d7-0750-48f1-b49f-b255b7b706b1.png",
+   "original_sha256": "127e73a7f617b4e50083d4cbaf7c20bd2d13faf27e63d39bb1c618d4bb41600f",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-29eac816-7294-4c49-80a8-1c444f2d4a7d.png (AI-generated prior draft by PlotNua, sha256 6b7a1fba9a4e0e01b6cf92a70145e4c2ecc6855d351231f7c689387237430849; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked side by side against the official renders https://allaboutoutdoors.ie/wp-content/uploads/2026/11/honesty-garden-room-1.jpg and honesty-garden-room-2.jpg and the product page specification (4 x 4 m floor, 2160 mm walls, apex roof, 2 windows 1380 x 1050 mm, door 850 x 1920 mm) (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica.",
+    "Front window of two sashes with 2 x 2 panes each, door with a 2 x 2 glazed upper half over vertical boards (leaf reads about 0.85 m, estimated), apex roof with purlin ends, finial and bronze-coloured gutters follow the official renders and specification.",
+    "The side window reads 2 x 3 panes per sash (render 2 shows 1 x 3); the finial is turned rather than simply pointed; downpipes sit at the front ends of both eaves (render 2 shows both ends of one eaves side). The roof finish is illustrative: the base guide price includes no roof covering (none, bitumen shingles or steel are options)."
+   ]
+  },
+  {
+   "id": "I2",
+   "asset": "assets/img/16ba3a86c9a5cec7.webp",
+   "sha256": "16ba3a86c9a5cec79727f274a19f5235d30d249293cd9a6464295e31d81429f2",
+   "atlas_product_id": "recH01pLG7Ge59UPk",
+   "collection": "rooms",
+   "organisation": "Ecohouse Building Systems",
+   "product": "Eco Garden Room 3 x 3 m (Thermowood finish)",
+   "source_file": "exec-78ad9ed7-a932-43e1-9b6d-d97cc134f2b1.png",
+   "original_file": "exec-78ad9ed7-a932-43e1-9b6d-d97cc134f2b1.png",
+   "original_sha256": "0e0aec953748e774e12ddf379aeba862b8e04c57ed810288b4012fcb6248597b",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-49fc5c24-baab-4c40-ba34-7cb19f0b0df8.png (AI-generated prior draft by PlotNua, sha256 bb7aba53dce6940df487170cbc542686d49304d9be03b3578b0e1e0546a33014; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked side by side against the official Thermowood renders https://ecohouse.ie/wp-content/uploads/2024/06/ECO-GARDEN-ROOM-3.0m-x-3.3m-3.jpg (front-on), -1-1.jpg, -5.jpg and -top.jpg and the product page (3 m x 3 m, grey uPVC, grey insulated metal roof) (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica.",
+    "Vertical thermowood cladding, a deep projecting picture-frame surround, grey glazed French doors centred within it (as in the front-on render), a two-pane grey casement on the left wall with its head level with the door head, and a flat roof with a dark edge follow the official renders.",
+    "The doors read about 1.6 m wide (estimated) against about 1.4 m in the front-on render; the left window reads large and sits towards the front half of the wall. The product is sold as 3 m x 3 m while the render files are labelled 3.0m x 3.3m (unconfirmed; probably including the projecting frame)."
+   ]
+  },
+  {
+   "id": "I3",
+   "asset": "assets/img/25921ec9e4cc7d69.webp",
+   "sha256": "25921ec9e4cc7d695d3a026e9b7ac83ba31967f70e8d42fb1068006d71523e33",
+   "atlas_product_id": "recMhBmKexZEDt9nL",
+   "collection": "rooms",
+   "organisation": "Home Modular",
+   "product": "Studio / Office 18 m2 (NuaPod 18 m2, one room)",
+   "source_file": "exec-bf38b4aa-642e-4551-b0c7-5b46abec99fb.png",
+   "original_file": "exec-bf38b4aa-642e-4551-b0c7-5b46abec99fb.png",
+   "original_sha256": "c3a052ca72bd26d3aa19e2dd4728389e54dc2f94f8ecfd99f172f81cfb7382fa",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-8d2c441c-1749-4867-97da-d0db1bbcd41b.png (AI-generated prior draft by PlotNua, sha256 1be7cd26d82623704b4ec43053d4cf33858aeb4752b7bdcef9f0f162d278c7df; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked against the official 18 m2 plan https://homemodular.ie/wp-content/themes/nuaform/assets/plans/nuapod/pod-18-open-card.webp (labelled STUDIO / OFFICE, 5.0 x 3.6 m) and the published specification (HM-MH-TS-002: grey lift-and-slide doorset 2,000 x 2,100 mm; casements 1,130 x 1,100 mm, 600 mm sash + 530 mm fixed light, 1,000 mm above floor; external height 3,070 mm) (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica.",
+    "Charcoal horizontal panels, flat roof with fascia, gutter and downpipe, a grey two-panel sliding door about 2.0 m wide and a two-light grey window set behind mid-wall on the right end wall with its sill about 1.0-1.2 m above the floor (estimated) follow the official plan and specification.",
+    "The door centre sits about 0.3 m right of the front centre (estimated, about 56% of the frontage; the final prompt asked for 47%); the illustrative plan reads about 0.15 m left of centre. Openings are fitted 'to the approved layout for each project'; the sash side and floor height are not published. A lit, empty interior shows through the door."
+   ]
+  },
+  {
+   "id": "I4",
+   "asset": "assets/img/56e8936b22dde617.webp",
+   "sha256": "56e8936b22dde6176eb9a61ebb33e7c0f38cc8b6057979059e14e252fa484306",
+   "atlas_product_id": "recToZjhvh3r0TiFa",
+   "collection": "rooms",
+   "organisation": "Sprout Pod",
+   "product": "2m Cedar home office",
+   "source_file": "exec-5016d3eb-57e9-48f0-8760-fe89f148614b.png",
+   "original_file": "exec-5016d3eb-57e9-48f0-8760-fe89f148614b.png",
+   "original_sha256": "44361e23f779190f5515e0e4ac17bb2512b930dd24627c78ccef5d71f2c944bc",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [
+    "exec-18a7629f-33c3-40e4-bb41-29fad57127f5.png (AI-generated prior draft by PlotNua, sha256 678687ea6d99ff1b3ee8dadb09eb0d0b7e86e664647eaa5916a33f5d40da6372; not a supplier photograph)"
+   ],
+   "visual_check_sources": "Credible model likeness checked side by side against the official gallery image https://sproutpod.ie/images/gallery/home-office/sprout-pod-home-office-2m-cedar.jpg (labelled Sprout Pod Home Office, 2m Cedar) (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Credible model likeness, not an exact replica.",
+    "Vertical cedar cladding, a flat single-pitch roof with a dark fascia, a separate tall narrow fixed light and a full-height dark glazed door right of centre divided by a cedar strip carrying a wall light, a high slot window on the side wall and a low step follow the official gallery image.",
+    "A second front wall light sits right of the door (the gallery shows one front light); there are no wall lights beside the side slot (the gallery shows two); the step has a timber tread (the gallery step is grey). Depth and height are not published; 'Compact Office' is not a published configuration."
+   ]
+  }
+ ]
+}

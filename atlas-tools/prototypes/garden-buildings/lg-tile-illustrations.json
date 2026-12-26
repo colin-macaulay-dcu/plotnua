@@ -643,6 +643,64 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-23",
+      "record": "governance/living-garden-batch-23-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "I1",
+          "atlas_product_id": "recdVIxRHcL2ywdCm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/68be441f4fa2e18e.webp",
+            "alt": "AI concept illustration of one possible configuration of a natural pale timber log cabin with an apex roof, a paired front window and a half-glazed door on the front, and a two-sash window on the side wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "I2",
+          "atlas_product_id": "recH01pLG7Ge59UPk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/16ba3a86c9a5cec7.webp",
+            "alt": "AI concept illustration of one possible configuration of a compact flat-roofed garden room clad in vertical warm-brown thermowood, with a deep projecting timber frame around grey glazed French doors centred on the front and a two-pane grey window on the left side wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "I3",
+          "atlas_product_id": "recMhBmKexZEDt9nL",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/25921ec9e4cc7d69.webp",
+            "alt": "AI concept illustration of one possible configuration of a flat-roofed garden room clad in charcoal horizontal panels, with a grey two-panel sliding glazed door on the long front and a two-pane grey window on the right end wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "I4",
+          "atlas_product_id": "recToZjhvh3r0TiFa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/56e8936b22dde617.webp",
+            "alt": "AI concept illustration of one possible configuration of a narrow cedar-clad garden office pod with a low single-pitch roof and dark fascia, a tall narrow fixed window and a full-height glazed door on the front separated by a cedar strip with a wall light, a low step, and a high slot window on the long side wall",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
