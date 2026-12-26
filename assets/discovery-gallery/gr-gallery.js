@@ -28,6 +28,10 @@
     }));
     return [keys[index], { label: labels[index], products, makers: tab.makers.map(maker => maker.m) }];
   }));
+  const editorialSaunas = JSON.parse(document.getElementById('retreat-editorial-saunas').textContent);
+  collections.saunas.products.push(...editorialSaunas);
+  collections.saunas.makers = [...new Set(collections.saunas.products.map(product => product.maker))]
+    .sort((a, b) => a.localeCompare(b, 'en-IE'));
   let category = '';
   let visible = pageSize;
 
@@ -60,7 +64,13 @@
       const chip = document.createElement('span');
       chip.className = 'dg-chip';
       chip.textContent = product.image.kind;
-      const credit = link(product.image.creditHref, product.image.credit, 'dg-cap');
+      const credit = product.image.creditHref
+        ? link(product.image.creditHref, product.image.credit, 'dg-cap')
+        : document.createElement('span');
+      if (!product.image.creditHref) {
+        credit.className = 'dg-cap';
+        credit.textContent = product.image.credit;
+      }
       img.addEventListener('error', () => {
         media.remove();
         credit.remove();

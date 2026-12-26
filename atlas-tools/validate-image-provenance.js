@@ -920,8 +920,23 @@ const FOUNDER_LG_BATCH17_DECISION = "PN-FDR-2026-12-26-LIVING-GARDEN-BATCH-17";
 const FOUNDER_LG_BATCH17_CARDS = [
   {"sha256": "fed943ed94a21c0857a0bd6fdbd50b91ee46a5bbdc9270403619d2194be024ed", "asset": "assets/img/fed943ed94a21c08.webp", "original_sha256": "483d195784ba462acf06d863449ac2df928cbcc583cf16ff6ff3f9061c923243", "product_id": "recl7aqko67sA8SGF", "organisation": "Iglucraft", "caption": "AI concept illustration of one possible configuration. Design details vary.", "ai_inputs": []}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH17_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS].find(card =>
+/* Founder approval 26 Dec 2026: one text-only illustration on its own Garden Retreat listing. */
+const FOUNDER_RETREAT_C11 = {
+  "sha256": "f6e2f01ec5d629ff35f742ed8a2609d7a86ee1c0ea1c1dce62543431f4c7a612",
+  "asset": "assets/img/f6e2f01ec5d629ff.jpg",
+  "original_sha256": "368c21ace17c9c360686faaed5ffa09bd182a834400f07ec547b24f7c79b4823",
+  "product_key": "c11-mini-cube-sauna",
+  "organisation": "C11 Recovery",
+  "caption": "Illustration by PlotNua. Design details may vary.",
+  "ai_inputs": [],
+  "decision": "PN-FDR-2026-12-26-GARDEN-RETREAT-C11",
+  "surfaces": [
+    "discovery"
+  ],
+  "page": "discovery-garden-retreat.html"
+};
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, FOUNDER_RETREAT_C11].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2096,6 +2111,28 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
          pinned to a decision that grants it, whose record names that same decision, and whose alt text discloses
          the AI edit on every page. Anything else falls through to the visible label below. */
       const cardException = founderCardException(r);
+      if (cardException === FOUNDER_RETREAT_C11) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its decision's page`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const block = html.match(/<script type="application\/json" id="retreat-editorial-saunas">([^<]+)<\/script>/);
+          let entries;
+          try { entries = block && JSON.parse(block[1]); } catch { entries = null; }
+          const cards = Array.isArray(entries) ? entries.filter(item => item?.image?.src === r.asset) : [];
+          const listed = cards[0];
+          if (cards.length !== 1 || listed.id !== cardException.product_key ||
+              listed.name !== 'Mini Cube Sauna' || listed.maker !== cardException.organisation ||
+              listed.productUrl !== 'https://c11recovery.com/product/mini-cube-sauna/' ||
+              listed.image.kind !== 'AI illustration' || listed.image.credit !== cardException.caption ||
+              !listed.image.alt?.startsWith('AI illustration of ')) {
+            missing.push(`${r.asset} on ${page}: the approved listing, product link or illustration disclosure changed`);
+          }
+        }
+        continue;
+      }
       if (cardException) {
         for (const page of onPages) {
           if (page !== cardException.page) {

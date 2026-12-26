@@ -1,5 +1,5 @@
 {
-  "decision": "Colin MacAulay, 26 December 2026: approved the Garden Retreat gallery after placing the Before/Possible hero above the four choices and requested publication.",
+  "decision": "Colin MacAulay, 26 December 2026: approved the Garden Retreat gallery after placing the Before/Possible hero above the four choices and requested publication. Colin MacAulay, 26 December 2026: approved publication of the C11 Recovery Mini Cube Sauna with the labelled PlotNua illustration.",
   "replacements": [
     [
       "</head>",
@@ -39,7 +39,7 @@
     ],
     [
       "</body>",
-      "<script type=\"application/json\" id=\"retreat-maker-links\">{\"Arctic Wellness\": \"https://plotnua.ie/suppliers/arctic-wellness.html\", \"Gardenhouse24 Ireland\": \"https://plotnua.ie/suppliers/gardenhouse24.html\", \"Hansa24 Group\": \"https://summerhouse24.ie/\", \"Irish Sauna Company\": \"https://www.irishsaunacompany.com/\", \"OGNYX\": \"https://www.ognyx.com/\", \"Pineca Ireland\": \"https://pineca.ie/\", \"Polaris Sauna\": \"https://polaris-sauna.ie/\", \"Tanktribe\": \"https://www.tanktribe.ie/\", \"TimberIN\": \"https://woodenhottubsale.co.uk/\"}</script>\n<script src=\"assets/discovery-gallery/gr-gallery.js?v=1\" defer></script>\n</body>"
+      "<script type=\"application/json\" id=\"retreat-maker-links\">{\"Arctic Wellness\": \"https://plotnua.ie/suppliers/arctic-wellness.html\", \"Gardenhouse24 Ireland\": \"https://plotnua.ie/suppliers/gardenhouse24.html\", \"Hansa24 Group\": \"https://summerhouse24.ie/\", \"Irish Sauna Company\": \"https://www.irishsaunacompany.com/\", \"OGNYX\": \"https://www.ognyx.com/\", \"Pineca Ireland\": \"https://pineca.ie/\", \"Polaris Sauna\": \"https://polaris-sauna.ie/\", \"Tanktribe\": \"https://www.tanktribe.ie/\", \"TimberIN\": \"https://woodenhottubsale.co.uk/\"}</script>\n<script type=\"application/json\" id=\"retreat-editorial-saunas\">[{\"id\":\"c11-mini-cube-sauna\",\"name\":\"Mini Cube Sauna\",\"maker\":\"C11 Recovery\",\"figure\":\"From €7,875\",\"amount\":7875,\"terms\":\"Incl. VAT · 2 people · Heater and installation priced separately\",\"productUrl\":\"https://c11recovery.com/product/mini-cube-sauna/\",\"image\":{\"src\":\"assets/img/f6e2f01ec5d629ff.jpg\",\"alt\":\"AI illustration of a compact glazed timber garden sauna with a two-tier bench\",\"kind\":\"AI illustration\",\"credit\":\"Illustration by PlotNua. Design details may vary.\"}}]</script>\n<script src=\"assets/discovery-gallery/gr-gallery.js?v=2\" defer></script>\n</body>"
     ]
   ]
 }

@@ -69,6 +69,49 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/f6e2f01ec5d629ff.jpg",
+      "sha256": "f6e2f01ec5d629ff35f742ed8a2609d7a86ee1c0ea1c1dce62543431f4c7a612",
+      "bytes": 430290,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat editorial concept of the C11 Recovery Mini Cube Sauna in a Scandi-style timber finish",
+      "decision_ref": "PN-FDR-2026-12-26-GARDEN-RETREAT-C11",
+      "product_key": "c11-mini-cube-sauna",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-26"
+      },
+      "prompt": "Create one photorealistic 4:3 landscape-format architectural editorial illustration for an Irish garden sauna gallery. It should depict a plausible visual interpretation of the C11 Recovery Mini Cube Sauna in Scandi natural timber finish, using this verified specification: extremely compact freestanding two-person unit, 133 cm wide, 145 cm deep and 221 cm tall, a narrow tall rectangular cabin, with nearly flat low-pitch dark bituminous shingle roof with only a modest overhang, thermo-spruce exterior in natural warm honey timber, timber foundation bearers, a full-height grey tempered glazed front door and fixed full-height glazed front panels, modest functional handle, no glazing on the solid timber side, and visible pale thermo-aspen two-tier bench inside and very subtle warm practical LED. The chunky timber perimeter should clearly frame the glazed front. The photograph-like scene is an original composition, eye-level three-quarter view from front-right showing front and right side, approximately a 45mm real lens. Create a believable modest modern Irish back garden with muted limestone patio, low lush plants and a timber fence, soft overcast daylight, real wood grain, credible reflections and aligned geometry. Building centered slightly right but fully within middle 70% of the frame with breathing room all around for a centred 4:3 crop. Let the sauna dominate. No logos, signage, text, people, decking extensions, chimney, porches, extra doors or other products. Avoid staged resort styling or hyper-saturated render look. Final image will be labelled AI illustration in HTML.",
+      "reference_inputs": [],
+      "product_source": "https://c11recovery.com/product/mini-cube-sauna/",
+      "original": {
+        "filename": "exec-6bf1417d-50c2-40f3-a5db-951c277a6ed7.png",
+        "sha256": "368c21ace17c9c360686faaed5ffa09bd182a834400f07ec547b24f7c79b4823",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "f6e2f01ec5d629ff35f742ed8a2609d7a86ee1c0ea1c1dce62543431f4c7a612"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used; supplier imagery permission is pending."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the illustrated C11 listing on 26 December 2026 in the PlotNua conversation."
+    },
+    {
       "asset": "assets/suppliers/biobuilds/wanderlust/BIOBUILDS-Wanderlust-48-exterior-01.jpg",
       "sha256": "2e32e32799a02122abf6fc3731556e79710ae10bcbf5f7dfb9264c1c5c5e0739",
       "bytes": 801059,
