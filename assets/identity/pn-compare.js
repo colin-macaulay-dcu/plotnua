@@ -171,11 +171,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.PNCompare = { init: init };
 })();
-
-/* The Discoveries below use section cards alongside their existing comparison. */
-(() => {
-  if (!/^\/discovery-(?:the-borrowed-garden|underground-swimming-pool|the-hidden-shelter|the-home-you-build|stay-in-the-house-you-love|extend-the-house|a-home-for-art|house-as-power-station|hidden-bins|hidden-flood-barrier|hidden-cars|supper-club-at-home|your-home-on-screen|driveway-income|neighbourhood-parcel-house|home-exchange|reinvented-interior)\.html$/.test(location.pathname)) return;
-  const script = document.createElement('script');
-  script.src = new URL('../discovery-gallery/pn-route-gallery.js?v=1', document.currentScript.src).href;
-  document.head.append(script);
-})();
