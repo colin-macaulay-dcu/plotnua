@@ -598,6 +598,51 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3",
+      "record": "governance/living-garden-prompt-unavailable-3-use-2026-12-26.json",
+      "items": [
+        {
+          "id": "U1",
+          "atlas_product_id": "rec9kbVHKleN9sL7U",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b36c8428fe5101eb.webp",
+            "alt": "AI concept illustration of a flat-roofed white-rendered garden room with a slim dark fascia, vertical timber slats across the left of the front and a wide black two-panel sliding door, on a timber deck",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "U2",
+          "atlas_product_id": "recNzICNK2CEcgr2w",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/59708d56f70cac7b.webp",
+            "alt": "AI concept illustration of an arched riveted aluminium garden office pod with a fully glazed arched end, twin glazed centre doors and a row of oval side windows, on a dark deck",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "U3",
+          "atlas_product_id": "recxcGTBqnS0WJbXx",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4ae1298b572b1034.webp",
+            "alt": "AI concept illustration of a flat-roofed cedar-clad garden pod with a slim anthracite fascia, anthracite sliding doors, a letterbox window and black wall lights",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

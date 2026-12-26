@@ -1,0 +1,124 @@
+{
+ "decision": "PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-26",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Three range-level OpenAI ImageGen concept illustrations, previously reviewed and approved as visual previews by the founder on 26 Dec 2026, delivered in the founder's Google Drive packages (checksums verified). Their exact prompts are unrecoverable. Each original carries a valid OpenAI C2PA manifest (trainedAlgorithmicMedia, 0 ingredients), pinned here by signing time with the original's SHA-256.",
+ "statement": "Founder, 26 Dec 2026: 'I approve Option 1: the narrow founder provenance exception for exactly these three previously reviewed illustrations: Nuhaus Outroom, Aeropods Home Office, Pods4U Garden Pods. Pin each exception to its original image SHA-256, web derivative, Atlas product ID, verified original C2PA credential and approved disclosure. Record the original prompts as unavailable. Do not reconstruct or invent them. Do not weaken the general provenance requirements or introduce a blanket exception for future illustrations.'",
+ "scope": "Exactly the three files below, each on its own building only. Every other AI illustration still needs its exact prompt (P5).",
+ "held": "Every other card; the Pods4U apartment pod (Garden Homes, habitation unconfirmed); the GPS 12 m² product (founder publication hold).",
+ "not_approved": "Any other image, crop or derivative; any other card or page; any future illustration without a prompt; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "U1",
+   "asset": "assets/img/b36c8428fe5101eb.webp",
+   "sha256": "b36c8428fe5101ebb27cccf5511e4a0c3898dab4762e7333f7410a82c9da2aac",
+   "atlas_product_id": "rec9kbVHKleN9sL7U",
+   "collection": "rooms",
+   "organisation": "Nuhaus Limited",
+   "product": "Outroom (bespoke range)",
+   "source_file": "nuhaus-outroom.png",
+   "original_file": "nuhaus-outroom.png",
+   "original_sha256": "1445c7fa326f294e2af30bd5565b1d14e9b75ba37774c21bd760e5f5658a2ef1",
+   "original_c2pa": {
+    "issuer": "OpenAI OpCo, LLC",
+    "signer": "OpenAI Media Service",
+    "signed": "2026-12-26T10:10:51.301653+00:00",
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "actions": [
+     "c2pa.created",
+     "c2pa.converted",
+     "c2pa.watermarked.unbound"
+    ],
+    "ingredients": 0,
+    "manifests": 1,
+    "validation": "Valid",
+    "read_with": "c2pa-python 0.39.1, 26 Dec 2026"
+   },
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "prompt_status": "UNAVAILABLE",
+   "reference_inputs": [],
+   "visual_check_sources": "https://www.nuhaus.ie/outroom (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Range-level concept, not a replica: white render walls, a flat roof with a slim dark fascia, warm vertical timber slats over the left portion of the front and a wide black two-panel sliding door on a timber deck follow the official Nuhaus render (15-Render-2) on https://www.nuhaus.ie/outroom.",
+    "The setting (lawn, birch, fence, gym interior) is new and the render's composition is not copied. Size, specification and finish are individually determined by the supplier; no size is shown or implied."
+   ]
+  },
+  {
+   "id": "U2",
+   "asset": "assets/img/59708d56f70cac7b.webp",
+   "sha256": "59708d56f70cac7b8da666fb98af2f068b7bd76c6edea19de2babacc5b3d4481",
+   "atlas_product_id": "recNzICNK2CEcgr2w",
+   "collection": "rooms",
+   "organisation": "Aeropods",
+   "product": "Home Office Pod (range)",
+   "source_file": "aeropods-home-office.png",
+   "original_file": "aeropods-home-office.png",
+   "original_sha256": "c5aa70dfe51cb0c7b69fdc6f321a938f3b6b328c893ebecfa2bd1257b46f1470",
+   "original_c2pa": {
+    "issuer": "OpenAI OpCo, LLC",
+    "signer": "OpenAI Media Service",
+    "signed": "2026-12-26T10:10:26.793124+00:00",
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "actions": [
+     "c2pa.created",
+     "c2pa.converted",
+     "c2pa.watermarked.unbound"
+    ],
+    "ingredients": 0,
+    "manifests": 1,
+    "validation": "Valid",
+    "read_with": "c2pa-python 0.39.1, 26 Dec 2026"
+   },
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "prompt_status": "UNAVAILABLE",
+   "reference_inputs": [],
+   "visual_check_sources": "https://www.aeropods.ie/home-offices (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Range-level concept, not a replica: an arched riveted aluminium shell, a fully glazed arched end with twin centre doors and curved glazed side panels, and five oval windows down the visible side follow the official Aeropods drawing (4.0 m wide by 2.365 m high end elevation, five windows per side).",
+    "The candidate reads as a longer barrel; supplier sources conflict on length (2.85 m in the text, a roughly square plan in the drawing), so no length is stated or implied. The supplier's own site visual is itself AI-generated and was used only as a styling cross-check."
+   ]
+  },
+  {
+   "id": "U3",
+   "asset": "assets/img/4ae1298b572b1034.webp",
+   "sha256": "4ae1298b572b10343c2eab9af86a0cd10c7435920ec2ebf969786b0607d48a03",
+   "atlas_product_id": "recxcGTBqnS0WJbXx",
+   "collection": "rooms",
+   "organisation": "Pods4U Ireland",
+   "product": "Garden Pods — bespoke range (10.8–28 m²)",
+   "source_file": "pods4u-garden-room.png",
+   "original_file": "pods4u-garden-room.png",
+   "original_sha256": "d2e98f6aa43c4aa9884cd7873248726ebeaba1ace84ac1a4a6d04127580d7aa4",
+   "original_c2pa": {
+    "issuer": "OpenAI OpCo, LLC",
+    "signer": "OpenAI Media Service",
+    "signed": "2026-12-26T10:04:36.895323+00:00",
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "actions": [
+     "c2pa.created",
+     "c2pa.converted",
+     "c2pa.watermarked.unbound"
+    ],
+    "ingredients": 0,
+    "manifests": 1,
+    "validation": "Valid",
+    "read_with": "c2pa-python 0.39.1, 26 Dec 2026"
+   },
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "prompt_status": "UNAVAILABLE",
+   "reference_inputs": [],
+   "visual_check_sources": "https://www.pods4u.ie/projects-2/garden-pods (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Range-level concept, not a replica: vertical red-cedar boards, a flat roof with a slim anthracite fascia, anthracite sliding doors, a letterbox window with a sill and black wall lights follow the official Pods4U garden-pod photos on https://www.pods4u.ie/projects-2/garden-pods.",
+    "No cedar-framed overhang is shown (the range includes both variants); no size is shown or implied. The garden pods are not dwellings; the separate apartment pod stays held from Garden Homes."
+   ]
+  }
+ ]
+}

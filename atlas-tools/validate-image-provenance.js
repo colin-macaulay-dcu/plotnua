@@ -959,15 +959,31 @@ const FOUNDER_LG_GPS_MEATH_DECISION = "PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH
 const FOUNDER_LG_GPS_MEATH_CARDS = [
   {"sha256": "f802c5d474fd6716fed67fd710078367ff7cd4d2932eb038f729b1aaf19394eb", "asset": "assets/img/f802c5d474fd6716.webp", "original_sha256": "d04ce6f4f5b965ee6f5616bb0fc4ab75298a43ab8e68ba56ecd196af8a290c77", "product_id": "recdTH3snJFYUPZdl", "organisation": "Garden Pod Solutions", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."}
 ].map(card => ({ ...card, decision: FOUNDER_LG_GPS_MEATH_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, FOUNDER_RETREAT_C11].find(card =>
+/* PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3 (Colin MacAulay, 26 Dec 2026): a NARROW founder exception for EXACTLY three previously reviewed
+   range-level OpenAI ImageGen illustrations (Nuhaus Outroom, Aeropods Home Office Pod, Pods4U Garden Pods) whose exact prompts are unrecoverable. Founder: "Pin each
+   exception to its original image SHA-256, web derivative, Atlas product ID, verified original C2PA credential and approved disclosure. Record the original prompts as
+   unavailable. Do not reconstruct or invent them. Do not weaken the general provenance requirements or introduce a blanket exception for future illustrations."
+   Each card is pinned by its web SHA-256 and path, the original's SHA-256, the Atlas product, the caption and the original's OpenAI C2PA signing time; the record must
+   carry prompt_status UNAVAILABLE with the founder's statement, NO prompt, an empty reference_inputs and the pinned credential (issuer OpenAI OpCo, LLC,
+   trainedAlgorithmicMedia, 0 ingredients, validation Valid). Nothing else is excepted: every other AI illustration still needs its exact prompt (P5 below).
+   Record: governance/PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3.md. */
+const FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION = "PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3";
+const FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS = Object.freeze([
+  {"sha256": "b36c8428fe5101ebb27cccf5511e4a0c3898dab4762e7333f7410a82c9da2aac", "asset": "assets/img/b36c8428fe5101eb.webp", "original_sha256": "1445c7fa326f294e2af30bd5565b1d14e9b75ba37774c21bd760e5f5658a2ef1", "product_id": "rec9kbVHKleN9sL7U", "organisation": "Nuhaus Limited", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "c2pa_signed": "2026-12-26T10:10:51.301653+00:00"},
+  {"sha256": "59708d56f70cac7b8da666fb98af2f068b7bd76c6edea19de2babacc5b3d4481", "asset": "assets/img/59708d56f70cac7b.webp", "original_sha256": "c5aa70dfe51cb0c7b69fdc6f321a938f3b6b328c893ebecfa2bd1257b46f1470", "product_id": "recNzICNK2CEcgr2w", "organisation": "Aeropods", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "c2pa_signed": "2026-12-26T10:10:26.793124+00:00"},
+  {"sha256": "4ae1298b572b10343c2eab9af86a0cd10c7435920ec2ebf969786b0607d48a03", "asset": "assets/img/4ae1298b572b1034.webp", "original_sha256": "d2e98f6aa43c4aa9884cd7873248726ebeaba1ace84ac1a4a6d04127580d7aa4", "product_id": "recxcGTBqnS0WJbXx", "organisation": "Pods4U Ireland", "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.", "c2pa_signed": "2026-12-26T10:04:36.895323+00:00"}
+].map(card => Object.freeze({ ...card, decision: FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' })));
+const promptUnavailableCard = r => r && FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS.find(c => r.sha256 === c.sha256 && r.asset === c.asset
+  && r.decision_ref === c.decision && r.atlas_product_id === c.product_id);
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, FOUNDER_RETREAT_C11].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
     : r.atlas_product_id === card.product_id)
   && JSON.stringify(r.permitted_surfaces) === JSON.stringify(card.surfaces)
   && r.visible_caption === card.caption
-  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
+  && (![FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION].includes(card.decision) || (r.original || {}).sha256 === card.original_sha256)
   && ([...ORIGINAL_CONCEPT_DECISIONS, FOUNDER_M1020_DECISION].includes(card.decision)
     /* 20 Dec 2026: a pinned card may name its AI-generated image inputs (card.ai_inputs); every other card stays []. */
     ? Array.isArray(r.reference_inputs) && JSON.stringify(r.reference_inputs) === JSON.stringify(card.ai_inputs || [])
@@ -1519,6 +1535,23 @@ const LG_GPS = (() => {
     return { rec };
   } catch (e) { return { error: 'GPS Co. Meath record unreadable (' + e.message + ')' }; }
 })();
+/* PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3: pinned by SHA-256 and bound exactly as Batch 2 (lgUseBatch). */
+const LG_PU_FILE = 'governance/living-garden-prompt-unavailable-3-use-2026-12-26.json';
+const LG_PU_SHA = 'f6190f4189e162fbc83f4bbb8e11592b7d6d85b79e81a764168f5e258641a9ad';
+const LG_PU = (() => {
+  if (!LG_USE || LG_USE.absent || LG_USE.error || !LG_USE.data) return null;
+  try {
+    const raw = readFileSync(join(ROOT, LG_PU_FILE));
+    if (createHash('sha256').update(raw).digest('hex') !== LG_PU_SHA) return { error: 'Prompt-unavailable record does not match its pinned SHA-256' };
+    const rec = JSON.parse(raw);
+    if (rec.decision !== FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION || rec.page !== LG_PAGE || !/founder/.test(rec.approved_by || '') || rec.date !== '2026-12-26')
+      return { error: 'Prompt-unavailable record is not the pinned decision' };
+    for (const i of rec.items) if (!FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS.some(c => c.asset === i.asset && c.sha256 === i.sha256 && c.product_id === i.atlas_product_id && c.original_sha256 === i.original_sha256))
+      return { error: `Prompt-unavailable record names ${i.asset}, which the pinned cards do not` };
+    if (rec.items.length !== FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS.length) return { error: 'Prompt-unavailable record and pinned cards differ in number' };
+    return { rec };
+  } catch (e) { return { error: 'Prompt-unavailable record unreadable (' + e.message + ')' }; }
+})();
 /* The same binding as lgUseB1, for a pinned batch record. */
 const lgUseBatch = (B, r) => {
   if (!B || B.error || !r) return null;
@@ -1916,6 +1949,24 @@ console.log('-'.repeat(74));
       continue;
     }
     if (origin) { problems.push(`${r.asset}: unknown origin basis ${origin.basis}`); continue; }
+    /* PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3: exactly three pinned files, all of it or none of it. A record
+       that claims the decision but matches no pinned card fails; a pinned card is held to every term of the decision. */
+    if (r.decision_ref === FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION) {
+      const PU = promptUnavailableCard(r);
+      if (!PU) { problems.push(`${r.asset}: claims ${FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION} but is not one of its three pinned files`); continue; }
+      const o = r.original || {}, c = o.c2pa || {};
+      if ('prompt' in r) problems.push(`${r.asset}: the prompt is unavailable, so the record must not carry one`);
+      if (r.prompt_status !== 'UNAVAILABLE' || !/unrecoverable/i.test(String(r.prompt_unavailable_statement || '')))
+        problems.push(`${r.asset}: prompt_status UNAVAILABLE and the founder's statement are required`);
+      if (!Array.isArray(r.reference_inputs) || r.reference_inputs.length) problems.push(`${r.asset}: reference_inputs must be []`);
+      if (o.sha256 !== PU.original_sha256 || c.issuer !== 'OpenAI OpCo, LLC' || c.signed !== PU.c2pa_signed
+          || c.digital_source_type !== 'trainedAlgorithmicMedia' || c.ingredients !== 0 || c.validation !== 'Valid')
+        problems.push(`${r.asset}: the original's C2PA credential does not match its pin`);
+      if (!founderCardException(r)) problems.push(`${r.asset}: does not match its pinned product, surface, caption, original or permission status`);
+      const hr = r.human_review || {};
+      if (!hr.reviewer || !hr.date || !hr.attests) problems.push(`${r.asset}: no named human review`);
+      continue;
+    }
     const attestedForm = 'prompt_status' in r || 'reference_disclosure' in r || 'resemblance_review' in r;
     if (pinned || attestedForm) {
       /* The one-image exception: all of it, or none of it. */
@@ -2406,6 +2457,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       const g = lgUseBatch(LG_B19, records.find(x => x.asset === i.asset));
       if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
     }
+    /* PN-FDR-2026-12-26-LIVING-GARDEN-PROMPT-UNAVAILABLE-3: three more, bound the same way. */
+    if (!LG_PU || LG_PU.error) problems.push((LG_PU && LG_PU.error) || 'Prompt-unavailable record unreadable');
+    else for (const i of LG_PU.rec.items) {
+      const g = lgUseBatch(LG_PU, records.find(x => x.asset === i.asset));
+      if (!g) problems.push(`${i.asset}: no record`); else if (!g.ok) problems.push(`${i.asset}: ${g.why}`); else named.push(i.asset);
+    }
     /* PN-FDR-2026-12-26-LIVING-GARDEN-GPS-MEATH: one more, bound the same way. */
     if (!LG_GPS || LG_GPS.error) problems.push((LG_GPS && LG_GPS.error) || 'GPS Co. Meath record unreadable');
     else for (const i of LG_GPS.rec.items) {
@@ -2427,7 +2484,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
     }
     for (const im of all) if (im.src && !/^https?:/.test(im.src) && !records.some(x => x.asset === im.src)) problems.push(`${im.src}: undeclared`);
     if (problems.length) bad(N, problems.slice(0, 5).join('; '));
-    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9 + Batch 10 + Batch 11 + Batch 12 + Batch 13 + Batch 14 + Batch 15 + Batch 16 + Batch 17 + Batch 18 + Batch 19 + GPS Co. Meath), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
+    else ok(N, `${named.length} approved illustrations (48 + Batch 1 + Batch 2 + Batch 2c + Batch 3 + C6 + Batch 4 + Batch 5 + Batch 6 + Batch 7 + Batch 8 + Batch 9 + Batch 10 + Batch 11 + Batch 12 + Batch 13 + Batch 14 + Batch 15 + Batch 16 + Batch 17 + Batch 18 + Batch 19 + GPS Co. Meath + 3 prompt-unavailable), each on its own building with its label and caption; BIOBUILDS Wanderlust exterior 04 on its own listing with its linked credit`);
   }
 }
 
