@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 656,
- "eligibleCount": 644,
+ "sourceGardenRoomCount": 657,
+ "eligibleCount": 645,
  "highConfidenceCount": 216,
- "withCaveatCount": 428,
+ "withCaveatCount": 429,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 332,
- "unknownIrishAvailabilityCount": 324,
+ "unknownIrishAvailabilityCount": 325,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
- "missingPriceCount": 223,
+ "missingPriceCount": 224,
  "priceEvidenceSummary": {
   "verified": 339,
   "present-unverified": 67,
   "quote-only": 15,
-  "missing": 223
+  "missing": 224
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 75,
+ "organisationCount": 76,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "cbf7a7c0ba99223c3ca064f58b3b716b2a333a6681e4e56c7a3872787ab14a25",
+ "governedDigest": "eb3bd97d9770c91dc783d9a02dcfc7b0115f4847586c904d9fb3fd72ca0def3c",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -30916,6 +30916,104 @@
     "lastPriceCheck": null,
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "MANUFACTURER-SUPPORTED ASSEMBLY, WINDOWS AND WIRING"
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "recdTH3snJFYUPZdl",
+   "name": "Garden Pod Solutions — Co. Meath garden entertainment project (completed bespoke build)",
+   "organisation": "Garden Pod Solutions",
+   "productId": "recdTH3snJFYUPZdl",
+   "productCode": "",
+   "productName": "Garden Pod Solutions — Co. Meath garden entertainment project (completed bespoke build)",
+   "productType": "Bespoke turnkey garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recdcWqZgRXRjpkdA",
+     "name": "Garden Pod Solutions"
+    }
+   ],
+   "productUrl": "https://gardenpodsolutions.ie/projects",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Garden Pod Solutions."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
    },
    "priceState": "none"
   },
