@@ -56,7 +56,8 @@
 
     if (product.image) {
       const media = document.createElement('figure');
-      media.className = 'dg-media';
+      const keepFullImage = ['Irish Sauna Company', 'OGNYX'].includes(product.maker);
+      media.className = keepFullImage ? 'dg-media gr-gallery-full-image' : 'dg-media';
       const img = document.createElement('img');
       img.alt = product.image.alt;
       img.loading = 'lazy';
@@ -114,13 +115,24 @@
     return { key, price: url.get('price'), maker: url.get('maker'), sort: url.get('sort') };
   }
 
+  function compareRepresentative(a, b) {
+    return Number(Boolean(b.image)) - Number(Boolean(a.image)) ||
+      Number(Boolean(b.productUrl)) - Number(Boolean(a.productUrl)) || byName(a, b);
+  }
+
   function render() {
-    const { products, label } = collections[category];
+    const { products } = collections[category];
     const band = bands[priceSelect.value];
-    const filtered = products.filter(product =>
+    const matching = products.filter(product =>
       (!makerSelect.value || product.maker === makerSelect.value) &&
       (!band || (product.amount !== null && product.amount >= band[0] && product.amount < band[1]))
     );
+    // Pick from matching models so a maker stays visible when another model fits the price band.
+    const byMaker = new Map();
+    for (const product of matching.sort(compareRepresentative)) {
+      if (!byMaker.has(product.maker)) byMaker.set(product.maker, product);
+    }
+    const filtered = [...byMaker.values()];
     filtered.sort((a, b) => {
       if (sortSelect.value === 'az') return byName(a, b);
       if (sortSelect.value === 'low') return (a.amount ?? Infinity) - (b.amount ?? Infinity) || byName(a, b);
@@ -129,7 +141,7 @@
     });
     grid.replaceChildren(...filtered.slice(0, visible).map(card));
     count.textContent = filtered.length
-      ? 'Showing ' + Math.min(filtered.length, visible) + ' of ' + filtered.length + ' ' + label.toLowerCase()
+      ? 'Showing ' + Math.min(filtered.length, visible) + ' of ' + filtered.length + (filtered.length === 1 ? ' maker' : ' makers')
       : 'No products match these filters.';
     clear.hidden = !makerSelect.value && !priceSelect.value;
     more.hidden = visible >= filtered.length;

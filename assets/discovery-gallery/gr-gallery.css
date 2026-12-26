@@ -6,6 +6,9 @@ body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(
 .gr-gallery .pn-dg .dg-sel { max-width: 100%; }
 .gr-gallery .pn-dg .dg-grid { margin-top: 16px; }
 .gr-gallery .pn-dg .dg-tile > .dg-media { aspect-ratio: 4 / 3; }
+/* These two grants require the full supplier image without a crop or zoom. */
+.gr-gallery .pn-dg .dg-tile .gr-gallery-full-image img { object-fit: contain; }
+.gr-gallery .pn-dg .dg-tile:hover .gr-gallery-full-image img { transform: none; }
 .gr-gallery .pn-dg .dg-tile > .dg-name { overflow-wrap: anywhere; }
 .gr-gallery .pn-dg .dg-tile > .dg-meta { margin: 4px 0 0; color: #DBE2D9; font-size: .95rem; }
 .gr-gallery .pn-dg .dg-tile.is-text { height: 100%; padding-top: 5px; }
