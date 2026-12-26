@@ -1274,6 +1274,42 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage img,
 body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-position:var(--pnc-focus,50% 50%); }
 </style>
 <link rel="stylesheet" href="assets/identity/pn-gr-editorial.css?v=1">
+<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">
+<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">
+<style>
+body.pn-id.pn-pd .d-hero.gr-preview.litg-hero.pn-hero-compare .pn-compare__note { display: none; }
+body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gr-gallery .lg-gx-opt[data-category="hot-tubs"] { --acc: #F2B04E; }
+.gr-gallery .lg-gx-opt[data-category="cold-plunges"] { --acc: #9BD4EA; }
+.gr-gallery .gr-gallery-status { min-height: 1.5em; margin: 14px 0 0; color: #D0DACF; font-size: .9rem; }
+.gr-gallery .pn-dg .dg-sel { max-width: 100%; }
+.gr-gallery .pn-dg .dg-grid { margin-top: 16px; }
+.gr-gallery .pn-dg .dg-tile > .dg-media { aspect-ratio: 4 / 3; }
+.gr-gallery .pn-dg .dg-tile > .dg-name { overflow-wrap: anywhere; }
+.gr-gallery .pn-dg .dg-tile > .dg-meta { margin: 4px 0 0; color: #DBE2D9; font-size: .95rem; }
+.gr-gallery .pn-dg .dg-tile.is-text { height: 100%; padding-top: 5px; }
+.gr-gallery .pn-dg .dg-tile .dg-fig { white-space: normal; }
+.gr-gallery .pn-dg .dg-tile .dg-scope { margin-top: 3px; }
+.gr-gallery .pn-dg .dg-tile .dg-link { align-self: flex-start; }
+.gr-gallery .pn-dg .dg-tile .dg-link:focus-visible { outline: 2px solid #F2EBE0; outline-offset: 4px; }
+.gr-gallery .gr-gallery-status button { margin-left: .75rem; }
+.gr-gallery .gr-gallery-more { display: flex; justify-content: center; margin: 26px 0 0; }
+.gr-gallery [hidden] { display: none !important; }
+.gr-gallery .gr-gallery-navigation { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
+.gr-gallery .gr-gallery-navigation a { color: #F2EBE0; }
+.gr-guide-jump { scroll-margin-top: 124px; }
+.gr-guide-jump nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 1rem; }
+.gr-guide-jump nav a { color: #EDD4B9; }
+@media (min-width:1025px), (orientation:landscape) and (min-width:720px) {
+  body.pn-id.pn-pd .d-hero.gr-hero.gr-preview.pn-hero-compare { height: clamp(440px, 54svh, 600px); min-height: 0; }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px) {
+  body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gr-gallery-switch .lg-gx-t { font-size: clamp(19px, 5.3vw, 24px); }
+}
+.gr-gallery-controls { scroll-margin-top: 88px; }
+
+</style>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -1332,7 +1368,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 <nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 
-<header class="d-hero gr-hero pn-hero-compare pn-hero-compare--std">
+<header class="d-hero gr-hero gr-preview litg-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">Garden Retreat</span></div>
   <!-- Pass 2 Release 4 (founder development approval, 30 Oct 2026): the shared Before -> Possible
        component, hero standard, opening on the complete BEFORE. Same garden, one framing: an empty lawn, then
@@ -1343,13 +1379,13 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
       <div class="pn-compare__possible">
         <picture>
           <source type="image/webp" srcset="assets/disc001/img/Garden-Retreat-POSSIBLE-FINAL-960.webp 960w, assets/disc001/img/Garden-Retreat-POSSIBLE-FINAL-1408.webp 1408w, assets/disc001/img/Garden-Retreat-POSSIBLE-FINAL-1698.webp 1698w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
-          <img id="dHeroImg" class="on" src="assets/disc001/img/Garden-Retreat-POSSIBLE-FINAL.png" width="1698" height="926" decoding="async" alt="The same garden as it could be: a timber sauna cabin, a hot tub and a plunge pool on curved decking at the end of the lawn, softly lit at dusk.">
+          <img id="dHeroImg" class="on" src="assets/disc001/img/Garden-Retreat-POSSIBLE-FINAL-1408.webp" width="1698" height="926" decoding="async" alt="The same garden as it could be: a timber sauna cabin, a hot tub and a plunge pool on curved decking at the end of the lawn, softly lit at dusk.">
         </picture>
       </div>
       <div class="pn-compare__before">
         <picture>
           <source type="image/webp" srcset="assets/disc001/img/Garden-Retreat-BEFORE-FINAL-960.webp 960w, assets/disc001/img/Garden-Retreat-BEFORE-FINAL-1408.webp 1408w, assets/disc001/img/Garden-Retreat-BEFORE-FINAL-1698.webp 1698w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
-          <img fetchpriority="high" src="assets/disc001/img/Garden-Retreat-BEFORE-FINAL.png" width="1698" height="926" decoding="async" alt="Before: an attractive Irish back garden at golden hour with an empty lawn, a stone path, ferns, grasses and mature trees, and houses beyond the boundary wall.">
+          <img fetchpriority="high" src="assets/disc001/img/Garden-Retreat-BEFORE-FINAL-1408.webp" width="1698" height="926" decoding="async" alt="Before: an attractive Irish back garden at golden hour with an empty lawn, a stone path, ferns, grasses and mature trees, and houses beyond the boundary wall.">
         </picture>
       </div>
       <span class="pn-compare__line" aria-hidden="true"></span>
@@ -1360,7 +1396,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
              aria-label="Compare the garden with its empty lawn and with a sauna, hot tub and plunge pool. Higher values show more of the garden before."
              aria-valuetext="Showing the garden before">
     </div>
-    <div class="pn-compare__bar">
+    <div class="pn-compare__bar"><span>AI-generated illustration</span>
       <p class="pn-compare__help"><span class="pn-compare__help-touch" aria-hidden="true">Slide to discover what&rsquo;s possible.</span><span class="pn-compare__help-pointer" aria-hidden="true">Drag the handle, or use the arrow keys, to compare.</span><span class="pn-compare__sr" id="grHeroCompareKeys">Use the left and right arrow keys to move the divider. Home shows the garden as it could be; End shows the garden before.</span></p>
       <div class="pn-compare__jump" role="group" aria-label="Show">
         <button type="button" data-to="100" aria-pressed="false">Before</button>
@@ -1370,20 +1406,38 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
     <p class="pn-compare__note">Illustrative AI-generated visualisation. Not an actual installation.</p>
   </figure>
   <div class="d-hero-scrim"></div>
-  <div class="d-hero-copy in" id="dHeroCopy">
-    <div class="eyebrow">Garden &middot; Discovery</div>
-    <h1>Garden Retreat</h1>
-    <p class="subtitle">A sauna, a hot tub or a cold plunge &mdash; one thing in one part of the garden. See what each asks of your garden, then the makers who publish them.</p>
-    <div class="gr-hero-actions">
-      <a class="is-primary" href="#compare">Compare the options</a>
-      <a class="is-secondary" href="#suppliers">Meet the makers</a>
-    </div>
-  </div>
-</header>
-<p class="pn-hero-note">Illustrative AI-generated visualisation. Not an actual installation.</p>
-<p class="gr-hero-cap">This is the ambitious end of the idea. You don&rsquo;t have to start here.</p>
+  <div class="d-hero-copy in" id="dHeroCopy"><h1>Garden Retreat</h1></div></header>
 
 <main id="pn-main">
+<section class="lg-gx gr-gallery" id="retreat-gallery" aria-labelledby="retreat-gallery-title">
+  <div class="lg-gx-top">
+    <div class="lg-gx-head"><h2 class="lg-gx-h" id="retreat-gallery-title">Explore Garden Retreats</h2></div>
+    <nav class="lg-gx-switch gr-gallery-switch" aria-label="Choose a garden retreat category"><a class="lg-gx-opt" href="#/retreat/saunas" data-category="saunas"><span class="lg-gx-t">Saunas</span><span class="lg-gx-d">Outdoor cabins, barrels and pods.</span><span class="lg-gx-n"></span></a><a class="lg-gx-opt" href="#/retreat/hot-tubs" data-category="hot-tubs"><span class="lg-gx-t">Hot tubs</span><span class="lg-gx-d">A warm soak in the garden.</span><span class="lg-gx-n"></span></a><a class="lg-gx-opt" href="#/retreat/cold-plunges" data-category="cold-plunges"><span class="lg-gx-t">Cold plunges</span><span class="lg-gx-d">Ice baths and cold-water tubs.</span><span class="lg-gx-n"></span></a>
+      <a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-install"><span class="lg-gx-t">Before you install</span>
+      <span class="lg-gx-d">Space, base, connections and planning.</span><span class="lg-gx-n">Read the guide <span aria-hidden="true">↓</span></span></a>
+    </nav>
+  </div>
+  <div class="pn-dg lg-dg">
+    <div class="dg-bar gr-gallery-controls" role="group" aria-label="Filter and sort products" tabindex="-1">
+      <select class="dg-sel" name="price" aria-label="Published price">
+        <option value="">Price</option><option value="under2">Under €2,000</option><option value="2to5">€2,000 to under €5,000</option>
+        <option value="5to10">€5,000 to under €10,000</option><option value="10plus">€10,000 and over</option>
+      </select>
+      <select class="dg-sel" name="maker" aria-label="Maker"><option value="">Maker</option></select>
+      <select class="dg-sel" name="sort" aria-label="Sort">
+        <option value="">Sort</option><option value="az">Product name A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option>
+      </select>
+    </div>
+    <p class="gr-gallery-status"><span data-results role="status"></span><button class="dg-clear" data-clear type="button" hidden>Clear filters</button></p>
+    <ul class="dg-grid" aria-label="Products"></ul>
+    <div class="gr-gallery-more"><button class="dg-btn" data-more type="button" hidden>Show more products</button></div>
+    <noscript><p><a href="#explore-makers">Open the A–Z maker directory</a> to browse with JavaScript off.</p></noscript>
+  </div>
+  <p class="lg-gx-foot">Compare published euro prices and starting prices. Delivery, installation and VAT can vary. Confirm the price and availability with the maker before ordering. PlotNua may earn a referral commission on qualifying TimberIN purchases. Makers are not ranked.</p>
+  <p class="lg-gx-show gr-gallery-navigation"><a href="#suppliers">Meet the makers</a>
+    <a href="#explore-makers">A–Z maker directory</a><a href="garden-saunas-ireland.html" data-sauna-guide>Garden Saunas in Ireland guide</a></p>
+</section>
+
 <!-- PLOTNUA-GR-RESTRUCTURE-V1 · built by atlas-tools/build-garden-retreat-restructure.py from the
      page's own copy (founder brief, 14 Oct 2026). The maker directory below is
      owned by atlas-tools/build-maker-explorer.py. Do not hand-edit. -->
@@ -1439,7 +1493,14 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
     <p class="lg-stand">Three checked products, from about 1.2&nbsp;m&sup2; to about 7.6&nbsp;m&sup2; of garden.</p>
   </div>
 
-  <section class="article-section reveal" id="three-ways-in">
+  
+<section class="article-section gr-guide-jump" id="before-you-install" tabindex="-1" aria-labelledby="before-you-install-title">
+  <h2 id="before-you-install-title">Before you install</h2>
+  <p>Start by comparing the space, base, power and water each option needs.</p>
+  <nav aria-label="Installation guide"><a href="#grFpCap">Compare footprints</a><a href="#compare">Compare the three options</a>
+    <a href="#the-practical-part">Planning and installation</a></nav>
+</section>
+<section class="article-section reveal" id="three-ways-in">
     <div class="kicker">Start With One Thing</div>
     <h2>Three ways in</h2>
     <p>A garden retreat doesn&rsquo;t have to mean transforming the whole garden. It can begin with one thing in one part of it &mdash; and these three ask very different things of a garden. Each price below is one product PlotNua checked, not a finished-project cost.</p>
@@ -1464,7 +1525,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
             <p>Hansa24 does not publish which heater comes with it. Electric heating brings electrical work with it; a wood-fired stove brings a flue. Either changes what has to be accommodated, so settle the heater before the base.</p>
             <p>Those are product prices, not finished-project costs. The base, electrical connection or other site work may add to what you actually pay.</p>
           </details>
-          <a class="gr-card-link" href="#explore-makers"><span>Browse saunas from listed makers</span>&nbsp;&rarr;</a>
+          <a class="gr-card-link" href="#/retreat/saunas" data-category="saunas"><span>Browse saunas from listed makers</span>&nbsp;&rarr;</a>
           <a class="gr-card-link" href="garden-saunas-ireland.html"><span>Compare garden saunas in Ireland</span>&nbsp;&rarr;</a>
         </div>
       </li>
@@ -1489,7 +1550,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
             <p>Those are product prices, not a finished-project cost. The tub still needs a suitable base, space for its wood-burning stove and flue, and safe access around it. Delivery, site preparation and other work should only be treated as included where the supplier explicitly says so.</p>
             <p>So the trade-off is different from the sauna: less dependence on electricity, but more to think about around weight, fire and where the stove sits.</p>
           </details>
-          <a class="gr-card-link" href="#explore-makers"><span>Browse hot tubs from listed makers</span>&nbsp;&rarr;</a>
+          <a class="gr-card-link" href="#/retreat/hot-tubs" data-category="hot-tubs"><span>Browse hot tubs from listed makers</span>&nbsp;&rarr;</a>
         </div>
       </li>
       <li class="gr-card" id="option-cold-plunge">
@@ -1516,7 +1577,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
             <p>It still needs a suitable level base and somewhere sensible for the water to go when it is emptied.</p>
             <p>That is the scale shift: a private cold-water plunge can be a roughly 1.2&nbsp;m&sup2; object at the edge of a garden, rather than a constructed pool.</p>
           </details>
-          <a class="gr-card-link" href="#explore-makers"><span>Browse cold plunges from listed makers</span>&nbsp;&rarr;</a>
+          <a class="gr-card-link" href="#/retreat/cold-plunges" data-category="cold-plunges"><span>Browse cold plunges from listed makers</span>&nbsp;&rarr;</a>
         </div>
       </li>
     </ul>
@@ -1608,7 +1669,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
        atlas-tools/build-maker-explorer.py from published eligibility files;
        do not hand-edit. -->
   <section class="article-section reveal" id="explore-makers" data-pn-maker-explorer data-mx-continuation aria-labelledby="mx-cont-h">
-    <h3 class="mx-cont-h" id="mx-cont-h">Browse every product</h3>
+    <h3 class="mx-cont-h" id="mx-cont-h">A–Z maker directory</h3>
 
     <div class="mx" id="mx">
       <div class="mx-tabs" role="tablist" aria-label="Product type">
@@ -2184,5 +2245,195 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 })();
 </script>
 <script src="assets/identity/pn-compare.js?v=1.3" defer></script>
+<script type="application/json" id="retreat-maker-links">{"Arctic Wellness": "https://plotnua.ie/suppliers/arctic-wellness.html", "Gardenhouse24 Ireland": "https://plotnua.ie/suppliers/gardenhouse24.html", "Hansa24 Group": "https://summerhouse24.ie/", "Irish Sauna Company": "https://www.irishsaunacompany.com/", "OGNYX": "https://www.ognyx.com/", "Pineca Ireland": "https://pineca.ie/", "Polaris Sauna": "https://polaris-sauna.ie/", "Tanktribe": "https://www.tanktribe.ie/", "TimberIN": "https://woodenhottubsale.co.uk/"}</script>
+<script>(() => {
+  'use strict';
+  const config = JSON.parse(document.getElementById('mx-data').textContent);
+  const gallery = document.getElementById('retreat-gallery');
+  const grid = gallery.querySelector('.dg-grid');
+  const makerSelect = gallery.querySelector('[name="maker"]');
+  const priceSelect = gallery.querySelector('[name="price"]');
+  const sortSelect = gallery.querySelector('[name="sort"]');
+  const count = gallery.querySelector('[data-results]');
+  const more = gallery.querySelector('[data-more]');
+  const clear = gallery.querySelector('[data-clear]');
+  const routeLinks = [...document.querySelectorAll('[data-category]')];
+  const makers = JSON.parse(document.getElementById('retreat-maker-links').textContent);
+  const keys = ['saunas', 'hot-tubs', 'cold-plunges'];
+  const labels = ['Saunas', 'Hot tubs', 'Cold plunges'];
+  const byName = (a, b) => a.name.localeCompare(b.name, 'en-IE');
+  const pageSize = 12;
+  const bands = { under2: [0, 2000], '2to5': [2000, 5000], '5to10': [5000, 10000], '10plus': [10000, Infinity] };
+  const collections = Object.fromEntries(config.tabs.map((tab, index) => {
+    const products = tab.makers.flatMap(maker => maker.p.map(([id, name, type, status, price, extra]) => {
+      const [figure, ...terms] = price.split(' · ');
+      const euro = figure.match(/€\s*([\d,]+(?:\.\d+)?)/);
+      return {
+        id, name, type, maker: maker.m, figure, terms: terms.join(' · '),
+        amount: euro ? Number(euro[1].replaceAll(',', '')) : null,
+        image: extra?.img?.[0], productUrl: extra?.href
+      };
+    }));
+    return [keys[index], { label: labels[index], products, makers: tab.makers.map(maker => maker.m) }];
+  }));
+  let category = '';
+  let visible = pageSize;
+
+  function link(href, label, className) {
+    const element = document.createElement('a');
+    element.className = className;
+    element.href = href;
+    element.textContent = label;
+    if (new URL(href, location.href).origin !== location.origin) {
+      element.target = '_blank';
+      element.rel = 'noopener noreferrer';
+    }
+    return element;
+  }
+
+  function card(product) {
+    const item = document.createElement('li');
+    const tile = document.createElement('article');
+    tile.className = 'dg-tile' + (product.image ? '' : ' is-text');
+    tile.dataset.product = product.id;
+    item.append(tile);
+
+    if (product.image) {
+      const media = document.createElement('figure');
+      media.className = 'dg-media';
+      const img = document.createElement('img');
+      img.alt = product.image.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const chip = document.createElement('span');
+      chip.className = 'dg-chip';
+      chip.textContent = product.image.kind;
+      const credit = link(product.image.creditHref, product.image.credit, 'dg-cap');
+      img.addEventListener('error', () => {
+        media.remove();
+        credit.remove();
+        tile.classList.add('is-text');
+      }, { once: true });
+      img.src = product.image.src;
+      media.append(img, chip);
+      tile.append(media, credit);
+    }
+
+    const name = document.createElement('h3');
+    name.className = 'dg-name';
+    name.textContent = product.name;
+    const maker = document.createElement('p');
+    maker.className = 'dg-meta';
+    maker.textContent = product.maker;
+    const row = document.createElement('div');
+    row.className = 'dg-row';
+    const price = document.createElement('div');
+    price.className = 'dg-price';
+    const figure = document.createElement('span');
+    figure.className = 'dg-fig' + (product.amount === null ? ' is-muted' : '');
+    figure.textContent = product.figure;
+    price.append(figure);
+    if (product.terms) {
+      const terms = document.createElement('span');
+      terms.className = 'dg-scope';
+      terms.textContent = product.terms;
+      price.append(terms);
+    }
+    row.append(price);
+    tile.append(name, maker, row);
+    const href = product.productUrl || makers[product.maker];
+    if (href) tile.append(link(href, product.productUrl ? 'View product' : 'View maker', 'dg-link'));
+    return item;
+  }
+
+  function route() {
+    const url = new URLSearchParams(location.hash.split('?')[1] || '');
+    const key = location.hash.match(/^#\/retreat\/(saunas|hot-tubs|cold-plunges)(?:\?|$)/)?.[1];
+    return { key, price: url.get('price'), maker: url.get('maker'), sort: url.get('sort') };
+  }
+
+  function render() {
+    const { products, label } = collections[category];
+    const band = bands[priceSelect.value];
+    const filtered = products.filter(product =>
+      (!makerSelect.value || product.maker === makerSelect.value) &&
+      (!band || (product.amount !== null && product.amount >= band[0] && product.amount < band[1]))
+    );
+    filtered.sort((a, b) => {
+      if (sortSelect.value === 'az') return byName(a, b);
+      if (sortSelect.value === 'low') return (a.amount ?? Infinity) - (b.amount ?? Infinity) || byName(a, b);
+      if (sortSelect.value === 'high') return (b.amount ?? -Infinity) - (a.amount ?? -Infinity) || byName(a, b);
+      return Number(Boolean(b.image)) - Number(Boolean(a.image)) || byName(a, b);
+    });
+    grid.replaceChildren(...filtered.slice(0, visible).map(card));
+    count.textContent = filtered.length
+      ? 'Showing ' + Math.min(filtered.length, visible) + ' of ' + filtered.length + ' ' + label.toLowerCase()
+      : 'No products match these filters.';
+    clear.hidden = !makerSelect.value && !priceSelect.value;
+    more.hidden = visible >= filtered.length;
+  }
+
+  function applyRoute() {
+    const state = route();
+    if (!state.key && category) return;
+    category = state.key || keys[0];
+    visible = pageSize;
+    const collection = collections[category];
+    makerSelect.replaceChildren(new Option('Maker', ''), ...collection.makers.map(name => new Option(name, name)));
+    makerSelect.value = collection.makers.includes(state.maker) ? state.maker : '';
+    priceSelect.value = Object.hasOwn(bands, state.price) ? state.price : '';
+    sortSelect.value = ['az', 'low', 'high'].includes(state.sort) ? state.sort : '';
+    gallery.querySelector('[data-sauna-guide]').hidden = category !== 'saunas';
+    routeLinks.forEach(element => {
+      const selected = element.dataset.category === category;
+      element.classList.toggle('is-on', selected);
+      if (selected) element.setAttribute('aria-current', 'true');
+      else element.removeAttribute('aria-current');
+    });
+    render();
+  }
+
+  function setFilters() {
+    const params = new URLSearchParams();
+    for (const select of [priceSelect, makerSelect, sortSelect]) {
+      if (select.value) params.set(select.name, select.value);
+    }
+    location.hash = '#/retreat/' + category + (params.size ? '?' + params : '');
+  }
+
+  const scrollToGallery = () => gallery.querySelector('.gr-gallery-controls').scrollIntoView({ block: 'start' });
+  routeLinks.forEach(element => {
+    const collection = collections[element.dataset.category];
+    const caption = element.querySelector('.lg-gx-n');
+    if (caption) caption.textContent = collection.products.length + ' ' + collection.label.toLowerCase() + ' · ' + collection.makers.length + ' makers';
+    element.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!gallery.contains(element)) {
+        requestAnimationFrame(() => {
+          scrollToGallery();
+          gallery.querySelector('.gr-gallery-controls').focus({ preventScroll: true });
+        });
+      }
+    });
+  });
+  [priceSelect, makerSelect, sortSelect].forEach(select => select.addEventListener('change', setFilters));
+  clear.addEventListener('click', () => {
+    makerSelect.value = '';
+    priceSelect.value = '';
+    setFilters();
+    priceSelect.focus();
+  });
+  more.addEventListener('click', () => {
+    const previous = visible;
+    visible += pageSize;
+    render();
+    const firstNewLink = grid.children[previous]?.querySelector('.dg-link');
+    if (firstNewLink) firstNewLink.focus();
+  });
+  window.addEventListener('hashchange', applyRoute);
+  applyRoute();
+  if (route().key) requestAnimationFrame(scrollToGallery);
+})();
+</script>
 </body>
 </html>
