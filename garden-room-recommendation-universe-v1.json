@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 658,
- "eligibleCount": 646,
+ "sourceGardenRoomCount": 663,
+ "eligibleCount": 651,
  "highConfidenceCount": 216,
- "withCaveatCount": 430,
+ "withCaveatCount": 435,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 333,
- "unknownIrishAvailabilityCount": 325,
+ "unknownIrishAvailabilityCount": 330,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
- "missingPriceCount": 225,
+ "missingPriceCount": 230,
  "priceEvidenceSummary": {
   "verified": 339,
   "present-unverified": 67,
   "quote-only": 15,
-  "missing": 225
+  "missing": 230
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 76,
+ "organisationCount": 77,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "994b930d2b6f1bea9f3903f30765cd8a4d94b1fbbc31a7a375ed7e7a3ce324a0",
+ "governedDigest": "9d19593831d82d9813c75e322fe7c256c8b07760ed62af03ab202380d942e694",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -59917,6 +59917,496 @@
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
    "priceState": "eligible"
+  },
+  {
+   "id": "recY12550NkiyflNF",
+   "name": "Luka Nest 63WPA",
+   "organisation": "Luka Nest",
+   "productId": "recY12550NkiyflNF",
+   "productCode": "",
+   "productName": "Luka Nest 63WPA",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recQECqmQ2wTgWRNU",
+     "name": "Luka Nest"
+    }
+   ],
+   "productUrl": "https://lukanest.ie/available-now",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Luka Nest."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "recDhCQoioUbd7pFn",
+   "name": "Luka Nest 73CBRT",
+   "organisation": "Luka Nest",
+   "productId": "recDhCQoioUbd7pFn",
+   "productCode": "",
+   "productName": "Luka Nest 73CBRT",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recQECqmQ2wTgWRNU",
+     "name": "Luka Nest"
+    }
+   ],
+   "productUrl": "https://lukanest.ie/available-now",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Luka Nest."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "recTGrsBDjU6KhtEi",
+   "name": "Luka Nest 73WPA",
+   "organisation": "Luka Nest",
+   "productId": "recTGrsBDjU6KhtEi",
+   "productCode": "",
+   "productName": "Luka Nest 73WPA",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recQECqmQ2wTgWRNU",
+     "name": "Luka Nest"
+    }
+   ],
+   "productUrl": "https://lukanest.ie/available-now",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Luka Nest."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "recbGwBpDUBdf8pZx",
+   "name": "Luka Nest 83CPCTS",
+   "organisation": "Luka Nest",
+   "productId": "recbGwBpDUBdf8pZx",
+   "productCode": "",
+   "productName": "Luka Nest 83CPCTS",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recQECqmQ2wTgWRNU",
+     "name": "Luka Nest"
+    }
+   ],
+   "productUrl": "https://lukanest.ie/available-now",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Luka Nest."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "recJlnjk0an4BMApk",
+   "name": "Luka Nest 83WPA",
+   "organisation": "Luka Nest",
+   "productId": "recJlnjk0an4BMApk",
+   "productCode": "",
+   "productName": "Luka Nest 83WPA",
+   "productType": "",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "recQECqmQ2wTgWRNU",
+     "name": "Luka Nest"
+    }
+   ],
+   "productUrl": "https://lukanest.ie/available-now",
+   "verificationStatus": null,
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Luka Nest."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Blocked — Core Attribution or Evidence Missing",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
+   },
+   "priceState": "none"
   },
   {
    "id": "recbCzoK4cORY3W4c",

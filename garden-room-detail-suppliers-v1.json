@@ -5,7 +5,7 @@
   "categories": [
     "suppliers"
   ],
-  "productCount": 67,
+  "productCount": 68,
   "products": {
     "rec0E8ongSL0hZnZR": {
       "name": "Lasita Maja",
@@ -1290,6 +1290,20 @@
       },
       "organisationType": "Modular Builder",
       "lastReviewed": "2026-12-26"
+    },
+    "recQECqmQ2wTgWRNU": {
+      "name": "Luka Nest",
+      "locality": {
+        "installationModel": "Republic of Ireland, included",
+        "irishPresence": "YES \u2014 .ie domain, Irish show home, explicit ROI delivery and installation statement",
+        "deliveryCoverage": "REPUBLIC OF IRELAND \u2014 supplier states delivery and installation throughout the Republic of Ireland",
+        "manufacturingLocation": "NOT LUKA NEST \u2014 the supplier states stock units are \"held at our supplier's facility\" and that units are \"designed in Europe and built for Ireland\". The manufacturer is not named. Luka Nest is therefore a reseller / importer rather than the builder",
+        "jurisdiction": "Republic of Ireland",
+        "evidenceTier": "Tier A \u2014 first-party pages fetched and read 2026-09-27",
+        "evidenceScope": "Organisation-Wide"
+      },
+      "organisationType": "Modular Builder",
+      "lastReviewed": "2026-09-27"
     }
   }
 }
