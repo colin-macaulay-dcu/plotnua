@@ -5,10 +5,10 @@
  "sourceBase": "appoLZFWesvoPhZGR",
  "qualificationRuleVersion": "garden-room-qualification-v1",
  "dryRun": false,
- "sourceGardenRoomCount": 653,
- "eligibleCount": 641,
+ "sourceGardenRoomCount": 654,
+ "eligibleCount": 642,
  "highConfidenceCount": 216,
- "withCaveatCount": 425,
+ "withCaveatCount": 426,
  "limitedEvidenceCount": 0,
  "excludedCount": 12,
  "exclusionSummaryByReason": {
@@ -18,21 +18,21 @@
   "C": 3
  },
  "confirmedIrishAvailabilityCount": 332,
- "unknownIrishAvailabilityCount": 321,
+ "unknownIrishAvailabilityCount": 322,
  "confirmedUnavailableCount": 0,
  "unclassifiedIrishAvailabilityCount": 4,
  "noPublishedIrishRouteCount": 43,
- "missingPriceCount": 222,
+ "missingPriceCount": 223,
  "priceEvidenceSummary": {
   "verified": 338,
   "present-unverified": 66,
   "quote-only": 15,
-  "missing": 222
+  "missing": 223
  },
  "quoteOnlyPriceCount": 15,
- "organisationCount": 72,
+ "organisationCount": 73,
  "governedPriceContractVersion": "garden-room-price-contract-v1",
- "governedDigest": "2aa65804497433217bdcff45890e69834dcabeeb900cffdb987b29b384a932fa",
+ "governedDigest": "4728dc73f7fc8945537c16315dbbb188494634698ea9075f509832b53e750652",
  "sourceKind": "airtable-live",
  "missingProductUrlCount": 163,
  "products": [
@@ -67164,6 +67164,104 @@
     "lastPriceCheck": null,
     "basisSource": "installationModel.leadPhrase",
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
+   },
+   "priceState": "none"
+  },
+  {
+   "id": "rec9kbVHKleN9sL7U",
+   "name": "Nuhaus — Outroom (bespoke range)",
+   "organisation": "Nuhaus Limited",
+   "productId": "rec9kbVHKleN9sL7U",
+   "productCode": "PROD-001453",
+   "productName": "Nuhaus — Outroom (bespoke range)",
+   "productType": "Garden room",
+   "productCategory": "Garden Rooms",
+   "organisationEvidence": [
+    {
+     "id": "rec3Z0w2u0YIm7JPd",
+     "name": "Nuhaus Limited"
+    }
+   ],
+   "productUrl": "https://www.nuhaus.ie/outroom",
+   "verificationStatus": "Partially Verified",
+   "qualification": {
+    "status": "ELIGIBLE — WITH CAVEAT",
+    "confidenceTier": "WITH_CAVEAT",
+    "priceEvidence": "missing",
+    "reasons": [
+     "A product-level source is recorded.",
+     "Supplier attribution is confirmed: Nuhaus Limited."
+    ],
+    "caveats": [
+     "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+     "No usable price is recorded."
+    ],
+    "hardBlockers": [],
+    "evidenceSignals": {
+     "irishAvailability": "unknown",
+     "irishAvailabilityBasis": "no irish-availability evidence recorded",
+     "irishAvailabilityScope": null,
+     "irishAvailabilityClassified": true,
+     "noPublishedIrishRoute": false,
+     "price": "missing",
+     "source": "product-level",
+     "supplierAttribution": "confirmed",
+     "manufacturerAttribution": "unknown",
+     "productUrl": "present",
+     "contradiction": "none",
+     "productEvidenceCompleteness": "Product Evidence Complete — Organisation Gate Required",
+     "featureValueCount": 0,
+     "pricingRecordCount": 0,
+     "availabilityRecordCount": 0
+    }
+   },
+   "priceEvidence": null,
+   "features": {},
+   "price": null,
+   "currency": null,
+   "priceBasis": null,
+   "floorAreaM2": null,
+   "glazing": null,
+   "insulation": null,
+   "manufactureCountry": null,
+   "designLanguage": null,
+   "irishAvailabilityConfirmationState": null,
+   "irishAvailability": null,
+   "availabilityStatus": null,
+   "noPublishedIrishRoute": false,
+   "qualificationTier": "WITH_CAVEAT",
+   "priceEvidenceState": "missing",
+   "qualificationCaveats": [
+    "Irish availability is not yet confirmed. Nothing establishes it is unavailable.",
+    "No usable price is recorded."
+   ],
+   "priceRecordIds": [],
+   "priceRecordIdsAvailable": 0,
+   "priceStatus": null,
+   "priceType": null,
+   "priceScope": null,
+   "vatStatus": "Unknown",
+   "vatRate": null,
+   "priceBasisAxes": {
+    "erection": "UNKNOWN",
+    "siteWorks": "UNKNOWN",
+    "delivery": "UNKNOWN"
+   },
+   "priceBasisClass": "UNKNOWN",
+   "priceBasisConfidence": "NO_PRICE",
+   "priceIsRangeFloor": false,
+   "priceSafeForMatching": false,
+   "priceFreshUntil": null,
+   "priceEvidenceRef": {
+    "recordIds": [],
+    "adjudication": "missing",
+    "candidateCount": 0,
+    "status": null,
+    "priceType": null,
+    "evidenceScope": null,
+    "lastPriceCheck": null,
+    "basisSource": null,
+    "basisLeadPhrase": null
    },
    "priceState": "none"
   },
