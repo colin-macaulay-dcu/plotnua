@@ -761,6 +761,35 @@ def apply_illustrations_only():
             cur['url'], cur['desc'] = new['url'], new['desc']
         # The illustration boundary below then holds against the page as refreshed.
         before = copy.deepcopy(data)
+    # --drop-held-homes (27 Dec 2026, Batch 35): after a founder publication hold has been published into
+    # additional-home-universe-v1.json (atlas-tools/publish-targeted-home-update.py --hold), take those homes off the
+    # page exactly as the full build's homes_data() would (it lists only PUBLISHABLE, ELIGIBLE records): drop the
+    # building, drop it from its maker's list, recompute that maker's coverage line with homes_data()'s rule and the
+    # eligible count. Only the held homes' maker may change, and a maker left with no home refuses.
+    if '--drop-held-homes' in _sys.argv[1:]:
+        uni = {p['id']: p for p in json.load(open(ROOT / 'additional-home-universe-v1.json', encoding='utf-8'))['products']}
+        held = [p['id'] for p in data['homes']['products']
+                if (uni.get(p['id']) or {}).get('publicVisibility') != 'PUBLISHABLE'
+                or ((uni.get(p['id']) or {}).get('qualification') or {}).get('state') != 'ELIGIBLE']
+        if not held:
+            raise SystemExit('apply: --drop-held-homes found no held home on the page')
+        mk_before = {m['key']: copy.deepcopy(m) for m in data['homes']['makers']}
+        data['homes']['products'] = [p for p in data['homes']['products'] if p['id'] not in held]
+        for m in data['homes']['makers']:
+            if any(h in m['products'] for h in held):
+                m['products'] = [i for i in m['products'] if i not in held]
+                if not m['products']:
+                    raise SystemExit('apply: --drop-held-homes would leave %s with no home' % m['name'])
+                ps = [p for p in data['homes']['products'] if p['m'] == m['key']]
+                m['coverage'] = 'Delivers across Ireland.' if all(p['cov'] == 'all' for p in ps) else 'Delivery to Ireland not yet confirmed.'
+        for m in data['homes']['makers']:
+            o = mk_before[m['key']]
+            if {k: v for k, v in m.items() if k not in ('products', 'coverage')} != {k: v for k, v in o.items() if k not in ('products', 'coverage')}:
+                raise SystemExit('apply: --drop-held-homes would change maker %s beyond its list and coverage' % m['name'])
+        if isinstance((data['homes'].get('counts') or {}).get('eligible'), int):
+            data['homes']['counts']['eligible'] = len(data['homes']['products'])
+        print('dropped %d held home(s) from the page: %s' % (len(held), ', '.join(held)))
+        before = copy.deepcopy(data)
     applied = apply_tile_illustrations(data)
     named = {it['atlas_product_id'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
     for coll in ('rooms', 'homes'):
