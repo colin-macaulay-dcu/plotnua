@@ -2723,7 +2723,10 @@ function associationText(html, asset) {
         continue;
       }
     }
-    parts.push(html.slice(Math.max(0, i - 1200), i + 1200));
+    /* An image in the live page cannot be associated with an inert template that ends before it. */
+    const before = html.lastIndexOf('</template>', i);
+    const start = before < 0 ? 0 : before + '</template>'.length;
+    parts.push(html.slice(Math.max(start, i - 1200), i + 1200));
   }
   return parts.length ? parts.join('\n') : null;
 }
