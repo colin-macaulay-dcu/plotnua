@@ -34,6 +34,10 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .lg-pods-group h2{font-size:clamp(2.2rem,4.6vw,4rem);margin-bottom:18px;border-bottom:1px solid var(--pods-line);padding-bottom:10px}
 .lg-pods-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lg-pods-entry{display:flex;min-width:0;background:#27332a;border:1px solid var(--pods-line);border-radius:11px}
+.lg-pods-entry--illustrated{display:flex;flex-direction:column;overflow:hidden}
+.lg-pods-image{margin:0}
+.lg-pods-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#1a231d}
+.lg-pods-image figcaption{padding:9px 20px 0;color:var(--pods-muted);font-size:.77rem}
 .lg-pods-entry-body{display:flex;flex-direction:column;flex:1;padding:20px}
 .lg-pods-entry h3{font-size:clamp(1.9rem,3vw,2.4rem);margin:5px 0 9px}
 .lg-pods-entry .maker{color:var(--pods-pale);font-size:.875rem;font-weight:700}
@@ -84,7 +88,11 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
   </header>
 <section class="lg-pods" id="designs" aria-labelledby="designs-title">
   <h2 id="designs-title" class="visually-hidden">Browse eight designs</h2>
-  <div class="lg-pods-group"><h2>From suppliers serving Ireland</h2><div class="lg-pods-grid"><article class="lg-pods-entry">
+  <div class="lg-pods-group"><h2>From suppliers serving Ireland</h2><div class="lg-pods-grid"><article class="lg-pods-entry lg-pods-entry--illustrated" data-pod-design="tipi">
+       <figure class="lg-pods-image">
+         <img src="assets/disc008/img/pods-tipi-e8460d9e2603.jpg" width="1050" height="787" loading="lazy" decoding="async" alt="AI illustration of a tall timber A-frame with a recessed porch and loft balcony">
+         <figcaption>AI concept illustration. Design details may vary.</figcaption>
+       </figure>
        <div class="lg-pods-entry-body">
          <p class="maker">Pineca Ireland</p>
          <h3>TIPI Log Cabin</h3><p class="spec">A-frame cabin · 23 m² + 14 m² loft</p>
@@ -93,7 +101,11 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
          <small>Supplier visualisation · Pineca Ireland <a href="https://www.pineca.ie/media/cache/sylius_shop_product_hero/5/9/7/3/5973f2bc6e1c246977f4e9956906e95b6a26d4eb_AV216_tipi_img01.jpg" aria-label="Original image for TIPI Log Cabin" target="_blank" rel="noopener noreferrer">View original image ↗</a></small></div>
        </div>
     </article>
-<article class="lg-pods-entry">
+<article class="lg-pods-entry lg-pods-entry--illustrated" data-pod-design="oval-office">
+       <figure class="lg-pods-image">
+         <img src="assets/disc008/img/pods-oval-office-ef73e3166102.jpg" width="1050" height="787" loading="lazy" decoding="async" alt="AI illustration of an oval timber garden office with four glazed panels">
+         <figcaption>AI concept illustration. Design details may vary.</figcaption>
+       </figure>
        <div class="lg-pods-entry-body">
          <p class="maker">Timber Kit Buildings</p>
          <h3>Oval Office Log Cabin</h3><p class="spec">Garden workspace · 4.05 × 4 m</p>
@@ -111,7 +123,11 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
          <small>Supplier visualisation · Pineca Ireland <a href="https://www.pineca.ie/media/cache/sylius_shop_product_hero/4/6/1/c/461c28211f172524dcb662228b045ee008a15db4_Breta_4x6_1.jpg" aria-label="Original image for BRETA Camping Pod" target="_blank" rel="noopener noreferrer">View original image ↗</a></small></div>
        </div>
     </article>
-<article class="lg-pods-entry">
+<article class="lg-pods-entry lg-pods-entry--illustrated" data-pod-design="side-entrance-pod">
+       <figure class="lg-pods-image">
+         <img src="assets/disc008/img/pods-side-entrance-pod-64f3567bad33.jpg" width="1050" height="787" loading="lazy" decoding="async" alt="AI illustration of a charcoal curved camping pod with a sage-green side entrance">
+         <figcaption>AI concept illustration. Design details may vary.</figcaption>
+       </figure>
        <div class="lg-pods-entry-body">
          <p class="maker">Shed Factory Ireland</p>
          <h3>19 × 8 Garden Camping Pod</h3><p class="spec">Side-entrance pod · 19 × 8 ft</p>
@@ -138,13 +154,17 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
          <small>Supplier visualisation · Nokken <a href="https://images.squarespace-cdn.com/content/v1/62b34058a1525e5b1bd8d1fc/1733268468746-A58TU7JA61ML9GZO82N0/NKN_Softshell_main.jpg" aria-label="Original image for NKN-Softshell" target="_blank" rel="noopener noreferrer">View original image ↗</a></small></div>
        </div>
     </article>
-<article class="lg-pods-entry">
+<article class="lg-pods-entry lg-pods-entry--illustrated" data-pod-design="lushna-aframe-icon">
+       <figure class="lg-pods-image">
+         <img src="assets/disc008/img/pods-lushna-aframe-icon-d8aee0738875.jpg" width="1050" height="787" loading="lazy" decoding="async" alt="AI illustration of a larch A-frame cabin with a triangular glazed end">
+         <figcaption>AI concept illustration. Design details may vary.</figcaption>
+       </figure>
        <div class="lg-pods-entry-body">
          <p class="maker">Lushna</p>
          <h3>Lushna Aframe Icon</h3><p class="spec">Glazed A-frame · Confirm Irish delivery and installation</p>
          <p class="description">A full triangular window looks out from a compact timber cabin.</p>
          <div class="links"><a href="https://www.glamping-lushna.com/lushna-aframe-icon-cabin-glamping" target="_blank" rel="noopener noreferrer">View supplier <span aria-hidden="true">↗</span></a>
-         <small>Supplier photograph · Lushna <a href="https://www2lushna.b-cdn.net/userfiles/images/post/23_Lushna_Massive_glamping_wooden_cabin_pod_glass.jpg" aria-label="Original image for Lushna Aframe Icon" target="_blank" rel="noopener noreferrer">View original image ↗</a></small></div>
+         <small>Aframe Icon installation · Photo by @giulia.giramondo <a href="https://www2lushna.b-cdn.net/userfiles/images/post/medium/e5b24ef_Lushna_Aframe_Dolomiti_IT_%40giulia.giramondo21.jpg" aria-label="Original image for Lushna Aframe Icon" target="_blank" rel="noopener noreferrer">View original image ↗</a></small></div>
        </div>
     </article>
 <article class="lg-pods-entry">
