@@ -1224,5 +1224,10 @@
       "https://nollacabins.com/destinations/rantapuisto",
       "https://cdn.sanity.io/images/kroly2jf/production/d048d712e2dc08c2fd091cd349faad6864000440-6516x4577.jpg?h=1024&q=80"
     ]
+  },
+  "podsRelocation": {
+    "blocks": ["Pods & Unusual Spaces has moved to its own page."],
+    "links": ["discovery-pods-and-unusual-spaces.html"],
+    "ids": ["pods"]
   }
 }
