@@ -57279,6 +57279,61 @@
       "source_sha256": "ce8ec601b7487b876d8e89a2357882bfe26a4936f21f359fb230e8d476ff3e78",
       "subject": "artwork",
       "work_slug": "kiloole-train-station"
+    },
+    {
+      "asset": "assets/img/cc9ff20715498fb1.webp",
+      "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf",
+      "bytes": 325590,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden default maker-card concept illustration (H35-3), Garden Homes: Concept Modular Signature Cabin 36 m2 (concept, not a replica)",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-SIGNATURE-36",
+      "atlas_product_id": "recqsw7UCWcnwUwas",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural visualisation of a single-storey prefabricated modular cabin, 11.5 m long, 3.15 m wide and 3.0 m high, with a seamless dark-grey aluminium-clad shell whose roof and walls meet in smoothly rounded edges, set in an attractive natural Irish garden with lawn, ornamental grasses and a gravel path. Three-quarter view showing one long side and the terrace end. At the terrace end, the shell projects about 1.2 m beyond the glazed end wall as a deep rounded frame, forming a covered terrace with composite decking, a timber slatted roof and, on both open sides of the terrace, screens of HORIZONTAL timber louvre slats (long boards running parallel to the ground, stacked one above another with narrow gaps, from deck to roof). The recessed end wall is full-height glazing with slim dark aluminium frames and a central pair of sliding doors. On the long side: a single solid entrance door near the far end, then two long runs of full-height aluminium-framed glazing (each about 3.2 m) towards the terrace end. One small high window near the far end. Soft natural daylight, realistic materials, 4:3 landscape 1448 × 1086 with the whole cabin in frame and a 10–15% margin all round, eye-level camera about 1.6 m, no people, no text, no logos.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact prompt from the founder's corrected handoff record (prompt_status EXACT), stored word for word; reference_inputs []; the C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.conceptmodular.ie/showcase/signature-cabin-36",
+      "original": {
+        "filename": "concept-modular-signature-36-horizontal.png",
+        "sha256": "e988c580de2ec70cd4af9f48669b5072c4d104bb8727bb49a110e2b54480b3f8",
+        "bytes": 3396912,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "PlotNua-Batch-35-Signature-36-Corrected-Handoff.zip (Google Drive 1251hdgTycs5AFrTmTOY9sL7hiFBTE0-k, zip SHA-256 3c5c953a879964a5f11c0412390da905c45f77f115f41b8dc80bc5847948abdd)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-27T15:22:33.046570+00:00; actions c2pa.created (trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signing certificate not in the local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (Concept Modular IPO-006 awaiting reply). No supplier image was an image-generation input."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, for Atlas record recqsw7UCWcnwUwas on discovery-living-in-the-garden.html only (its default Garden Homes maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved the corrected horizontal-louvre H35-3 (concept-modular-signature-36-horizontal.png, web file cc9ff20715498fb1.webp) as a clearly labelled AI concept illustration on the Concept Modular Signature Cabin 36 m2 building only (PN-FDR-2026-12-27-LIVING-GARDEN-SIGNATURE-36); the vertical-louvre d075bb00 stays held. Recorded differences: Concept, not a replica: follows the supplier's page text and render (rounded dark-grey aluminium-clad shell; covered slatted terrace with composite decking; aluminium-framed glazing), with horizontal timber louvre slats on the terrace sides as in the supplier render. The supplier floor plan shows a 700 mm end window and does not draw the terrace, which conflicts with the supplier render and page text; this concept follows the render and page text. Glazing panel divisions, the single solid side door, the small high window, furnishings and exact scale are illustrative, not verified. Horizontal margins are narrower than requested; the whole building is in frame. Corrected generation: supersedes the held vertical-louvre candidate d075bb00 (concept-modular-signature-36.png), which is not published."
+      }
     }
   ],
   "legacy_undeclared": [
