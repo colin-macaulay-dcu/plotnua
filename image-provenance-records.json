@@ -58132,6 +58132,89 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Hot Tubs preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/discovery-downsize/split-house-before-possible.webp",
+      "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380",
+      "bytes": 180880,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Matched Before and Possible architectural cutaways of a hypothetical Irish semi-detached house",
+      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
+        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, resized and encoded for web display.",
+        "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380"
+      },
+      "visible_caption": "AI-generated illustration. The owner lives downstairs and a self-contained rental sits upstairs.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-27",
+        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/split-house-thumbnail.webp",
+      "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0",
+      "bytes": 63982,
+      "pixels": [
+        600,
+        594
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Possible cutaway detail for the Downsize Without Moving Discovery Library card",
+      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
+        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Cropped to the Possible panel detail and encoded for web display.",
+        "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "library-card",
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-27",
+        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
+      }
     }
   ],
   "legacy_undeclared": [

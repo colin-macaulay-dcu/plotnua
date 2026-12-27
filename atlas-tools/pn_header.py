@@ -80,6 +80,7 @@ IDENTITY_PAGES = [
 ]
 GLOBAL_PAGES = [     # built by build-global-header.py
     "index.html", "search.html", "discovery-pods-and-unusual-spaces.html",
+    "discovery-downsize-without-moving.html",
 ]
 HEADER_PAGES = IDENTITY_PAGES + GLOBAL_PAGES
 EXCLUDED = ["your-plot.html"]          # plus every disc0NN-* property check / journey
