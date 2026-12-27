@@ -57334,6 +57334,116 @@
         "date": "2026-12-27",
         "attests": "Approved the corrected horizontal-louvre H35-3 (concept-modular-signature-36-horizontal.png, web file cc9ff20715498fb1.webp) as a clearly labelled AI concept illustration on the Concept Modular Signature Cabin 36 m2 building only (PN-FDR-2026-12-27-LIVING-GARDEN-SIGNATURE-36); the vertical-louvre d075bb00 stays held. Recorded differences: Concept, not a replica: follows the supplier's page text and render (rounded dark-grey aluminium-clad shell; covered slatted terrace with composite decking; aluminium-framed glazing), with horizontal timber louvre slats on the terrace sides as in the supplier render. The supplier floor plan shows a 700 mm end window and does not draw the terrace, which conflicts with the supplier render and page text; this concept follows the render and page text. Glazing panel divisions, the single solid side door, the small high window, furnishings and exact scale are illustrative, not verified. Horizontal margins are narrower than requested; the whole building is in frame. Corrected generation: supersedes the held vertical-louvre candidate d075bb00 (concept-modular-signature-36.png), which is not published."
       }
+    },
+    {
+      "asset": "assets/img/8828f395b592a70d.webp",
+      "sha256": "8828f395b592a70da63863a259e31a76a755e807d84e8a66e196ca703147e7cd",
+      "bytes": 217268,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden default maker-card concept illustration (B36-1), Garden Rooms: Garden Solutions 4U — THE HOP 10ft x 8ft (concept of one possible configuration, not a replica)",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36",
+      "atlas_product_id": "recW0YAPA867cz0GC",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic editorial concept illustration of a small ready-made timber garden room, 10 ft wide by 8 ft deep (about 3.05 m by 2.44 m) and about 2.4 m high, for a garden-room catalogue. Natural pine horizontal shiplap cladding with a light clear finish. A flat roof with a black EPDM rubber membrane and a slim timber fascia, very slight fall to the rear. On the 10 ft front wall: one single glazed timber door off-centre to one side and one separate glazed timber casement window on the other side, nothing else; no other openings visible. Low timber base on a few paving slabs. Simple Northern Irish back garden, soft overcast daylight, lawn and muted planting. Landscape 4:3, eye-level front three-quarter view, whole building in frame with about 12% margin all round. No people, no text, no logos, no furniture on show.",
+      "prompt_basis": {
+        "status": "WRITTEN_BY_CLAUDE_USED_VERBATIM",
+        "statement": "Prompt written in the Batch 36 review (claude/living-in-the-garden-batch-36-review-2026-12-27.md) and used word for word in ChatGPT, per the handoff record; reference_inputs []; the C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://gardensolutions4u.com/ready-made-garden-room/",
+      "original": {
+        "filename": "garden-solutions-4u-hop-concept.png",
+        "sha256": "bf4e63d0642646809d60ea07699c7429efc377a5a90867266054b38ced29028d",
+        "bytes": 2752513,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "PlotNua-Batch-36-Review-Handoff-2026-12-27.zip (Google Drive 1Y1bLY4mhQENgJWL6-2HwyUi8qfbc5gta, zip SHA-256 9135971664928ebf7c5f785c5a1948fa4ba8be8f0d0e697c0a7324173c16e5a9)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-27T16:09:36.015986+00:00; actions c2pa.created (trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signing certificate not in the local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "8828f395b592a70da63863a259e31a76a755e807d84e8a66e196ca703147e7cd"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image-permission record for this maker. No supplier image was an image-generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, for Atlas record recW0YAPA867cz0GC on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved garden-solutions-4u-hop-concept.png (web file 8828f395b592a70d.webp) for publication as a clearly labelled AI concept illustration with the caption 'AI concept illustration of one possible configuration. Design details vary.' (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36). Recorded caveats: Concept, not a replica: follows the supplier's page text ('Pine Cladding', 'One Door One Window', EPDM rubber roof; 10 x 8 ft is a listed size). Supplier caveat: the supplier's own photo (2024/10/Untitled-design-36.jpg, size unstated) shows a black-stained unit with a fully glazed front (uPVC door between two fixed panes) on a deck step, which conflicts with 'One Door One Window'. The concept follows the published text. Door and window sizes and positions, height and finish colour are illustrative; no exact-model claim."
+      }
+    },
+    {
+      "asset": "assets/img/5d38fbcb85e1dd18.webp",
+      "sha256": "5d38fbcb85e1dd186fee22a3c78a04794b1a7af4a1301c71d6ab7dd70139128c",
+      "bytes": 259848,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden default maker-card concept illustration (B36-2), Garden Rooms: Studio Living Pod (concept of one possible configuration, not a replica)",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36",
+      "atlas_product_id": "recrfXlRTCNCf8VB5",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic editorial concept illustration of a contemporary single-storey garden living pod, 6.3 m long by 3.96 m deep and about 2.7 m high, for a garden-room catalogue. Exterior clad in warm Canadian red cedar vertical boards. Flat roof with a slim dark aluminium fascia. On the long front elevation: a pair of large triple-glazed sliding doors with slim dark frames, and one tall triple-glazed window, set in plain cedar wall; no other openings visible. Low plinth on a paved apron. Suburban Irish back garden, soft daylight, lawn, low planting. Landscape 4:3, eye-level front three-quarter view, whole building in frame with about 12% margin all round. No people, no text, no logos.",
+      "prompt_basis": {
+        "status": "WRITTEN_BY_CLAUDE_USED_VERBATIM",
+        "statement": "Prompt written in the Batch 36 review (claude/living-in-the-garden-batch-36-review-2026-12-27.md) and used word for word in ChatGPT, per the handoff record; reference_inputs []; the C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://liveingardenpods.ie/garden-pods/1-and-2-bedroom-living-pods/",
+      "original": {
+        "filename": "live-in-garden-pods-studio-concept.png",
+        "sha256": "db8abf5ed7a4ab078f3e2123a566c881a111ac351e4d9d216a8763f161702126",
+        "bytes": 2995159,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "PlotNua-Batch-36-Review-Handoff-2026-12-27.zip (Google Drive 1Y1bLY4mhQENgJWL6-2HwyUi8qfbc5gta, zip SHA-256 9135971664928ebf7c5f785c5a1948fa4ba8be8f0d0e697c0a7324173c16e5a9)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-27T16:09:15.326784+00:00; actions c2pa.created (trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signing certificate not in the local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "5d38fbcb85e1dd186fee22a3c78a04794b1a7af4a1301c71d6ab7dd70139128c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image-permission record for this maker. No supplier image was an image-generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, for Atlas record recrfXlRTCNCf8VB5 on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved live-in-garden-pods-studio-concept.png (web file 5d38fbcb85e1dd18.webp) for publication as a clearly labelled AI concept illustration with the caption 'AI concept illustration of one possible configuration. Design details vary.' (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36). Recorded caveats: Concept, not a replica: follows the supplier's Studio text (25 m2+, 6300 x 3960, Canadian red cedar cladding, triple-glazed windows). Supplier caveat: roof form and door/window layout are not published; the layout shown is one possible configuration. The supplier's exterior photo (tinyHome-2-edit, untied to any model) shows black cladding, a recessed cedar-lined porch and a longer form. The front reads shorter than 6.3 m; the interior is staged with furniture; no size or exact-model claim."
+      }
     }
   ],
   "legacy_undeclared": [

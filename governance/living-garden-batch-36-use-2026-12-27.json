@@ -1,0 +1,58 @@
+{
+ "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-27",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Batch 36: two text-only OpenAI ImageGen concepts from PlotNua-Batch-36-Review-Handoff-2026-12-27.zip (zip SHA-256 9135971664928ebf7c5f785c5a1948fa4ba8be8f0d0e697c0a7324173c16e5a9). Exact prompts from the Batch 36 review, used word for word; reference_inputs []; C2PA OpenAI, trainedAlgorithmicMedia, 0 ingredients, Valid. Private side-by-side QA against supplier evidence completed 27 Dec.",
+ "statement": "Founder, 27 Dec 2026: 'Colin explicitly approves both reviewed Batch 36 AI concepts for publication: Garden Solutions 4U THE HOP 10 x 8 ft and Live in Garden Pods Studio Living Pod ... Use the approved caption \"AI concept illustration of one possible configuration. Design details vary.\" Retain the recorded supplier caveats and keep this release to the two images.'",
+ "held": "Every other card.",
+ "not_approved": "Any other card or building; any exact-supplier-image or exact-model claim; any other page, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "B36-1",
+   "asset": "assets/img/8828f395b592a70d.webp",
+   "sha256": "8828f395b592a70da63863a259e31a76a755e807d84e8a66e196ca703147e7cd",
+   "atlas_product_id": "recW0YAPA867cz0GC",
+   "collection": "rooms",
+   "organisation": "Garden Solutions 4U",
+   "product": "Garden Solutions 4U — THE HOP 10ft x 8ft",
+   "source_file": "garden-solutions-4u-hop-concept.png",
+   "original_file": "garden-solutions-4u-hop-concept.png",
+   "original_sha256": "bf4e63d0642646809d60ea07699c7429efc377a5a90867266054b38ced29028d",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://gardensolutions4u.com/ready-made-garden-room/ (page text) and https://gardensolutions4u.com/wp-content/uploads/2024/10/Untitled-design-36.jpg (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Concept, not a replica: follows the supplier's page text ('Pine Cladding', 'One Door One Window', EPDM rubber roof; 10 x 8 ft is a listed size).",
+    "Supplier caveat: the supplier's own photo (2024/10/Untitled-design-36.jpg, size unstated) shows a black-stained unit with a fully glazed front (uPVC door between two fixed panes) on a deck step, which conflicts with 'One Door One Window'. The concept follows the published text.",
+    "Door and window sizes and positions, height and finish colour are illustrative; no exact-model claim."
+   ]
+  },
+  {
+   "id": "B36-2",
+   "asset": "assets/img/5d38fbcb85e1dd18.webp",
+   "sha256": "5d38fbcb85e1dd186fee22a3c78a04794b1a7af4a1301c71d6ab7dd70139128c",
+   "atlas_product_id": "recrfXlRTCNCf8VB5",
+   "collection": "rooms",
+   "organisation": "Live in Garden Pods",
+   "product": "Studio Living Pod",
+   "source_file": "live-in-garden-pods-studio-concept.png",
+   "original_file": "live-in-garden-pods-studio-concept.png",
+   "original_sha256": "db8abf5ed7a4ab078f3e2123a566c881a111ac351e4d9d216a8763f161702126",
+   "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://liveingardenpods.ie/garden-pods/1-and-2-bedroom-living-pods/ (page text) and https://liveingardenpods.ie/wp-content/uploads/2024/10/tinyHome-2-edit-1536x1024.jpg.webp (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Concept, not a replica: follows the supplier's Studio text (25 m2+, 6300 x 3960, Canadian red cedar cladding, triple-glazed windows).",
+    "Supplier caveat: roof form and door/window layout are not published; the layout shown is one possible configuration. The supplier's exterior photo (tinyHome-2-edit, untied to any model) shows black cladding, a recessed cedar-lined porch and a longer form.",
+    "The front reads shorter than 6.3 m; the interior is staged with furniture; no size or exact-model claim."
+   ]
+  }
+ ]
+}
