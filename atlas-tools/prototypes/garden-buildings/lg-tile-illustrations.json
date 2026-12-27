@@ -739,6 +739,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33",
+      "record": "governance/living-garden-batch-33-use-2026-12-27.json",
+      "items": [
+        {
+          "id": "H33-1",
+          "atlas_product_id": "recQD8jUOrgNw8sX4",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/7d01d452533f5aeb.webp",
+            "alt": "AI concept illustration of a KODA Loft-style single-module timber house with graphite horizontal boards, a deep framed front and two-level glazing behind a covered deck",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "H33-2",
+          "atlas_product_id": "recFImuDiFZK3BRWe",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/dc2ac44b221bd8de.webp",
+            "alt": "AI concept illustration of a single-storey charcoal-clad flat-roofed garden building with French doors and tall narrow windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

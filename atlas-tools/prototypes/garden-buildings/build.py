@@ -735,10 +735,60 @@ def from_page():
     return write_living(json.loads(m.group(1).replace('<\\/', '</')))
 
 
+def apply_illustrations_only():
+    """--apply-illustrations (27 Dec 2026, Batch 33): place founder-approved tile illustrations on buildings ALREADY in the
+    gallery that have no image, from the data already on the page (no Atlas read, no catalogue change). BOUNDARY: the run
+    refuses unless the only difference from the page as it stood is an 'img' gained by a building that had none and that
+    lg-tile-illustrations.json names; every maker, price, link and other image is carried over unchanged."""
+    import copy
+    import sys as _sys
+    src = LIVING.read_text(encoding='utf-8')
+    m = re.search(r'<script type="application/json" id="dg-data">(.*?)</script>', src, re.S)
+    data = json.loads(m.group(1).replace('<\\/', '</'))
+    before = copy.deepcopy(data)
+    # --refresh-home ID (27 Dec 2026, Batch 33 option B): after a targeted Additional Home correction
+    # (atlas-tools/publish-targeted-home-update.py), rebuild that ONE home's entry from the published universe
+    # with homes_data() -- the full build's own code -- carrying over everything else. Only its 'url' and 'desc'
+    # may change (the two fields that correction can move); any other difference refuses.
+    refresh = [x for i, x in enumerate(_sys.argv) if i and _sys.argv[i - 1] == '--refresh-home']
+    if refresh:
+        fresh = {p['id']: p for p in homes_data(ROOT / 'additional-home-universe-v1.json', {})['products']}
+        for hid in refresh:
+            cur = [p for p in data['homes']['products'] if p['id'] == hid]
+            if len(cur) != 1 or hid not in fresh:
+                raise SystemExit('apply: --refresh-home %s is not a listed home in both the page and the universe' % hid)
+            cur, new = cur[0], dict(fresh[hid], img=cur[0].get('img'))
+            if {k: v for k, v in new.items() if k not in ('url', 'desc')} != {k: v for k, v in cur.items() if k not in ('url', 'desc')}:
+                raise SystemExit('apply: --refresh-home %s would change more than its url and description' % hid)
+            cur['url'], cur['desc'] = new['url'], new['desc']
+        # The illustration boundary below then holds against the page as refreshed.
+        before = copy.deepcopy(data)
+    applied = apply_tile_illustrations(data)
+    named = {it['atlas_product_id'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
+    for coll in ('rooms', 'homes'):
+        old = before['products'] if coll == 'rooms' else before['homes']['products']
+        new = data['products'] if coll == 'rooms' else data['homes']['products']
+        if [p['id'] for p in old] != [p['id'] for p in new]:
+            raise SystemExit('apply: the %s buildings would change' % coll)
+        for o, n in zip(old, new):
+            if o == n:
+                continue
+            if (o.get('img') or {}).get('src') or o['id'] not in named or dict(n, img=o.get('img')) != o:
+                raise SystemExit('apply: building %s would change beyond gaining its approved illustration' % o['id'])
+    if data['makers'] != before['makers'] or data['homes']['makers'] != before['homes']['makers'] \
+            or any(data.get(k) != before.get(k) for k in before if k not in ('products', 'homes')) \
+            or any(data['homes'].get(k) != before['homes'].get(k) for k in before['homes'] if k != 'products'):
+        raise SystemExit('apply: something other than the named buildings\' images would change')
+    print('applied %d illustration(s) to buildings already listed: %s' % (len(applied), ', '.join(applied)))
+    return write_living(data)
+
+
 def main():
     import sys as _s
     if '--from-page' in _s.argv[1:]:
         return from_page()
+    if '--apply-illustrations' in _s.argv[1:]:
+        return apply_illustrations_only()
     if '--add-products' in _s.argv[1:]:
         return add_products()
     ap = argparse.ArgumentParser()

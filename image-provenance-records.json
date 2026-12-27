@@ -56484,6 +56484,127 @@
         "date": "2026-12-27",
         "attests": "Reviewed exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png (web file c8c4dce0f44d6250.webp) and approved it for the Living in the Garden Garden Rooms grid as a clearly labelled AI concept illustration on the MCD Apex Cabin building only (PN-FDR-2026-12-27-LIVING-GARDEN-MCD-APEX), with no exact supplier claim and no package or price change. Recorded differences: Concept, not a replica and not the supplier's image: a single-room timber garden cabin with a symmetrical apex roof in dark charcoal profiled steel, dark steel fascia and skirting, natural timber tongue-and-groove cladding, and centred glazed uPVC French double doors with one tall narrow glazed window either side, following the features MCD publishes for the Apex Cabin on https://mcdgardensheds.ie/apex-cabin/ (steel roof, steel fascia and skirting, uPVC double door and windows, timber boards). Against MCD's own Apex Cabin presentation render (file name Apext-Cabin-Presentation-16x10-1.jpg, visual QA only): the illustration puts the doors and windows on a gable end facing the front, with the ridge running front to back, where the render shows the long eaves side as the front with the ridge parallel to it; the door and window frames are white, where the render shows black; the cladding runs vertically, where the render shows horizontal boards; no gutter is visible. The building reads deeper than it is wide, so it does not show the 16 ft by 10 ft size and no size is claimed on the card. No exact supplier image is claimed; package, size and price are unchanged on the card (price not confirmed)."
       }
+    },
+    {
+      "asset": "assets/img/7d01d452533f5aeb.webp",
+      "sha256": "7d01d452533f5aebd33c7e468fa2e5644f583d3510b8d0e63b77a4d1162367ae",
+      "bytes": 318178,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Garden Homes maker-card concept illustration (H33-1): Kodasema KODA Loft (EU model), range-level concept; not an exact-model or manufacturer-approved visual",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33",
+      "atlas_product_id": "recQD8jUOrgNw8sX4",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural visualisation of a compact prefabricated single-module timber house, about 7.2 m long, 3.9 m wide and 4.0 m high, set in an attractive, natural Irish garden with lawn, mature shrubs and a gravel path. Simple rectangular box with a flat roof and no visible overhang. Walls clad in narrow horizontal planed spruce boards stained graphite grey, with crisp edges and chamfered rear corners. The front (short) end is an open deep frame: the glazed wall is set back about one metre behind the frame, leaving a covered wooden-deck terrace inside the recess. The recessed glazed wall is on two levels, with black-framed timber triple glazing: a full-width fixed upper pane at mezzanine height, and below it a large fixed pane with a single glazed door to one side. Solid side walls with no windows. Soft natural daylight, 4:3 landscape framing with the whole building in view, realistic materials, no people, no text. Eye-level three-quarter front view, landscape 4:3, approximately 1448 × 1086 pixels or larger, whole building with 10–15% margin on each side. No logos or furniture outside.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 27 Dec 2026 in generation-prompts-and-provenance.json (PlotNua-Batch-33-Review-Handoff-2026-12-27.zip) and stored word for word in the prompt field. Generation input: text only; reference_inputs: []. The C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://kodasema.com/en/koda-loft/",
+      "original": {
+        "filename": "kodasema-concept.png",
+        "sha256": "85a875a6ef2841e42ba16ebb90590543909dfb62d5cb3db4ea59f0b0ff46784d",
+        "bytes": 3349946,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Google Drive (colin@plotnua.ie) PlotNua-Batch-33-Review-Handoff-2026-12-27.zip (file id 1i6tA10PX_hicOy3QDftlpDNSAiUDCkOe; zip sha256 cd60d5485f46c4eba5163a00befa49db85cb5fb18c9465c16ff14c1fcb2da09f, matching the founder's stated value); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-27T08:56:02.163191+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation state Valid (status signingCredential.untrusted: the OpenAI signer is not on the reader's local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "7d01d452533f5aebd33c7e468fa2e5644f583d3510b8d0e63b77a4d1162367ae"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image permission (Kodasema IPO-020, awaiting reply). No supplier image was an image-generation input or is hosted."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, as a labelled range-level AI concept illustration for Atlas record recQD8jUOrgNw8sX4 (Kodasema KODA Loft) on discovery-living-in-the-garden.html only (its Garden Homes maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "visible_differences_recorded": [
+        "Follows the EU KODA Loft page (external L7226 x W3930 x H4000 mm) and the supplier elevations: flat roof; deep framed front with the glazed wall set back behind a covered wooden-deck terrace; two-level black-framed glazing (full-width upper pane; large fixed lower pane with a single glazed door); horizontal graphite-grey boards; solid side wall; chamfered rear corner.",
+        "Invented or unconfirmed: natural-timber lining inside the recess; no visible mezzanine edge or sunshade; the rear (two small openable windows) is not visible; interior, garden and setting are invented. Paid options (side window, Albond or cement-composite facade) deliberately excluded.",
+        "Mapping: Atlas record recQD8jUOrgNw8sX4 was re-pointed on 27 Dec 2026 at founder direction from kodasema.com/us/ (US 'KODA Loft Classic', about 7.44 x 3.94 x 3.99 m) to the EU KODA Loft page and EU dimensions; the concept follows the EU figures."
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved kodasema-concept.png (web file 7d01d452533f5aeb.webp) for the Living in the Garden Garden Homes grid as a clearly labelled AI concept illustration on the Kodasema KODA Loft building only (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33); not a supplier photograph or an exact, manufacturer-approved model. Directed option B: the European product link and dimensions corrected by a narrow targeted update without refreshing unrelated records. Recorded differences: Follows the EU KODA Loft page (external L7226 x W3930 x H4000 mm) and the supplier elevations: flat roof; deep framed front with the glazed wall set back behind a covered wooden-deck terrace; two-level black-framed glazing (full-width upper pane; large fixed lower pane with a single glazed door); horizontal graphite-grey boards; solid side wall; chamfered rear corner. Invented or unconfirmed: natural-timber lining inside the recess; no visible mezzanine edge or sunshade; the rear (two small openable windows) is not visible; interior, garden and setting are invented. Paid options (side window, Albond or cement-composite facade) deliberately excluded. Mapping: Atlas record recQD8jUOrgNw8sX4 was re-pointed on 27 Dec 2026 at founder direction from kodasema.com/us/ (US 'KODA Loft Classic', about 7.44 x 3.94 x 3.99 m) to the EU KODA Loft page and EU dimensions; the concept follows the EU figures."
+      }
+    },
+    {
+      "asset": "assets/img/dc2ac44b221bd8de.webp",
+      "sha256": "dc2ac44b221bd8dee1a143a5a9445a8a72f0613408347a677f2b6bfea72c093d",
+      "bytes": 304590,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Garden Homes maker-card concept illustration (H33-2): Modular House The Living 32 m2, range-level concept with an unresolved window-specification caveat; not an exact-model or manufacturer-approved visual",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33",
+      "atlas_product_id": "recFImuDiFZK3BRWe",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural visualisation of a single-storey steel-framed garden building, 8.0 m long and 4.0 m deep, with a flat EPDM roof and a slim black fascia, set in an attractive, natural Irish garden with lawn, mature planting and a stone path. Walls clad in vertical slatted composite boards in charcoal. Black-framed glazing on the long front, from left to right: one tall narrow window (0.7 m × 2.1 m) with a top-hung opening light; a wide stretch of plain cladding; a pair of glazed French doors (1.6 m × 2.1 m); then a second tall narrow window of the same size. Small recessed downlights in the soffit above the openings. A small square obscured window (0.6 m) on the right-hand end wall. Soft natural daylight, 4:3 landscape framing with the whole building in view, realistic materials, no people, no text. Eye-level three-quarter front view, landscape 4:3, approximately 1448 × 1086 pixels or larger, whole building with 10–15% margin on each side. No logos or furniture outside.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 27 Dec 2026 in generation-prompts-and-provenance.json (PlotNua-Batch-33-Review-Handoff-2026-12-27.zip) and stored word for word in the prompt field. Generation input: text only; reference_inputs: []. The C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://modularhouse.ie/garden-rooms/configure/living-32",
+      "window_specification_caveat": "WINDOW SPECIFICATION CAVEAT (founder instruction, 27 Dec 2026): the supplier's configurator overview states '2x windows + French door', but its glazing details list a French door 1600x2100, three windows 700x2100 with top-hung casements and a bathroom window 600x600. The illustration shows two tall windows plus the French doors and the end-wall bathroom window; window count and placement are unconfirmed (placement estimated from the floor plan). No exact-model claim.",
+      "original": {
+        "filename": "modular-house-concept.png",
+        "sha256": "1266a097a3b6997c235021643fa061888161894e598e4070737a47dcdb0e62c8",
+        "bytes": 3220012,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Google Drive (colin@plotnua.ie) PlotNua-Batch-33-Review-Handoff-2026-12-27.zip (file id 1i6tA10PX_hicOy3QDftlpDNSAiUDCkOe; zip sha256 cd60d5485f46c4eba5163a00befa49db85cb5fb18c9465c16ff14c1fcb2da09f, matching the founder's stated value); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-27T08:56:57.766724+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation state Valid (status signingCredential.untrusted: the OpenAI signer is not on the reader's local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "dc2ac44b221bd8dee1a143a5a9445a8a72f0613408347a677f2b6bfea72c093d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image permission (Modular House outreach of 2 Oct 2026, awaiting reply). No supplier image was an image-generation input or is hosted."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, as a labelled range-level AI concept illustration for Atlas record recFImuDiFZK3BRWe (Modular House The Living 32 m²) on discovery-living-in-the-garden.html only (its Garden Homes maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "visible_differences_recorded": [
+        "Follows the configurator: 8.0 x 4.0 m, single storey, flat EPDM roof with slim black fascia; charcoal vertical slatted cladding (one of three standard finishes: Charcoal, Teak, Walnut); black frames; French doors 1.6 x 2.1 m; tall 0.7 x 2.1 m windows with top-hung lights; small obscured bathroom window on the right end wall; soffit downlights as the finish swatch.",
+        "Window-specification caveat: two tall windows are shown; the supplier's glazing list has three. Placement estimated from the plan.",
+        "Interior, garden and setting are invented."
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved modular-house-concept.png (web file dc2ac44b221bd8de.webp) for the Living in the Garden Garden Homes grid as a clearly labelled AI concept illustration on the Modular House The Living 32 m² building only (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33); not a supplier photograph or an exact, manufacturer-approved model. Directed that the window-specification caveat be retained. Recorded differences: Follows the configurator: 8.0 x 4.0 m, single storey, flat EPDM roof with slim black fascia; charcoal vertical slatted cladding (one of three standard finishes: Charcoal, Teak, Walnut); black frames; French doors 1.6 x 2.1 m; tall 0.7 x 2.1 m windows with top-hung lights; small obscured bathroom window on the right end wall; soffit downlights as the finish swatch. Window-specification caveat: two tall windows are shown; the supplier's glazing list has three. Placement estimated from the plan. Interior, garden and setting are invented."
+      }
     }
   ],
   "legacy_undeclared": [

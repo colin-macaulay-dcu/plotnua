@@ -1,0 +1,59 @@
+{
+ "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-27",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Batch 33 Garden Homes concept illustrations delivered by the founder in Google Drive (colin@plotnua.ie) PlotNua-Batch-33-Review-Handoff-2026-12-27.zip (file id 1i6tA10PX_hicOy3QDftlpDNSAiUDCkOe; zip sha256 cd60d5485f46c4eba5163a00befa49db85cb5fb18c9465c16ff14c1fcb2da09f, matching the founder's stated value); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json. Each is one OpenAI ImageGen generation from a text prompt only (reference_inputs: []); each C2PA manifest records trainedAlgorithmicMedia and 0 ingredients. The exact prompts are stored word for word in the provenance records. Supplier images were used for side-by-side visual QA only and are not hosted.",
+ "statement": "Founder, 27 Dec 2026: 'I approve the KODA Loft and The Living 32 m² illustrations as labelled AI concepts. Implement option B for Kodasema: establish a narrow targeted update to correct the European product link and dimensions without refreshing unrelated catalogue records. Retain the Modular House window specification caveat. ... Keep Van XL on hold pending its corrected illustration.'",
+ "held": "Every other card; All About Outdoors Van XL (van-xl-concept.png, sha256 8787906c...f234) on hold until its missing right-wall windows are corrected; all existing publication holds.",
+ "not_approved": "Any other card, page, image, crop or derivative; any exact-model or manufacturer-approved claim; supplier images; Atlas or catalogue changes beyond the KODA Loft European product link, sources link, description and External Dimensions correction of 27 Dec 2026 (published by atlas-tools/publish-targeted-home-update.py, fields productUrl, sources and description only).",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "H33-1",
+   "asset": "assets/img/7d01d452533f5aeb.webp",
+   "sha256": "7d01d452533f5aebd33c7e468fa2e5644f583d3510b8d0e63b77a4d1162367ae",
+   "atlas_product_id": "recQD8jUOrgNw8sX4",
+   "collection": "homes",
+   "organisation": "Kodasema",
+   "product": "KODA Loft (EU model; range-level concept)",
+   "source_file": "kodasema-concept.png",
+   "original_file": "kodasema-concept.png",
+   "original_sha256": "85a875a6ef2841e42ba16ebb90590543909dfb62d5cb3db4ea59f0b0ff46784d",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://kodasema.com/wp-content/uploads/2025/10/Loft_Side_View.jpg and https://kodasema.com/wp-content/uploads/2025/10/KODA-Front_drawing-01.png (supplier elevations and axonometric) - visual QA only, never an image input",
+   "visible_differences_recorded": [
+    "Follows the EU KODA Loft page (external L7226 x W3930 x H4000 mm) and the supplier elevations: flat roof; deep framed front with the glazed wall set back behind a covered wooden-deck terrace; two-level black-framed glazing (full-width upper pane; large fixed lower pane with a single glazed door); horizontal graphite-grey boards; solid side wall; chamfered rear corner.",
+    "Invented or unconfirmed: natural-timber lining inside the recess; no visible mezzanine edge or sunshade; the rear (two small openable windows) is not visible; interior, garden and setting are invented. Paid options (side window, Albond or cement-composite facade) deliberately excluded.",
+    "Mapping: Atlas record recQD8jUOrgNw8sX4 was re-pointed on 27 Dec 2026 at founder direction from kodasema.com/us/ (US 'KODA Loft Classic', about 7.44 x 3.94 x 3.99 m) to the EU KODA Loft page and EU dimensions; the concept follows the EU figures."
+   ]
+  },
+  {
+   "id": "H33-2",
+   "asset": "assets/img/dc2ac44b221bd8de.webp",
+   "sha256": "dc2ac44b221bd8dee1a143a5a9445a8a72f0613408347a677f2b6bfea72c093d",
+   "atlas_product_id": "recFImuDiFZK3BRWe",
+   "collection": "homes",
+   "organisation": "Modular House",
+   "product": "The Living 32 m2 (range-level concept)",
+   "source_file": "modular-house-concept.png",
+   "original_file": "modular-house-concept.png",
+   "original_sha256": "1266a097a3b6997c235021643fa061888161894e598e4070737a47dcdb0e62c8",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://modularhouse.ie/resource/floorplan/8m-x-4m-bedroom.svg (configurator plan) and https://modularhouse.ie/resource/garden-room/product-config/exterior_finish_charcoal_7m.avif (generic finish swatch) - visual QA only, never an image input",
+   "visible_differences_recorded": [
+    "Follows the configurator: 8.0 x 4.0 m, single storey, flat EPDM roof with slim black fascia; charcoal vertical slatted cladding (one of three standard finishes: Charcoal, Teak, Walnut); black frames; French doors 1.6 x 2.1 m; tall 0.7 x 2.1 m windows with top-hung lights; small obscured bathroom window on the right end wall; soffit downlights as the finish swatch.",
+    "Window-specification caveat: two tall windows are shown; the supplier's glazing list has three. Placement estimated from the plan.",
+    "Interior, garden and setting are invented."
+   ],
+   "window_specification_caveat": "WINDOW SPECIFICATION CAVEAT (founder instruction, 27 Dec 2026): the supplier's configurator overview states '2x windows + French door', but its glazing details list a French door 1600x2100, three windows 700x2100 with top-hung casements and a bathroom window 600x600. The illustration shows two tall windows plus the French doors and the end-wall bathroom window; window count and placement are unconfirmed (placement estimated from the floor plan). No exact-model claim."
+  }
+ ]
+}
