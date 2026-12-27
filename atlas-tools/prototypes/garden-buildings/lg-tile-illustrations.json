@@ -822,6 +822,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36",
+      "record": "governance/living-garden-batch-36-use-2026-12-27.json",
+      "items": [
+        {
+          "id": "B36-1",
+          "atlas_product_id": "recW0YAPA867cz0GC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8828f395b592a70d.webp",
+            "alt": "AI concept illustration of a small natural pine-clad garden room with a flat black membrane roof, one glazed timber door and one separate casement window on the front",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "B36-2",
+          "atlas_product_id": "recrfXlRTCNCf8VB5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5d38fbcb85e1dd18.webp",
+            "alt": "AI concept illustration of a contemporary flat-roofed garden living pod clad in red cedar boards, with a large dark-framed sliding glass door and one tall window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
