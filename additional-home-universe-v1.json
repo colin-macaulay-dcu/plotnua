@@ -1352,15 +1352,15 @@
         "currency": null,
         "priceType": "Custom Quote"
       },
-      "productUrl": "https://kodasema.com/us/",
+      "productUrl": "https://kodasema.com/en/koda-loft/",
       "sources": [
         {
-          "title": "Kodasema — Homepage / Product Overview",
-          "url": "https://kodasema.com/us/",
-          "accessed": "2026-08-16"
+          "title": "Kodasema — KODA Loft product page (EU)",
+          "url": "https://kodasema.com/en/koda-loft/",
+          "accessed": "2026-12-27"
         }
       ],
-      "description": "A movable timber-frame house — the original/classic KODA size. Fully finished, relocatable micro-house delivered in one piece on a trailer and installed within a working day. Nordic minimalist interior with high ceiling; multi-functional use (residence, home office, retail/café, hotel/guest cabin). External dimensions per manufacturer: L24'5\" x W12'11\" x H13'1\" (approx. 7.44m x 3.94m x 3.99m).",
+      "description": "A movable timber-frame house — the original/classic KODA size. Fully finished, relocatable micro-house delivered in one piece on a trailer and installed within a working day. Nordic minimalist interior with high ceiling; multi-functional use (residence, home office, retail/café, hotel/guest cabin). External dimensions per manufacturer (EU model): L7226 x W3930 x H4000 mm (approx. 7.23m x 3.93m x 4.0m).",
       "qualification": {
         "rule": "additional-home-qualification-v1.1",
         "state": "ELIGIBLE",
