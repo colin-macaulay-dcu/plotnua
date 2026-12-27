@@ -237,28 +237,11 @@ def check_gallery(full):
     listing = json.load(open(ADDED_FILE, encoding="utf-8"))
     expected_links = listing["podsAndUnusualSpaces"]["entryLinks"]
     page = open(os.path.join(ROOT, pods_page), encoding="utf-8").read()
-    entries = re.findall(r'<article class="lg-pods-entry(?: lg-pods-entry--illustrated)?"([^>]*)>(.*?)</article>', page, re.S)
-    if len(entries) != 8 or [url for _, entry in entries for url in parse(entry).links] != expected_links:
+    entries = re.findall(r'<article class="lg-pods-entry">(.*?)</article>', page, re.S)
+    if len(entries) != 8 or [url for entry in entries for url in parse(entry).links] != expected_links:
         bad.append("G the dedicated Pods page must keep all eight model and original image links")
-    with open(os.path.join(ROOT, "image-provenance-records.json"), encoding="utf-8") as handle:
-        approved = {r["product_key"]: r["asset"] for r in json.load(handle)["records"]
-                    if r.get("decision_ref") == "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"}
-    shown = {}
-    for attrs, entry in entries:
-        design = re.fullmatch(r' data-pod-design="([a-z0-9-]+)"', attrs)
-        images = parse(entry).imgs
-        if re.search(r'<(?:picture|source|object|svg|video|iframe)\b|(?:srcset|poster)\s*=|url\(', entry, re.I):
-            bad.append("G the dedicated Pods entries may only show approved local illustrations")
-        if not design:
-            if attrs or images or re.search(r'<img\b', entry, re.I):
-                bad.append("G an unillustrated Pods entry must link to the original image")
-            continue
-        key = design[1]
-        if key in shown or images != [approved.get(key)] or len(re.findall(r'<img\b', entry, re.I)) != 1:
-            bad.append("G each illustrated Pods entry must show its approved local illustration")
-        shown[key] = images
-    if set(shown) != set(approved):
-        bad.append("G the dedicated Pods page must show each approved illustration once")
+    if any(re.search(r'<(?:img|picture|source|object|svg|video|iframe)\b|url\(', e, re.I) for e in entries):
+        bad.append("G supplier imagery must be linked from the dedicated Pods entries")
     if 'class="lg-pods-entry"' in full or 'class="lg-pods-nested"' in full:
         bad.append("G the Pods catalogue must appear only on its dedicated page")
     legacy = re.findall(r'<p class="lg-pods-legacy" id="pods">(.*?)</p>', full, re.S)
