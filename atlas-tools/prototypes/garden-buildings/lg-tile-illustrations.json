@@ -771,6 +771,38 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-34",
+      "record": "governance/living-garden-batch-34-use-2026-12-27.json",
+      "items": [
+        {
+          "id": "H34-1",
+          "atlas_product_id": "recO17811xKx4D2d8",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/a57b37081c4b3f26.webp",
+            "alt": "AI concept illustration of a pale timber cabin with paired triangular loft windows and a glazed front door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        },
+        {
+          "id": "H34-2",
+          "atlas_product_id": "recPRGtH0ycJzbxYw",
+          "collection": "homes",
+          "img": {
+            "src": "assets/img/01bbe600c8526838.webp",
+            "alt": "AI concept illustration of a pale timber cabin with a recessed porch, horizontal rails and a two-light side window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

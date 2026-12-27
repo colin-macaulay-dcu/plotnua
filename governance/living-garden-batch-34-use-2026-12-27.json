@@ -1,0 +1,51 @@
+{
+  "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-34",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-27",
+  "page": "discovery-living-in-the-garden.html",
+  "statement": "Colin approved publication of version 1 of the two-image Batch 34 review, then explicitly requested publication using the release assets.",
+  "scope": "Approval covers the revised Van XL only. The withdrawn Batch 1 image and its withdrawal record remain historical. Both edits used PlotNua AI drafts; supplier imagery was used for visual checking only.",
+  "items": [
+    {
+      "id": "H34-1",
+      "asset": "assets/img/a57b37081c4b3f26.webp",
+      "sha256": "a57b37081c4b3f26271366e503dbf3bb77cfc16f7851768fc77464c1640702f7",
+      "atlas_product_id": "recO17811xKx4D2d8",
+      "collection": "homes",
+      "organisation": "All In One Cabins",
+      "product": "The Bofin",
+      "original_sha256": "8d5d0ef2fae095ea1ce0d5f9477dd51dba7e0e60192a4a6dd551c987e9d3923d",
+      "reference_inputs": [
+        "exec-2936bda5-11d9-4783-b5b0-d184681c63a1.png (PlotNua AI-generated prior draft; SHA-256 90690513f0ceccef2f3544a7c8a3d7642801d2d2349caa457d661ca624959d08)"
+      ],
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": [
+        "https://allinonecabins.ie/wp-content/uploads/2025/02/Bofin-Cabin-Exterior-Type-A.jpg"
+      ],
+      "visible_differences_recorded": [
+        "Glazing proportions and trim are approximate."
+      ]
+    },
+    {
+      "id": "H34-2",
+      "asset": "assets/img/01bbe600c8526838.webp",
+      "sha256": "01bbe600c852683896f0e45d909aab59aaa5deb794a9270846bc94df66c116be",
+      "atlas_product_id": "recPRGtH0ycJzbxYw",
+      "collection": "homes",
+      "organisation": "All About Outdoors",
+      "product": "Van XL Family Timber Cabin",
+      "original_sha256": "430eb4bc1e89350bacb4ec6f630997833802f87a1c1369fbb12a5f5610406194",
+      "reference_inputs": [
+        "exec-1d02c319-4bbd-4a12-9cf8-8a8840bb46b0.png (PlotNua AI-generated prior draft; SHA-256 d2650fec14838443a0bdd5770bd0fde3af5b61cc248f5fdc6a8ada8d68950304)"
+      ],
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "visual_check_sources": [
+        "https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Van-XL2-1-600x400.jpg",
+        "https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Van-XL-3D-600x400.jpg"
+      ],
+      "visible_differences_recorded": [
+        "One two-light right-wall window. Door, trim and porch floor are approximate."
+      ]
+    }
+  ]
+}

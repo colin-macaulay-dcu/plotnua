@@ -69,6 +69,116 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/a57b37081c4b3f26.webp",
+      "sha256": "a57b37081c4b3f26271366e503dbf3bb77cfc16f7851768fc77464c1640702f7",
+      "bytes": 221620,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes labelled AI concept for The Bofin",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-34",
+      "atlas_product_id": "recO17811xKx4D2d8",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Keep the same front elevation and 4:3 framing. Reduce each of the two triangular loft glazing openings by roughly 35% in width and 45% in height, keeping paired mirror symmetry and their lower edge approximately at the current level. Fill the space around each with the same pale horizontal timber boards as the front wall. Make the central timber between the triangular windows continuous horizontal boards, consistent with the wall, and use slimmer natural timber window trim. Preserve the door and rectangular ground-floor window and the setting.",
+      "reference_inputs": [
+        "exec-2936bda5-11d9-4783-b5b0-d184681c63a1.png (PlotNua AI-generated prior draft; SHA-256 90690513f0ceccef2f3544a7c8a3d7642801d2d2349caa457d661ca624959d08)"
+      ],
+      "product_source": "https://allinonecabins.ie/one-bed-cabins/",
+      "original": {
+        "filename": "exec-7be5e9e5-5a22-4c8d-a996-343ec229b5be.png",
+        "sha256": "8d5d0ef2fae095ea1ce0d5f9477dd51dba7e0e60192a4a6dd551c987e9d3923d",
+        "bytes": 2736259,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "PlotNua-Batch-34-Release-Assets.zip, originals directory"
+      },
+      "derivative": {
+        "process": "Pillow 11.3.0, LANCZOS, RGB 1200x900, WebP q86 method 6",
+        "sha256": "a57b37081c4b3f26271366e503dbf3bb77cfc16f7851768fc77464c1640702f7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier visuals were consulted for comparison only."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder) for the revised Batch 34 preview",
+      "visible_differences_recorded": [
+        "Glazing proportions and trim are approximate."
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved version 1 of the revised Garden Homes Batch 34 preview for publication."
+      }
+    },
+    {
+      "asset": "assets/img/01bbe600c8526838.webp",
+      "sha256": "01bbe600c852683896f0e45d909aab59aaa5deb794a9270846bc94df66c116be",
+      "bytes": 188756,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes labelled AI concept for Van XL Family Timber Cabin",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-34",
+      "atlas_product_id": "recPRGtH0ycJzbxYw",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Keep this 4:3 image and its architecture, camera, environment, right side two-light window and horizontal porch rails. Correct only the rear wall of the recessed front porch. Replace the full-height glazed double doors with a narrower single pale timber door with a narrow vertical glazed light. Add a separate small vertically rectangular pale timber-framed front window in the currently blank wall TO THE RIGHT OF THE DOOR, behind the horizontal porch rails, clear above the top rail. Preserve all other visible features.",
+      "reference_inputs": [
+        "exec-1d02c319-4bbd-4a12-9cf8-8a8840bb46b0.png (PlotNua AI-generated prior draft; SHA-256 d2650fec14838443a0bdd5770bd0fde3af5b61cc248f5fdc6a8ada8d68950304)"
+      ],
+      "product_source": "https://allaboutoutdoors.ie/product/van-xl-family-timber-cabin/",
+      "original": {
+        "filename": "exec-8f45f893-ff6e-4cdd-b0da-fc00e4d6f42e.png",
+        "sha256": "430eb4bc1e89350bacb4ec6f630997833802f87a1c1369fbb12a5f5610406194",
+        "bytes": 2600592,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "PlotNua-Batch-34-Release-Assets.zip, originals directory"
+      },
+      "derivative": {
+        "process": "Pillow 11.3.0, LANCZOS, RGB 1200x900, WebP q86 method 6",
+        "sha256": "01bbe600c852683896f0e45d909aab59aaa5deb794a9270846bc94df66c116be"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier visuals were consulted for comparison only."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder) for the revised Batch 34 preview",
+      "visible_differences_recorded": [
+        "One two-light right-wall window. Door, trim and porch floor are approximate."
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved version 1 of the revised Garden Homes Batch 34 preview for publication."
+      }
+    },
+    {
       "asset": "assets/img/f6e2f01ec5d629ff.jpg",
       "sha256": "f6e2f01ec5d629ff35f742ed8a2609d7a86ee1c0ea1c1dce62543431f4c7a612",
       "bytes": 430290,
