@@ -1,0 +1,39 @@
+{
+ "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-SIGNATURE-36",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-27",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "Concept Modular Signature Cabin 36 m2 corrected H35-3 concept, from PlotNua-Batch-35-Signature-36-Corrected-Handoff.zip (Drive 1251hdgTycs5AFrTmTOY9sL7hiFBTE0-k, zip SHA-256 3c5c953a879964a5f11c0412390da905c45f77f115f41b8dc80bc5847948abdd), which holds this one image, its exact prompt and reference_inputs []. C2PA: OpenAI Media Service, trainedAlgorithmicMedia, signed 2026-12-27T15:22:33Z, 0 ingredients, Valid. The companion PlotNua-Batch-35-Signature-36-Corrected-Review.html was not reachable from this session.",
+ "statement": "Founder, 27 Dec 2026: 'Colin approved the corrected horizontal-louvre H35-3. The earlier vertical-louvre d075bb00 handoff stays held.'",
+ "held": "The vertical-louvre candidate d075bb00 and every other card.",
+ "not_approved": "Any other card or building; any exact-supplier-image claim; any other page, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "H35-3",
+   "asset": "assets/img/cc9ff20715498fb1.webp",
+   "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf",
+   "atlas_product_id": "recqsw7UCWcnwUwas",
+   "collection": "homes",
+   "organisation": "Concept Modular",
+   "product": "Concept Modular Signature Cabin 36m²",
+   "source_file": "concept-modular-signature-36-horizontal.png",
+   "original_file": "concept-modular-signature-36-horizontal.png",
+   "original_sha256": "e988c580de2ec70cd4af9f48669b5072c4d104bb8727bb49a110e2b54480b3f8",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://www.conceptmodular.ie/showcase/signature-cabin-36 (page text, render and floor plan; visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Concept, not a replica: follows the supplier's page text and render (rounded dark-grey aluminium-clad shell; covered slatted terrace with composite decking; aluminium-framed glazing), with horizontal timber louvre slats on the terrace sides as in the supplier render.",
+    "The supplier floor plan shows a 700 mm end window and does not draw the terrace, which conflicts with the supplier render and page text; this concept follows the render and page text.",
+    "Glazing panel divisions, the single solid side door, the small high window, furnishings and exact scale are illustrative, not verified. Horizontal margins are narrower than requested; the whole building is in frame.",
+    "Corrected generation: supersedes the held vertical-louvre candidate d075bb00 (concept-modular-signature-36.png), which is not published."
+   ]
+  }
+ ]
+}
