@@ -81,8 +81,576 @@
       "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN",
       "reason": "Partnership-led founder decision: MyCabin.ie declined the PlotNua proposition (image permission and enquiry pilot) on 17 Sep 2026 (Atlas IPO-MYCABIN-20260917, read restrictively). The maker card is taken off the Garden Homes gallery; Atlas records and the image decline are kept. No imagery and no follow-up with MyCabin.",
       "lift_when": "MyCabin contacts PlotNua of its own accord accepting the proposition (recorded as a new Atlas decision), and the founder agrees."
+    },
+    {
+      "productId": "recjCMAHBZECw8aiu",
+      "name": "Hampton Garden Room 3.6m x 2.4m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Supplier does not serve the Republic of Ireland (Sanctum, 2 Oct 2026: Ireland 'not practical from a travel perspective'; Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission declined. No cleared image.",
+      "lift_when": "Sanctum's service area includes the Republic of Ireland, evidenced first-party, and the founder agrees. Imagery stays declined unless Sanctum offers it."
+    },
+    {
+      "productId": "recuDJXkGScr8aedx",
+      "name": "QuadPod Super Micro Office 1.8m x 1.8m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Supplier does not serve the Republic of Ireland (Sanctum, 2 Oct 2026: Ireland 'not practical from a travel perspective'; Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission declined. No cleared image.",
+      "lift_when": "Sanctum's service area includes the Republic of Ireland, evidenced first-party, and the founder agrees. Imagery stays declined unless Sanctum offers it."
+    },
+    {
+      "productId": "recgVbhMe4l7mbQ81",
+      "name": "QuadPod Super Maxi Studio 3.6m x 2.4m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Supplier does not serve the Republic of Ireland (Sanctum, 2 Oct 2026: Ireland 'not practical from a travel perspective'; Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission declined. No cleared image.",
+      "lift_when": "Sanctum's service area includes the Republic of Ireland, evidenced first-party, and the founder agrees. Imagery stays declined unless Sanctum offers it."
+    },
+    {
+      "productId": "recRkL1MMvRKWjgYA",
+      "name": "Urban Overhang Composite Garden Studio 2.4m x 2.4m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Supplier does not serve the Republic of Ireland (Sanctum, 2 Oct 2026: Ireland 'not practical from a travel perspective'; Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission declined. No cleared image.",
+      "lift_when": "Sanctum's service area includes the Republic of Ireland, evidenced first-party, and the founder agrees. Imagery stays declined unless Sanctum offers it."
+    },
+    {
+      "productId": "recGUSbhYqAi9oAs3",
+      "name": "Urban Cubed Composite Garden Studio 3.6m x 3.0m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Supplier does not serve the Republic of Ireland (Sanctum, 2 Oct 2026: Ireland 'not practical from a travel perspective'; Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission declined. No cleared image.",
+      "lift_when": "Sanctum's service area includes the Republic of Ireland, evidenced first-party, and the founder agrees. Imagery stays declined unless Sanctum offers it."
+    },
+    {
+      "productId": "recNeAa2qSG1fyRb4",
+      "name": "QCB5 Gym",
+      "organisation": "Booths Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Published delivery is England only ('Free ENGLAND DELIVERY', boothsgardenstudios.co.uk, 27 Dec 2026); delivery to Ireland not evidenced. No image permission record; no cleared image.",
+      "lift_when": "Delivery to the Republic of Ireland is evidenced first-party, a cleared image (supplier permission or an approved labelled concept) exists, and the founder agrees."
+    },
+    {
+      "productId": "rec3LrDKFvUvp9Iey",
+      "name": "QCB5 Garden Office 6x8ft",
+      "organisation": "Booths Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Published delivery is England only ('Free ENGLAND DELIVERY', boothsgardenstudios.co.uk, 27 Dec 2026); delivery to Ireland not evidenced. No image permission record; no cleared image.",
+      "lift_when": "Delivery to the Republic of Ireland is evidenced first-party, a cleared image (supplier permission or an approved labelled concept) exists, and the founder agrees."
+    },
+    {
+      "productId": "rec5tCT2VnVFYvHSF",
+      "name": "QCB5 Retreat 6x8ft",
+      "organisation": "Booths Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Published delivery is England only ('Free ENGLAND DELIVERY', boothsgardenstudios.co.uk, 27 Dec 2026); delivery to Ireland not evidenced. No image permission record; no cleared image.",
+      "lift_when": "Delivery to the Republic of Ireland is evidenced first-party, a cleared image (supplier permission or an approved labelled concept) exists, and the founder agrees."
+    },
+    {
+      "productId": "recCfVgn4iQWteJpy",
+      "name": "QC9 Garden Office 8x10ft",
+      "organisation": "Booths Garden Studios",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Published delivery is England only ('Free ENGLAND DELIVERY', boothsgardenstudios.co.uk, 27 Dec 2026); delivery to Ireland not evidenced. No image permission record; no cleared image.",
+      "lift_when": "Delivery to the Republic of Ireland is evidenced first-party, a cleared image (supplier permission or an approved labelled concept) exists, and the founder agrees."
+    },
+    {
+      "productId": "recciRQlMUPZqlNp4",
+      "name": "Green Retreats G2 3.3m x 3.2m",
+      "organisation": "Green Retreats",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Delivery stated 'within 100 miles of HP18' (greenretreats.co.uk G2 page, 27 Dec 2026); delivery to Ireland not evidenced. Image outreach unanswered at the follow-up limit; no cleared image.",
+      "lift_when": "Delivery and installation in the Republic of Ireland are evidenced first-party, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec9VCTXNmS6gxjgZ",
+      "name": "Green Retreats G2 4.3m x 4.2m",
+      "organisation": "Green Retreats",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Delivery stated 'within 100 miles of HP18' (greenretreats.co.uk G2 page, 27 Dec 2026); delivery to Ireland not evidenced. Image outreach unanswered at the follow-up limit; no cleared image.",
+      "lift_when": "Delivery and installation in the Republic of Ireland are evidenced first-party, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recO5eUiPpdoGSIwg",
+      "name": "Cubus 2 Office",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recQFcW1UjjsErM4l",
+      "name": "Cubus 2 Poolhouse",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recj3Tbs0KLo07g4O",
+      "name": "Cubus 3 Office",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recyGDfYaBSldsE0Q",
+      "name": "Cubus 3 Poolhouse",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recER56ZfsXxJAOWJ",
+      "name": "Garden House Baltrum 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recZq4A5KYmuyeLiS",
+      "name": "Garden House Baltrum 2 Set",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recxevUvAMaC5wYtA",
+      "name": "Garden House Concept",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recWK0oqTuo36Ayid",
+      "name": "Garden House Cubo 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec0KNX4tX2tuD1u3",
+      "name": "Garden House Cubo 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec9AvN02YVIDWRE8",
+      "name": "Garden House Cubo 2 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recpcQGqURO2CxDNn",
+      "name": "Garden House Cubo 3",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recpjqtenVUxkzjfv",
+      "name": "Garden House Cubo 3 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recQ4GmCsYxI5g3n1",
+      "name": "Garden House Cubus 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec3kD3CjpFYRcs4c",
+      "name": "Garden House Cubus 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recCOdoEpwh2w4lqz",
+      "name": "Garden House Cubus 2 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recZbN3qkw6isO6CO",
+      "name": "Garden House Cubus 3",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recMXsTkUORqhKtvf",
+      "name": "Garden House Cubus 3 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec0PT6HBTp362Ycd",
+      "name": "Garden House HPL 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recbrdguyNRjmA5YB",
+      "name": "Garden House HPL 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recLd7AesV3hcffyZ",
+      "name": "Garden House Laisholm 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recU2hBitk8XGzUGu",
+      "name": "Garden House Pentus 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recgPCOJEuqMjteZh",
+      "name": "Garden House Pentus 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recprwvbk1GroAWty",
+      "name": "Garden House Pentus 2 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recQ7tUwndTfo22rZ",
+      "name": "Garden House Pentus 3",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recrJ2OZ71l5zFHRK",
+      "name": "Garden House Pentus 3 Lounge",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "reckhe43a9sTiAI93",
+      "name": "Garden House Woodline Pent",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recSuPCKG52WU2c24",
+      "name": "Garden Lounge Modern Art 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rechdMnIn9PcHJI1U",
+      "name": "Garden Lounge Modern Art 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recFPqOoqvWsvLo7c",
+      "name": "Pent Modern 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "reckDwEfvP0N7hhpM",
+      "name": "Pent Modern 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recZ4foLaBow9KhQO",
+      "name": "Pent Modern 2 Plus",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recbeWsVaAv1thZvX",
+      "name": "Pent Modern 3",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recQQKnxkgfYW7qnU",
+      "name": "Pent Modern 3 Plus",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rechnp1AIz9bl9SZf",
+      "name": "Pent Modern 4",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recLz3OK8dwiAoZMU",
+      "name": "Pent Modern 4 Plus",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recf6H6XWSpgbOUNd",
+      "name": "Pentus 2 Office",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recmAzR8svHDJIOvi",
+      "name": "Pentus 2 Poolhouse",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recxJ83v0M523DqFY",
+      "name": "Pentus 3 Office",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec2cFghHCBAyU2Fj",
+      "name": "Pentus 3 Poolhouse",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recRCqT1uEYOojORv",
+      "name": "Tonio 1 Plus",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rec0TMisXgy9bfRlS",
+      "name": "Tonio 2 Plus",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recmYlhx1jbs5iqBP",
+      "name": "Workshop 1",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recScjWkI6mDFSJm0",
+      "name": "Workshop 2",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recwCfl3NsrlVxAeR",
+      "name": "Workshop 3",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recHCbhZcBvryqApY",
+      "name": "Workshop Carpenter",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "recWPbqYBl0hCVcgB",
+      "name": "Workshop Smith",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Republic of Ireland availability unconfirmed (no reply to the October outreach; a further founder email of 27 Dec 2026 is awaiting reply). No cleared image; Concept Office image held by the founder.",
+      "lift_when": "Bertilo confirms supply to the Republic of Ireland, a cleared image exists, and the founder agrees."
+    },
+    {
+      "productId": "rech2D1aCz41kZtc5",
+      "name": "Big Man Tiny Homes — Deluxe Home Office / Treatment Room",
+      "organisation": "Big Man Tiny Homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker (Cork), but no suitable cleared image: no image permission (IPO-056 at the follow-up limit) and the published specification conflicts (Deluxe Home Office '25sqm' vs '3m x 5.5 m'; L-shaped plan), so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or the model specification is consistent enough for an approved labelled concept, and the founder agrees."
+    },
+    {
+      "productId": "recZ6pZ6RaNh7obdA",
+      "name": "Big Man Tiny Homes — Home Office w/ Bathroom & Kitchenette",
+      "organisation": "Big Man Tiny Homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker (Cork), but no suitable cleared image: no image permission (IPO-056 at the follow-up limit) and the published specification conflicts (Deluxe Home Office '25sqm' vs '3m x 5.5 m'; L-shaped plan), so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or the model specification is consistent enough for an approved labelled concept, and the founder agrees."
+    },
+    {
+      "productId": "rec4OC6kubh7Nu0zy",
+      "name": "Big Man Tiny Homes — Home Office w/ Storage",
+      "organisation": "Big Man Tiny Homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker (Cork), but no suitable cleared image: no image permission (IPO-056 at the follow-up limit) and the published specification conflicts (Deluxe Home Office '25sqm' vs '3m x 5.5 m'; L-shaped plan), so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or the model specification is consistent enough for an approved labelled concept, and the founder agrees."
+    },
+    {
+      "productId": "recZRXQWHQsE1KDVG",
+      "name": "Big Man Tiny Homes — Multi Use Home Office",
+      "organisation": "Big Man Tiny Homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker (Cork), but no suitable cleared image: no image permission (IPO-056 at the follow-up limit) and the published specification conflicts (Deluxe Home Office '25sqm' vs '3m x 5.5 m'; L-shaped plan), so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or the model specification is consistent enough for an approved labelled concept, and the founder agrees."
+    },
+    {
+      "productId": "rec4FLya6JANt0656",
+      "name": "Modular Outlook Garden Room & Home Office (Made-to-Order, SIP Panel)",
+      "organisation": "Modular Outlook Ireland",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker, but no suitable cleared image: no image permission (outreach at the follow-up limit) and the only source (garden-room brochure PDF) gives sizes but no door or window layout, so a concept cannot be grounded. Card link points to /1-2-bed/ rather than the garden-room brochure.",
+      "lift_when": "Image permission is granted or a layout is published for a listed size, the link is corrected, and the founder agrees."
+    },
+    {
+      "productId": "recDIcUb7S6pP8JCx",
+      "name": "Rayco Modular Homes Garden Room (entry range)",
+      "organisation": "Rayco Modular Homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
+      "reason": "Irish maker (Wexford), but no suitable cleared image: no image permission (outreach at the follow-up limit); the pod pages give areas and prices only, with no dimensions or layout, and prices conflict across the supplier's pages.",
+      "lift_when": "Image permission is granted or dimensions and layout are published for a representative model, and the founder agrees."
     }
   ],
   "approved_mycabin": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'MyCabin.ie declined the pilot, so add the Laois listing to the reversible Garden Rooms gallery-only holds, ensuring the maker card no longer appears there, and retain Atlas records. Do not generate imagery or follow up with MyCabin.'",
-  "approved_mycabin_homes": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin also authorizes removing the MyCabin.ie maker card from the public Garden Homes gallery, in addition to Garden Rooms. Use reversible gallery-only holds, retain Atlas records.'"
+  "approved_mycabin_homes": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin also authorizes removing the MyCabin.ie maker card from the public Garden Homes gallery, in addition to Garden Rooms. Use reversible gallery-only holds, retain Atlas records.'",
+  "approved_unresolved": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin now authorizes reversible gallery-only removal for any of the other 11 cards that cannot be corrected and given a suitable, cleared image now. Preserve their existing Atlas records and record the reason and what would allow reinstatement ... Apply holds to the listings necessary to remove each unresolved maker card from the relevant gallery, checking for alternate lead cards. Keep scope to Garden Rooms and Garden Homes.'"
 }
