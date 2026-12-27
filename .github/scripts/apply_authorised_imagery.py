@@ -426,6 +426,11 @@ HAND_ASSETS = [
     # Exterior first, so the card leads with the building; interior last.
     # Pod 52, Pod 72 and the house extension are homes, not garden rooms, and
     # are not linked.
+    # PN-FDR-2026-12-26-POD17-SHOWROOM (Colin MacAulay, founder, 26 Dec 2026): PF-01 is published as the supplier's
+    # bespoke SHOWROOM Pod 17. Evidence: the Pod 17 product page (thepodfactory.ie/garden-office/pod-17-home-office-garden-studio/)
+    # states one size, "Measuring: 3.6m x 5.8m", and that every Pod 17 is "fully bespoke"; the same showroom building is
+    # pictured on that page (2022/03/Garden-Room-Pod-17-Ireland.jpg etc.). CAVEAT: the pictured unit's dimensions are
+    # INFERRED from the supplier's model listing, not separately stated; doors, windows and finish vary per order.
     {
         "asset": "PN-ASSET-PODFACTORY-PF-01-POD17-SHOWROOM",
         "organisation": "The Pod Factory",
