@@ -1,0 +1,350 @@
+{
+ "artist": {
+  "bio": "James Kenny is a painter, poet and filmmaker who lives and works in Kilcoole, Co. Wicklow, Ireland.\n\nHis artistic practice is principally informed by a line from Jean-Paul Sartre's play No Exit (Huis Clos), spoken by the character Inez: \"You are your life and nothing else.\" This idea underpins an approach to making art that begins with his own subjective, perhaps naive, perception of the world: the world as it presents itself to him through his five senses. At the same time, he remains conscious that this perception is itself a construction, and not necessarily a reflection of the world as it really is, or as others might experience it.\n\nHe has drawn, painted and created for as long as he can remember, and works full-time in the film and television industries as a visual effects artist and supervisor.\n\nHe is a Fine Art graduate of Goldsmiths College and has exhibited in both Ireland and the UK",
+  "county": null,
+  "display_name": "JAMES KENNY",
+  "founding": false,
+  "instagram": "lucianbacon",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": null,
+  "practice": "Painter",
+  "slug": "james-kenny",
+  "statement": null,
+  "website": "https://www.jameskennyart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "9efff9939390e0f2",
+   "source_sha256": "dc8404a5e15446072589046d48921b52a1d5772c138542a30db1d3b29a35cca7",
+   "stem": "leabeg-1"
+  },
+  {
+   "dhash": "2d79fb6e860616f8",
+   "source_sha256": "9e71903391f446de3e4aecb324005753b07334eb2cafdf5ebba930ada063ac44",
+   "stem": "leabeg-2"
+  },
+  {
+   "dhash": "0919e9e46371f9bc",
+   "source_sha256": "a671d6824bf57b03e10bd9c84c4c82e79da0014ca055b1d34a8bcc359007d698",
+   "stem": "leabeg-2-1"
+  },
+  {
+   "dhash": "d3663c0683410000",
+   "source_sha256": "10b1f9f6dd52aa75dc38b55b2a19bbef7f6637ce426ab160c914279c517ac5e3",
+   "stem": "leabeg-2-2"
+  },
+  {
+   "dhash": "0007c09e1f030101",
+   "source_sha256": "ad9449e1d52cdc8333111466233321089aed9d600e16549e847af62ff4473fa1",
+   "stem": "leabeg-2-3"
+  },
+  {
+   "dhash": "1b4f370fccb8b9b6",
+   "source_sha256": "e11eb53b78b5fc2b80913d83b33720257a4d610a4f9f5800b8677920a9a3ee66",
+   "stem": "kiloole-train-station-1"
+  },
+  {
+   "dhash": "063467c70c4b8264",
+   "source_sha256": "ce8ec601b7487b876d8e89a2357882bfe26a4936f21f359fb230e8d476ff3e78",
+   "stem": "kiloole-train-station-2"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-27T13:34:31.471Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-27T13:34:31.471Z",
+  "licence_accepted_at": "2026-12-23T11:17:15.247Z",
+  "licence_version": "PA-GPIL-2026-12-R3",
+  "permission_ref": "PA-PERM-aefwqb6zwry",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "I often walk the beach between Kilcoole and Newcastle, here in Wicklow, one of my favourite places in the world. I draw inspiration from the landscape and, as in this painting, from the architecture of the place, limited, windswept and bleak as it is.\n\nThis painting depicts the single-track railway bridge that crosses the point where the sea runs inland to form a lake populated by migrating seabirds. I've always found something quite beautiful in its functional dilapidation.",
+   "framing_option": "bespoke",
+   "h_cm": 60,
+   "id": "wjom7wnoh7v",
+   "images": [
+    {
+     "alt": "An impressionistic painting of the railway bridge that runs along the beach, close to where I live. Beneath it, the sea flows into a small inland lake where many seabirds nest.",
+     "aspect": 1.36986,
+     "derivatives": [
+      {
+       "file": "leabeg-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        438
+       ]
+      },
+      {
+       "file": "leabeg-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        876
+       ]
+      },
+      {
+       "file": "leabeg-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1460
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3500,
+      2555
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Brushwork detail",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "leabeg-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "leabeg-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 800,
+   "price_on_request": false,
+   "slug": "leabeg",
+   "title": "Leabeg",
+   "w_cm": 80,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "I often walk the beach between Kilcoole and Newcastle, here in Wicklow, one of my favourite places in the world. I draw inspiration from the landscape and, as in this painting, from the architecture of the place, limited, windswept, and bleak as it is.\n\nThis painting works as a sister painting to my painting of the bridge, as it is essentially a view of looking the other way, away from the land and across the sea.\nMy creative goal, both here and in my other paintings, is to inhabit a space somewhere between abstraction and representation. Particularly now that we have entered the age of AI, I want to use my own personal, perhaps naive, perception of the world as the starting point for all my art. I want to approach the act of creation with the belief that \"You are your life and nothing else.\"",
+   "framing_option": "bespoke",
+   "h_cm": 60,
+   "id": "wsr19kr25nl",
+   "images": [
+    {
+     "alt": "This is an impressionistic painting of the beach near where I live, where the sea flows inland to form a small lake inhabited by migrating seabirds. My creative goal is to inhabit a space somewhere between abstraction and representation.",
+     "aspect": 1.37958,
+     "derivatives": [
+      {
+       "file": "leabeg-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        435
+       ]
+      },
+      {
+       "file": "leabeg-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        870
+       ]
+      },
+      {
+       "file": "leabeg-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1450
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3500,
+      2537
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Painting detail 01",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "leabeg-2-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "leabeg-2-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "Painting detail 02",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "leabeg-2-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "leabeg-2-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 800,
+   "price_on_request": false,
+   "slug": "leabeg-2",
+   "title": "Leabeg 2",
+   "w_cm": 80,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 2,
+   "description": "Kilcoole station is rarely visited, either by passengers or trains. It sits at the edge of the beach, where the land meets the sea. At night, it becomes a solitary patch of light surrounded by darkness, with the sound of waves washing over it like a lament. I circled the station for a long time until I found a composition that worked for me, and this painting is the result of that search.",
+   "framing_option": "bespoke",
+   "h_cm": 60,
+   "id": "w71drv37fq6",
+   "images": [
+    {
+     "alt": "An impressionistic painting of Kiloole train station at dusk.",
+     "aspect": 1.36772,
+     "derivatives": [
+      {
+       "file": "kiloole-train-station-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        439
+       ]
+      },
+      {
+       "file": "kiloole-train-station-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        877
+       ]
+      },
+      {
+       "file": "kiloole-train-station-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1462
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3500,
+      2559
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "Painting detail",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "kiloole-train-station-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "kiloole-train-station-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3024,
+      4032
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "Acrylic on Canvas",
+   "price_eur": 800,
+   "price_on_request": false,
+   "slug": "kiloole-train-station",
+   "title": "Kiloole Train Station",
+   "w_cm": 80,
+   "year": 2026
+  }
+ ]
+}
