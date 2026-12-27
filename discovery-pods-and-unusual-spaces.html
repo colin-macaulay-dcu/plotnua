@@ -22,8 +22,11 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04}
 .pods-wrap{width:min(1200px,100% - 60px);margin-inline:auto}
 .pods-back{display:inline-block;margin:24px 0;color:var(--pods-muted)}
-.pods-hero{padding:clamp(28px,6.8vw,92px);border:1px solid var(--pods-line);border-left:3px solid var(--pods-pink);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,#3b2a36,#222c25 68%)}
-.pods-hero h1{font-size:clamp(3.55rem,8vw,7.3rem);max-width:12ch;letter-spacing:-.02em}
+.pods-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(22px,4vw,54px);border:1px solid var(--pods-line);border-left:3px solid var(--pods-pink);border-radius:16px;background:radial-gradient(ellipse at 85% 0%,#3b2a36,#222c25 68%)}
+.pods-cover{margin:0;min-width:0}
+.pods-cover img{display:block;width:100%;height:auto;border-radius:10px}
+.pods-cover figcaption{color:var(--pods-muted);font-size:.8rem;margin-top:8px}
+.pods-hero h1{font-size:clamp(2.8rem,5.9vw,6rem);max-width:12ch;letter-spacing:-.02em}
 .pods-hero p{color:var(--pods-muted);max-width:50ch;margin:15px 0 23px;font-size:clamp(1rem,2vw,1.22rem)}
 .pods-browse{display:inline-block;background:var(--pods-pale);color:#21121c;text-decoration:none;padding:10px 15px;border-radius:4px;font-weight:700}
 .lg-pods{padding-block:clamp(30px,5vw,62px);scroll-margin-top:24px}
@@ -43,7 +46,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .pods-footer{border-top:1px solid var(--pods-line);padding:18px 0 32px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .pods-skip:focus{position:fixed;inset:8px auto auto 8px;width:auto;height:auto;clip-path:none;z-index:2000;padding:10px;background:#181e1a}
-@media(max-width:850px){.lg-pods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.pods-hero{grid-template-columns:1fr}.lg-pods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pods-wrap{width:calc(100% - 30px)}.lg-pods-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -67,11 +70,17 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 <nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 <main class="pods-wrap" id="pn-main">
-  <a class="pods-back" href="discovery-living-in-the-garden.html#pods">← Garden Rooms</a>
+  <a class="pods-back" href="discovery-living-in-the-garden.html#explore-makers">← Garden Buildings</a>
   <header class="pods-hero">
+    <div>
     <h1>Pods &amp; Unusual Spaces</h1>
     <p>Explore eight compact designs, from arched timber pods to A-frame cabins and fabric-clad shelters.</p>
     <a class="pods-browse" href="#designs">Browse eight designs ↓</a>
+    </div>
+    <figure class="pods-cover">
+      <img src="assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg" width="1050" height="787" decoding="async" alt="AI-generated illustration of a curved zinc-roofed timber pod in a garden">
+      <figcaption>AI-generated illustration</figcaption>
+    </figure>
   </header>
 <section class="lg-pods" id="designs" aria-labelledby="designs-title">
   <h2 id="designs-title" class="visually-hidden">Browse eight designs</h2>

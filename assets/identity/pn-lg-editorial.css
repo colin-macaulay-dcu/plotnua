@@ -637,43 +637,6 @@ body.pn-id.pn-pd .lg-q-ok{ padding:18px 20px; border:1px solid var(--p4-terra,#A
 body.pn-id.pn-pd .lg-q-ok p{ margin:0 0 6px; }
 body.pn-id.pn-pd .lg-q-f :focus-visible, body.pn-id.pn-pd .lg-q-ok:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
 
-/* Pods & Unusual Spaces lives below the Garden Rooms gallery. */
-.lg-pods-nested {
-  box-sizing:border-box; width:min(1200px,100% - 32px); margin:28px auto 44px;
-  scroll-margin-top:100px; color:#f1ede4;
-}
-.lg-pods-nested:not(:target) { display:none; }
-.lg-pods-nested .lg-pods-intro {
-  display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr);
-  border-radius:14px; overflow:hidden; background:#27332a;
-}
-.lg-pods-nested .lg-pods-intro img { display:block; width:100%; height:100%; min-height:180px; object-fit:cover; }
-.lg-pods-nested .lg-pods-intro-copy { display:grid; align-content:center; gap:9px; padding:clamp(20px,4vw,48px); }
-.lg-pods-nested h2, .lg-pods-nested h3, .lg-pods-nested h4, .lg-pods-nested p { margin:0; }
-.lg-pods-nested .lg-pods-title { font-size:clamp(2rem,4vw,4.2rem); line-height:1.04; font-family:"Instrument Serif",Georgia,serif; }
-.lg-pods-nested .lg-pods-caption { color:#e0d6df; font-size:.8rem; }
-.lg-pods-nested .lg-pods-catalogue { padding-block:24px; }
-.lg-pods-nested .lg-pods-group + .lg-pods-group { margin-top:24px; }
-.lg-pods-nested .lg-pods-group h3 { margin-bottom:13px; font-size:clamp(1.6rem,3vw,2.4rem); }
-.lg-pods-nested .lg-pods-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
-}
-.lg-pods-nested .lg-pods-entry {
-  display:flex; background:#27332a; border:1px solid #637466; border-radius:10px; min-width:0;
-}
-.lg-pods-nested .lg-pods-entry-body { display:flex; flex:1; flex-direction:column; gap:8px; padding:17px; }
-.lg-pods-nested .lg-pods-entry h4 { font-size:clamp(1.35rem,2.5vw,2rem); line-height:1.1; }
-.lg-pods-nested .maker { color:#ffb5e5; font-size:.85rem; font-weight:700; }
-.lg-pods-nested .spec, .lg-pods-nested small { color:#e3e1d7; }
-.lg-pods-nested .links { display:grid; gap:7px; margin-top:auto; }
-.lg-pods-nested a { color:#f3ecdf; text-decoration:underline; text-underline-offset:.2em; }
-.lg-pods-nested small a { display:block; }
-.lg-pods-nested .lg-pods-page-link { margin-top:20px; }
-@media (max-width:860px) {
-  .lg-pods-nested .lg-pods-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media (max-width:600px) {
-  .lg-pods-nested .lg-pods-intro, .lg-pods-nested .lg-pods-grid { grid-template-columns:1fr; }
-  .lg-pods-nested .lg-pods-intro img { height:auto; min-height:0; aspect-ratio:16/9; }
-}
-
+/* Keep existing #pods bookmarks useful after the collection moved. */
+.lg-pods-legacy { width:min(1200px,100% - 32px); margin:24px auto; scroll-margin-top:100px; }
+.lg-pods-legacy:not(:target) { display:none; }
