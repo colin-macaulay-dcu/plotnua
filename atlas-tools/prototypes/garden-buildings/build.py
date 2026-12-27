@@ -535,7 +535,6 @@ def write_living(data):
                '<span class="lg-gx-d">For work or leisure: offices, studios and extra space.</span><span class="lg-gx-n">%ROOMS_N%</span></a>\n'
                '    <a class="lg-gx-opt" href="#/homes/" data-k="homes"><span class="lg-gx-t">Garden Homes</span>'
                '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>\n'
-               '    <a class="lg-gx-opt lg-gx-opt--pods" href="#pods"><span class="lg-gx-t">Pods &amp; Unusual Spaces</span><span class="lg-gx-d">Glamping pods, A-frames and distinctive retreats.</span><span class="lg-gx-n">8 designs<span aria-hidden="true"> ↓</span></span></a>\n'
                '    <a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build"><span class="lg-gx-t">Before you build</span>'
                '<span class="lg-gx-d">Planning rules, costs and what to check.</span><span class="lg-gx-n">Read the guide<span aria-hidden="true"> \u2193</span></span></a>')
     sec = sec.replace('%CHOICES%', choices)

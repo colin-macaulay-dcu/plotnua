@@ -44,7 +44,7 @@ def one(pattern, text, label, flags=0):
 
 def card_record(match, position):
     href, category, inner = match.groups()
-    media = one(r'<span class="lib-shot">(.*)</span>\s*<span class="lib-meta">', inner, href + " media", re.S)
+    media = one(r'<span class="lib-shot"[^>]*>(.*)</span>\s*<span class="lib-meta">', inner, href + " media", re.S)
     title = one(r'<span class="lib-title">(.*?)</span>', inner, href + " title", re.S)
     ai = 'class="lib-aichip"' in media
     media = re.sub(r'<span class="lib-aichip">.*?</span>', "", media, flags=re.S)
@@ -63,6 +63,8 @@ def render(record):
     href = record["href"]
     priority = href == PRIORITY
     cls = "home-discovery-card is-priority" if priority else "home-discovery-card"
+    if record["text_only"]:
+        cls += " is-text-only"
     label = html.escape(record["category"])
     if priority:
         media = ('<img src="assets/img/home-garden-room-20261111.webp" '
@@ -88,7 +90,8 @@ def main():
     if not records:
         raise SystemExit("HOME DISCOVERY GALLERY · REFUSED: no governed Library cards found")
 
-    expected = {row["card"] for row in json.loads(MANIFEST.read_text(encoding="utf-8"))["cards"]}
+    manifest = {row["card"]: row for row in json.loads(MANIFEST.read_text(encoding="utf-8"))["cards"]}
+    expected = set(manifest)
     actual = {row["href"] for row in records}
     if actual != expected:
         raise SystemExit(
@@ -97,6 +100,11 @@ def main():
         )
     if len(actual) != len(records):
         raise SystemExit("HOME DISCOVERY GALLERY · REFUSED: duplicate Library card")
+
+    for row in records:
+        row["text_only"] = manifest[row["href"]].get("textOnly", False)
+        if row["text_only"] and re.search(r"<(?:img|picture|source|object|svg|video|iframe)\b|url\(", row["media"], re.I):
+            raise SystemExit("HOME DISCOVERY GALLERY · REFUSED: text-only card carries media: " + row["href"])
 
     records.sort(key=lambda row: (
         -1 if row["href"] == PRIORITY else CATEGORY_ORDER.get(row["category"], 99),

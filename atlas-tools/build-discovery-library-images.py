@@ -67,6 +67,12 @@ def main():
     changes = []
     for m in cards:
         row = by_card[m.group(1)]
+        if row.get("textOnly"):
+            if not (ROOT / row["card"]).is_file():
+                die("text-only card has no destination: " + row["card"])
+            if re.search(r"<(?:img|picture|source|object|svg|video|iframe)\b|url\(", m.group(2), re.I):
+                die("text-only card carries media: " + row["card"])
+            continue
         im = re.search(r'<img src="([^"]+)" alt="([^"]*)"', m.group(2))
         if not im:
             die("card %s has no <img src=... alt=...> in the shape this "

@@ -82,7 +82,7 @@ const re = /<a class="lib-card" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
 let m;
 while ((m = re.exec(html))) {
   const im = /<img src="([^"]+)" alt="([^"]*)"/.exec(m[2]);
-  rendered.set(m[1], { src: im ? im[1] : null, alt: im ? im[2] : null });
+  rendered.set(m[1], { src: im ? im[1] : null, alt: im ? im[2] : null, markup: m[2] });
 }
 
 /* ---- P1 . coverage ------------------------------------------------------ */
@@ -109,6 +109,13 @@ for (const r of rows) {
   console.log('  ' + '-'.repeat(72));
   const live = rendered.get(r.card);
   if (!live) { cannot('not rendered on discoveries.html'); continue; }
+
+  if (r.textOnly) {
+    if (!fs.existsSync(path.join(ROOT, r.card))) cannot('text-only card has no destination: ' + r.card);
+    else if (/<(?:img|picture|source|object|svg|video|iframe)\b|url\(/i.test(live.markup)) bad('text-only card carries media', r.card);
+    else ok('governed text-only card with a local destination');
+    continue;
+  }
 
   /* P2 */
   if (live.src !== r.image) {
@@ -187,7 +194,5 @@ if (failed) {
   console.log('DIVERGED — ' + failed + ' check(s) failed.');
   process.exit(1);
 }
-console.log('GOVERNED — all ' + rows.length + ' Library cards show their '
-  + 'recorded realised image, with standalone alt text, and not one of them '
-  + 'is a potential-asset plate.');
+console.log('GOVERNED — all ' + rows.length + ' Library cards use their recorded realised image or governed text-only treatment.');
 process.exit(0);

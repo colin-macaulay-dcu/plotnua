@@ -54,7 +54,8 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">',
                 # 22 Dec 2026 (founder instruction): focused maker and product views, the Wanderlust media in its product view
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=4">',
-                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=5">']
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=5">',
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=6">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
 GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=3"></script>',
@@ -189,7 +190,7 @@ def load_added():
             blocks += c["blocks"]; imgs += c.get("imgs", [])
         # "beforeYouBuild" (21 Dec 2026, founder instruction, draft): the guide's and the Wanderlust feature's new blocks
         blocks += x.get("beforeYouBuild", {}).get("blocks", [])
-        blocks += x.get("podsAndUnusualSpaces", {}).get("blocks", [])
+        blocks += x.get("podsRelocation", {}).get("blocks", [])
         return blocks, imgs
     return [], []
 
@@ -203,7 +204,7 @@ def added_links():
         # existing PlotNua guide, declared with its exact block and internal link. No image, no card.
         return [l for c in (x.get("supplierCards", []) + x.get("showcaseReferences", []) + x.get("makerAdditions", [])
                             + x.get("guideReferences", []) + x.get("atAGlance", []))
-                for l in c["links"]] + x.get("podsAndUnusualSpaces", {}).get("links", [])
+                for l in c["links"]] + x.get("podsRelocation", {}).get("links", [])
     return []
 
 
@@ -230,26 +231,32 @@ def check_gallery(full):
     main = full.index(MAIN) + len(MAIN)
     if full[main:a].strip(): bad.append("G the gallery must open <main>, before the homeowner answer")
     byb, ans = full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
-    pods = re.search(r'<section class="lg-pods" id="pods"[^>]*>.*?</section>', full, re.S)
-    if not pods or full.count('id="pods"') != 1 or not (z < pods.start() < pods.end() < byb < ans):
-        bad.append("G Pods & Unusual Spaces must sit between the gallery and the guide")
-    else:
-        entries = re.findall(r'<article class="lg-pods-entry">(.*?)</article>', pods.group(0), re.S)
-        listing = json.load(open(ADDED_FILE, encoding="utf-8"))["podsAndUnusualSpaces"]
-        links = [parse(entry).links for entry in entries]
-        if len(entries) != 8 or any(len(pair) != 2 for pair in links) or [url for pair in links for url in pair] != listing["entryLinks"]:
-            bad.append("G the eight Pods & Unusual Spaces entries must keep their model and original image links")
-        if parse(pods.group(0)).imgs:
-            bad.append("G Pods & Unusual Spaces is approved with links to the original images")
+    if not (z < byb < ans):
+        bad.append("G Garden Rooms must be followed by the guide and its homeowner answer")
+    if 'class="lg-pods-entry"' in full or 'lg-gx-opt--pods' in full:
+        bad.append("G the Pods collection belongs on its standalone page")
+    moved = re.findall(r'<p class="lg-pods-moved" id="pods">(.*?)</p>', full, re.S)
+    route = "discovery-pods-and-unusual-spaces.html"
+    if len(moved) != 1 or parse(moved[0]).links != [route]:
+        bad.append("G the old Pods bookmark must lead to the standalone page")
+    listing = json.load(open(ADDED_FILE, encoding="utf-8"))["podsAndUnusualSpaces"]
+    page = open(os.path.join(ROOT, route), encoding="utf-8").read()
+    entries = re.findall(r'<article class="lg-pods-entry">(.*?)</article>', page, re.S)
+    links = [parse(entry).links for entry in entries]
+    if len(entries) != 8 or any(len(pair) != 2 for pair in links) or [url for pair in links for url in pair] != listing["entryLinks"]:
+        bad.append("G the eight standalone Pods entries must keep their model and original image links")
+    content = re.search(r'<main\b.*?</main>', page, re.S)
+    if not content or re.search(r'<(?:img|picture|source|object|svg|video|iframe)\b|url\(', content.group(0), re.I):
+        bad.append("G the public Pods page must use links instead of embedding source imagery")
     if 'id="wanderlust-gallery"' in full: bad.append("G the shared Wanderlust feature must not return below the maker tiles")
     for an in GALLERY_ANCHORS:
         if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
     sw = re.search(r'<nav class="lg-gx-switch lg-gx-switch--d"[^>]*>(.*?)</nav>', g, re.S)
     # 21 Dec 2026 (founder refinement): ONE SET PER LAYOUT. The same cards, once in the gallery (desktop) and once under the
     # page title, above the Before/Possible slider (phones and portrait tablets); nowhere else. (Founder follow-up, same day:
-    # The two collections are followed by two links to sections on this page.
-    if full.count('class="lg-gx-opt') != 8 or full.count('<nav class="lg-gx-switch') != 2:
-        bad.append("G the page must carry exactly one set of four cards per layout")
+    # The two collections are followed by the guide.
+    if full.count('class="lg-gx-opt') != 6 or full.count('<nav class="lg-gx-switch') != 2:
+        bad.append("G the page must carry exactly one set of three cards per layout")
     hero = full[full.find('id="dHeroCopy"'):full.find('</header>', full.find('id="dHeroCopy"'))] if 'id="dHeroCopy"' in full else ""
     swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*data-go="gallery"[^>]*>(.*?)</nav>', hero, re.S)
     if not swm: bad.append("G the phone choices are not in the hero copy")
@@ -266,15 +273,12 @@ def check_gallery(full):
     opts = re.findall(r'<a class="lg-gx-opt[^"]*" href="([^"]*)" data-k="([^"]*)"[^>]*>(.*?)</a>', sw.group(1), re.S) if sw else []
     if [(h, k) for h, k, _ in opts] != [("#/rooms/", "rooms"), ("#/homes/", "homes")]:
         bad.append("G the switch must be exactly two choices, Garden Rooms (#/rooms/) then Garden Homes (#/homes/)")
-    elif sw and parse(sw.group(1)).links != ["#/rooms/", "#/homes/", "#pods", "#before-you-build"]:
-        bad.append("G the switch must show the two collections, Pods & Unusual Spaces and the guide in order")
+    elif sw and parse(sw.group(1)).links != ["#/rooms/", "#/homes/", "#before-you-build"]:
+        bad.append("G the switch must show the two collections and the guide in order")
     else:
         shape = [re.sub(r">[^<]*<", "><", t) for _, _, t in opts]
         if shape[0] != shape[1]: bad.append("G the two choices are not equally weighted (different markup)")
         if "Garden Rooms" not in opts[0][2] or "Garden Homes" not in opts[1][2]: bad.append("G the choices are not labelled Garden Rooms and Garden Homes")
-        pd = re.findall(r'<a class="lg-gx-opt lg-gx-opt--pods" href="#pods">(.*?)</a>', sw.group(1), re.S)
-        if len(pd) != 1 or "Pods &amp; Unusual Spaces" not in pd[0] or "8 designs" not in pd[0]:
-            bad.append("G the pink card must open the eight designs at #pods")
         # the last card is the guide: a plain in-page link, last, to the guide's heading; never a collection (no data-k)
         gd = re.findall(r'<a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build">(.*?)</a>', sw.group(1), re.S)
         if len(gd) != 1 or "Before you build" not in gd[0] or "Planning rules, costs and what to check." not in gd[0]:
@@ -453,7 +457,7 @@ def check(src, base, full=None):
         _x = json.load(open(ADDED_FILE, encoding="utf-8"))
         ref_ids = [i for c in _x.get("showcaseReferences", []) + _x.get("atAGlance", []) for i in c.get("ids", [])]
         ref_ids += _x.get("beforeYouBuild", {}).get("ids", [])
-        ref_ids += _x.get("podsAndUnusualSpaces", {}).get("ids", [])
+        ref_ids += _x.get("podsRelocation", {}).get("ids", [])
     for i in ids - set(base["ids"]) - set(ADDED_IDS) - set(ref_ids):
         bad.append("L undeclared id: " + i)
     whole = full if full is not None else src
@@ -632,7 +636,7 @@ def main():
     if bad:
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
-    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery first (two equal collections, the pods collection and the guide "
+    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery first (two equal collections and the guide "
           "card, its anchors, no carousel or inner scroll), the Wanderlust media only in its own product view, every other text block, link, "
           "image and id, the guide in order with its answers and next steps, one decision with Route A and no Eircode entry "
           "point, no placeholders, illustrative plan, balanced markup")

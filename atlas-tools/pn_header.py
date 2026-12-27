@@ -79,7 +79,7 @@ IDENTITY_PAGES = [
     "borrowed-garden-board.html",       # The Borrowed Garden noticeboard (release candidate, 4 Nov 2026; noindex)
 ]
 GLOBAL_PAGES = [     # built by build-global-header.py
-    "index.html", "search.html",
+    "index.html", "search.html", "discovery-pods-and-unusual-spaces.html",
 ]
 HEADER_PAGES = IDENTITY_PAGES + GLOBAL_PAGES
 EXCLUDED = ["your-plot.html"]          # plus every disc0NN-* property check / journey
