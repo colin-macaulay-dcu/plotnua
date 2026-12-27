@@ -39,7 +39,7 @@ const U = JSON.parse(fs.readFileSync(path.join(ROOT, 'garden-room-recommendation
 /* PN-FDR-2026-12-27-LG-GALLERY-HOLDS-9: a Garden Rooms listing named in the founder's gallery-only hold register is
    kept off the gallery on purpose. P1 then requires it to be ABSENT from the page (and still in the universe). */
 const HOLDS_FILE = path.join(ROOT, 'atlas-tools', 'prototypes', 'garden-buildings', 'lg-gallery-holds.json');
-const GALLERY_HELD = new Set(fs.existsSync(HOLDS_FILE) ? JSON.parse(fs.readFileSync(HOLDS_FILE, 'utf8')).holds.map(h => h.productId) : []);
+const GALLERY_HELD = new Set(fs.existsSync(HOLDS_FILE) ? JSON.parse(fs.readFileSync(HOLDS_FILE, 'utf8')).holds.filter(h => (h.collection || 'rooms') === 'rooms').map(h => h.productId) : []);
 const html = fs.readFileSync(path.join(ROOT, 'discovery-living-in-the-garden.html'), 'utf8');
 const m = html.match(/<script type="application\/json" id="dg-data">([\s\S]*?)<\/script>/);
 if (!m) { console.log('GALLERY PRICE PARITY · REFUSED — the gallery data is not on the page'); process.exit(2); }

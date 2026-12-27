@@ -1,24 +1,88 @@
 {
   "schema": "plotnua.lg-gallery-holds.v1",
-  "what_this_is": "Garden Rooms listings kept OFF the public Living in the Garden gallery only (discovery-living-in-the-garden.html), one row per Atlas product id, by founder decision. Read by build.py: the full build leaves these ids out of the gallery, and --apply-gallery-holds removes them from the page as it stands. Reversible: delete a row and rebuild.",
+  "what_this_is": "Garden Rooms (and, with \"collection\": \"homes\", Garden Homes) listings kept OFF the public Living in the Garden gallery only (discovery-living-in-the-garden.html), one row per Atlas product id, by founder decision. Read by build.py: the full build leaves these ids out of the gallery, and --apply-gallery-holds removes them from the page as it stands. Reversible: delete a row and rebuild.",
   "what_this_is_not": "Not a catalogue hold. The product stays in Atlas and in garden-room-recommendation-universe-v1.json, so Your Plot, search and matching are unchanged (atlas-tools/publication-hold-products.json is the catalogue-wide hold). Not an image decision.",
   "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-9",
   "approved": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'take unresolved or held listings off the public Garden Rooms gallery using reversible publication holds' and 'Scope removals to the nine named Garden Rooms listings on the public Living in the Garden gallery only. Do not apply a maker-wide hold across Your Plot or search.'",
   "holds": [
-    {"productId": "recYMkEgF4dxk7iSP", "name": "Hampton Garden Room 2.4m x 2.4m", "organisation": "Sanctum Garden Studios", "since": "2026-12-27",
-     "reason": "Supplier does not serve the Republic of Ireland: Sanctum confirmed on 2 Oct 2026 that Ireland 'is not practical from a travel perspective' (Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission also declined.",
-     "lift_when": "Sanctum's service area changes to include the Republic of Ireland, evidenced first-party, and the founder agrees."},
-    {"productId": "recyqFWqZEX7pnIiv", "name": "QC8 Gym", "organisation": "Booths Garden Studios", "since": "2026-12-27",
-     "reason": "No QC8 model exists on the supplier's site: https://boothsgardenstudios.co.uk/garden-gyms/ and /garden-offices/ list only QCB5 and QC9 (checked 27 Dec 2026). Published delivery is 'Free ENGLAND DELIVERY'; no delivery to Ireland is stated.",
-     "lift_when": "The model and price are verified on the supplier's site and delivery to Ireland is evidenced, and the founder agrees."},
-    {"productId": "rece4PEPCVbX0Ll8r", "name": "Green Retreats G2 2.8m x 2.7m", "organisation": "Green Retreats", "since": "2026-12-27",
-     "reason": "No evidence of delivery to Ireland: https://www.greenretreats.co.uk/garden-rooms/g-range/g2/ states delivery 'within 100 miles of HP18' (checked 27 Dec 2026); image outreach unanswered; standing hold.",
-     "lift_when": "Delivery and installation in the Republic of Ireland are evidenced first-party, and the founder agrees."},
-    {"productId": "recRyx6G2ZUspAfg0", "name": "KC Modular Buildings Premium Garden Rooms 6x5m Pavilion (MB 20K)", "organisation": "KC Modular Buildings", "since": "2026-12-27",
-     "reason": "No evidence of delivery to Ireland: https://kcmodularbuildings.co.uk/product/premium-garden-rooms-6x5m-pavilion/ states 'UK mainland delivery' (checked 27 Dec 2026); the page also names two model codes (MB 20K and MB 16) and two prices (GBP 26,750 and GBP 28,000 + VAT).",
-     "lift_when": "Delivery to the Republic of Ireland is evidenced first-party and the model code and price are consistent, and the founder agrees."},
-    {"productId": "recv567ypoUWHSHgD", "name": "Concept Office", "organisation": "Bertilo", "since": "2026-12-27",
-     "reason": "Republic of Ireland availability unconfirmed: Bertilo (Baltic Connexions OU, Estonia) has not answered the 2 Oct 2026 outreach (OUTREACH-BERTILO-20261002), which asked for a NO if Ireland is not supplied; silence is not confirmation. The image is also held by the founder.",
-     "lift_when": "Bertilo confirms supply or delivery to the Republic of Ireland, and the founder agrees."}
-  ]
+    {
+      "productId": "recYMkEgF4dxk7iSP",
+      "name": "Hampton Garden Room 2.4m x 2.4m",
+      "organisation": "Sanctum Garden Studios",
+      "since": "2026-12-27",
+      "reason": "Supplier does not serve the Republic of Ireland: Sanctum confirmed on 2 Oct 2026 that Ireland 'is not practical from a travel perspective' (Atlas IPO C2-FOLLOWUP-SANCTUM-GARDEN-STUDIOS-20261002). Image permission also declined.",
+      "lift_when": "Sanctum's service area changes to include the Republic of Ireland, evidenced first-party, and the founder agrees."
+    },
+    {
+      "productId": "recyqFWqZEX7pnIiv",
+      "name": "QC8 Gym",
+      "organisation": "Booths Garden Studios",
+      "since": "2026-12-27",
+      "reason": "No QC8 model exists on the supplier's site: https://boothsgardenstudios.co.uk/garden-gyms/ and /garden-offices/ list only QCB5 and QC9 (checked 27 Dec 2026). Published delivery is 'Free ENGLAND DELIVERY'; no delivery to Ireland is stated.",
+      "lift_when": "The model and price are verified on the supplier's site and delivery to Ireland is evidenced, and the founder agrees."
+    },
+    {
+      "productId": "rece4PEPCVbX0Ll8r",
+      "name": "Green Retreats G2 2.8m x 2.7m",
+      "organisation": "Green Retreats",
+      "since": "2026-12-27",
+      "reason": "No evidence of delivery to Ireland: https://www.greenretreats.co.uk/garden-rooms/g-range/g2/ states delivery 'within 100 miles of HP18' (checked 27 Dec 2026); image outreach unanswered; standing hold.",
+      "lift_when": "Delivery and installation in the Republic of Ireland are evidenced first-party, and the founder agrees."
+    },
+    {
+      "productId": "recRyx6G2ZUspAfg0",
+      "name": "KC Modular Buildings Premium Garden Rooms 6x5m Pavilion (MB 20K)",
+      "organisation": "KC Modular Buildings",
+      "since": "2026-12-27",
+      "reason": "No evidence of delivery to Ireland: https://kcmodularbuildings.co.uk/product/premium-garden-rooms-6x5m-pavilion/ states 'UK mainland delivery' (checked 27 Dec 2026); the page also names two model codes (MB 20K and MB 16) and two prices (GBP 26,750 and GBP 28,000 + VAT).",
+      "lift_when": "Delivery to the Republic of Ireland is evidenced first-party and the model code and price are consistent, and the founder agrees."
+    },
+    {
+      "productId": "recv567ypoUWHSHgD",
+      "name": "Concept Office",
+      "organisation": "Bertilo",
+      "since": "2026-12-27",
+      "reason": "Republic of Ireland availability unconfirmed: Bertilo (Baltic Connexions OU, Estonia) has not answered the 2 Oct 2026 outreach (OUTREACH-BERTILO-20261002), which asked for a NO if Ireland is not supplied; silence is not confirmation. The image is also held by the founder.",
+      "lift_when": "Bertilo confirms supply or delivery to the Republic of Ireland, and the founder agrees."
+    },
+    {
+      "productId": "recTM01YMlTcsXklz",
+      "name": "Laois Garden Room 3m x 3m (Compact)",
+      "organisation": "MyCabin.ie",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN",
+      "reason": "Partnership-led founder decision: MyCabin.ie declined the PlotNua proposition (image permission and enquiry pilot) on 17 Sep 2026 (Atlas IPO-MYCABIN-20260917, read restrictively). The maker card is taken off the Garden Rooms gallery; Atlas records and the image decline are kept. No imagery and no follow-up with MyCabin.",
+      "lift_when": "MyCabin contacts PlotNua of its own accord accepting the proposition (recorded as a new Atlas decision), and the founder agrees."
+    },
+    {
+      "productId": "recwd3uklYw7vQtRA",
+      "name": "Longford Log Cabin 5.9m x 4m (Garden Room)",
+      "organisation": "MyCabin.ie",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN",
+      "reason": "Partnership-led founder decision: MyCabin.ie declined the PlotNua proposition (image permission and enquiry pilot) on 17 Sep 2026 (Atlas IPO-MYCABIN-20260917, read restrictively). The maker card is taken off the Garden Rooms gallery; Atlas records and the image decline are kept. No imagery and no follow-up with MyCabin.",
+      "lift_when": "MyCabin contacts PlotNua of its own accord accepting the proposition (recorded as a new Atlas decision), and the founder agrees."
+    },
+    {
+      "productId": "recvUQBsJHuZkZpKq",
+      "name": "Donegal Garden Room 5.9m x 5.9m (Large)",
+      "organisation": "MyCabin.ie",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN",
+      "reason": "Partnership-led founder decision: MyCabin.ie declined the PlotNua proposition (image permission and enquiry pilot) on 17 Sep 2026 (Atlas IPO-MYCABIN-20260917, read restrictively). The maker card is taken off the Garden Rooms gallery; Atlas records and the image decline are kept. No imagery and no follow-up with MyCabin.",
+      "lift_when": "MyCabin contacts PlotNua of its own accord accepting the proposition (recorded as a new Atlas decision), and the founder agrees."
+    },
+    {
+      "productId": "recI11umptgnSn2zE",
+      "name": "Two Bedroom H Log Cabin 7.94m x 6.08m (Residential)",
+      "organisation": "MyCabin.ie",
+      "collection": "homes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN",
+      "reason": "Partnership-led founder decision: MyCabin.ie declined the PlotNua proposition (image permission and enquiry pilot) on 17 Sep 2026 (Atlas IPO-MYCABIN-20260917, read restrictively). The maker card is taken off the Garden Homes gallery; Atlas records and the image decline are kept. No imagery and no follow-up with MyCabin.",
+      "lift_when": "MyCabin contacts PlotNua of its own accord accepting the proposition (recorded as a new Atlas decision), and the founder agrees."
+    }
+  ],
+  "approved_mycabin": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'MyCabin.ie declined the pilot, so add the Laois listing to the reversible Garden Rooms gallery-only holds, ensuring the maker card no longer appears there, and retain Atlas records. Do not generate imagery or follow up with MyCabin.'",
+  "approved_mycabin_homes": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin also authorizes removing the MyCabin.ie maker card from the public Garden Homes gallery, in addition to Garden Rooms. Use reversible gallery-only holds, retain Atlas records.'"
 }
