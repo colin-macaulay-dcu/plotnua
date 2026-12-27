@@ -56,7 +56,7 @@
 
     if (product.image) {
       const media = document.createElement('figure');
-      const keepFullImage = ['Irish Sauna Company', 'OGNYX'].includes(product.maker);
+      const keepFullImage = product.image.uncropped || ['Irish Sauna Company', 'OGNYX'].includes(product.maker);
       media.className = keepFullImage ? 'dg-media gr-gallery-full-image' : 'dg-media';
       const img = document.createElement('img');
       img.alt = product.image.alt;
