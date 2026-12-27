@@ -4,8 +4,8 @@
  "date": "2026-12-27",
  "page": "discovery-living-in-the-garden.html",
  "context": "Batch 35 Garden Homes concept illustrations delivered by the founder in Google Drive (colin@plotnua.ie, folder ChatGPT) PlotNua-Batch-35-Review-Handoff-2026-12-27.zip (file id 1dKTpI4sZbIArwp0LT9TBf3e4h5DJ_FZ8; zip sha256 51e753d7ff17c9ffaf0e41401e87ad4109c5706ebbad1746ba13cf4f77dee8a5); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json. Each is one OpenAI ImageGen generation from a text prompt only (reference_inputs: []); each C2PA manifest records trainedAlgorithmicMedia and 0 ingredients. The exact prompts are stored word for word in the provenance records. Supplier images were used for side-by-side visual QA only and are not hosted.",
- "statement": "Founder, 27 Dec 2026: 'Founder approval granted for Batch 35. 1. Publish the corrected Van XL and Bofin Type A AI illustrations following provenance and C2PA validation. ... 4. Preserve all existing publication holds, provenance requirements and imagery disclosures.' Founder decision, 27 Dec 2026 (after the Batch 34 duplication): '1. Van XL: replace Batch 34 with the approved Batch 35 illustration. 2. Bofin: retain Batch 34. Retire the duplicate Batch 35 illustration. 3. Concept Modular: proceed with Signature Cabin 36 m² as the representative building. Resolve the horizontal louvre correction before publication and retain the supplier specification caveats.'",
- "held": "Every other card and all existing publication holds (including Bertilo). Concept Modular Signature Cabin 36 m2: its first H35-3 generation (concept-modular-signature-36.png, sha256 d075bb00...74a3) shows vertical timber louvres where the supplier render has horizontal slats; held until a corrected generation is reviewed.",
+ "statement": "Founder, 27 Dec 2026: 'Founder approval granted for Batch 35. 1. Publish the corrected Van XL and Bofin Type A AI illustrations following provenance and C2PA validation. ... 4. Preserve all existing publication holds, provenance requirements and imagery disclosures.' Founder decision, 27 Dec 2026 (after the Batch 34 duplication): '1. Van XL: replace Batch 34 with the approved Batch 35 illustration. 2. Bofin: retain Batch 34. Retire the duplicate Batch 35 illustration. 3. Concept Modular: proceed with Signature Cabin 36 m² as the representative building. Resolve the horizontal louvre correction before publication and retain the supplier specification caveats.' Founder, 27 Dec 2026: 'Founder approval granted for the corrected Concept Modular Signature Cabin 36 m² illustration (H35-3). ... Publish using the corrected horizontal-louvre image only. - Validate C2PA and preserve the exact prompt and provenance records. - Retire the earlier vertical-louvre candidate. - Retain the AI illustration caption and supplier specification caveats. - Preserve all existing publication holds.'",
+ "held": "Every other card and all existing publication holds (including Bertilo, and Concept Modular Cabin 26m2 Studio and Signature Cabin 25m2 under atlas-tools/publication-hold-products.json).",
  "not_approved": "Any other card, page, image, crop or derivative; any exact-model or manufacturer-approved claim; supplier images; the rejected first Bofin generation.",
  "placements": [
   "gallery-tile",
@@ -33,6 +33,28 @@
     "Corrects the held Batch 33 concept (van-xl-concept.png, sha256 8787906c...f234: blank side wall, double doors facing the gable). Where the supplier's hero image Van-XL.png (1536 x 1024, likely generated) conflicts with its CAD renders and plan, the CAD renders and plan were followed.",
     "Unconfirmed: dark grey bitumen shingles (roof covering is an option: none, shingles or steel); exact scale; the unseen walls. Margins narrower than briefed but the whole cabin is in frame. Garden and setting invented."
    ]
+  },
+  {
+   "id": "H35-3",
+   "asset": "assets/img/cc9ff20715498fb1.webp",
+   "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf",
+   "atlas_product_id": "recqsw7UCWcnwUwas",
+   "collection": "homes",
+   "organisation": "Concept Modular",
+   "product": "Signature Cabin 36 m2 (range-level concept)",
+   "source_file": "concept-modular-signature-36-horizontal.png",
+   "original_file": "concept-modular-signature-36-horizontal.png",
+   "original_sha256": "e988c580de2ec70cd4af9f48669b5072c4d104bb8727bb49a110e2b54480b3f8",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "https://cdn.prod.website-files.com/68823125a57c883cfb9858f1/688b45ea6c5e7ce8a4a54dda_Product%20Images%20(1).jpg (supplier render) and https://cdn.prod.website-files.com/68823125a57c883cfb9858f1/69e9ed164768cba19b03b1b4_Floorplan%20Images.png (supplier floor plan) - visual QA only, never an image input",
+   "supplier_specification_caveat": "SUPPLIER SPECIFICATION CAVEAT: the supplier's floor plan (11500 x 3300) shows a 700 mm end window and does not draw the terrace, which conflicts with its render and page text (fully glazed terrace end; 'covered slatted terrace'). The illustration follows the render and page text.",
+   "visible_differences_recorded": [
+    "Follows the supplier page (36.2 m2; 11.5 m L x 3.15 m W x 3 m H; galvanised steel frame; aluminium-clad exterior; aluminium-framed Low-E glazing; covered slatted terrace with composite decking) and the supplier render: rounded dark-grey aluminium shell; terrace end recessed behind a deep rounded frame with a timber slatted ceiling, composite deck and HORIZONTAL timber louvre screens on both open sides; full-height glazed end wall with sliding doors; on the long side one solid entrance door near the far end and two long full-height glazed runs (as the supplier floor plan, 3240 mm each); one small high window near the far end.",
+    "SUPPLIER SPECIFICATION CAVEAT: the supplier's floor plan (11500 x 3300) shows a 700 mm end window and does not draw the terrace, which conflicts with its render and page text (fully glazed terrace end; 'covered slatted terrace'). The illustration follows the render and page text.",
+    "Corrected generation: replaces the held first H35-3 candidate (concept-modular-signature-36.png, sha256 d075bb00820b6ba5665bd12fb4e87587747d01c941a2c89a75755c4537bc74a3), which showed vertical louvres where the supplier render has horizontal slats; that candidate is retired, never published or hosted.",
+    "Illustrative, not verified: glazing panel details, furnishings, lights and exact scale; horizontal margins narrower than briefed but the whole building is in frame. Garden and setting invented."
+   ]
   }
  ],
  "retired": [
@@ -42,6 +64,13 @@
    "original_sha256": "c63b4225d079b796c686df31186e6943e8cb444c6c93b2c72b25ad4ead828c5b",
    "atlas_product_id": "recO17811xKx4D2d8",
    "reason": "Founder decision 27 Dec 2026: Bofin keeps its Batch 34 illustration (a57b37081c4b3f26.webp); the duplicate Batch 35 illustration is retired, never published and not hosted."
+  },
+  {
+   "id": "H35-3 (first generation)",
+   "original_file": "concept-modular-signature-36.png",
+   "original_sha256": "d075bb00820b6ba5665bd12fb4e87587747d01c941a2c89a75755c4537bc74a3",
+   "atlas_product_id": "recqsw7UCWcnwUwas",
+   "reason": "Founder decision 27 Dec 2026: vertical timber louvres where the supplier render has horizontal slats; retired in favour of the corrected horizontal-louvre generation; never published or hosted."
   }
  ],
  "replaces": {

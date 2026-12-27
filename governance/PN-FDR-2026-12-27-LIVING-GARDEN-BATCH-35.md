@@ -40,16 +40,36 @@
 - The Bofin keeps Batch 34's `a57b37081c4b3f26.webp`.
 - The retirement is recorded under `retired` in `governance/living-garden-batch-35-use-2026-12-27.json`.
 
-## Held: H35-3, Concept Modular Signature Cabin 36 m² (`recqsw7UCWcnwUwas`)
-Signature Cabin 36 m² is Concept Modular's representative building. The two dead products were held under `PN-FDR-2026-12-27-CONCEPT-MODULAR-HOLD`, now live.
+## Published: H35-3 (corrected), Concept Modular Signature Cabin 36 m² (`recqsw7UCWcnwUwas`)
 
-**First generation, not published:**
-- File `concept-modular-signature-36.png`, sha256 `d075bb00…74a3`.
-- Package `PlotNua-Batch-35-Signature-36-Review-Handoff.zip`, Drive `1By8cQaQDZVsQ_fYQfAdi0AHDEkKD98e2`, zip SHA-256 `bd32c37b…2a00`.
-- C2PA: OpenAI, signed 2026-12-27T14:32:25Z, 0 ingredients, Valid.
+**Decision (Colin MacAulay, founder, 27 Dec 2026):**
 
-**Why it is held:** it shows vertical timber louvre screens, but the supplier's render has horizontal slats. The founder directed that the horizontal louvre correction be resolved before publication. A corrected brief has been returned for generation.
+> "Founder approval granted for the corrected Concept Modular Signature Cabin 36 m² illustration (H35-3). … Publish using the corrected horizontal-louvre image only. Validate C2PA and preserve the exact prompt and provenance records. Retire the earlier vertical-louvre candidate. Retain the AI illustration caption and supplier specification caveats. Preserve all existing publication holds."
 
-**Supplier caveats to keep on the eventual record:**
-- The supplier's floor plan (11500 × 3300) shows a 700 mm end window and does not draw the terrace. Its render and page text describe a fully glazed end and a "covered slatted terrace".
-- Furnishings, lights and exact scale are illustrative.
+| Original | sha256 | Web file |
+|---|---|---|
+| `concept-modular-signature-36-horizontal.png` | `e988c580…b3f8` | `assets/img/cc9ff20715498fb1.webp` |
+
+Signature Cabin 36 m² is the representative building for Concept Modular. Its two dead products are held under `PN-FDR-2026-12-27-CONCEPT-MODULAR-HOLD`.
+
+**What the image shows:**
+- a rounded dark-grey aluminium shell;
+- a terrace end with a deep frame, a slatted ceiling, a composite deck and **horizontal** timber louvre screens on both sides;
+- a glazed end wall with sliding doors;
+- on the long side, one solid door and two long glazed runs;
+- a small high window.
+
+**Supplier specification caveat:** the floor plan (11500 × 3300) shows a 700 mm end window and does not draw the terrace. The render and the page text describe a fully glazed terrace end and a "covered slatted terrace". The illustration follows the render and the page text.
+
+**Illustrative, not verified:** glazing details, furnishings, lights and exact scale.
+
+**Provenance:**
+- Package `PlotNua-Batch-35-Signature-36-Corrected-Handoff.zip`, Drive `1251hdgTycs5AFrTmTOY9sL7hiFBTE0-k`, zip SHA-256 `3c5c953a…abdd`.
+- The prompt is EXACT and text-only (`reference_inputs: []`), and is stored word for word.
+- C2PA: OpenAI OpCo, LLC; trainedAlgorithmicMedia; signed 2026-12-27T15:22:33Z; 0 ingredients; Valid. The status is `signingCredential.untrusted`.
+- Supplier permission is NOT_GRANTED (IPO-006).
+
+**Retired:** the first generation, `concept-modular-signature-36.png` (`d075bb00…74a3`, vertical louvres). It was never published or hosted, and it is recorded under `retired` in the use record.
+
+## Release note
+The first Van XL release (run 52126361364) was rolled back automatically by the release workflow. The commit was `0461bd64`, reverted by `3e2b84c6`. The rollback followed the Worker live check, after the site deploy of `0461bd64` was cancelled when it was superseded. The content was not at fault. This release carries the same Van XL change again, together with H35-3.

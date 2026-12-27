@@ -57284,6 +57284,68 @@
         "Corrects the held Batch 33 concept (van-xl-concept.png, sha256 8787906c...f234: blank side wall, double doors facing the gable). Where the supplier's hero image Van-XL.png (1536 x 1024, likely generated) conflicts with its CAD renders and plan, the CAD renders and plan were followed.",
         "Unconfirmed: dark grey bitumen shingles (roof covering is an option: none, shingles or steel); exact scale; the unseen walls. Margins narrower than briefed but the whole cabin is in frame. Garden and setting invented."
       ]
+    },
+    {
+      "asset": "assets/img/cc9ff20715498fb1.webp",
+      "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf",
+      "bytes": 325590,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Garden Homes maker-card concept illustration (H35-3, corrected): Concept Modular Signature Cabin 36 m2, range-level concept with the supplier specification caveat; not an exact-model or manufacturer-approved visual",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35",
+      "atlas_product_id": "recqsw7UCWcnwUwas",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural visualisation of a single-storey prefabricated modular cabin, 11.5 m long, 3.15 m wide and 3.0 m high, with a seamless dark-grey aluminium-clad shell whose roof and walls meet in smoothly rounded edges, set in an attractive natural Irish garden with lawn, ornamental grasses and a gravel path. Three-quarter view showing one long side and the terrace end. At the terrace end, the shell projects about 1.2 m beyond the glazed end wall as a deep rounded frame, forming a covered terrace with composite decking, a timber slatted roof and, on both open sides of the terrace, screens of HORIZONTAL timber louvre slats (long boards running parallel to the ground, stacked one above another with narrow gaps, from deck to roof). The recessed end wall is full-height glazing with slim dark aluminium frames and a central pair of sliding doors. On the long side: a single solid entrance door near the far end, then two long runs of full-height aluminium-framed glazing (each about 3.2 m) towards the terrace end. One small high window near the far end. Soft natural daylight, realistic materials, 4:3 landscape 1448 × 1086 with the whole cabin in frame and a 10–15% margin all round, eye-level camera about 1.6 m, no people, no text, no logos.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 27 Dec 2026 in generation-prompts-and-provenance.json (PlotNua-Batch-35-Signature-36-Corrected-Handoff.zip, prompt_status EXACT) and stored word for word in the prompt field. Generation input: text only; reference_inputs: []. The C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.conceptmodular.ie/showcase/signature-cabin-36",
+      "supplier_specification_caveat": "SUPPLIER SPECIFICATION CAVEAT: the supplier's floor plan (11500 x 3300) shows a 700 mm end window and does not draw the terrace, which conflicts with its render and page text (fully glazed terrace end; 'covered slatted terrace'). The illustration follows the render and page text.",
+      "original": {
+        "filename": "concept-modular-signature-36-horizontal.png",
+        "sha256": "e988c580de2ec70cd4af9f48669b5072c4d104bb8727bb49a110e2b54480b3f8",
+        "bytes": 3396912,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Google Drive (colin@plotnua.ie) PlotNua-Batch-35-Signature-36-Corrected-Handoff.zip (file id 1251hdgTycs5AFrTmTOY9sL7hiFBTE0-k; zip sha256 3c5c953a879964a5f11c0412390da905c45f77f115f41b8dc80bc5847948abdd); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-27T15:22:33.046570+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation state Valid (status signingCredential.untrusted: the OpenAI signer is not on the reader's local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "cc9ff20715498fb1c3f26658e4caa08b434339fe67cabe6bc2415a10fe06c8bf"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image permission (Concept Modular IPO-006, awaiting reply). No supplier image was an image-generation input or is hosted."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, as a labelled range-level AI concept illustration for Atlas record recqsw7UCWcnwUwas (Concept Modular Signature Cabin 36 m2) on discovery-living-in-the-garden.html only (its Garden Homes maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved concept-modular-signature-36-horizontal.png (web file cc9ff20715498fb1.webp) for the Living in the Garden Garden Homes grid as a clearly labelled AI concept illustration on the Concept Modular Signature Cabin 36 m2 building only (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35), the maker's representative building after the 27 Dec 2026 hold of its two dead products; not a supplier photograph or an exact, manufacturer-approved model. Founder, 27 Dec 2026: 'Founder approval granted for the corrected Concept Modular Signature Cabin 36 m² illustration (H35-3). ... Publish using the corrected horizontal-louvre image only. ... Retire the earlier vertical-louvre candidate. Retain the AI illustration caption and supplier specification caveats.' Recorded differences: Follows the supplier page (36.2 m2; 11.5 m L x 3.15 m W x 3 m H; galvanised steel frame; aluminium-clad exterior; aluminium-framed Low-E glazing; covered slatted terrace with composite decking) and the supplier render: rounded dark-grey aluminium shell; terrace end recessed behind a deep rounded frame with a timber slatted ceiling, composite deck and HORIZONTAL timber louvre screens on both open sides; full-height glazed end wall with sliding doors; on the long side one solid entrance door near the far end and two long full-height glazed runs (as the supplier floor plan, 3240 mm each); one small high window near the far end. SUPPLIER SPECIFICATION CAVEAT: the supplier's floor plan (11500 x 3300) shows a 700 mm end window and does not draw the terrace, which conflicts with its render and page text (fully glazed terrace end; 'covered slatted terrace'). The illustration follows the render and page text. Corrected generation: replaces the held first H35-3 candidate (concept-modular-signature-36.png, sha256 d075bb00820b6ba5665bd12fb4e87587747d01c941a2c89a75755c4537bc74a3), which showed vertical louvres where the supplier render has horizontal slats; that candidate is retired, never published or hosted. Illustrative, not verified: glazing panel details, furnishings, lights and exact scale; horizontal margins narrower than briefed but the whole building is in frame. Garden and setting invented."
+      },
+      "visible_differences_recorded": [
+        "Follows the supplier page (36.2 m2; 11.5 m L x 3.15 m W x 3 m H; galvanised steel frame; aluminium-clad exterior; aluminium-framed Low-E glazing; covered slatted terrace with composite decking) and the supplier render: rounded dark-grey aluminium shell; terrace end recessed behind a deep rounded frame with a timber slatted ceiling, composite deck and HORIZONTAL timber louvre screens on both open sides; full-height glazed end wall with sliding doors; on the long side one solid entrance door near the far end and two long full-height glazed runs (as the supplier floor plan, 3240 mm each); one small high window near the far end.",
+        "SUPPLIER SPECIFICATION CAVEAT: the supplier's floor plan (11500 x 3300) shows a 700 mm end window and does not draw the terrace, which conflicts with its render and page text (fully glazed terrace end; 'covered slatted terrace'). The illustration follows the render and page text.",
+        "Corrected generation: replaces the held first H35-3 candidate (concept-modular-signature-36.png, sha256 d075bb00820b6ba5665bd12fb4e87587747d01c941a2c89a75755c4537bc74a3), which showed vertical louvres where the supplier render has horizontal slats; that candidate is retired, never published or hosted.",
+        "Illustrative, not verified: glazing panel details, furnishings, lights and exact scale; horizontal margins narrower than briefed but the whole building is in frame. Garden and setting invented."
+      ]
     }
   ],
   "legacy_undeclared": [
