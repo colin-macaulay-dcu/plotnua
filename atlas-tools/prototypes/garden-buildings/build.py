@@ -339,10 +339,21 @@ def apply_gallery_holds(data, path=GALLERY_HOLDS):
     stay as they are). The catalogue universe, Your Plot and search are not touched. Returns the ids removed."""
     if not pathlib.Path(path).exists():
         return []
-    held = {h['productId'] for h in json.load(open(path, encoding='utf-8'))['holds']}
-    if any(h in {p['id'] for p in data['homes']['products']} for h in held):
-        raise SystemExit('gallery holds: a held id is a Garden Home; this register is for Garden Rooms only')
-    gone = [p['id'] for p in data['products'] if p['id'] in held]
+    rows = json.load(open(path, encoding='utf-8'))['holds']
+    held = {h['productId'] for h in rows if h.get('collection', 'rooms') == 'rooms'}
+    held_homes = {h['productId'] for h in rows if h.get('collection') == 'homes'}
+    if any(h in {p['id'] for p in data['homes']['products']} for h in held) or any(h in {p['id'] for p in data['products']} for h in held_homes):
+        raise SystemExit('gallery holds: a row names the wrong collection')
+    # PN-FDR-2026-12-27-LG-GALLERY-HOLDS-MYCABIN: rows with "collection": "homes" hold Garden Homes the same way.
+    gone_homes = [p['id'] for p in data['homes']['products'] if p['id'] in held_homes]
+    if gone_homes:
+        data['homes']['products'] = [p for p in data['homes']['products'] if p['id'] not in held_homes]
+        for m in data['homes']['makers']:
+            m['products'] = [i for i in m['products'] if i not in held_homes]
+        data['homes']['makers'] = [m for m in data['homes']['makers'] if m['products']]
+        if isinstance((data['homes'].get('counts') or {}).get('eligible'), int):
+            data['homes']['counts']['eligible'] = len(data['homes']['products'])
+    gone = [p['id'] for p in data['products'] if p['id'] in held] + gone_homes
     data['products'] = [p for p in data['products'] if p['id'] not in held]
     for m in data['makers']:
         m['products'] = [i for i in m['products'] if i not in held]
@@ -825,6 +836,10 @@ def apply_illustrations_only():
         if not gone:
             raise SystemExit('apply: --apply-gallery-holds found no held listing on the page')
         held = set(gone)
+        hb = before['homes']
+        if [p for p in hb['products'] if p['id'] not in held] != data['homes']['products'] \
+                or [dict(m, products=[i for i in m['products'] if i not in held]) for m in hb['makers'] if [i for i in m['products'] if i not in held]] != data['homes']['makers']:
+            raise SystemExit('apply: --apply-gallery-holds would change a Garden Home that is not held')
         if [p for p in before['products'] if p['id'] not in held] != data['products']:
             raise SystemExit('apply: --apply-gallery-holds would change a building that is not held')
         for m in data['makers']:
