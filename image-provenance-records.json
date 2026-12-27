@@ -161,61 +161,6 @@
       }
     },
     {
-      "asset": "assets/img/01bbe600c8526838.webp",
-      "sha256": "01bbe600c852683896f0e45d909aab59aaa5deb794a9270846bc94df66c116be",
-      "bytes": 188756,
-      "pixels": [
-        1200,
-        900
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Garden Homes labelled AI concept for Van XL Family Timber Cabin",
-      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-34",
-      "atlas_product_id": "recPRGtH0ycJzbxYw",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen (in ChatGPT)",
-        "date": "2026-12-27"
-      },
-      "prompt": "Keep this 4:3 image and its architecture, camera, environment, right side two-light window and horizontal porch rails. Correct only the rear wall of the recessed front porch. Replace the full-height glazed double doors with a narrower single pale timber door with a narrow vertical glazed light. Add a separate small vertically rectangular pale timber-framed front window in the currently blank wall TO THE RIGHT OF THE DOOR, behind the horizontal porch rails, clear above the top rail. Preserve all other visible features.",
-      "reference_inputs": [
-        "exec-1d02c319-4bbd-4a12-9cf8-8a8840bb46b0.png (PlotNua AI-generated prior draft; SHA-256 d2650fec14838443a0bdd5770bd0fde3af5b61cc248f5fdc6a8ada8d68950304)"
-      ],
-      "product_source": "https://allaboutoutdoors.ie/product/van-xl-family-timber-cabin/",
-      "original": {
-        "filename": "exec-8f45f893-ff6e-4cdd-b0da-fc00e4d6f42e.png",
-        "sha256": "430eb4bc1e89350bacb4ec6f630997833802f87a1c1369fbb12a5f5610406194",
-        "bytes": 2600592,
-        "pixels": [
-          1448,
-          1086
-        ],
-        "source": "PlotNua-Batch-34-Release-Assets.zip, originals directory"
-      },
-      "derivative": {
-        "process": "Pillow 11.3.0, LANCZOS, RGB 1200x900, WebP q86 method 6",
-        "sha256": "01bbe600c852683896f0e45d909aab59aaa5deb794a9270846bc94df66c116be"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Supplier visuals were consulted for comparison only."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "review_status": "APPROVED by Colin MacAulay (founder) for the revised Batch 34 preview",
-      "visible_differences_recorded": [
-        "One two-light right-wall window. Door, trim and porch floor are approximate."
-      ],
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-27",
-        "attests": "Approved version 1 of the revised Garden Homes Batch 34 preview for publication."
-      }
-    },
-    {
       "asset": "assets/img/f6e2f01ec5d629ff.jpg",
       "sha256": "f6e2f01ec5d629ff35f742ed8a2609d7a86ee1c0ea1c1dce62543431f4c7a612",
       "bytes": 430290,
@@ -57279,6 +57224,66 @@
       "source_sha256": "ce8ec601b7487b876d8e89a2357882bfe26a4936f21f359fb230e8d476ff3e78",
       "subject": "artwork",
       "work_slug": "kiloole-train-station"
+    },
+    {
+      "asset": "assets/img/c9408dde3a06f1b4.webp",
+      "sha256": "c9408dde3a06f1b485a7307a066ab4c1b235e748a2f4e585fd51e99c1580e10e",
+      "bytes": 363602,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden Garden Homes maker-card concept illustration (H35-1, corrected): All About Outdoors Van XL Family Timber Cabin, range-level concept; not an exact-model or manufacturer-approved visual",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35",
+      "atlas_product_id": "recPRGtH0ycJzbxYw",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural visualisation of a single-storey residential log cabin of natural untreated spruce, about 7 m by 5.6 m (39 m²), with a low-pitched dual-pitch roof finished in dark grey bitumen shingles, shallow eaves and natural-timber barge boards, set in an attractive natural Irish garden with lawn, mature planting and a gravel path. Walls of horizontal interlocking 44 mm logs with projecting corner joints. Three-quarter view from the front-right corner, showing both the gable end and the right-hand long side wall. On the gable end, the left half is solid log wall with no window. The right half is an open corner porch set under the main roof: a timber deck, one square corner post at the outer corner, and the porch open to both the gable end and the right-hand long side, with a low horizontal-rail timber balustrade along the long-side opening. Inside the porch, on its back wall facing the long side: a natural-timber single door with a tall glazed panel, and beside it a two-pane natural-timber window. On the porch's inner wall facing the gable end: one two-pane window. Further along the right-hand long side, beyond the porch, one two-pane natural-timber window set in the log wall. Soft natural daylight, realistic timber texture, 4:3 landscape with the whole cabin in frame, no people, no text. Whole building with a 10–15% margin all round, eye-level camera approximately 1.6 m above ground, 4:3 landscape 1448 × 1086 or larger. No logos or signage.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 27 Dec 2026 in generation-prompts-and-provenance.json (PlotNua-Batch-35-Review-Handoff-2026-12-27.zip, prompt_status EXACT) and stored word for word in the prompt field. Generation input: text only; reference_inputs: []. The C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://allaboutoutdoors.ie/product/van-xl-family-timber-cabin/",
+      "original": {
+        "filename": "van-xl-corrected.png",
+        "sha256": "4cb288adf8d047d9dbf89d0d6d57a88cf316dbf0829ca95f0ac5f1a9c78d43a1",
+        "bytes": 3540581,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Google Drive (colin@plotnua.ie, folder ChatGPT) PlotNua-Batch-35-Review-Handoff-2026-12-27.zip (file id 1dKTpI4sZbIArwp0LT9TBf3e4h5DJ_FZ8; zip sha256 51e753d7ff17c9ffaf0e41401e87ad4109c5706ebbad1746ba13cf4f77dee8a5); PNG SHA-256 verified against the package's generation-prompts-and-provenance.json",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.1: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-27T12:51:12.135159+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation state Valid (status signingCredential.untrusted: the OpenAI signer is not on the reader's local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "c9408dde3a06f1b485a7307a066ab4c1b235e748a2f4e585fd51e99c1580e10e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No image permission (All About Outdoors IPO-008, awaiting reply). No supplier image was an image-generation input or is hosted."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, as a labelled range-level AI concept illustration for Atlas record recPRGtH0ycJzbxYw (All About Outdoors Van XL Family Timber Cabin) on discovery-living-in-the-garden.html only (its Garden Homes maker card, range and detail view); replacing the Batch 34 Van XL illustration (01bbe600c8526838.webp) by founder decision of 27 Dec 2026; temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved van-xl-corrected.png (web file c9408dde3a06f1b4.webp) for the Living in the Garden Garden Homes grid as a clearly labelled AI concept illustration on the All About Outdoors Van XL Family Timber Cabin building only (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35), following provenance and C2PA validation; not a supplier photograph or an exact, manufacturer-approved model. Recorded differences: Follows the supplier page (about 39 m2, two bedrooms, dual-pitched roof, wall height 2295 mm, 44 mm logs) and the supplier CAD renders and 3D plan: gable end half solid log wall, half an open corner porch under the main roof; the porch opens onto both the gable end and the long side, with a corner post and a horizontal-rail balustrade; under the porch a part-glazed single door and two-pane windows; a two-pane window on the visible long side beyond the porch. Corrects the held Batch 33 concept (van-xl-concept.png, sha256 8787906c...f234: blank side wall, double doors facing the gable). Where the supplier's hero image Van-XL.png (1536 x 1024, likely generated) conflicts with its CAD renders and plan, the CAD renders and plan were followed. Unconfirmed: dark grey bitumen shingles (roof covering is an option: none, shingles or steel); exact scale; the unseen walls. Margins narrower than briefed but the whole cabin is in frame. Garden and setting invented. Founder decision, 27 Dec 2026: 'Van XL: replace Batch 34 with the approved Batch 35 illustration.'"
+      },
+      "visible_differences_recorded": [
+        "Follows the supplier page (about 39 m2, two bedrooms, dual-pitched roof, wall height 2295 mm, 44 mm logs) and the supplier CAD renders and 3D plan: gable end half solid log wall, half an open corner porch under the main roof; the porch opens onto both the gable end and the long side, with a corner post and a horizontal-rail balustrade; under the porch a part-glazed single door and two-pane windows; a two-pane window on the visible long side beyond the porch.",
+        "Corrects the held Batch 33 concept (van-xl-concept.png, sha256 8787906c...f234: blank side wall, double doors facing the gable). Where the supplier's hero image Van-XL.png (1536 x 1024, likely generated) conflicts with its CAD renders and plan, the CAD renders and plan were followed.",
+        "Unconfirmed: dark grey bitumen shingles (roof covering is an option: none, shingles or steel); exact scale; the unseen walls. Margins narrower than briefed but the whole cabin is in frame. Garden and setting invented."
+      ]
     }
   ],
   "legacy_undeclared": [
