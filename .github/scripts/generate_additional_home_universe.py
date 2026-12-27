@@ -266,6 +266,27 @@ _GATE = None
 _LEGACY = None
 
 
+PRODUCT_HOLD_REGISTER = Path(__file__).resolve().parent.parent.parent / "atlas-tools" / "publication-hold-products.json"
+_PRODUCT_HOLDS = None
+
+
+def product_publication_hold(pid):
+    """The founder's product-level publication hold for this Additional Home product, or None
+    (27 Dec 2026, Batch 35). Read from atlas-tools/publication-hold-products.json, the same
+    register the garden-room generator reads (Blocker H): only rows marked
+    "collection": "additional-home" apply here. The record keeps its qualification and class 3A;
+    only publicVisibility says it may not be seen. An unreadable register refuses the run."""
+    global _PRODUCT_HOLDS
+    if _PRODUCT_HOLDS is None:
+        try:
+            doc = json.loads(PRODUCT_HOLD_REGISTER.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            raise SystemExit("REFUSED: the publication-hold register could not be read (%s)" % e)
+        _PRODUCT_HOLDS = {r["productId"]: r for r in doc.get("holds") or [] if r.get("collection") == "additional-home"}
+    r = _PRODUCT_HOLDS.get(pid)
+    return ("PRODUCT PUBLICATION HOLD (founder, %s): %s" % (r["since"], r["reason"])) if r else None
+
+
 def publication_hold(org_name):
     """The hold reason for this organisation, or None.
 
@@ -446,7 +467,7 @@ def main():
         # gate is enforced through publicVisibility alone, at both the
         # generator and the reader, and a measurement still cannot publish
         # anybody because the gate never reads one.
-        hold = publication_hold(org)
+        hold = publication_hold(org) or product_publication_hold(pid)
 
         basis = txt(cell(p, "Habitation Classification Basis"))
         tokens, rejected, unmappable = derive_signals(basis)

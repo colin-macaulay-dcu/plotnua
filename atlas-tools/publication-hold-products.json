@@ -1,6 +1,6 @@
 {
   "schema": "plotnua.publication-hold-products.v1",
-  "what_this_is": "Atlas products held out of PlotNua's public garden-room catalogue by founder decision, one row per Atlas product id, enumerated by hand. Read by .github/scripts/generate_garden_room_universe.py (Blocker H: the product is excluded from the garden-room universe, so it cannot reach the Living in the Garden gallery, Your Plot, search or matching).",
+  "what_this_is": "Atlas products held out of PlotNua's public garden-room catalogue by founder decision, one row per Atlas product id, enumerated by hand. Read by .github/scripts/generate_garden_room_universe.py (Blocker H: the product is excluded from the garden-room universe, so it cannot reach the Living in the Garden gallery, Your Plot, search or matching). Since 27 Dec 2026 it is also read by .github/scripts/generate_additional_home_universe.py: a row naming an Additional Home product (\"collection\": \"additional-home\") makes that record publicVisibility HOLD with the row's reason, so it cannot reach the Garden Homes gallery or any runtime reader; its Atlas record and qualification are kept.",
   "what_this_is_not": "Not a safety hold (atlas-tools/safety-hold-products.json is for links that are not safe to follow), not a supplier-wide preview hold (atlas-tools/preview-only-suppliers.json), not a quality judgement and not a way to change a published figure. It holds one named product until the founder's stated condition is met.",
   "adding_or_removing": "Founder decision only. Adding a row lowers the garden-room universe count; removing one raises it. Say which and why in the commit.",
   "holds": [
@@ -12,6 +12,26 @@
       "approved": "Founder direction, 26 Dec 2026 (Colin MacAulay): 'Implement a governed product-level publication hold for Garden Pod Solutions' 12 m² product.' and 'Keep the GPS 12 m² product ... on [its] existing hold.'",
       "reason": "Atlas record notes (26 Dec 2026): supplier image permission not granted; no confirmed measurement basis, model-specific photo or complete specification; the published price guide is not a fixed quote; no public listing until founder-confirmed rights, product/journey and publication gate. The separate Co. Meath project record (recdTH3snJFYUPZdl) is not held and is never to be merged with this product.",
       "lift_when": "The founder confirms image rights, the product evidence and the publication gate for this exact 12 m² configuration, and agrees to lift the hold."
+    },
+    {
+      "productId": "recPirZWLtauzxACc",
+      "name": "Concept Modular Cabin 26m² Studio",
+      "organisation": "Concept Modular",
+      "collection": "additional-home",
+      "since": "2026-12-27",
+      "approved": "Founder authorisation, 27 Dec 2026 (Colin MacAulay, Batch 35): 'Review the two broken Concept Modular product links. Authorisation is granted to hold those products and establish Signature Cabin 36 m² as the new representative building, subject to verification.'",
+      "reason": "Product page https://www.conceptmodular.ie/showcase/cabin-26-studio returns HTTP 404 (checked 22, 25 and 27 Dec 2026); the model is absent from the supplier's sitemap and home-page collection (Standard Office, Signature Office, Cabin 17, Signature Cabin 36, Spa and Gym Cabin). Not offered as a current model.",
+      "lift_when": "The supplier republishes this model on its own site (a working product page) or confirms it in writing, and the founder agrees to lift the hold."
+    },
+    {
+      "productId": "recxVSbrKDFIVNTAV",
+      "name": "Concept Modular Signature Cabin 25m²",
+      "organisation": "Concept Modular",
+      "collection": "additional-home",
+      "since": "2026-12-27",
+      "approved": "Founder authorisation, 27 Dec 2026 (Colin MacAulay, Batch 35): 'Review the two broken Concept Modular product links. Authorisation is granted to hold those products and establish Signature Cabin 36 m² as the new representative building, subject to verification.'",
+      "reason": "Product page https://www.conceptmodular.ie/showcase/signature-cabin-25 returns HTTP 404 (checked 25 and 27 Dec 2026); the model is absent from the supplier's sitemap and home-page collection. Not offered as a current model.",
+      "lift_when": "The supplier republishes this model on its own site (a working product page) or confirms it in writing, and the founder agrees to lift the hold."
     }
   ]
 }

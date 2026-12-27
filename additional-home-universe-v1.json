@@ -1067,8 +1067,8 @@
         "reason": "outside-pathway-band",
         "caveats": []
       },
-      "publicVisibility": "PUBLISHABLE",
-      "holdReason": null,
+      "publicVisibility": "HOLD",
+      "holdReason": "PRODUCT PUBLICATION HOLD (founder, 2026-12-27): Product page https://www.conceptmodular.ie/showcase/cabin-26-studio returns HTTP 404 (checked 22, 25 and 27 Dec 2026); the model is absent from the supplier's sitemap and home-page collection (Standard Office, Signature Office, Cabin 17, Signature Cabin 36, Spa and Gym Cabin). Not offered as a current model.",
       "imagery": null,
       "imagerySet": null
     },
@@ -1132,8 +1132,8 @@
         "reason": "outside-pathway-band",
         "caveats": []
       },
-      "publicVisibility": "PUBLISHABLE",
-      "holdReason": null,
+      "publicVisibility": "HOLD",
+      "holdReason": "PRODUCT PUBLICATION HOLD (founder, 2026-12-27): Product page https://www.conceptmodular.ie/showcase/signature-cabin-25 returns HTTP 404 (checked 25 and 27 Dec 2026); the model is absent from the supplier's sitemap and home-page collection. Not offered as a current model.",
       "imagery": null,
       "imagerySet": null
     },

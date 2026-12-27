@@ -18,6 +18,11 @@ narrow path:
      proves the published file round-trips byte-for-byte before it writes, and that after writing only the
      named record differs.
 
+--hold (27 Dec 2026, Batch 35): for a product the founder has named in atlas-tools/publication-hold-products.json
+("collection": "additional-home"), set ONLY publicVisibility, holdReason, imagery and imagerySet exactly as the
+generator's own product_publication_hold() and _approved_imagery() compute them for a held record; no snapshot is
+read, because the hold comes from the register, not from Atlas. Everything else in the record and the file is kept.
+
 Reads a snapshot only; no Airtable client. --dry-run (default) reports; --apply writes the universe and a
 report under atlas-tools/targeted-updates/.
 """
@@ -51,7 +56,8 @@ def dump(doc):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--product', required=True)
-    ap.add_argument('--snapshot', required=True)
+    ap.add_argument('--snapshot')
+    ap.add_argument('--hold', action='store_true', help='apply the founder publication hold named in the register')
     ap.add_argument('--reason', required=True, help='founder decision reference, stored in the report')
     g = ap.add_mutually_exclusive_group()
     g.add_argument('--dry-run', action='store_true')
@@ -67,36 +73,55 @@ def main():
         refuse('%s is not exactly once in %s' % (a.product, UNIVERSE.name))
     old = doc['products'][idx[0]]
 
-    snap = json.loads(pathlib.Path(a.snapshot).read_text(encoding='utf-8'))
-    ids = [p['id'] for p in snap['products']]
-    if ids != [a.product]:
-        refuse('the snapshot must hold exactly the named product (holds %s)' % ids)
-
-    with tempfile.TemporaryDirectory() as td:
-        r = subprocess.run([sys.executable, str(GENERATOR), '--snapshot', a.snapshot, '--out-dir', td],
-                           cwd=str(ROOT), capture_output=True, text=True)
-        if r.returncode != 0:
-            refuse('the Additional Home generator refused:\n' + (r.stdout + r.stderr)[-2000:])
-        gen = json.loads((pathlib.Path(td) / 'additional-home-universe-v1.json').read_text(encoding='utf-8'))
-    new = [p for p in gen['products'] if p['id'] == a.product]
-    if len(new) != 1:
-        refuse('the generator did not emit %s' % a.product)
-    new = new[0]
+    if a.hold:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('ahgen', GENERATOR)
+        gen = importlib.util.module_from_spec(spec)
+        sys.argv_saved, sys.argv = sys.argv, [str(GENERATOR)]
+        try:
+            spec.loader.exec_module(gen)
+        finally:
+            sys.argv = sys.argv_saved
+        reason = gen.product_publication_hold(a.product)
+        if not reason:
+            refuse('%s is not named as an additional-home hold in atlas-tools/publication-hold-products.json' % a.product)
+        img, imgset = gen._approved_imagery(old.get('productCode'), True)
+        new = dict(old, publicVisibility='HOLD', holdReason=reason, imagery=img, imagerySet=imgset)
+        snap = {'source': 'none: --hold reads atlas-tools/publication-hold-products.json only'}
+        allowed = ('publicVisibility', 'holdReason', 'imagery', 'imagerySet')
+    else:
+        if not a.snapshot:
+            refuse('--snapshot is required unless --hold')
+        allowed = ALLOWED
+        snap = json.loads(pathlib.Path(a.snapshot).read_text(encoding='utf-8'))
+        ids = [p['id'] for p in snap['products']]
+        if ids != [a.product]:
+            refuse('the snapshot must hold exactly the named product (holds %s)' % ids)
+        with tempfile.TemporaryDirectory() as td:
+            r = subprocess.run([sys.executable, str(GENERATOR), '--snapshot', a.snapshot, '--out-dir', td],
+                               cwd=str(ROOT), capture_output=True, text=True)
+            if r.returncode != 0:
+                refuse('the Additional Home generator refused:\n' + (r.stdout + r.stderr)[-2000:])
+            gen_out = json.loads((pathlib.Path(td) / 'additional-home-universe-v1.json').read_text(encoding='utf-8'))
+        new = [p for p in gen_out['products'] if p['id'] == a.product]
+        if len(new) != 1:
+            refuse('the generator did not emit %s' % a.product)
+        new = new[0]
 
     unexpected = []
     for k in sorted(set(old) | set(new)):
-        if k in ALLOWED:
+        if k in allowed:
             continue
         if k in NOT_ADDED and k not in old:
             continue
         if old.get(k, '<absent>') != new.get(k, '<absent>'):
             unexpected.append(k)
     if unexpected:
-        refuse('a scoped read would change fields outside %s: %s' % (list(ALLOWED), unexpected))
+        refuse('the update would change fields outside %s: %s' % (list(allowed), unexpected))
 
     merged = dict(old)
     changes = []
-    for k in ALLOWED:
+    for k in allowed:
         if old.get(k) != new.get(k):
             merged[k] = new.get(k)
             changes.append((k, old.get(k), new.get(k)))
@@ -125,11 +150,11 @@ def main():
     UNIVERSE.write_text(body, encoding='utf-8')
     REPORTS.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S', time.gmtime())
-    rep = REPORTS / ('%s-additional-home-%s.md' % (stamp, a.product))
+    rep = REPORTS / ('%s-additional-home-%s%s.md' % (stamp, a.product, '-hold' if a.hold else ''))
     lines = ['# Targeted Additional Home correction: %s (%s)' % (old.get('productName'), a.product), '',
              '- Decision: %s' % a.reason,
-             '- Tool: atlas-tools/publish-targeted-home-update.py (generator code on a scoped snapshot; fields %s only)' % ', '.join(ALLOWED),
-             '- Snapshot: %s (%s)' % (pathlib.Path(a.snapshot).name, snap.get('source', '')),
+             '- Tool: atlas-tools/publish-targeted-home-update.py (%s; fields %s only)' % ('founder publication hold from atlas-tools/publication-hold-products.json' if a.hold else 'generator code on a scoped snapshot', ', '.join(allowed)),
+             '- Snapshot: %s (%s)' % (pathlib.Path(a.snapshot).name if a.snapshot else 'none', snap.get('source', '')),
              '- Every other record and every header field (including "generated") unchanged; qualification, habitation, '
              'Irish availability, area, price, class 3A, visibility and imagery of this record unchanged.', '', '## Changes', '']
     for k, o, n in changes:
