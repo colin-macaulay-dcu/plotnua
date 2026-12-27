@@ -57444,6 +57444,264 @@
         "date": "2026-12-27",
         "attests": "Approved live-in-garden-pods-studio-concept.png (web file 5d38fbcb85e1dd18.webp) for publication as a clearly labelled AI concept illustration with the caption 'AI concept illustration of one possible configuration. Design details vary.' (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-36). Recorded caveats: Concept, not a replica: follows the supplier's Studio text (25 m2+, 6300 x 3960, Canadian red cedar cladding, triple-glazed windows). Supplier caveat: roof form and door/window layout are not published; the layout shown is one possible configuration. The supplier's exterior photo (tinyHome-2-edit, untied to any model) shows black cladding, a recessed cedar-lined porch and a longer form. The front reads shorter than 6.3 m; the interior is staged with furniture; no size or exact-model claim."
       }
+    },
+    {
+      "asset": "assets/img/99b41958214b9fbf.jpg",
+      "sha256": "99b41958214b9fbf7da620f2433aff5f114d82a499b80fa577b91b7cf156fec6",
+      "bytes": 516464,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of BENE 70 garden sauna room with a lounge room (Gardenhouse24 Ireland)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recdDCBpXBKOa7leI",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photorealistic architectural product image in exact landscape 4:3 aspect for a garden catalogue, centred view, all outside edges well inside frame. Depict the very particular Gardenhouse24 BENE 70 model 7017860 accurately. Pale untreated horizontal timber 70mm log cabin, rectangular overall outer plan approximately 4.38 by 4.48 metres plus projecting fascia, L-notched recessed entrance frontage. Stepped flat roof follows the L notch in plan with a deep blond timber fascia of constant height and slight overhang. From front three-quarter standing on lawn: solid pale timber left return with squared corner joints, left part of front is recessed and has two adjacent full-height tall glazed panes both framed pale blonde timber, sauna benches visible inside. To the right, the projecting lounge volume has a single glazed wooden personnel door facing front in the recess at its left side and has an almost full-width tightly spaced horizontal pale timber privacy screen at its right-facing exterior return. Deep inset right entrance shadow. Neutral oiled deck at grade just under cabin, quiet contemporary Irish garden with lawn and hedge after a light rain, cool gentle overcast real photograph, no people, branding, pool, furniture or labels, restrained colour. Cabin built and photographed from slight left angle, realistic timber grain and glazing.",
+      "reference_inputs": [],
+      "product_source": "https://gardenhouse24.co.nz/product/sauna-bene-70/",
+      "original": {
+        "filename": "exec-3e780dcb-d540-4436-97cf-88954ae1a484.png",
+        "sha256": "b81b582fa813541876d9eeae0ad738564b9963d7c6e83e1fc48a45cd4dcc5488",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "99b41958214b9fbf7da620f2433aff5f114d82a499b80fa577b91b7cf156fec6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/46212a777e061503.jpg",
+      "sha256": "46212a777e061503078b735eda0c4b007c19654ffa2331a8bed49a18783f40c7",
+      "bytes": 495447,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Contemporary garden sauna Aurland (G0428) (Hansa24 Group)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recIy8ghdKxo7PTjP",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "A genuinely photographic image for an Irish garden sauna product catalogue, landscape 4:3, precise to this specific product description. Entire product comfortably inside middle 80% of frame, well lit soft daylight, clear detail, natural colour, believable optics, no dramatic grading, no people, no text or logos, no rendered appearance. Original setting on neat gravel with simple planting. Hansa24 Aurland G0428. Front dominant with right elevation also visible, 3.75m wide x 2.05m deep x 2.36m high. Low rectangular modern outdoor sauna cube, flat roof with thin matte charcoal roof cap and broad dark trim on outer corners. Chestnut horizontal timber planks, plain timber right flank; broad full-height black four-pane glazed front flanked by very narrow solid timber strips, rightmost panel is the door with small vertical handle. Show restrained pale two-level aspen sauna benches behind glazing. No decking extensions.",
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/contemporary-garden-sauna-aurland-g0428/",
+      "original": {
+        "filename": "exec-ac3a3b54-04b1-449a-9f60-785c75f9783b.png",
+        "sha256": "e421e45be3dfeece2a84b106e5542e56472d727d7c7abe779136e3ab209d9cc5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "46212a777e061503078b735eda0c4b007c19654ffa2331a8bed49a18783f40c7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/6e52a44171b3a446.jpg",
+      "sha256": "6e52a44171b3a446c8c0319f7a98624c0d3e4e718f82f6aed2aef6c83b9dfdd4",
+      "bytes": 459737,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Ember (Arctic Wellness)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recfuOvNvJDJI2DX0",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Original photographic 4:3 landscape image of the Arctic Wellness full-sized Ember flagship outdoor prebuilt sauna, matching a documented black-clad, broad glass-front configuration in these dimensions 2.34m wide, 2.20m deep, 2.35m high. Compact nearly cubic insulated prefabricated sauna cabin, clean near-flat roof, dark charcoal-black external timber cladding and dark window frames, broad glazing across front with subtle frameless-looking black-framed glass entrance to one side, no exaggerated lip or porch. Simple warm clean stepped thermo-alder sauna benches visible through front, electric heater version, interior gently warm with concealed low lighting. View from garden just left of front at natural standing eye level, one dark timber side and the glass front, new original scene on a pale stone area with neatly planted bed and green hedge, real Irish diffuse daylight with soft natural reflected sky on glass, hand-built materials and true-to-life architectural perspective, no slate filter. Show all the cabin with generous safe margins, prominent central 76% of frame. No plunge pool, outdoor shower, extra structure, hanging lights, branding, characters or text.",
+      "reference_inputs": [],
+      "product_source": "https://www.arcticwellness.ie/prebuilt-saunas/ember",
+      "original": {
+        "filename": "exec-50d774e5-a586-4766-9160-907701bb2d80.png",
+        "sha256": "b6cf2682e5561aad3967efafdb87ae16aac41a5a228d38912dd0a1bde501b883",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "6e52a44171b3a446c8c0319f7a98624c0d3e4e718f82f6aed2aef6c83b9dfdd4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Black-clad configuration shown. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/1013659797b2ab77.jpg",
+      "sha256": "1013659797b2ab77e8e205ae80a819218d906ab05992324890882d76034bf22a",
+      "bytes": 482943,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Outdoor Barrel Sauna HELGA 17 — 46 mm, 1.7 m (Pineca Ireland)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recnnzXeiXIoKdP7d",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photoreal 4:3 landscape architectural photograph-style original product illustration. Real lens, overcast Irish daylight, realistic unretouched textures and shadows. Entire product centred with generous crop margins all around, eye level front three-quarter view. Quiet simple garden, no logos, text, people, ornaments, other products or reference photograph composition. Depict Pineca Outdoor Barrel Sauna HELGA 17 standard 46 mm model, 1.70m long, 1.97m circular diameter, 2.08m total height. Correct very short round barrel, cylinder runs front to rear, 170cm shorter than diameter, natural pale honey-yellow knotty European pine. Full solid circular flat front face made of horizontal tongue-and-groove boards, very narrow central wooden door with a small narrow vertical glazed slot in the upper half, simple wooden pull and full wood surround. No full-height glazing, no glazed panorama, no porch. Two ground-contact pale square timber cradles, cylindrical body constructed of pale lengthwise boards, the upper curved half may have subtle charcoal bitumen shingles fitted tightly flush, no separate roof. Two practical stainless retention bands visible on the timber at front and rear. Solid unglazed rear with the small optional windows invisible from chosen angle. Electric-heated configuration with no chimney. Keep precisely the compact scale and front appearance, not an elongated barrel. On a restrained pale gravel pad.",
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/outdoor-barrel-sauna-helga-17-46mm-1-7m-1-97m.html",
+      "original": {
+        "filename": "exec-ff3542f4-8ab2-418e-9448-0f015d5ca028.png",
+        "sha256": "96bb4417d65fd3f8c9ff1e4695778cb970ddfc656ec3937626629d008f8994a4",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "1013659797b2ab77e8e205ae80a819218d906ab05992324890882d76034bf22a"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/d3f250ced7d6b27a.jpg",
+      "sha256": "d3f250ced7d6b27aff0529065133ddfde37ecdb6b7da101fe9fbd4eadbfa663e",
+      "bytes": 553746,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Polaris Comfort Barrel Sauna (1.6-2.4 m configurable) (Polaris Sauna)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recAOXD7lxH1fXFT2",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "A genuinely photographic image for an Irish garden sauna product catalogue, landscape 4:3, precise to this specific product description. Entire product comfortably inside middle 80% of frame, well lit soft daylight, clear detail, natural colour, believable optics, no dramatic grading, no people, no text or logos, no rendered appearance. Original setting on neat gravel with simple planting. Polaris Comfort Barrel Sauna, exact 2.4m long 2m wide Waterville-style Thermowood configuration. Distinct warm reddish-brown thermally modified horizontal curved timber staves, circular flat fully glazed front face from rim to rim with a glass hinged central entry and full-height fixed transoms at each side. Thin dark glazing frame. Black bitumen shingles covering the curved upper barrel roof, narrow short steel chimney from Harvia wood heater, completely solid timber rear, short dark timber cradles. Three-quarter front angle makes 2.4m depth apparent. Do not add a porch, projecting canopy or large front step.",
+      "reference_inputs": [],
+      "product_source": "https://polaris-sauna.ie/comfort-barrel-sauna-installation-waterville-county-kerry/",
+      "original": {
+        "filename": "exec-675e96a0-b56a-4c88-9471-4e97d274763d.png",
+        "sha256": "85e943090bb0288409ab60946fc03d999f8763dee57fff2230c209cd994ca3a5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "d3f250ced7d6b27aff0529065133ddfde37ecdb6b7da101fe9fbd4eadbfa663e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. 2.4 m Thermowood configuration shown. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/90310c306cce66b7.jpg",
+      "sha256": "90310c306cce66b72ee611fdcfe7c382f34e438365922b4d79e27a99a5f3eba1",
+      "bytes": 463676,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of TimberIN Nordic Barrel Duo (Barrel Sauna & Hot Tub Combination Building) (TimberIN)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-SAUNA-IMAGES",
+      "product_key": "recbqK8aatwfEhbh2",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Photoreal 4:3 landscape architectural photograph-style original product illustration. Real lens, overcast Irish daylight, realistic unretouched textures and shadows. Entire product centred with generous crop margins all around, eye level front three-quarter view. Quiet simple garden, no logos, text, people, ornaments, other products or reference photograph composition. Depict TimberIN Nordic Barrel Duo, precisely one factory assembled 5.5m long × 2.45m wide × 2.47m high combination, with the cylinder axis left to right in the shot and all components on a single low continuous black rectangular base frame. Deep brown horizontal Thermowood wood cladding, visible steel bands wrapping the cylinder. Left 2.2m is a closed horizontal circular barrel sauna under close-fitting black hexagonal asphalt shingles, chimney atop sauna, its timber end door with one narrow vertical glazed slot opens rightward into the centre. The middle 1.18m is an OPEN-SIDED recess sheltered by a continuous extension of the sauna's curved barrel shell, with timber flooring and a timber bench along the rear curve, large completely open central bay facing camera. The roof ends at the near edge of the tub, timber shell sweeps down in a curve along the rear side. Right section 2.12m is a low half-barrel of matching brown steel-banded boards, its big round inset grey metal-tone fibreglass tub approximately 1.8m inside diameter is open to sky, with a slim stainless wood-burner flue at far outside right end. Show long open side and a little end in the angle, no roof over tub, no separate tub, no steps or trailer. Gravel base, clean muted planted background.",
+      "reference_inputs": [],
+      "product_source": "https://www.woodenhottubsale.co.uk/product/nordic-barrel-duo/",
+      "original": {
+        "filename": "exec-68cec204-6ce8-4f1c-8acd-d8134962b21c.png",
+        "sha256": "694f005a7cbcbf36a936243520798131e791f85246d47b495bf67f420708c960",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "90310c306cce66b72ee611fdcfe7c382f34e438365922b4d79e27a99a5f3eba1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published with this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
     }
   ],
   "legacy_undeclared": [
