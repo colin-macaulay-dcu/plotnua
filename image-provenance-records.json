@@ -56429,6 +56429,61 @@
         "date": "2026-12-26",
         "attests": "Approved luka-nest-73cbrt-concept.png (web file 9a98dbcceb940e83.webp) for the Living in the Garden Garden Rooms grid as a clearly labelled range-level AI concept illustration on the Luka Nest 73CBRT building only (PN-FDR-2026-12-26-LIVING-GARDEN-LUKA-NEST); accepted the corrected supplier image-to-model mapping and directed that the conflicting size badge be recorded and that no exact manufacturer-approved visual be claimed. Recorded differences: Range-level concept of Luka Nest's stock modular units, not an exact-model or manufacturer-approved visual. Its front rhythm (ribbed charcoal corner piers and deep ribbed fascia; glazed bays alternating with horizontal timber-effect board panels; a single glazed door) follows the supplier listing image zrzut-ekranu-2026-08-23-o-17.36.55 on https://lukanest.ie/available-now, which the supplier places with 73CBRT (7 × 3 m, 21 m²) at desktop (1440 px, image directly above its heading) and mobile (375 px, image directly below its heading) widths, read 26 Dec 2026. Size-badge conflict recorded: the adjacent image the supplier places with 83CPCTS (8 × 3 m, 24 m²; zrzut-ekranu-2026-08-23-o-17.43.18, diagonal timber slats) carries a '21 m² / 226 sq ft' badge that conflicts with its 24 m² heading, so the supplier may have swapped the two images; the exact configuration shown is therefore unconfirmed. Side elevation, interior furnishing and garden setting are invented; the building's proportions are illustrative and no size is shown or implied on the card."
       }
+    },
+    {
+      "asset": "assets/img/c8c4dce0f44d6250.webp",
+      "sha256": "c8c4dce0f44d62508c8a343188dd3a9372f7c0c3bdf7f1465dffac6e87a233dc",
+      "bytes": 235122,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden default maker-card concept illustration (M1), Garden Rooms: MCD Garden Sheds Apex Cabin (concept, not a replica; no size claimed)",
+      "decision_ref": "PN-FDR-2026-12-27-LIVING-GARDEN-MCD-APEX",
+      "atlas_product_id": "recbCzoK4cORY3W4c",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create an original photoreal editorial concept illustration of the documented MCD Apex Cabin 16 ft frontage by 10 ft depth configuration for a garden-room catalogue. Landscape 4:3 presentation, full building with 12% margins all around, eye level front three-quarter angle. A low symmetrical apex roof in dark charcoal profiled steel, dark steel fascia and skirting, natural warm timber tongue-and-groove cladding. On the front gable wall, centred white uPVC glazed French double doors with two leaves, one separate tall narrow white uPVC glazed window on each side, symmetrically placed. Simple Irish back garden, soft overcast daylight, discreet gravel threshold, muted planting, natural materials, no people, no text, no marks, no staged furnishings, no extra side openings featured. Keep roof proportions modest, exterior grounded and realistic. Original composition from text only.",
+      "prompt_basis": {
+        "status": "SUPPLIED_BY_FOUNDER",
+        "statement": "Exact generation prompt supplied by Colin MacAulay (founder) on 27 Dec 2026 in his publication approval and stored word for word in the prompt field. The founder states it was a text-only generation with reference_inputs []; the C2PA manifest records 0 ingredients."
+      },
+      "reference_inputs": [],
+      "product_source": "https://mcdgardensheds.ie/apex-cabin/",
+      "original": {
+        "filename": "exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png",
+        "sha256": "c2f4efe53b3e6f5e2ae74421f94e6561a9772a858c432bfa4c08e6784482d534",
+        "bytes": 2929066,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Founder's Mac: /Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png (read through the Claude desktop bridge, read-only)",
+        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service), signed 2026-12-27T08:57:54.627529+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; 1 manifest; validation Valid (signing certificate not in the local trust list)."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0: from the original PNG (1448 x 1086) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
+        "sha256": "c8c4dce0f44d62508c8a343188dd3a9372f7c0c3bdf7f1465dffac6e87a233dc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier-approved imagery pending (IPO-033 awaiting reply). No supplier image was an image-generation input."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 27 Dec 2026, for Atlas record recbCzoK4cORY3W4c on discovery-living-in-the-garden.html only (its default Garden Rooms maker card, range and detail view); temporary until a verified supplier image is cleared",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Reviewed exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png (web file c8c4dce0f44d6250.webp) and approved it for the Living in the Garden Garden Rooms grid as a clearly labelled AI concept illustration on the MCD Apex Cabin building only (PN-FDR-2026-12-27-LIVING-GARDEN-MCD-APEX), with no exact supplier claim and no package or price change. Recorded differences: Concept, not a replica and not the supplier's image: a single-room timber garden cabin with a symmetrical apex roof in dark charcoal profiled steel, dark steel fascia and skirting, natural timber tongue-and-groove cladding, and centred glazed uPVC French double doors with one tall narrow glazed window either side, following the features MCD publishes for the Apex Cabin on https://mcdgardensheds.ie/apex-cabin/ (steel roof, steel fascia and skirting, uPVC double door and windows, timber boards). Against MCD's own Apex Cabin presentation render (file name Apext-Cabin-Presentation-16x10-1.jpg, visual QA only): the illustration puts the doors and windows on a gable end facing the front, with the ridge running front to back, where the render shows the long eaves side as the front with the ridge parallel to it; the door and window frames are white, where the render shows black; the cladding runs vertically, where the render shows horizontal boards; no gutter is visible. The building reads deeper than it is wide, so it does not show the 16 ft by 10 ft size and no size is claimed on the card. No exact supplier image is claimed; package, size and price are unchanged on the card (price not confirmed)."
+      }
     }
   ],
   "legacy_undeclared": [

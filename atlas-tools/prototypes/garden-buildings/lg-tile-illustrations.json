@@ -720,6 +720,25 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-MCD-APEX",
+      "record": "governance/living-garden-mcd-apex-use-2026-12-27.json",
+      "items": [
+        {
+          "id": "M1",
+          "atlas_product_id": "recbCzoK4cORY3W4c",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c8c4dce0f44d6250.webp",
+            "alt": "AI concept illustration of a natural timber-clad garden cabin with a symmetrical apex roof in dark charcoal profiled steel, dark steel fascia and skirting, and centred white glazed French doors with a tall narrow window either side, on a gravel threshold",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
+          }
+        }
+      ]
     }
   ]
 }

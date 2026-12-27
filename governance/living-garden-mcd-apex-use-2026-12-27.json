@@ -1,0 +1,38 @@
+{
+ "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-MCD-APEX",
+ "approved_by": "Colin MacAulay (founder)",
+ "date": "2026-12-27",
+ "page": "discovery-living-in-the-garden.html",
+ "context": "MCD Garden Sheds Apex Cabin concept illustration exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png, supplied by the founder from his PlotNua generated_images folder. One OpenAI ImageGen generation from a text prompt only (founder statement: reference_inputs []); its C2PA manifest records trainedAlgorithmicMedia and 0 ingredients. The exact prompt was supplied by the founder and is stored word for word in the provenance record. MCD's own Apex Cabin page and presentation render were used for visual QA only, never as an image input.",
+ "statement": "Founder, 27 Dec 2026: 'Colin explicitly approves publishing only the reviewed MCD Apex Cabin AI concept illustration on its existing Garden Rooms card through normal protected release ... Use AI disclosure, no exact supplier claim or package/pricing changes. Keep Bertilo held.'",
+ "held": "Bertilo Concept Office and every other card.",
+ "not_approved": "Any other card or building; any exact-supplier-image claim; package, size or price changes; individual maker pages; any other page, image, crop or derivative; Atlas changes.",
+ "placements": [
+  "gallery-tile",
+  "maker-range",
+  "building-detail"
+ ],
+ "rule": "the image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
+ "items": [
+  {
+   "id": "M1",
+   "asset": "assets/img/c8c4dce0f44d6250.webp",
+   "sha256": "c8c4dce0f44d62508c8a343188dd3a9372f7c0c3bdf7f1465dffac6e87a233dc",
+   "atlas_product_id": "recbCzoK4cORY3W4c",
+   "collection": "rooms",
+   "organisation": "MCD Garden Sheds",
+   "product": "MCD Apex Cabin",
+   "source_file": "exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png",
+   "original_file": "exec-a637ef34-c6c0-418e-a10a-b1cdc0d1c19f.png",
+   "original_sha256": "c2f4efe53b3e6f5e2ae74421f94e6561a9772a858c432bfa4c08e6784482d534",
+   "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+   "reference_inputs": [],
+   "visual_check_sources": "MCD's Apex Cabin page https://mcdgardensheds.ie/apex-cabin/ and its presentation render https://mcdgardensheds.ie/wp-content/uploads/2023/06/Apext-Cabin-Presentation-16x10-1.jpg (visual QA only, never an image input)",
+   "visible_differences_recorded": [
+    "Concept, not a replica and not the supplier's image: a single-room timber garden cabin with a symmetrical apex roof in dark charcoal profiled steel, dark steel fascia and skirting, natural timber tongue-and-groove cladding, and centred glazed uPVC French double doors with one tall narrow glazed window either side, following the features MCD publishes for the Apex Cabin on https://mcdgardensheds.ie/apex-cabin/ (steel roof, steel fascia and skirting, uPVC double door and windows, timber boards).",
+    "Against MCD's own Apex Cabin presentation render (file name Apext-Cabin-Presentation-16x10-1.jpg, visual QA only): the illustration puts the doors and windows on a gable end facing the front, with the ridge running front to back, where the render shows the long eaves side as the front with the ridge parallel to it; the door and window frames are white, where the render shows black; the cladding runs vertically, where the render shows horizontal boards; no gutter is visible. The building reads deeper than it is wide, so it does not show the 16 ft by 10 ft size and no size is claimed on the card.",
+    "No exact supplier image is claimed; package, size and price are unchanged on the card (price not confirmed)."
+   ]
+  }
+ ]
+}
