@@ -25,7 +25,9 @@
       "visible_differences_recorded": [
         "Glazing proportions and trim are approximate."
       ]
-    },
+    }
+  ],
+  "withdrawn": [
     {
       "id": "H34-2",
       "asset": "assets/img/01bbe600c8526838.webp",
@@ -45,7 +47,15 @@
       ],
       "visible_differences_recorded": [
         "One two-light right-wall window. Door, trim and porch floor are approximate."
-      ]
+      ],
+      "withdrawn": {
+        "date": "2026-12-27",
+        "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35",
+        "by": "Colin MacAulay (founder)",
+        "statement": "'Van XL: replace Batch 34 with the approved Batch 35 illustration.'",
+        "replaced_by": "assets/img/c9408dde3a06f1b4.webp",
+        "removed": "page image, build input, provenance record, pinned card and file"
+      }
     }
   ]
 }
