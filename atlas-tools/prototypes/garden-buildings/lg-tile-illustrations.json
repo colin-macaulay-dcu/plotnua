@@ -788,20 +788,14 @@
             "creditLink": null,
             "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
           }
-        }
-      ]
-    },
-    {
-      "decision": "PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-35",
-      "record": "governance/living-garden-batch-35-use-2026-12-27.json",
-      "items": [
+        },
         {
-          "id": "H35-1",
+          "id": "H34-2",
           "atlas_product_id": "recPRGtH0ycJzbxYw",
           "collection": "homes",
           "img": {
-            "src": "assets/img/c9408dde3a06f1b4.webp",
-            "alt": "AI concept illustration of a natural spruce log cabin with a low gable roof, a corner porch with a balustrade and a part-glazed door, and windows on the side wall",
+            "src": "assets/img/01bbe600c8526838.webp",
+            "alt": "AI concept illustration of a pale timber cabin with a recessed porch, horizontal rails and a two-light side window",
             "kind": "ai",
             "credit": null,
             "creditLink": null,

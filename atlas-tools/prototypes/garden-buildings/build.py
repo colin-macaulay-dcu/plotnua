@@ -790,21 +790,6 @@ def apply_illustrations_only():
             data['homes']['counts']['eligible'] = len(data['homes']['products'])
         print('dropped %d held home(s) from the page: %s' % (len(held), ', '.join(held)))
         before = copy.deepcopy(data)
-    # --withdraw ID (27 Dec 2026): take a founder-withdrawn AI illustration off its building before a replacement is
-    # applied. Only an AI image ('kind': 'ai') whose file lg-tile-illustrations.json no longer names may be removed, and
-    # only that building's 'img' changes; the replacement (if any) is then placed by apply_tile_illustrations() below.
-    withdraw = [x for i, x in enumerate(_sys.argv) if i and _sys.argv[i - 1] == '--withdraw']
-    if withdraw:
-        still = {it['img']['src'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
-        pool = {p['id']: p for p in data['products'] + data['homes']['products']}
-        for wid in withdraw:
-            p = pool.get(wid)
-            img = (p or {}).get('img') or {}
-            if not p or img.get('kind') != 'ai' or img.get('src') in still:
-                raise SystemExit('apply: --withdraw %s: no withdrawn AI illustration on that building' % wid)
-            print('withdrew %s from %s' % (img.get('src'), wid))
-            p['img'] = None
-        before = copy.deepcopy(data)
     applied = apply_tile_illustrations(data)
     named = {it['atlas_product_id'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
     for coll in ('rooms', 'homes'):
