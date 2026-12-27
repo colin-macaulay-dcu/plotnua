@@ -49,6 +49,8 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=1">',
                 # 21 Dec 2026 (overhaul, draft): the gallery's shared stylesheet, and the page stylesheet's new version
                 '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">',
+                # 27 Dec 2026 (founder request, preview): image-type labels, captions and the key above the galleries
+                '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=3">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=2">',
                 # 21 Dec 2026 (draft follow-up): three cards, the Wanderlust feature and the "Before you build" guide
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">',
@@ -585,7 +587,7 @@ FAULTS = [
     ("a planning qualification dropped from the guide", lambda s: s.replace('No notice to the council, if it meets the conditions.', 'No notice to the council.', 1), "C"),
     # rule G (21 Dec 2026): the on-page gallery
     ("the gallery moved below the guide's comparison", lambda s: _move_gallery(s), "G"),
-    ("a third choice added to the switch", lambda s: s.replace('</nav>\n  </div>\n  <div class="pn-dg lg-dg"', '<a class="lg-gx-opt" href="#/sheds/" data-k="sheds"><span class="lg-gx-t">Sheds</span></a></nav>\n  </div>\n  <div class="pn-dg lg-dg"', 1), "G"),
+    ("a third choice added to the switch", lambda s: s.replace('</nav>\n  </div>\n', '<a class="lg-gx-opt" href="#/sheds/" data-k="sheds"><span class="lg-gx-t">Sheds</span></a></nav>\n  </div>\n', 1), "G"),
     ("the two choices made unequal", lambda s: s.replace('<span class="lg-gx-t">Garden Homes</span>', '<span class="lg-gx-t">Garden Homes</span><b>New</b>', 1), "G"),
     ("a carousel put in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<div class="pn-sg-track"></div><div class="pn-dg lg-dg"', 1), "G"),
     ("an inner scroll panel in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg" id="lg-dg"', '<div class="pn-dg lg-dg" id="lg-dg" style="max-height:600px;overflow-y:auto"', 1), "G"),
@@ -603,7 +605,7 @@ FAULTS = [
     ("the phone cards moved below the title's subtitle", lambda s: s.replace('<h1>Garden Rooms in Ireland</h1>', '<h1>Garden Rooms in Ireland</h1>\n    <p class="subtitle">x</p>', 1), "G"),
     ("Wanderlust moved below the guide", lambda s: _move_wl(s), "W"),
     # 22 Dec 2026 (founder instruction): the Wanderlust media in its own product view only
-    ("the Wanderlust lead credit removed", lambda s: s.replace('data-kind="Photograph" loading="lazy" decoding="async"><figcaption><a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a></figcaption></figure>', 'data-kind="Photograph" loading="lazy" decoding="async"></figure>', 1), "W"),
+    ("the Wanderlust lead credit removed", lambda s: s.replace('data-kind="Photograph" loading="lazy" decoding="async"><span class="dg-chip">Photograph</span><figcaption><a href="https://www.biobuilds.com/ie">Photo: BIOBUILDS</a></figcaption></figure>', 'data-kind="Photograph" loading="lazy" decoding="async"><span class="dg-chip">Photograph</span></figure>', 1), "W"),
     ("a Wanderlust photograph made the lead", lambda s: s.replace('BIOBUILDS-Wanderlust-48-exterior-01.jpg', 'BIOBUILDS-Wanderlust-48-exterior-0X.jpg', 1).replace('BIOBUILDS-Wanderlust-48-exterior-04.jpg" width', 'BIOBUILDS-Wanderlust-48-exterior-01.jpg" width', 1).replace('exterior-0X.jpg', 'exterior-04.jpg', 1), "W"),
     ("the Wanderlust media shown as a page feature again", lambda s: s.replace('<template id="lg-wl-media">', '<div id="lg-wl-media">', 1).replace('</template>\n<!-- PN-LG-WANDERLUST · END -->', '</div>\n<!-- PN-LG-WANDERLUST · END -->', 1), "W"),
     ("the shared Wanderlust feature restored below the tiles", lambda s: s.replace('<!-- PN-LG-WANDERLUST · END -->', '<!-- PN-LG-WANDERLUST · END -->\n<section id="wanderlust-gallery" class="wl-feature"><h2>BIOBUILDS Wanderlust</h2></section>', 1), "G"),

@@ -137,3 +137,14 @@
 .pn-dg .dg-stretch::after{ content:''; position:absolute; inset:0; z-index:1; }
 .pn-dg .dg-stretch:focus-visible{ outline:2px solid var(--p4-terra-text, #CF8566); outline-offset:3px; }
 .pn-dg .dg-tile.is-credited .dg-cap a{ position:relative; z-index:2; color:inherit; }
+
+/* Image types (27 Dec 2026): the type label sits on every image; the caption's first words say what the image is. */
+.pn-dg .dg-cap .dg-cap-t{ color:var(--p4-ivory, #F2EBE0); }
+/* PN-LG-IMAGE-TYPES (27 Dec 2026) */
+.lg-imgkey{ display:flex; flex-wrap:wrap; gap:6px 22px; margin:14px 0 18px; padding:0; font-size:13px; line-height:1.45; color:var(--p4-stone, #C2BDB5); }
+.lg-imgkey div{ display:flex; gap:6px; align-items:baseline; }
+.lg-imgkey dt{ margin:0; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--p4-ivory, #F2EBE0); background:rgba(27,28,30,.82); padding:3px 8px; border-radius:3px; white-space:nowrap; }
+.lg-imgkey dd{ margin:0; }
+.wanderlust-media-item{ position:relative; }
+.wanderlust-media-item > .dg-chip{ position:absolute; left:10px; top:10px; background:rgba(27,28,30,.82); color:var(--p4-ivory, #F2EBE0); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; }
+@media (max-width: 720px){ .lg-imgkey{ flex-direction:column; gap:6px; } }

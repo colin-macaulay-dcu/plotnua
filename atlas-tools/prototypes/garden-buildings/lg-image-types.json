@@ -1,0 +1,13 @@
+{
+  "schema": "plotnua.lg-image-types.v1",
+  "what_this_is": "Living in the Garden images whose type cannot be stated from recorded provenance. build.py sets each named image's kind to 'unconfirmed': the gallery then shows no type label (no Photograph, Visualisation or AI illustration) and says the type is being confirmed. Image, credit and link are unchanged. Reversible: delete a row and rebuild.",
+  "decision": "PN-FDR-2026-12-27-LG-IMAGE-TYPE-LABELS (PREVIEW, not yet approved)",
+  "rows": [
+    {"productId": "recLEonLKyhNTUiAt", "name": "Yardbox The Toronto", "src_contains": "Yard-Box-Patrick-26+%281%29.JPG",
+     "reason": "The card serves Yard Box's composite file (CAD elevation drawing above a photograph). Atlas asset rec3FDMBST0pgNyyy records it as 'not a photograph' and names the photograph-only sibling Yard-Box-Patrick-26.JPG (same grant IPO-032) as the preferred file.",
+     "resolve_by": "Founder decision to repoint the card to the photograph-only file (then 'Photograph'), or to keep the composite under a type the founder approves."},
+    {"productId": "receaph6vCI7xtS5K", "name": "Yardbox The Whistler", "src_contains": "whistler+5.PNG",
+     "reason": "Atlas asset reca1N71LmZi78HvZ records whistler+5.PNG as a composite: line-art elevation on the left, photograph on the right. No photograph-only file for The Whistler exists in the supplier's gallery.",
+     "resolve_by": "A photograph-only file from Yard Box, or a founder-approved type for the composite."}
+  ]
+}
