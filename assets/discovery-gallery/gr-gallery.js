@@ -29,6 +29,12 @@
     return [keys[index], { label: labels[index], products, makers: tab.makers.map(maker => maker.m) }];
   }));
   const editorialSaunas = JSON.parse(document.getElementById('retreat-editorial-saunas').textContent);
+  const saunaIllustrations = JSON.parse(document.getElementById('retreat-sauna-illustrations')?.textContent || '[]');
+  const illustrationByProduct = new Map(saunaIllustrations.map(({ id, image }) => [id, image]));
+  for (const product of collections.saunas.products) {
+    const illustration = illustrationByProduct.get(product.id);
+    if (illustration) product.image = illustration;
+  }
   collections.saunas.products.push(...editorialSaunas);
   collections.saunas.makers = [...new Set(collections.saunas.products.map(product => product.maker))]
     .sort((a, b) => a.localeCompare(b, 'en-IE'));
