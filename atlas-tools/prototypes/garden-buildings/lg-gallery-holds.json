@@ -648,9 +648,141 @@
       "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-UNRESOLVED-7",
       "reason": "Irish maker (Wexford), but no suitable cleared image: no image permission (outreach at the follow-up limit); the pod pages give areas and prices only, with no dimensions or layout, and prices conflict across the supplier's pages.",
       "lift_when": "Image permission is granted or dimensions and layout are published for a representative model, and the founder agrees."
+    },
+    {
+      "productId": "recxmzCbe2Ec1dWrg",
+      "name": "Duraboard Compact Garden Room 3m x 3m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "recO2cx1fkeTvEkkp",
+      "name": "Duraboard Garden Room + Store Combo 6m x 3m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "rec280lNwFUpajNBI",
+      "name": "Duraboard Garden Room Mid Size 4.5m x 3m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "recUH8MGNKWpem1CM",
+      "name": "Duraboard Garden Room Mid Size 5m x 3m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "recIuSj7HPtMSRvyk",
+      "name": "Duraboard Open Plan Garden Room 6m x 4m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "rect6WMjxZHZFhdkL",
+      "name": "Duraboard Open Plan Garden Room 7.5m x 3.5m",
+      "organisation": "My Garden Room (Barna Buildings)",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Supplier declined PlotNua's proposition: 'We are not interested in this service. Please remove us from your mailing list.' (9 Oct 2026; Atlas OUTREACH-MY-GARDEN-ROOM-BARNA-BUILDINGS-20261002, Declined - Founder Confirmed). No image permission; no cleared image. Published coverage is Dublin, Wicklow, Kildare and Wexford only.",
+      "lift_when": "My Garden Room contacts PlotNua of its own accord accepting the proposition or offering imagery (recorded as a new Atlas decision), and the founder agrees. No outreach: the supplier asked to be removed from the mailing list."
+    },
+    {
+      "productId": "recdyr6GCAhuloEM7",
+      "name": "Zomes ZomeOffice 170 sq ft",
+      "organisation": "Zomes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Delivery to the Republic of Ireland not confirmed (US maker; coverage line 'Delivery to Ireland not yet confirmed'); image outreach unanswered (OUTREACH-ZOMES-20261002); standing hold; the supplier's ZomeOffice visual is 1448 x 1086 px and may itself be generated, so authorship is uncertain. No cleared image.",
+      "lift_when": "Zomes confirms supply to the Republic of Ireland, a cleared image exists (permission for a verified supplier photo or render, or an approved labelled concept), and the founder lifts the standing hold."
+    },
+    {
+      "productId": "recWAV39GAQqFXSVG",
+      "name": "Zomes ZomePod 120 sq ft",
+      "organisation": "Zomes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Delivery to the Republic of Ireland not confirmed (US maker; coverage line 'Delivery to Ireland not yet confirmed'); image outreach unanswered (OUTREACH-ZOMES-20261002); standing hold; the supplier's ZomeOffice visual is 1448 x 1086 px and may itself be generated, so authorship is uncertain. No cleared image.",
+      "lift_when": "Zomes confirms supply to the Republic of Ireland, a cleared image exists (permission for a verified supplier photo or render, or an approved labelled concept), and the founder lifts the standing hold."
+    },
+    {
+      "productId": "recJyp5xq832XT4gJ",
+      "name": "Zomes ZomeStudio 300 sq ft",
+      "organisation": "Zomes",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Delivery to the Republic of Ireland not confirmed (US maker; coverage line 'Delivery to Ireland not yet confirmed'); image outreach unanswered (OUTREACH-ZOMES-20261002); standing hold; the supplier's ZomeOffice visual is 1448 x 1086 px and may itself be generated, so authorship is uncertain. No cleared image.",
+      "lift_when": "Zomes confirms supply to the Republic of Ireland, a cleared image exists (permission for a verified supplier photo or render, or an approved labelled concept), and the founder lifts the standing hold."
+    },
+    {
+      "productId": "recfI08WIE6SfvlsE",
+      "name": "Studio Granny Flat, 25m²",
+      "organisation": "Granny Flats Dublin",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Irish maker, but no suitable cleared image: image outreach at the follow-up limit (IPO-001, no reply); builds are bespoke and the pricing page carries only size-named plan graphics, with no exterior configuration for any size, so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or an exterior configuration is published for a listed size so an approved labelled concept can be prepared, and the founder agrees.",
+      "collection": "homes"
+    },
+    {
+      "productId": "rec6erGeW5wf5SDgT",
+      "name": "1 Bed Granny Flat, 33m²",
+      "organisation": "Granny Flats Dublin",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Irish maker, but no suitable cleared image: image outreach at the follow-up limit (IPO-001, no reply); builds are bespoke and the pricing page carries only size-named plan graphics, with no exterior configuration for any size, so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or an exterior configuration is published for a listed size so an approved labelled concept can be prepared, and the founder agrees.",
+      "collection": "homes"
+    },
+    {
+      "productId": "recZojzhYoRcierlv",
+      "name": "1 or 2 Bed Granny Flat, 45m²",
+      "organisation": "Granny Flats Dublin",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Irish maker, but no suitable cleared image: image outreach at the follow-up limit (IPO-001, no reply); builds are bespoke and the pricing page carries only size-named plan graphics, with no exterior configuration for any size, so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or an exterior configuration is published for a listed size so an approved labelled concept can be prepared, and the founder agrees.",
+      "collection": "homes"
+    },
+    {
+      "productId": "recPodhux5TC0rg39",
+      "name": "2 Bed Granny Flat, 48m²",
+      "organisation": "Granny Flats Dublin",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "Irish maker, but no suitable cleared image: image outreach at the follow-up limit (IPO-001, no reply); builds are bespoke and the pricing page carries only size-named plan graphics, with no exterior configuration for any size, so a concept cannot be grounded.",
+      "lift_when": "Image permission is granted, or an exterior configuration is published for a listed size so an approved labelled concept can be prepared, and the founder agrees.",
+      "collection": "homes"
+    },
+    {
+      "productId": "recwvHHlIWiH260jB",
+      "name": "Koto Hytti Home",
+      "organisation": "Koto",
+      "since": "2026-12-27",
+      "decision": "PN-FDR-2026-12-27-LG-GALLERY-HOLDS-LAST-4",
+      "reason": "No suitable cleared image: the image-permission ask of 24 Sep 2026 is unanswered (C2-AVAIL-KOTO-20260924); koto.co.uk/hytti-cabin publishes no full exterior or elevation (2- or 3-bed variants change the facade). The page now prices Hytti from GBP 290,000 (footprint 103 m2), which does not match the live card's figure.",
+      "lift_when": "Koto grants image permission or publishes an exterior for the representative variant, the card's price and size are reconciled with koto.co.uk, and the founder agrees.",
+      "collection": "homes"
     }
   ],
   "approved_mycabin": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'MyCabin.ie declined the pilot, so add the Laois listing to the reversible Garden Rooms gallery-only holds, ensuring the maker card no longer appears there, and retain Atlas records. Do not generate imagery or follow up with MyCabin.'",
   "approved_mycabin_homes": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin also authorizes removing the MyCabin.ie maker card from the public Garden Homes gallery, in addition to Garden Rooms. Use reversible gallery-only holds, retain Atlas records.'",
-  "approved_unresolved": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin now authorizes reversible gallery-only removal for any of the other 11 cards that cannot be corrected and given a suitable, cleared image now. Preserve their existing Atlas records and record the reason and what would allow reinstatement ... Apply holds to the listings necessary to remove each unresolved maker card from the relevant gallery, checking for alternate lead cards. Keep scope to Garden Rooms and Garden Homes.'"
+  "approved_unresolved": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin now authorizes reversible gallery-only removal for any of the other 11 cards that cannot be corrected and given a suitable, cleared image now. Preserve their existing Atlas records and record the reason and what would allow reinstatement ... Apply holds to the listings necessary to remove each unresolved maker card from the relevant gallery, checking for alternate lead cards. Keep scope to Garden Rooms and Garden Homes.'",
+  "approved_last_4": "Founder direction, 27 Dec 2026 (Colin MacAulay): 'Colin authorizes resolving the last four text-only cards: My Garden Room (Barna Buildings), Zomes, Granny Flats Dublin and Koto ... If a maker cannot be fixed and given a suitable image now, apply reversible gallery-only holds to its listings in the relevant gallery, checking for alternate leads. Preserve Atlas records with the reason and reinstatement conditions.'"
 }
