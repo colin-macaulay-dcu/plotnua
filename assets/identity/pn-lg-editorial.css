@@ -640,3 +640,35 @@ body.pn-id.pn-pd .lg-q-msg{ margin:0; font-size:15px; min-height:1.2em; }
 body.pn-id.pn-pd .lg-q-ok{ padding:18px 20px; border:1px solid var(--p4-terra,#AE6245); border-radius:14px; }
 body.pn-id.pn-pd .lg-q-ok p{ margin:0 0 6px; }
 body.pn-id.pn-pd .lg-q-f :focus-visible, body.pn-id.pn-pd .lg-q-ok:focus-visible{ outline:2px solid var(--lg-sage-2,#A9C4A4); outline-offset:3px; }
+
+/* Pods & Unusual Spaces uses the Garden Buildings card and an on-page link. */
+.lg-gx-opt.lg-gx-opt--pods { --acc:#FF2BB5; border-color:var(--acc); box-shadow:none; }
+.lg-gx-opt--pods .lg-gx-n { color:#bbdec7; }
+.lg-gx-opt--pods .lg-gx-t::before { content:none; }
+@media (min-width:1025px) {
+  .lg-gx-switch--d { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (min-width:720px) and (max-width:1024px) and (orientation:landscape) {
+  .lg-gx-switch--d { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:1024px) and (orientation:portrait), (max-width:719px) {
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide { grid-column:auto; grid-template-columns:minmax(0,1fr); align-content:start; }
+  body.pn-id.pn-pd #dHeroCopy .lg-gx-switch--m .lg-gx-opt--guide .lg-gx-n { grid-column:1; grid-row:auto; white-space:normal; }
+}
+body.pn-id.pn-pd .lg-pods { max-width:var(--pd-max); margin-inline:auto; padding:clamp(28px,6vw,72px) 0; scroll-margin-top:100px; }
+body.pn-id.pn-pd .lg-pods > h2 { font:400 clamp(38px,6vw,76px)/1 var(--p4-serif,Georgia,serif); margin:0 0 12px; }
+.lg-pods .intro { max-width:62ch; }
+.lg-pods-group { margin-top:32px; }
+.lg-pods-group > h3 { margin:0 0 13px; font-size:clamp(21px,3vw,30px); color:#dde8b8; }
+.lg-pods-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.lg-pods-entry { display:flex; background:#27332a; border:1px solid #45564a; border-radius:11px; }
+.lg-pods-entry-body { display:flex; flex:1; flex-direction:column; padding:16px 18px; }
+.lg-pods-entry h4 { font:400 clamp(24px,3vw,32px)/1.08 var(--p4-serif,Georgia,serif); margin:4px 0 8px; }
+.lg-pods-entry p { margin:0 0 8px; }
+.lg-pods-entry .maker,.lg-pods-entry .spec { color:#c5cfc4; font-size:.875rem; }
+.lg-pods-entry .links { display:grid; justify-items:start; gap:5px; margin-top:auto; padding-top:8px; }
+.lg-pods-entry small { color:#c5cfc4; }
+.lg-pods a { color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+.lg-pods .note { margin:24px 0 0; }
+@media (max-width:850px) { .lg-pods-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .lg-pods-grid { grid-template-columns:1fr; } }
