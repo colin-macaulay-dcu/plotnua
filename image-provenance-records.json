@@ -56605,6 +56605,533 @@
         "date": "2026-12-27",
         "attests": "Approved modular-house-concept.png (web file dc2ac44b221bd8de.webp) for the Living in the Garden Garden Homes grid as a clearly labelled AI concept illustration on the Modular House The Living 32 m² building only (PN-FDR-2026-12-27-LIVING-GARDEN-BATCH-33); not a supplier photograph or an exact, manufacturer-approved model. Directed that the window-specification caveat be retained. Recorded differences: Follows the configurator: 8.0 x 4.0 m, single storey, flat EPDM roof with slim black fascia; charcoal vertical slatted cladding (one of three standard finishes: Charcoal, Teak, Walnut); black frames; French doors 1.6 x 2.1 m; tall 0.7 x 2.1 m windows with top-hung lights; small obscured bathroom window on the right end wall; soffit downlights as the finish swatch. Window-specification caveat: two tall windows are shown; the supplier's glazing list has three. Placement estimated from the plan. Interior, garden and setting are invented."
       }
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-1-600.webp",
+      "bytes": 48292,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        438
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1ef56ea3e44266244a3c0691ef1d4e4b01ec6a59954699088c8f0867de21a9be",
+      "source_sha256": "dc8404a5e15446072589046d48921b52a1d5772c138542a30db1d3b29a35cca7",
+      "subject": "artwork",
+      "work_slug": "leabeg"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-1-1200.webp",
+      "bytes": 269260,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        876
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c35a80e8b22ffaf2dc4e4668554da756a6eb6ce65afea085b2bedb8c915d9c2d",
+      "source_sha256": "dc8404a5e15446072589046d48921b52a1d5772c138542a30db1d3b29a35cca7",
+      "subject": "artwork",
+      "work_slug": "leabeg"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-1-2000.webp",
+      "bytes": 851144,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1460
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e4401f7f176c812109297ca1f5bac60fcfff7af87970887abad579eca58b97a",
+      "source_sha256": "dc8404a5e15446072589046d48921b52a1d5772c138542a30db1d3b29a35cca7",
+      "subject": "artwork",
+      "work_slug": "leabeg"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-600.webp",
+      "bytes": 48902,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f073fb8610d5dead562940141eb31bb2261bec97c3f6d451c64be796caf48420",
+      "source_sha256": "9e71903391f446de3e4aecb324005753b07334eb2cafdf5ebba930ada063ac44",
+      "subject": "artwork",
+      "work_slug": "leabeg"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-2000.webp",
+      "bytes": 557396,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a668c4a6e2d4f35a9d679c37a42bbe96352a6d5f1132f4dcfca9de2eff6e38e7",
+      "source_sha256": "9e71903391f446de3e4aecb324005753b07334eb2cafdf5ebba930ada063ac44",
+      "subject": "artwork",
+      "work_slug": "leabeg"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-1-600.webp",
+      "bytes": 56206,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        435
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c070a472e586a6f219bf5f26d35b1d129e8531d1c4df5c3ec3c119acab8d8f65",
+      "source_sha256": "a671d6824bf57b03e10bd9c84c4c82e79da0014ca055b1d34a8bcc359007d698",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-1-1200.webp",
+      "bytes": 272160,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        870
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1fd39e84a9ca10d09c2c54e471a2a2ec5d077ee823ac2ce06bbd54582b4421d2",
+      "source_sha256": "a671d6824bf57b03e10bd9c84c4c82e79da0014ca055b1d34a8bcc359007d698",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-1-2000.webp",
+      "bytes": 747334,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ec974fd97ea6ec88ce538ccfc0570b8a925efa12da9c59a25501528b4e57f78f",
+      "source_sha256": "a671d6824bf57b03e10bd9c84c4c82e79da0014ca055b1d34a8bcc359007d698",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-2-600.webp",
+      "bytes": 94272,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ae510dd95e4b9671c46f96ce04470895229f52f3adcb19c3902fd58847d94cd1",
+      "source_sha256": "10b1f9f6dd52aa75dc38b55b2a19bbef7f6637ce426ab160c914279c517ac5e3",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-2-2000.webp",
+      "bytes": 794640,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bdfb8f296d52cdb86d0f0a23746b43913464536925233bc24cf5d74734c37bee",
+      "source_sha256": "10b1f9f6dd52aa75dc38b55b2a19bbef7f6637ce426ab160c914279c517ac5e3",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-3-600.webp",
+      "bytes": 67568,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0bba4a66a72e90381fe1263a370abc13164befd63a7a0497f044ae725150d062",
+      "source_sha256": "ad9449e1d52cdc8333111466233321089aed9d600e16549e847af62ff4473fa1",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/leabeg-2-3-2000.webp",
+      "bytes": 547110,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3e50eb8b32af8d65580b81992125c46f8a410706a3c2cba848cbb486345a06d4",
+      "source_sha256": "ad9449e1d52cdc8333111466233321089aed9d600e16549e847af62ff4473fa1",
+      "subject": "artwork",
+      "work_slug": "leabeg-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/kiloole-train-station-1-600.webp",
+      "bytes": 29790,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        439
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b8a112d4b6b726ccd351a80aa2832b1338f95a41e824f5f0c4e296c78a9539f8",
+      "source_sha256": "e11eb53b78b5fc2b80913d83b33720257a4d610a4f9f5800b8677920a9a3ee66",
+      "subject": "artwork",
+      "work_slug": "kiloole-train-station"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/kiloole-train-station-1-1200.webp",
+      "bytes": 221086,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        877
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1f2e153b087b27e8c86d5bf4d2cfebe1a64ce2b4ac47d3f254572d2bd52f08a1",
+      "source_sha256": "e11eb53b78b5fc2b80913d83b33720257a4d610a4f9f5800b8677920a9a3ee66",
+      "subject": "artwork",
+      "work_slug": "kiloole-train-station"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/kiloole-train-station-1-2000.webp",
+      "bytes": 698002,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1462
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4dbd710710d2821dcc81deff932a4fdca2e9a43156fad5606fed69bdee0540ce",
+      "source_sha256": "e11eb53b78b5fc2b80913d83b33720257a4d610a4f9f5800b8677920a9a3ee66",
+      "subject": "artwork",
+      "work_slug": "kiloole-train-station"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/kiloole-train-station-2-600.webp",
+      "bytes": 92254,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "beb741c9147d86fac05f9d562017de0d3819707de5e6f684b31289929f864c24",
+      "source_sha256": "ce8ec601b7487b876d8e89a2357882bfe26a4936f21f359fb230e8d476ff3e78",
+      "subject": "artwork",
+      "work_slug": "kiloole-train-station"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "james-kenny",
+      "asset": "plotart/artists/james-kenny/img/kiloole-train-station-2-2000.webp",
+      "bytes": 661802,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (Display P3)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-aefwqb6zwry",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d68baa6aff6d40b5d736c445e5d561871b04935ff290dca70dafde81dde86f66",
+      "source_sha256": "ce8ec601b7487b876d8e89a2357882bfe26a4936f21f359fb230e8d476ff3e78",
+      "subject": "artwork",
+      "work_slug": "kiloole-train-station"
     }
   ],
   "legacy_undeclared": [
