@@ -58046,6 +58046,92 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of the six illustration files in the Garden Retreat preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/004a664fa2707726.jpg",
+      "sha256": "004a664fa2707726c1e35222c231b525bdef23a246289f07fc740900ef813692",
+      "bytes": 530353,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Hot Tub DeLux 200 (Gardenhouse24 Ireland)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-HOT-TUB-IMAGES",
+      "product_key": "recEDHcHJ5dWaWklV",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Generate a single realistic architectural product photograph-style illustration in 4:3 landscape format for a Garden Retreat gallery. It should look like a real camera shot from around 1.6 m high, three quarter view, detail visible at card size, complete product including the flue and steps comfortably inside frame with 10% margin around every edge. Calm natural colour, soft daylight in a believable Irish garden. Original scene. No text, logo, people, advertising graphics or dramatic effects. Precisely depict the Gardenhouse24 Hot Tub DeLux 200 integrated-heater version shown in the published product specification: circular 2 metre outer diameter barrel, 97 centimetres high to the broad round rim, warm walnut-brown thermally treated timber casing with narrow vertical slats and understated dark base trim. Dark slate grey smooth one-piece fibreglass interior with subtly visible moulded perimeter seating under clear still water. A matching shapely two-piece curved wooden step, upper narrower crescent on broad lower crescent, hugs tub near left foreground. Factory-integrated stainless wood stove below the rim on right-facing arc, small brushed stainless rectangular square glass firebox door set flush with a modest matching metal panel, flue starts at bottom side outlet and immediately turns upward into slim tall vertical brushed stainless chimney with lower perforated heat guard and small cap. No separate stove box outside the tub. Show the narrow chimney fully. Place on muted natural stone terrace, evergreen garden plants and quiet leafy hedge behind, honest natural texture. Slightly elevated to show round opening and water. No timber handrail, no blue spa lights, no big smoke, no lid. Keep tub clearly round rather than oval.",
+      "reference_inputs": [],
+      "product_source": "https://arcticfinland.com/outdoor-wellness-solutions/hot-tub-delux-200/",
+      "original": {
+        "filename": "exec-52cb694a-2648-4b48-a9a3-f3496d9ae322.png",
+        "sha256": "6a9e67515aa9891bc459de85880ee66b78459a9f1d43f29a26195e4957823932",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "004a664fa2707726c1e35222c231b525bdef23a246289f07fc740900ef813692"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Hot Tubs preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/ba8f5d590c863a85.jpg",
+      "sha256": "ba8f5d590c863a8592044f73188e055e748a170931e1aa9dd2da92112f0ab268",
+      "bytes": 412546,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Polaris Wood-Fired Hot Tub 1.8 m Oval (Polaris Sauna)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-HOT-TUB-IMAGES",
+      "product_key": "recPrtVFdTXzhJ95d",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Generate a single realistic architectural product photograph-style illustration in 4:3 landscape format for a Garden Retreat gallery. It should look like a real camera shot from around 1.6 m high, three quarter view, detail visible at card size, complete product including the flue and steps comfortably inside frame with 10% margin around every edge. Calm natural colour, soft daylight in a believable Irish garden. Original scene. No text, logo, people, advertising graphics or dramatic effects. Precisely depict the Polaris 1.8 metre Oval wood-fired two-person hot tub: striking narrow oval with rounded ends and nearly straight long sides, exterior ratio 185 centimetres long × 95 centimetres wide × 110 centimetres high. Brown thermowood exterior very narrow vertical boards, straight upright sides, slim dark grey top edge over grey smooth moulded fibreglass lining. See both ends and narrow width clearly from a slightly elevated viewpoint looking across long side. Only two opposed end seating positions in the small interior, clear water below the rim. A low compact freestanding two-rung thermowood step, simple rectilinear treads, on the near long side. A self-contained EXTERNAL compact box-type brushed aluminium wood heater on the right, with a slender vertical silver chimney, cap, low rectangular firebox door and two short dark hoses visibly connecting stove to tub low down. Leave a small open separation between the tub and heater so both silhouettes read separately. No built-in stove, no wide round barrel, no pergola. Show a restrained small suburban patio of grey paving, vertical timber boundary and softly blurred greenery, realistic cloudy daylight.",
+      "reference_inputs": [],
+      "product_source": "https://polaris-sauna.ie/product/hot-tub-1-8m-oval/",
+      "original": {
+        "filename": "exec-3da4cf5b-3fa5-4541-8fb7-5209065b5c5a.png",
+        "sha256": "1d45d7b85d0fbf2cb38e1f79925ec74cef8b5ef7036de472773208c30dbc0247",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "ba8f5d590c863a8592044f73188e055e748a170931e1aa9dd2da92112f0ab268"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Wood-fired configuration shown. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Hot Tubs preview in the PlotNua conversation on 27 December 2026."
     }
   ],
   "legacy_undeclared": [

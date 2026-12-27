@@ -30,8 +30,9 @@
   }));
   const editorialSaunas = JSON.parse(document.getElementById('retreat-editorial-saunas').textContent);
   const saunaIllustrations = JSON.parse(document.getElementById('retreat-sauna-illustrations')?.textContent || '[]');
-  const illustrationByProduct = new Map(saunaIllustrations.map(({ id, image }) => [id, image]));
-  for (const product of collections.saunas.products) {
+  const hotTubIllustrations = JSON.parse(document.getElementById('retreat-hot-tub-illustrations')?.textContent || '[]');
+  const illustrationByProduct = new Map([...saunaIllustrations, ...hotTubIllustrations].map(({ id, image }) => [id, image]));
+  for (const product of [...collections.saunas.products, ...collections['hot-tubs'].products]) {
     const illustration = illustrationByProduct.get(product.id);
     if (illustration) product.image = illustration;
   }
