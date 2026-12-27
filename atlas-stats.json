@@ -1,9 +1,9 @@
 {
   "source": "PlotNua Atlas Core",
-  "generated": "2026-12-26T12:02:49Z",
+  "generated": "2026-12-27T12:17:03Z",
   "counts": {
     "gardenRooms": {
-      "count": 676,
+      "count": 678,
       "definition": "Products where Product Category = Garden Rooms"
     },
     "makers": {
