@@ -58215,6 +58215,92 @@
         "date": "2026-12-27",
         "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
       }
+    },
+    {
+      "asset": "assets/img/657491c9d2a13417.jpg",
+      "sha256": "657491c9d2a134179eaab06cdd5bc57f9a430cdde754e101ec8cc7ab419acadf",
+      "bytes": 434965,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of Polaris Fibreglass Cold Plunge Tub — 1 Person (Polaris Sauna)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-COLD-PLUNGE-IMAGES",
+      "product_key": "rec2AZfhqqSoRvz6R",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One photorealistic 4:3 landscape image for an Irish garden product gallery. Natural cloudy daylight, authentic textures and ordinary garden setting. The complete compact product and steps are inside the central 80% of the frame with comfortable crop margins and dominate the image. Slightly elevated three-quarter view so the shape and clean still water are visible. Original composition. No people, logo, writing, flames, visual effects or promotional overlay. Precisely depict the Polaris Sauna one-person fibreglass cold plunge, in the standard brown Thermowood exterior and grey fibreglass interior configuration. A small deep upright circular barrel almost exactly as tall as it is wide, 100 cm diameter by 100 cm tall, 90 cm inside diameter; medium chestnut vertical narrow individual joinery boards of 18 mm thermowood, slim plain grey fibreglass rolled top edge, matching grey smooth deep interior and water sitting well below rim. Simple matching two-level straight wooden access steps tight to the near right side; rectangular deep upper step, wide lower step, wooden slat detailing. No handrail, no lid fitted, standalone configuration without the optional chiller and without an external heater or pipe. The round opening, vertical barrel silhouette and steps should be unmistakable. Restrained pale limestone paving, old stone garden boundary and soft lawn behind. Do not make it wide, low, oval, or like a multi-person hot tub.",
+      "reference_inputs": [],
+      "product_source": "https://polaris-sauna.ie/product/fibreglass-cold-plunge-tub-1-person/",
+      "original": {
+        "filename": "exec-2fa04098-9117-4926-8617-953f25d4c49a.png",
+        "sha256": "08f06fe3846860bed80a65255f0f4476b48ca6bbf74b96f98c91bdeccbe6c735",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "657491c9d2a134179eaab06cdd5bc57f9a430cdde754e101ec8cc7ab419acadf"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Cold Plunges preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/8bec5568b60fcc84.jpg",
+      "sha256": "8bec5568b60fcc84c37544faf4cd2b0b301ca50f954abb3f3b576301a5c7961f",
+      "bytes": 539038,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of TimberIN Nordic Ice (Cold Plunge Tub) (TimberIN)",
+      "decision_ref": "PN-FDR-2026-12-27-GARDEN-RETREAT-COLD-PLUNGE-IMAGES",
+      "product_key": "rechyMNmPvPrIhZKx",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One photorealistic 4:3 landscape image for an Irish garden product gallery. Natural cloudy daylight, authentic textures and ordinary garden setting. The complete compact product and steps are inside the central 80% of the frame with comfortable crop margins and dominate the image. Slightly elevated three-quarter view so the shape and clean still water are visible. Original composition. No people, logo, writing, flames, visual effects or promotional overlay. Precisely depict the TimberIN Nordic Ice cold plunge tub as a one-person upright cylinder, 113 cm round outside, 93 cm round inside and 100 cm tall. Exterior covered with vertical straight gray-brown wood-grain composite WPC boards, with a convincingly thick pale grey/white smooth fibreglass rim around the round opening and a smooth light grey molded liner, small seat contour visible through water. Two distinctive gray-brown matching composite access levels in front, broad rectilinear plank treads, a long platform-style top step about 60 cm high and lower tread 31 cm high, compact 90 cm overall step run, no handrail. Compact external cold-water chiller, roughly 45 by 33 by 44 cm, discreet cuboid grey case with a black vent grille and modest unlit control panel, visible off to one side with circulation hoses neatly routed low and hidden from front where possible. Insulated dark lid propped neatly behind tub, separate from the open tub so water is visible. Quiet planted garden courtyard, light gravel pavement and shrubs. No wood heater, stainless flue, fire, hot-tub steam or plumbing diagram.",
+      "reference_inputs": [],
+      "product_source": "https://www.woodenhottubsale.co.uk/product/timberin-nordic-ice-cold-plunge/",
+      "original": {
+        "filename": "exec-c90c9024-287a-4f84-90fb-9be1fea9e02e.png",
+        "sha256": "76711e4a51f2a4e16ffd47991b8ac1a4956d23a8f0b29dbc122d5a563000c7a5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "8bec5568b60fcc84c37544faf4cd2b0b301ca50f954abb3f3b576301a5c7961f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Cold Plunges preview in the PlotNua conversation on 27 December 2026."
     }
   ],
   "legacy_undeclared": [
