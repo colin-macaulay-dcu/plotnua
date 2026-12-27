@@ -1143,6 +1143,7 @@
   ]
  },
   "podsAndUnusualSpaces": {
+    "coverImages": ["assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg"],
     "why": "Founder approved publication of all eight designs with links to the original images.",
     "blocks": [
       "Pods & Unusual Spaces",
@@ -1225,72 +1226,15 @@
       "https://cdn.sanity.io/images/kroly2jf/production/d048d712e2dc08c2fd091cd349faad6864000440-6516x4577.jpg?h=1024&q=80"
     ]
   },
-  "podsNested": {
+  "podsLegacyLink": {
     "blocks": [
-      "Pods & Unusual Spaces Glamping pods, A-frames and unconventional garden retreats. AI-generated illustration Show eight designs ↓ Hide designs ↑",
-      "From suppliers serving Ireland",
-      "Pineca Ireland",
-      "TIPI Log Cabin",
-      "A-frame cabin · 23 m² + 14 m² loft",
-      "The steep roof makes room for a loft and a sheltered front terrace.",
-      "Timber Kit Buildings",
-      "Oval Office Log Cabin",
-      "Garden workspace · 4.05 × 4 m",
-      "An oval timber shell wraps around a recessed, glazed entrance.",
-      "Pineca Ireland",
-      "BRETA Camping Pod",
-      "Arched pod · 4 × 6 m · 24 m²",
-      "A pointed timber arch carries through to a deep, shingled shell.",
-      "Shed Factory Ireland",
-      "19 × 8 Garden Camping Pod",
-      "Side-entrance pod · 19 × 8 ft",
-      "A glazed doorway sits halfway along the curved side. Ask which glazing comes as standard.",
-      "Summerhouse24 Ireland",
-      "Roald Camping Pod",
-      "Oval camping pod · TG020",
-      "An oval front frames a round window and a recessed seating area.",
-      "International designs",
-      "Nokken × BIG",
-      "NKN-Softshell",
-      "Fabric-clad shelter · Worldwide shipping advertised",
-      "A timber frame and weather-resistant fabric form a tall, asymmetrical shelter.",
-      "Lushna",
-      "Lushna Aframe Icon",
-      "Glazed A-frame · Confirm Irish delivery and installation",
-      "A full triangular window looks out from a compact timber cabin.",
-      "Nolla Cabins",
-      "Nolla × Marimekko",
-      "Design inspiration · Bookable stay in Finland",
-      "A triangular window frames the coast from inside the Rantapuisto cabin.",
-      "Check the intended use before you order, especially if you’re considering overnight stays. Before you build ↓",
-      "Open the Pods & Unusual Spaces page"
+      "Open Pods & Unusual Spaces"
     ],
     "links": [
-      "https://www.pineca.ie/log-cabin-tipi-44-mm-4-5x7-m-15x23-23-m2-14-m2-loft.html",
-      "https://www.pineca.ie/media/cache/sylius_shop_product_hero/5/9/7/3/5973f2bc6e1c246977f4e9956906e95b6a26d4eb_AV216_tipi_img01.jpg",
-      "https://www.timberkitbuildings.ie/glamping-pods/oval-office-log-cabin-4-05m-x-4-0m/",
-      "https://www.timberkitbuildings.ie/wp-content/uploads/2025/02/Oval-Office-Log-Cabin-4.05m-x-4.0m-0001-1536x1025.webp",
-      "https://www.pineca.ie/glamping-camping-pod-breta-44mm-4-x-6-m-13-x-20-24-m2.html",
-      "https://www.pineca.ie/media/cache/sylius_shop_product_hero/4/6/1/c/461c28211f172524dcb662228b045ee008a15db4_Breta_4x6_1.jpg",
-      "https://www.shedfactoryireland.ie/ie/19x8-garden-camping-pod-side-entrance.html",
-      "https://www.shedfactoryireland.ie/media/catalog/product/cache/a4d6b45a037a102d02cd2cb01e89cdca/c/a/camping-pod-side-entrance.webp",
-      "https://summerhouse24.ie/large-camping-pod-roald-tg020/",
-      "https://summerhouse24.ie/wp-content/uploads/2025/04/large-camping-pod-roald-tg020-01-800x500.jpg",
-      "https://nokken.com/softshell",
-      "https://images.squarespace-cdn.com/content/v1/62b34058a1525e5b1bd8d1fc/1733268468746-A58TU7JA61ML9GZO82N0/NKN_Softshell_main.jpg",
-      "https://www.glamping-lushna.com/lushna-aframe-icon-cabin-glamping",
-      "https://www2lushna.b-cdn.net/userfiles/images/post/23_Lushna_Massive_glamping_wooden_cabin_pod_glass.jpg",
-      "https://nollacabins.com/destinations/rantapuisto",
-      "https://cdn.sanity.io/images/kroly2jf/production/d048d712e2dc08c2fd091cd349faad6864000440-6516x4577.jpg?h=1024&q=80",
-      "discovery-living-in-the-garden.html#before-you-build",
       "discovery-pods-and-unusual-spaces.html"
     ],
     "ids": [
-      "pods",
-      "lg-pods-title"
-    ],
-    "imgs": [
-      "assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg"
+      "pods"
     ]
   }
 }
