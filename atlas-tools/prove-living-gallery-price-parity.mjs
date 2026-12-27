@@ -36,6 +36,10 @@ const view = ctx.__view;
 const TODAY = process.env.PLOTNUA_PRICE_AS_OF || new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Dublin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 const U = JSON.parse(fs.readFileSync(path.join(ROOT, 'garden-room-recommendation-universe-v1.json'), 'utf8')).products;
+/* PN-FDR-2026-12-27-LG-GALLERY-HOLDS-9: a Garden Rooms listing named in the founder's gallery-only hold register is
+   kept off the gallery on purpose. P1 then requires it to be ABSENT from the page (and still in the universe). */
+const HOLDS_FILE = path.join(ROOT, 'atlas-tools', 'prototypes', 'garden-buildings', 'lg-gallery-holds.json');
+const GALLERY_HELD = new Set(fs.existsSync(HOLDS_FILE) ? JSON.parse(fs.readFileSync(HOLDS_FILE, 'utf8')).holds.map(h => h.productId) : []);
 const html = fs.readFileSync(path.join(ROOT, 'discovery-living-in-the-garden.html'), 'utf8');
 const m = html.match(/<script type="application\/json" id="dg-data">([\s\S]*?)<\/script>/);
 if (!m) { console.log('GALLERY PRICE PARITY · REFUSED — the gallery data is not on the page'); process.exit(2); }
@@ -60,8 +64,10 @@ function check(D) {
   if (dup) bad.push('P1 duplicated buildings: ' + dup);
   const ids = new Set(U.map(r => r.id));
   for (const id of G.keys()) if (!ids.has(id)) bad.push('P1 not in the universe: ' + id);
+  for (const id of GALLERY_HELD) if (!ids.has(id)) bad.push('P1 gallery hold names a product not in the universe: ' + id);
   for (const r of U) {
     const g = G.get(r.id);
+    if (GALLERY_HELD.has(r.id)) { if (g) bad.push('P1 gallery-held but listed: ' + r.id); continue; }
     if (!g) { bad.push('P1 not listed: ' + r.id); continue; }
     const P0 = { priceState: r.priceState, priceFreshUntil: r.priceFreshUntil };
     const gov = ctx.__gov(P0);

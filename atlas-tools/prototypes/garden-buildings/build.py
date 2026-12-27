@@ -329,6 +329,31 @@ def homes_data(path, orgs_by_name, supplied=None):
 TILE_ILLUSTRATIONS = pathlib.Path(__file__).parent / 'lg-tile-illustrations.json'
 
 
+GALLERY_HOLDS = pathlib.Path(__file__).parent / 'lg-gallery-holds.json'
+
+
+def apply_gallery_holds(data, path=GALLERY_HOLDS):
+    """PN-FDR-2026-12-27-LG-GALLERY-HOLDS-9: take the Garden Rooms listings named in lg-gallery-holds.json off the
+    Living in the Garden gallery only. Each held building leaves the page and its maker's list; a maker left with no
+    building leaves the gallery. Nothing else changes (coverage lines, prices, links and images of every other building
+    stay as they are). The catalogue universe, Your Plot and search are not touched. Returns the ids removed."""
+    if not pathlib.Path(path).exists():
+        return []
+    held = {h['productId'] for h in json.load(open(path, encoding='utf-8'))['holds']}
+    if any(h in {p['id'] for p in data['homes']['products']} for h in held):
+        raise SystemExit('gallery holds: a held id is a Garden Home; this register is for Garden Rooms only')
+    gone = [p['id'] for p in data['products'] if p['id'] in held]
+    data['products'] = [p for p in data['products'] if p['id'] not in held]
+    for m in data['makers']:
+        m['products'] = [i for i in m['products'] if i not in held]
+    emptied = {m['key'] for m in data['makers'] if not m['products']}
+    for k in ('leads', 'showcases', 'offers'):
+        if any(key in emptied for key in (data.get(k) or {})):
+            raise SystemExit('gallery holds: maker %s is referenced by %s' % (sorted(emptied), k))
+    data['makers'] = [m for m in data['makers'] if m['products']]
+    return gone
+
+
 def apply_tile_illustrations(data, path=TILE_ILLUSTRATIONS):
     """Founder-approved AI illustrations for buildings without a cleared image (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1).
     Each goes on its own building in its own collection only, and only while that building has no image of its own: a
@@ -790,6 +815,24 @@ def apply_illustrations_only():
             data['homes']['counts']['eligible'] = len(data['homes']['products'])
         print('dropped %d held home(s) from the page: %s' % (len(held), ', '.join(held)))
         before = copy.deepcopy(data)
+    # --apply-gallery-holds (27 Dec 2026, PN-FDR-2026-12-27-LG-GALLERY-HOLDS-9): remove the Garden Rooms listings named in
+    # lg-gallery-holds.json from the page as it stands, exactly as the full build's apply_gallery_holds() would. Only those
+    # buildings, their makers' lists and any maker left empty may change; anything else refuses.
+    if '--apply-gallery-holds' in _sys.argv[1:]:
+        mk_before = {m['key']: copy.deepcopy(m) for m in data['makers']}
+        gone = apply_gallery_holds(data)
+        if not gone:
+            raise SystemExit('apply: --apply-gallery-holds found no held listing on the page')
+        held = set(gone)
+        if [p for p in before['products'] if p['id'] not in held] != data['products']:
+            raise SystemExit('apply: --apply-gallery-holds would change a building that is not held')
+        for m in data['makers']:
+            o = mk_before[m['key']]
+            if dict(m, products=None) != dict(o, products=None) or m['products'] != [i for i in o['products'] if i not in held]:
+                raise SystemExit('apply: --apply-gallery-holds would change maker %s beyond its list' % m['name'])
+        removed = sorted(set(mk_before) - {m['key'] for m in data['makers']})
+        print('gallery holds: removed %d listing(s) %s; makers removed: %s' % (len(gone), ', '.join(gone), ', '.join(removed) or 'none'))
+        before = copy.deepcopy(data)
     applied = apply_tile_illustrations(data)
     named = {it['atlas_product_id'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
     for coll in ('rooms', 'homes'):
@@ -861,6 +904,7 @@ def main():
     ]
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
             'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
+    apply_gallery_holds(data)
     # PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: founder-approved tile illustrations, for buildings with no cleared image only.
     apply_tile_illustrations(data)
     if a.target == 'living':
