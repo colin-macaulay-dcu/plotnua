@@ -55,7 +55,7 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 # 22 Dec 2026 (founder instruction): focused maker and product views, the Wanderlust media in its product view
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=4">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=5">',
-                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=6">']
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=7">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
 GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=3"></script>',
@@ -190,7 +190,8 @@ def load_added():
             blocks += c["blocks"]; imgs += c.get("imgs", [])
         # "beforeYouBuild" (21 Dec 2026, founder instruction, draft): the guide's and the Wanderlust feature's new blocks
         blocks += x.get("beforeYouBuild", {}).get("blocks", [])
-        blocks += x.get("podsRelocation", {}).get("blocks", [])
+        blocks += x.get("podsNested", {}).get("blocks", [])
+        imgs += x.get("podsNested", {}).get("imgs", [])
         return blocks, imgs
     return [], []
 
@@ -204,7 +205,7 @@ def added_links():
         # existing PlotNua guide, declared with its exact block and internal link. No image, no card.
         return [l for c in (x.get("supplierCards", []) + x.get("showcaseReferences", []) + x.get("makerAdditions", [])
                             + x.get("guideReferences", []) + x.get("atAGlance", []))
-                for l in c["links"]] + x.get("podsRelocation", {}).get("links", [])
+                for l in c["links"]] + x.get("podsNested", {}).get("links", [])
     return []
 
 
@@ -233,21 +234,22 @@ def check_gallery(full):
     byb, ans = full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
     if not (z < byb < ans):
         bad.append("G Garden Rooms must be followed by the guide and its homeowner answer")
-    if 'class="lg-pods-entry"' in full or 'lg-gx-opt--pods' in full:
-        bad.append("G the Pods collection belongs on its standalone page")
-    moved = re.findall(r'<p class="lg-pods-moved" id="pods">(.*?)</p>', full, re.S)
+    nested = re.findall(r'<section class="lg-pods-nested" id="pods"[^>]*>(.*?)</section>', full, re.S)
     route = "discovery-pods-and-unusual-spaces.html"
-    if len(moved) != 1 or parse(moved[0]).links != [route]:
-        bad.append("G the old Pods bookmark must lead to the standalone page")
-    listing = json.load(open(ADDED_FILE, encoding="utf-8"))["podsAndUnusualSpaces"]
+    listing = json.load(open(ADDED_FILE, encoding="utf-8"))
+    expected_links = listing["podsAndUnusualSpaces"]["entryLinks"]
     page = open(os.path.join(ROOT, route), encoding="utf-8").read()
-    entries = re.findall(r'<article class="lg-pods-entry">(.*?)</article>', page, re.S)
-    links = [parse(entry).links for entry in entries]
-    if len(entries) != 8 or any(len(pair) != 2 for pair in links) or [url for pair in links for url in pair] != listing["entryLinks"]:
-        bad.append("G the eight standalone Pods entries must keep their model and original image links")
-    content = re.search(r'<main\b.*?</main>', page, re.S)
-    if not content or re.search(r'<(?:img|picture|source|object|svg|video|iframe)\b|url\(', content.group(0), re.I):
-        bad.append("G the public Pods page must use links instead of embedding source imagery")
+    for label, content in [("standalone", page), ("nested", nested[0] if len(nested) == 1 else "")]:
+        entries = re.findall(r'<article class="lg-pods-entry">(.*?)</article>', content, re.S)
+        links = [parse(entry).links for entry in entries]
+        if len(entries) != 8 or any(len(pair) != 2 for pair in links) or [url for pair in links for url in pair] != expected_links:
+            bad.append(f"G the eight {label} Pods entries must keep their model and original image links")
+        if any(re.search(r'<(?:img|picture|source|object|svg|video|iframe)\b|url\(', e, re.I) for e in entries):
+            bad.append(f"G supplier imagery must be linked from the {label} Pods entries")
+    if len(nested) != 1 or not (z < full.find('id="pods"') < byb):
+        bad.append("G the Pods section must appear once, below the Garden Rooms gallery and before the guide")
+    elif parse(nested[0]).imgs != listing["podsNested"]["imgs"]:
+        bad.append("G the nested Pods tile must display its governed cover only")
     if 'id="wanderlust-gallery"' in full: bad.append("G the shared Wanderlust feature must not return below the maker tiles")
     for an in GALLERY_ANCHORS:
         if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
@@ -457,7 +459,7 @@ def check(src, base, full=None):
         _x = json.load(open(ADDED_FILE, encoding="utf-8"))
         ref_ids = [i for c in _x.get("showcaseReferences", []) + _x.get("atAGlance", []) for i in c.get("ids", [])]
         ref_ids += _x.get("beforeYouBuild", {}).get("ids", [])
-        ref_ids += _x.get("podsRelocation", {}).get("ids", [])
+        ref_ids += _x.get("podsNested", {}).get("ids", [])
     for i in ids - set(base["ids"]) - set(ADDED_IDS) - set(ref_ids):
         bad.append("L undeclared id: " + i)
     whole = full if full is not None else src

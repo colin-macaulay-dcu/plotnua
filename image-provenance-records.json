@@ -69,6 +69,43 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg",
+      "sha256": "9e0bba526f72e7eeea2881bba9ae8b0b1b499f1920c2640755a1d6857d17f914",
+      "bytes": 393554,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original garden pod concept for the Pods & Unusual Spaces collection cover, within Garden Rooms.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create one original photoreal outdoor editorial photograph for PlotNua's Garden Rooms, a cover for a collection of glamping pods and unusual spaces. Invent a distinctive small garden retreat that is clearly an independent architectural design: asymmetrical low curved zinc standing-seam roof, honey-toned vertical ash cladding, a recessed deep-teal door, and two offset square windows. In a planted Irish garden with soft overcast light and a stone chip path. Mid-distance three-quarter view, whole structure centred and fully in frame with generous edges for 4:3 crop. Attractive and natural. No text, logo, people or illustration of any named commercial model.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-c2ac8a9f-3b6e-48f2-8377-e758913421a3.png",
+        "sha256": "f158e8827ac6b9c416f49490dffa90ab4ebfedc1f25c7562bf303f9a4e77d977",
+        "bytes": 3188135,
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-27",
+        "attests": "Approved the Garden Rooms Pods image preview for publication with its independent illustrated cover and links to the eight originals."
+      }
+    },
+    {
       "asset": "assets/img/a57b37081c4b3f26.webp",
       "sha256": "a57b37081c4b3f26271366e503dbf3bb77cfc16f7851768fc77464c1640702f7",
       "bytes": 221620,
