@@ -1053,8 +1053,132 @@ const FOUNDER_LG_BATCH36_CARDS = [
   {"sha256": "8828f395b592a70da63863a259e31a76a755e807d84e8a66e196ca703147e7cd", "asset": "assets/img/8828f395b592a70d.webp", "original_sha256": "bf4e63d0642646809d60ea07699c7429efc377a5a90867266054b38ced29028d", "product_id": "recW0YAPA867cz0GC", "organisation": "Garden Solutions 4U", "caption": "AI concept illustration of one possible configuration. Design details vary."},
   {"sha256": "5d38fbcb85e1dd186fee22a3c78a04794b1a7af4a1301c71d6ab7dd70139128c", "asset": "assets/img/5d38fbcb85e1dd18.webp", "original_sha256": "db8abf5ed7a4ab078f3e2123a566c881a111ac351e4d9d216a8763f161702126", "product_id": "recrfXlRTCNCf8VB5", "organisation": "Live in Garden Pods", "caption": "AI concept illustration of one possible configuration. Design details vary."}
 ].map(card => ({ ...card, decision: FOUNDER_LG_BATCH36_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html' }));
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11].find(card =>
+/* Founder-approved text-generated studies on the dedicated Pods gallery. */
+const FOUNDER_PODS_DECISION = "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS";
+const FOUNDER_PODS_CARDS = [
+  {
+    "sha256": "e8460d9e26036bdab789f75fe9d03a8920ad31e184d4e89f0136bdfd380bb7ad",
+    "asset": "assets/disc008/img/pods-tipi-e8460d9e2603.jpg",
+    "original_sha256": "b4a665fa61c6448e452032f3be6f902059e228edaf264b0a752b6945a6088001",
+    "product_key": "tipi",
+    "organisation": "Pineca Ireland",
+    "title": "TIPI Log Cabin",
+    "product_source": "https://www.pineca.ie/log-cabin-tipi-44-mm-4-5x7-m-15x23-23-m2-14-m2-loft.html",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "ef73e3166102c4652e448a10c28e97c1578d6420dff968bf136cbf3f08e9b8de",
+    "asset": "assets/disc008/img/pods-oval-office-ef73e3166102.jpg",
+    "original_sha256": "22abe54d7ab8a509e8e7bfca0e0224d3e0cd945e90292fc85225726ac76d3696",
+    "product_key": "oval-office",
+    "organisation": "Timber Kit Buildings",
+    "title": "Oval Office Log Cabin",
+    "product_source": "https://www.timberkitbuildings.ie/glamping-pods/oval-office-log-cabin-4-05m-x-4-0m/",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "64f3567bad33a1d271e0390f2a3b51345caed2482ae6909e4e53d46869d76067",
+    "asset": "assets/disc008/img/pods-side-entrance-pod-64f3567bad33.jpg",
+    "original_sha256": "47221fb409d58c9ed2d55f3b93925a9f7c924426c1c732c4abd8500f03b56862",
+    "product_key": "side-entrance-pod",
+    "organisation": "Shed Factory Ireland",
+    "title": "19 × 8 Garden Camping Pod",
+    "product_source": "https://www.shedfactoryireland.ie/ie/19x8-garden-camping-pod-side-entrance.html",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "d8aee07388754130ca5a4c9219571f829051bd47e60d945b44ae7372596d785c",
+    "asset": "assets/disc008/img/pods-lushna-aframe-icon-d8aee0738875.jpg",
+    "original_sha256": "7ab3d5f0aef7fe64385a3f7ae455114db40f2b0d69ca49c36d1ca5b2fa470e05",
+    "product_key": "lushna-aframe-icon",
+    "organisation": "Lushna",
+    "title": "Lushna Aframe Icon",
+    "product_source": "https://www.glamping-lushna.com/lushna-aframe-icon-cabin-glamping",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "b27e32889d9cf1e5e723c67f6d776969b56200d150905c0bb928a87ee08e0c42",
+    "asset": "assets/disc008/img/pods-breta-b27e32889d9c.jpg",
+    "original_sha256": "53c82bc2ccf380fb80cbdea88ddeb404fb46c6d82b02023bf93e36ef5e92bf93",
+    "product_key": "breta",
+    "organisation": "Pineca Ireland",
+    "title": "BRETA Camping Pod",
+    "product_source": "https://www.pineca.ie/glamping-camping-pod-breta-44mm-4-x-6-m-13-x-20-24-m2.html",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "26f4d25e20b4c02e50280dcf2e03bad67634ee8e99c29141a536e23e2eee7666",
+    "asset": "assets/disc008/img/pods-roald-26f4d25e20b4.jpg",
+    "original_sha256": "d4861b157536bcff0967c903a1d24a3c0c2f2fc8312a8440632e9dfc6d11dcbb",
+    "product_key": "roald",
+    "organisation": "Summerhouse24 Ireland",
+    "title": "Roald Camping Pod",
+    "product_source": "https://summerhouse24.ie/large-camping-pod-roald-tg020/",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "df254e8be3785e60c67948e3ece2107bc2951c9e154c81ce20db01a912fc473e",
+    "asset": "assets/disc008/img/pods-nkn-softshell-df254e8be378.jpg",
+    "original_sha256": "e02ea5fb1d95d8cd8f3783c13546b4eec5b7fedfd203c508c8062b0ca7760ea5",
+    "product_key": "nkn-softshell",
+    "organisation": "Nokken",
+    "title": "NKN-Softshell",
+    "product_source": "https://nokken.com/softshell",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  },
+  {
+    "sha256": "f03e480bf1eac34d46e94b368c305050a90d8e8c2e40c26a219637140e8ba67d",
+    "asset": "assets/disc008/img/pods-nolla-marimekko-f03e480bf1ea.jpg",
+    "original_sha256": "89a1f0d2c57d4aae4336609f135e4e51f2afc1cfc4c16f2a44c367e2f0f96f08",
+    "product_key": "nolla-marimekko",
+    "organisation": "Nolla Cabins",
+    "title": "Nolla × Marimekko",
+    "product_source": "https://nollacabins.com/destinations/rantapuisto",
+    "caption": "AI concept illustration. Design details may vary.",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-pods-and-unusual-spaces.html",
+    "decision": "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"
+  }
+];
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2433,6 +2557,23 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
          pinned to a decision that grants it, whose record names that same decision, and whose alt text discloses
          the AI edit on every page. Anything else falls through to the visible label below. */
       const cardException = founderCardException(r);
+      if (cardException?.decision === FOUNDER_PODS_DECISION) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const article = podsIllustrationCard(html, cardException);
+          if (!article || !article.includes(`<h3>${cardException.title}</h3>`) ||
+              !article.includes(`href="${cardException.product_source}"`) ||
+              !article.includes(`<figcaption>${cardException.caption}</figcaption>`) ||
+              !article.includes('alt="AI illustration of ')) {
+            missing.push(`${r.asset} on ${page}: the approved listing, link or disclosure changed`);
+          }
+        }
+        continue;
+      }
       if (cardException === FOUNDER_RETREAT_C11) {
         for (const page of onPages) {
           if (page !== cardException.page) {
@@ -2734,6 +2875,14 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
    and that carries a name -- its maker, for example -- because those are what a renderer puts beside it. That is
    never narrower than what is on screen with the image: a record that names another supplier, or that points at
    another supplier's maker entry, is still caught. A data block that does not parse falls back to the window. */
+function podsIllustrationCard(html, card) {
+  const articles = [...html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)];
+  const uses = articles.filter(([article]) => article.includes(`src="${card.asset}"`));
+  if (uses.length !== 1) return null;
+  const [article] = uses[0];
+  return article.includes(`data-pod-design="${card.product_key}"`) ? article : null;
+}
+
 function associationText(html, asset) {
   const blocks = [];
   const re = /<script\b[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -2815,7 +2964,10 @@ function associationText(html, asset) {
         /* The same <figure>, caption or card as a supplier's name. Scoped to
            a window around the asset reference rather than the whole page, so
            a supplier mentioned elsewhere on a long page is not a violation. */
-        const win = associationText(html, r.asset);
+        const card = founderCardException(r);
+        const win = card?.decision === FOUNDER_PODS_DECISION && page === card.page
+          ? podsIllustrationCard(html, card) || associationText(html, r.asset)
+          : associationText(html, r.asset);
         if (win === null) continue;
         /* The licensed-photography exception: the bound organisation's name
            may appear ONLY inside its exact required credit, and that credit
