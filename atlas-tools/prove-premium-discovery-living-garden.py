@@ -55,7 +55,7 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 # 22 Dec 2026 (founder instruction): focused maker and product views, the Wanderlust media in its product view
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=4">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=5">',
-                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=7">']
+                '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=8">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
 GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=3"></script>',
@@ -249,7 +249,7 @@ def check_gallery(full):
     if len(nested) != 1 or not (z < full.find('id="pods"') < byb):
         bad.append("G the Pods section must appear once, below the Garden Rooms gallery and before the guide")
     elif parse(nested[0]).imgs != listing["podsNested"]["imgs"]:
-        bad.append("G the nested Pods tile must display its governed cover only")
+        bad.append("G the Pods catalogue must display its governed cover only")
     if 'id="wanderlust-gallery"' in full: bad.append("G the shared Wanderlust feature must not return below the maker tiles")
     for an in GALLERY_ANCHORS:
         if g.count('id="%s"' % an) != 1: bad.append("G anchor #%s must be in the gallery, once" % an)
@@ -257,8 +257,8 @@ def check_gallery(full):
     # 21 Dec 2026 (founder refinement): ONE SET PER LAYOUT. The same cards, once in the gallery (desktop) and once under the
     # page title, above the Before/Possible slider (phones and portrait tablets); nowhere else. (Founder follow-up, same day:
     # The two collections are followed by the guide.
-    if full.count('class="lg-gx-opt') != 6 or full.count('<nav class="lg-gx-switch') != 2:
-        bad.append("G the page must carry exactly one set of three cards per layout")
+    if full.count('class="lg-gx-opt') != 8 or full.count('<nav class="lg-gx-switch') != 2:
+        bad.append("G the page must carry exactly one set of four cards per layout")
     hero = full[full.find('id="dHeroCopy"'):full.find('</header>', full.find('id="dHeroCopy"'))] if 'id="dHeroCopy"' in full else ""
     swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*data-go="gallery"[^>]*>(.*?)</nav>', hero, re.S)
     if not swm: bad.append("G the phone choices are not in the hero copy")
@@ -275,8 +275,8 @@ def check_gallery(full):
     opts = re.findall(r'<a class="lg-gx-opt[^"]*" href="([^"]*)" data-k="([^"]*)"[^>]*>(.*?)</a>', sw.group(1), re.S) if sw else []
     if [(h, k) for h, k, _ in opts] != [("#/rooms/", "rooms"), ("#/homes/", "homes")]:
         bad.append("G the switch must be exactly two choices, Garden Rooms (#/rooms/) then Garden Homes (#/homes/)")
-    elif sw and parse(sw.group(1)).links != ["#/rooms/", "#/homes/", "#before-you-build"]:
-        bad.append("G the switch must show the two collections and the guide in order")
+    elif sw and parse(sw.group(1)).links != ["#/rooms/", "#/homes/", "#pods", "#before-you-build"]:
+        bad.append("G the switch must show Garden Rooms, Garden Homes, Pods and the guide in order")
     else:
         shape = [re.sub(r">[^<]*<", "><", t) for _, _, t in opts]
         if shape[0] != shape[1]: bad.append("G the two choices are not equally weighted (different markup)")
