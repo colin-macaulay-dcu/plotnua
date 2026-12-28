@@ -78,7 +78,7 @@ ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "the-borrowe
 # Founder-approved noticeboard navigation, 28 Dec 2026.
 GALLERY = re.compile(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->.*?<!-- BORROWED GARDEN GALLERY · END -->", re.S)
 GALLERY_LINKS = ["borrowed-garden-board.html#space-to-share", "borrowed-garden-board.html#looking-for-space", "#bg-sharing"]
-GALLERY_IMAGES = ["assets/img/faeb58a1d6a8ed1a-960w.webp", "assets/img/75f721f0513e4f37.jpg",
+GALLERY_IMAGES = ["assets/img/faeb58a1d6a8ed1a.jpg", "assets/img/75f721f0513e4f37.jpg",
                   "assets/disc025/img/DISC-025-HERO-BEFORE.jpg"]
 ADDED_LINKS = GALLERY_LINKS + ["#bg-sharing", "#bg-settle", "#bg-agree", "#explore-providers", "#bg-future", "#bg-grow",
                "your-plot.html?myplot=1", "https://wa.me/353834036695",
