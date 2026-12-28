@@ -1891,6 +1891,61 @@
       },
       "public_visibility": "PUBLISHABLE",
       "hold_reason": null
+    },
+    {
+      "organisation_record": "recqZisUaz5qUVn6H",
+      "organisation_code": "ORG-DD-CARPENTRY",
+      "organisation_name": "D&D Kitchens Carpentry",
+      "permission_outcome": "Granted with Conditions — Founder Confirmed",
+      "permitted_domain": "d-dcarpentry.ie",
+      "required_credit": "D&D Kitchens Carpentry",
+      "conditions": [
+        "Use only DD-Wall-Bed-Closed.jpg and DD-Wall-Bed-Open.jpg on The Reinvented Interior on PlotNua.ie, with the approved wording.",
+        "Credit D&D Kitchens Carpentry and link to https://d-dcarpentry.ie/."
+      ],
+      "evidence": "Written supplier approval of the revised preview on 28 December 2026. Correspondence is held privately. Atlas Image Permission Outreach records the narrowly scoped approval.",
+      "atlas_permission_record": "recFgBGZII7YSh0wH",
+      "atlas_permission_ref": "IPO-DD-CARPENTRY-20261228",
+      "permission_date": "2026-12-28",
+      "supplied_files": [
+        {
+          "filename": "DD-Wall-Bed-Closed.jpg",
+          "sha256": "cdf629da7de5486931975dca819d91bfd79b98159d0894b6c8f29eb6656d24cf",
+          "state": "closed"
+        },
+        {
+          "filename": "DD-Wall-Bed-Open.jpg",
+          "sha256": "6e32d844eb9af02fb3ed3a1779855c928825ea734a03b61efd5f7eb0caf3e914",
+          "state": "open"
+        }
+      ],
+      "note": "The open-bed view is a still supplied by D&D Kitchens Carpentry from its own reel. Use is limited to discovery-reinvented-interior.html#wall-bed.",
+      "permission": {
+        "state": "GRANTED",
+        "pre_live_review_requested": true,
+        "ref": "IPO-DD-CARPENTRY-20261228",
+        "record": "recFgBGZII7YSh0wH",
+        "date": "2026-12-28",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit",
+          "link-back",
+          "named-images-only",
+          "remove-on-request"
+        ],
+        "founder_confirmed": "2026-12-28"
+      },
+      "listing_review": {
+        "state": "CONFIRMED",
+        "requested_by": "supplier",
+        "confirmed_at": "2026-12-28",
+        "note": "The supplier specifically approved the revised wording and both images as shown in the private preview."
+      },
+      "public_visibility": "PUBLISHABLE"
     }
   ]
 }
