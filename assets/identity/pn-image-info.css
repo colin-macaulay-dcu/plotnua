@@ -25,6 +25,8 @@
   text-transform: uppercase;
 }
 .pn-image-info-trigger {
+  z-index: 2;
+  pointer-events: auto;
   border: 1px solid #f2ebe066;
 }
 .pn-image-info-badge:focus-visible,
