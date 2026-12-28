@@ -70,6 +70,7 @@ IDENTITY_PAGES = [
     "discovery-underground-swimming-pool.html",
     "discovery-stay-in-the-house-you-love.html",  # DISC-020 (founder Phase 2 build authorisation, 4 Nov 2026)
     "discovery-the-water-wall.html",  # DISC-034 (founder build authorisation, private preview only, 4 Nov 2026)
+    "discovery-downsize-without-moving.html",  # rebuilt on the Discovery shell (private preview, 28 Dec 2026; release approval required)
     "discovery-the-outdoor-room.html",  # DISC-035 (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-extend-the-house.html",  # DISC-036 (PLOTNUA-BUILD-001 Stage 1, private preview only, 5 Nov 2026)
     "discovery-the-resourceful-garden.html",  # DISC-037 (Stage 3 private preview only, 8 Nov 2026)
@@ -80,7 +81,6 @@ IDENTITY_PAGES = [
 ]
 GLOBAL_PAGES = [     # built by build-global-header.py
     "index.html", "search.html", "discovery-pods-and-unusual-spaces.html",
-    "discovery-downsize-without-moving.html",
 ]
 HEADER_PAGES = IDENTITY_PAGES + GLOBAL_PAGES
 EXCLUDED = ["your-plot.html"]          # plus every disc0NN-* property check / journey

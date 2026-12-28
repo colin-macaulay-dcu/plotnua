@@ -650,6 +650,7 @@ console.log('\n  PART A4 · RETURN PATH (history state, no URL, no storage)\n');
     'cookie-policy.html',
     'discovery-a-home-for-art.html',
     'discovery-above-and-beyond.html',
+    'discovery-downsize-without-moving.html',
     'discovery-driveway-income.html',
     'discovery-extend-the-house.html',
     'discovery-garden-retreat.html',
@@ -689,7 +690,7 @@ console.log('\n  PART A4 · RETURN PATH (history state, no URL, no storage)\n');
     'triq-cube.html',
   ];
   const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
-  check('H12b 33 faded + 10 nofade = 43 named public surfaces (incl. the 404)',
+  check('H12b 34 faded + 10 nofade = 44 named public surfaces (incl. the 404)',
     sameSet(seen.fadedFiles, H12_FADED) && sameSet(seen.nofadeFiles, H12_NOFADE),
     JSON.stringify({
       fadedAdded: seen.fadedFiles.filter((f) => !H12_FADED.includes(f)),

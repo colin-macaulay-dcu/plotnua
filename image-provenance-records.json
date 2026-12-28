@@ -58134,90 +58134,6 @@
       "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Hot Tubs preview in the PlotNua conversation on 27 December 2026."
     },
     {
-      "asset": "assets/discovery-downsize/split-house-before-possible.webp",
-      "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380",
-      "bytes": 180880,
-      "pixels": [
-        1200,
-        800
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Matched Before and Possible architectural cutaways of a hypothetical Irish semi-detached house",
-      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-27"
-      },
-      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
-      "reference_inputs": [],
-      "original": {
-        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
-        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
-        "pixels": [
-          1536,
-          1024
-        ]
-      },
-      "derivative": {
-        "process": "Full frame, resized and encoded for web display.",
-        "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380"
-      },
-      "visible_caption": "AI-generated illustration. The owner lives downstairs and a self-contained rental sits upstairs.",
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "human_review": {
-        "reviewer": "Colin MacAulay",
-        "date": "2026-12-27",
-        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
-      }
-    },
-    {
-      "asset": "assets/discovery-downsize/split-house-thumbnail.webp",
-      "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0",
-      "bytes": 63982,
-      "pixels": [
-        600,
-        594
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Possible cutaway detail for the Downsize Without Moving Discovery Library card",
-      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen",
-        "date": "2026-12-27"
-      },
-      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
-      "reference_inputs": [],
-      "original": {
-        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
-        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
-        "pixels": [
-          1536,
-          1024
-        ]
-      },
-      "derivative": {
-        "process": "Cropped to the Possible panel detail and encoded for web display.",
-        "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0"
-      },
-      "visible_caption": "AI-generated illustration",
-      "permitted_surfaces": [
-        "library-card",
-        "discovery",
-        "homepage"
-      ],
-      "human_review": {
-        "reviewer": "Colin MacAulay",
-        "date": "2026-12-27",
-        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
-      }
-    },
-    {
       "asset": "assets/img/657491c9d2a13417.jpg",
       "sha256": "657491c9d2a134179eaab06cdd5bc57f9a430cdde754e101ec8cc7ab419acadf",
       "bytes": 434965,
@@ -58732,6 +58648,344 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of the private Custom Treehouses preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+      "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5",
+      "bytes": 400994,
+      "pixels": [
+        2048,
+        1192
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hero, possible: front cutaway of the same farmhouse divided into two homes",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-possible-wide.png",
+        "sha256": "aa3d84089a2cb1369bd8e379bd7c10f151a59d169e5dbc469046f4c108d82872",
+        "pixels": [
+          2048,
+          1192
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "visible_caption": "AI-generated illustration of an imagined house. It isn’t a real property or a finished design.",
+      "permitted_surfaces": [
+        "discovery",
+        "library-card",
+        "homepage"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-sq-1200.webp",
+      "sha256": "59838604e47dc4a4837fb7ba4f1a918f71152960ecb8177fd334dcb94f373f1d",
+      "bytes": 220134,
+      "pixels": [
+        1200,
+        1200
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hero for phones, possible: the same farmhouse divided into two homes, square framing",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-possible-sq.png",
+        "sha256": "7c1461f4974b01dde935cba70667c2d8d2f160b209fe5e5434ffd99047fcf781",
+        "pixels": [
+          1200,
+          1200
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "59838604e47dc4a4837fb7ba4f1a918f71152960ecb8177fd334dcb94f373f1d"
+      },
+      "visible_caption": "AI-generated illustration of an imagined house. It isn’t a real property or a finished design.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-2048.webp",
+      "sha256": "a626cd8512b372d7fcdc88171ba2a98269a71c432c6a699d5cda60c936ff0019",
+      "bytes": 401052,
+      "pixels": [
+        2048,
+        1192
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hero, before: front cutaway of an Irish farmhouse as one family home",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-before-wide.png",
+        "sha256": "7e2c93fe97a7bff6530f131f28dcdbb8b39bdc506a19ccf0823ae7bcbd01995c",
+        "pixels": [
+          2048,
+          1192
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "a626cd8512b372d7fcdc88171ba2a98269a71c432c6a699d5cda60c936ff0019"
+      },
+      "visible_caption": "AI-generated illustration of an imagined house. It isn’t a real property or a finished design.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-sq-1200.webp",
+      "sha256": "3d58adaa35ee376096f4bc3e3ae89b30ef6626844408739394ce348babb2a3a6",
+      "bytes": 217086,
+      "pixels": [
+        1200,
+        1200
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hero for phones, before: an Irish farmhouse as one family home, square framing",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-before-sq.png",
+        "sha256": "108d62158927368396bdff88dc7e58455b77782d0792a976bc7407bd9b86ec8d",
+        "pixels": [
+          1200,
+          1200
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "3d58adaa35ee376096f4bc3e3ae89b30ef6626844408739394ce348babb2a3a6"
+      },
+      "visible_caption": "AI-generated illustration of an imagined house. It isn’t a real property or a finished design.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/entrance-1600.webp",
+      "sha256": "8c460f538db45cc9785a9fbddf3236bdf8b335c937950e5be9cb29685aab4149",
+      "bytes": 82910,
+      "pixels": [
+        1600,
+        1000
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Shared lobby with one door to each home",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-lobby.png",
+        "sha256": "ceecc636cd6585395b4be6de9771804c2a63c09e34c022c2a667605e1380db53",
+        "pixels": [
+          1600,
+          1000
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "8c460f538db45cc9785a9fbddf3236bdf8b335c937950e5be9cb29685aab4149"
+      },
+      "visible_caption": "AI-generated illustration. Doors, walls and stairs in a real house need a fire-safety design.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/route-updown-1400.webp",
+      "sha256": "6e2035c462e79ab44d57e35aac10f7736d7c3a85af42934ec20494c6f342cca0",
+      "bytes": 328592,
+      "pixels": [
+        1400,
+        1050
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Layout with the roof removed: owner downstairs, rental upstairs",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-updown.png",
+        "sha256": "cb86a969575b25fa14045d550b7263c1fdcdea8a8ff49c736ee380d866b2e70b",
+        "pixels": [
+          1400,
+          1050
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "6e2035c462e79ab44d57e35aac10f7736d7c3a85af42934ec20494c6f342cca0"
+      },
+      "visible_caption": "AI-generated illustration. The roof is removed to show the layout.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/route-side-1400.webp",
+      "sha256": "d10d90d7533b69644c6ae5236fe1d0c57b4d287a78d9800b4f8d0b144a6a0185",
+      "bytes": 424892,
+      "pixels": [
+        1400,
+        1050
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Layout with the roof removed: bungalow divided side by side",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-side.png",
+        "sha256": "3267997be46b91c21d6a31b3381b17e961a0fc3389e8a2d39cfadb7de6b85184",
+        "pixels": [
+          1400,
+          1050
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "d10d90d7533b69644c6ae5236fe1d0c57b4d287a78d9800b4f8d0b144a6a0185"
+      },
+      "visible_caption": "AI-generated illustration. The roof is removed to show the layout.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
+    },
+    {
+      "asset": "assets/discovery-downsize/route-wing-1400.webp",
+      "sha256": "2befda55bf16bd95ffde107d4e27059df8a857875cc0fd73401fc558b4ebbf52",
+      "bytes": 413696,
+      "pixels": [
+        1400,
+        1050
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Layout with the roof removed: attached wing let as a separate home",
+      "decision_ref": "PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "3D scene written by Claude (Anthropic), rendered with Blender Cycles (bpy 5.3.1, OpenImageDenoise)",
+        "date": "2026-12-28",
+        "scene": "atlas-tools/downsize-scene/"
+      },
+      "prompt": "Founder brief, 28 Dec 2026: \"Place a substantial, legible Before/Possible hero above the layout routes, matching the same Irish home and viewpoint in both states. The visual should make the owner’s space, rental space and route from the shared entrance to each home immediately intelligible.\" The complete scene code is in atlas-tools/downsize-scene/.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "F-wing.png",
+        "sha256": "b65e2e8faf6d25a8fb21bef4dfa58f7175f65dad086632dd53003a3898ae3552",
+        "pixels": [
+          1400,
+          1050
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, encoded as WebP quality 90.",
+        "sha256": "2befda55bf16bd95ffde107d4e27059df8a857875cc0fd73401fc558b4ebbf52"
+      },
+      "visible_caption": "AI-generated illustration. The roof is removed to show the layout.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
+      }
     }
   ],
   "legacy_undeclared": [
@@ -69001,6 +69255,405 @@
         "derivative_embeds_c2pa": false,
         "note": "Re-encoding removes the signed credential; the master that carries it is the page's fallback image."
       }
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-1024.webp",
+      "sha256": "17929b0912970499796ffa38152e2da46b4655db38451fd245ce6650c051324f",
+      "bytes": 92252,
+      "pixels": [
+        1024,
+        596
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1024 x 596, whole image.",
+        "operation": "Lanczos resize to 1024 x 596, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-1536.webp",
+      "sha256": "65c4339bf286153b0e6a3e619c67b16bc60f21786279f9562ec34efab01c03dc",
+      "bytes": 164680,
+      "pixels": [
+        1536,
+        894
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1536 x 894, whole image.",
+        "operation": "Lanczos resize to 1536 x 894, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-1024.jpg",
+      "sha256": "ef9173ee61331ecb4212ac1b5422a31400b2436f81eb95068d58f29c818369bd",
+      "bytes": 138136,
+      "pixels": [
+        1024,
+        596
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1024 x 596, whole image.",
+        "operation": "Lanczos resize to 1024 x 596, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 86",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/og-1200x630.jpg",
+      "sha256": "b1cf27da20faaf9fca7368dfab9490bee18efdb0dfea66c11e331181b2231c13",
+      "bytes": 167253,
+      "pixels": [
+        1200,
+        630
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "crop",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Crop (20, 60, 2048, 1125), then Lanczos resize to 1200 x 630. Social card.",
+        "operation": "Crop (20, 60, 2048, 1125), then Lanczos resize to 1200 x 630",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 86",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/card-480.webp",
+      "sha256": "aade1adbb49638b855f7295d23c502f95cb3b18d77e38d061fb76c1adf2d2869",
+      "bytes": 27646,
+      "pixels": [
+        480,
+        360
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "crop",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Crop (537, 52, 1993, 1144), then Lanczos resize to 480 x 360. Library and homepage card.",
+        "operation": "Crop (537, 52, 1993, 1144), then Lanczos resize to 480 x 360",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/card-960.webp",
+      "sha256": "f4ab6471ef05d4ecffa19ff0e3fbc204402dc838e26e6947363d482867c77add",
+      "bytes": 72470,
+      "pixels": [
+        960,
+        720
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-2048.webp",
+        "sha256": "dfe2a10959806c2b58b6041cc40464cbb732e1a62c5f072ef23e013bc45a7af5"
+      },
+      "method": "crop",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Crop (537, 52, 1993, 1144), then Lanczos resize to 960 x 720. Library and homepage card.",
+        "operation": "Crop (537, 52, 1993, 1144), then Lanczos resize to 960 x 720",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-possible-sq-800.webp",
+      "sha256": "ed938193d25379889044ca7944f18f633563428857cd4ce6a9cc2cd825555147",
+      "bytes": 72524,
+      "pixels": [
+        800,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-possible-sq-1200.webp",
+        "sha256": "59838604e47dc4a4837fb7ba4f1a918f71152960ecb8177fd334dcb94f373f1d"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 800 x 800, whole image.",
+        "operation": "Lanczos resize to 800 x 800, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-1024.webp",
+      "sha256": "06a08c6dc7758c295357216e440732ceab9aaa0ba2afe8c30cd23f8a1310332f",
+      "bytes": 89200,
+      "pixels": [
+        1024,
+        596
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-before-2048.webp",
+        "sha256": "a626cd8512b372d7fcdc88171ba2a98269a71c432c6a699d5cda60c936ff0019"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1024 x 596, whole image.",
+        "operation": "Lanczos resize to 1024 x 596, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-1536.webp",
+      "sha256": "023a17625ff8ab5cfac8a2e006fc21e772e32f2f2b6e4d59b338b96c78686e9e",
+      "bytes": 161452,
+      "pixels": [
+        1536,
+        894
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-before-2048.webp",
+        "sha256": "a626cd8512b372d7fcdc88171ba2a98269a71c432c6a699d5cda60c936ff0019"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1536 x 894, whole image.",
+        "operation": "Lanczos resize to 1536 x 894, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-1024.jpg",
+      "sha256": "20040e44d9bf28b570e556b1cfed02ec20832f59bc48b1827fd2d198f3a83e06",
+      "bytes": 134408,
+      "pixels": [
+        1024,
+        596
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-before-2048.webp",
+        "sha256": "a626cd8512b372d7fcdc88171ba2a98269a71c432c6a699d5cda60c936ff0019"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1024 x 596, whole image.",
+        "operation": "Lanczos resize to 1024 x 596, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 86",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/hero-before-sq-800.webp",
+      "sha256": "7f3cf9e7a42dacaf26c8f217b4f6d188402dd7e680e4a1001246ec99d8c28a05",
+      "bytes": 68874,
+      "pixels": [
+        800,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/hero-before-sq-1200.webp",
+        "sha256": "3d58adaa35ee376096f4bc3e3ae89b30ef6626844408739394ce348babb2a3a6"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 800 x 800, whole image.",
+        "operation": "Lanczos resize to 800 x 800, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/entrance-800.webp",
+      "sha256": "841c4fe28e453ed77e69578e1d38a8576ca53741a9b74d4854a6ffc4df3f9857",
+      "bytes": 22096,
+      "pixels": [
+        800,
+        500
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/entrance-1600.webp",
+        "sha256": "8c460f538db45cc9785a9fbddf3236bdf8b335c937950e5be9cb29685aab4149"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 800 x 500, whole image.",
+        "operation": "Lanczos resize to 800 x 500, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/entrance-1200.webp",
+      "sha256": "790e0cea484af3aa56f97a07c00eabc6c9f80c0e738d55670abaf57e70490904",
+      "bytes": 34644,
+      "pixels": [
+        1200,
+        750
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/entrance-1600.webp",
+        "sha256": "8c460f538db45cc9785a9fbddf3236bdf8b335c937950e5be9cb29685aab4149"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 1200 x 750, whole image.",
+        "operation": "Lanczos resize to 1200 x 750, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-updown-640.webp",
+      "sha256": "6c69bc4d3c05df449f3ba6858919cb7aed0f95527e0a3c1d4933594c70c557ad",
+      "bytes": 50106,
+      "pixels": [
+        640,
+        480
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-updown-1400.webp",
+        "sha256": "6e2035c462e79ab44d57e35aac10f7736d7c3a85af42934ec20494c6f342cca0"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 640 x 480, whole image.",
+        "operation": "Lanczos resize to 640 x 480, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-updown-960.webp",
+      "sha256": "64d86e2183dceb19e5dc3f8b160f00916f353c4a0ddf89f60678ca506169c83f",
+      "bytes": 105038,
+      "pixels": [
+        960,
+        720
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-updown-1400.webp",
+        "sha256": "6e2035c462e79ab44d57e35aac10f7736d7c3a85af42934ec20494c6f342cca0"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 960 x 720, whole image.",
+        "operation": "Lanczos resize to 960 x 720, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-side-640.webp",
+      "sha256": "52d48cb9ee5da91a0bbeda0f5be30ac30181df8cdefc492b940f74f73da8ce38",
+      "bytes": 63240,
+      "pixels": [
+        640,
+        480
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-side-1400.webp",
+        "sha256": "d10d90d7533b69644c6ae5236fe1d0c57b4d287a78d9800b4f8d0b144a6a0185"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 640 x 480, whole image.",
+        "operation": "Lanczos resize to 640 x 480, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-side-960.webp",
+      "sha256": "cdda7c9ffa27830bdde2a9f89b086a113f1bbbcda9b27b22c034c36e52cd6094",
+      "bytes": 139900,
+      "pixels": [
+        960,
+        720
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-side-1400.webp",
+        "sha256": "d10d90d7533b69644c6ae5236fe1d0c57b4d287a78d9800b4f8d0b144a6a0185"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 960 x 720, whole image.",
+        "operation": "Lanczos resize to 960 x 720, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-wing-640.webp",
+      "sha256": "cfa1180f4fc91615b8a4686ae0cdeb94a37dba9a04a3079821cc58cf8ddc527d",
+      "bytes": 61220,
+      "pixels": [
+        640,
+        480
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-wing-1400.webp",
+        "sha256": "2befda55bf16bd95ffde107d4e27059df8a857875cc0fd73401fc558b4ebbf52"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 640 x 480, whole image.",
+        "operation": "Lanczos resize to 640 x 480, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/discovery-downsize/route-wing-960.webp",
+      "sha256": "3d591a31a72766bfe48926f85d7594c88b510ca53246fad41df1edfd49e14747",
+      "bytes": 130728,
+      "pixels": [
+        960,
+        720
+      ],
+      "derived_from": {
+        "asset": "assets/discovery-downsize/route-wing-1400.webp",
+        "sha256": "2befda55bf16bd95ffde107d4e27059df8a857875cc0fd73401fc558b4ebbf52"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Downsize Without Moving web copy (Governance 2.0, Rule 3): Lanczos resize to 960 x 720, whole image.",
+        "operation": "Lanczos resize to 960 x 720, whole image",
+        "verified_by": "atlas-tools/downsize-scene/images.py"
+      },
+      "encoder": "Pillow 13.0.0, quality 82",
+      "made": "2026-12-28"
     }
   ],
   "derivative_holds": [
@@ -70372,6 +71025,92 @@
         "brand"
       ],
       "superseded": "Replaced in place by the founder-requested ivory P on 20 December 2026."
+    },
+    {
+      "asset": "assets/discovery-downsize/split-house-before-possible.webp",
+      "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380",
+      "bytes": 180880,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Matched Before and Possible architectural cutaways of a hypothetical Irish semi-detached house",
+      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
+        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Full frame, resized and encoded for web display.",
+        "sha256": "740db5313fced2942420dc175f387f04683fa6bb34aa8641c7ada51bb4aca380"
+      },
+      "visible_caption": "AI-generated illustration. The owner lives downstairs and a self-contained rental sits upstairs.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-27",
+        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
+      },
+      "superseded": "Private preview rebuild, 28 Dec 2026: replaced on the page and cards by the new cutaway pair, subject to founder approval. Files kept on disk for rollback."
+    },
+    {
+      "asset": "assets/discovery-downsize/split-house-thumbnail.webp",
+      "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0",
+      "bytes": 63982,
+      "pixels": [
+        600,
+        594
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Possible cutaway detail for the Downsize Without Moving Discovery Library card",
+      "decision_ref": "PN-FDR-2026-12-27-DOWNSIZE-WITHOUT-MOVING",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Create one wide 3:2 landscape architectural editorial image with TWO EQUAL SIDE-BY-SIDE panels divided at the exact horizontal midpoint, zero gutter/border, no text/letters/labels. This is a matched pair for a before/after slider, each half 3:4, and the framing and geometry MUST align exactly from panel to panel if superimposed. Each panel instead contains the SAME compact, plausible 1950s two-storey Irish red-brick suburban semi-detached house with pitched slate roof, precisely the same camera viewpoint as a refined architectural dollhouse cutaway, showing both floors from front hall to back garden with one quarter of roof still intact. House fills 94% of each panel's width, well centred, with ample margin top/bottom. Light warm cream backdrop. Photoreal materials with tasteful architectural model treatment, soft Irish daylight, tactile brick, oak, subtle linen. Left panel BE​FORE: single family home, kitchen and sitting room downstairs, three bedrooms upstairs, staircase within narrow entrance hall clearly visible. Right panel POSSIBLE: same shell, foundations, staircase, framing and garden, downstairs made into small private one-bedroom home with sitting room/kitchen, the upstairs with a compact kitchen added where one bedroom was and an independent apartment door off the stair landing, upstairs accent palette muted spruce-blue and owner downstairs in warm terracotta/ochre. Keep both versions believable, no people, no rooftop furniture, no diagrams or callout leaders, no ultra-luxury design, no extra storeys. The two identical-scale copies repeat left and right with equal margins.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-9c8101f8-e886-4147-b0b7-4b46a13176c5.png",
+        "sha256": "3f28655e49e04f018efa3ef29d6d99d39adb33f353562d14128d5f9173592ec4",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Cropped to the Possible panel detail and encoded for web display.",
+        "sha256": "603381989a27046a1c476762d0646463d49c084ee847f3587e721889ab8dbae0"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "library-card",
+        "discovery",
+        "homepage"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-27",
+        "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
+      },
+      "superseded": "Private preview rebuild, 28 Dec 2026: replaced on the page and cards by the new cutaway pair, subject to founder approval. Files kept on disk for rollback."
     }
   ]
 }

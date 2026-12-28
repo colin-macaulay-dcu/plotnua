@@ -53,6 +53,7 @@ PREMIUM_PAGES = {
     "discovery-the-resourceful-garden.html", # DISC-037, built Premium from the start (Stage 3 private preview only, 8 Nov 2026)
     "discovery-the-home-you-build.html", # DISC-040, built Premium from the start (release candidate prepared 10 Nov 2026)
     "discovery-the-hidden-shelter.html", # DISC-038, built Premium from the start (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
+    "discovery-downsize-without-moving.html", # rebuilt on the Discovery shell (PN-FDR-2026-12-28-DOWNSIZE-WITHOUT-MOVING-GUIDE)
     "discovery-the-outdoor-room.html", # DISC-035, built Premium from the start (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-supper-club-at-home.html",    # DISC-032, built Premium from the start (founder Phase 2 authorisation, 27 Oct 2026)
 }
