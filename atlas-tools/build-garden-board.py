@@ -252,6 +252,9 @@ PAGE_JS = """<script>
 (function () {
   var list = document.getElementById('gbList'); if (!list) return;
   var cards = [].slice.call(list.querySelectorAll('.gb-card'));
+  var tiles = document.querySelectorAll('[data-board-side]');
+  var all = document.getElementById('gbAll'), heading = document.getElementById('gbResultsTitle');
+  var information = document.getElementById('board-information');
   var fc = document.getElementById('gbFCounty'), fa = document.getElementById('gbFArea');
   var showing = document.getElementById('gbShowing'), empty = document.getElementById('gbEmpty');
   var kind = 'all';
