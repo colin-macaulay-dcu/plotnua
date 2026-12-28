@@ -58345,6 +58345,49 @@
         "discovery"
       ],
       "review_status": "Founder requested the labelled AI illustration on Garden Retreat. Production approval is recorded on the GitHub release candidate."
+    },
+    {
+      "asset": "assets/img/101a6457327fb45a.jpg",
+      "sha256": "101a6457327fb45af19716b49fc2506a0de86e9656ea17b817e813954e037f0f",
+      "bytes": 444304,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of the Sauna Ireland Rock 2 outdoor four-person garden sauna.",
+      "decision_ref": "PN-FDR-2026-12-28-GARDEN-RETREAT-SAUNA-IRELAND-ROCK-2",
+      "product_key": "sauna-ireland-rock-2",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-28"
+      },
+      "prompt": "One original photorealistic 4:3 landscape garden catalogue illustration of the documented Rock 2 four-person garden sauna. New composition in a contemporary Irish back garden. Small tall standalone cube cabin about 1.62 m wide, 1.58 m deep and 2.46 m high. Charcoal black fine vertical exterior cladding, slightly sloping single roof almost flat, thin dark fascia. Front façade has two halves of one large clear floor-to-near-top glazing unit surrounded by a broad solid charcoal frame: a fixed clear panel and a glass door with a small slim dark vertical pull at the central joint. One solid dark side wall, no windows. Through the glass, clearly show natural pale timber horizontal lining, a compact pale slatted bench on the back/right, and a compact dark electric stone heater at the lower front left inside a pale slatted guard. No chimney, no logos, no writing. Show entire neat, tall and narrow cabin in a harmoniously planted low-key garden, simple grey paving, unobtrusive terracotta brick wall and restrained greenery, quiet cloudy daylight, texture and credible dimensions. Camera at normal eye level from slightly front-left so glass frontage dominates. Calm natural colour, no people, no dramatic lighting or scenery. The product fills about 70–80% of image height, broad comfortable margins for card crop.",
+      "reference_inputs": [],
+      "product_source": "https://www.saunaireland.ie/product/rock-2-garden-sauna/",
+      "original": {
+        "filename": "exec-eda4af33-8c25-4ca9-b100-cefe3904065f.png",
+        "sha256": "31d9c587a736815e5fa792051978f84b37c3095be04f9f6175b034245f90603c",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "101a6457327fb45af19716b49fc2506a0de86e9656ea17b817e813954e037f0f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested Sauna Ireland as the next Garden Retreat listing. Production approval is recorded on the GitHub release candidate."
     }
   ],
   "legacy_undeclared": [
