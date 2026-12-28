@@ -1,0 +1,69 @@
+/* A single section rhythm for Discovery pages, without changing their hero or gallery internals. */
+.pn-discovery-clean-layout {
+  --discovery-block-line: color-mix(in srgb, currentColor 17%, transparent);
+  --discovery-block-wash: color-mix(in srgb, currentColor 4%, transparent);
+  --discovery-block-radius: 20px;
+  --discovery-block-gap: clamp(18px, 3vw, 36px);
+}
+.pn-discovery-clean-layout .pn-discovery-story,
+.pn-discovery-clean-layout .pn-discovery-block,
+.pn-discovery-clean-layout .pn-discovery-information,
+.pn-discovery-clean-layout .pn-discovery-practical {
+  border: 1px solid var(--discovery-block-line);
+  border-radius: var(--discovery-block-radius);
+  background-color: var(--discovery-block-wash);
+}
+.pn-discovery-clean-layout .pn-discovery-story {
+  margin-block: var(--discovery-block-gap);
+  padding-inline: clamp(12px, 2.5vw, 28px);
+}
+.pn-discovery-clean-layout main .pn-discovery-block {
+  border-inline: 0;
+  border-radius: 0;
+  margin-block: var(--discovery-block-gap);
+}
+.pn-discovery-clean-layout main .pn-discovery-information,
+.pn-discovery-clean-layout .pn-discovery-practical {
+  box-sizing: border-box;
+  margin-block: var(--discovery-block-gap);
+  padding: clamp(16px, 3vw, 32px);
+}
+.pn-discovery-clean-layout main .article-section + .article-section {
+  border-top: 1px solid var(--discovery-block-line);
+}
+.pn-discovery-clean-layout .pn-discovery-practical > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 650;
+}
+.pn-discovery-clean-layout .pn-discovery-practical > summary::-webkit-details-marker { display: none; }
+.pn-discovery-clean-layout .pn-discovery-practical > summary::after { content: '+'; font-size: 1.25rem; }
+.pn-discovery-clean-layout .pn-discovery-practical[open] > summary::after { content: '−'; }
+.pn-discovery-clean-layout .pn-discovery-practical > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.pn-discovery-clean-layout .pn-discovery-practical[open] > summary {
+  border-bottom: 1px solid var(--discovery-block-line);
+  padding-bottom: 12px;
+}
+.pn-discovery-clean-layout .pn-discovery-practical-body > :is(section, article) {
+  scroll-margin-top: 112px;
+}
+.pn-discovery-clean-layout .pn-discovery-practical-body > .article-section:first-child {
+  border-top: 0;
+}
+@media (max-width: 680px) {
+  .pn-discovery-clean-layout { --discovery-block-radius: 14px; }
+  .pn-discovery-clean-layout .pn-discovery-practical-body > :is(section, article) {
+    scroll-margin-top: 84px;
+  }
+}
