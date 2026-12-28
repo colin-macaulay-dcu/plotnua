@@ -1235,8 +1235,27 @@ const RETREAT_ROCK_2 = {
   ],
   "page": "discovery-garden-retreat.html"
 };
-const ORIGINAL_CONCEPT_DECISIONS = [RETREAT_ROCK_2.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2].find(card =>
+/* Approval 28 Dec 2026: seven text-only illustrations on the named Published models cards. */
+const FOUNDER_ABOVE_IMAGES_DECISION = 'PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES';
+const FOUNDER_ABOVE_IMAGES_CARDS = [
+  {"sha256":"11d4f486cf7c62c3b1d88bb016a2721f8fc396382b3bafeef0176d16190b971b","asset":"assets/img/11d4f486cf7c62c3.jpg","original_sha256":"82b342f5114929e5a2ce026658f61322074cc24d532942933ab687cd89cc7ffe","product_key":"above-abwood","organisation":"Abwood","maker":"Abwood","title":"Kids Timber Tower","caption":"Illustration by PlotNua. Design details may vary.","alt":"Open wooden play tower with a pitched roof, ladder and blue slide.","reference":"https://shop.abwood.ie/products/copy-of-kids-wooden-tower-playhouse","ai_inputs":[]},
+  {"sha256":"865986fa50a49d8b7e6925e442ad48464b467139e6685893b7391f3462942296","asset":"assets/img/865986fa50a49d8b.jpg","original_sha256":"b6c8e4b21fb773385ad5361701fd7085cf915a94410e550578cad2cff264ace7","product_key":"above-serena","organisation":"Bennett Wood","maker":"Bennett Wood","title":"Serena Playhouse on Stilts","caption":"Illustration by PlotNua. Design details may vary.","alt":"Raised timber playhouse with a red slide, stairs and a two-seat swing frame.","reference":"https://www.gardenplayhouses.ie/product/serena-playhouse-on-stilts/","ai_inputs":[]},
+  {"sha256":"d4803210879a05c777f7b66c4f10f18a58dcd0eab162148d0b989e1bb6627873","asset":"assets/img/d4803210879a05c7.jpg","original_sha256":"cc1dd021ee4b022d3a0cffe8484ca347834535da00c178024c103b2ed8469cf5","product_key":"above-ecte","organisation":"East Coast Timber Engineering","maker":"East Coast Timber Engineering","title":"Standard 6 × 6 ft Treehouse","caption":"AI illustration based on published specifications. Design details may vary.","alt":"Raised wooden cabin with a shallow veranda and front steps.","reference":"https://ecte.ie/store/product/standard-6x6-treehouse-1","ai_inputs":[]},
+  {"sha256":"cef796a91559c5e6a23a546c4c97ee9a3efd64f0a57beaa584654ec4860caf9b","asset":"assets/img/cef796a91559c5e6.jpg","original_sha256":"aca4892c79e40143928154bbe2c64d06d4973b36d93ec793aa0490ded638f1cf","product_key":"above-small","organisation":"Abbeylawn","maker":"Garden Sheds Dublin","title":"Small Tree House, Flat Packed","caption":"Illustration by PlotNua. Design details may vary.","alt":"Low rustic timber playhouse with a front veranda and short flight of steps.","reference":"https://www.gardensheds-dublin.com/play-houses-and-tree-houses/","ai_inputs":[]},
+  {"sha256":"a2637739954de308ed28a721b93d44bc05d8135d465ffa82f9d35d8ab222280b","asset":"assets/img/a2637739954de308.jpg","original_sha256":"65b9ea78dad4f7c49165ad2f210ab09d90a93dbd6b03c0ec9bc5665dc1d8f2c9","product_key":"above-bella","organisation":"Geppetto Land","maker":"Geppetto Land","title":"Bella House, Rustic Type","caption":"AI illustration based on published specifications. Design details may vary.","alt":"Rustic timber playhouse with a veranda, green slide, ladder and two swings.","reference":"https://geppettoland.ie/product/bella-house-rustic-type/","ai_inputs":[]},
+  {"sha256":"4fe62a4719d2299edead423ef43e48c8fe8f4b9963b4f613211e313f3a384537","asset":"assets/img/4fe62a4719d2299e.jpg","original_sha256":"7cdbcfb34bd89b7e31f02981122cab3b4b881edc1ed83bd5825546a055a4c72b","product_key":"above-green","organisation":"Green Tree Play","maker":"Green Tree Play","title":"Playhouse on Stilts with Swing","caption":"AI illustration based on published specifications. Design details may vary.","alt":"Small raised timber playhouse with a ladder, decking underneath and one swing.","reference":"https://www.greentreeplay.ie/product-page/owl-3-279","ai_inputs":[]},
+  {"sha256":"4097600eaf7a7728989f2dd98efdbb66a9e400596289b4a3e3d26b2be22fec33","asset":"assets/img/4097600eaf7a7728.jpg","original_sha256":"b77b477af8086734823380e66bc7ae2f0aac43e753d584d7747c2206f24dc67c","product_key":"above-hide","organisation":"Timbertrove","maker":"Timbertrove","title":"Hide Out Treehouse","caption":"Illustration by PlotNua. Design details may vary.","alt":"Raised pine playhouse with front decking, mesh-panel rails and timber stairs.","reference":"https://timbertrove.com/collections/playhouses-treehouses/products/hide-out-treehouse","ai_inputs":[]}
+].map(card => ({ ...card, decision: FOUNDER_ABOVE_IMAGES_DECISION, surfaces: ['discovery'], page: 'discovery-above-and-beyond.html' }));
+
+function aboveIllustrationCard(html, card) {
+  const panel = html.match(/<section id="raised-ready"[\s\S]*?<\/section>/)?.[0];
+  const cards = panel?.match(/<li data-maker="[^"]+"[\s\S]*?<\/li>/g) ?? [];
+  const matches = cards.filter(entry => entry.includes(`src="${card.asset}"`));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, ...FOUNDER_ABOVE_IMAGES_CARDS].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2632,6 +2651,26 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
+      if (cardException?.decision === FOUNDER_ABOVE_IMAGES_DECISION) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const card = aboveIllustrationCard(html, cardException);
+          const usages = html.split(`src="${r.asset}"`).length - 1;
+          if (!card || usages !== 1 || !card.startsWith(`<li data-maker="${cardException.maker}"`) ||
+              !card.includes(`<h3 class="dg-name">${cardException.title}</h3>`) ||
+              !card.includes(`href="${cardException.reference}"`) ||
+              !card.includes(`alt="${cardException.alt}"`) ||
+              !card.includes('<span class="dg-chip">AI illustration</span>') ||
+              !card.includes(`<p class="dg-cap">${cardException.caption}</p>`)) {
+            missing.push(`${r.asset} on ${page}: the approved listing, link or disclosure changed`);
+          }
+        }
+        continue;
+      }
       const retreatHotTub = FOUNDER_RETREAT_HOT_TUB_CARDS.includes(cardException);
       const retreatColdPlunge = FOUNDER_RETREAT_COLD_PLUNGE_CARDS.includes(cardException);
       if (retreatColdPlunge || retreatHotTub || FOUNDER_RETREAT_SAUNA_CARDS.includes(cardException)) {
@@ -3050,9 +3089,14 @@ function associationText(html, asset) {
            a window around the asset reference rather than the whole page, so
            a supplier mentioned elsewhere on a long page is not a violation. */
         const card = founderCardException(r);
-        const win = card?.decision === FOUNDER_PODS_DECISION && page === card.page
-          ? podsIllustrationCard(html, card) || associationText(html, r.asset)
-          : associationText(html, r.asset);
+        const pinnedCard = page === card?.page
+          ? card.decision === FOUNDER_PODS_DECISION
+            ? podsIllustrationCard(html, card)
+            : card.decision === FOUNDER_ABOVE_IMAGES_DECISION
+              ? aboveIllustrationCard(html, card)
+              : null
+          : null;
+        const win = pinnedCard || associationText(html, r.asset);
         if (win === null) continue;
         /* The licensed-photography exception: the bound organisation's name
            may appear ONLY inside its exact required credit, and that credit
