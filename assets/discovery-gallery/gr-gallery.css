@@ -37,6 +37,7 @@ body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(
 #retreat-gallery .dg-image-info {
   position: absolute;
   inset: 12px auto auto 12px;
+  z-index: 1;
   max-width: calc(100% - 24px);
 }
 #retreat-gallery .dg-image-info .dg-chip {
@@ -49,6 +50,7 @@ body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(
   outline-offset: 2px;
 }
 #retreat-gallery .dg-image-tooltip {
+  display: block;
   width: 250px;
   max-width: 100%;
   box-sizing: border-box;
