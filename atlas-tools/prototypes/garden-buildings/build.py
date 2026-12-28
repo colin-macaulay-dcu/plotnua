@@ -329,6 +329,24 @@ def homes_data(path, orgs_by_name, supplied=None):
 TILE_ILLUSTRATIONS = pathlib.Path(__file__).parent / 'lg-tile-illustrations.json'
 
 
+IMAGE_TYPES = pathlib.Path(__file__).parent / 'lg-image-types.json'
+
+
+def apply_image_types(data, path=IMAGE_TYPES):
+    """Images whose type is set by lg-image-types.json: kind becomes the row's kind ('composite': labelled
+    'Photograph + drawing'; 'unconfirmed', the default: no type label is shown).
+    Only the kind of the named, still-matching image changes. Returns the ids changed."""
+    if not pathlib.Path(path).exists():
+        return []
+    done = []
+    for r in json.load(open(path, encoding='utf-8'))['rows']:
+        for p in data['products'] + data['homes']['products']:
+            im = p.get('img')
+            if p['id'] == r['productId'] and im and im.get('src') and r['src_contains'] in im['src'] and im.get('kind') != 'ai':
+                im['kind'] = r.get('kind', 'unconfirmed'); done.append(p['id'])
+    return done
+
+
 GALLERY_HOLDS = pathlib.Path(__file__).parent / 'lg-gallery-holds.json'
 
 
@@ -436,7 +454,7 @@ def wanderlust_region():
         src = WL_DIR + f
         cap = ('One-bedroom layout \u00b7 ' + WL_CREDIT % 'Plan') if plan else WL_CREDIT % 'Photo'
         figs.append('  <figure class="wanderlust-media-item%s"><img src="%s" width="%d" height="%d" alt="%s" data-kind="%s" loading="lazy" decoding="async">'
-                    '<figcaption>%s</figcaption>%s</figure>' % (' is-plan' if plan else '', src, w, h, html.escape(alt), 'Floor plan' if plan else 'Photograph', cap,
+                    '<span class="dg-chip">%s</span><figcaption>%s</figcaption>%s</figure>' % (' is-plan' if plan else '', src, w, h, html.escape(alt), 'Floor plan' if plan else 'Photograph', 'Floor plan' if plan else 'Photograph', cap,
                     '<a class="wl-plan-open" href="%s">Open the plan full size</a>' % src if plan else ''))
     return (WL_BEGIN + ' · 22 Dec 2026 (founder instruction): the BIOBUILDS Wanderlust photographs and plan, for its own product view\n'
             '     only. An inert template: not shown and not loaded until that view copies it in. Built by\n'
@@ -849,6 +867,16 @@ def apply_illustrations_only():
         removed = sorted(set(mk_before) - {m['key'] for m in data['makers']})
         print('gallery holds: removed %d listing(s) %s; makers removed: %s' % (len(gone), ', '.join(gone), ', '.join(removed) or 'none'))
         before = copy.deepcopy(data)
+    if '--apply-image-types' in _sys.argv[1:]:
+        changed = apply_image_types(data)
+        kinds = {r['productId']: r.get('kind', 'unconfirmed') for r in json.load(open(IMAGE_TYPES, encoding='utf-8'))['rows']}
+        keep = copy.deepcopy(before)
+        for p in keep['products'] + keep['homes']['products']:
+            if p['id'] in changed: p['img']['kind'] = kinds[p['id']]
+        if keep != data:
+            raise SystemExit('apply: --apply-image-types would change more than the named images\' kind')
+        print('image types: %d image(s) given a register type: %s' % (len(changed), ', '.join(changed) or 'none'))
+        before = copy.deepcopy(data)
     applied = apply_tile_illustrations(data)
     named = {it['atlas_product_id'] for dec in json.load(open(TILE_ILLUSTRATIONS, encoding='utf-8'))['decisions'] for it in dec['items']}
     for coll in ('rooms', 'homes'):
@@ -921,6 +949,7 @@ def main():
     data = {'makers': sorted(makers.values(), key=lambda m: m['name'].lower()), 'products': products,
             'bands': BANDS, 'roi': ROI, 'built': '20 Dec 2026', 'choices': choices, 'homes': homes_data(a.homes, orgs_by_name, bb.get('wanderlust_supplied_media'))}
     apply_gallery_holds(data)
+    apply_image_types(data)
     # PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-1: founder-approved tile illustrations, for buildings with no cleared image only.
     apply_tile_illustrations(data)
     if a.target == 'living':

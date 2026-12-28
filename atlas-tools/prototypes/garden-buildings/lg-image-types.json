@@ -1,0 +1,18 @@
+{
+ "schema": "plotnua.lg-image-types.v1",
+ "what_this_is": "Living in the Garden images whose type is not one build.py can read from the image record. Each row sets the named image's kind: 'composite' shows the label 'Photograph + drawing' with the caption 'Supplier composite showing an elevation drawing and a photograph.'; 'unconfirmed' shows no type label. Image, credit and link are unchanged. Reversible: delete a row and rebuild.",
+ "decision": "PN-FDR-2026-12-28-LG-IMAGE-TYPE-LABELS (approved by Colin MacAulay, founder, 28 Dec 2026)",
+ "rows": [
+  {
+   "productId": "receaph6vCI7xtS5K",
+   "name": "Yardbox The Whistler",
+   "src_contains": "whistler+5.PNG",
+   "reason": "Atlas asset reca1N71LmZi78HvZ records whistler+5.PNG as a composite: line-art elevation on the left, photograph on the right. No photograph-only file for The Whistler exists in the supplier's gallery.",
+   "kind": "composite",
+   "decision": "Founder, 28 Dec 2026: keep whistler+5.PNG, label it 'Photograph + drawing' and caption it 'Supplier composite showing an elevation drawing and a photograph.'"
+  }
+ ],
+ "history": [
+  "28 Dec 2026: Yardbox The Toronto row removed; the card now uses Yard Box's photograph-only file Yard-Box-Patrick-26.JPG (Atlas asset rec3FDMBST0pgNyyy, IPO-032), labelled Photograph."
+ ]
+}

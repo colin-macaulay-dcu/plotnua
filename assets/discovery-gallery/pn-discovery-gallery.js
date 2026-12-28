@@ -85,16 +85,27 @@
     const active = s => C.filters.some(f => s[f.key] !== DEF[f.key]);
     const matches = (it, s) => C.filters.every(f => s[f.key] === DEF[f.key] || f.match(it, s[f.key], s));
 
-    /* Images: the required label on the image, the caption or credit beneath; one quiet fallback for anything missing. */
+    /* Images: the required label on the image, the caption or credit beneath; one quiet fallback for anything missing.
+       Image types (27 Dec 2026, founder request): every image carries one visible type label, taken from its recorded
+       provenance -- Photograph (a camera image of a real build or display model), Visualisation (a digital render of a
+       design or configuration) or AI illustration (an AI-generated concept). The approved AI caption is kept word for word;
+       a photograph or visualisation gets a short line saying what it is, then its supplier credit (and link) unchanged. An
+       Photograph + drawing (founder, 28 Dec 2026) marks a supplier composite of an elevation drawing and a photograph. An
+       image whose type is not yet established (kind 'unconfirmed') carries no type label and says so; it is never guessed. */
+    const TYPE = { ai: 'AI illustration', visualisation: 'Visualisation', photo: 'Photograph', composite: 'Photograph + drawing' };
+    const NOTE = { photo: 'Photograph of a real build or display model.', visualisation: 'Digital render of this design.',
+                   composite: 'Supplier composite showing an elevation drawing and a photograph.',
+                   unconfirmed: 'Image type not yet confirmed.' };
     function media(it, links){
       const im = it.img;
       if (!im || !im.src) return '';                         /* no image: the tile becomes a compact text tile */
-      const chip = im.kind === 'ai' ? 'AI illustration' : im.kind === 'visualisation' ? 'Visualisation' : '';
+      const chip = TYPE[im.kind] || '';
+      const credit = im.credit ? (links && im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) : '';
       let cap = '';
-      if (im.kind === 'ai' && im.caption) cap = '<p class="dg-cap">' + esc(im.caption) + '</p>';
-      else if (im.credit) cap = '<p class="dg-cap">' + (links && im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) + '</p>';
+      if (im.kind === 'ai') cap = '<p class="dg-cap">' + esc(im.caption || 'AI-generated concept; details may vary.') + '</p>';
+      else if (NOTE[im.kind] || credit) cap = '<p class="dg-cap">' + (NOTE[im.kind] ? '<span class="dg-cap-t">' + NOTE[im.kind] + '</span>' + (credit ? ' ' : '') : '') + credit + '</p>';
       return '<figure class="dg-media"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">' +
-        (chip ? '<span class="dg-chip">' + chip + '</span>' : '') + '</figure>' + cap;
+        (chip ? '<span class="dg-chip dg-chip--' + esc(im.kind) + '">' + chip + '</span>' : '') + '</figure>' + cap;
     }
     root.addEventListener('error', e => {
       const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.dg-media')) return;
@@ -217,7 +228,7 @@
     let was = null;
     function choices(){
       root.innerHTML = '<h1 class="dg-h1">' + esc(X.title) + '</h1><ul class="dg-choices">' + X.choices.map(c => {
-        const im = c.img || {}, chip = im.kind === 'ai' ? (im.label || 'AI illustration') : '';
+        const im = c.img || {}, chip = im.kind === 'ai' ? (im.label || 'AI illustration') : im.kind === 'photo' ? 'Photograph' : im.kind === 'visualisation' ? 'Visualisation' : im.kind === 'composite' ? 'Photograph + drawing' : '';
         const cap = im.kind === 'ai' && im.caption ? esc(im.caption)
           : im.credit ? (im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) : '';
         return '<li class="dg-choice dg-choice--' + esc(c.key) + '"><figure class="dg-choice-media">' +
