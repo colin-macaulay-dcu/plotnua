@@ -502,6 +502,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "lena-fawaz": "portrait-600.webp",
     "louise-shearer": "portrait-600.webp",
     "mark-kavanagh-rasher": "portrait-600.webp",
+    "michelle-keogh": "portrait-600.webp",
     "naomi-taitz-duffy": "portrait-600.webp",
     "nessa-mccormack": "portrait-600.webp",
     "olivia-jones": "portrait-600.webp",
