@@ -400,17 +400,34 @@ HAND_ASSETS = [
         "alt": "The Yard Box Vancouver, a mid-range garden room (elevation drawing above a photograph)",
         "products": ["reckMDqp4tVjAjM7b"],
     },
+    # 28 Dec 2026 (founder, PN-FDR-2026-12-28-LG-IMAGE-TYPE-LABELS): The
+    # Toronto leads with Yard Box's photograph-only file, as Atlas asset
+    # rec3FDMBST0pgNyyy has held it since 29 Sep 2026 ("Preferred Results Hero
+    # (photograph only)", Approved, Supplier Provided); this list still carried
+    # the composite (CAD elevation above the same photograph; pixel-aligned in
+    # Atlas, MAD 11.1/255). Same grant IPO-032, same credit, hotlinked.
     {
         "asset": "rec3FDMBST0pgNyyy",
         "organisation": "Yard Box",
         "url": "https://images.squarespace-cdn.com/content/v1/"
-               "619124cac9d9895faff3d303/dca56524-1fb1-424b-8fac-ac5ad731b557/"
-               "Yard-Box-Patrick-26+%281%29.JPG",
+               "619124cac9d9895faff3d303/523fe7f4-c01f-45f9-a0af-22ffe6d8926a/"
+               "Yard-Box-Patrick-26.JPG",
         "alt": "The Yard Box Toronto, a garden room installed in a garden",
         # ACCEPTED WITH A CAVEAT, which the Atlas note carries in full: the same
         # photograph is also the models page's site-wide hero, so it is the
         # supplier's chosen representation of The Toronto rather than an
         # isolated product shot. No stronger candidate exists.
+        "products": ["recLEonLKyhNTUiAt"],
+    },
+    # The composite stays as SECONDARY imagery, as Atlas holds it
+    # (rec6TTtziZ0XV8mJF): Yard Box's own card file; never the lead image.
+    {
+        "asset": "rec6TTtziZ0XV8mJF",
+        "organisation": "Yard Box",
+        "url": "https://images.squarespace-cdn.com/content/v1/"
+               "619124cac9d9895faff3d303/dca56524-1fb1-424b-8fac-ac5ad731b557/"
+               "Yard-Box-Patrick-26+%281%29.JPG",
+        "alt": "The Yard Box Toronto, a garden room (elevation drawing above a photograph)",
         "products": ["recLEonLKyhNTUiAt"],
     },
     # ---- THE POD FACTORY (10 Dec 2026, review branch) -------------------

@@ -99049,7 +99049,7 @@
     "basisLeadPhrase": "TURNKEY INSTALLATION INCLUDED"
    },
    "imagery": {
-    "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/dca56524-1fb1-424b-8fac-ac5ad731b557/Yard-Box-Patrick-26+%281%29.JPG",
+    "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/523fe7f4-c01f-45f9-a0af-22ffe6d8926a/Yard-Box-Patrick-26.JPG",
     "alt": "The Yard Box Toronto, a garden room installed in a garden",
     "credit": "Image: Yard Box",
     "supplier": "Yard Box",
@@ -99059,7 +99059,31 @@
     "linkBack": null,
     "presentationTier": "A"
    },
-   "priceState": "none"
+   "priceState": "none",
+   "imagerySet": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/523fe7f4-c01f-45f9-a0af-22ffe6d8926a/Yard-Box-Patrick-26.JPG",
+     "alt": "The Yard Box Toronto, a garden room installed in a garden",
+     "credit": "Image: Yard Box",
+     "supplier": "Yard Box",
+     "rightsRecord": "IPO-032",
+     "assetRecord": "rec3FDMBST0pgNyyy",
+     "permittedPrefix": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/",
+     "linkBack": null,
+     "presentationTier": "A"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/dca56524-1fb1-424b-8fac-ac5ad731b557/Yard-Box-Patrick-26+%281%29.JPG",
+     "alt": "The Yard Box Toronto, a garden room (elevation drawing above a photograph)",
+     "credit": "Image: Yard Box",
+     "supplier": "Yard Box",
+     "rightsRecord": "IPO-032",
+     "assetRecord": "rec6TTtziZ0XV8mJF",
+     "permittedPrefix": "https://images.squarespace-cdn.com/content/v1/619124cac9d9895faff3d303/",
+     "linkBack": null,
+     "presentationTier": "A"
+    }
+   ]
   },
   {
    "id": "reckMDqp4tVjAjM7b",
