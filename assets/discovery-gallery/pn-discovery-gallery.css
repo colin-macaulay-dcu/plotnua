@@ -148,3 +148,35 @@
 .wanderlust-media-item{ position:relative; }
 .wanderlust-media-item > .dg-chip{ position:absolute; left:10px; top:10px; background:rgba(27,28,30,.82); color:var(--p4-ivory, #F2EBE0); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; }
 @media (max-width: 720px){ .lg-imgkey{ flex-direction:column; gap:6px; } }
+
+#lg-dg .dg-image-info {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  max-width: calc(100% - 24px);
+  z-index: 2;
+}
+#lg-dg .dg-image-info .dg-chip {
+  position: static;
+  border: 1px solid rgba(242,235,224,.35);
+  cursor: pointer;
+}
+#lg-dg .dg-image-info .dg-chip:focus-visible {
+  outline: 2px solid #d5ef75;
+  outline-offset: 2px;
+}
+#lg-dg .dg-image-tooltip {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(242,235,224,.3);
+  border-radius: 12px;
+  background: #202b24;
+  color: #f2ebe0;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px #0005;
+}
+#lg-dg .dg-image-tooltip[hidden] { display: none; }
+#lg-dg .dg-image-tooltip strong { display: block; margin-bottom: 3px; }
