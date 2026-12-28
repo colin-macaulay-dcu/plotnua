@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original Art. For Everyone. campaign teaser (founder brief, 3 Dec 2026): writes plotart/original-art-for-everyone/index.html
+"""LotArt campaign page: writes plotart/original-art-for-everyone/index.html
 (public at https://plotart.ie/original-art-for-everyone/) with the standard PlotArt header and footer, the page's own ivory
 identity (plotart/assets/oafe.css) and the founder-approved master poster, unaltered, as the principal visual: the master PNG itself (byte-identical, carrying
 its signed OpenAI C2PA credential) as the fallback and og:image, and two WebP re-encodings of it (hash-bound derivatives in
@@ -21,8 +21,8 @@ import plotart_seo as SEO  # noqa: E402
 import plotart_shell as S  # noqa: E402
 
 PATH = "original-art-for-everyone/index.html"
-TITLE = "Original Art. For Everyone. | A New Initiative from PlotArt"
-DESC = "Original Art. For Everyone. brings Irish artists, sponsors and the public together to support artists at their full agreed price and open up access to original art."
+TITLE = "LotArt | PlotArt"
+DESC = "LotArt is PlotArt’s home for original art giveaways and raffles, with campaigns from PlotArt and its partners."
 STATEMENT = "Original art enriches our lives. We want more people to experience the joy of owning it."
 MAIL = "mailto:hello@plotnua.ie?subject=" + "Original%20Art.%20For%20Everyone.%20%E2%80%93%20partnership"
 POSTER_ALT = ("AI-generated campaign graphic: Original Art. For Everyone. Supporting Irish Artists. PlotArt, "
@@ -36,7 +36,11 @@ OG = ('\n<meta property="og:image" content="https://plotnua.ie/plotart/assets/ca
       'imagesizes="(max-width: 900px) min(560px, 92vw), 620px">') % html.escape(POSTER_ALT)
 
 BODY = """<div class="oafe">
-  <h1 class="pa-sr">Original Art. For Everyone.</h1>
+  <div class="oafe-title">
+    <h1>LotArt</h1>
+    <p>Original art giveaways and raffles, presented by PlotArt.</p>
+    <p>New campaigns from PlotArt and our partners will be announced here.</p>
+  </div>
   <section class="oafe-hero" aria-label="Original Art. For Everyone.">
     <figure class="oafe-poster">
       <picture>
@@ -78,7 +82,7 @@ BODY = """<div class="oafe">
   </section>
 </div>""" % (html.escape(POSTER_ALT), html.escape(STATEMENT), MAIL)
 
-FINE = ("Original Art. For Everyone. is a new initiative from PlotArt, part of PlotNua. "
+FINE = ("LotArt is presented by PlotArt, part of PlotNua. "
         "Artworks in PlotArt galleries are offered by their artists: PlotArt introduces buyers; the artist is the seller.")
 
 

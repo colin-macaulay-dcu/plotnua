@@ -93,7 +93,7 @@ once the launch pages are released). Prints "PLOTART LAUNCH · OK" only when:
   L16 Mobile Gallery (3 Nov 2026): no provider marked participating; the published provider data holds no internal
       notes, contacts, terms or prices; the unconfirmed-participation wording stays; nothing collects or sends
       homeowner information; no structured data. The page alone may be indexed and listed in the sitemap.
-  L26 Original Art. For Everyone. (founder brief 3 Dec 2026), only while the switch oafe_page is on: the teaser has no
+  L26 LotArt and its Original Art. For Everyone. campaign, only while the switch oafe_page is on: the page has no
       form, entry mechanism, prize, date, confirmed sponsor, PDF or funding claim; its exact campaign wording; one partnership email to
       hello@plotnua.ie; only the approved master poster (and its two WebP derivatives), its alt text disclosing the AI generation.
   L27 Artwork browsing and header refinements (founder brief 8 Dec 2026; Contemporary Klarna placement 18 Dec 2026):
@@ -1560,7 +1560,13 @@ for _f in sorted(f for f in ARTIST_FILES if f.endswith("/gallery.json")):
 if OAFE_ON:
     _op = open(os.path.join(PA, OAFE_PAGE), encoding="utf-8").read()
     _ob = _op[_op.find('<main'):_op.find('</main>')] if '<main' in _op else _op
-    _ot = visible_text(_ob)
+    _lotart_intro = ('<div class="oafe-title">\n'
+                     '    <h1>LotArt</h1>\n'
+                     '    <p>Original art giveaways and raffles, presented by PlotArt.</p>\n'
+                     '    <p>New campaigns from PlotArt and our partners will be announced here.</p>\n'
+                     '  </div>')
+    need(_ob.count(_lotart_intro) == 1, "L26 the LotArt title and announcement have changed")
+    _ot = visible_text(_ob.replace(_lotart_intro, "", 1))
     need("<form" not in _op.lower() and "<input" not in _op.lower(), "L26 the teaser page carries a form or input")
     need(not re.search(r"€|\beur\b|prize|win\b|winner|enter\b|entries|competition|giveaway|draw\b|funded|funding|backed by|\b20\d\d\b|january|february|march|april|may\b|june|july|august|september|october|november|december", _ot, re.I),
          "L26 the campaign page mentions an entry mechanism, prize, date or funding claim")
@@ -1568,7 +1574,6 @@ if OAFE_ON:
     _mails = re.findall(r'href="mailto:([^"?]+)', _ob)
     need(_mails == ["hello@plotnua.ie"], "L26 the teaser page must offer exactly one partnership email, to hello@plotnua.ie (found %s)" % _mails)
     _oafe_pitch = (
-        "Original Art. For Everyone.",
         "Original art enriches our lives. We want more people to experience the joy of owning it.",
         "Through Original Art. For Everyone., we are inviting an individual or business to sponsor the purchase of an original work by a practising Irish artist at their full agreed price. PlotArt would help the artwork find a home with someone who might otherwise struggle to afford original art.",
         "One artwork. Four benefits.",

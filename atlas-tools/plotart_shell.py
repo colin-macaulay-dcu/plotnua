@@ -175,9 +175,8 @@ NAV_COMMERCIAL = (("hire", "art-for-hire/", BUSINESS_LABEL, "nav_art_for_hire"),
 # after Art for Business in the principal navigation and the phone Menu, labelled "Art Services" (not the generic "Services").
 # Shown only while the launch switch services_page is on, like the footer link, so no publication can show it by accident.
 NAV_SERVICES = ("services", "services.html", "Art Services", "nav_art_services")
-# Original Art. For Everyone. (founder brief, 3 Dec 2026): one discreet campaign link after the gallery and commercial links,
-# shown only while the campaign teaser page is switched on (launch switch oafe_page).
-CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "Original Art. For Everyone.", "nav_original_art_for_everyone")
+# LotArt uses the existing campaign address and tracking event.
+CAMPAIGN_LINK = ("oafe", "original-art-for-everyone/", "LotArt", "nav_original_art_for_everyone")
 PLOTNUA_PILL = ('<a class="pa-pill pa-pill--out" href="%sindex.html" data-pa-track="cross_plotnua_home"><span class="pa-pn" style="display:inline-flex;align-items:baseline;white-space:nowrap">'
                 '<img class="pa-pn-p" src="/assets/brand/plotnua-icon-transparent.svg" alt="" width="18" height="18" style="display:block;flex:none;max-width:none;width:1.22em;height:1.22em;margin:-0.27em -0.2em 0 -0.29em;position:relative;top:0.215em">'
                 '<span class="pa-sr">P</span>lotNua</span> <span aria-hidden="true">↗</span></a>')
