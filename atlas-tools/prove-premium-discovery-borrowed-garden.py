@@ -34,7 +34,7 @@ from collections import Counter
 from html.parser import HTMLParser
 import sys as _jc_sys, os as _jc_os
 _jc_sys.path.insert(0, _jc_os.path.dirname(_jc_os.path.abspath(__file__)))
-from journey_cta_exemption import strip_journey_cta  # the one permitted addition (15 Nov 2026)
+from journey_cta_exemption import strip_journey_cta
 from seo_search_focus_exemption import strip_search_focus  # search-focus batch 1 (6 Dec 2026), declared there
 from premium_discovery_header_exemption import strip_global_header
 
@@ -44,7 +44,8 @@ BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "the-borrowed-gard
 MAIN = '<main id="pn-main">'
 CLOSE_END = '<section class="related reveal">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-bg-editorial.css?v=1">',
-                '<link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">']
+                '<link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">',
+                '<link rel="stylesheet" href="assets/components/pn-borrowed-gallery.css?v=1">']
 ROUTES = ["https://wa.me/353834036695", "your-plot.html?myplot=1"]
 INBOUND = ["bgHeroCompare", "explore-providers", "discover-your-property"]
 CHAPTERS = ["The garden you already have", "A different kind of sharing", "What could grow here?",
@@ -74,7 +75,12 @@ CORR = [
 ]
 ADDED = []
 ADDED_FILE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "the-borrowed-garden-added.json")
-ADDED_LINKS = ["#bg-sharing", "#bg-settle", "#bg-agree", "#explore-providers", "#bg-future", "#bg-grow",
+# Founder-approved noticeboard navigation, 28 Dec 2026.
+GALLERY = re.compile(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->.*?<!-- BORROWED GARDEN GALLERY · END -->", re.S)
+GALLERY_LINKS = ["borrowed-garden-board.html#space-to-share", "borrowed-garden-board.html#looking-for-space", "#bg-sharing"]
+GALLERY_IMAGES = ["assets/img/faeb58a1d6a8ed1a.jpg", "assets/img/75f721f0513e4f37.jpg",
+                  "assets/disc025/img/DISC-025-HERO-BEFORE.jpg"]
+ADDED_LINKS = GALLERY_LINKS + ["#bg-sharing", "#bg-settle", "#bg-agree", "#explore-providers", "#bg-future", "#bg-grow",
                "your-plot.html?myplot=1", "https://wa.me/353834036695",
                "borrowed-garden-board.html"]   # the noticeboard (release candidate, 4 Nov 2026)
 ADDED_IDS = ["lg-ch01", "lg-ch02", "lg-ch03", "lg-ch04", "lg-ch05", "lg-ch06", "bg-sharing", "bg-grow", "bg-settle",
@@ -185,6 +191,13 @@ def check(src, base):
     elif 'data-start="100"' not in m.group(0) or len(re.findall(r"<img\b", m.group(0))) < 2:
         bad.append("S the slider must start at BEFORE with two images")
     # C
+    galleries = GALLERY.findall(body)
+    if len(galleries) != 1:
+        bad.append("L exactly one gallery navigation is required")
+    else:
+        gallery = parse(galleries[0])
+        if gallery.links != GALLERY_LINKS or gallery.imgs != GALLERY_IMAGES:
+            bad.append("L gallery destinations or cover images changed")
     p = parse(body)
     have, want = Counter(p.out), Counter(base["blocks"])
     for r in REMOVED:
@@ -225,7 +238,7 @@ def check(src, base):
         bad.append("L undeclared link: " + l)
     for i in base["imgs"]:
         if i not in imgs: bad.append("L image lost: " + i)
-    for i in imgs - set(base["imgs"]) - set(added_imgs):
+    for i in imgs - set(base["imgs"]) - set(added_imgs) - set(GALLERY_IMAGES):
         bad.append("L undeclared image: " + i)
     for i in base["ids"]:
         if i not in ids: bad.append("L id lost: " + i)
