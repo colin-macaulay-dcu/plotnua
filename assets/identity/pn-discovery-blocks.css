@@ -5,12 +5,17 @@
   --discovery-block-radius: 20px;
   --discovery-block-gap: clamp(18px, 3vw, 36px);
 }
+.pn-discovery-clean-layout .pn-discovery-story,
 .pn-discovery-clean-layout .pn-discovery-block,
 .pn-discovery-clean-layout .pn-discovery-information,
 .pn-discovery-clean-layout .pn-discovery-practical {
   border: 1px solid var(--discovery-block-line);
   border-radius: var(--discovery-block-radius);
   background-color: var(--discovery-block-wash);
+}
+.pn-discovery-clean-layout .pn-discovery-story {
+  margin-block: var(--discovery-block-gap);
+  padding-inline: clamp(12px, 2.5vw, 28px);
 }
 .pn-discovery-clean-layout main .pn-discovery-block {
   border-inline: 0;
