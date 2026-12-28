@@ -69,6 +69,38 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/suppliers/dd-kitchens-carpentry/wall-bed-closed.webp",
+      "sha256": "43e69099f7263d4369b6cf36465005d88815370469dfa476f2b787929679d6b0",
+      "bytes": 75714,
+      "pixels": [
+        1000,
+        1250
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-DD-CARPENTRY",
+        "atlas_permission_ref": "IPO-DD-CARPENTRY-20261228"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided DD-Wall-Bed-Closed.jpg. Converted to WebP without cropping; metadata removed."
+    },
+    {
+      "asset": "assets/suppliers/dd-kitchens-carpentry/wall-bed-open.webp",
+      "sha256": "7cf96e24dc83b8c22d083234e73fbbfe71a26f03ca9f62a5748b8c81fb8e80ad",
+      "bytes": 18516,
+      "pixels": [
+        335,
+        559
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-DD-CARPENTRY",
+        "atlas_permission_ref": "IPO-DD-CARPENTRY-20261228"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided DD-Wall-Bed-Open.jpg (still from D&D Kitchens Carpentry’s Instagram reel). Converted to WebP without cropping; metadata removed."
+    },
+    {
       "asset": "assets/disc008/img/pods-breta-b27e32889d9c.jpg",
       "sha256": "b27e32889d9cf1e5e723c67f6d776969b56200d150905c0bb928a87ee08e0c42",
       "bytes": 373384,
