@@ -13,7 +13,7 @@ telephone number, Eircode, house number or markup; dates only; only the allowed 
 No monetisation field is accepted: the snapshot cannot carry a tier, a featured date or an account, and listings are
 shown newest first, by date only.
 
-Two people, two sides: "I have space" and "I want space" are visually distinct and filterable, with county and area.
+The shared gallery links to the two listing categories and to a separate information panel.
 Contact between participants is NOT switched on: listings carry a reference and the page says contact opens later.
 
   python3 atlas-tools/build-garden-board.py                build into the repository
@@ -137,44 +137,39 @@ def form():
             '</form></section>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
 
 
-def body(listings):
+def body(listings, gallery):
     counties = sorted({l["county"] for l in listings})
-    have = sum(1 for l in listings if l["kind"] == "have")
-    want = len(listings) - have
-    cards = "".join(card(l) for l in listings) or ""
-    empty = ('<p class="gb-empty" id="gbEmpty">No listings yet. Be the first: <a href="#post">post a listing, free</a>.</p>' if not listings else
-             '<p class="gb-empty" id="gbEmpty" hidden>No listings match. Try another county, or post one yourself.</p>')
-    sides = ('<ul class="gb-sides" role="list"><li class="is-have"><b>%d</b> I have space</li><li class="is-want"><b>%d</b> I want space</li></ul>' % (have, want)) if listings else ''
+    cards = "".join(card(l) for l in listings)
     preview = '<p class="gb-preview">Private preview &middot; not public</p>' if PREVIEW else ""
+    gallery = gallery.replace('href="borrowed-garden-board.html#', 'href="#').replace('href="#bg-sharing"', 'href="#board-information"')
     return ('<main class="gb" id="pn-main">\n'
             '<div class="article lg-ch-wrap gb-top">%s\n'
-            '  <div class="lg-chapter"><span class="lg-plot" aria-hidden="true"><span>&nbsp;</span></span><p class="lg-kicker">The Borrowed Garden &middot; Noticeboard</p></div>\n'
-            '  <h1 class="lg-title">Garden space, shared locally.</h1>\n'
-            '  <p class="lg-stand">Two sides of one idea: people with ground they barely use, and people nearby looking for somewhere to grow. '
-            'Listings are free and show a general area only. <a href="discovery-the-borrowed-garden.html">Read The Borrowed Garden first</a>.</p>\n'
-            '  <div class="gb-act"><a class="gb-cta" href="#post">Post a listing &mdash; Free</a>'
-            '%s</div>\n'
-            '  <ul class="gb-status" role="list" aria-label="How the noticeboard works">'
-            '<li><b>Free.</b> Listing costs nothing.</li>'
-            '<li><b>Reviewed.</b> PlotNua reads every listing before it appears.</li>'
-            '<li><b>No contact yet.</b> People can&rsquo;t contact each other through the noticeboard yet.</li>'
-            '<li><b>Your arrangement.</b> PlotNua doesn&rsquo;t arrange garden-sharing agreements.</li></ul>\n'
-            '</div>\n'
+            '  <h1 class="lg-title">The Borrowed Garden</h1>\n'
+            '  <p class="lg-stand">Share a garden patch or find somewhere nearby to grow.</p>\n'
+            '  <div class="gb-act"><a class="gb-cta" href="#post">Post a free listing</a></div>\n'
+            '</div>\n%s\n'
             '<div class="article gb-body">\n'
+            '  <section id="gb-results" aria-labelledby="gbResultsTitle">\n'
+            '  <span class="gb-route-anchor" id="space-to-share"></span><span class="gb-route-anchor" id="looking-for-space"></span>\n'
+            '  <div class="gb-results-head"><h2 class="gb-h2" id="gbResultsTitle">All listings</h2>'
+            '<a id="gbAll" href="#gb-results" hidden>See all listings</a></div>\n'
             '  <div class="gb-filters" role="group" aria-label="Filter the noticeboard">\n'
-            '    <div class="gb-seg" role="radiogroup" aria-label="Show"><button type="button" data-k="all" aria-pressed="true">All</button>'
-            '<button type="button" data-k="have" aria-pressed="false">I have space</button><button type="button" data-k="want" aria-pressed="false">I want space</button></div>\n'
             '    <div><label class="gb-l" for="gbFCounty">County</label><select id="gbFCounty"><option value="">All counties</option>%s</select></div>\n'
             '    <div><label class="gb-l" for="gbFArea">Area</label><select id="gbFArea" disabled><option value="">All areas</option></select></div>\n'
             '  </div>\n'
             '  <p class="gb-showing" id="gbShowing" aria-live="polite"></p>\n'
-            '  <ul class="gb-list" id="gbList" role="list">%s</ul>\n  %s\n'
-            '  <div class="gb-limits"><p>Listings show a general area only, never names, addresses or contact details, and come down after 90 days. '
-            'Nothing here is checked or inspected by PlotNua, and anything two people later agree is between them. '
-            'Before agreeing anything, read <a href="discovery-the-borrowed-garden.html#bg-agree">what to settle first</a>. '
-            '<a href="privacy.html#borrowed-garden-noticeboard">How listings are handled</a> &middot; <a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></div>\n'
+            '  <ul class="gb-list" id="gbList" role="list">%s</ul>\n'
+            '  <p class="gb-empty" id="gbEmpty">No listings yet. <a href="#post">Post a free listing</a>.</p>\n'
+            '  </section>\n'
+            '  <details class="gb-limits" id="board-information"><summary>Information</summary>'
+            '<p>PlotNua reviews each listing. Only the general area is shown. Listings come down after 90 days. '
+            'You can browse by county and area. Contact through the noticeboard isn&rsquo;t open yet.</p>'
+            '<p><a href="discovery-the-borrowed-garden.html#bg-sharing">How garden sharing works</a> &middot; '
+            '<a href="discovery-the-borrowed-garden.html#bg-agree">What to agree before sharing</a> &middot; '
+            '<a href="privacy.html#borrowed-garden-noticeboard">Listing privacy</a> &middot; '
+            '<a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></details>\n'
             '  %s\n'
-            '</div>\n</main>\n' % (preview, sides, "".join("<option>%s</option>" % E(c) for c in counties), cards, empty, form()))
+            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, form()))
 
 
 PAGE_CSS = """<style>
@@ -184,25 +179,21 @@ body.pn-id.pn-pd .gb-top{ padding-top:clamp(40px,6vw,88px); }
 body.pn-id.pn-pd .gb-top .lg-plot > span{ font-size:22px; }
 body.pn-id.pn-pd .gb-top .lg-stand a{ color:#E8A88A; }
 body.pn-id.pn-pd .gb-preview{ display:inline-block; margin:0 0 18px; padding:6px 10px; border:1px solid #CF8566; color:#F0C2A9; font:700 11px/1 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; }
-.gb-sides{ list-style:none; display:flex; gap:12px; flex-wrap:wrap; margin:22px 0 0; padding:0; }
-body.pn-id.pn-pd .gb-sides li{ font:600 14px/1.2 var(--p4-sans); color:var(--p4-ivory); padding:10px 14px; border-radius:999px; border:1px solid var(--bg-line,#37422D); }
-body.pn-id.pn-pd .gb-sides b{ font-family:var(--p4-serif); font-weight:400; font-size:22px; margin-right:6px; }
-body.pn-id.pn-pd .gb-sides .is-have{ border-color:#A3BE7E; } body.pn-id.pn-pd .gb-sides .is-want{ border-color:#D2AE6E; }
 .gb-act{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; margin:26px 0 0; }
-.gb-act .gb-sides{ margin:0; }
 body.pn-id.pn-pd .gb-cta{ display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 28px; border-radius:999px; background:var(--p4-terra,#CF8566); color:var(--p4-anth,#1B1C1E); font:700 16px/1 var(--p4-sans); text-decoration:none; }
 body.pn-id.pn-pd .gb-cta:hover{ background:var(--p4-terra-hover,#E09A7C); }
 body.pn-id.pn-pd .gb-cta:focus-visible{ outline:2px solid var(--p4-ivory); outline-offset:3px; }
-.gb-status{ list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:980px; }
-body.pn-id.pn-pd .gb-status li{ padding:12px 14px; border:1px solid var(--bg-line,#37422D); border-radius:4px; font:400 14.5px/1.45 var(--p4-sans); color:var(--p4-stone); }
-body.pn-id.pn-pd .gb-status b{ display:block; color:var(--p4-ivory); font-weight:700; margin-bottom:2px; }
 #post{ scroll-margin-top:90px; }
-body.pn-id.pn-pd .gb-body{ padding-top:clamp(28px,3vw,44px); }
-.gb-filters{ display:grid; grid-template-columns:auto 1fr 1fr; gap:14px 18px; align-items:end; padding:18px; border:1px solid var(--bg-line,#37422D); border-radius:4px; background:var(--bg-field,#1F241B); }
-.gb-seg{ display:flex; border:1px solid var(--bg-line,#37422D); border-radius:999px; overflow:hidden; align-self:end; }
-body.pn-id.pn-pd .gb-seg button{ min-height:44px; padding:0 16px; background:none; border:0; color:var(--p4-stone); font:600 14px/1 var(--p4-sans); cursor:pointer; }
-body.pn-id.pn-pd .gb-seg button[aria-pressed="true"]{ background:var(--p4-ivory); color:var(--p4-anth); }
-body.pn-id.pn-pd .gb-seg button:focus-visible{ outline:2px solid #CF8566; outline-offset:-2px; }
+body.pn-id.pn-pd .gb-body{ padding-top:0; }
+#gb-results, #board-information, .gb-route-anchor{ scroll-margin-top:100px; }
+.gb-route-anchor{ display:block; }
+.gb-results-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 18px; margin-bottom:14px; }
+body.pn-id.pn-pd .gb-results-head a{ color:#CFE0B4; }
+body.pn-id.pn-pd .gb-limits summary{ cursor:pointer; font-weight:700; color:var(--p4-ivory); }
+body.pn-id.pn-pd .gb-limits[open] summary{ margin-bottom:10px; }
+body.pn-id.pn-pd .gb-limits p + p{ margin-top:10px; }
+@media (max-width:1023px){ .gb-list{ grid-template-columns:1fr 1fr; } }
+.gb-filters{ display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; align-items:end; padding:18px; border:1px solid var(--bg-line,#37422D); border-radius:4px; background:var(--bg-field,#1F241B); }
 body.pn-id.pn-pd .gb-l{ display:block; margin:0 0 6px; font:700 12px/1.2 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--bg-amber-2,#CFE0B4); }
 body.pn-id.pn-pd .gb select, body.pn-id.pn-pd .gb input[type="text"], body.pn-id.pn-pd .gb input:not([type]), body.pn-id.pn-pd .gb input[type="email"], body.pn-id.pn-pd .gb textarea{
   width:100%; box-sizing:border-box; min-height:46px; padding:10px 12px; background:#151815; color:var(--p4-ivory); border:1px solid #4A4B4F; border-radius:3px; font:400 16px/1.4 var(--p4-sans); }
@@ -247,14 +238,10 @@ body.pn-id.pn-pd .gb-btn{ min-height:52px; padding:0 26px; border:0; border-radi
 body.pn-id.pn-pd .gb-btn:disabled{ opacity:.6; cursor:wait; }
 body.pn-id.pn-pd .gb-result{ margin:16px 0 0; padding:12px 14px; border-radius:3px; background:rgba(163,190,126,.12); color:var(--p4-ivory); }
 body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
-@media (max-width:1023px){ .gb-status{ grid-template-columns:1fr 1fr; } .gb-list{ grid-template-columns:1fr 1fr; } .gb-filters{ grid-template-columns:1fr 1fr; } .gb-seg{ grid-column:1 / -1; justify-self:start; } }
 @media (max-width:719px){
   .gb-list, .gb-two, .gb-side{ grid-template-columns:1fr; }
   .gb-act{ flex-direction:column; align-items:stretch; } body.pn-id.pn-pd .gb-cta{ width:100%; }
-  .gb-status{ grid-template-columns:1fr 1fr; gap:8px; } body.pn-id.pn-pd .gb-status li{ padding:10px 11px; font-size:13.5px; }
   .gb-filters{ grid-template-columns:1fr; padding:14px; gap:12px; }
-  .gb-seg{ justify-self:stretch; } body.pn-id.pn-pd .gb-seg button{ flex:1; }
-  body.pn-id.pn-pd .gb-seg button{ padding:0 12px; font-size:13.5px; }
   body.pn-id.pn-pd .gb-card{ padding:18px 16px 16px; }
 }
 </style>
@@ -265,10 +252,25 @@ PAGE_JS = """<script>
 (function () {
   var list = document.getElementById('gbList'); if (!list) return;
   var cards = [].slice.call(list.querySelectorAll('.gb-card'));
-  var seg = [].slice.call(document.querySelectorAll('.gb-seg button'));
   var fc = document.getElementById('gbFCounty'), fa = document.getElementById('gbFArea');
   var showing = document.getElementById('gbShowing'), empty = document.getElementById('gbEmpty');
   var kind = 'all';
+  function selectSide() {
+    var hash = window.location.hash;
+    if (hash === '#board-information') {
+      information.open = true;
+      return;
+    }
+    if (hash !== '#space-to-share' && hash !== '#looking-for-space' && hash && hash !== '#gb-results') return;
+    kind = hash === '#space-to-share' ? 'have' : hash === '#looking-for-space' ? 'want' : 'all';
+    heading.textContent = kind === 'have' ? 'Space to share' : kind === 'want' ? 'Looking for space' : 'All listings';
+    all.hidden = kind === 'all';
+    tiles.forEach(function (tile) {
+      if (tile.dataset.boardSide === kind) tile.setAttribute('aria-current', 'true');
+      else tile.removeAttribute('aria-current');
+    });
+    apply();
+  }
   function areas() {
     var c = fc.value, seen = {}, opts = ['<option value="">All areas</option>'];
     cards.forEach(function (x) { if (c && x.dataset.county === c && !seen[x.dataset.area]) { seen[x.dataset.area] = 1; } });
@@ -282,12 +284,14 @@ PAGE_JS = """<script>
       x.hidden = !ok; if (ok) n++;
     });
     empty.hidden = n !== 0;
+    empty.firstChild.nodeValue = cards.length ? 'No listings match these filters. ' : 'No listings yet. ';
     showing.textContent = cards.length ? 'Showing ' + n + ' of ' + cards.length + ' listing' + (cards.length === 1 ? '' : 's') + '.' : '';
   }
-  seg.forEach(function (b) { b.addEventListener('click', function () { kind = b.dataset.k; seg.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); apply(); }); });
+  window.addEventListener('hashchange', selectSide);
   fc.addEventListener('change', function () { areas(); apply(); });
   fa.addEventListener('change', apply);
   apply();
+  selectSide();
   var f = document.getElementById('gbForm'); if (!f) return;
   var t = f.querySelector('[name="t"]'); t.value = String(Date.now());
   var ta = document.getElementById('gbText'), cnt = document.getElementById('gbCount');
@@ -331,7 +335,9 @@ def page(shell, listings):
     # Discoveries and footer below stay exactly as the Discovery has them.
     i = t.index('<header class="d-hero')
     j = t.index('<section class="related reveal">')
-    t = t[:i] + body(listings) + "\n" + t[j:]
+    gallery = re.search(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN GALLERY · END -->", t, re.S)
+    if not gallery: die("Discovery shell: Borrowed Garden gallery missing")
+    t = t[:i] + body(listings, gallery.group(1)) + "\n" + t[j:]
     t = t.replace("</head>", PAGE_CSS + "</head>", 1)
     k = t.rindex("</body>"); t = t[:k] + PAGE_JS + t[k:]
     banner = not H.has_own_banner(t[t.index("<body"):])
