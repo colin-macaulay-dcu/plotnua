@@ -1,0 +1,59 @@
+body.pn-id.pn-pd .bg-gallery {
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 48px));
+  margin: clamp(24px, 4vw, 52px) auto;
+}
+.bg-gallery .bg-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+body.pn-id.pn-pd .bg-gallery .bg-gallery-tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid #53634c;
+  border-radius: 14px;
+  background: #222c22;
+  color: #f5eddf;
+  text-decoration: none;
+}
+body.pn-id.pn-pd .bg-gallery .bg-gallery-tile:hover,
+body.pn-id.pn-pd .bg-gallery .bg-gallery-tile[aria-current="true"] { border-color: #d7e5a5; }
+body.pn-id.pn-pd .bg-gallery .bg-gallery-tile:focus-visible { outline: 2px solid #d7e5a5; outline-offset: 3px; }
+.bg-gallery-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+}
+.bg-gallery-tile:nth-child(2) img { object-position: 55% 48%; }
+.bg-gallery-tile:nth-child(3) img { object-position: 46% 52%; }
+.bg-gallery-copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.7vw, 22px);
+}
+.bg-gallery-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  color: #d7e5a5;
+  font: 400 clamp(1.7rem, 3.15vw, 3.3rem)/1.02 var(--p4-serif, Georgia, serif);
+}
+.bg-gallery-title span { font: 400 1rem/1 system-ui, sans-serif; }
+.bg-gallery-tile:nth-child(2) .bg-gallery-title { color: #f0cb9a; }
+.bg-gallery-tile:nth-child(3) .bg-gallery-title { color: #f5eddf; }
+.bg-gallery-description { margin-top: 6px; color: #ded8cc; font-size: .92rem; }
+.bg-gallery small { display: block; margin-top: 8px; color: #d1c9be; }
+@media (max-width: 700px) {
+  body.pn-id.pn-pd .bg-gallery { width: calc(100% - 28px); }
+  .bg-gallery .bg-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.pn-id.pn-pd .bg-gallery .bg-gallery-tile:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(105px, 32%) 1fr;
+    grid-template-rows: 1fr;
+  }
+  .bg-gallery-tile:last-child img { height: 100%; aspect-ratio: auto; }
+}
