@@ -35,6 +35,14 @@ OG = ('\n<meta property="og:image" content="https://plotnua.ie/plotart/assets/ca
       'imagesrcset="../assets/campaign/original-art-for-everyone-720.webp 720w, ../assets/campaign/original-art-for-everyone-1086.webp 1086w" '
       'imagesizes="(max-width: 900px) min(560px, 92vw), 620px">') % html.escape(POSTER_ALT)
 
+TITLE_STYLE = """
+<style>
+.oafe-title{ margin-bottom:clamp(36px, 5vw, 72px); }
+.oafe-title h1{ color:var(--oafe-anth); font-size:clamp(64px, 10vw, 120px); line-height:.9; margin:0 0 20px; }
+.oafe-title p{ color:var(--oafe-anth-2); font-size:18px; margin:0; }
+.oafe-title p + p{ margin-top:6px; }
+</style>"""
+
 BODY = """<div class="oafe">
   <div class="oafe-title">
     <h1>LotArt</h1>
@@ -94,7 +102,7 @@ def main(root):
             print("removed", out)
         return
     _p, doc = S.artist_page(PATH, TITLE, DESC, BODY, scripts=("plotart.js",), current="oafe", fine=FINE,
-                            styles=("../assets/oafe.css",), body_class="pa-oafe", head_extra=OG)
+                            styles=("../assets/oafe.css",), body_class="pa-oafe", head_extra=OG + TITLE_STYLE)
     doc = doc.replace('<meta name="theme-color" content="#27282A">', '<meta name="theme-color" content="#F4F0EB">', 1)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
