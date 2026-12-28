@@ -97,6 +97,7 @@
   }
 
   const ROOMS = {
+    imageTooltips: 'rooms',
     title: 'Garden Rooms',
     words: { group: 'range', groups: 'ranges', item: 'building', items: 'buildings', viewRange: 'View range', allLink: 'All garden rooms' },
     groups: D.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
@@ -168,6 +169,7 @@
   const hSort = (p, s) => p.price.lo == null ? Infinity : (s.sort === 'desc' ? -p.price.hi : p.price.lo);
   const hNote = (p, s) => s.price === 'any' || p.price.lo == null ? '' : 'What the price covers is not recorded: not an installed total';
   const HOMES = {
+    imageTooltips: 'homes',
     title: 'Garden Homes',
     words: { group: 'range', groups: 'ranges', item: 'home', items: 'homes', viewRange: 'View range', allLink: 'All garden homes' },
     groups: H.makers.map(m => ({ key: m.key, name: m.name, items: m.products })),
