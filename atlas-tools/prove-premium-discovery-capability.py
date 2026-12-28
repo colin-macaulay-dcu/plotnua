@@ -37,12 +37,13 @@ ok(rc == 0, "control: the unmodified page passes (%s)" % line[:70])
 
 MUT = [
  ("P1 title edited", lambda d: sub(d, "<title>A Home for Art", "<title>A Home For Art")),
- ("P2 a comparison image swapped", lambda d: sub(d, 'src="assets/disc023/img/art-room-possible.webp"', 'src="assets/disc023/img/old.webp"')),
- ("P3 a tile image swapped", lambda d: sub(d, 'polsmak-protestant-row.jpg', 'old-artwork.jpg')),
+ ("P2 the hero painting swapped", lambda d: sub(d, 'src="assets/disc023/img/polsmak-protestant-row.jpg"', 'src="assets/disc023/img/old.webp"')),
+ ("P3 the Live with art tile image swapped", lambda d: sub(d, 'art-room-possible.webp', 'old-artwork.webp')),
+ ("P3 a tile image tooltip restored", lambda d: sub(d, '<div class="cards" data-image-info-managed>', '<div class="cards">')),
  ("P3 the space check route changed", lambda d: sub(d, 'disc024-open-your-home-to-art.html?start=1', 'disc024-open-your-home-to-art.html')),
  ("P3 the private arrangement caution removed", lambda d: sub(d, 'PlotNua does not currently arrange artwork loans, rentals or placements.', '')),
  ("P4 in-place dialog replaced with anchor scrolling", lambda d: sub(d, 'panel.showModal()', 'panel.scrollIntoView()')),
- ("P5 full artwork fit removed", lambda d: sub(d, 'object-fit:contain;background:#191918', 'object-fit:cover;background:#191918')),
+ ("P5 centring removed from the pop-ups", lambda d: sub(d, 'position:fixed;inset:0;margin:auto;background:', 'position:fixed;inset:0;margin:0;background:')),
  ("P6 older article added below the tiles", lambda d: sub(d, '</main>', '</main><section><p>More content</p></section>')),
  ("P7 legacy opener restored", lambda d: sub(d, '<!-- PN-HFA-TILES START -->', '<!-- What if a room you rarely use -->')),
 ]

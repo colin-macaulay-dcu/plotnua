@@ -318,12 +318,11 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 .tile{display:grid;grid-template-rows:auto 1fr;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--hfa-line);border-radius:8px;overflow:hidden;background:var(--hfa-panel);transition:border-color .18s,background .18s}
 .tile:hover{border-color:var(--hfa-accent);background:#2e2b27}
 .tile img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.tile[data-option="live-with-art"] img{object-fit:contain;background:#191918}
 .tile-info{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .35rem;padding:clamp(.72rem,1.55vw,1.2rem)}
 .tile-title{font:clamp(1.58rem,2.4vw,2.3rem)/1.02 var(--hfa-serif)}
 .tile-summary{grid-column:1/-1;color:var(--hfa-muted);font-size:.88rem;margin:0}
 .tile-arrow{display:grid;place-items:center;width:1.65rem;height:1.65rem;border:1px solid #746754;border-radius:50%;color:var(--hfa-accent);font:1rem Arial,sans-serif}
-dialog.hfa-panel{background:var(--hfa-panel);color:var(--hfa-ink);width:min(690px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:1px solid #665b4c;border-radius:12px;box-shadow:0 20px 70px #0008;overflow:auto;overscroll-behavior:contain}
+dialog.hfa-panel{position:fixed;inset:0;margin:auto;background:var(--hfa-panel);color:var(--hfa-ink);width:min(690px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:1px solid #665b4c;border-radius:12px;box-shadow:0 20px 70px #0008;overflow:auto;overscroll-behavior:contain}
 dialog.hfa-panel::backdrop{background:#121110a8}
 .dialog-head{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--hfa-panel);padding:1rem clamp(1rem,4vw,2rem);border-bottom:1px solid var(--hfa-line)}
 .dialog-head h2{font-size:clamp(2rem,4vw,3.2rem)}
@@ -345,7 +344,7 @@ dialog.hfa-panel::backdrop{background:#121110a8}
 .hfa-layout :is(h2,h3){font-family:var(--hfa-serif);font-weight:400;line-height:1.04;margin:0}
 .hfa-layout .hfa-options h2{margin-bottom:1.15rem}
 .hfa-layout button{color:inherit;font:inherit;cursor:pointer}
-.hfa-layout :focus-visible{outline:2px solid #e8ba84;outline-offset:4px}
+.hfa-layout button:focus-visible{outline:2px solid #e8ba84;outline-offset:4px}
 .hfa-layout .dismiss{font:1.55rem Arial,sans-serif}
 .hfa-layout .dialog-head h2{font-size:clamp(2rem,4vw,3.2rem)}
 .hfa-layout .hfa-options h2{font-size:clamp(2.15rem,4.2vw,3.5rem)}
@@ -355,6 +354,18 @@ dialog.hfa-panel::backdrop{background:#121110a8}
 html:has(.hfa-panel[open]){overflow:hidden}
 body.pn-id.pn-pd:has(.hfa-layout) .d-hero.hfa-hero.pn-hero-compare{height:clamp(480px,65svh,690px);min-height:0}
 body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
+/* Match the cover sizing and object position of the room photograph. */
+#hfaHeroCompare .pn-compare__possible{container-type:size}
+#hfaHeroCompare .hfa-art-position{
+  position:absolute;left:var(--hfa-focus-x);top:var(--hfa-focus-y);
+  width:max(100cqw,155.4672cqh);aspect-ratio:1564/1006;
+  transform:translate(calc(-1 * var(--hfa-focus-x)),calc(-1 * var(--hfa-focus-y)));
+  pointer-events:none
+}
+body.pn-id.pn-pd #hfaHeroCompare .hfa-hero-art{
+  position:absolute;left:35.7%;top:12%;width:32.6%;height:auto;
+  object-fit:contain;box-shadow:2px 6px 12px #291b1370
+}
 @media(max-width:950px){.hfa-layout .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1024px) and (orientation:portrait), (max-width:719px){
   body.pn-id.pn-pd:has(.hfa-layout) .d-hero.hfa-hero.pn-hero-compare{height:auto}
@@ -429,13 +440,16 @@ body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
 
 <header class="d-hero hfa-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">A Home for Art</span></div>
-  <figure class="pn-compare pn-compare--hero" id="hfaHeroCompare" data-start="100" data-subject="the room" data-line-fade-under="#dHeroCopy" style="--pnc-focus:53% 20%">
+  <figure class="pn-compare pn-compare--hero" id="hfaHeroCompare" data-start="100" data-subject="the room" data-line-fade-under="#dHeroCopy" style="--hfa-focus-x:53%;--hfa-focus-y:20%;--pnc-focus:var(--hfa-focus-x) var(--hfa-focus-y)">
     <div class="pn-compare__stage">
       <div class="pn-compare__possible">
         <picture>
 
-          <img id="dHeroImg" class="on" src="assets/disc023/img/art-room-possible.webp" width="1564" height="1006" decoding="async" alt="Possible: Colin MacAulay’s abstract painting displayed above a sofa.">
+          <img id="dHeroImg" class="on" src="assets/disc023/img/art-room-before.jpg" width="1564" height="1006" decoding="async" alt="Possible: Polsmak / Protestant Row by Colin MacAulay displayed above the sofa.">
         </picture>
+        <div class="hfa-art-position" aria-hidden="true">
+          <img class="hfa-hero-art" src="assets/disc023/img/polsmak-protestant-row.jpg" width="720" height="544" alt="" decoding="async">
+        </div>
       </div>
       <div class="pn-compare__before">
         <picture>
@@ -448,7 +462,7 @@ body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
       <p class="pn-compare__tag is-before" aria-hidden="true">Before</p>
       <p class="pn-compare__tag is-possible" aria-hidden="true">Possible</p>
       <input class="pn-compare__range" type="range" min="0" max="100" step="1" value="100" aria-describedby="hfaHeroCompareKeys"
-             aria-label="Compare the living room with its wall empty and with Colin MacAulay’s original painting above the sofa. Higher values show more of the room before."
+             aria-label="Compare the living room with its wall empty and with Polsmak / Protestant Row by Colin MacAulay above the sofa. Higher values show more of the room before."
              aria-valuetext="Showing the room before">
     </div>
     <div class="pn-compare__bar">
@@ -475,12 +489,12 @@ body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
 <div class="hfa-layout">
   <section class="hfa-options" aria-labelledby="options-title">
     <h2 id="options-title">Ways to make room for art</h2>
-    <div class="cards">
+    <div class="cards" data-image-info-managed>
       <button class="tile" type="button" data-option="open-your-home-to-art" aria-haspopup="dialog" aria-controls="host-panel">
         <img loading="lazy" decoding="async" src="assets/img/dfb125ba9dd7cd87.jpg" alt=""><span class="tile-info"><span class="tile-title">Open your home to art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Offer an artist a wall, storage space or an occasional viewing.</span></span>
       </button>
       <button class="tile" type="button" data-option="live-with-art" aria-haspopup="dialog" aria-controls="live-panel">
-        <img loading="lazy" decoding="async" src="assets/disc023/img/polsmak-protestant-row.jpg" alt="Polsmak / Protestant Row, an original painting by Colin MacAulay."><span class="tile-info"><span class="tile-title">Live with art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Explore a home trial, a private viewing or a short rental.</span></span>
+        <img loading="lazy" decoding="async" src="assets/disc023/img/art-room-possible.webp" alt="Colin MacAulay’s abstract painting above a sofa in an illustrative room."><span class="tile-info"><span class="tile-title">Live with art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Explore a home trial, a private viewing or a short rental.</span></span>
       </button>
       <button class="tile" type="button" data-option="discover-and-own" aria-haspopup="dialog" aria-controls="own-panel">
         <img loading="lazy" decoding="async" src="assets/img/6442d19ec2dd1df0.jpg" alt=""><span class="tile-info"><span class="tile-title">Discover &amp; own</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Find, buy or commission original Irish art for your home.</span></span>
@@ -508,7 +522,7 @@ body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
 <dialog class="hfa-panel" id="live-panel" aria-labelledby="live-title">
   <div class="dialog-head"><h2 id="live-title">Live with art</h2><button type="button" class="dismiss" aria-label="Close option" autofocus>×</button></div>
   <div class="dialog-body">
-    <p class="fine-print">Tile artwork: <cite>Polsmak / Protestant Row</cite> by Colin MacAulay.</p>
+    <p class="fine-print">Tile artwork by Colin MacAulay, shown in an illustrative room.</p>
     <p>Seeing art in the room where you spend time can help you judge its scale and how it looks in changing light. Ask the artist or gallery which arrangements they offer.</p>
     <div class="blocks">
       <section class="block"><h3>Try a piece at home</h3><p>Ask whether a work is available on approval for a few days. Agree when you’ll decide, who pays for transport and how the work is covered during the trial.</p></section>
