@@ -69,6 +69,49 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/ce807228f6b2344c.jpg",
+      "sha256": "ce807228f6b2344c2996de456d23c1e35fbc4f5df8e901e8ce2616d66425befe",
+      "bytes": 595021,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat concept illustration of the documented Iglucraft Single Iglusauna in a wood-fired configuration.",
+      "decision_ref": "PN-FDR-2026-12-28-GARDEN-RETREAT-IGLUCRAFT-SINGLE",
+      "product_key": "reccDWcPtFi0Lcy6E",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-28"
+      },
+      "prompt": "Create one photoreal original architectural catalogue illustration, landscape 4:3, of the documented wood-fired Iglucraft Single Iglusauna from this written spec only. A compact handmade Estonian igloo sauna exactly 2.4 m wide and 2.4 m deep, 2.53 m to crown. The body looks like a vertically sided circular timber drum whose shoulders roll in abruptly above midheight into a relatively shallow rounded dome; nearly vertical lower sides. Dark warm weathered brown natural uneven thick split shingles cover the entire drum and dome. Use around seven clearly distinct courses of LONG narrow vertical shingles on the whole visible height, each lower course about 30–38 cm high in scale, then the upper courses wrap and narrow towards the crown; hand split texture, some darker cooled timber and slightly coppery reddish-brown near crown. One inset tall narrow arched natural warm timber door in the face, occupying around a quarter to a third of total width, and three quarters of wall height from its low threshold. Vertical plain boards, arched wooden rim clad with short radially laid shingle steps meeting the shell. The upper window is one small dark genuine semicircle with its horizontal bottom edge; below is opaque vertical timber. Important exact hardware, when viewed from outside: two black iron strap hinges are on the RIGHT edge of the door, one just below window level and one just above threshold; the small dark latch is on the LEFT edge. Include the small understated horizontally projecting wooden grip near the middle of the door. A straight slender brushed-silver flue exits near the centre of the dome, about 0.9 m tall with a tiny dark round rain cap. No extra windows on the visible shell, signs, porch, deck or landscaping obscuring the base. Show the complete silhouette, chimney and base, viewed almost head-on with a modest turn revealing its rounded left side. A new understated Irish garden with meadow grasses, quiet trees and softly diffuse daylight, a simple level site. Natural realistic texture and size, slight weathering, clean professional editorial lens. Center building with generous breathing room around it. No text, advertising graphics, people, border or branding.",
+      "reference_inputs": [],
+      "product_source": "https://iglucraft.com/en/saunas/single",
+      "original": {
+        "filename": "exec-94d9cd20-73e0-4bd6-b8a7-05c7f333e1e0.png",
+        "sha256": "62840c58ee3778a096a646fadc8383785928fae6804a1f9dd8f785fbc90650c0",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "ce807228f6b2344c2996de456d23c1e35fbc4f5df8e901e8ce2616d66425befe"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested an image for the published Single Iglusauna listing. Production approval is recorded on the GitHub release candidate."
+    },
+    {
       "asset": "assets/suppliers/dd-kitchens-carpentry/wall-bed-closed.webp",
       "sha256": "43e69099f7263d4369b6cf36465005d88815370469dfa476f2b787929679d6b0",
       "bytes": 75714,
