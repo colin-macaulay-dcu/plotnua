@@ -55,6 +55,71 @@
     return element;
   }
 
+  const imageDescriptions = {
+    'AI illustration': ['✦', 'This AI-generated image shows how the product might look in a garden. Check the supplier’s photos and specifications for the actual model.'],
+    'Photograph': ['▣', 'A camera photograph. The installation, surroundings and optional extras may vary.'],
+    'Visualisation': ['◇', 'A rendered view showing how the product is intended to look. Check the supplier’s specifications for dimensions and finishes.']
+  };
+  let imageInfoId = 0;
+  let activeImageInfo = null;
+
+  function imageInfo(kind) {
+    const [symbol, description] = imageDescriptions[kind];
+    const wrapper = document.createElement('span');
+    wrapper.className = 'dg-image-info';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dg-chip';
+    button.textContent = kind + ' ⓘ';
+
+    const panel = document.createElement('span');
+    panel.className = 'dg-image-tooltip';
+    panel.id = 'dg-image-tooltip-' + ++imageInfoId;
+    panel.setAttribute('role', 'tooltip');
+    panel.hidden = true;
+    button.setAttribute('aria-describedby', panel.id);
+    const heading = document.createElement('strong');
+    heading.setAttribute('aria-hidden', 'true');
+    const icon = document.createElement('span');
+    icon.className = 'dg-info-icon';
+    icon.textContent = symbol;
+    heading.append(icon, kind);
+    panel.append(heading, description);
+    wrapper.append(button, panel);
+
+    function close() {
+      panel.hidden = true;
+      if (activeImageInfo?.wrapper === wrapper) activeImageInfo = null;
+    }
+    function open() {
+      activeImageInfo?.close();
+      panel.hidden = false;
+      activeImageInfo = { wrapper, close };
+    }
+    wrapper.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') open();
+    });
+    wrapper.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !button.matches(':focus-visible')) close();
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) open();
+    });
+    button.addEventListener('blur', close);
+    button.addEventListener('click', event => {
+      if (panel.hidden || event.pointerType === 'mouse' || event.detail === 0) open();
+      else close();
+    });
+    return wrapper;
+  }
+
+  document.addEventListener('pointerdown', event => {
+    if (activeImageInfo && !activeImageInfo.wrapper.contains(event.target)) activeImageInfo.close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') activeImageInfo?.close();
+  });
+
   function card(product) {
     const item = document.createElement('li');
     const tile = document.createElement('article');
@@ -70,9 +135,7 @@
       img.alt = product.image.alt;
       img.loading = 'lazy';
       img.decoding = 'async';
-      const chip = document.createElement('span');
-      chip.className = 'dg-chip';
-      chip.textContent = product.image.kind;
+      const chip = imageInfo(product.image.kind);
       const credit = product.image.creditHref
         ? link(product.image.creditHref, product.image.credit, 'dg-cap')
         : document.createElement('span');
