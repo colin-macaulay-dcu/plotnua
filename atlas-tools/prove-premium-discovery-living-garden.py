@@ -50,7 +50,7 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 # 21 Dec 2026 (overhaul, draft): the gallery's shared stylesheet, and the page stylesheet's new version
                 '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">',
                 # 27 Dec 2026 (founder-approved 28 Dec, PN-FDR-2026-12-28-LG-IMAGE-TYPE-LABELS): image-type labels, captions and the key above the galleries
-                '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=3">',
+                '<link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=4">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=2">',
                 # 21 Dec 2026 (draft follow-up): three cards, the Wanderlust feature and the "Before you build" guide
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=3">',
@@ -60,8 +60,8 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=9">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
-GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=3"></script>',
-                   '<script src="assets/discovery-gallery/lg-gallery.js?v=6"></script>']
+GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=4"></script>',
+                   '<script src="assets/discovery-gallery/lg-gallery.js?v=7"></script>']
 GALLERY_CSS = [os.path.join(ROOT, "assets", "identity", "pn-lg-editorial.css"), os.path.join(ROOT, "assets", "discovery-gallery", "pn-discovery-gallery.css")]
 ROUTES = ["your-plot.html?discovery=garden-room", "your-plot.html?discovery=residential"]
 INBOUND = ["explore-makers", "maker-index", "planning-conditions", "discover-your-property", "suppliers", "sg-track",

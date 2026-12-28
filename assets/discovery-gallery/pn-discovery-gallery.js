@@ -96,6 +96,59 @@
     const NOTE = { photo: 'Photograph of a real build or display model.', visualisation: 'Digital render of this design.',
                    composite: 'Supplier composite showing an elevation drawing and a photograph.',
                    unconfirmed: 'Image type not yet confirmed.' };
+    const SYMBOL = { ai: '✦', photo: '▣', visualisation: '◇', composite: '▧' };
+    let tooltipId = 0;
+    let activeTooltip;
+    function closeTooltip(){
+      if (activeTooltip) activeTooltip.hidden = true;
+      activeTooltip = null;
+    }
+    function openTooltip(wrapper){
+      closeTooltip();
+      activeTooltip = wrapper.querySelector('[role="tooltip"]');
+      activeTooltip.hidden = false;
+    }
+    if (C.imageTooltips) {
+      const wrappers = e => e.target.closest?.('[data-image-info="' + C.imageTooltips + '"]');
+      root.addEventListener('pointerover', e => {
+        const wrapper = wrappers(e);
+        if (wrapper && e.pointerType === 'mouse' && !wrapper.contains(e.relatedTarget)) openTooltip(wrapper);
+      });
+      root.addEventListener('pointerout', e => {
+        const wrapper = wrappers(e);
+        if (wrapper && e.pointerType === 'mouse' && !wrapper.contains(e.relatedTarget) &&
+            !wrapper.querySelector('button').matches(':focus-visible') && wrapper.contains(activeTooltip)) closeTooltip();
+      });
+      root.addEventListener('focusin', e => {
+        const wrapper = wrappers(e);
+        if (wrapper && e.target.matches(':focus-visible')) openTooltip(wrapper);
+      });
+      root.addEventListener('focusout', e => {
+        const wrapper = wrappers(e);
+        if (wrapper?.contains(activeTooltip)) closeTooltip();
+      });
+      root.addEventListener('click', e => {
+        const wrapper = wrappers(e);
+        if (!wrapper || !e.target.closest('button')) return;
+        if (e.pointerType === 'touch' && wrapper.contains(activeTooltip)) closeTooltip();
+        else openTooltip(wrapper);
+      });
+      document.addEventListener('pointerdown', e => {
+        if (activeTooltip && !activeTooltip.parentElement.contains(e.target)) closeTooltip();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTooltip(); });
+    }
+    function imageChip(im, chip){
+      if (!chip) return '';
+      const klass = 'dg-chip dg-chip--' + esc(im.kind);
+      if (!C.imageTooltips) return '<span class="' + klass + '">' + chip + '</span>';
+      const id = 'dg-tooltip-' + C.imageTooltips + '-' + ++tooltipId;
+      return '<span class="dg-image-info" data-image-info="' + C.imageTooltips + '"><button type="button" class="' + klass +
+        '" aria-describedby="' + id + '">' + chip + ' <span aria-hidden="true">ⓘ</span></button>' +
+        '<span class="dg-image-tooltip" role="tooltip" id="' + id + '" hidden><strong aria-hidden="true">' +
+        SYMBOL[im.kind] + ' ' + chip + '</strong>' +
+        esc(NOTE[im.kind] || im.caption || 'AI-generated concept; details may vary.') + '</span></span>';
+    }
     function media(it, links){
       const im = it.img;
       if (!im || !im.src) return '';                         /* no image: the tile becomes a compact text tile */
@@ -105,7 +158,7 @@
       if (im.kind === 'ai') cap = '<p class="dg-cap">' + esc(im.caption || 'AI-generated concept; details may vary.') + '</p>';
       else if (NOTE[im.kind] || credit) cap = '<p class="dg-cap">' + (NOTE[im.kind] ? '<span class="dg-cap-t">' + NOTE[im.kind] + '</span>' + (credit ? ' ' : '') : '') + credit + '</p>';
       return '<figure class="dg-media"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">' +
-        (chip ? '<span class="dg-chip dg-chip--' + esc(im.kind) + '">' + chip + '</span>' : '') + '</figure>' + cap;
+        imageChip(im, chip) + '</figure>' + cap;
     }
     root.addEventListener('error', e => {
       const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.dg-media')) return;
@@ -166,7 +219,7 @@
           const body = '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             '<' + HT + ' class="dg-name">' + esc(t.g.name) + '</' + HT + '>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
           const go = esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span>';
-          return lc
+          return lc || (C.imageTooltips && TYPE[t.rep.img?.kind])
             ? '<li><div class="dg-tile is-credited" data-group="' + esc(t.g.key) + '">' + media(t.rep, true) + body + '<a class="dg-link dg-stretch" href="' + href + '">' + go + '</a></div></li>'
             : '<li><a class="dg-tile' + (hasImg(t.rep) ? '' : ' is-text') + '" data-group="' + esc(t.g.key) + '" href="' + href + '">' + media(t.rep) + body + '<span class="dg-link">' + go + '</span></a></li>';
         }).join('') + '</ul>' : '<p class="dg-empty">Nothing matches all of these filters.</p>') +
@@ -189,7 +242,7 @@
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
           const href = H('/g/') + esc(g.key) + '/' + esc(it.id) + q, rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
-          return linkedCredit(it)
+          return linkedCredit(it) || (C.imageTooltips && TYPE[it.img?.kind])
             ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<' + HT + ' class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></' + HT + '>' + rest + '</div></li>'
             : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<' + HT + ' class="dg-name">' + esc(v.itemName) + '</' + HT + '>' + rest + '</a></li>';
         }).join('') + '</ul></div>';
