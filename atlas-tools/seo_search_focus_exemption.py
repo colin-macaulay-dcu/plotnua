@@ -53,14 +53,6 @@ DECLARED = {
    [
     "<title>Sharing Garden Space for Growing Food in Ireland | PlotNua</title>\n<meta name=\"description\" content=\"Have unused garden space? Explore lending part of an Irish garden to someone who wants to grow food, including access and practical agreements.\">",
     "<title>Where to Grow Vegetables Without a Garden in Ireland | PlotNua</title>\n<meta name=\"description\" content=\"No garden to grow in? Allotments, community gardens and garden sharing in Ireland, and what a homeowner lending part of a garden should settle first.\">"
-   ],
-   [
-    "body.pn-id.pn-pd .bg-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ display:block; width:100%; height:100%; }\n@media (max-width:1024px) and (orientation:portrait), (max-width:719px){",
-    "body.pn-id.pn-pd .bg-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ display:block; width:100%; height:100%; }\n/* search focus, 6 Dec 2026: the question H1 is longer than the editorial name, so it is set smaller on wide screens to clear the header and the Before label */\n@media (min-width:1025px), (min-width:720px) and (orientation:landscape){ body.pn-id.pn-pd:has(.article-section) .bg-hero.pn-hero-compare .d-hero-copy h1{ font-size:clamp(40px,3.9vw,68px); max-width:17ch; } }\n@media (max-width:1024px) and (orientation:portrait), (max-width:719px){"
-   ],
-   [
-    "    <h1>The Borrowed Garden</h1>",
-    "    <h1>Where can you grow vegetables if you don&rsquo;t have a garden? <span class=\"d-h1-sub\">The Borrowed Garden</span></h1>"
    ]
   ]
  },

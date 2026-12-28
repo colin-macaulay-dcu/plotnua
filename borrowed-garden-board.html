@@ -56,8 +56,6 @@
 <link rel="stylesheet" href="assets/identity/pn-premium-discovery.css">
 <link rel="stylesheet" href="assets/identity/pn-header.css">
 <!-- PLOTNUA IDENTITY v1 · HEAD · END -->
-<link rel="stylesheet" href="assets/identity/pn-compare.css?v=1.3">
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/disc025/img/DISC-025-HERO-BEFORE-960.webp 960w, assets/disc025/img/DISC-025-HERO-BEFORE-1408.webp 1408w" imagesizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)" fetchpriority="high">
 
 <!-- Open Graph -->
 
@@ -824,18 +822,11 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 </style>
 <link rel="stylesheet" href="assets/identity/pn-bg-editorial.css?v=1">
 <link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">
-<link rel="stylesheet" href="assets/components/pn-borrowed-gallery.css?v=1">
+<link rel="stylesheet" href="assets/components/pn-borrowed-gallery.css?v=2">
 <style>
 /* ==== The Borrowed Garden noticeboard (MVP, 4 Nov 2026) · page-local, on the Discovery's identity and pn-bg-editorial ==== */
 body.pn-id.pn-pd .gb{ padding-bottom:clamp(56px,7vw,112px); }
-body.pn-id.pn-pd .gb-top{ padding-top:clamp(40px,6vw,88px); }
-body.pn-id.pn-pd .gb-top .lg-plot > span{ font-size:22px; }
-body.pn-id.pn-pd .gb-top .lg-stand a{ color:#E8A88A; }
 body.pn-id.pn-pd .gb-preview{ display:inline-block; margin:0 0 18px; padding:6px 10px; border:1px solid #CF8566; color:#F0C2A9; font:700 11px/1 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; }
-.gb-act{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; margin:26px 0 0; }
-body.pn-id.pn-pd .gb-cta{ display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 28px; border-radius:999px; background:var(--p4-terra,#CF8566); color:var(--p4-anth,#1B1C1E); font:700 16px/1 var(--p4-sans); text-decoration:none; }
-body.pn-id.pn-pd .gb-cta:hover{ background:var(--p4-terra-hover,#E09A7C); }
-body.pn-id.pn-pd .gb-cta:focus-visible{ outline:2px solid var(--p4-ivory); outline-offset:3px; }
 #post{ scroll-margin-top:90px; }
 body.pn-id.pn-pd .gb-body{ padding-top:0; }
 #gb-results, #board-information, .gb-route-anchor{ scroll-margin-top:100px; }
@@ -856,7 +847,6 @@ body.pn-id.pn-pd .gb-showing{ margin:18px 0 0; font:500 14px/1.4 var(--p4-sans);
 body.pn-id.pn-pd .gb-card{ position:relative; display:flex; flex-direction:column; padding:20px 20px 18px; border:1px solid var(--bg-line,#37422D); border-top:3px solid #A3BE7E; border-radius:4px; background:var(--bg-field,#1F241B); }
 body.pn-id.pn-pd .gb-card.is-want{ border-top-color:#D2AE6E; background:#24211C; border-color:#3F382C; }
 body.pn-id.pn-pd .gb-card[hidden]{ display:none; }
-body.pn-id.pn-pd .gb-photo{ width:calc(100% + 40px); margin:-20px -20px 16px; height:180px; object-fit:cover; border-radius:3px 3px 0 0; }
 body.pn-id.pn-pd .gb-kind{ margin:0; font:700 12px/1.2 var(--p4-sans); letter-spacing:.18em; text-transform:uppercase; color:#CFE0B4; display:flex; align-items:center; gap:8px; }
 body.pn-id.pn-pd .is-want .gb-kind{ color:#E8CF9E; }
 .gb-dot{ width:9px; height:9px; border-radius:0 8px 0 8px; background:#A3BE7E; } .is-want .gb-dot{ border-radius:50%; background:#D2AE6E; }
@@ -893,7 +883,6 @@ body.pn-id.pn-pd .gb-result{ margin:16px 0 0; padding:12px 14px; border-radius:3
 body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
 @media (max-width:719px){
   .gb-list, .gb-two, .gb-side{ grid-template-columns:1fr; }
-  .gb-act{ flex-direction:column; align-items:stretch; } body.pn-id.pn-pd .gb-cta{ width:100%; }
   .gb-filters{ grid-template-columns:1fr; padding:14px; gap:12px; }
   body.pn-id.pn-pd .gb-card{ padding:18px 16px 16px; }
 }
@@ -956,30 +945,28 @@ body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
 <nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 
-<main class="gb" id="pn-main">
-<div class="article lg-ch-wrap gb-top">
-  <h1 class="lg-title">The Borrowed Garden</h1>
-  <p class="lg-stand">Share a garden patch or find somewhere nearby to grow.</p>
-  <div class="gb-act"><a class="gb-cta" href="#post">Post a free listing</a></div>
+<main class="gb bg-notice" id="pn-main">
+<div class="bg-notice-heading">
+  <h1>The Borrowed Garden</h1>
+  <p>Share a garden patch or find somewhere nearby to grow.</p>
 </div>
-<nav class="bg-gallery" aria-label="The Borrowed Garden gallery">
-  <div class="bg-gallery-grid">
-    <a class="bg-gallery-tile" href="#space-to-share" data-board-side="have">
-      <img src="assets/img/faeb58a1d6a8ed1a.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
-      <span class="bg-gallery-copy"><span class="bg-gallery-title">Space to share <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">Browse growing spaces offered by local homeowners.</span></span>
-    </a>
-    <a class="bg-gallery-tile" href="#looking-for-space" data-board-side="want">
-      <img src="assets/img/75f721f0513e4f37.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
-      <span class="bg-gallery-copy"><span class="bg-gallery-title">Looking for space <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">Browse people looking for somewhere to grow.</span></span>
-    </a>
-    <a class="bg-gallery-tile" href="#board-information">
-      <img src="assets/disc025/img/DISC-025-HERO-BEFORE.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
-      <span class="bg-gallery-copy"><span class="bg-gallery-title">Information <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">How garden sharing works and what to agree before you start.</span></span>
-    </a>
-  </div>
-  <small>Concept illustrations</small>
-</nav>
-<div class="article gb-body">
+  <nav class="bg-gallery" id="pn-route-gallery" aria-label="The Borrowed Garden gallery">
+    <div class="bg-gallery-grid">
+      <a class="bg-gallery-tile" href="#space-to-share" data-board-side="have">
+        <span class="bg-gallery-title">Space to share <span aria-hidden="true">&rarr;</span></span>
+        <span class="bg-gallery-description">Browse growing spaces offered by local homeowners.</span>
+      </a>
+      <a class="bg-gallery-tile" href="#looking-for-space" data-board-side="want">
+        <span class="bg-gallery-title">Looking for space <span aria-hidden="true">&rarr;</span></span>
+        <span class="bg-gallery-description">Browse people looking for somewhere to grow.</span>
+      </a>
+      <a class="bg-gallery-tile" href="#board-information">
+        <span class="bg-gallery-title">Information <span aria-hidden="true">&rarr;</span></span>
+        <span class="bg-gallery-description">How to take part and what to agree before sharing.</span>
+      </a>
+    </div>
+  </nav>
+<div class="gb-body">
   <section id="gb-results" aria-labelledby="gbResultsTitle">
   <span class="gb-route-anchor" id="space-to-share"></span><span class="gb-route-anchor" id="looking-for-space"></span>
   <div class="gb-results-head"><h2 class="gb-h2" id="gbResultsTitle">All listings</h2><a id="gbAll" href="#gb-results" hidden>See all listings</a></div>
@@ -989,38 +976,26 @@ body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
   </div>
   <p class="gb-showing" id="gbShowing" aria-live="polite"></p>
   <ul class="gb-list" id="gbList" role="list"></ul>
-  <p class="gb-empty" id="gbEmpty">No listings yet. <a href="#post">Post a free listing</a>.</p>
+  <p class="gb-empty" id="gbEmpty">No listings yet.</p>
+      <ul class="bg-card-grid" role="list">
+      <li class="bg-slot" data-slot="have"><a href="#post-have">
+        <span class="bg-card-type">Space to share</span>
+        <span class="bg-card-fields"><span>General area</span><span>Type of space</span><span>Availability</span></span>
+        <strong>Offer a growing space <span aria-hidden="true">&rarr;</span></strong>
+      </a></li>
+      <li class="bg-slot" data-slot="want"><a href="#post-want">
+        <span class="bg-card-type">Looking for space</span>
+        <span class="bg-card-fields"><span>General area</span><span>Space you need</span><span>Availability</span></span>
+        <strong>Post what you’re looking for <span aria-hidden="true">&rarr;</span></strong>
+      </a></li>
+    </ul>
   </section>
   <details class="gb-limits" id="board-information"><summary>Information</summary><p>PlotNua reviews each listing. Only the general area is shown. Listings come down after 90 days. You can browse by county and area. Contact through the noticeboard isn&rsquo;t open yet.</p><p><a href="discovery-the-borrowed-garden.html#bg-sharing">How garden sharing works</a> &middot; <a href="discovery-the-borrowed-garden.html#bg-agree">What to agree before sharing</a> &middot; <a href="privacy.html#borrowed-garden-noticeboard">Listing privacy</a> &middot; <a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></details>
-  <section class="gb-post" id="post" aria-labelledby="gbPostH"><h2 id="gbPostH" class="gb-h2">Post a listing</h2><p class="gb-sub">Free. PlotNua reads every listing before it appears, and never shows your name or contact details.</p><form id="gbForm" method="post" action="https://plotnua-garden-board.colin-a41.workers.dev/v1/garden-listings"><fieldset class="gb-side"><legend class="gb-l">Which side are you on?</legend><label class="gb-pick is-have"><input type="radio" name="kind" value="have" required><span><b>I have space</b>A garden, or part of one, someone could grow in.</span></label><label class="gb-pick is-want"><input type="radio" name="kind" value="want"><span><b>I want space</b>Somewhere nearby to grow.</span></label></fieldset><div class="gb-two"><div><label class="gb-l" for="gbCounty">County</label><select id="gbCounty" name="county" required><option value="">Choose&hellip;</option><option>Antrim</option><option>Armagh</option><option>Carlow</option><option>Cavan</option><option>Clare</option><option>Cork</option><option>Derry</option><option>Donegal</option><option>Down</option><option>Dublin</option><option>Fermanagh</option><option>Galway</option><option>Kerry</option><option>Kildare</option><option>Kilkenny</option><option>Laois</option><option>Leitrim</option><option>Limerick</option><option>Longford</option><option>Louth</option><option>Mayo</option><option>Meath</option><option>Monaghan</option><option>Offaly</option><option>Roscommon</option><option>Sligo</option><option>Tipperary</option><option>Tyrone</option><option>Waterford</option><option>Westmeath</option><option>Wexford</option><option>Wicklow</option></select></div><div><label class="gb-l" for="gbArea">General area</label><input id="gbArea" name="area" maxlength="40" required placeholder="A town or neighbourhood, e.g. Raheny" autocomplete="off"></div></div><div class="gb-two"><div><label class="gb-l" for="gbType">Type of space</label><select id="gbType" name="space_type" required><option value="">Choose&hellip;</option><option value="raised_beds">Raised beds</option><option value="vegetable_patch">A vegetable patch</option><option value="lawn">Part of a lawn</option><option value="greenhouse">A greenhouse or polytunnel</option><option value="orchard">Fruit trees or an orchard corner</option><option value="flexible">Open to suggestions</option></select></div><div><label class="gb-l" for="gbWhen">When</label><select id="gbWhen" name="availability" required><option value="">Choose&hellip;</option><option value="now">Available now</option><option value="this_season">This growing season</option><option value="next_season">Next growing season</option><option value="flexible">Flexible</option></select></div></div><label class="gb-l" for="gbText">A short description</label><textarea id="gbText" name="description" minlength="20" maxlength="400" required placeholder="What the space is like, or what you are looking for." aria-describedby="gbCount gbNo"></textarea><div class="gb-count" id="gbCount" aria-live="polite">0 / 400</div><p class="gb-no" id="gbNo">Please leave out names, addresses, Eircodes, phone numbers and e-mail addresses.</p><label class="gb-l" for="gbEmail">Your e-mail address (private)</label><input id="gbEmail" name="email" type="email" maxlength="120" required autocomplete="email" aria-describedby="gbEmailNote"><p class="gb-no" id="gbEmailNote">Never shown on the noticeboard. PlotNua uses it only about this listing. <a href="privacy.html#borrowed-garden-noticeboard">How listings are handled</a></p><label class="gb-tick"><input type="checkbox" name="consent" value="1" required> I am over 18. I agree that PlotNua may show this listing on The Borrowed Garden noticeboard, without my name or contact details, and keep my e-mail address privately so PlotNua can contact me about it.</label><div class="gb-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value=""><button class="gb-btn" type="submit">Send for review</button><p class="gb-result" id="gbResult" role="status" aria-live="polite" hidden></p></form></section>
+  <span class="gb-route-anchor" id="post-have"></span><span class="gb-route-anchor" id="post-want"></span>
+  <details class="gb-post" id="post"><summary class="gb-h2">Post a listing</summary><p class="gb-sub">Free. PlotNua reads every listing before it appears, and never shows your name or contact details.</p><form id="gbForm" method="post" action="https://plotnua-garden-board.colin-a41.workers.dev/v1/garden-listings"><fieldset class="gb-side"><legend class="gb-l">Which side are you on?</legend><label class="gb-pick is-have"><input type="radio" name="kind" value="have" required><span><b>I have space</b>A garden, or part of one, someone could grow in.</span></label><label class="gb-pick is-want"><input type="radio" name="kind" value="want"><span><b>I want space</b>Somewhere nearby to grow.</span></label></fieldset><div class="gb-two"><div><label class="gb-l" for="gbCounty">County</label><select id="gbCounty" name="county" required><option value="">Choose&hellip;</option><option>Antrim</option><option>Armagh</option><option>Carlow</option><option>Cavan</option><option>Clare</option><option>Cork</option><option>Derry</option><option>Donegal</option><option>Down</option><option>Dublin</option><option>Fermanagh</option><option>Galway</option><option>Kerry</option><option>Kildare</option><option>Kilkenny</option><option>Laois</option><option>Leitrim</option><option>Limerick</option><option>Longford</option><option>Louth</option><option>Mayo</option><option>Meath</option><option>Monaghan</option><option>Offaly</option><option>Roscommon</option><option>Sligo</option><option>Tipperary</option><option>Tyrone</option><option>Waterford</option><option>Westmeath</option><option>Wexford</option><option>Wicklow</option></select></div><div><label class="gb-l" for="gbArea">General area</label><input id="gbArea" name="area" maxlength="40" required placeholder="A town or neighbourhood, e.g. Raheny" autocomplete="off"></div></div><div class="gb-two"><div><label class="gb-l" for="gbType">Type of space</label><select id="gbType" name="space_type" required><option value="">Choose&hellip;</option><option value="raised_beds">Raised beds</option><option value="vegetable_patch">A vegetable patch</option><option value="lawn">Part of a lawn</option><option value="greenhouse">A greenhouse or polytunnel</option><option value="orchard">Fruit trees or an orchard corner</option><option value="flexible">Open to suggestions</option></select></div><div><label class="gb-l" for="gbWhen">When</label><select id="gbWhen" name="availability" required><option value="">Choose&hellip;</option><option value="now">Available now</option><option value="this_season">This growing season</option><option value="next_season">Next growing season</option><option value="flexible">Flexible</option></select></div></div><label class="gb-l" for="gbText">A short description</label><textarea id="gbText" name="description" minlength="20" maxlength="400" required placeholder="What the space is like, or what you are looking for." aria-describedby="gbCount gbNo"></textarea><div class="gb-count" id="gbCount" aria-live="polite">0 / 400</div><p class="gb-no" id="gbNo">Please leave out names, addresses, Eircodes, phone numbers and e-mail addresses.</p><label class="gb-l" for="gbEmail">Your e-mail address (private)</label><input id="gbEmail" name="email" type="email" maxlength="120" required autocomplete="email" aria-describedby="gbEmailNote"><p class="gb-no" id="gbEmailNote">Never shown on the noticeboard. PlotNua uses it only about this listing. <a href="privacy.html#borrowed-garden-noticeboard">How listings are handled</a></p><label class="gb-tick"><input type="checkbox" name="consent" value="1" required> I am over 18. I agree that PlotNua may show this listing on The Borrowed Garden noticeboard, without my name or contact details, and keep my e-mail address privately so PlotNua can contact me about it.</label><div class="gb-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value=""><button class="gb-btn" type="submit">Send for review</button><p class="gb-result" id="gbResult" role="status" aria-live="polite" hidden></p></form></details>
 </div>
 </main>
 
-<section class="related reveal">
-  <div class="related-head">
-    <div class="kicker">Continue Exploring</div>
-    <h2>Related Discoveries</h2>
-  </div>
-  <div class="related-grid is-pair">
-    <a class="related-card" href="discovery-neighbourhood-parcel-house.html">
-      <div class="thumb"><img src="assets/img/8b20a0968b1fc5a1.jpg" loading="lazy" decoding="async" alt="An Irish house on a summer afternoon with a timber porch over the front door and a car in the gravel driveway."></div>
-      <div class="r-kicker">Neighbourhood</div>
-      <h3>The Neighbourhood Parcel House</h3>
-    </a>
-    <a class="related-card" href="discovery-living-in-the-garden.html">
-      <div class="thumb"><img src="assets/img/8c60a8f27eb9c697.jpg" loading="lazy" decoding="async" alt="An ordinary Irish back garden behind a suburban house, with a small single-storey home standing at the far end, its door open and a person visible ins"></div>
-      <div class="r-kicker">Room To Build</div>
-      <h3>What Could You Build in Your Garden?</h3>
-    </a>
-  </div>
-</section>
-
-
-<!-- Discovery SEO V1: selective contextual internal links -->
-<aside class="pn-related-discoveries" aria-labelledby="pn-related-title" style="max-width:1100px;margin:0 auto 56px;padding:30px 32px;border-top:1px solid rgba(31,68,53,.18);border-bottom:1px solid rgba(31,68,53,.18);">
-  <h2 id="pn-related-title" style="font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:600;color:#58715f;margin:0 0 16px;">Explore another possibility</h2>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px;"><a href="discovery-neighbourhood-parcel-house.html" style="display:inline-block;padding:10px 14px;border:1px solid rgba(31,68,53,.24);border-radius:999px;color:#214635;text-decoration:none;font-family:Arial,sans-serif;font-size:.92rem;">Could your home help with neighbourhood parcels? →</a><a href="discovery-living-in-the-garden.html" style="display:inline-block;padding:10px 14px;border:1px solid rgba(31,68,53,.24);border-radius:999px;color:#214635;text-decoration:none;font-family:Arial,sans-serif;font-size:.92rem;">Explore what else your garden could do →</a></p>
-</aside>
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -1153,7 +1128,6 @@ body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
   });
 })();
 </script>
-<script src="assets/identity/pn-compare.js?v=1.3" defer></script>
 <script>
 /* The Borrowed Garden noticeboard: filter by side, county and area (no network), and the listing form. */
 (function () {
@@ -1164,9 +1138,17 @@ body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
   var information = document.getElementById('board-information');
   var fc = document.getElementById('gbFCounty'), fa = document.getElementById('gbFArea');
   var showing = document.getElementById('gbShowing'), empty = document.getElementById('gbEmpty');
+  var slots = document.querySelectorAll('[data-slot]');
+  var post = document.getElementById('post');
   var kind = 'all';
   function selectSide() {
     var hash = window.location.hash;
+    if (hash === '#post' || hash === '#post-have' || hash === '#post-want') {
+      post.open = true;
+      var input = post.querySelector(hash === '#post-have' ? '[name="kind"][value="have"]' : '[name="kind"][value="want"]');
+      if (hash !== '#post' && input) input.checked = true;
+      return;
+    }
     if (hash === '#board-information') {
       information.open = true;
       return;
@@ -1193,11 +1175,16 @@ body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
       var ok = (kind === 'all' || x.dataset.kind === kind) && (!c || x.dataset.county === c) && (!a || x.dataset.area === a);
       x.hidden = !ok; if (ok) n++;
     });
+    slots.forEach(function (slot) { slot.hidden = kind !== 'all' && slot.dataset.slot !== kind; });
     empty.hidden = n !== 0;
-    empty.firstChild.nodeValue = cards.length ? 'No listings match these filters. ' : 'No listings yet. ';
+    empty.textContent = cards.length ? 'No listings match these filters.' : 'No listings yet.';
     showing.textContent = cards.length ? 'Showing ' + n + ' of ' + cards.length + ' listing' + (cards.length === 1 ? '' : 's') + '.' : '';
   }
   window.addEventListener('hashchange', selectSide);
+  document.querySelector('.bg-notice').addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === window.location.hash) selectSide();
+  });
   fc.addEventListener('change', function () { areas(); apply(); });
   fa.addEventListener('change', apply);
   apply();
