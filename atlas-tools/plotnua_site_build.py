@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Builds the plotnua.ie site for the plotnua-site Worker (prepared 27 Nov 2026, NOT in use: GitHub Pages serves plotnua.ie).
 
-Publishes exactly what GitHub Pages publishes today, byte for byte, and nothing else (fail-closed):
+Publishes only the files GitHub Pages would publish (fail-closed):
   * candidate files = tracked files (git ls-files) that Jekyll would publish: not under a _config.yml "exclude" entry and
     not hidden by Jekyll's defaults (any path part starting with ".", "_", "#" or "~"; node_modules/, vendor/, Gemfile*).
     The site has no Jekyll templating (no front matter anywhere), so Jekyll copies these files unchanged.
   * every candidate must match worker/plotnua-site/publish-allowlist.txt, or the build FAILS and names the file: a private
     or unexpected file can never become public by accident, only by a reviewed allowlist line.
-  * files are copied unchanged; _headers gives the files served without the Worker their security headers.
+  * Discovery HTML receives the shared image source tooltip script in the output only. Other files are copied unchanged.
+    _headers gives the files served without the Worker their security headers.
 
 Usage: python3 atlas-tools/plotnua_site_build.py <repo-root> <out-dir> [--mode test|live]
 Writes <out-dir>/.build-report.json (file count, bytes, the allowlist lines that matched nothing).
@@ -84,6 +85,25 @@ def stranded_partitions(root, files):
     return out
 
 
+DISCOVERY_IMAGE_SCRIPT = b'<script src="/assets/identity/pn-image-info.js?v=1" defer></script>'
+DISCOVERY_IMAGE_ASSETS = {
+    "assets/identity/pn-image-info.js",
+    "assets/identity/pn-image-info.css",
+    "assets/identity/pn-image-provenance.json",
+}
+
+
+def add_discovery_image_info(path):
+    """Add the shared enhancement to a published Discovery document."""
+    with open(path, "rb") as page:
+        html = page.read()
+    end = html.lower().rfind(b"</body>")
+    if end == -1 or DISCOVERY_IMAGE_SCRIPT in html:
+        return
+    with open(path, "wb") as page:
+        page.write(html[:end] + DISCOVERY_IMAGE_SCRIPT + b"\n" + html[end:])
+
+
 def build(root, out, mode):
     allow = allowlist(root)
     files = candidates(root)
@@ -102,6 +122,10 @@ def build(root, out, mode):
         sys.exit("REFUSED: a published index names a file that would not be published (the page reads its filenames from "
                  "the index, so a search for the filename finds no caller -- 10 Dec 2026, four garden-room partitions "
                  "404'd in production this way):\n  " + "\n  ".join(stranded))
+    discoveries = {f for f in files if f.startswith("discovery-") and f.endswith(".html") and "/" not in f}
+    missing = DISCOVERY_IMAGE_ASSETS.difference(files) if discoveries else set()
+    if missing:
+        sys.exit("REFUSED: missing Discovery image information assets: " + ", ".join(sorted(missing)))
     if os.path.exists(out):
         shutil.rmtree(out)
     total = 0
@@ -109,6 +133,8 @@ def build(root, out, mode):
         dest = os.path.join(out, f)
         os.makedirs(os.path.dirname(dest) or out, exist_ok=True)
         shutil.copyfile(os.path.join(root, f), dest)
+        if f in discoveries:
+            add_discovery_image_info(dest)
         total += os.path.getsize(dest)
     head = ["  X-Content-Type-Options: nosniff", "  Strict-Transport-Security: max-age=31536000"]
     if mode == "test":
