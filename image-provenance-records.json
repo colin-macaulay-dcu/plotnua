@@ -58689,6 +58689,49 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/5dbb6d23c1f59572.jpg",
+      "sha256": "5dbb6d23c1f59572b834f8687da8e42f34201cc617c64b2327f4a9b278891862",
+      "bytes": 565527,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original raised timber playhouse concept on the WoodEver build-quote card.",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-WOODEVER",
+      "product_key": "above-woodever-raised-playhouse",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-28"
+      },
+      "prompt": "Create an original photorealistic 4:3 landscape garden editorial concept image of what a bespoke raised timber children's playhouse could look like in an ordinary Irish garden. A modest handcrafted one-room cedar or larch playhouse with a compact neatly proportioned gable roof in dark weathered felt, warm vertical natural timber boards, a small glazed square window, simple timber front door, a narrow covered landing with vertical timber balusters and conventional child-scale stair to grass with handrails. Roughly 0.9 m above ground on independent stout square timber posts and visible diagonal bracing. Not attached to any tree; no wraparound deck, no slide, no swings. Well-kept lawn and fern borders, mature hawthorn hedge in the middle distance, soft diffuse Irish morning light, natural colour and humble carpentry details, lightly used and lived in. Camera at normal adult eye height from front-left, enough breathing room around full structure including legs and ground. Simple real garden, no people, no text, no branding, no graphic overlays. This is an original design scenario, not a reconstruction of any named maker's project.",
+      "reference_inputs": [],
+      "product_source": "https://woodevercarpentry.wixsite.com/woodever/playhouses-treehouses-wendy-houses",
+      "original": {
+        "filename": "exec-eb228138-940a-4253-8914-a63e547b4aec.png",
+        "sha256": "ac59d4863985cbf260cbf0a5407f2f00163c653448b77709f17894ff340d0b4a",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "5dbb6d23c1f59572b834f8687da8e42f34201cc617c64b2327f4a9b278891862"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-generated concept. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "One possible design, illustrated by PlotNua. Final designs vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the private Custom Treehouses preview on 28 December 2026."
     }
   ],
   "legacy_undeclared": [

@@ -1247,15 +1247,40 @@ const FOUNDER_ABOVE_IMAGES_CARDS = [
   {"sha256":"4097600eaf7a7728989f2dd98efdbb66a9e400596289b4a3e3d26b2be22fec33","asset":"assets/img/4097600eaf7a7728.jpg","original_sha256":"b77b477af8086734823380e66bc7ae2f0aac43e753d584d7747c2206f24dc67c","product_key":"above-hide","organisation":"Timbertrove","maker":"Timbertrove","title":"Hide Out Treehouse","caption":"Illustration by PlotNua. Design details may vary.","alt":"Raised pine playhouse with front decking, mesh-panel rails and timber stairs.","reference":"https://timbertrove.com/collections/playhouses-treehouses/products/hide-out-treehouse","ai_inputs":[]}
 ].map(card => ({ ...card, decision: FOUNDER_ABOVE_IMAGES_DECISION, surfaces: ['discovery'], page: 'discovery-above-and-beyond.html' }));
 
+/* Approved 28 Dec 2026: one bespoke playhouse concept on the WoodEver build-quote card. */
+const FOUNDER_ABOVE_WOODEVER = {
+  "sha256": "5dbb6d23c1f59572b834f8687da8e42f34201cc617c64b2327f4a9b278891862",
+  "asset": "assets/img/5dbb6d23c1f59572.jpg",
+  "original_sha256": "ac59d4863985cbf260cbf0a5407f2f00163c653448b77709f17894ff340d0b4a",
+  "product_key": "above-woodever-raised-playhouse",
+  "organisation": "WoodEver Carpentry & Joinery",
+  "maker": "WoodEver Carpentry &amp; Joinery",
+  "title": "Raised Playhouse to Order",
+  "caption": "One possible design, illustrated by PlotNua. Final designs vary.",
+  "alt": "Raised timber playhouse on posts, with a covered landing and a short stair.",
+  "reference": "#who-builds-these",
+  "ai_inputs": [],
+  "decision": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-WOODEVER",
+  "surfaces": [
+    "discovery"
+  ],
+  "page": "discovery-above-and-beyond.html"
+};
+
 function aboveIllustrationCard(html, card) {
+  if (card === FOUNDER_ABOVE_WOODEVER) {
+    const quote = html.match(/<section id="raised-quote"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    const article = quote?.match(/<article class="dg-tile">[\s\S]*?<\/article>/)?.[0];
+    return article?.includes(`src="${card.asset}"`) ? article : null;
+  }
   const panel = html.match(/<section id="raised-ready"[\s\S]*?<\/section>/)?.[0];
   const cards = panel?.match(/<li data-maker="[^"]+"[\s\S]*?<\/li>/g) ?? [];
   const matches = cards.filter(entry => entry.includes(`src="${card.asset}"`));
   return matches.length === 1 ? matches[0] : null;
 }
 
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, ...FOUNDER_ABOVE_IMAGES_CARDS].find(card =>
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2651,7 +2676,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
-      if (cardException?.decision === FOUNDER_ABOVE_IMAGES_DECISION) {
+      if (cardException?.decision === FOUNDER_ABOVE_IMAGES_DECISION || cardException === FOUNDER_ABOVE_WOODEVER) {
         for (const page of onPages) {
           if (page !== cardException.page) {
             missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
@@ -2660,8 +2685,13 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
           const html = readFileSync(join(ROOT, page), 'utf8');
           const card = aboveIllustrationCard(html, cardException);
           const usages = html.split(`src="${r.asset}"`).length - 1;
-          if (!card || usages !== 1 || !card.startsWith(`<li data-maker="${cardException.maker}"`) ||
-              !card.includes(`<h3 class="dg-name">${cardException.title}</h3>`) ||
+          const customQuote = cardException === FOUNDER_ABOVE_WOODEVER;
+          const matchesMaker = customQuote
+            ? card?.includes(`<p class="dg-meta">${cardException.maker}</p>`)
+            : card?.startsWith(`<li data-maker="${cardException.maker}"`);
+          const heading = customQuote ? 'h4' : 'h3';
+          if (!card || usages !== 1 || !matchesMaker ||
+              !card.includes(`<${heading} class="dg-name">${cardException.title}</${heading}>`) ||
               !card.includes(`href="${cardException.reference}"`) ||
               !card.includes(`alt="${cardException.alt}"`) ||
               !card.includes('<span class="dg-chip">AI illustration</span>') ||
@@ -3092,7 +3122,7 @@ function associationText(html, asset) {
         const pinnedCard = page === card?.page
           ? card.decision === FOUNDER_PODS_DECISION
             ? podsIllustrationCard(html, card)
-            : card.decision === FOUNDER_ABOVE_IMAGES_DECISION
+            : card.decision === FOUNDER_ABOVE_IMAGES_DECISION || card === FOUNDER_ABOVE_WOODEVER
               ? aboveIllustrationCard(html, card)
               : null
           : null;
