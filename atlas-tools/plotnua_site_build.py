@@ -14,7 +14,7 @@ Publishes only the files GitHub Pages would publish (fail-closed):
 Usage: python3 atlas-tools/plotnua_site_build.py <repo-root> <out-dir> [--mode test|live]
 Writes <out-dir>/.build-report.json (file count, bytes, the allowlist lines that matched nothing).
 """
-import argparse, fnmatch, json, os, shutil, subprocess, sys
+import argparse, fnmatch, json, os, re, shutil, subprocess, sys
 
 from garden_wellness import render_garden_retreat
 
@@ -129,6 +129,43 @@ def add_discovery_image_info(path):
         page.write(html[:end] + DISCOVERY_IMAGE_SCRIPT + b"\n" + html[end:])
 
 
+HOME_WELLNESS_CATEGORY = "Home &amp; Garden"
+
+
+def render_home_wellness_listing(html, *, library=False):
+    """Update the single card that opens the indoor/outdoor Wellness landing."""
+    card_class = "lib-card" if library else "home-discovery-card"
+    category_class = "lib-cat" if library else "home-discovery-label"
+    title_class = "lib-title" if library else "home-discovery-name"
+    opening = f'<a class="{card_class}" href="discovery-garden-retreat.html"'
+    if library:
+        opening += ' data-cat="Garden"'
+    pattern = re.escape(opening) + r">.*?</a>"
+
+    def update(match):
+        card = match.group()
+        card = card.replace('href="discovery-garden-retreat.html"', 'href="discovery-garden-retreat.html#/home"', 1)
+        card = card.replace(f'<span class="{category_class}">Garden</span>',
+                            f'<span class="{category_class}">{HOME_WELLNESS_CATEGORY}</span>', 1)
+        card = card.replace(f'<span class="{title_class}">Garden Retreat</span>',
+                            f'<span class="{title_class}">Home Wellness</span>', 1)
+        if library:
+            card = card.replace('data-cat="Garden"', f'data-cat="{HOME_WELLNESS_CATEGORY}"', 1)
+            card = re.sub(r'<span class="lib-line">[^<]*</span>',
+                          '<span class="lib-line">Explore indoor wellness and outdoor garden retreats.</span>', card, count=1)
+            card = card.replace('<span class="lib-act">Meet the makers</span>',
+                                '<span class="lib-act">Explore Home Wellness</span>', 1)
+        return card
+
+    html, updated = re.subn(pattern, update, html, count=1, flags=re.S)
+    if library and updated:
+        garden = '<button type="button" class="lib-filter" data-filter="Garden" aria-pressed="false">Garden</button>'
+        home_garden = (f'<button type="button" class="lib-filter" data-filter="{HOME_WELLNESS_CATEGORY}" '
+                       f'aria-pressed="false">{HOME_WELLNESS_CATEGORY}</button>')
+        html = html.replace(garden, garden + "\n        " + home_garden, 1)
+    return html
+
+
 def build(root, out, mode):
     allow = allowlist(root)
     files = candidates(root)
@@ -163,16 +200,11 @@ def build(root, out, mode):
                 html = render_garden_retreat(page.read())
             with open(dest, "w", encoding="utf-8") as page:
                 page.write(html)
-        if f == "index.html":
+        if f in ("index.html", "discoveries.html"):
             with open(dest, encoding="utf-8") as page:
-                html = page.read()
-            card = '<a class="home-discovery-card" href="discovery-garden-retreat.html">'
-            label = '<span class="home-discovery-name">Garden Retreat</span>'
-            if card in html and label in html:
-                html = html.replace(card, card.replace('.html"', '.html#/home"'), 1)
-                html = html.replace(label, '<span class="home-discovery-name">Home Wellness</span>', 1)
-                with open(dest, "w", encoding="utf-8") as page:
-                    page.write(html)
+                html = render_home_wellness_listing(page.read(), library=f == "discoveries.html")
+            with open(dest, "w", encoding="utf-8") as page:
+                page.write(html)
         if f in discoveries:
             add_discovery_image_info(dest)
             add_discovery_blocks(dest)
