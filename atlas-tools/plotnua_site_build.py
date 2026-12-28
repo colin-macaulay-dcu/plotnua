@@ -7,13 +7,16 @@ Publishes only the files GitHub Pages would publish (fail-closed):
     The site has no Jekyll templating (no front matter anywhere), so Jekyll copies these files unchanged.
   * every candidate must match worker/plotnua-site/publish-allowlist.txt, or the build FAILS and names the file: a private
     or unexpected file can never become public by accident, only by a reviewed allowlist line.
-  * Discovery HTML receives the shared image source tooltip script in the output only. Other files are copied unchanged.
+  * Discovery HTML receives the shared image source tooltip script in the output only.
+  * Garden Retreat and its homepage card receive the approved Home Wellness redesign in the output.
     _headers gives the files served without the Worker their security headers.
 
 Usage: python3 atlas-tools/plotnua_site_build.py <repo-root> <out-dir> [--mode test|live]
 Writes <out-dir>/.build-report.json (file count, bytes, the allowlist lines that matched nothing).
 """
 import argparse, fnmatch, json, os, shutil, subprocess, sys
+
+from garden_wellness import render_garden_retreat
 
 HIDDEN_PREFIXES = (".", "_", "#", "~")
 
@@ -133,6 +136,21 @@ def build(root, out, mode):
         dest = os.path.join(out, f)
         os.makedirs(os.path.dirname(dest) or out, exist_ok=True)
         shutil.copyfile(os.path.join(root, f), dest)
+        if f == "discovery-garden-retreat.html":
+            with open(dest, encoding="utf-8") as page:
+                html = render_garden_retreat(page.read())
+            with open(dest, "w", encoding="utf-8") as page:
+                page.write(html)
+        if f == "index.html":
+            with open(dest, encoding="utf-8") as page:
+                html = page.read()
+            card = '<a class="home-discovery-card" href="discovery-garden-retreat.html">'
+            label = '<span class="home-discovery-name">Garden Retreat</span>'
+            if card in html and label in html:
+                html = html.replace(card, card.replace('.html"', '.html#/home"'), 1)
+                html = html.replace(label, '<span class="home-discovery-name">Home Wellness</span>', 1)
+                with open(dest, "w", encoding="utf-8") as page:
+                    page.write(html)
         if f in discoveries:
             add_discovery_image_info(dest)
         total += os.path.getsize(dest)

@@ -194,7 +194,11 @@
   function render() {
     const { products } = collections[category];
     const band = bands[priceSelect.value];
+    const showcase = document.getElementById('wl-arctic');
+    const showArctic = Boolean(showcase && category === 'saunas' && !makerSelect.value && !priceSelect.value);
+    if (showcase) showcase.hidden = !showArctic;
     const matching = products.filter(product =>
+      (!showArctic || product.maker !== 'Arctic Wellness') &&
       (!makerSelect.value || product.maker === makerSelect.value) &&
       (!band || (product.amount !== null && product.amount >= band[0] && product.amount < band[1]))
     );
@@ -277,5 +281,5 @@
   });
   window.addEventListener('hashchange', applyRoute);
   applyRoute();
-  if (route().key) requestAnimationFrame(scrollToGallery);
+  if (route().key && !document.getElementById('wl-products')) requestAnimationFrame(scrollToGallery);
 })();

@@ -197,7 +197,7 @@
         if (assets.length) add(comparison, assets, true);
       }
       for (const asset of document.querySelectorAll(mediaSelector)) {
-        if (asset.closest(ignored) || asset.closest(compareSelector) || layer.contains(asset)) continue;
+        if (asset.closest('[data-image-info-managed]') || asset.closest(ignored) || asset.closest(compareSelector) || layer.contains(asset)) continue;
         if (asset.matches('img') && (!asset.alt.trim() || asset.naturalWidth && asset.naturalWidth < 64)) continue;
         if (!asset.matches('img, svg[role="img"]') && !getComputedStyle(asset).backgroundImage.includes('url(')) continue;
         if (!asset.closest('main, [role="main"], .d-hero, .hero, #pn-main')) continue;
