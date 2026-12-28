@@ -58208,7 +58208,8 @@
       "visible_caption": "AI-generated illustration",
       "permitted_surfaces": [
         "library-card",
-        "discovery"
+        "discovery",
+        "homepage"
       ],
       "human_review": {
         "reviewer": "Colin MacAulay",
