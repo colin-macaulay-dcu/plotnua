@@ -7,7 +7,7 @@ Publishes only the files GitHub Pages would publish (fail-closed):
     The site has no Jekyll templating (no front matter anywhere), so Jekyll copies these files unchanged.
   * every candidate must match worker/plotnua-site/publish-allowlist.txt, or the build FAILS and names the file: a private
     or unexpected file can never become public by accident, only by a reviewed allowlist line.
-  * Discovery HTML receives the shared image source tooltip script in the output only.
+  * Discovery HTML receives the shared block layout and image source tooltips in the output only.
   * Garden Retreat and its homepage card receive the approved Home Wellness redesign in the output.
     _headers gives the files served without the Worker their security headers.
 
@@ -96,6 +96,28 @@ DISCOVERY_IMAGE_ASSETS = {
 }
 
 
+DISCOVERY_BLOCK_STYLE = b'<link rel="stylesheet" href="/assets/identity/pn-discovery-blocks.css?v=1">'
+DISCOVERY_BLOCK_SCRIPT = b'<script src="/assets/identity/pn-discovery-blocks.js?v=1" defer></script>'
+DISCOVERY_BLOCK_ASSETS = {
+    "assets/identity/pn-discovery-blocks.css",
+    "assets/identity/pn-discovery-blocks.js",
+}
+
+
+def add_discovery_blocks(path):
+    """Apply the common Discovery presentation after page-specific rendering."""
+    with open(path, "rb") as page:
+        html = page.read()
+    end_head = html.lower().rfind(b"</head>")
+    end_body = html.lower().rfind(b"</body>")
+    if end_head == -1 or end_body == -1 or DISCOVERY_BLOCK_SCRIPT in html:
+        return
+    html = html[:end_body] + DISCOVERY_BLOCK_SCRIPT + b"\n" + html[end_body:]
+    html = html[:end_head] + DISCOVERY_BLOCK_STYLE + b"\n" + html[end_head:]
+    with open(path, "wb") as page:
+        page.write(html)
+
+
 def add_discovery_image_info(path):
     """Add the shared enhancement to a published Discovery document."""
     with open(path, "rb") as page:
@@ -126,9 +148,9 @@ def build(root, out, mode):
                  "the index, so a search for the filename finds no caller -- 10 Dec 2026, four garden-room partitions "
                  "404'd in production this way):\n  " + "\n  ".join(stranded))
     discoveries = {f for f in files if f.startswith("discovery-") and f.endswith(".html") and "/" not in f}
-    missing = DISCOVERY_IMAGE_ASSETS.difference(files) if discoveries else set()
+    missing = (DISCOVERY_IMAGE_ASSETS | DISCOVERY_BLOCK_ASSETS).difference(files) if discoveries else set()
     if missing:
-        sys.exit("REFUSED: missing Discovery image information assets: " + ", ".join(sorted(missing)))
+        sys.exit("REFUSED: missing shared Discovery assets: " + ", ".join(sorted(missing)))
     if os.path.exists(out):
         shutil.rmtree(out)
     total = 0
@@ -153,6 +175,7 @@ def build(root, out, mode):
                     page.write(html)
         if f in discoveries:
             add_discovery_image_info(dest)
+            add_discovery_blocks(dest)
         total += os.path.getsize(dest)
     head = ["  X-Content-Type-Options: nosniff", "  Strict-Transport-Security: max-age=31536000"]
     if mode == "test":
