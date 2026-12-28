@@ -127,7 +127,7 @@
     if (entries.has(anchor)) return;
     const frame = anchor.closest('figure, .dg-media, .pn-sg-media') || anchor.parentElement;
     if (!compare && frame?.querySelector('button.dg-chip, .dg-image-tooltip')) return;
-    const original = !compare && frame?.querySelector(badgeSelector);
+    const original = compare ? null : frame?.querySelector(badgeSelector);
     const label = original?.getAttribute('data-image-kind') || original?.textContent;
     const inline = Boolean(original && !original.closest('a, button') && names[label?.trim().toLowerCase()]);
     const wrapper = document.createElement('span');
