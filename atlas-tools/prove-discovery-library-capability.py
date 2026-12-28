@@ -50,8 +50,6 @@ REAL_PA = [
     # plate (5dc201bef1868b84 left the page in the priority correction).
     ("A Home for Art", "discovery-a-home-for-art.html",
      "assets/img/046ec577a454599b.jpg", "the large wall, empty and annotated"),
-    ("The Borrowed Garden", "discovery-the-borrowed-garden.html",
-     "assets/img/59d566ff7c3a50e8.jpg", "the lawn before anything is planted"),
     ("The House as a Power Station", "discovery-house-as-power-station.html",
      "assets/img/fec77c3f0bae107a.jpg", "the bare roof, annotated"),
 ]
@@ -176,6 +174,17 @@ r(case("a card is mapped to an image that is not on its Discovery page",
        swap_to("Home Exchange", "discovery-home-exchange.html",
                "assets/img/9aa6c362d5486001.jpg"),
        "DIVERGED"))
+
+# The Borrowed Garden deliberately uses a text-only card.
+def add_image_to_text_card():
+    source = LIBRARY.read_text(encoding="utf-8")
+    card = '<a class="lib-card" href="discovery-the-borrowed-garden.html" data-cat="Garden">'
+    assert source.count(card) == 1
+    LIBRARY.write_text(source.replace(card, card + '<img src="assets/img/75f721f0513e4f37.jpg" alt="">', 1),
+                       encoding="utf-8")
+
+
+r(case("a text-only Borrowed Garden card regains an image", add_image_to_text_card, "DIVERGED"))
 
 # ---- P6 . no supplier image by the back door -----------------------------
 r(case("a card is mapped to an externally hosted image",
