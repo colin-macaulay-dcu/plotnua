@@ -58302,6 +58302,49 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Cold Plunges preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/6e213e03b4277328.jpg",
+      "sha256": "6e213e03b4277328c84342718fe77b0f7d8d6a3a2bd3751de7978c394d09cb8b",
+      "bytes": 517163,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat illustration of the Palmako Sanna Deluxe wooden sauna, OutdoorLiving.ie SKU FR44-3723-COMP.",
+      "decision_ref": "PN-FDR-2026-12-28-GARDEN-RETREAT-SANNA-DELUXE",
+      "product_key": "recel1exhG5G3Rfpa",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-28"
+      },
+      "prompt": "Create one original photorealistic 4:3 landscape garden catalogue illustration, based on the described Palmako Sanna Deluxe 3.7 m outdoor Nordic spruce sauna sold as SKU FR44-3723-COMP. Show a realistic compact single-storey rectangular sauna cabin, roughly 3.7 metres across the long glazed wall including the narrow recessed covered porch at one end, about 2.3–2.5 metres deep and 2.5 metres high. Unstained pale golden Nordic spruce horizontal interlocking log boards with subtle grain and knots, slim matching trim, low single-slope shed roof with visible pale chunky fascia and modest overhang, no parapet and no gable. At the left end nearest the camera, a sheltered open porch occupies a narrow bay beneath the continuous roof, with simple horizontal timber slats screening the left outer end, a very simple integrated low timber bench, a tall narrow full-glass sauna door in the recessed wall facing towards the viewer. Adjacent to the porch, the main long cabin elevation is pale timber with one tall narrow glazed panel close to the porch and one wider modest rectangular window further along the wall. Glazing quietly reflects garden greenery and faintly shows warm timber inside. Do not add a chimney, exterior stove, expansive curtain glazing or an extra room. New setting and original point of view: eye-level oblique front view in an ordinary softly planted suburban Irish back garden, on a small muted grey stone-paver base, clipped low hawthorn hedge and fern borders, soft late afternoon daylight, credible joinery, no lake, mountains, fog, steam, firewood piles, people, logos or writing. Whole sauna including roof and floor visible with breathing room all around and suitable for a 4:3 card crop. The image should read as a restrained high-quality photograph while the product is the clear subject.",
+      "reference_inputs": [],
+      "product_source": "https://outdoorliving.ie/sanna-deluxe-2-5m-x-3-7m-wooden-sauna-with-6kw-narvi-heater",
+      "original": {
+        "filename": "exec-c91dc6af-dbe8-440e-9b03-0ffe355754ef.png",
+        "sha256": "2c3ad02faa94823ca710482972824e1eb2dc095e73c2813f4b3d3e4b528999d9",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 87, full frame",
+        "sha256": "6e213e03b4277328c84342718fe77b0f7d8d6a3a2bd3751de7978c394d09cb8b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or used on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested the labelled AI illustration on Garden Retreat. Production approval is recorded on the GitHub release candidate."
     }
   ],
   "legacy_undeclared": [
