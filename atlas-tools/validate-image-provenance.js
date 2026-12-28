@@ -260,11 +260,11 @@ const FOUNDER_ATTESTED_DISC032 = {
 /* PN-FDR-2026-10-29-PLOTART-LG (founder, 29 Oct 2026): the PlotArt Living Gallery composite. The room was
    generated with ChatGPT (prompt unavailable; the founder supplied a photograph of his own painting as the
    reference); the AI rendition of the painting was then replaced by the actual photograph of the painting.
-   Pinned to this one file and the PlotArt surface only. */
+   28 December 2026: the founder also approved this same image on A Home for Art. */
 const FOUNDER_ATTESTED_PLOTART_LG = {
   decision: 'PN-FDR-2026-10-29-PLOTART-LG',
   sha256: new Set(['f4861333a80fda7f704fd3c57d0a2b8f18db589b8505eb11192ac05c08d8d0f9']),
-  surfaces: ['plotart'],
+  surfaces: ['plotart', 'discovery'],
 };
 /* PN-FDR-2026-11-03-PLOTART-MG (founder release authorisation, 3 Nov 2026): the PlotArt Mobile Gallery hero. The actual
    photograph of the founder's painting placed on the empty wall of PlotNua's own credentialed A Home for Art room.
@@ -2592,6 +2592,14 @@ console.log('-'.repeat(74));
         problems.push(`${r.asset}: ${surface} is not a permitted surface`);
       }
     }
+  }
+  const hfaRoom = 'assets/disc023/img/art-room-possible.webp';
+  const plotartRoom = 'plotart/assets/living/plotart-living-gallery-colin-macaulay-artwork.webp';
+  for (const r of ai.filter(record => FOUNDER_ATTESTED_PLOTART_LG.sha256.has(record.sha256))) {
+    const pages = [...(shownPages(r.asset) || [])];
+    if (r.asset === hfaRoom && pages.length === 1 && pages[0] === 'discovery-a-home-for-art.html') continue;
+    if (r.asset === plotartRoom && pages.length && pages.every(page => page.startsWith('plotart/'))) continue;
+    problems.push(`${r.asset}: the Living Gallery room is outside its approved placements`);
   }
   const cardIsAvailable = PERMITTED_SURFACES.includes('product-card');
   (!problems.length && !cardIsAvailable)

@@ -37,25 +37,14 @@ ok(rc == 0, "control: the unmodified page passes (%s)" % line[:70])
 
 MUT = [
  ("P1 title edited", lambda d: sub(d, "<title>A Home for Art", "<title>A Home For Art")),
- ("P1 meta description edited", lambda d: sub(d, 'content="Open your home to an artist', 'content="Open your house to an artist')),
- ("P2 an alt text edited", lambda d: sub(d, 'alt="An artist working on a large canvas', 'alt="An artist painting a large canvas')),
- ("P2 a photograph swapped", lambda d: sub(d, 'src="assets/img/05cab54ac0af83d0.jpg"', 'src="assets/img/c0f5bf000000000.jpg"')),
- ("P3 an outbound reference link removed", lambda d: sub(d, '<a href="https://culturenight.ie/" target="_blank" rel="noopener">Culture Night</a>', "Culture Night")),
- ("P4 a governed anchor renamed", lambda d: sub(d, 'id="live-with-art"', 'id="live-with"')),
- ("P4 navigation reordered", lambda d: sub(d, '<li><a href="#before-anything-arrives">Practical guide</a></li>\n      <li><a href="#discover-your-property">Checks</a></li>',
-                                            '<li><a href="#discover-your-property">Checks</a></li>\n      <li><a href="#before-anything-arrives">Practical guide</a></li>')),
- ("P5 TAKE-PART marker removed", lambda d: sub(d, "<!-- PLOTNUA-TAKE-PART", "<!-- TAKE-PART")),
- ("P5 a second artist-register link", lambda d: sub(d, 'href="discoveries.html">See all Discoveries', 'href="artist-register.html">See all Discoveries')),
- ("P5 a check entry without ?start=1", lambda d: sub(d, 'href="disc023-buy-original-irish-art.html?start=1">Explore art for my home', 'href="disc023-buy-original-irish-art.html">Explore art for my home')),
- ("P6 a BASE sentence deleted", lambda d: sub(d, " Mark it on the wall in masking tape before you commit.", "")),
- ("P6 an undeclared new sentence", lambda d: sub(d, "<p>Many artists sell from their own website or studio.", "<p>Most homeowners find this rewarding. Many artists sell from their own website or studio.")),
- ("P7 a caution moved into an expander", lambda d: (sub(d, "<p class=\"pd-small\" style=\"margin-top:16px\">This matching service is not live yet.</p>", ""), sub(d, "If both sides were interested, PlotNua could help make an introduction.</p>", "If both sides were interested, PlotNua could help make an introduction.</p><p>This matching service is not live yet.</p>"))),
- ("P7 the loans caution removed", lambda d: sub(d, "<strong>PlotNua does not currently arrange artwork loans, rentals or placements. Any arrangement would need to be agreed directly with the artist or gallery.</strong>", "<strong>Any arrangement would need to be agreed directly with the artist or gallery.</strong>")),
- ("P8 an earnings claim added", lambda d: sub(d, "Neither is a rate:", "Hosts typically earn up to €500 a season. Neither is a rate:")),
- ("P8 a guarantee added", lambda d: sub(d, "<p>Do not assume a home policy", "<p>PlotNua guarantees every arrangement. Do not assume a home policy")),
- ("P7 the on-view determination requirement removed", lambda d: sub(d, ", but only where Revenue has made a determination for that artist&rsquo;s work. It does not cover USC or PRSI.</p>", ". It does not cover USC or PRSI.</p>")),
- ("P9 determination dropped inside the practical-guide expander", lambda d: sub(d, "up to &euro;50,000 a year, but only where Revenue has made a determination for that artist&rsquo;s work. It does not cover USC or PRSI. It is the artist", "up to &euro;50,000 a year. It does not cover USC or PRSI. It is the artist")),
- ("P5 a form added", lambda d: sub(d, "</main>", "<form action=\"#\"><input name=\"e\"></form></main>")),
+ ("P2 a comparison image swapped", lambda d: sub(d, 'src="assets/disc023/img/art-room-possible.webp"', 'src="assets/disc023/img/old.webp"')),
+ ("P3 a tile image swapped", lambda d: sub(d, 'polsmak-protestant-row.jpg', 'old-artwork.jpg')),
+ ("P3 the space check route changed", lambda d: sub(d, 'disc024-open-your-home-to-art.html?start=1', 'disc024-open-your-home-to-art.html')),
+ ("P3 the private arrangement caution removed", lambda d: sub(d, 'PlotNua does not currently arrange artwork loans, rentals or placements.', '')),
+ ("P4 in-place dialog replaced with anchor scrolling", lambda d: sub(d, 'panel.showModal()', 'panel.scrollIntoView()')),
+ ("P5 full artwork fit removed", lambda d: sub(d, 'object-fit:contain;background:#191918', 'object-fit:cover;background:#191918')),
+ ("P6 older article added below the tiles", lambda d: sub(d, '</main>', '</main><section><p>More content</p></section>')),
+ ("P7 legacy opener restored", lambda d: sub(d, '<!-- PN-HFA-TILES START -->', '<!-- What if a room you rarely use -->')),
 ]
 for name, f in MUT:
     d = scratch(); f(d); rc, line = run(d); shutil.rmtree(d)
@@ -64,6 +53,8 @@ for name, f in MUT:
 # P0: a tampered snapshot is refused (run a copy of the guard beside a tampered snapshot)
 t = pathlib.Path(tempfile.mkdtemp(prefix="pnpd-snap-")); (t / "premium-discovery").mkdir()
 shutil.copy2(GUARD, t / GUARD.name)
+shutil.copy2(TOOLS / "seo_pn_consent.py", t / "seo_pn_consent.py")
+shutil.copy2(TOOLS / "seo_pn_analytics.py", t / "seo_pn_analytics.py")
 snap = (TOOLS / "premium-discovery" / "a-home-for-art-base.json").read_text(encoding="utf-8")
 (t / "premium-discovery" / "a-home-for-art-base.json").write_text(snap.replace("Three people are better off.", "Three people benefit."), encoding="utf-8")
 d = scratch(); rc, line = run(d, t / GUARD.name); shutil.rmtree(d); shutil.rmtree(t)

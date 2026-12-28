@@ -37,11 +37,6 @@ CSS_LINE = '<link rel="stylesheet" href="%s"><!-- PN-JOURNEY-CTA v1 css -->' % C
 PAGES = {
     # discovery-living-in-the-garden.html: no band since 20 Dec 2026 (founder instruction, draft PR #289). Its Garden
     # Buildings browse pair sits in the hero, directly below the title; see that page.
-    "discovery-a-home-for-art.html": (
-        "Your home",
-        "Two short, private checks. No address or personal details required.",
-        [("Explore my space", "disc024-open-your-home-to-art.html?start=1", True),
-         ("Explore art for my home", "disc023-buy-original-irish-art.html?start=1", False)]),
     "discovery-driveway-income.html": (
         "Your driveway",
         "Check what your own driveway could support.",
