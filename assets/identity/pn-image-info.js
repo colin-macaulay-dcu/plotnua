@@ -35,6 +35,7 @@
   function kindFor(asset, label) {
     const declared = names[label?.trim().toLowerCase()];
     if (declared) return declared;
+    if (/^AI(?:-generated|-assisted)? (?:illustration|concept)\b/i.test(asset.getAttribute('alt') || '')) return 'ai';
     const source = asset.getAttribute('src') || asset.currentSrc ||
       getComputedStyle(asset).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
     if (!source) return asset.matches('svg[role="img"]') ? 'diagram' : 'unknown';
@@ -124,7 +125,7 @@
 
   function add(anchor, assets, compare = false) {
     if (entries.has(anchor)) return;
-    const frame = anchor.closest('figure, .dg-media, .pn-sg-media');
+    const frame = anchor.closest('figure, .dg-media, .pn-sg-media') || anchor.parentElement;
     if (!compare && frame?.querySelector('button.dg-chip, .dg-image-tooltip')) return;
     const original = !compare && frame?.querySelector(badgeSelector);
     const label = original?.getAttribute('data-image-kind') || original?.textContent;
