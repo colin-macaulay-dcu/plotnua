@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="assets/identity/pn-header.css">
 <!-- PLOTNUA IDENTITY v1 · HEAD · END -->
 <link rel="stylesheet" href="assets/identity/pn-compare.css?v=1.4">
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/disc023/img/DISC-023-HERO-BEFORE-960.webp 960w, assets/disc023/img/DISC-023-HERO-BEFORE-1408.webp 1408w" imagesizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/disc023/img/art-room-before.jpg" fetchpriority="high">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
@@ -311,6 +311,64 @@ body.pn-id.pn-pd .hfa-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ di
 body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage img,
 body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-position:var(--pnc-focus,50% 50%); }
 </style>
+<style>
+.hfa-options{width:min(1200px,calc(100% - 2.5rem));margin:0 auto;padding:clamp(1.7rem,4vw,3.4rem) 0 clamp(2.4rem,5vw,4.7rem)}
+.hfa-options h2{font-size:clamp(2.15rem,4.2vw,3.5rem);margin-bottom:1.15rem}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,1.45vw,1.35rem)}
+.tile{display:grid;grid-template-rows:auto 1fr;width:100%;height:100%;padding:0;text-align:left;border:1px solid var(--hfa-line);border-radius:8px;overflow:hidden;background:var(--hfa-panel);transition:border-color .18s,background .18s}
+.tile:hover{border-color:var(--hfa-accent);background:#2e2b27}
+.tile img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tile[data-option="live-with-art"] img{object-fit:contain;background:#191918}
+.tile-info{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .35rem;padding:clamp(.72rem,1.55vw,1.2rem)}
+.tile-title{font:clamp(1.58rem,2.4vw,2.3rem)/1.02 var(--hfa-serif)}
+.tile-summary{grid-column:1/-1;color:var(--hfa-muted);font-size:.88rem;margin:0}
+.tile-arrow{display:grid;place-items:center;width:1.65rem;height:1.65rem;border:1px solid #746754;border-radius:50%;color:var(--hfa-accent);font:1rem Arial,sans-serif}
+dialog.hfa-panel{background:var(--hfa-panel);color:var(--hfa-ink);width:min(690px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:1px solid #665b4c;border-radius:12px;box-shadow:0 20px 70px #0008;overflow:auto;overscroll-behavior:contain}
+dialog.hfa-panel::backdrop{background:#121110a8}
+.dialog-head{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--hfa-panel);padding:1rem clamp(1rem,4vw,2rem);border-bottom:1px solid var(--hfa-line)}
+.dialog-head h2{font-size:clamp(2rem,4vw,3.2rem)}
+.dismiss{display:grid;place-items:center;padding:0;min-width:44px;min-height:44px;background:transparent;border:1px solid #867867;border-radius:50%;font:1.55rem Arial,sans-serif}
+.dismiss:hover{background:#403831}
+.dialog-body{padding:1.15rem clamp(1rem,4vw,2rem) 1.7rem}
+.dialog-body>p{margin:0 0 1.15rem;color:var(--hfa-muted)}
+.blocks{display:grid;gap:.65rem}
+.block{padding:.75rem .9rem;border:1px solid var(--hfa-line);border-radius:6px}
+.block h3{font-size:1.58rem}
+.block p{margin:.35rem 0 0;font-size:.92rem;color:var(--hfa-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.actions a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #756650;padding:.55rem .85rem;border-radius:100px;text-decoration:none;font-size:.85rem;font-weight:600}
+.actions a:first-child{background:var(--hfa-ink);color:#24211d;border-color:var(--hfa-ink)}
+.actions a:hover{text-decoration:underline}
+.dialog-body .fine-print{font-size:.8rem;margin:1.1rem 0 0}
+
+.hfa-layout{--hfa-panel:#242423;--hfa-ink:#f3ede1;--hfa-muted:#cbc4b9;--hfa-line:#494641;--hfa-accent:#d9b795;--hfa-serif:'Instrument Serif',Georgia,serif;color:var(--hfa-ink)}
+.hfa-layout :is(h2,h3){font-family:var(--hfa-serif);font-weight:400;line-height:1.04;margin:0}
+.hfa-layout .hfa-options h2{margin-bottom:1.15rem}
+.hfa-layout button{color:inherit;font:inherit;cursor:pointer}
+.hfa-layout :focus-visible{outline:2px solid #e8ba84;outline-offset:4px}
+.hfa-layout .dismiss{font:1.55rem Arial,sans-serif}
+.hfa-layout .dialog-head h2{font-size:clamp(2rem,4vw,3.2rem)}
+.hfa-layout .hfa-options h2{font-size:clamp(2.15rem,4.2vw,3.5rem)}
+.hfa-layout .block h3{font-size:1.58rem}
+.hfa-layout .actions a{color:var(--hfa-ink);text-underline-offset:.2em}
+.hfa-layout .actions a:first-child{color:#24211d}
+html:has(.hfa-panel[open]){overflow:hidden}
+body.pn-id.pn-pd:has(.hfa-layout) .d-hero.hfa-hero.pn-hero-compare{height:clamp(480px,65svh,690px);min-height:0}
+body.pn-id.pn-pd:has(.hfa-layout) .hfa-hero .pn-compare__stage{overflow:hidden}
+@media(max-width:950px){.hfa-layout .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1024px) and (orientation:portrait), (max-width:719px){
+  body.pn-id.pn-pd:has(.hfa-layout) .d-hero.hfa-hero.pn-hero-compare{height:auto}
+}
+@media(max-width:600px){
+  .hfa-options{width:calc(100% - 2rem)}
+  .hfa-layout .tile-summary{font-size:.8rem}
+  .hfa-layout .tile-arrow{width:1.4rem;height:1.4rem}
+  .hfa-layout .tile-title{font-size:1.53rem}
+}
+@media(max-width:350px){.hfa-layout .tile-info{grid-template-columns:1fr}.hfa-layout .tile-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.hfa-layout .tile{transition:none}}
+
+</style>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -371,22 +429,18 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 
 <header class="d-hero hfa-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">A Home for Art</span></div>
-  <!-- Pass 2 Release 6 (founder approval, 31 Oct 2026): the shared Before -> Possible
-       component, hero standard, opening on the complete BEFORE. Same room, one framing: an empty wall, then an
-       original painting. BEFORE: the credentialed master with PlotNua's own label removed; POSSIBLE: the
-       credentialed master (build-disc023-hero-pair.py). -->
-  <figure class="pn-compare pn-compare--hero" id="hfaHeroCompare" data-start="100" data-subject="the room" data-line-fade-under="#dHeroCopy" style="--pnc-focus:55% 50%">
+  <figure class="pn-compare pn-compare--hero" id="hfaHeroCompare" data-start="100" data-subject="the room" data-line-fade-under="#dHeroCopy" style="--pnc-focus:53% 20%">
     <div class="pn-compare__stage">
       <div class="pn-compare__possible">
         <picture>
-          <source type="image/webp" srcset="assets/disc023/img/DISC-023-HERO-POSSIBLE-960.webp 960w, assets/disc023/img/DISC-023-HERO-POSSIBLE-1408.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
-          <img id="dHeroImg" class="on" src="assets/disc023/img/A-Home-for-Art-02-Possible-MASTER.jpeg" width="1408" height="768" decoding="async" alt="The same room as it could be: an original landscape painting of the coast hung on the wall above the fireplace.">
+
+          <img id="dHeroImg" class="on" src="assets/disc023/img/art-room-possible.webp" width="1564" height="1006" decoding="async" alt="Possible: Colin MacAulay’s abstract painting displayed above a sofa.">
         </picture>
       </div>
       <div class="pn-compare__before">
         <picture>
-          <source type="image/webp" srcset="assets/disc023/img/DISC-023-HERO-BEFORE-960.webp 960w, assets/disc023/img/DISC-023-HERO-BEFORE-1408.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
-          <img fetchpriority="high" src="assets/disc023/img/DISC-023-HERO-BEFORE.jpg" width="1408" height="768" decoding="async" alt="Before: a bright Irish living room with a sea view, a sofa, an armchair and a fireplace beneath a large empty plaster wall.">
+
+          <img fetchpriority="high" src="assets/disc023/img/art-room-before.jpg" width="1564" height="1006" decoding="async" alt="Before: the same living room with the wall above the sofa bare.">
         </picture>
       </div>
       <span class="pn-compare__line" aria-hidden="true"></span>
@@ -394,7 +448,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
       <p class="pn-compare__tag is-before" aria-hidden="true">Before</p>
       <p class="pn-compare__tag is-possible" aria-hidden="true">Possible</p>
       <input class="pn-compare__range" type="range" min="0" max="100" step="1" value="100" aria-describedby="hfaHeroCompareKeys"
-             aria-label="Compare the living room with its wall empty and with an original landscape painting above the fireplace. Higher values show more of the room before."
+             aria-label="Compare the living room with its wall empty and with Colin MacAulay’s original painting above the sofa. Higher values show more of the room before."
              aria-valuetext="Showing the room before">
     </div>
     <div class="pn-compare__bar">
@@ -404,641 +458,95 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
         <button type="button" data-to="0" aria-pressed="false">Possible</button>
       </div>
     </div>
-    <p class="pn-compare__note">Illustrative AI-generated visualisation. Not an actual property.</p>
+    <p class="pn-compare__note">Illustrative AI-generated visualisation. Not an actual property. Artwork by Colin MacAulay.</p>
   </figure>
   <div class="d-hero-scrim"></div>
   <div class="d-hero-copy in" id="dHeroCopy">
     <div class="eyebrow">A PlotNua Discovery</div>
     <h1>A Home for Art</h1>
-    <p class="subtitle">Your home could be more than somewhere to hang art.</p>
-    <p class="intro">Three possibilities. One home. And you decide how far to go.</p>
+    <p class="subtitle">Make room for original art.</p>
+    <p class="intro">Host it, try it or find a piece to keep.</p>
   </div>
 </header>
-<p class="pn-hero-note pn-hero-note--centre">Illustrative AI-generated visualisation. Not an actual property.</p>
-
-<!-- PN-JOURNEY-CTA v1 · BEGIN · built by atlas-tools/build-discovery-journey-cta.py — do not hand-edit -->
-<link rel="stylesheet" href="assets/components/pn-journey-cta.css?v=1">
-<aside class="pn-jcta pn-jcta--two" aria-label="Check your own property">
-  <div class="pn-jcta-in">
-    <div class="pn-jcta-copy">
-      <p class="pn-jcta-k">Your home</p>
-      <p class="pn-jcta-t">Two short, private checks. No address or personal details required.</p>
-    </div>
-    <div class="pn-jcta-acts">
-      <a class="pn-jcta-btn" href="disc024-open-your-home-to-art.html?start=1">Explore my space <span aria-hidden="true">&rarr;</span></a>
-      <a class="pn-jcta-btn is-alt" href="disc023-buy-original-irish-art.html?start=1">Explore art for my home <span aria-hidden="true">&rarr;</span></a>
-    </div>
-  </div>
-</aside>
-<!-- PN-JOURNEY-CTA v1 · END -->
-
-<section class="spark pd-statement reveal">
-  <p>What if a room you rarely use could give local art somewhere to be seen?</p>
-</section>
+<p class="pn-hero-note pn-hero-note--centre">Illustrative AI-generated visualisation. Artwork by Colin MacAulay.</p>
 
 <main id="pn-main">
-<div class="article">
-<section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
-  <h2 id="homeowner-answer-heading">How can you live with original art without buying it outright?</h2>
-  <p>You can discuss hosting an artist’s work or living with a piece by arrangement. Before it comes into your home, agree who is responsible for transport, installation, insurance and collection, and how long the arrangement will last.</p>
-</section>
-</div>
-
-
-<!-- PREMIUM DISCOVERY · A HOME FOR ART · prototype, 23 Oct 2026 (Stage 2c, page 1).
-     Composition: statement -> opening mosaic -> checks (top) -> potential-asset plate ->
-     in-page navigation -> 01 Open -> outcome plate -> 02 Live with -> 03 Discover & own ->
-     practical guide -> questions -> PlotArt -> closing checks. Every photograph is its
-     source <img> tag verbatim. Editorial changes are recorded in
-     claude/premium-discovery-a-home-for-art-editorial-record. -->
-
-<section class="pd-section reveal" aria-labelledby="hfaOpeningH">
-  <div class="pd-wrap pd-grid">
-    <div class="pd-card pd-s-12">
-      <div class="pd-grid">
-        <div class="pd-s-6">
-          <span class="pd-kicker">The overlooked opportunity</span>
-          <h2 class="pd-h2" id="hfaOpeningH">You may already have something an artist needs.</h2>
-        </div>
-        <div class="pd-s-6">
-          <p class="pd-lede">An original artwork could become part of your everyday life. You might offer space that helps an artist reach a new audience, experience an artist&rsquo;s work in your home before deciding whether to buy it, or discover a piece to own.</p>
-          <p class="pd-q" style="margin-top:22px;padding-top:22px;border-top:1px solid var(--p4-line);font-size:clamp(22px,1.9vw,28px);line-height:1.25">Making the work is rarely an artist&rsquo;s hardest problem. What happens to it afterwards is: where it lives, and who ever sees it.</p>
-        </div>
-      </div>
+<!-- PN-HFA-TILES START -->
+<div class="hfa-layout">
+  <section class="hfa-options" aria-labelledby="options-title">
+    <h2 id="options-title">Ways to make room for art</h2>
+    <div class="cards">
+      <button class="tile" type="button" data-option="open-your-home-to-art" aria-haspopup="dialog" aria-controls="host-panel">
+        <img loading="lazy" decoding="async" src="assets/img/dfb125ba9dd7cd87.jpg" alt=""><span class="tile-info"><span class="tile-title">Open your home to art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Offer an artist a wall, storage space or an occasional viewing.</span></span>
+      </button>
+      <button class="tile" type="button" data-option="live-with-art" aria-haspopup="dialog" aria-controls="live-panel">
+        <img loading="lazy" decoding="async" src="assets/disc023/img/polsmak-protestant-row.jpg" alt="Polsmak / Protestant Row, an original painting by Colin MacAulay."><span class="tile-info"><span class="tile-title">Live with art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Explore a home trial, a private viewing or a short rental.</span></span>
+      </button>
+      <button class="tile" type="button" data-option="discover-and-own" aria-haspopup="dialog" aria-controls="own-panel">
+        <img loading="lazy" decoding="async" src="assets/img/6442d19ec2dd1df0.jpg" alt=""><span class="tile-info"><span class="tile-title">Discover &amp; own</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Find, buy or commission original Irish art for your home.</span></span>
+      </button>
+      <button class="tile" type="button" data-option="before-anything-arrives" aria-haspopup="dialog" aria-controls="guide-panel">
+        <img loading="lazy" decoding="async" src="assets/disc023/img/art-room-before.jpg" alt=""><span class="tile-info"><span class="tile-title">Practical guide</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Agree access, care, insurance and costs before art arrives.</span></span>
+      </button>
     </div>
-    <div class="pd-card pd-card--space pd-s-5">
-      <span class="pd-kicker">What you have</span>
-      <span class="pd-big">Space.</span>
-      <p>A wall you walk past. A spare room. A dry corner nothing is in.</p>
+  </section>
+<dialog class="hfa-panel" id="host-panel" aria-labelledby="host-title">
+  <div class="dialog-head"><h2 id="host-title">Open your home to art</h2><button type="button" class="dismiss" aria-label="Close option" autofocus>×</button></div>
+  <div class="dialog-body">
+    <p>A wall or spare room could give a local artist space to store, display or photograph finished work. You decide how much of your home to offer and whether to welcome visitors.</p>
+    <div class="blocks">
+      <section class="block"><h3>Store or display</h3><p>Offer a dry, secure place to store work or agree to hang selected pieces for a set period. Decide together whether the artist can photograph the work in your home.</p></section>
+      <section class="block"><h3>Invite people in</h3><p>Arrange one private viewing or a small exhibition if it suits you. Agree who can attend, when they can visit and which parts of your home they can use.</p></section>
+      <section class="block"><h3>Help a piece find a buyer</h3><p>Share the artist’s work or direct enquiries to them. The artist handles sales. Put any host fee or agreed share in writing before going ahead.</p></section>
     </div>
-    <div class="pd-card pd-card--space pd-card--raised is-them pd-s-7">
-      <span class="pd-kicker">What they don&rsquo;t have</span>
-      <span class="pd-big">Space.</span>
-      <p>Finished work. Made, framed, and stacked against a studio wall.</p>
-      <p>Somewhere to keep it. Somewhere to hang it. Somewhere to photograph it. Somewhere it might eventually find a buyer.</p>
-      <p class="pd-small">Not all of those need the same thing from you.</p>
-    </div>
-  </div>
-</section>
-
-<section class="pd-section pd-assess reveal" id="hfa-checks-top" aria-labelledby="hfaChecksTopH">
-  <!-- ASSESSMENTS (TOP) · founder decision 1, 17 Oct 2026: straight after the opening.
-       The same two checks are repeated at the foot of the page. -->
-  <div class="pd-wrap">
-    <div class="pd-card pd-card--quiet pd-grid is-stretch">
-      <div class="pd-s-4">
-        <h2 class="pd-h2" id="hfaChecksTopH">What could art mean for your home?</h2>
-        <p class="pd-small" style="margin-top:16px">Explore the possibilities with two short, private checks.</p>
-        <p class="pd-small">Five short questions. No address or personal details required.</p>
-      </div>
-      <div class="pd-s-8 pd-checks">
-        <div class="pd-choice"><span class="pd-kicker">For your space</span><h3 class="pd-h3">Could your home host art?</h3><p>Explore whether your space could store, display or host artwork.</p>
-          <div class="pd-btn-row"><a class="pd-btn" href="disc024-open-your-home-to-art.html?start=1">Explore my space</a></div></div>
-        <div class="pd-choice"><span class="pd-kicker">For your walls</span><h3 class="pd-h3">Could original art work in your home?</h3><p>Explore choosing, buying or commissioning artwork for your walls.</p>
-          <div class="pd-btn-row"><a class="pd-btn" href="disc023-buy-original-irish-art.html?start=1">Explore art for my home</a></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="pd-section pd-wrap reveal">
-  <!-- POTENTIAL ASSET. The annotation is burned into this JPEG: shown whole, never cropped. -->
-  <figure class="pd-media">
-    <img src="assets/img/046ec577a454599b.jpg" width="1408" height="768" loading="lazy" decoding="async"
-       alt="The same living room with its large wall empty, annotated by PlotNua as a potential asset.">
-    <figcaption><p>A wall, a floor, and a door that opens.</p></figcaption>
-  </figure>
-</div>
-
-<div class="hfa-nav-wrap">
-  <nav class="hfa-nav" id="hfaNav" aria-label="On this page">
-    <ul class="hfa-nav-list">
-      <li><a href="#open-your-home-to-art"><span class="hfa-nav-n">01</span> Open</a></li>
-      <li><a href="#live-with-art"><span class="hfa-nav-n">02</span> Live with</a></li>
-      <li><a href="#discover-and-own"><span class="hfa-nav-n">03</span> Own</a></li>
-      <li><a href="#before-anything-arrives">Practical guide</a></li>
-      <li><a href="#discover-your-property">Checks</a></li>
-    </ul>
-  </nav>
-</div>
-
-<!-- ============================ 01 · OPEN YOUR HOME TO ART ============================ -->
-<section class="pd-section" id="open-your-home-to-art" aria-labelledby="hfaOpenH">
-  <div class="pd-wrap pd-stack">
-
-    <div class="pd-feature reveal">
-      <figure class="pd-media">
-        <img src="assets/img/6442d19ec2dd1df0.jpg" width="1408" height="768" loading="lazy" decoding="async"
-       alt="An artist working on a large canvas in a bright studio, surrounded by finished paintings in the same bold style.">
-        <figcaption><p>The work exists already. What it lacks is a room.</p></figcaption>
-      </figure>
-      <div class="pd-card pd-card--raised">
-        <span class="pd-num" aria-hidden="true">01</span>
-        <span class="pd-kicker">Possibility one</span>
-        <h2 class="pd-h2" id="hfaOpenH">Open your home to art</h2>
-        <p class="pd-lede">Offer space to store, display, exhibit or potentially help sell artwork.</p>
-        <p><strong>Nobody has to come to your door.</strong> You can take part without a single visitor entering your home, and you can change your mind between one arrangement and the next.</p>
-      </div>
-    </div>
-
-    <div class="pd-card reveal">
-      <div class="pd-head">
-        <span class="pd-kicker">How it works</span>
-        <h3 class="pd-h3">Four ways in.</h3>
-        <p class="pd-lede" style="margin-top:10px">You decide how far it goes.</p>
-      </div>
-      <ol class="pd-ladder">
-        <li><span class="pd-rung" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-          <p class="pd-label">Store</p><p class="pd-h4">Finished work kept safely in space you are not using.</p>
-          <p>Nobody sees it. Somewhere dry, out of the way, and agreed in advance &mdash; which to an artist with a small studio is worth more than it sounds.</p></li>
-        <li><span class="pd-rung" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
-          <p class="pd-label">Display</p><p class="pd-h4">Selected work hangs where you live, and you live with it.</p>
-          <p>It can also be photographed there, and work seen in a real room reads differently from work on a studio wall. Still no visitors.</p></li>
-        <li><span class="pd-rung" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-          <p class="pd-label">Open</p><p class="pd-h4">You choose to let somebody in.</p>
-          <p>One viewing, a few people, or an occasional short exhibition. The only rung that puts anybody on your doorstep, and the only one you can skip.</p></li>
-        <li><span class="pd-rung" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <p class="pd-label">Help sell</p><p class="pd-h4">You help the work find somebody.</p>
-          <p>Share the artist&rsquo;s link, offer the photographs, mention it to somebody who would want it. The artist stays the seller.</p></li>
-      </ol>
-      <p class="pd-scale" aria-hidden="true"><span>Less of your home and time</span><span>More involvement</span></p>
-    </div>
-
-    <!-- Release 6 (31 Oct 2026): the former hero, the hosting picture, kept in the hosting story -- after the
-         "Four ways in" ladder, illustrating the Open rung; not stacked with the outcome picture (05cab54a), which
-         closes the section. -->
-    <figure class="pd-media reveal" style="margin-top:var(--pd-gap,24px)">
-      <img src="assets/img/dfb125ba9dd7cd87.jpg" width="1408" height="768" loading="lazy" decoding="async"
-       alt="A living room with exposed timber beams and oak floors, hung with large, bold contemporary canvases, with half a dozen visitors talking and looking at the work.">
-      <figcaption><p>When you choose to open: a few people, one evening, the work on your walls.</p></figcaption>
-    </figure>
-
-    <div class="pd-grid reveal">
-      <div class="pd-card pd-card--note pd-s-5">
-        <span class="pd-kicker">If you go further</span>
-        <h3 class="pd-h3">More involvement. More possibilities.</h3>
-        <p style="margin-top:18px">The more involved you choose to become, the greater the potential return may be &mdash; and the more there is to agree.</p>
-        <p>You could be paid for providing the space. If a work sells, you and the artist could agree that you receive a share. Neither is a rate: every arrangement is settled between two people, in advance.</p>
-      </div>
-      <div class="pd-card pd-s-7">
-        <span class="pd-kicker">And afterwards</span>
-        <h3 class="pd-h3">Who benefits?</h3>
-        <ul class="pd-list" style="margin-top:22px">
-          <li><strong>The artist.</strong> Somewhere for the work to be, and somewhere it can be seen. <span class="pd-small">Wall space is the scarcest thing in an artist&rsquo;s year.</span></li>
-          <li><strong>You.</strong> A room with something in it worth looking at, and possibly something for the space.</li>
-          <li><strong>Whoever buys it.</strong> Work seen beside a sofa rather than under gallery lighting &mdash; the hardest thing to picture, and the easiest thing to judge.</li>
-        </ul>
-        <p class="pd-q" style="margin-top:24px;font-size:24px;line-height:1.25">Nothing has to happen twice. But the artist now knows your wall.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="pd-section pd-wrap reveal">
-  <!-- OUTCOME. -->
-  <figure class="pd-media is-overlay">
-    <img src="assets/img/05cab54ac0af83d0.jpg" width="1408" height="768" loading="lazy" decoding="async"
-       alt="Two visitors holding a framed painting between them in the same living room, the rest of the group looking on.">
-    <figcaption><p>A work leaves with somebody who saw it in a real room.</p></figcaption>
-  </figure>
-</div>
-
-<!-- ============================ 02 · LIVE WITH ART ============================ -->
-<section class="pd-section" id="live-with-art" aria-labelledby="hfaLiveH">
-  <div class="pd-wrap pd-stack">
-
-    <div class="pd-feature is-mirror reveal">
-      <figure class="pd-media">
-        <img src="assets/img/571594a8d5b2e80a.jpg" alt="The same living room in the evening, a family reading and playing beneath the painting, the sea darkening beyond the window.">
-        <figcaption><p>It stops being an event and becomes the room.</p></figcaption>
-      </figure>
-      <div class="pd-card pd-card--raised">
-        <span class="pd-num" aria-hidden="true">02</span>
-        <span class="pd-kicker">Possibility two</span>
-        <h2 class="pd-h2" id="hfaLiveH">Live with art</h2>
-        <p class="pd-lede">Explore experiencing an artist&rsquo;s finished work in your home by direct arrangement.</p>
-      </div>
-    </div>
-
-    <!-- THE GALLERY COMES TO YOU (founder design decisions, 17 Oct 2026). Three routes a
-         third party may offer; none is arranged by PlotNua, none is promised, no provider
-         is named. -->
-    <div class="pd-card reveal">
-      <div class="pd-grid">
-        <div class="pd-s-5">
-          <span class="pd-kicker">Three ways it can happen</span>
-          <h3 class="pd-h3">What if the gallery came to your home?</h3>
-        </div>
-        <div class="pd-s-7">
-          <p class="pd-lede">Some artists and galleries may agree to let you experience an artwork in your home before purchasing it. Others may consider temporary displays by individual arrangement.</p>
-        </div>
-      </div>
-      <ul class="pd-trio pd-gapL">
-        <li><span class="pd-tag">Try it at home</span>
-          <p class="pd-h4">You may be able to live with a chosen work for a few days before you decide.</p>
-          <p>Some galleries and artists offer this on approval. It is a courtesy rather than a right, so ask &mdash; and ask who insures the work while it is with you.</p></li>
-        <li><span class="pd-tag">A home viewing</span>
-          <p class="pd-h4">Some artists and galleries bring a selection of work to your home.</p>
-          <p>You see it on your own walls, in your own light. Ask whether there is a charge, how much they bring, and whether you are under any obligation to buy.</p></li>
-        <li><span class="pd-tag">Rental, where available</span>
-          <p class="pd-h4">A handful of Irish services rent original work by the month.</p>
-          <p>Most are aimed at film, corporate and design clients, though at least one also rents to homes. Ask about the minimum term and who insures the work.</p></li>
-      </ul>
-    </div>
-
-    <div class="pd-grid reveal">
-      <div class="pd-qual pd-s-7">
-        <p class="pd-strong"><strong>PlotNua does not currently arrange artwork loans, rentals or placements. Any arrangement would need to be agreed directly with the artist or gallery.</strong> Whether any of these is on offer is up to the artist or gallery.</p>
-      </div>
-      <div class="pd-qual pd-s-5">
-        <p><strong>If you come to love the work:</strong> the artist is the seller. They own the work, set the price, deal with the buyer and receive the payment.</p>
-        <p class="pd-small"><a class="hfa-jump" href="#before-anything-arrives">Before anything arrives, the custody, insurance and money questions below apply here too.</a></p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================ 03 · DISCOVER & OWN ============================ -->
-<section class="pd-section" id="discover-and-own" aria-labelledby="hfaOwnH">
-  <div class="pd-wrap pd-stack">
-
-    <div class="pd-feature is-wide reveal">
-      <figure class="pd-media">
-        <img src="assets/img/c1d46445b6a79373.jpg" alt="The same living room after a large original landscape painting has been hung above the fireplace, with flowers on the table.">
-        <figcaption><p>The same wall. A different room.</p></figcaption>
-      </figure>
-      <div class="pd-card pd-card--raised">
-        <span class="pd-num" aria-hidden="true">03</span>
-        <span class="pd-kicker">Possibility three</span>
-        <h2 class="pd-h2" id="hfaOwnH">Discover &amp; own</h2>
-        <p class="pd-lede">Find, buy or commission original Irish art.</p>
-      </div>
-    </div>
-
-    <div class="pd-grid pd-gapL reveal">
-      <div class="pd-s-7" style="padding:0 clamp(0px,1vw,12px)">
-        <span class="pd-kicker">Why it matters</span>
-        <h3 class="pd-h2 is-xl">A blank wall is not a decorating problem.</h3>
-        <p class="pd-lede" style="margin-top:24px">Most people fill it with something from a homeware shop, chosen in an afternoon. That is not a failure of taste. It is what happens when the alternative feels like a world you need an introduction to.</p>
-        <p>There is another option, and it is more ordinary than it sounds: an original work by an artist living and working within an hour of your house.</p>
-        <div class="pd-bridge">
-          <div><span class="pd-kicker">The wall you have</span><p class="pd-q">A space you stopped noticing.</p></div>
-          <span class="pd-arrow" aria-hidden="true">&harr;</span>
-          <div><span class="pd-kicker">The work that exists</span><p class="pd-q">Original art looking for somewhere to live.</p></div>
-        </div>
-      </div>
-      <div class="pd-card pd-card--note pd-s-5 pd-sticky">
-        <span class="pd-kicker">Cost</span>
-        <h3 class="pd-h3">Does it have to be expensive?</h3>
-        <p style="margin-top:16px">No, and this assumption stops most people. Graduate shows, print editions, smaller works and emerging artists all sit well below what people expect.</p>
-        <p class="pd-small">Published asking prices describe individual works, rather than market-wide price ranges. What a work costs depends on the artist, the medium and the size.</p>
-      </div>
-    </div>
-
-    <div class="pd-gapL reveal">
-      <div class="pd-head">
-        <span class="pd-kicker">Where to look</span>
-        <h3 class="pd-h2">Four routes to original art.</h3>
-        <p style="margin-top:14px">None of them require an introduction.</p>
-      </div>
-      <div class="pd-grid is-stretch">
-        <div class="pd-card pd-route pd-s-7"><span class="pd-idx">Route 1</span>
-          <h4 class="pd-h3">Open studios and Culture Night</h4>
-          <p>Artists open their working spaces and you can buy on the spot. <a href="https://culturenight.ie/" target="_blank" rel="noopener">Culture Night</a> runs nationwide every September, free, coordinated by the Arts Council with local authorities.</p></div>
-        <div class="pd-card pd-route pd-s-5"><span class="pd-idx">Route 2</span>
-          <h4 class="pd-h3">Galleries and artist-run spaces</h4>
-          <p>A gallery represents its artists and handles the sale. <a href="https://visualartists.ie/how-to-manual/artists-commercial-galleries-the-international-art-market" target="_blank" rel="noopener">Visual Artists Ireland</a> describes a 50/50 split as standard, though it varies.</p></div>
-        <div class="pd-card pd-route pd-s-5"><span class="pd-idx">Route 3</span>
-          <h4 class="pd-h3">Directly from the artist</h4>
-          <p>Many artists sell from their own website or studio. The full price goes to the person who made the work.</p></div>
-        <div class="pd-card pd-route pd-s-7"><span class="pd-idx">Route 4</span>
-          <h4 class="pd-h3">Fairs and annual exhibitions</h4>
-          <p>Art Source fills the RDS each November. The <a href="https://rhagallery.ie/rha-annual/" target="_blank" rel="noopener">RHA Annual Exhibition</a> runs free from late spring through the summer, with almost everything for sale. The <a href="https://www.rds.ie/rds-foundation/arts/vaa" target="_blank" rel="noopener">RDS Visual Art Awards</a> exhibition opens each November, showing emerging artists chosen from graduate shows.</p></div>
-      </div>
-      <div class="pd-qual" style="margin-top:var(--pd-gap)"><span class="pd-kicker">A note on tax</span><p>Buying locally keeps the money in the room. Under Revenue&rsquo;s Artists&rsquo; Exemption, an artist&rsquo;s income from original and creative work, including paintings and sculpture, can be exempt from income tax up to &euro;50,000 a year, but only where Revenue has made a determination for that artist&rsquo;s work. It does not cover USC or PRSI.</p></div>
-    </div>
-
-    <div class="pd-gapL reveal">
-      <div class="pd-head"><span class="pd-kicker">More on buying and commissioning</span></div>
-      <div class="pd-detail-group">
-        <div class="pd-detail-stack">
-          <details class="pd-detail">
-            <summary><span><span class="pd-kicker">What you are actually buying</span><h4 class="pd-h4 pd-sumh">Original, print or limited edition.</h4></span><span class="pd-plus" aria-hidden="true"></span></summary>
-            <div class="pd-detail-body">
-              <p>Three words, used loosely. The difference decides the price and what you own.</p>
-              <ul class="pd-list">
-                <li><strong>An original</strong> is the work itself &mdash; one painting, one drawing, one sculpture. There is no second copy.</li>
-                <li><strong>A limited edition</strong> is a set of identical prints from the same plate, screen or file, produced in a stated number and then stopped, usually signed and numbered.</li>
-                <li><strong>An open edition</strong> has no limit. More can always be printed, which is why it costs less.</li>
-              </ul>
-            </div>
-          </details>
-          <details class="pd-detail">
-            <summary><span><span class="pd-kicker">Commissioning</span><h4 class="pd-h4 pd-sumh">Asking for something made for your wall.</h4></span><span class="pd-plus" aria-hidden="true"></span></summary>
-            <div class="pd-detail-body">
-              <p>A commission means the artist makes a new work for a particular space &mdash; the answer when you like an artist but not the work currently available.</p>
-              <ul class="pd-list">
-                <li><strong>Not every artist takes commissions,</strong> and there is no obligation to. Ask early rather than assuming.</li>
-                <li><strong>Expect a deposit and a timeline.</strong> Commissions commonly involve a deposit up front, an agreed size and subject, and a lead time in months rather than weeks.</li>
-                <li><strong>Agree what approval means</strong> before work begins &mdash; whether you see it in progress, and what happens if the finished work is not what you pictured.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-        <div class="pd-detail-stack">
-          <details class="pd-detail">
-            <summary><span><span class="pd-kicker">Getting it right</span><h4 class="pd-h4 pd-sumh">Most regrets are size regrets.</h4></span><span class="pd-plus" aria-hidden="true"></span></summary>
-            <div class="pd-detail-body">
-              <p>Not taste. Scale. A work that holds a gallery wall can look stranded above a sofa.</p>
-              <ul class="pd-list">
-                <li><strong>Size it against the furniture.</strong> Over a sofa or fireplace, aim for roughly two-thirds the width of the thing beneath it. Mark it on the wall in masking tape before you commit.</li>
-                <li><strong>Hang it lower than you think.</strong> The centre should sit at about eye level, roughly 1.5m from the floor. Most people hang too high.</li>
-                <li><strong>Look at the light.</strong> Direct sunlight fades works on paper and damages varnish. The wall opposite a south-facing window is the one to avoid.</li>
-              </ul>
-            </div>
-          </details>
-          <details class="pd-detail">
-            <summary><span><span class="pd-kicker">Before you buy</span><h4 class="pd-h4 pd-sumh">Four things worth settling in writing.</h4></span><span class="pd-plus" aria-hidden="true"></span></summary>
-            <div class="pd-detail-body">
-              <ul class="pd-list">
-                <li><strong>Whether the frame is included,</strong> and who pays for it if it is not.</li>
-                <li><strong>Delivery and installation.</strong> A large or heavy work needs proper fixings and sometimes a professional. Ask who normally does it.</li>
-                <li><strong>Insurance.</strong> Household policies often cap individual items. For a higher-value work, tell your insurer rather than assume.</li>
-                <li><strong>Copyright stays with the artist.</strong> Buying the work does not buy the right to reproduce it. Under the Copyright and Related Rights Act 2000 that right transfers only in writing, commissions included. <strong>Hanging it at home needs no permission.</strong> Exhibition sits outside the artist&rsquo;s reproduction rights. Printing it on something does not.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================ PRACTICAL GUIDE ============================ -->
-<div class="pd-band">
-<section class="pd-section" id="before-anything-arrives" aria-labelledby="hfaBeforeH">
-  <div class="pd-wrap pd-stack">
-    <div class="pd-head reveal">
-      <span class="pd-kicker">Before anything arrives</span>
-      <h2 class="pd-h2 is-xl" id="hfaBeforeH">Three things to settle first.</h2>
-    </div>
-
-    <!-- Custody leads and is the largest card: it is the real risk on this Discovery,
-         somebody else's valuable property, in your house, possibly for months. -->
-    <div class="pd-grid is-stretch reveal">
-      <div class="pd-card pd-fact is-lead pd-s-6">
-        <span class="pd-kicker">Custody</span>
-        <h3 class="pd-h3">Agree what is coming, and who is covering it.</h3>
-        <ul class="pd-inv">
-          <li>What work</li>
-          <li>How many pieces</li>
-          <li>What each is worth</li>
-          <li>The condition it arrives in</li>
-        </ul>
-        <p>Do not assume a home policy protects somebody else&rsquo;s artwork.</p>
-      </div>
-      <div class="pd-col pd-s-6">
-        <div class="pd-card pd-fact">
-          <span class="pd-kicker">Your home</span>
-          <h3 class="pd-h3">Tell your insurer what you intend to do.</h3>
-          <p>The more routine or commercial the activity becomes, the more important it is to check. A Section 5 declaration gives a formal answer for &euro;80, decided within four weeks.</p>
-        </div>
-        <div class="pd-card pd-fact">
-          <span class="pd-kicker">Money</span>
-          <h3 class="pd-h3">If money changes hands, it is income.</h3>
-          <p>Rent-a-Room Relief does not apply &mdash; that scheme is for letting a room as living accommodation. The artist remains the seller and takes the buyer&rsquo;s payment; anything you receive is a separate agreed amount, and income in the normal way.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="pd-detail-stack reveal">
-      <details class="pd-detail">
-        <summary><span><span class="pd-kicker">In detail</span><h3 class="pd-h4 pd-sumh">What to agree with the artist</h3></span><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body">
-          <dl class="pd-terms">
-            <dt>The space.</dt><dd>Which wall, which room, which corner &mdash; and what is not included. Mark it out before anything arrives.</dd>
-            <dt>Access and duration.</dt><dd>When the artist can come, how they get in, and how long the arrangement runs. A season is a natural unit. Agree the notice either of you gives, and what happens to work still in the house when it ends.</dd>
-            <dt>An inventory, with values.</dt><dd>What is coming, how many pieces, what each is worth, and the condition each arrives in. Photograph them on the day. This is the single most useful thing you can do, and it takes twenty minutes.</dd>
-            <dt>Photographs.</dt><dd>Whether work may be photographed in your home, whether your rooms may appear in those images, and where the artist may use them.</dd>
-            <dt>Fee or share.</dt><dd>Whether anything is being paid for the space, and whether you receive a share if a piece sells as a result of your involvement. Agree it in advance and write it down &mdash; one page, signed by both, costs nothing and prevents most disagreements.</dd>
-            <dt>Responsibility.</dt><dd>Who insures the work, and what happens if something is damaged.</dd>
-          </dl>
-        </div>
-      </details>
-      <details class="pd-detail">
-        <summary><span><span class="pd-kicker">In detail</span><h3 class="pd-h4 pd-sumh">Insurance, custody and your home</h3></span><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body">
-          <p><strong>Do not assume you are covered.</strong> Allianz lists visitors&rsquo; property as a standard benefit on its Irish home policy, covered to &euro;2,000 &mdash; but only where contents cover is held, and only for loss or damage the policy already covers. That is a benefit for a visitor&rsquo;s belongings. It is not storage cover for somebody&rsquo;s finished work, and it should not be read as one.</p>
-          <p><strong>The artist&rsquo;s cover does not close the gap either.</strong> Visual Artists Ireland advises artists to hold their own public liability insurance for an exhibition even where the venue is insured &mdash; because if a visitor is injured by an artwork, that can be the artist&rsquo;s responsibility rather than the venue&rsquo;s. It also notes that most such policies do not cover work in transit. Public liability is about harm to people, not damage to the work.</p>
-          <p><strong>Tell your own insurer first.</strong> Bringing somebody else&rsquo;s property into your home, for money, is exactly the kind of change an insurer expects to hear about. Ask before anything arrives, not after.</p>
-        </div>
-      </details>
-      <details class="pd-detail">
-        <summary><span><span class="pd-kicker">In detail</span><h3 class="pd-h4 pd-sumh">Money, selling and the planning line</h3></span><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body">
-          <p><strong>The artist is the seller.</strong> Anything you are paid is a separate agreement between you and the artist. Keeping it that way is simpler for everybody, and it is the arrangement this page describes.</p>
-          <p><strong>What you receive is income.</strong> A fee for the space, or a share when something sells, is income and is taxable in the normal way. Rent-a-Room Relief does not apply &mdash; Revenue&rsquo;s scheme covers letting a room as residential accommodation, with a minimum letting period, and not for commercial purposes. There is no tax-free allowance here. If your net non-PAYE income for the year reaches &euro;5,000, or your gross non-PAYE income reaches &euro;30,000, Revenue treats you as a chargeable person and a different return applies.</p>
-          <p><strong>Where the planning line sits.</strong> Planning permission is needed only where a change of use is material, and whether a change is material depends on the facts. Keeping a few pieces is a long way from running a sales business out of a dwelling. The more regular or commercial the activity becomes, the more important it is to check &mdash; and a Section 5 declaration is how you get a formal answer rather than an opinion. Nothing here is legal or tax advice, and the judgement is your local authority&rsquo;s, not ours.</p>
-          <p><strong>One thing worth knowing about the artist&rsquo;s side.</strong> Under Revenue&rsquo;s Artists&rsquo; Exemption, income from the sale of original artistic work &mdash; paintings and sculpture among the qualifying categories &mdash; can be exempt from Income Tax up to &euro;50,000 a year, but only where Revenue has made a determination for that artist&rsquo;s work. It does not cover USC or PRSI. It is the artist&rsquo;s relief, never the host&rsquo;s.</p>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-</div>
-
-<!-- ============================ QUESTIONS ============================ -->
-<section class="pd-section reveal" aria-labelledby="hfaFaqH">
-  <div class="pd-wrap pd-grid">
-    <div class="pd-s-4 pd-sticky" style="padding:0 4px">
-      <span class="pd-kicker">Frequently asked questions</span>
-      <h2 class="pd-h2" id="hfaFaqH">Common questions.</h2>
-    </div>
-    <div class="pd-s-8 pd-detail-stack">
-      <details class="pd-detail">
-        <summary><h3 class="pd-h4 pd-sumh">Can artwork be moved or rotated later?</h3><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body"><p>Yes. Rotating works you already own between rooms costs nothing. Renting by the month is covered under Live with art, above.</p></div>
-      </details>
-      <details class="pd-detail">
-        <summary><h3 class="pd-h4 pd-sumh">Can I spread the cost?</h3><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body"><p>Sometimes, by arrangement with the gallery or artist. There is no state-backed instalment scheme in the Republic of Ireland. The Own Art interest-free scheme operates in Britain and Northern Ireland only.</p></div>
-      </details>
-      <details class="pd-detail">
-        <summary><h3 class="pd-h4 pd-sumh">How do I know the price is fair?</h3><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body"><p>Compare the artist&rsquo;s other work at similar sizes, and ask what the price includes. It generally follows size, medium and how established the artist is. PlotNua does not value or authenticate work.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ PLOTART ============================ -->
-<section class="pd-section reveal hfa-future" aria-labelledby="hfaFutureH">
-  <!-- Public artist galleries and buyer resources are live. Home hosting and artist-to-home
-       matching remain separate proposed services; no placement is offered here. -->
-  <div class="pd-wrap pd-grid is-stretch">
-    <div class="pd-card pd-s-7">
-      <span class="pd-kicker">Where this could go</span>
-      <h2 class="pd-h2" id="hfaFutureH">Discover original Irish art with PlotArt.</h2>
-      <p class="pd-lede" style="margin-top:20px">PlotArt is a new initiative within PlotNua, being developed to connect original Irish art with the people and places where it can be enjoyed.</p>
-      <p>PlotArt&rsquo;s <a href="plotart/gallery/">Artists&rsquo; Gallery</a> of original Irish art is now online. Browse published artist profiles and artwork details, then send an enquiry to the artist about a work that interests you. Any sale is arranged directly with the artist.</p>
-      <div class="pd-actions" style="margin-top:22px"><a class="pd-btn is-ghost" href="plotart/">Explore PlotArt</a></div>
-      <p>Start with the <a href="plotart/buy-original-art-ireland.html">guide to buying original Irish art and artwork prices</a>, explore <a href="plotart/abstract-contemporary-art-ireland.html">abstract and contemporary Irish art</a>, or compare proportions with the free <a href="plotart/art-size-calculator.html">art size calculator</a>.</p>
-      <p>For now, this Discovery is about showing what is already possible: looking beyond the usual places, finding the artists making work around you, and seeing your own walls differently.</p>
-      <details class="pd-detail pd-card--raised" style="margin-top:24px">
-        <summary><h3 class="pd-h4 pd-sumh">Finding each other</h3><span class="pd-plus" aria-hidden="true"></span></summary>
-        <div class="pd-detail-body">
-          <p>All of this can be arranged today between two people who have already met. Finding each other is the difficult part.</p>
-          <p>Starting with an Eircode, a future version of PlotNua could work out what space a property has, ask how involved you would want to be, and show whether an artist nearby needs exactly that. If both sides were interested, PlotNua could help make an introduction.</p>
-        </div>
-      </details>
       <p class="pd-small" style="margin-top:16px">This matching service is not live yet.</p>
-    </div>
-    <!-- PLOTNUA-TAKE-PART · the one PlotArt section: two expressions of interest (founder
-         decisions 14 and 17 Oct 2026). Shown only while the Artist Register is open. No form
-         here; nothing is matched or arranged. -->
-    <aside class="pd-card pd-card--raised pd-s-5 hfa-plotart" aria-labelledby="hfaPlotArtH">
-      <span class="pd-kicker">Take part</span>
-      <h3 class="pd-h3" id="hfaPlotArtH">Help bring art into more homes</h3>
-      <p style="margin-top:14px">PlotArt is exploring ways to connect Irish artists with homeowners who have space to display, exhibit or potentially sell original artwork.</p>
-      <div class="pd-actions hfa-plotart-actions"><a class="pd-btn" href="disc024-open-your-home-to-art.html?start=1">Explore my space</a><a class="pd-btn is-ghost" href="artist-register.html">I&rsquo;m an artist looking for space</a></div>
-      <p class="pd-small" style="margin-top:20px">The artist register is an expression of interest only: free, private and non-binding. PlotNua is not currently matching participants or arranging exhibitions, and has not verified any space or artist. New homeowner registrations are paused.</p>
-      <p class="pd-small" style="margin-top:12px">Artists can also find out about the <a href="plotart/founding-25.html">PlotArt Founding 25</a>, the founding group of artists based or working in Ireland. Applications have closed.</p>
-    </aside>
+    <!-- PLOTNUA-TAKE-PART · artist-register link in the hosting tile -->
+    <div class="actions"><a href="disc024-open-your-home-to-art.html?start=1">Explore my space →</a><a href="artist-register.html">Artist expression of interest →</a></div>
+    <p class="fine-print">The space check asks for no address or personal details. The artist register is an expression of interest. PlotNua is exploring artist-to-home introductions and currently offers guidance only.</p>
   </div>
-</section>
-
+</dialog>
+<dialog class="hfa-panel" id="live-panel" aria-labelledby="live-title">
+  <div class="dialog-head"><h2 id="live-title">Live with art</h2><button type="button" class="dismiss" aria-label="Close option" autofocus>×</button></div>
+  <div class="dialog-body">
+    <p class="fine-print">Tile artwork: <cite>Polsmak / Protestant Row</cite> by Colin MacAulay.</p>
+    <p>Seeing art in the room where you spend time can help you judge its scale and how it looks in changing light. Ask the artist or gallery which arrangements they offer.</p>
+    <div class="blocks">
+      <section class="block"><h3>Try a piece at home</h3><p>Ask whether a work is available on approval for a few days. Agree when you’ll decide, who pays for transport and how the work is covered during the trial.</p></section>
+      <section class="block"><h3>Arrange a home viewing</h3><p>Ask whether the artist or gallery can bring one or two pieces to try in your space. Check the viewing charge and any purchase commitment in advance.</p></section>
+      <section class="block"><h3>Ask about rental</h3><p>If a provider offers home rental, ask about the minimum term, deposits, insurance and whether you can change or buy the work at the end.</p></section>
+    </div>
+    <div class="actions"><a href="plotart/">Explore artists on PlotArt →</a></div>
+    <p class="fine-print">PlotNua does not currently arrange artwork loans, rentals or placements. Availability depends on the artist or gallery. Arrange any trial, viewing or rental directly with them.</p>
+  </div>
+</dialog>
+<dialog class="hfa-panel" id="own-panel" aria-labelledby="own-title">
+  <div class="dialog-head"><h2 id="own-title">Discover &amp; own</h2><button type="button" class="dismiss" aria-label="Close option" autofocus>×</button></div>
+  <div class="dialog-body">
+    <p>Start with a wall, a budget and artists whose work you want to see more of. Smaller originals and artist editions can be good places to start.</p>
+    <div class="blocks">
+      <section class="block"><h3>Find a piece you want to live with</h3><p>Browse PlotArt, visit an open studio, try a local gallery or go to a graduate show or annual exhibition. Ask whether the piece is an original, a limited edition or an open edition.</p></section>
+      <section class="block"><h3>Check the scale and the full cost</h3><p>Mark out the dimensions on your wall with masking tape. Look at the space at different times of day and check whether framing, delivery or fitting is included.</p></section>
+      <section class="block"><h3>Commission something for the space</h3><p>Ask the artist if they take commissions. Agree the brief, dimensions, budget, deposit, timeline and approval stages before work begins.</p></section>
+    </div>
+    <div class="actions"><a href="plotart/">Browse original Irish art →</a><a href="disc023-buy-original-irish-art.html?start=1">Explore art for my home →</a></div>
+    <p class="fine-print">The home art check asks for no address or personal details.</p>
+  </div>
+</dialog>
+<dialog class="hfa-panel" id="guide-panel" aria-labelledby="guide-title">
+  <div class="dialog-head"><h2 id="guide-title">Practical guide</h2><button type="button" class="dismiss" aria-label="Close option" autofocus>×</button></div>
+  <div class="dialog-body">
+    <p>Put the practical details in writing before hosting, borrowing or displaying someone else’s work.</p>
+    <div class="blocks">
+      <section class="block"><h3>Work, condition and duration</h3><p>List each piece and its agreed value, photograph its condition on arrival, and set dates for delivery and collection. Agree who moves, hangs and removes it.</p></section>
+      <section class="block"><h3>Access, visitors and photographs</h3><p>Specify the spaces people may use, who can visit and when, and whether images of the work or home can be taken or shared.</p></section>
+      <section class="block"><h3>Insurance and responsibility</h3><p>Check with the relevant insurers what cover is available for transport, theft, damage and any visitors. Agree who is responsible while the work is in the home.</p></section>
+      <section class="block"><h3>Money and regular use</h3><p>Record any fee or sales share and how it will be paid. If you plan regular or paid activity, check what applies with your insurer, local planning authority and Revenue before committing.</p></section>
+    </div>
+  </div>
+</dialog>
+</div>
+<!-- PN-HFA-TILES END -->
 </main>
-
-<section class="pb-preview pd-close reveal" id="discover-your-property" aria-labelledby="hfaCloseH">
-    <!-- ONE ASSESSMENT SECTION · TWO INDEPENDENT PROPERTY CHECKS (A Home for Art; founder design
-         decisions, 17 Oct 2026). Engines, questions, outcomes and My Plot save keys unchanged.
-         No form and no field here. -->
-  <div class="pd-close-card">
-    <div class="pd-close-head">
-      <div>
-        <div class="pn-wordmark">PlotNua</div>
-        <h2 class="pd-h2 is-xl" id="hfaCloseH">What could art mean for your home?</h2>
-      </div>
-      <div>
-        <p>Explore the possibilities with two short, private checks.</p>
-        <p class="pd-small" style="margin-top:8px">Five short questions. No address or personal details required.</p>
-      </div>
-    </div>
-    <div class="pd-checks">
-      <div class="pd-choice"><span class="pd-kicker">For your space</span><h3 class="pd-h3">Could your home host art?</h3><p>Explore whether your space could store, display or host artwork.</p>
-        <div class="pd-btn-row"><a class="pd-btn" href="disc024-open-your-home-to-art.html?start=1">Explore my space</a></div></div>
-      <div class="pd-choice"><span class="pd-kicker">For your walls</span><h3 class="pd-h3">Could original art work in your home?</h3><p>Explore choosing, buying or commissioning artwork for your walls.</p>
-        <div class="pd-btn-row"><a class="pd-btn" href="disc023-buy-original-irish-art.html?start=1">Explore art for my home</a></div></div>
-    </div>
-    <div class="pd-exits">
-      <a class="cs-exit" href="discovery-living-in-the-garden.html">Explore What Could You Build in Your Garden? &rarr;</a>
-      <a class="cs-exit" href="discoveries.html">See all Discoveries &rarr;</a>
-      <a class="cs-exit is-home" href="/">Back to the homepage</a>
-    </div>
-  </div>
-</section>
-
-<section class="related reveal">
-  <div class="related-head">
-    <div class="kicker">Continue Exploring</div>
-    <h2>Related Discoveries</h2>
-  </div>
-  <div class="related-grid">
-    <a class="related-card" href="discovery-the-borrowed-garden.html">
-      <div class="thumb"><img src="assets/img/e5ecf61c22bb13db.jpg" loading="lazy" decoding="async" alt="An Irish back garden with raised vegetable beds along one side, a grower tending them, and the homeowner reading on the patio by the house."></div>
-      <div class="r-kicker">Underused Ground</div>
-      <h3>The Borrowed Garden</h3>
-    </a>
-    <a class="related-card" href="discovery-living-in-the-garden.html">
-      <div class="thumb"><img src="assets/img/8c60a8f27eb9c697.jpg" loading="lazy" decoding="async" alt="An ordinary Irish back garden behind a suburban house, with a small single-storey home standing at the far end, its door open."></div>
-      <div class="r-kicker">Room To Build</div>
-      <h3>What Could You Build in Your Garden?</h3>
-    </a>
-    <a class="related-card" href="discovery-your-home-on-screen.html">
-      <div class="thumb"><img src="assets/img/ea3f24eedab76294.jpg" loading="lazy" decoding="async" alt="An ordinary Irish semi-detached house seen from the road: pebbledash above, red brick below, three wheelie bins at the hedge, a car on a concrete-strip driveway and the street running away to the left."></div>
-      <div class="r-kicker">On Screen</div>
-      <h3>Your Home on Screen</h3>
-    </a>
-  </div>
-</section>
-
-
-<!-- Discovery SEO V1: selective contextual internal links -->
-<aside class="pn-related-discoveries" aria-labelledby="pn-related-title" style="max-width:1100px;margin:0 auto 56px;padding:30px 32px;border-top:1px solid rgba(31,68,53,.18);border-bottom:1px solid rgba(31,68,53,.18);">
-  <h2 id="pn-related-title" style="font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:600;color:#58715f;margin:0 0 16px;">Explore another possibility</h2>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px;"><a href="discovery-your-home-on-screen.html" style="display:inline-block;padding:10px 14px;border:1px solid rgba(31,68,53,.24);border-radius:999px;color:#214635;text-decoration:none;font-family:Arial,sans-serif;font-size:.92rem;">Could your home become a location? →</a></p>
-</aside>
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-mark">
-        <img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="40" height="40">
-        <span class="footer-word">PlotNua</span>
-      </div>
-    </div>
-
-    <nav class="footer-cols" aria-label="Footer">
-      <div class="footer-col">
-        <h2>Navigation</h2>
-        <ul>
-          <li><a href="/#discover">Discoveries</a></li>
-          <li><a href="your-plot.html">Your Plot</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>PlotNua</h2>
-        <ul>
-          <li><a href="about.html">About PlotNua</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
-          <li><a href="terms.html#legal-information">Legal information</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Social</h2>
-        <ul>
-          <li><a href="https://www.instagram.com/plot.nua/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://facebook.com/plotnua" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://linkedin.com/company/plotnua" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://pinterest.com/plotnua" target="_blank" rel="noopener">Pinterest</a></li>
-          <li><a href="https://tiktok.com/@plotnua" target="_blank" rel="noopener">TikTok</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Contact</h2>
-        <p><a href="mailto:hello@plotnua.ie">hello@plotnua.ie</a></p>
-      </div>
-    </nav>
-
-    <div class="footer-base">&copy; PlotNua.</div>
-  </div>
-</footer>
-
-<script>
-  (function(){
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const brandMark = document.getElementById('brandMark');
-
-    if (reduceMotion){
-      if (brandMark) brandMark.classList.add('in');
-    } else {
-      setTimeout(()=>{ if (brandMark) brandMark.classList.add('in'); }, 900);
-    }
-
-    document.querySelectorAll('.reveal').forEach(el=>{
-      const io = new IntersectionObserver(es=>{
-        es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, {threshold:.12});
-      io.observe(el);
-    });
-  })();
-</script>
-
 
 <script>
 /* THE FLOATING BACK — a real Back, and it cannot leave PlotNua.
@@ -1104,36 +612,42 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 })();
 </script>
 <script>
-/* PLOTNUA-HOME-FOR-ART-NAV · marks the section being read in the in-page
-   navigation (aria-current="location") and keeps that link in view inside the
-   pill on a phone. Reading position only; nothing is stored or sent. */
-(function(){
-  var nav = document.getElementById('hfaNav');
-  if (!nav) return;
-  var list = nav.querySelector('.hfa-nav-list');
-  var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
-  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
-  var current = -1, queued = false;
-  function update(){
-    queued = false;
-    var line = window.innerHeight * 0.35, idx = -1;
-    for (var i = 0; i < targets.length; i++){
-      if (targets[i] && targets[i].getBoundingClientRect().top <= line) idx = i;
-    }
-    if (idx === current) return;
-    current = idx;
-    links.forEach(function(a, i){
-      if (i === idx) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    });
-    if (idx > -1 && list.scrollWidth > list.clientWidth){
-      var a = links[idx], l = a.offsetLeft, r = l + a.offsetWidth;
-      if (l < list.scrollLeft + 12 || r > list.scrollLeft + list.clientWidth - 12) list.scrollLeft = Math.max(0, l - 24);
-    }
+(() => {
+const tiles = [...document.querySelectorAll('.hfa-layout [data-option]')];
+function openTile(tile) {
+  const panel = document.getElementById(tile.getAttribute('aria-controls'));
+  if (!panel.open) {
+    panel.showModal();
+    panel.scrollTop = 0;
   }
-  function queue(){ if (!queued){ queued = true; window.requestAnimationFrame(update); } }
-  window.addEventListener('scroll', queue, {passive:true});
-  window.addEventListener('resize', queue);
-  update();
+}
+for (const tile of tiles) {
+  const panel = document.getElementById(tile.getAttribute('aria-controls'));
+  tile.addEventListener('click', () => openTile(tile));
+  panel.querySelector('.dismiss').addEventListener('click', () => panel.close());
+  panel.addEventListener('close', () => {
+    if (linkedOption() === tile) history.replaceState(null, '', location.pathname + location.search);
+    if (tile.getBoundingClientRect().top >= 0 && tile.getBoundingClientRect().bottom <= innerHeight) tile.focus({preventScroll:true});
+  });
+}
+function linkedOption() {
+  const aliases = {
+    '#discover-your-property': '#open-your-home-to-art',
+    '#hfa-checks-top': '#open-your-home-to-art',
+    '#homeowner-answer': '#live-with-art'
+  };
+  return tiles.find(item => '#' + item.dataset.option === (aliases[location.hash] || location.hash));
+}
+function openLinkedOption() {
+  const tile = linkedOption();
+  if (tile) {
+    const current = document.querySelector('dialog[open]');
+    if (current && current.id !== tile.getAttribute('aria-controls')) current.close();
+    openTile(tile);
+  }
+}
+window.addEventListener('hashchange', openLinkedOption);
+openLinkedOption();
 })();
 </script>
 <script src="assets/identity/pn-compare.js?v=1.3" defer></script>

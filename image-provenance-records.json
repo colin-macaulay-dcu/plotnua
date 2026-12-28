@@ -5737,7 +5737,8 @@
         "founder_confirmation": "Founder confirmation (Colin Macaulay, 29 Oct 2026, 15:04): I created the original painting; I personally took the photograph of that painting; I authorise both to be used within PlotArt."
       },
       "permitted_surfaces": [
-        "plotart"
+        "plotart",
+        "discovery"
       ],
       "depicts_named_product": false,
       "depicts_named_organisation": false
@@ -7469,80 +7470,6 @@
       "introduced": {
         "date": "2026-10-31",
         "subject": "Founder's credentialed master, added for the Release 5 hero copies"
-      }
-    },
-    {
-      "asset": "assets/disc023/img/A-Home-for-Art-01-Before-MASTER.jpeg",
-      "sha256": "f4aa42181044211221b1f89f6c1ec9708d55fe09c70e6a726697514a6182c178",
-      "bytes": 789802,
-      "pixels": [
-        1408,
-        768
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Discovery illustration (discovery-a-home-for-art.html), hero BEFORE master",
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-19T07:33:43+00:00; the credential chain records c2pa.created by Google Generative AI with digital source type trainedAlgorithmicMedia; 1 ingredient link(s), 1 credentialed; validation Valid. Founder's master file, the same picture as assets/img/5dc201bef1868b84.jpg (whose bytes carry no credential).",
-        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
-      },
-      "generated": {
-        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
-        "date": "2026-08-19"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "CREDENTIALED",
-        "statement": "The credential records 1 input image(s), each carrying its own signed credential."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      },
-      "introduced": {
-        "date": "2026-10-31",
-        "subject": "Founder's credentialed DISC-023 master, added for the Release 6 hero"
-      }
-    },
-    {
-      "asset": "assets/disc023/img/A-Home-for-Art-02-Possible-MASTER.jpeg",
-      "sha256": "b8b0af40d9e6c64e936376b068865c0b105a5daa4112405d972f6856e6a1ed33",
-      "bytes": 820942,
-      "pixels": [
-        1408,
-        768
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Discovery illustration (discovery-a-home-for-art.html), hero POSSIBLE master",
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-19T07:32:41+00:00; the credential chain records c2pa.created by Google Generative AI with digital source type trainedAlgorithmicMedia; 0 ingredient link(s), 0 credentialed; validation Valid. Founder's master file, the same picture as assets/img/c0f5bfcde033dea3.jpg (whose bytes carry no credential).",
-        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
-      },
-      "generated": {
-        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
-        "date": "2026-08-19"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "UNCERTAIN",
-        "statement": "The credential records no input image. Credentials do not record conversation context, so inputs cannot be ruled out."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      },
-      "introduced": {
-        "date": "2026-10-31",
-        "subject": "Founder's credentialed DISC-023 master, added for the Release 6 hero"
       }
     },
     {
@@ -59061,6 +58988,221 @@
         "date": "2026-12-28",
         "attests": "Approved the redesigned Downsize Without Moving page and its illustrative artwork for release as an illustrated guide to possible layouts, with the clear image labels retained."
       }
+    },
+    {
+      "asset": "assets/disc023/img/art-room-before.jpg",
+      "sha256": "2c31eeeeadb0bd29f55dddfb414bd8d9df544ae9a17157537160d637061a20c9",
+      "bytes": 239016,
+      "pixels": [
+        1564,
+        1006
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A Home for Art comparison before view. Artwork is removed from the same existing room visualisation.",
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-28",
+        "processing_chain": [
+          "Edit from the existing PlotArt room visualisation",
+          "FFmpeg JPEG encoding at original dimensions"
+        ]
+      },
+      "prompt": "Exact local edit of the supplied 1564 × 1006 interior photograph for a Before/After comparison. Remove only the large colourful painting above the sofa and its small cast shadow, extending the existing plain warm plaster wall and its natural lighting seamlessly through the vacated region. Keep the entire photograph's framing, aspect ratio, pixel composition, furniture, cushions, shelves, window, plant, doorway, table and floor exactly as supplied. No other changes, no new elements or text. The empty wall is the sole edit. Keep the output aspect as close to 1.555:1 as possible.",
+      "reference_inputs": [
+        "plotart/assets/living/plotart-living-gallery-colin-macaulay-artwork.webp"
+      ],
+      "visible_caption": "Illustrative AI-generated visualisation. Artwork by Colin MacAulay.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "decision_ref": "PN-FDR-2026-12-28-HOME-FOR-ART",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Approved publication of the comparison and four-tile preview after reviewing the updated artwork."
+      }
+    },
+    {
+      "asset": "assets/disc023/img/art-room-possible.webp",
+      "sha256": "f4861333a80fda7f704fd3c57d0a2b8f18db589b8505eb11192ac05c08d8d0f9",
+      "bytes": 228454,
+      "pixels": [
+        1564,
+        1006
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotArt Living Gallery visualisation: an AI-generated contemporary living room, with the actual photograph of Colin MacAulay's original abstract painting placed on the wall (composite). The room is not a real home.",
+      "layers": {
+        "original_painting": "Untitled colourful abstract painting with yellow outlines, created and owned by Colin Macaulay (founder). Recorded as FOUNDER_ORIGINAL_ARTWORK for plotart/assets/hero/founder-01-abstract.webp.",
+        "photograph_of_painting": {
+          "file": "01_Abstract.jpeg — Colourful abstract with yellow outlines.jpeg (founder's Mac, 04 Deploy/PlotArt-Founder-Artwork; unchanged)",
+          "sha256": "267ccf5e8cb7dcbf4444b321c2098d0d8d4a17c8d3d4f64bd413617527b8bfa5",
+          "pixels": [
+            1600,
+            1200
+          ],
+          "photographer": "Colin Macaulay (founder); confirmed by the founder in writing, 29 Oct 2026",
+          "crop": "box 192,64,1524,1004 (the canvas only), identical to the homepage hero crop"
+        },
+        "ai_room": {
+          "file": "plotart-living-gallery-colin-macaulay-artwork.png (founder's Mac, 04 Deploy/PlotArt-Founder-Artwork; unchanged)",
+          "sha256": "50357643ac74fb20410fe54e7f9484a21634d6d4332e64a564cc1beb0cecb23b",
+          "pixels": [
+            1564,
+            1006
+          ],
+          "contains": "an AI rendition of the painting, which the composite REPLACES; the rendition is not published"
+        },
+        "composite": "The AI rendition of the painting is fully covered by the actual photograph, perspective-placed on the wall at the painting's correct proportions (1.417:1); a soft wall shadow, a contact shadow and a narrow canvas edge were added outside the artwork. The artwork pixels are not retouched, recoloured or relit: only resampled by the perspective transform."
+      },
+      "generated": {
+        "tool": "ChatGPT image generation (OpenAI, gpt-image) for the room, per the master's C2PA content credentials; composite and web encoding by the PlotNua build session (Pillow)",
+        "date": "2026-10-29",
+        "source_master": {
+          "file": "plotart-living-gallery-colin-macaulay-artwork.png",
+          "sha256": "50357643ac74fb20410fe54e7f9484a21634d6d4332e64a564cc1beb0cecb23b"
+        },
+        "processing_chain": [
+          {
+            "step": "Room: generated in ChatGPT (gpt-image) by the founder on 29 Oct 2026, per its C2PA content credentials; request: a contemporary living-room interior displaying his painting on the wall",
+            "prompt": "UNAVAILABLE (see prompt_status): not supplied; not reconstructed"
+          },
+          {
+            "step": "Composite (founder instruction, 29 Oct 2026): the actual photograph of the painting replaces the AI rendition",
+            "tool": "Pillow perspective transform (bicubic) with 4x-supersampled polygon masks",
+            "geometry": {
+              "painting_quad_px": [
+                [
+                  558.5,
+                  123
+                ],
+                [
+                  1066.5,
+                  101
+                ],
+                [
+                  1065,
+                  471
+                ],
+                [
+                  558.5,
+                  470
+                ]
+              ],
+              "measured_ai_painting_front_face_px": [
+                [
+                  571,
+                  122.5
+                ],
+                [
+                  1054,
+                  101.5
+                ],
+                [
+                  1052,
+                  471
+                ],
+                [
+                  571,
+                  470
+                ]
+              ],
+              "wall_shadow_offset_px": [
+                12,
+                9
+              ]
+            },
+            "fidelity_check": "Rectified back to a flat rectangle and compared with the photograph at the same size: mean absolute difference 3.3/255, correlation 0.997 (resampling only). The replaced AI rendition differed from the photograph by 50.1/255 (correlation 0.46)."
+          },
+          {
+            "step": "Web encoding",
+            "tool": "Pillow; WebP quality 84 at 1564 x 1006; no other change"
+          }
+        ],
+        "c2pa_evidence": {
+          "manifest": "C2PA content credentials embedded in the room master PNG, read with c2pa-python 0.38 on 29 Oct 2026",
+          "claim_generator": "OpenAI Media Service API",
+          "signed_by": "OpenAI OpCo, LLC",
+          "signed_at": "2026-10-29T13:42:28.799217+00:00",
+          "actions": [
+            "c2pa.created (softwareAgent ChatGPT, version gpt-image; digitalSourceType trainedAlgorithmicMedia)",
+            "c2pa.converted",
+            "c2pa.watermarked.unbound"
+          ],
+          "ingredients_recorded": []
+        }
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "UNCERTAIN",
+        "statement": "The founder states that he supplied a photograph of his own original painting as the visual reference. ChatGPT's content credentials record no ingredients, so the reference cannot be verified from the credentials; the founder's statement is recorded and the status remains UNCERTAIN. No third-party image is stated to have been supplied.",
+        "evidence": "C2PA content credentials of the room master, read 29 Oct 2026",
+        "founder_statement": "Founder statement (Colin MacAulay, 29 Oct 2026): the interior image was generated with ChatGPT's image tool on 29 October 2026; he supplied a photograph of his original painting as the visual reference; the request was to create a contemporary living-room interior displaying his painting on the wall; the exact prompt is unavailable."
+      },
+      "resemblance_review": {
+        "date": "2026-10-29",
+        "reviewed_by": "PlotNua build session, for the founder's review",
+        "compared_against": "Identifiable third-party content in general: furniture and lighting products, brand marks, artworks by other artists, text, recognisable real interiors or addresses",
+        "findings": [
+          "The only artwork shown prominently is the founder's own painting, now the actual photograph",
+          "A small framed picture on a far wall (right background) is generic and illegible; no recognisable artwork",
+          "No brand marks, legible text, recognisable products or identifiable real interior were found"
+        ],
+        "verdict": "No identifiable third-party content; suitable for the PlotArt Living Gallery and homepage with the AI-generated illustration label"
+      },
+      "decision_ref": "PN-FDR-2026-10-29-PLOTART-LG",
+      "label_on_page": "AI-generated illustration; caption: Original artwork by Colin MacAulay. The room is an AI-generated interior visualisation for PlotArt, not a real home.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-10-29",
+        "attests": "Founder states the room was generated with ChatGPT on 29 Oct 2026 from a photograph of his painting, prompt unavailable, and instructed that the actual photograph of the painting replace the AI rendition. Final visual approval of the composite given by the founder on 29 Oct 2026 (production approval of the PlotArt release).",
+        "founder_confirmation": "Founder confirmation (Colin Macaulay, 29 Oct 2026, 15:04): I created the original painting; I personally took the photograph of that painting; I authorise both to be used within PlotArt."
+      },
+      "permitted_surfaces": [
+        "plotart",
+        "discovery"
+      ],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "reuse": {
+        "source": "plotart/assets/living/plotart-living-gallery-colin-macaulay-artwork.webp",
+        "approved_page": "discovery-a-home-for-art.html",
+        "approved_on": "2026-12-28",
+        "method": "Byte-identical republication"
+      }
+    },
+    {
+      "asset": "assets/disc023/img/polsmak-protestant-row.jpg",
+      "sha256": "f02f5bc9270394796800b175c704407f4b178de67907f7c6c8d537bccca09dd1",
+      "bytes": 185476,
+      "pixels": [
+        720,
+        544
+      ],
+      "class": "FOUNDER_ORIGINAL_ARTWORK",
+      "what": "Polsmak / Protestant Row as supplied by Colin MacAulay for the Live with art tile.",
+      "artwork": {
+        "creator": "Colin MacAulay",
+        "owner": "Colin MacAulay",
+        "medium_note": "Painting, full composition shown"
+      },
+      "photograph": {
+        "photographer": "NOT YET CONFIRMED",
+        "processing": [
+          "Resize and JPEG encoding, preserving original framing and proportions"
+        ]
+      },
+      "credit": "Polsmak / Protestant Row by Colin MacAulay.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-28",
+        "attests": "Identified the uploaded paintings as his own, requested a separate work for the Live with art tile and approved the resulting preview for publication."
+      }
     }
   ],
   "legacy_undeclared": [
@@ -62989,144 +63131,6 @@
         "source_file_embeds_c2pa": false,
         "derivative_embeds_c2pa": false,
         "note": "The source carries no embedded credential. This file inherits the source's LEGACY_UNDECLARED state and declares nothing."
-      }
-    },
-    {
-      "asset": "assets/disc023/img/DISC-023-HERO-BEFORE.jpg",
-      "sha256": "b4c62c36ac25e3a0a8b3f86bdc6b90275d2e9d482c2a855c2e80497d465f2bb5",
-      "bytes": 242437,
-      "pixels": [
-        1408,
-        768
-      ],
-      "derived_from": {
-        "asset": "assets/disc023/img/A-Home-for-Art-01-Before-MASTER.jpeg",
-        "sha256": "f4aa42181044211221b1f89f6c1ec9708d55fe09c70e6a726697514a6182c178"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "Hero BEFORE for the A Home for Art slider (Governance 2.0, Rule 3): PlotNua's own burned-in 'PLOTNUA DISCOVERY / Potential Asset' label (text, underline and arrow) removed from the plaster wall. Nothing else changed.",
-        "operation": "Dark strokes inside x 555-875, y 128-290 (against a 31 px median) plus the underline and arrow as fixed shapes, dilated, filled by OpenCV Telea inpainting (radius 6) from the surrounding plaster; 11222 px. No generative fill.",
-        "box_xyxy": [
-          555,
-          128,
-          875,
-          290
-        ],
-        "verified_by": "atlas-tools/build-disc023-hero-pair.py --check"
-      },
-      "encoder": "Pillow 12.3.0, JPEG quality 92, progressive",
-      "made": "2026-10-31",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc023/img/DISC-023-HERO-BEFORE-1408.webp",
-      "sha256": "4ee7be66aceb630e5b7fc3db6677dca29e505a545e1439589e0a21f598b5174a",
-      "bytes": 82282,
-      "pixels": [
-        1408,
-        768
-      ],
-      "derived_from": {
-        "asset": "assets/disc023/img/A-Home-for-Art-01-Before-MASTER.jpeg",
-        "sha256": "f4aa42181044211221b1f89f6c1ec9708d55fe09c70e6a726697514a6182c178"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "Hero BEFORE for the A Home for Art slider (Governance 2.0, Rule 3): PlotNua's own burned-in 'PLOTNUA DISCOVERY / Potential Asset' label (text, underline and arrow) removed from the plaster wall. Nothing else changed.",
-        "operation": "Dark strokes inside x 555-875, y 128-290 (against a 31 px median) plus the underline and arrow as fixed shapes, dilated, filled by OpenCV Telea inpainting (radius 6) from the surrounding plaster; 11222 px. No generative fill.",
-        "box_xyxy": [
-          555,
-          128,
-          875,
-          290
-        ],
-        "verified_by": "atlas-tools/build-disc023-hero-pair.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-10-31",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc023/img/DISC-023-HERO-BEFORE-960.webp",
-      "sha256": "40f3cfcb947bda3524d5704485b8a2415c914ef613a4ef99eddfc6f1c922d2b7",
-      "bytes": 41690,
-      "pixels": [
-        960,
-        524
-      ],
-      "derived_from": {
-        "asset": "assets/disc023/img/A-Home-for-Art-01-Before-MASTER.jpeg",
-        "sha256": "f4aa42181044211221b1f89f6c1ec9708d55fe09c70e6a726697514a6182c178"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "Hero BEFORE for the A Home for Art slider (Governance 2.0, Rule 3): PlotNua's own burned-in 'PLOTNUA DISCOVERY / Potential Asset' label (text, underline and arrow) removed from the plaster wall. Nothing else changed.",
-        "operation": "Dark strokes inside x 555-875, y 128-290 (against a 31 px median) plus the underline and arrow as fixed shapes, dilated, filled by OpenCV Telea inpainting (radius 6) from the surrounding plaster; 11222 px. No generative fill.",
-        "box_xyxy": [
-          555,
-          128,
-          875,
-          290
-        ],
-        "verified_by": "atlas-tools/build-disc023-hero-pair.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6, Lanczos resize to 960px wide",
-      "made": "2026-10-31",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc023/img/DISC-023-HERO-POSSIBLE-1408.webp",
-      "sha256": "e838bac63bcdefe14c790b1c384f4ce9c35eb2232c767f2c81f7e64e22732c7b",
-      "bytes": 101390,
-      "pixels": [
-        1408,
-        768
-      ],
-      "derived_from": {
-        "asset": "assets/disc023/img/A-Home-for-Art-02-Possible-MASTER.jpeg",
-        "sha256": "b8b0af40d9e6c64e936376b068865c0b105a5daa4112405d972f6856e6a1ed33"
-      },
-      "method": "webp-reencode",
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-10-31",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc023/img/DISC-023-HERO-POSSIBLE-960.webp",
-      "sha256": "44f40ea90ac41dda692f2e2ad3aac3e182f40bb04df30fb9a33e1053f164696b",
-      "bytes": 51814,
-      "pixels": [
-        960,
-        524
-      ],
-      "derived_from": {
-        "asset": "assets/disc023/img/A-Home-for-Art-02-Possible-MASTER.jpeg",
-        "sha256": "b8b0af40d9e6c64e936376b068865c0b105a5daa4112405d972f6856e6a1ed33"
-      },
-      "method": "webp-resize",
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6, Lanczos resize to 960px wide",
-      "made": "2026-10-31",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
       }
     },
     {
@@ -71186,6 +71190,82 @@
         "attests": "Approved the private Downsize Without Moving preview and instructed PlotNua to publish its Before/Possible hero."
       },
       "superseded": "Private preview rebuild, 28 Dec 2026: replaced on the page and cards by the new cutaway pair, subject to founder approval. Files kept on disk for rollback."
+    },
+    {
+      "asset": "assets/disc023/img/A-Home-for-Art-01-Before-MASTER.jpeg",
+      "sha256": "f4aa42181044211221b1f89f6c1ec9708d55fe09c70e6a726697514a6182c178",
+      "bytes": 789802,
+      "pixels": [
+        1408,
+        768
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Discovery illustration (discovery-a-home-for-art.html), hero BEFORE master",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-19T07:33:43+00:00; the credential chain records c2pa.created by Google Generative AI with digital source type trainedAlgorithmicMedia; 1 ingredient link(s), 1 credentialed; validation Valid. Founder's master file, the same picture as assets/img/5dc201bef1868b84.jpg (whose bytes carry no credential).",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
+      },
+      "generated": {
+        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
+        "date": "2026-08-19"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "The credential records 1 input image(s), each carrying its own signed credential."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "introduced": {
+        "date": "2026-10-31",
+        "subject": "Founder's credentialed DISC-023 master, added for the Release 6 hero"
+      },
+      "superseded": "Replaced in the 28 December 2026 A Home for Art comparison approved by Colin MacAulay. Original files remain available for rollback."
+    },
+    {
+      "asset": "assets/disc023/img/A-Home-for-Art-02-Possible-MASTER.jpeg",
+      "sha256": "b8b0af40d9e6c64e936376b068865c0b105a5daa4112405d972f6856e6a1ed33",
+      "bytes": 820942,
+      "pixels": [
+        1408,
+        768
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Discovery illustration (discovery-a-home-for-art.html), hero POSSIBLE master",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-19T07:32:41+00:00; the credential chain records c2pa.created by Google Generative AI with digital source type trainedAlgorithmicMedia; 0 ingredient link(s), 0 credentialed; validation Valid. Founder's master file, the same picture as assets/img/c0f5bfcde033dea3.jpg (whose bytes carry no credential).",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
+      },
+      "generated": {
+        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
+        "date": "2026-08-19"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "UNCERTAIN",
+        "statement": "The credential records no input image. Credentials do not record conversation context, so inputs cannot be ruled out."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "introduced": {
+        "date": "2026-10-31",
+        "subject": "Founder's credentialed DISC-023 master, added for the Release 6 hero"
+      },
+      "superseded": "Replaced in the 28 December 2026 A Home for Art comparison approved by Colin MacAulay. Original files remain available for rollback."
     }
   ]
 }
