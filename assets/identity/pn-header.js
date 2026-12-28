@@ -95,18 +95,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
-
-/* Discoveries share one image information component. Load it after the stylesheet so
-   the overlay cannot appear unstyled during the first paint. */
-(() => {
-  if (!/^\/discovery-[a-z0-9-]+\.html$/.test(location.pathname)) return;
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = '/assets/identity/pn-image-info.css?v=1';
-  css.addEventListener('load', () => {
-    const script = document.createElement('script');
-    script.src = '/assets/identity/pn-image-info.js?v=1';
-    document.head.append(script);
-  }, { once: true });
-  document.head.append(css);
-})();
