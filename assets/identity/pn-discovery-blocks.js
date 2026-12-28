@@ -6,6 +6,9 @@
 
   const guideSections = {
     'a-home-for-art': ['before-anything-arrives'],
+    'the-hidden-shelter': ['engineering', 'ireland'],
+    'the-resourceful-garden': ['make-it-happen'],
+    'reinvented-interior': ['chapter-5'],
     'the-borrowed-garden': ['bg-checks'],
     'hidden-bins': ['planning-change', 'practical-questions'],
     'hidden-cars': ['v2-cost', 'v2-could-your-property'],
@@ -34,6 +37,11 @@
       section.classList.add('pn-discovery-block');
     }
   }
+
+  for (const story of main.querySelectorAll(':scope > .article, :scope > .lg-article')) {
+    if (!story.matches('.wl-view') && story.querySelector('.article-section')) story.classList.add('pn-discovery-story');
+  }
+  if (main.matches('.article')) main.classList.add('pn-discovery-story');
 
   function practicalBlock(sections) {
     const first = sections[0];
