@@ -58301,6 +58301,307 @@
         "discovery"
       ],
       "review_status": "Colin MacAulay approved publication of this illustration after reviewing the Garden Retreat Cold Plunges preview in the PlotNua conversation on 27 December 2026."
+    },
+    {
+      "asset": "assets/img/11d4f486cf7c62c3.jpg",
+      "sha256": "11d4f486cf7c62c3b1d88bb016a2721f8fc396382b3bafeef0176d16190b971b",
+      "bytes": 599719,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Kids Timber Tower (Abwood)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-abwood",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Generate one landscape 4:3 photorealistic depiction for a PlotNua product comparison card. Original medium-distance garden photography, in a modest Irish back garden, front three-quarter angle, gentle natural overcast daylight, authentic timber grain and credible structural joins. Whole product including roof, supports, stairs, and any swings or slide in frame with 12% safety margins, centred, minimal garden clutter. No people, logo, writing, labels, borders or overlays. Faithfully show the described configuration and no extra features. Abwood Kids Timber Tower: small 1.2m square open upper platform on four chunky pale planed pressure-treated timber posts. Small pitched roof over the platform, open sides above simple waist-height vertical slat guards, like a roofed lookout. A compact timber access ladder and one vivid blue wavy plastic slide descend to the lawn; underneath a low square timber sandbox perimeter. Do not depict an enclosed cabin.",
+      "reference_inputs": [],
+      "product_source": "https://shop.abwood.ie/products/copy-of-kids-wooden-tower-playhouse",
+      "original": {
+        "filename": "exec-ee092e45-66f4-441d-aafd-da69081c0675.png",
+        "sha256": "82b342f5114929e5a2ce026658f61322074cc24d532942933ab687cd89cc7ffe",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "11d4f486cf7c62c3b1d88bb016a2721f8fc396382b3bafeef0176d16190b971b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/865986fa50a49d8b.jpg",
+      "sha256": "865986fa50a49d8b7e6925e442ad48464b467139e6685893b7391f3462942296",
+      "bytes": 565719,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Serena Playhouse on Stilts (Bennett Wood)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-serena",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One 4:3 landscape photorealistic depiction for a PlotNua model comparison card, original medium-distance catalogue photo in a new modest Irish garden, front three-quarter angle, soft natural daylight, believable timber and structural joins, fully visible product including optional swing bars when specified, 12% safety margins; no people, logos, text, watermarks or other play structures. Bennett Wood Serena Playhouse on Stilts. Pale treated timber, square 2.4m by 2.4m elevated deck, on square timber posts; cabin at back of deck, 1.5m wide, 1.5m deep and about 1.8m tall, shallow pitched charcoal felt roof with natural fascia, horizontal board siding. Cottage-style half door centred between two modest square front windows. Simple vertical timber balustrade to front. Bright red ~3m slide from front-left of deck. A straight side stair with handrail and a compact climbing wall arranged plausibly beside or behind the deck. To the right an attached timber 8 ft swing beam, A-frame at far end, exactly two simple empty swing seats under it. A large but very real children's structure with full lawn space around it.",
+      "reference_inputs": [],
+      "product_source": "https://www.gardenplayhouses.ie/product/serena-playhouse-on-stilts/",
+      "original": {
+        "filename": "exec-4950ac60-d57e-4d89-9c0d-f7c093c32b9e.png",
+        "sha256": "b6c8e4b21fb773385ad5361701fd7085cf915a94410e550578cad2cff264ace7",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "865986fa50a49d8b7e6925e442ad48464b467139e6685893b7391f3462942296"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/d4803210879a05c7.jpg",
+      "sha256": "d4803210879a05c777f7b66c4f10f18a58dcd0eab162148d0b989e1bb6627873",
+      "bytes": 533706,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Standard 6 × 6 ft Treehouse (East Coast Timber Engineering)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-ecte",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Generate one landscape 4:3 photorealistic depiction for a PlotNua product comparison card. Original medium-distance garden photography, in a modest Irish back garden, front three-quarter angle, gentle natural overcast daylight, authentic timber grain and credible structural joins. Whole product including roof, supports, stairs, and any swings or slide in frame with 12% safety margins, centred, minimal garden clutter. No people, logo, writing, labels, borders or overlays. Faithfully show the described configuration and no extra features. East Coast Timber Engineering Standard 6x6 Treehouse. A simple realistic specification-based illustration of a modest timber play cabin, total deck 6ft square, with a 6ft wide 4ft deep enclosed hut behind a shallow 2ft front veranda. Platform 48 inches from lawn, sitting on standalone square posts. Plain natural Irish softwood boards, conservative pitched felt roof and one compact stair at front. No slide, swings or additional play equipment. Show the empty space below the deck, the veranda and the simple silhouette clearly.",
+      "reference_inputs": [],
+      "product_source": "https://ecte.ie/store/product/standard-6x6-treehouse-1",
+      "original": {
+        "filename": "exec-29315ed4-b874-4a8b-81e0-d355b8d32304.png",
+        "sha256": "cc1dd021ee4b022d3a0cffe8484ca347834535da00c178024c103b2ed8469cf5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "d4803210879a05c777f7b66c4f10f18a58dcd0eab162148d0b989e1bb6627873"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on published specifications. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/cef796a91559c5e6.jpg",
+      "sha256": "cef796a91559c5e6a23a546c4c97ee9a3efd64f0a57beaa584654ec4860caf9b",
+      "bytes": 533772,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Small Tree House, Flat Packed (Garden Sheds Dublin)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-small",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "Generate one landscape 4:3 photorealistic depiction for a PlotNua product comparison card. Original medium-distance garden photography, in a modest Irish back garden, front three-quarter angle, gentle natural overcast daylight, authentic timber grain and credible structural joins. Whole product including roof, supports, stairs, and any swings or slide in frame with 12% safety margins, centred, minimal garden clutter. No people, logo, writing, labels, borders or overlays. Faithfully show the described configuration and no extra features. Abbeylawn Small Tree House rustic model. Simple rectangular warm reddish-brown horizontal boards, small classic gable in dark grey roofing felt with plain reddish timber fascia. Floor about 30 inches high, 6ft-wide by 4ft-deep little cabin with 4ft walls set behind a shallow 2ft-deep front veranda. One plain square window to left of a dark-copper brown vertical-board solid door on the front. Same timber straight vertical-slat front veranda rail, broad straight four-step stair opening at front left, exposed square support base and triangular braces below, no attachments.",
+      "reference_inputs": [],
+      "product_source": "https://www.gardensheds-dublin.com/play-houses-and-tree-houses/",
+      "original": {
+        "filename": "exec-fd98fd72-1d5d-41f1-9849-720195ca0bdb.png",
+        "sha256": "aca4892c79e40143928154bbe2c64d06d4973b36d93ec793aa0490ded638f1cf",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "cef796a91559c5e6a23a546c4c97ee9a3efd64f0a57beaa584654ec4860caf9b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/a2637739954de308.jpg",
+      "sha256": "a2637739954de308ed28a721b93d44bc05d8135d465ffa82f9d35d8ab222280b",
+      "bytes": 589940,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Bella House, Rustic Type (Geppetto Land)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-bella",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One 4:3 landscape photorealistic depiction for a PlotNua model comparison card, original medium-distance catalogue photo in a new modest Irish garden, front three-quarter angle, soft natural daylight, believable timber and structural joins, fully visible product including optional swing bars when specified, 12% safety margins; no people, logos, text, watermarks or other play structures. Geppetto Land Bella House Rustic Type. Mid-brown rugged horizontal rustic timber board cottage with modest pitched dark felt roof. 5ft square enclosed cabin with one small window and simple wooden door, on a 5ft x 8ft deck exactly 4ft above ground, leaving a 3ft front veranda with rustic wood balusters. One 8ft green slide descending from the front veranda, one plain timber ladder on the opposite side, and a short attached swing beam with exactly two simple child swing seats, supported by wooden A-frame. Distinct rustic heavy textured boards, compact shape. No rock climbing wall or monkey bars.",
+      "reference_inputs": [],
+      "product_source": "https://geppettoland.ie/product/bella-house-rustic-type/",
+      "original": {
+        "filename": "exec-d3444f95-5984-4f0b-a19e-51cb42a90864.png",
+        "sha256": "65b9ea78dad4f7c49165ad2f210ab09d90a93dbd6b03c0ec9bc5665dc1d8f2c9",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "a2637739954de308ed28a721b93d44bc05d8135d465ffa82f9d35d8ab222280b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on published specifications. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/4fe62a4719d2299e.jpg",
+      "sha256": "4fe62a4719d2299edead423ef43e48c8fe8f4b9963b4f613211e313f3a384537",
+      "bytes": 520702,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Playhouse on Stilts with Swing (Green Tree Play)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-green",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One 4:3 landscape photorealistic depiction for a PlotNua model comparison card, original medium-distance catalogue photo in a new modest Irish garden, front three-quarter angle, soft natural daylight, believable timber and structural joins, fully visible product including optional swing bars when specified, 12% safety margins; no people, logos, text, watermarks or other play structures. Green Tree Play Owl 3 (279). One very compact 1.4m square pale honey-timber garden playhouse with a single-pitched gable profile and dark felt gabled roof, on square timber stilts; simple glazed windows and small timber door, simple straight ladder with secure landing. Show recognisable low decking at ground level underneath the elevated playhouse, and a swing bay attached on one side with one and only one regular simple swing seat and a timber A-frame end. Entire configuration approximately 2.8m wide, 2.74m deep and 2.9m high. No slide or added climbing accessories.",
+      "reference_inputs": [],
+      "product_source": "https://www.greentreeplay.ie/product-page/owl-3-279",
+      "original": {
+        "filename": "exec-49ba8f0d-0585-4962-9f5f-406dca19afb5.png",
+        "sha256": "7cdbcfb34bd89b7e31f02981122cab3b4b881edc1ed83bd5825546a055a4c72b",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "4fe62a4719d2299edead423ef43e48c8fe8f4b9963b4f613211e313f3a384537"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on published specifications. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
+    },
+    {
+      "asset": "assets/img/4097600eaf7a7728.jpg",
+      "sha256": "4097600eaf7a7728989f2dd98efdbb66a9e400596289b4a3e3d26b2be22fec33",
+      "bytes": 608155,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Above and Beyond illustration of Hide Out Treehouse (Timbertrove)",
+      "decision_ref": "PN-FDR-2026-12-28-ABOVE-AND-BEYOND-IMAGES",
+      "product_key": "above-hide",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-27"
+      },
+      "prompt": "One 4:3 landscape photorealistic depiction for a PlotNua model comparison card, original medium-distance catalogue photo in a new modest Irish garden, front three-quarter angle, soft natural daylight, believable timber and structural joins, fully visible product including optional swing bars when specified, 12% safety margins; no people, logos, text, watermarks or other play structures. Timbertrove Hide Out Treehouse standard configuration with NO slide. Pale aged honey pine horizontal half-log boards, strong pointed front gable, charcoal-green mineral felt roof, narrow pale fascia trim. Single small diamond-shaped window high in the front gable above a standard solid vertical-board door. Cabin is 1.5m by 1.5m, set to the rear of a 2.7m deep by 1.5m wide deck, platform height 1.2m, ridge 2.7m from grass. Pale square timber railing with discreet wire mesh infill and two rails framing the mesh. Straight broad timber stairs at right side, with handrails, leading to the front deck. Show all railing and the timber support posts. Standalone unit against an uncluttered green hedge, not attached to trees.",
+      "reference_inputs": [],
+      "product_source": "https://timbertrove.com/collections/playhouses-treehouses/products/hide-out-treehouse",
+      "original": {
+        "filename": "exec-960099d1-5eda-45d8-88c8-e50b6f1a1991.png",
+        "sha256": "b77b477af8086734823380e66bc7ae2f0aac43e753d584d7747c2206f24dc67c",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 88, full frame",
+        "sha256": "4097600eaf7a7728989f2dd98efdbb66a9e400596289b4a3e3d26b2be22fec33"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved publication of the seven illustrations in the Above and Beyond image preview on 28 December 2026."
     }
   ],
   "legacy_undeclared": [
