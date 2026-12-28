@@ -32,3 +32,34 @@ body.pn-id.pn-pd .gr-gallery .gr-gallery-switch { grid-template-columns: repeat(
   .gr-gallery-switch .lg-gx-t { font-size: clamp(19px, 5.3vw, 24px); }
 }
 .gr-gallery-controls { scroll-margin-top: 88px; }
+
+
+#retreat-gallery .dg-image-info {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  max-width: calc(100% - 24px);
+}
+#retreat-gallery .dg-image-info .dg-chip {
+  position: static;
+  border: 1px solid rgba(242,235,224,.35);
+  cursor: pointer;
+}
+#retreat-gallery .dg-image-info .dg-chip:focus-visible {
+  outline: 2px solid #d5ef75;
+  outline-offset: 2px;
+}
+#retreat-gallery .dg-image-tooltip {
+  width: 250px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(242,235,224,.3);
+  border-radius: 12px;
+  background: #202b24;
+  color: #f2ebe0;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px #0005;
+}
+#retreat-gallery .dg-image-tooltip strong { display: block; margin-bottom: 3px; }
+#retreat-gallery .dg-info-icon { color: #d5ef75; margin-right: 5px; }
