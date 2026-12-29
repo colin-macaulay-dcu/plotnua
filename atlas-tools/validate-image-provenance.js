@@ -1334,8 +1334,256 @@ function hiddenShelterIllustrationCard(html, card) {
   return matches.length === 1 ? matches[0] : null;
 }
 
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+const POOL_DISCOVERY_REVAMP = 'PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP';
+const POOL_DISCOVERY_IMAGES = [
+  {
+    "sha256": "665dc8377906784dbed826a1c8cf892e02f4e673268d79b94b87338c95bfe67f",
+    "asset": "assets/disc015/img/revamp-pools-and-leisure.jpg",
+    "original_sha256": "564a9a7b515f96fd8eefb829f7860fabeb494c20fd4963c0e96b4454870233d0",
+    "product_key": "pools-and-leisure",
+    "organisation": "Pools & Leisure Ireland",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. Blue indoor lap pool with garden-facing glazing and a reflective dark ceiling.",
+    "reference": "https://www.poolsandleisure.com/swimming-pools/",
+    "title": "Indoor residential pools",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "0d5ddb2d9c0efbae17c4c22e07f831dd512df7b0e50f1dd7f5a67f301f7c6390",
+    "asset": "assets/disc015/img/revamp-castle-pools.jpg",
+    "original_sha256": "098ec78e7f11f1a52677059b48666e53989a3a709c98078df13b95bca57d94b5",
+    "product_key": "castle-pools",
+    "organisation": "Castle Swimming Pools",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. Indoor blue pool with timber rafters and warm stone paving.",
+    "reference": "https://www.castlepools.ie/indoor-pools",
+    "title": "Indoor concrete pools",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "c094ea28f316465efe117143afa8bbf514621d74dcb28d1f30953b1377186641",
+    "asset": "assets/disc015/img/revamp-blu-pool.jpg",
+    "original_sha256": "28375b77a08616db8fe755fcf087a3ace0044c0d20e63e0bbd888c292fcd33f9",
+    "product_key": "blu-pool",
+    "organisation": "Blu-Pool",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. Blue mosaic pool beside a pale deck, tall blinds and a lounge chair.",
+    "reference": "https://www.blu-pool.ie/swimming-pools/",
+    "title": "Bespoke indoor pools",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "ceb14de3b82846cc85636d5854032d9ef14805861b40cc133a2aacb3b56784b0",
+    "asset": "assets/disc015/img/revamp-pool-and-wellness.jpg",
+    "original_sha256": "d637634d8f639edb4e5388f39c37ff68b47738253d5e231085c93e0af682263a",
+    "product_key": "pool-and-wellness",
+    "organisation": "Pool + Wellness",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. An illuminated outdoor infinity pool on a hillside with terraced planting and two glazed garden rooms.",
+    "reference": "https://www.poolandwellness.com/",
+    "title": "Bespoke pool construction",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "cc1cfdf8fd990bee559d609f60877251aeb13840c75d2784fc391520cd6d6701",
+    "asset": "assets/disc015/img/revamp-carmody-groarke.jpg",
+    "original_sha256": "776122183dabf3de9c17ecd7db9c74ee5e419f7f1553c82eb416b521def67850",
+    "product_key": "carmody-groarke",
+    "organisation": "Carmody Groarke",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. A dark basalt-lined pool in a pale stone room below a folded, indirectly lit ceiling.",
+    "reference": "https://carmodygroarke.com/work/underground-spa",
+    "title": "Underground Spa",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "122ce426f55e80033e6be29426e69d1cd5bf6057179584934acecdaa8e4bb9dd",
+    "asset": "assets/disc015/img/revamp-sweeney-architects.jpg",
+    "original_sha256": "336b6daae443b8fafb15c2595931bff44ec98f406ea7f05073274ae46cf5f8ef",
+    "product_key": "sweeney-architects",
+    "organisation": "Nicholas Sweeney Architects",
+    "caption": "AI concept · Written brief",
+    "alt": "AI illustration. An interpretive basement pool with a pale stone feature wall and integrated square spa.",
+    "reference": "https://sweeneyarchitects.ie/project/shrewsbury-road/",
+    "title": "Shrewsbury Road",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "951a9c32e3aa91bf2cdba7170db236ff02f68fdfbf48560c7c572b30a052e533",
+    "asset": "assets/disc015/img/revamp-joe-mcsweeney.jpg",
+    "original_sha256": "552d962a2571862ef52c96c8929908780d61f055b0ddfc397c4796f633a02f73",
+    "product_key": "joe-mcsweeney",
+    "organisation": "Joe McSweeney Architects",
+    "caption": "AI concept · Written brief",
+    "alt": "AI illustration. A coastal hillside pool pavilion built into a slope below a house, with stone walls and a roof terrace.",
+    "reference": "https://www.jmcsweeney.ie/p-rec-swimmingpool.html",
+    "title": "Hillside pool, Howth",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "df77fb7ea36251f2430e7fda859c402957e83d8a8ed1f52b64285a52f558b2e3",
+    "asset": "assets/disc015/img/revamp-mp-lisheen.jpg",
+    "original_sha256": "79ba8287e3cc8482057302754d35cb0c7ba6a409d5e7a150ac4058ee3e1ddc6a",
+    "product_key": "mp-lisheen",
+    "organisation": "M&P Building & Civil Engineering",
+    "caption": "AI illustration · Exterior",
+    "alt": "AI illustration. A glazed contemporary residence on a landscaped slope with pale stone terraces and lower-level glazing.",
+    "reference": "https://mpconstruction.ie/lisheen-private-residence/",
+    "title": "Lisheen private residence",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "97a120d9188f9bb8eb14840c6daaaef6f4186e6aad681df3d6730838a4f34f51",
+    "asset": "assets/disc015/img/revamp-haines-phillips.jpg",
+    "original_sha256": "b5398ce00bb394a21064256e6d1cea18e164cc41f2fb93cd50649bab3e4b6baf",
+    "product_key": "haines-phillips",
+    "organisation": "Haines Phillips Architects",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. A narrow blue pool beside a pale stone stair rising towards a rooflight.",
+    "reference": "https://www.hainesphillips.co.uk/projects/holland-park-subterranean-extension-kensington-and-chelsea/",
+    "title": "Holland Park moving-floor pool",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "b36f532419a38e00c750fa491fcf8469753297e397f91bdad376149d31a29535",
+    "asset": "assets/disc015/img/revamp-dyer-grimes.jpg",
+    "original_sha256": "f6489bf5f86bbf0017729dbb4dd16e0094d66079826eb9e3b1c489ed807ac664",
+    "product_key": "dyer-grimes",
+    "organisation": "Dyer Grimes Architects",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. A long reflecting pool beside warmly backlit stone panels and a glazed gym.",
+    "reference": "https://dyergrimesarchitects.com/our-projects/london-private-basement-pool/",
+    "title": "Wimbledon Villa",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "a5076e963ee891988cee6261724de048052a86cb3b3dc9e594aec51e61df5bdf",
+    "asset": "assets/disc015/img/revamp-guncast.jpg",
+    "original_sha256": "30d85974f1effec5185b7981d1a10111cf3265cb314a42397da55064acb245ba",
+    "product_key": "guncast",
+    "organisation": "Guncast Pools & Wellness",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. Teal deck-level pool with a dark stone water wall and glazed timber sauna.",
+    "reference": "https://www.guncast.com/portfolio/basement-swimming-pool/",
+    "title": "Wimbledon basement wellness suite",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "1c01286c2ddd3fee0f30654bec3210c0c1c5c9e1d08bb5f5485a19156c8f2121",
+    "asset": "assets/disc015/img/revamp-london-swimming-pool-company.jpg",
+    "original_sha256": "bf35dc60e1a02d92ef8c46535aed17d7313b45ce5bef9a864e1ff2c64458a5e3",
+    "product_key": "london-swimming-pool-company",
+    "organisation": "London Swimming Pool Company",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. A dark green mosaic pool beneath warm limestone walls with discreet ceiling spotlights.",
+    "reference": "https://www.londonswimmingpools.com/our-portfolio/zen-pool-and-leisure-area/",
+    "title": "Zen Pool and Leisure Area",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "f97d2f17f9410b2554fb316153ff6e84946dab18f145992e2fab1891b91b5595",
+    "asset": "assets/disc015/img/revamp-swimming-pool-company.jpg",
+    "original_sha256": "d395da6b2a1fa1f4aaa5c7047a96525b34a574c548c3a72b7f8096dd448cf28b",
+    "product_key": "swimming-pool-company",
+    "organisation": "The Swimming Pool Company",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration. A subdued dark mosaic basement pool with a skylight and an adjacent spa zone.",
+    "reference": "https://www.swimmingpoolcompany.co.uk/cave-pool",
+    "title": "Cave Pool, Sydenham Hill",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  },
+  {
+    "sha256": "3d1a2a30c41f38f09712f5da73770c5a00aeffd3aeb1bb990ccebeb76d39cdbe",
+    "asset": "assets/disc015/img/DISC-015-POSSIBLE-REVAMP.jpg",
+    "original_sha256": "62e5bb8f79e356ff9189629c83d94c99f0da2a2f9e5fb69549dbe08682664364",
+    "product_key": "possible",
+    "organisation": "PlotNua",
+    "caption": "AI-generated illustration",
+    "alt": "Possible: the same house with fresh cream render and charcoal-framed glazing, a contemporary outdoor seating area and pale stone patio, and a narrow rooflight flush with the lawn.",
+    "reference": "",
+    "title": "Possible garden and house",
+    "ai_inputs": [
+      {
+        "filename": "renovated-possible.jpg",
+        "sha256": "a03db40119ffff573b6ef85726cb67abf0b92c17717f956871d04e1e3a6934ee",
+        "what": "PlotNua’s approved preview of the same house and garden."
+      }
+    ],
+    "decision": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-underground-swimming-pool.html"
+  }
+];
+
+const ORIGINAL_CONCEPT_DECISIONS = [POOL_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2736,6 +2984,30 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
               !article.includes('alt="AI illustration of ')) {
             missing.push(`${r.asset} on ${page}: the approved listing, link or disclosure changed`);
           }
+        }
+        continue;
+      }
+      if (cardException?.decision === POOL_DISCOVERY_REVAMP) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const usages = html.split(`src="${r.asset}"`).length - 1;
+          if (cardException.product_key === 'possible') {
+            const hero = html.match(/<figure class="pn-compare pn-compare--hero" id="upHeroCompare"[\s\S]*?<\/figure>/)?.[0];
+            if (usages !== 1 || !hero?.includes(`src="${r.asset}"`) || !hero.includes(cardException.alt) || !hero.includes(cardException.caption))
+              missing.push(`${r.asset}: the approved Possible image or its disclosure changed`);
+            continue;
+          }
+          const entries = html.match(/<article class="card" data-pool-project="[^"]+">[\s\S]*?<\/article>/g) ?? [];
+          const card = entries.find(entry => entry.startsWith(`<article class="card" data-pool-project="${cardException.product_key}">`));
+          const maker = cardException.organisation.replaceAll('&', '&amp;');
+          if (usages !== 1 || !card?.includes(`src="${r.asset}"`) || !card.includes(`<h4>${maker}</h4>`) ||
+              !card.includes(`href="${cardException.reference}"`) || !card.includes(cardException.caption) ||
+              !card.includes(`alt="${cardException.alt}"`) || r.product_source !== cardException.reference)
+            missing.push(`${r.asset}: the pool illustration needs its company, project, source and AI disclosure`);
         }
         continue;
       }

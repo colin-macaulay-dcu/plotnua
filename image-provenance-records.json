@@ -8586,6 +8586,613 @@
       }
     },
     {
+      "asset": "assets/disc015/img/revamp-pools-and-leisure.jpg",
+      "sha256": "665dc8377906784dbed826a1c8cf892e02f4e673268d79b94b87338c95bfe67f",
+      "bytes": 251452,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Indoor residential pools reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "pools-and-leisure",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: A finished Irish residential indoor pool hall with a slim cobalt-blue rectangular pool reflecting a high-gloss dark navy ceiling panel down the middle. Right: tall timber-tone window frames open to a visible green lawn and hedge through glazing; left: pale large format marble-effect tiles and discreet warm ceiling spotlights, with two charcoal chaise longues. Calm modern family home, simple pale grey pool surround, credible afternoon light, shot diagonally from poolside. Above-ground interior with lawn windows.",
+      "reference_inputs": [],
+      "product_source": "https://www.poolsandleisure.com/swimming-pools/",
+      "original": {
+        "filename": "exec-82890203-e42a-4c8b-8be6-3521bd982ee1.png",
+        "sha256": "564a9a7b515f96fd8eefb829f7860fabeb494c20fd4963c0e96b4454870233d0",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "665dc8377906784dbed826a1c8cf892e02f4e673268d79b94b87338c95bfe67f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-castle-pools.jpg",
+      "sha256": "0d5ddb2d9c0efbae17c4c22e07f831dd512df7b0e50f1dd7f5a67f301f7c6390",
+      "bytes": 271092,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Indoor concrete pools reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "castle-pools",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Inside a residential indoor pool hall with a warm vaulted timberboard ceiling, exposed honey timber rafters and warm recessed lighting, straight bright blue rectangular in-ground pool, broad buff-tiled edges, floor-to-ceiling glazing on one long right side, understated deep wall alcoves and dark planter. Refined Dublin suburban indoor pool room, quiet photographic realism.",
+      "reference_inputs": [],
+      "product_source": "https://www.castlepools.ie/indoor-pools",
+      "original": {
+        "filename": "exec-bd44b153-bab2-4541-976a-1f26e727dddb.png",
+        "sha256": "098ec78e7f11f1a52677059b48666e53989a3a709c98078df13b95bca57d94b5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "0d5ddb2d9c0efbae17c4c22e07f831dd512df7b0e50f1dd7f5a67f301f7c6390"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-blu-pool.jpg",
+      "sha256": "c094ea28f316465efe117143afa8bbf514621d74dcb28d1f30953b1377186641",
+      "bytes": 221056,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Bespoke indoor pools reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "blu-pool",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: A residential indoor pool with deep clean-blue water and a narrow strip of small blue-grey mosaics around the waterline, pale limestone deck, one grey upholstered lounge chair with rolled white towels, simple tall green plant, warm small floor lamp and soft light filtering from tall vertical cream blinds. Intimate, clean-lined indoor pool environment, emphasize pool water in near foreground.",
+      "reference_inputs": [],
+      "product_source": "https://www.blu-pool.ie/swimming-pools/",
+      "original": {
+        "filename": "exec-1a9eb595-ba68-4d51-9577-80ca59c97cc8.png",
+        "sha256": "28375b77a08616db8fe755fcf087a3ace0044c0d20e63e0bbd888c292fcd33f9",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "c094ea28f316465efe117143afa8bbf514621d74dcb28d1f30953b1377186641"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-pool-and-wellness.jpg",
+      "sha256": "ceb14de3b82846cc85636d5854032d9ef14805861b40cc133a2aacb3b56784b0",
+      "bytes": 321773,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Bespoke pool construction reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "pool-and-wellness",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: A meticulously landscaped outdoor pool installation at blue hour on a terraced site, long rectangular glowing blue infinity-edge pool centrally, dark dressed stone retaining wall at right, warm concealed lighting on broad stone stairs on both sides, two small garden rooms behind the pool with dark frames, steep gabled glass roofs and warm light. Mature shrubs and modest hedges framing it. View from slightly elevated corner, polished architectural night photography, plausible light spill.",
+      "reference_inputs": [],
+      "product_source": "https://www.poolandwellness.com/",
+      "original": {
+        "filename": "exec-cbaf7829-4854-463b-8609-b570118317e9.png",
+        "sha256": "d637634d8f639edb4e5388f39c37ff68b47738253d5e231085c93e0af682263a",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "ceb14de3b82846cc85636d5854032d9ef14805861b40cc133a2aacb3b56784b0"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-carmody-groarke.jpg",
+      "sha256": "cc1cfdf8fd990bee559d609f60877251aeb13840c75d2784fc391520cd6d6701",
+      "bytes": 158415,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Underground Spa reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "carmody-groarke",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Long 17 metre straight nearly black coarse basaltina lap pool viewed at low diagonal angle from one corner. A narrow pale limestone deck, immense plain white limestone walls, a hovering slightly folded, faceted white plaster ceiling with a continuous hidden rim of indirect white light reflected in the black water. Near end dark mirror water with slight ripples, far end simple black stone raised volume and two discreet rectangular openings, plain stainless ladder. Closed below ground, no view of sky, no plants or decoration.",
+      "reference_inputs": [],
+      "product_source": "https://carmodygroarke.com/work/underground-spa",
+      "original": {
+        "filename": "exec-21d49607-2475-4ecc-ad79-35c27c9e54f7.png",
+        "sha256": "776122183dabf3de9c17ecd7db9c74ee5e419f7f1553c82eb416b521def67850",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "cc1cfdf8fd990bee559d609f60877251aeb13840c75d2784fc391520cd6d6701"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-sweeney-architects.jpg",
+      "sha256": "122ce426f55e80033e6be29426e69d1cd5bf6057179584934acecdaa8e4bb9dd",
+      "bytes": 191978,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Shrewsbury Road reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "sweeney-architects",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Interpretive scene of a private basement swimming pool under a substantial period-style Dublin house, based on a brief describing an indoor pool with a feature stone inscription wall and adjacent Jacuzzi. Simple rectangular indoor water with a calm teal hue, restrained light warm limestone surround and a dominant natural stone feature wall with very subtle carved shallow pattern but no readable lettering, adjacent low integrated square spa, small recessed period-sensitive lights. Plausible bespoke domestic scale; no outside windows, no exaggerated ornament.",
+      "reference_inputs": [],
+      "product_source": "https://sweeneyarchitects.ie/project/shrewsbury-road/",
+      "original": {
+        "filename": "exec-e8c3978e-9efd-4a75-8c8b-e747f1e31d4a.png",
+        "sha256": "336b6daae443b8fafb15c2595931bff44ec98f406ea7f05073274ae46cf5f8ef",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "122ce426f55e80033e6be29426e69d1cd5bf6057179584934acecdaa8e4bb9dd"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI concept · Written brief",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-joe-mcsweeney.jpg",
+      "sha256": "951a9c32e3aa91bf2cdba7170db236ff02f68fdfbf48560c7c572b30a052e533",
+      "bytes": 362980,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Hillside pool, Howth reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "joe-mcsweeney",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Conceptual architectural illustration of a 12 m indoor swimming pool built INTO a hillside below a house overlooking Dublin Bay on a calm Irish day. Exterior angle from a lower garden looking diagonally up at a modest contemporary low stone-clad pool pavilion set into planted slope. Warm buff-grey local rubble stone, large restrained glazing with a narrow suggestion of blue interior pool, landscaped flat terrace roof with nearly invisible frameless glass outer guarding at the house ground-floor level. Subtle distant bay and Irish coast glimpsed on side, natural believable domestic architecture. No fantasy topography.",
+      "reference_inputs": [],
+      "product_source": "https://www.jmcsweeney.ie/p-rec-swimmingpool.html",
+      "original": {
+        "filename": "exec-6e2fdc2f-c8c5-4351-9db0-03df0a539f66.png",
+        "sha256": "552d962a2571862ef52c96c8929908780d61f055b0ddfc397c4796f633a02f73",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "951a9c32e3aa91bf2cdba7170db236ff02f68fdfbf48560c7c572b30a052e533"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI concept · Written brief",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-mp-lisheen.jpg",
+      "sha256": "df77fb7ea36251f2430e7fda859c402957e83d8a8ed1f52b64285a52f558b2e3",
+      "bytes": 408922,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Lisheen private residence reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "mp-lisheen",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Grounded architectural exterior of a large three-level private Irish contemporary hillside residence, from the garden below: luminous pale limestone rectilinear horizontal terraces float in stepped layers, broad clear frameless glazed openings, dark trim, an upper volume with warm cedar soffit, mixed mature sheltered landscaping and tall soft trees, shaded covered glass lower ground with a hint of calm reflecting water beyond the landscaped garden. Mid-afternoon winter sun and realistic residential architecture. Show a considered architectural reference, not a swimming hall interior.",
+      "reference_inputs": [],
+      "product_source": "https://mpconstruction.ie/lisheen-private-residence/",
+      "original": {
+        "filename": "exec-52dea51e-1b0b-4d4e-903e-5535a6e31bdc.png",
+        "sha256": "79ba8287e3cc8482057302754d35cb0c7ba6a409d5e7a150ac4058ee3e1ddc6a",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "df77fb7ea36251f2430e7fda859c402957e83d8a8ed1f52b64285a52f558b2e3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI illustration · Exterior",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-haines-phillips.jpg",
+      "sha256": "97a120d9188f9bb8eb14840c6daaaef6f4186e6aad681df3d6730838a4f34f51",
+      "bytes": 165971,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Holland Park moving-floor pool reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "haines-phillips",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Intimate minimalist pool hall below a period house garden. On left, broad straight cream limestone staircase rises alongside the pool towards a bright rectangular rooflight at the top; slim stainless/clear glass guarding. On right a rectilinear narrow in-floor pool with pale blue water, slate grey large-format tiled side wall and dark charcoal textured micro-mosaic end wall. Low flat white plaster ceiling. Neutral materials, small subtly blue wall wash. Show pool and stair clearly from an eye-level corner near the shallow end.",
+      "reference_inputs": [],
+      "product_source": "https://www.hainesphillips.co.uk/projects/holland-park-subterranean-extension-kensington-and-chelsea/",
+      "original": {
+        "filename": "exec-640408ab-c8b7-46c2-906d-d9a22ad04762.png",
+        "sha256": "b5398ce00bb394a21064256e6d1cea18e164cc41f2fb93cd50649bab3e4b6baf",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "97a120d9188f9bb8eb14840c6daaaef6f4186e6aad681df3d6730838a4f34f51"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-dyer-grimes.jpg",
+      "sha256": "b36f532419a38e00c750fa491fcf8469753297e397f91bdad376149d31a29535",
+      "bytes": 201761,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Wimbledon Villa reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "dyer-grimes",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Long underground 20 metre lap pool, exceptionally still dark reflective water to left of a broad pearl limestone walking deck. On left wall a rhythmic sequence of large rectangular sand textured stone panels, each outlined by gently warm hidden back-light. Above water, a long inset mirror-finish ceiling strip with subtle reflection. Far side has a full-height clear interior glass partition to gym with a few discreet exercise machines, soft daylight above this rear area. White ceiling and white walls elsewhere. Near end deck and pool both visible.",
+      "reference_inputs": [],
+      "product_source": "https://dyergrimesarchitects.com/our-projects/london-private-basement-pool/",
+      "original": {
+        "filename": "exec-d4a5a12d-0ba3-4897-a68d-98633efb26ad.png",
+        "sha256": "f6489bf5f86bbf0017729dbb4dd16e0094d66079826eb9e3b1c489ed807ac664",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "b36f532419a38e00c750fa491fcf8469753297e397f91bdad376149d31a29535"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-guncast.jpg",
+      "sha256": "a5076e963ee891988cee6261724de048052a86cb3b3dc9e594aec51e61df5bdf",
+      "bytes": 191032,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Wimbledon basement wellness suite reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "guncast",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Quiet modern basement wellness swimming pool with mirror-like teal water flush with a narrow limestone coping. Large near-black textured stone waterfall panel recessed into a bright off-white wall on the left. Long smooth matte white ceiling. At far end, first a large glazed panel with pale timber sauna benches visible, second a full-height clear glazed door looking into a bright small sunken stone courtyard. Restrained daylight and realistic very subtle reflections. Photograph from beside the near end, with water panel, glazing and pool all readable.",
+      "reference_inputs": [],
+      "product_source": "https://www.guncast.com/portfolio/basement-swimming-pool/",
+      "original": {
+        "filename": "exec-8e5e2430-f333-41c8-808a-328ba6ab9682.png",
+        "sha256": "30d85974f1effec5185b7981d1a10111cf3265cb314a42397da55064acb245ba",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "a5076e963ee891988cee6261724de048052a86cb3b3dc9e594aec51e61df5bdf"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-london-swimming-pool-company.jpg",
+      "sha256": "1c01286c2ddd3fee0f30654bec3210c0c1c5c9e1d08bb5f5485a19156c8f2121",
+      "bytes": 288170,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Zen Pool and Leisure Area reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "london-swimming-pool-company",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Domestic below-garden swimming pool in deep bottle-green glass mosaic with shallow entry steps along the left edge, broad pale cream limestone deck and long rough-hewn light beige textured limestone wall on right, washed by a row of small cool-white recessed ceiling spots. Flat ivory ceiling. Two understated dark woven lounge chairs at far end beside tall pale-framed glazing to a modest lightwell, soft daylight. Subtle emerald reflections and dark clear water. Architectural photo from the poolside looking across water.",
+      "reference_inputs": [],
+      "product_source": "https://www.londonswimmingpools.com/our-portfolio/zen-pool-and-leisure-area/",
+      "original": {
+        "filename": "exec-8a3a487b-9e12-45ba-a7c2-efe20e002baa.png",
+        "sha256": "bf35dc60e1a02d92ef8c46535aed17d7313b45ce5bef9a864e1ff2c64458a5e3",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "1c01286c2ddd3fee0f30654bec3210c0c1c5c9e1d08bb5f5485a19156c8f2121"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/revamp-swimming-pool-company.jpg",
+      "sha256": "f97d2f17f9410b2554fb316153ff6e84946dab18f145992e2fab1891b91b5595",
+      "bytes": 219995,
+      "pixels": [
+        1000,
+        750
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s original architectural illustration accompanying the published Cave Pool, Sydenham Hill reference.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "swimming-pool-company",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original, very high quality photoreal editorial architectural pool visualisation. Landscape 4:3 gallery thumbnail framing (not a collage), natural professional architectural lens, detailed believable water and finish texture. No people, text, brands, logos or borders. Avoid CGI gloss. Specific design: Small moody subterranean cave-style swimming pool and integrated rectangular spa in a converted basement under a London house, clothed in finely textured small charcoal green-blue glass mosaic tiles, highly convincing craftsmanship, quiet emerald reflections and subdued indirect teal light along a recessed ceiling cove. An understated integrated spa zone and simple small water spill, a single discreet overhead daylight opening. No exposed jagged rock; an enclosed domestically proportioned tiled room, no people.",
+      "reference_inputs": [],
+      "product_source": "https://www.swimmingpoolcompany.co.uk/cave-pool",
+      "original": {
+        "filename": "exec-ac2aadbc-cf97-4ac0-ac07-b3eecfbb4264.png",
+        "sha256": "d395da6b2a1fa1f4aaa5c7047a96525b34a574c548c3a72b7f8096dd448cf28b",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1000 × 750, JPEG quality 82",
+        "sha256": "f97d2f17f9410b2554fb316153ff6e84946dab18f145992e2fab1891b91b5595"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation using features researched from published sources. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
+      "asset": "assets/disc015/img/DISC-015-POSSIBLE-REVAMP.jpg",
+      "sha256": "3d1a2a30c41f38f09712f5da73770c5a00aeffd3aeb1bb990ccebeb76d39cdbe",
+      "bytes": 551017,
+      "pixels": [
+        1500,
+        837
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua Underground Swimming Pool Possible hero with the approved exterior refurbishment and modern patio.",
+      "decision_ref": "PN-FDR-2026-12-29-UNDERGROUND-SWIMMING-POOL-REVAMP",
+      "product_key": "possible",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Edit the wide image of PlotNua’s renovated house and garden while keeping the camera position, framing, roofline, sky, house, neighbours, lawn and narrow pool rooflight registered. Change the existing patio to pale-grey limestone and replace the old furniture with compact graphite outdoor seating with oatmeal cushions and a low table, adding two charcoal planters. Keep the existing daylight and footprint.",
+      "reference_inputs": [
+        {
+          "filename": "renovated-possible.jpg",
+          "sha256": "a03db40119ffff573b6ef85726cb67abf0b92c17717f956871d04e1e3a6934ee",
+          "what": "PlotNua’s approved preview of the same house and garden."
+        }
+      ],
+      "original": {
+        "filename": "exec-f621b0ae-1d4c-450b-99d9-13cf409804d8.png",
+        "sha256": "62e5bb8f79e356ff9189629c83d94c99f0da2a2f9e5fb69549dbe08682664364",
+        "pixels": [
+          1679,
+          937
+        ]
+      },
+      "derivative": {
+        "process": "sips full frame to 1500 × 837, JPEG quality 87",
+        "sha256": "3d1a2a30c41f38f09712f5da73770c5a00aeffd3aeb1bb990ccebeb76d39cdbe"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Only PlotNua’s earlier AI-generated concept was provided as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Discovery revamp in chat on 29 December 2026, with a contemporary patio edit to the Possible hero."
+    },
+    {
       "asset": "assets/disc015/img/DISC-015-01-BEFORE-MASTER.png",
       "sha256": "74cbd0763534ed4f66835ca38e0af15e6b2832bcda37eb03bdf6dc744396c0e2",
       "bytes": 2740309,

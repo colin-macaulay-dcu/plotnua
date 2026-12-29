@@ -2,7 +2,7 @@
 SEARCH-FOCUS BATCH 1 (prepared 6 Dec 2026, for founder review; release only through the existing release process):
 the declared changes to three pinned Discoveries, and the only ones.
 
-  discovery-underground-swimming-pool.html   discovery-the-borrowed-garden.html   discovery-hidden-cars.html
+  discovery-the-borrowed-garden.html   discovery-hidden-cars.html
 
 Each page gains, and only gains:
   * a search <title>, meta description and H1 (the editorial name kept inside the H1 as .d-h1-sub), and, for the
@@ -53,31 +53,6 @@ DECLARED = {
    [
     "<title>Sharing Garden Space for Growing Food in Ireland | PlotNua</title>\n<meta name=\"description\" content=\"Have unused garden space? Explore lending part of an Irish garden to someone who wants to grow food, including access and practical agreements.\">",
     "<title>Where to Grow Vegetables Without a Garden in Ireland | PlotNua</title>\n<meta name=\"description\" content=\"No garden to grow in? Allotments, community gardens and garden sharing in Ireland, and what a homeowner lending part of a garden should settle first.\">"
-   ]
-  ]
- },
- "discovery-underground-swimming-pool.html": {
-  "block_sha256": "a8bbda38932e56cf0b74b742dff02ac7d154d726e667a6f4f0381b3052b4c066",
-  "replaced": [
-   [
-    "<title>Underground Swimming Pools Beneath the Garden: Ireland | PlotNua</title>\n<meta name=\"description\" content=\"Could a swimming pool hide beneath your garden? How underground pools are built, the engineering, planning and cost questions in Ireland, and real projects.\">",
-    "<title>Can You Build an Underground Pool in Ireland? | PlotNua</title>\n<meta name=\"description\" content=\"An enclosed pool room below the garden or house, not an open-air in-ground pool: the engineering, planning and cost questions in Ireland, and real projects.\">"
-   ],
-   [
-    "      \"name\": \"Underground Swimming Pools Beneath the Garden\",\n      \"description\": \"How a swimming pool can be built beneath a garden, the structural, groundwater, ventilation, safety, planning and cost questions for Irish homeowners, and real underground pools in Ireland and London.\",",
-    "      \"name\": \"Can You Build an Underground Swimming Pool in Ireland?\",\n      \"description\": \"Whether an underground swimming pool can be built in Ireland: an enclosed pool room below the garden or house, not an open-air in-ground pool. How it is built, the structural, groundwater, ventilation, safety, planning and cost questions for Irish homeowners, and real underground pools in Ireland and London.\","
-   ],
-   [
-    "body.pn-id.pn-pd .up-hero .d-hero-copy h1{ font-size:clamp(44px,4.4vw,80px); text-shadow:0 2px 28px rgba(15,14,10,.45); }\nbody.pn-id.pn-pd .up-hero .d-hero-copy .subtitle{ max-width:22ch; margin-top:18px; }",
-    "body.pn-id.pn-pd .up-hero .d-hero-copy h1{ font-size:clamp(44px,4.4vw,80px); text-shadow:0 2px 28px rgba(15,14,10,.45); }\nbody.pn-id.pn-pd .up-hero .d-hero-copy h1 .d-h1-sub{ display:block; margin-top:18px; font-family:var(--p4-sans); font-weight:700; font-size:12px; letter-spacing:.18em; line-height:1.4; color:var(--p4-stone); text-shadow:none; }\n/* search focus, 6 Dec 2026: the question H1 is longer than the editorial name, so it is set smaller on wide screens to clear the header and the Before label */\n@media (min-width:1025px), (min-width:720px) and (orientation:landscape){ body.pn-id.pn-pd .up-hero .d-hero-copy h1{ font-size:clamp(38px,3.4vw,60px); } }\nbody.pn-id.pn-pd .up-hero .d-hero-copy .subtitle{ max-width:22ch; margin-top:18px; }"
-   ],
-   [
-    "      \"dateModified\": \"2026-11-01\",",
-    "      \"dateModified\": \"2026-12-06\","
-   ],
-   [
-    "    <h1>The Underground Swimming Pool</h1>",
-    "    <h1>Can you build an underground swimming pool in Ireland? <span class=\"d-h1-sub\">The Underground Swimming Pool</span></h1>"
    ]
   ]
  }
