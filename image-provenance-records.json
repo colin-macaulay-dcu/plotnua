@@ -69,6 +69,210 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/biobuilds-nest-24-exterior-ai.jpg",
+      "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42",
+      "bytes": 396920,
+      "pixels": [
+        1100,
+        825
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes AI exterior concept for BIOBUILDS Nest 24",
+      "decision_ref": "PN-FDR-2026-12-29-LIVING-GARDEN-BIOBUILDS-EXTERIORS",
+      "atlas_product_id": "rec30WJRNrhVjDtkf",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one new original photorealistic architectural concept illustration for the PlotNua Nest 24 card, landscape 4:3. Reference is for building geometry only. Preserve external massing and window rhythm: compact one-module cube-like cabin, single broad picture window and narrow side opening. Flat roof, charcoal vertical charred timber, timber platform. Compose independently from the reference, with a different near-eye-level camera position, a restrained Irish garden with green grasses and hedges in bright overcast daylight, and a simple unoccupied deck. Entire building comfortably within central 80% for card cropping. No people, ornaments, snow, lettering or marks. Geometry and exterior clearly visible.",
+      "reference_inputs": [
+        "pn-bio-nest-yakisugi.2x37bppif_8-8.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 1835e056188aa259a1aa4cd712c69d8df2842d1c354a7ad7673914b3513df624)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/nest-yakisugi.2x37bppif_8-8.jpg",
+      "original": {
+        "filename": "exec-740e1533-7510-415f-aefc-1792daa4df1b.png",
+        "sha256": "1150100e6685fce857c936843d4e3694d0e5be5372ad417be7e649fd464ddf35",
+        "bytes": 3288224,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Approved ChatGPT preview"
+      },
+      "derivative": {
+        "process": "Apple sips JPEG quality 82, longest edge 1100 px",
+        "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier source image used as a reference, with no permission asserted for its republication."
+      },
+      "visible_caption": "AI concept illustration based on the published design. Details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "ok i approve all four AI exteriors for Nest 24, Serenity, Sanctuary and Bloom. Submit them through the protected release and send me the GitHub run to approve."
+      }
+    },
+    {
+      "asset": "assets/img/biobuilds-serenity-exterior-ai.jpg",
+      "sha256": "0dc3cfd3f6b7a41d7048a6fc6d0d14495fe46c942e505b59907368c16f8be53f",
+      "bytes": 369883,
+      "pixels": [
+        1100,
+        825
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes AI exterior concept for BIOBUILDS Serenity",
+      "decision_ref": "PN-FDR-2026-12-29-LIVING-GARDEN-BIOBUILDS-EXTERIORS",
+      "atlas_product_id": "reczLG8Iw4k7TY2Nq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one new original photorealistic architectural concept illustration for the PlotNua Serenity card, landscape 4:3. Reference is for building geometry only. Preserve external massing and window rhythm: long low rectangle with two big end windows and a slender central glazed opening. Flat roof, charcoal vertical charred timber, timber platform. Compose independently from the reference, with a different near-eye-level camera position, a restrained Irish garden with green grasses and hedges in bright overcast daylight, and a simple unoccupied deck. Entire building comfortably within central 80% for card cropping. No people, ornaments, snow, lettering or marks. Geometry and exterior clearly visible.",
+      "reference_inputs": [
+        "pn-bio-serenity-yakisugi.08kkbys8pu-cb.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 8abd20cb78d50966115a0ccd6179c4d74e5e4a9331ce1b57ad602c6756feaa7e)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/serenity-yakisugi.08kkbys8pu-cb.jpg",
+      "original": {
+        "filename": "exec-eb0af91a-2e16-4699-b273-f48813df6824.png",
+        "sha256": "458d3234006efb1695005808470acddfab5cf3e3504a3b07c7c30531de1c4797",
+        "bytes": 3211250,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Approved ChatGPT preview"
+      },
+      "derivative": {
+        "process": "Apple sips JPEG quality 82, longest edge 1100 px",
+        "sha256": "0dc3cfd3f6b7a41d7048a6fc6d0d14495fe46c942e505b59907368c16f8be53f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier source image used as a reference, with no permission asserted for its republication."
+      },
+      "visible_caption": "AI concept illustration based on the published design. Details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "ok i approve all four AI exteriors for Nest 24, Serenity, Sanctuary and Bloom. Submit them through the protected release and send me the GitHub run to approve."
+      }
+    },
+    {
+      "asset": "assets/img/biobuilds-sanctuary-exterior-ai.jpg",
+      "sha256": "302ae0dc1f1e7f5e7f6a862b7f152463e84f39b9246fdc6919db647dc16feddf",
+      "bytes": 375928,
+      "pixels": [
+        1100,
+        825
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes AI exterior concept for BIOBUILDS Sanctuary",
+      "decision_ref": "PN-FDR-2026-12-29-LIVING-GARDEN-BIOBUILDS-EXTERIORS",
+      "atlas_product_id": "recV5stNWzbeL1L7A",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one new original photorealistic architectural concept illustration for the PlotNua Sanctuary card, landscape 4:3. Reference is for building geometry only. Preserve external massing and window rhythm: medium-large single-storey rectangle, deeper side elevation, picture glazing at both front ends and slim central entry. Flat roof, charcoal vertical charred timber, timber platform. Compose independently from the reference, with a different near-eye-level camera position, a restrained Irish garden with green grasses and hedges in bright overcast daylight, and a simple unoccupied deck. Entire building comfortably within central 80% for card cropping. No people, ornaments, snow, lettering or marks. Geometry and exterior clearly visible.",
+      "reference_inputs": [
+        "pn-bio-sanctuary-yakisugi.3bmb90v7gly3d.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 0243b139d332aaa14134ab9abfa9aa9bc2d44247c766d149af63525494977de8)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/sanctuary-yakisugi.3bmb90v7gly3d.jpg",
+      "original": {
+        "filename": "exec-6cb59d40-7e7b-4b3e-9b94-a4668f99ca58.png",
+        "sha256": "7707445f6c53ff428d05dcc051ad0866cf6b3fe8cd028e1665e95da6d1d636cd",
+        "bytes": 3234057,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Approved ChatGPT preview"
+      },
+      "derivative": {
+        "process": "Apple sips JPEG quality 82, longest edge 1100 px",
+        "sha256": "302ae0dc1f1e7f5e7f6a862b7f152463e84f39b9246fdc6919db647dc16feddf"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier source image used as a reference, with no permission asserted for its republication."
+      },
+      "visible_caption": "AI concept illustration based on the published design. Details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "ok i approve all four AI exteriors for Nest 24, Serenity, Sanctuary and Bloom. Submit them through the protected release and send me the GitHub run to approve."
+      }
+    },
+    {
+      "asset": "assets/img/biobuilds-bloom-exterior-ai.jpg",
+      "sha256": "1bf17351e18f35087a469ffbee04703d8ac90139e5ccd5d17a7de6a8dc33e99c",
+      "bytes": 362733,
+      "pixels": [
+        1100,
+        825
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Homes AI exterior concept for BIOBUILDS Bloom",
+      "decision_ref": "PN-FDR-2026-12-29-LIVING-GARDEN-BIOBUILDS-EXTERIORS",
+      "atlas_product_id": "recjdCtvV26NtbNA0",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one new original photorealistic architectural concept illustration for the PlotNua Bloom card, landscape 4:3. Reference is for building geometry only. Preserve external massing and window rhythm: largest, notably deep and wide single-storey rectangular footprint, big picture window and slender door on long deck elevation and slim side windows. Flat roof, charcoal vertical charred timber, timber platform. Compose independently from the reference, with a different near-eye-level camera position, a restrained Irish garden with green grasses and hedges in bright overcast daylight, and a simple unoccupied deck. Entire building comfortably within central 80% for card cropping. No people, ornaments, snow, lettering or marks. Geometry and exterior clearly visible.",
+      "reference_inputs": [
+        "pn-bio-bloom-yakisugi.0merehtb690zy.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 a382e2505b743c9064bff9b998a32f6c72ab969b2fb35c6b56b28f90d972e564)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/bloom-yakisugi.0merehtb690zy.jpg",
+      "original": {
+        "filename": "exec-70d4e730-1f93-4e1d-a904-c0d3cfc88e2d.png",
+        "sha256": "d77ecf24ae502ade38b6559063070229db3a9f630e00682ca3a959b02b09fa8c",
+        "bytes": 3128503,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Approved ChatGPT preview"
+      },
+      "derivative": {
+        "process": "Apple sips JPEG quality 82, longest edge 1100 px",
+        "sha256": "1bf17351e18f35087a469ffbee04703d8ac90139e5ccd5d17a7de6a8dc33e99c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Supplier source image used as a reference, with no permission asserted for its republication."
+      },
+      "visible_caption": "AI concept illustration based on the published design. Details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "ok i approve all four AI exteriors for Nest 24, Serenity, Sanctuary and Bloom. Submit them through the protected release and send me the GitHub run to approve."
+      }
+    },
+    {
       "asset": "assets/disc020/revamp/stiltz.jpg",
       "sha256": "94087a6df6b2a90ead6e1045bc431f2d08f088d3997a7107ed11f1cc52b677a3",
       "bytes": 76322,
