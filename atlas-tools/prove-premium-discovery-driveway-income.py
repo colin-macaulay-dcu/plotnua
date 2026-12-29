@@ -35,7 +35,7 @@ for asset in assets:
 
 assert overview.count(f'href="{guide}"') == 2
 assert f'href="{landing}#suppliers"' in instructions
-assert instructions.count("<summary>") == 5
+assert instructions.split("<main", 1)[1].split("</main>", 1)[0].count("<summary>") == 5
 assert 'href="disc014-driveway-income.html"' in overview
 assert any(loc.text == f"https://plotnua.ie/{guide}"
            for loc in ElementTree.parse(root / "sitemap.xml").iterfind(".//{*}loc"))
