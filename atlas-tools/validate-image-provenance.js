@@ -1296,8 +1296,28 @@ function aboveIllustrationCard(html, card) {
   return matches.length === 1 ? matches[0] : null;
 }
 
-const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+/* Approved 29 Dec 2026: one original illustration per Hidden Shelter company card. */
+const FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION = 'PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES';
+const FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS = [
+  {"sha256":"49cc7560c9f96b56050a73806112d4cbb10ddb7baea805c60604fe9c84d0fb8e","asset":"assets/img/49cc7560c9f96b56.jpg","original_sha256":"117b98bb400bc99d70ad35f69496b5ca44994a0e7f16c4dff6aed470ef6114de","product_key":"hidden-shelter-portugal-bunkers","organisation":"Portugal Bunkers & Shelters","maker":"Portugal Bunkers & Shelters","title":"Armatis The Good Bunker Basic","caption":"AI illustration based on the published model. Design details may vary.","alt":"Compact olive-grey shelter module on a workshop floor.","reference":"https://www.portugalbunkers.pt/product/bunkers_shelters/underground_unker/tgb_basic_eng/en-gb"},
+  {"sha256":"db163a30b10c432d627e8ef922de8ab74420d97282c536d166e289b688a1fa04","asset":"assets/img/db163a30b10c432d.jpg","original_sha256":"7dd4d6484710934dbd88d889b58a06c3581f8824eef5f47eaa18b2a5bb549756","product_key":"hidden-shelter-burrowed","organisation":"Burrowed","maker":"Burrowed","title":"9 m fitted shelter","caption":"AI illustration based on the published model. Design details may vary.","alt":"Curved shelter interior with a kitchenette and a sofa.","reference":"https://www.burrowed.co.uk/wp-content/uploads/2024/06/Burrowed-Bunker-Brochure.pdf#page=14"},
+  {"sha256":"f567545ff0dfdb878a5331afb6650f5a381b4cded0d7e3bc4a4b0d63bdcddb5f","asset":"assets/img/f567545ff0dfdb87.jpg","original_sha256":"56af5e1df9cceae94251df3b146155db927bf55dabf71a5a9ec737c30cd16911","product_key":"hidden-shelter-nuclear-bunker-company","organisation":"Nuclear Bunker Company","maker":"Nuclear Bunker Company","title":"Bunker M","caption":"AI illustration based on the published model. Design details may vary.","alt":"Shelter living area with two wall-mounted bunks and a kitchenette.","reference":"https://nuclearbunkercompany.com/bunker-m"},
+  {"sha256":"b9dcb27cdb11d3bc6485e4ea97290d409f7201ed7cebaa813673c6b3098da3e4","asset":"assets/img/b9dcb27cdb11d3bc.jpg","original_sha256":"563610365e65787fdc7c068816f93f8c1946a7db5f608da3e85f6dd30b1fe3cf","product_key":"hidden-shelter-protected-underground","organisation":"Protected Underground","maker":"Protected Underground","title":"S2 Top Entrance Compact","caption":"AI illustration based on the published model. Design details may vary.","alt":"Flush access hatch beside a house on a timber terrace.","reference":"https://protectedunderground.com/products/"},
+  {"sha256":"c59efdb0f21aa39a835d76caae4713857cee7ae8536afeb84b93c93e849be7f7","asset":"assets/img/c59efdb0f21aa39a.jpg","original_sha256":"d9ba029240d451712dd53666093484105564a369ad706a6f96754db38ec5c870","product_key":"hidden-shelter-bssd-defence","organisation":"BSSD Defence","maker":"BSSD Defence","title":"House-Bunker SafeOffice V1","caption":"AI illustration based on the published model. Design details may vary.","alt":"Concrete shelter room with shelves, a folding table and stowed cots.","reference":"https://www.bunker-bssd.de/en/shop/high-security-construction-projects/bunkers-shelters/house-bunker-safeoffice-autonomous-shelter-kopie-kopie/"},
+  {"sha256":"1c05ec7421ed33c4ec8c43ae037243ab9ad8116ff5f7390d2c9fbe6e9c61c9ec","asset":"assets/img/1c05ec7421ed33c4.jpg","original_sha256":"5bb21e66f82019b5b891cc28c89f201bbd0a4301d63ba5f660dad72f3d1a2155","product_key":"hidden-shelter-bremer-tresor","organisation":"Bremer Tresor","maker":"Bremer Tresor","title":"Aegis compact garden shelter","caption":"AI illustration based on the published model. Design details may vary.","alt":"Compact grey shelter with a single door beside a garden hedge.","reference":"https://www.bremertresor.de/en/products/aegis-container-bunker-industrie-schutzraum"},
+  {"sha256":"ff9484c8b931dc830dff9813bc665bbc009c292517eaf0732fb44fc4c14aeb80","asset":"assets/img/ff9484c8b931dc83.jpg","original_sha256":"5a0c96f71c2448c83d84438d7dc14367f1b4d8aeffc545fcdc6ab3cc3009baec","product_key":"hidden-shelter-atlas-survival-shelters","organisation":"Atlas Survival Shelters","maker":"Atlas Survival Shelters","title":"Round Culvert","caption":"AI illustration based on the published model. Design details may vary.","alt":"Curved steel shelter interior with wood cabinetry and a dining nook.","reference":"https://atlassurvivalshelters.com/gallery/"},
+  {"sha256":"459fe61529c46f0f6be613b0590f550dd878828fb783487d54f23b1434cc8fa5","asset":"assets/img/459fe61529c46f0f.jpg","original_sha256":"2a44beb08fcb8efba65d9a65b4d6145e4acbf9409b44f5ad2d36205e9755f731","product_key":"hidden-shelter-rising-s-company","organisation":"Rising S Company","maker":"Rising S Company","title":"10 × 40 ft Survival Shelter","caption":"AI illustration based on the published model. Design details may vary.","alt":"Long graphite-grey shelter module outside a warehouse.","reference":"https://www.youtube.com/watch?v=wbzf3r6CQDA"}
+].map(card => ({ ...card, decision: FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, surfaces: ['discovery'], page: 'discovery-the-hidden-shelter.html' }));
+
+function hiddenShelterIllustrationCard(html, card) {
+  const panel = html.match(/<ul class="hs-company-gallery"[^>]*>[\s\S]*?<\/ul>/)?.[0];
+  const cards = panel?.match(/<li data-maker="[^"]+"[\s\S]*?<\/li>/g) ?? [];
+  const matches = cards.filter(entry => entry.includes(`src="${card.asset}"`));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+const ORIGINAL_CONCEPT_DECISIONS = [FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2701,6 +2721,29 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
+      if (cardException?.decision === FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const card = hiddenShelterIllustrationCard(html, cardException);
+          const usages = html.split(`src="${r.asset}"`).length - 1;
+          const maker = cardException.maker.replaceAll('&', '&amp;');
+          if (!card || usages !== 1 ||
+              !card.startsWith(`<li data-maker="${maker}">`) ||
+              !card.includes(`<strong>${maker}</strong>`) ||
+              !card.includes(`<span class="hs-company-model">${cardException.title}</span>`) ||
+              !card.includes(`<span class="hs-company-caption">${cardException.caption}</span>`) ||
+              !card.includes(`href="${cardException.reference}"`) ||
+              !card.includes(`alt="${cardException.alt}"`) ||
+              r.product_source !== cardException.reference) {
+            missing.push(`${r.asset}: Hidden Shelter illustration needs its company, model, source link, alt text and visible AI caption`);
+          }
+        }
+        continue;
+      }
       if (cardException?.decision === FOUNDER_ABOVE_IMAGES_DECISION || cardException === FOUNDER_ABOVE_WOODEVER) {
         for (const page of onPages) {
           if (page !== cardException.page) {
@@ -3149,7 +3192,9 @@ function associationText(html, asset) {
             ? podsIllustrationCard(html, card)
             : card.decision === FOUNDER_ABOVE_IMAGES_DECISION || card === FOUNDER_ABOVE_WOODEVER
               ? aboveIllustrationCard(html, card)
-              : null
+              : card.decision === FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION
+                ? hiddenShelterIllustrationCard(html, card)
+                : null
           : null;
         const win = pinnedCard || associationText(html, r.asset);
         if (win === null) continue;
