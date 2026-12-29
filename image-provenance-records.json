@@ -69,6 +69,350 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc040/img/self-build-don.jpg",
+      "sha256": "9661c8cc8d036810212fe11f462fe6c597d29a26d1c3af9d3cf91cb689d4c2cc",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 174435,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "don",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: A Don Modular Homes two-bed steel volumetric module, one single-storey narrow rectangular cabin approximately 12 by 4.6 metres, RAL 7016 anthracite metal cladding, dark aluminium frames and large glazed opening. Modest level grass plot on an Irish rural lane, no giant deck, honest module scale.",
+      "reference_inputs": [],
+      "product_source": "https://donmodularhomes.ie/2-bed-modular-homes/",
+      "original": {
+        "filename": "exec-42825e28-dccc-40a3-91e4-2278622755c2.png",
+        "sha256": "5b0ae55bff5b6ae140f7ef966c4d5ac0ff3017bc0203ae1428f906207b15d989",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "9661c8cc8d036810212fe11f462fe6c597d29a26d1c3af9d3cf91cb689d4c2cc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-pod52.jpg",
+      "sha256": "65ed38356eb034c2b8062b9040eaf0f14ab0f5df85eca17fe5ea0fa3024dc6ee",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 236658,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "pod52",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: The Pod Factory Pod 52 two-bed modular dwelling, lightly coloured acrylic rendered finish option, believable compact single-storey two-bedroom volume with a simple flat roof and large dark framed glazing on the long side. Small Irish garden, gravel path, soft cloudy daylight.",
+      "reference_inputs": [],
+      "product_source": "https://www.thepodfactory.ie/garden-office/pod-52-two-bed-modular-home-2/",
+      "original": {
+        "filename": "exec-7ee72d6a-0ff9-4cbd-914c-e17d2c9f51c2.png",
+        "sha256": "f5423953332682c6336b65cb1ebe9c182658bcac0d2c3b7ad115320f7cae9fc4",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "65ed38356eb034c2b8062b9040eaf0f14ab0f5df85eca17fe5ea0fa3024dc6ee"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-scanhome.jpg",
+      "sha256": "d87e0b17b0ccffe52ac2451a95b4a63526425323c49b9bb25aace73a789d01de",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 204971,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "scanhome",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: Galway Scandinavian Homes timber-frame passive house type, a modest detached 1.5-storey Scandinavian-influenced family home with a simple pitched roof, light painted timber cladding and thoughtfully sized deeply set windows, on an everyday Irish rural site with hedgerows. Illustrative example of the system, restrained landscaping.",
+      "reference_inputs": [],
+      "product_source": "https://www.scanhome.ie/house-types/",
+      "original": {
+        "filename": "exec-a0a671bc-b0b6-4e6d-82a4-c157b94bb78c.png",
+        "sha256": "9f788f8dd67af574e13a1ceaefcb5ce51ea82dee8f1f96a033bf91e8cb349fb8",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "d87e0b17b0ccffe52ac2451a95b4a63526425323c49b9bb25aace73a789d01de"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-sheridan.jpg",
+      "sha256": "216a518a0b7205de9108416db4f9f5f8e335b46196e39f5dd176a865f0aab568",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 209853,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "sheridan",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: Irish custom-build Sheridan case study for The Timber Frame Company, illustrated as a traditional Irish family house using closed-panel timber frame behind a simple light render finish, restrained slate-coloured roofs and glazed timber-clad entrance. Quiet green setting in County Kilkenny. Concept showing the method, no claims of matching finishes on the exact build.",
+      "reference_inputs": [],
+      "product_source": "https://www.ttfc.ie/portfolio/case-study-sheridan-house/",
+      "original": {
+        "filename": "exec-1dde0106-9240-4afa-8f94-aed85db7a55b.png",
+        "sha256": "27d3795bddc6cc9df680b00cb05cfbc9a58018dc53469b401bcdda0c297f2913",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "216a518a0b7205de9108416db4f9f5f8e335b46196e39f5dd176a865f0aab568"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-huf.jpg",
+      "sha256": "5fb60b0a8a6489ba9cc26caa0cb6e2651dda7dc6870b25af63d5cd06ec3bf72a",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 235560,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "huf",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: HUF HAUS private residence in Malahide built with Denis Byrne Architects, a contemporary two-storey timber post-and-beam HUF house, architectural dark painted timber grid, expansive ground-floor garden glazing, substantially more private solid ends on the upper floor and external horizontal slat blinds. Intimate perspective from inside a leafy suburban Irish garden. No pool.",
+      "reference_inputs": [],
+      "product_source": "https://denisbyrnearchitects.ie/huf-house-has-arrived/",
+      "original": {
+        "filename": "exec-8cee586e-ccf9-4cc1-abb3-22873f948213.png",
+        "sha256": "76c06e391e7e8c3393d1e27450c85f6852b10fce9677aa05f3280e513ce25451",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "5fb60b0a8a6489ba9cc26caa0cb6e2651dda7dc6870b25af63d5cd06ec3bf72a"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-heb.jpg",
+      "sha256": "9b6351ab858127968d092eed9889ac6204707eece022642239385bdda17b7341",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 171631,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "heb",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: HebHomes LH402D Portuairk Longhouse concept referencing the built home in Ardnamurchan in Scotland, single long narrow rectangular rural building with clean pitched charcoal roof, vertical pale natural Siberian larch siding, expansive end-gable glazing integrated into the triangular gable, coastal setting with Atlantic sea and wild grass. Unfussy architectural form.",
+      "reference_inputs": [],
+      "product_source": "https://www.hebhomes.ie/gallery/lh402d-portuairk--ardnamurchan",
+      "original": {
+        "filename": "exec-1d2e7ee7-0c79-426e-88d8-aa48eadd9e80.png",
+        "sha256": "9a8a5a0a288c8a4f1d6ffaa4b7c60120efd955c25cb44e52d7837ebca82c0f8a",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "9b6351ab858127968d092eed9889ac6204707eece022642239385bdda17b7341"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-ecococon.jpg",
+      "sha256": "9e1f656aa7d9c5110925dbf250fc8e786abb07b160613d62c16ffb002cbb49f8",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 233311,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "ecococon",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: Straw House Mullingar, architectural visualisation of Irish EcoCocon straw panel residential construction stage: exterior three-quarter view of a small house with rectangular white-fir frame prefabricated wall panels packed with dense neatly cut golden straw fibres, actual panel joints spaced regularly, no hay bales scattered, simple apertures and scaffold without people, outdoor Irish site. No finished image, expose the structural assembly.",
+      "reference_inputs": [],
+      "product_source": "https://www.ecologicalbuildingsystems.com/post/ecococon-and-ecological-building-systems-join-forces",
+      "original": {
+        "filename": "exec-42492256-fb04-4b8c-86dc-3aeaa3187ed0.png",
+        "sha256": "48d03ced1e0c9a3e00d6dbdff9e95556aab79530947a370eb70f7368f7d0f410",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "9e1f656aa7d9c5110925dbf250fc8e786abb07b160613d62c16ffb002cbb49f8"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc040/img/self-build-icf.jpg",
+      "sha256": "d3dc61eb3f28e9a1f824b804f9fa114e9bd4f0ee7bd50ce072b4dbe9742c0fa2",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 199148,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration for the linked self-build supplier or project.",
+      "decision_ref": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+      "product_key": "icf",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one landscape 4:3 photoreal architectural editorial AI illustration for a premium Irish self-build directory. Full building shown with generous composition, neutral grade, realistic material textures, soft daylight, human scale. Different from marketing imagery. No captions, text, logo, watermark or layout. Subject: Photoreal Irish ICF self-build during construction: precisely stacked textured white EPS insulating concrete form interlocking blocks on a concrete slab, typical modular ICF flat wall already assembled to doorway height with real timber bracing, tidy access and overcast Irish sky, simple new detached home footprint; no workers or logos.",
+      "reference_inputs": [],
+      "product_source": "https://amvicicf.com/about-us/",
+      "original": {
+        "filename": "exec-d690f8d4-9cb1-4f4d-9560-f20ca1f33982.png",
+        "sha256": "1281b100a46d3892f81f0aa5fdf484e90df009b580cb4b024ebf2ed04730ea3d",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "d3dc61eb3f28e9a1f824b804f9fa114e9bd4f0ee7bd50ce072b4dbe9742c0fa2"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
+    },
+    {
       "asset": "assets/disc026/revamp/hero-possible.jpg",
       "sha256": "85db8e70fb5c57bea791c0f7a529d92e8e68c391137179e7765081d02d60b6a1",
       "bytes": 613207,

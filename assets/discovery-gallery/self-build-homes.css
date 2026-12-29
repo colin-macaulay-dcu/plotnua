@@ -1,0 +1,106 @@
+.self-build {
+  --surface: #222f28;
+  --line: #425449;
+  --ink: #f3efe3;
+  --muted: #c0c9bd;
+  --leaf: #a1dbab;
+  --lime: #f2dc9b;
+  --aqua: #a7d8c6;
+  background: #1a231f;
+  color: var(--ink);
+  font: 16px/1.48 Arial, sans-serif;
+}
+.self-build .wrap { width: min(1220px, calc(100% - 72px)); margin-inline: auto; }
+.self-build :is(h1,h2,h3,h4,p,figure) { margin: 0; }
+.self-build :is(h1,h2,h3,h4,summary) { font-family: Georgia, serif; font-weight: 400; line-height: 1.12; color: var(--ink); }
+.self-build img { display: block; width: 100%; }
+.self-build a:focus-visible, .self-build summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.self-build .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-block: 34px 30px; }
+.self-build .action {
+  --accent: var(--leaf);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 96px;
+  padding: 16px 21px;
+  border: 1px solid var(--accent);
+  border-top-width: 3px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.self-build .action:last-child { --accent: var(--lime); }
+.self-build .action:hover { background: #2b3a31; }
+.self-build .action strong { font-size: clamp(1.05rem, 2.1vw, 1.43rem); }
+.self-build .action span { color: var(--accent); font-size: .86rem; }
+.self-build .gallery { padding-bottom: 42px; scroll-margin-top: 85px; }
+.self-build .gallery h2 { font-size: clamp(1.8rem, 3.8vw, 3rem); }
+.self-build .gallery .group-head {
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  margin-bottom: 12px;
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.self-build .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.self-build .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.self-build .card figure { position: relative; flex: none; aspect-ratio: 16/10; max-height: 218px; overflow: hidden; background: #172019; }
+.self-build .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.self-build .badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #151c19e8;
+  color: var(--ink);
+  font-size: .69rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.self-build .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.self-build .card-body h4 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.self-build .card-body .meta { color: var(--leaf); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .67rem; }
+.self-build .card-body .detail { color: var(--muted); font-size: .87rem; line-height: 1.4; }
+.self-build .card-body .links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; padding-top: 2px; }
+.self-build .card-body a { color: var(--ink); font-size: .85rem; text-decoration: underline; text-decoration-color: var(--aqua); text-underline-offset: 3px; }
+.self-build .info { padding: 32px 0 74px; }
+.self-build .back { display: inline-block; margin-bottom: 24px; color: var(--aqua); text-underline-offset: 4px; }
+.self-build .info h1 { margin-bottom: 22px; font-size: clamp(2.1rem, 5vw, 4.2rem); }
+.self-build .intro { color: var(--muted); max-width: 62ch; margin: -8px 0 24px; }
+.self-build .info-hero { position: relative; overflow: hidden; margin-bottom: 20px; border-radius: 13px; }
+.self-build .info-hero img { height: auto; aspect-ratio: 2.4; object-fit: cover; }
+.self-build .info-hero .badge { top: auto; bottom: 12px; left: 12px; }
+.self-build .guide { border: 1px solid var(--line); background: var(--surface); border-radius: 13px; }
+.self-build .guide details { scroll-margin-top: 85px; }
+.self-build .guide details + details { border-top: 1px solid var(--line); }
+.self-build .guide summary { display: flex; justify-content: space-between; gap: 15px; padding: 17px 20px; cursor: pointer; font-size: 1.25rem; list-style: none; }
+.self-build .guide summary::-webkit-details-marker { display: none; }
+.self-build .guide summary::after { content: "+"; color: var(--lime); font: 1.3rem Arial, sans-serif; }
+.self-build .guide details[open] summary::after { content: "−"; }
+.self-build .panel { padding: 0 20px 20px; max-width: 88ch; color: #d5ddd1; }
+.self-build .panel p + p { margin-top: 11px; }
+.self-build .panel li { margin-bottom: 9px; }
+.self-build .panel a { color: var(--aqua); }
+@media (max-width: 850px) {
+  .self-build .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .self-build .wrap { width: calc(100% - 32px); }
+  .self-build .actions { gap: 9px; padding-block: 22px; }
+  .self-build .action { min-height: 83px; padding: 12px 10px; }
+  .self-build .action span { font-size: .77rem; }
+  .self-build .cards { grid-template-columns: 1fr; }
+  .self-build .card figure { aspect-ratio: 16/9; max-height: 210px; }
+  .self-build .gallery .group-head { padding-top: 18px; }
+  .self-build .info-hero img { aspect-ratio: 1.6; }
+}

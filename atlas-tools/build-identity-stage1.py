@@ -121,6 +121,7 @@ PAGES = {
     # DISC-015 The Underground Swimming Pool (founder Phase 2 build authorisation, 1 Nov 2026)
     "discovery-underground-swimming-pool.html": "dark",
     "discovery-underground-swimming-pool-before-you-build.html": "dark",
+    "discovery-the-home-you-build-before-you-build.html": "dark",
     "discovery-house-as-power-station-solar-and-batteries.html": "dark",
     "discovery-house-as-power-station-heat-pumps.html": "dark",
     "discovery-house-as-power-station-ev-charging.html": "dark",
@@ -161,6 +162,7 @@ DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hid
         "discovery-natural-swimming-garden-plant-led.html",
         "discovery-supper-club-at-home.html", "discovery-underground-swimming-pool.html",
         "discovery-underground-swimming-pool-before-you-build.html",
+        "discovery-the-home-you-build-before-you-build.html",
         "discovery-house-as-power-station-solar-and-batteries.html",
         "discovery-house-as-power-station-heat-pumps.html",
         "discovery-house-as-power-station-ev-charging.html",
