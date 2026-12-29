@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Verify the Borrowed Garden hero, gallery, shared guidance and listing routes."""
+"""Verify the Borrowed Garden hero, gallery, homepage thumbnail, dedicated guide and listing views."""
 import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from seo_search_focus_exemption import strip_search_focus
-
 ROOT = Path(__file__).resolve().parent.parent
 DISCOVERY = "discovery-the-borrowed-garden.html"
 BOARD = "borrowed-garden-board.html"
-ROUTES = ["#space-to-share", "#looking-for-space", "#board-information"]
+GUIDE = "borrowed-garden-information.html"
+ROUTES = [BOARD + "?view=have", BOARD + "?view=want", GUIDE]
 INTAKE = ["#post-have", "#post-want"]
 GUIDE_IDS = ["short-answer", "bg-sharing", "bg-grow", "bg-agree", "bg-settle", "explore-providers", "bg-future", "bg-checks"]
 HERO_IMAGES = ["assets/img/faeb58a1d6a8ed1a.jpg", "assets/disc025/img/DISC-025-HERO-BEFORE.jpg"]
@@ -30,84 +29,71 @@ class Content(HTMLParser):
                 if tag == "a" and cls in attr.get("class", "").split()]
 
 
-def check(discovery, board):
+def check(discovery, board, guide, homepage):
     issues = []
-    for name, page, expected in (
-        (DISCOVERY, discovery, [BOARD + fragment for fragment in ROUTES[:2]] + ROUTES[2:]),
-        (BOARD, board, ROUTES),
-    ):
-        main = re.search(r'<main\b.*?</main>', page, re.S)
-        if not main:
-            issues.append(f"{name}: main is absent")
-            continue
-        tree = Content(main[0])
-        nav = [a for t, a in tree.tags if t == "nav" and a.get("id") == "pn-route-gallery"]
-        if len(nav) != 1 or tree.routes("bg-gallery-tile") != expected:
-            issues.append(f"{name}: there must be exactly three gallery routes")
-        if any(t in ("img", "picture", "video", "canvas") for t, _ in tree.tags):
-            issues.append(f"{name}: the noticeboard is text-only")
-        media = [a.get("src", "") for t, a in Content(page).tags
-                 if t == "img" and not a.get("src", "").startswith(("assets/brand/", "/assets/brand/"))]
-        if media != (HERO_IMAGES if name == DISCOVERY else []):
-            issues.append(f"{name}: garden imagery belongs only in the Discovery hero")
-        if name == DISCOVERY:
-            hero = re.search(r'<header class="d-hero bg-hero.*?</header>', page, re.S)
-            if (not hero or hero.start() >= main.start() or 'id="bgHeroCompare"' not in hero[0]
-                    or 'type="range"' not in hero[0] or 'data-to="0"' not in hero[0]
-                    or "pn-compare.js" not in page):
-                issues.append("Discovery: the working Before/Possible hero must precede the gallery")
-        blank = re.findall(r'<li class="bg-slot"[^>]*><a href="([^"]+)"', main[0])
-        if blank != ([BOARD + route for route in INTAKE] if name == DISCOVERY else INTAKE):
-            issues.append(f"{name}: both blank cards must link to the form")
+    landing_main = re.search(r'<main\b.*?</main>', discovery, re.S)
+    if not landing_main:
+        return ["Discovery: main is absent"]
+    tree = Content(landing_main[0])
+    nav = [a for t, a in tree.tags if t == "nav" and a.get("id") == "pn-route-gallery"]
+    if len(nav) != 1 or tree.routes("bg-gallery-tile") != ROUTES:
+        issues.append("Discovery: the three tiles must link to their own views")
+    if any(t in ("img", "picture", "video", "canvas", "form") or "data-slot" in a for t, a in tree.tags):
+        issues.append("Discovery: the landing gallery must have no media or posting cards")
+    if any(a.get("id") in GUIDE_IDS for _, a in tree.tags):
+        issues.append("Discovery: information belongs on the standalone page")
+    hero = re.search(r'<header class="d-hero bg-hero.*?</header>', discovery, re.S)
+    if (not hero or hero.start() >= landing_main.start() or 'id="bgHeroCompare"' not in hero[0]
+            or 'type="range"' not in hero[0] or 'data-to="0"' not in hero[0]
+            or "pn-compare.js" not in discovery):
+        issues.append("Discovery: the Before/Possible hero must precede the gallery")
+    if hero:
+        media = [a.get("src") for t, a in Content(hero[0]).tags if t == "img"]
+        if media != HERO_IMAGES:
+            issues.append("Discovery: the hero must use the approved image pair")
+    home_tile = re.search(r'<a class="home-discovery-card" href="' + re.escape(DISCOVERY) + r'">.*?</a>', homepage, re.S)
+    if not home_tile or not any(t == "img" and a.get("src") == HERO_IMAGES[0] for t, a in Content(home_tile[0]).tags):
+        issues.append("Homepage: the tile must use the Possible hero image")
+    if any(f'id="{key}"' not in guide for key in GUIDE_IDS) or GUIDE not in guide:
+        issues.append("Information: the standalone page must have the complete guide")
+    if any(f'id="{key}"' in board for key in GUIDE_IDS):
+        issues.append("Noticeboard: the guide must open as a separate page")
+    if re.findall(r'<li class="bg-slot"[^>]*><a href="([^"]+)"', board) != INTAKE:
+        issues.append("Noticeboard: both blank cards must link to the form")
+    if not all(board.count(f'data-example-kind="{kind}"') == 2 for kind in ("have", "want")) or board.count("Example only") != 4:
+        issues.append("Noticeboard: show two clearly labelled examples for each side")
+    if 'id="post"' not in board or "workers.dev/v1/garden-listings" not in board or "<form" in guide:
+        issues.append("Noticeboard: the existing moderated intake must stay on the noticeboard")
+    for name, page in ((DISCOVERY, discovery), (BOARD, board), (GUIDE, guide)):
         if sum(t == "h1" for t, _ in Content(page).tags) != 1:
             issues.append(f"{name}: expected one top-level page title")
-    guide_contents = []
-    for name, page in ((DISCOVERY, discovery), (BOARD, board)):
-        marker = '<details class="bg-guidance" id="board-information">'
-        before, opening, rest = page.partition(marker)
-        if not opening or any(f'id="{key}"' in before or f'id="{key}"' not in rest for key in GUIDE_IDS):
-            issues.append(f"{name}: the complete guide must live behind Information")
-        body = re.search(r'<div class="bg-guidance-body">.*?(?=\n  </details>)', rest, re.S)
-        if body:
-            guide_contents.append(body.group().strip())
-    if len(guide_contents) != 2 or guide_contents[0] != guide_contents[1]:
-        issues.append("The two Information tiles must present the same guide")
-    if "<form" in discovery or "workers.dev/v1/garden-listings" not in board:
-        issues.append("The existing moderated intake must stay on the noticeboard")
-    for route in ROUTES + INTAKE:
-        if f'id="{route[1:]}"' not in board:
-            issues.append(f"Noticeboard: missing target {route}")
-    try:
-        strip_search_focus(DISCOVERY, discovery)
-    except ValueError as exc:
-        issues.append(str(exc))
     return issues
 
 
 def main():
-    discovery = (ROOT / DISCOVERY).read_text(encoding="utf-8")
-    board = (ROOT / BOARD).read_text(encoding="utf-8")
-    issues = check(discovery, board)
+    pages = tuple((ROOT / path).read_text(encoding="utf-8") for path in (DISCOVERY, BOARD, GUIDE, "index.html"))
+    issues = check(*pages)
     if issues:
         print("\n".join(issues))
         return 1
     if "--faults" in sys.argv:
-        broken = (
-            (discovery.replace(BOARD + "#space-to-share", "#wrong", 1), board),
-            (discovery.replace("</main>", '<img src="garden.jpg"></main>', 1), board),
-            (discovery.replace('id="bg-agree"', 'id="wrong"', 1), board),
-            (discovery, board.replace('id="post-have"', 'id="wrong"', 1)),
-            (discovery, board.replace('href="#post-have"', 'href="#post"', 1)),
-            (discovery, board.replace('/v1/garden-listings', '/v1/wrong', 1)),
+        faults = (
+            (0, ROUTES[0], "#wrong"),
+            (0, "</main>", '<img src="garden.jpg"></main>'),
+            (0, 'type="range"', 'type="text"'),
+            (1, 'href="#post-have"', 'href="#post"'),
+            (1, '/v1/garden-listings', '/v1/wrong'),
+            (1, 'Example only', 'Live listing'),
+            (2, 'id="bg-agree"', 'id="wrong"'),
+            (3, f'src="{HERO_IMAGES[0]}"', 'src="different.jpg"'),
         )
-        broken += (
-            (discovery.replace('type="range"', 'type="text"', 1), board),
-            (discovery, board.replace('id="bg-future"', 'id="missing-future"', 1)),
-        )
-        if not all(check(*case) for case in broken):
-            print("Borrowed Garden guard failed to catch a planted regression.")
-            return 1
-    print("Borrowed Garden · Before/Possible hero, one photo-free gallery, two blank cards and the full shared guide.")
+        for index, old, new in faults:
+            broken = list(pages)
+            broken[index] = broken[index].replace(old, new, 1)
+            if not check(*broken):
+                print(f"Borrowed Garden guard failed to catch a planted regression: {old}")
+                return 1
+    print("Borrowed Garden · hero and thumbnail, three destinations, four example notices and the full guide.")
     return 0
 
 

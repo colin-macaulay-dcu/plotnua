@@ -20,7 +20,8 @@ ok = lambda c, m: None if c else bad.append(m)
 priv = (ROOT / "privacy.html").read_text(encoding="utf-8")
 terms = (ROOT / "terms.html").read_text(encoding="utf-8")
 board = (ROOT / "borrowed-garden-board.html").read_text(encoding="utf-8")
-disc = (ROOT / "discovery-the-borrowed-garden.html").read_text(encoding="utf-8")
+guide_name = "borrowed-garden-information.html"
+guide = (ROOT / guide_name).read_text(encoding="utf-8")
 
 ok(priv.count(V.MARKER) == 1 and "PLOTNUA-IDEA-BOARD-PRIVACY-V9" in priv, "V1 V10 must be applied once, on top of V9")
 import privacy_v11_layer as V11  # noqa: E402  (V11, 6 Nov 2026, may sit on top of V10: V10 is checked beneath it)
@@ -43,7 +44,8 @@ t2 = terms[terms.find('id="borrowed-garden-noticeboard"'):]
 t2 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t2[:t2.find("</section>")]))
 for need in ("is free", "does not arrange, take part in or guarantee", "is not available yet", "come down after 90 days", "reference number"):
     ok(need in t2, "V4 the Terms sub-section must say: " + need)
-ok('id="bg-agree"' in disc, "V4 the Terms link to #bg-agree must resolve")
+ok(f'href="{guide_name}#bg-agree"' in terms and 'id="bg-agree"' in guide,
+   "V4 the Terms link to the garden-sharing guide must resolve")
 for href in ('privacy.html#borrowed-garden-noticeboard', 'terms.html#borrowed-garden-noticeboard'):
     ok(href in board, "V5 the noticeboard page must link to " + href)
 if bad:
