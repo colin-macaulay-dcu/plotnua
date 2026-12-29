@@ -69,6 +69,147 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc016/img/treehouse-possible-960.webp",
+      "sha256": "a62ef864c70e05ceab53d6f7b042533cb96f988c28cb498ec43a1a9dc5400c3c",
+      "bytes": 158930,
+      "pixels": [
+        960,
+        524
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua Above and Beyond Possible hero: raised timber treehouse and planted woodland den.",
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-HERO",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "A tightly localised photo edit to the supplied wide PlotNua treehouse image. Keep the rectangular cabin, roof, deck, posts, stairs, den bench, step stones, rear oak, and every part of framing, patio, house, lawn and background exactly registered for a Before/Possible slider. Edit only the planting within the existing raised-treehouse bed. Replace the matched pair of ornamental-looking tree ferns with two clearly different natural specimens: keep one mature Dicksonia antarctica on the left of the den, with rough brown fibrous slender trunk, loose uneven crown and a few older drooping fronds; replace the right specimen with a young fern below bench-back height, barely a visible stem, partly tucked beside the lower stair. Do not frame the den with matching plant shapes or put leaves across the stairs. Reduce the density of the uniform grassy tufts, open imperfect gaps with dark woodland leaf litter, mulch and the odd exposed stone, add a few irregular patches of small native hard ferns, some low wood sorrel, brown frond tips, loose dead leaves and soft, mixed greens. Make the planting naturally established and slightly untidy. The bench and stepping stones stay clearly visible. Match the available shade and overcast Irish daylight. Use real-life botanical texture, individually varied fronds, restrained colours, believable ground contact, shadows and scale. Remove any plastic shine or stylistic repetition. No extras, people or redesign. Return one full garden composition at the same wide ratio.",
+      "reference_inputs": [
+        {
+          "what": "Earlier PlotNua AI-generated treehouse concept from this revision; no supplier image used.",
+          "filename": "exec-2849201d-88ae-4b25-bbc4-734711bee55c.png",
+          "sha256": "4a6cabdd90507c118c455bea580a98eb3de8a71c530805c016967e0788fde8e0"
+        }
+      ],
+      "original": {
+        "filename": "exec-d97a8f49-1346-4859-b092-a45fefb40fc8.png",
+        "sha256": "77fa1bb2e66c88b79da251fa61e8bcbec37f07a2f98da449f2c9511e9891433c",
+        "pixels": [
+          1699,
+          926
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 × 524 and encoded as WebP.",
+        "sha256": "a62ef864c70e05ceab53d6f7b042533cb96f988c28cb498ec43a1a9dc5400c3c"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the revised Above and Beyond hero with asymmetrical woodland planting for publication."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/treehouse-possible-1408.webp",
+      "sha256": "29a41ac521567a759dceec9d0cec1ce95abd4148b72517383c05e49bbbf1c40a",
+      "bytes": 287580,
+      "pixels": [
+        1408,
+        768
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua Above and Beyond Possible hero: raised timber treehouse and planted woodland den.",
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-HERO",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "A tightly localised photo edit to the supplied wide PlotNua treehouse image. Keep the rectangular cabin, roof, deck, posts, stairs, den bench, step stones, rear oak, and every part of framing, patio, house, lawn and background exactly registered for a Before/Possible slider. Edit only the planting within the existing raised-treehouse bed. Replace the matched pair of ornamental-looking tree ferns with two clearly different natural specimens: keep one mature Dicksonia antarctica on the left of the den, with rough brown fibrous slender trunk, loose uneven crown and a few older drooping fronds; replace the right specimen with a young fern below bench-back height, barely a visible stem, partly tucked beside the lower stair. Do not frame the den with matching plant shapes or put leaves across the stairs. Reduce the density of the uniform grassy tufts, open imperfect gaps with dark woodland leaf litter, mulch and the odd exposed stone, add a few irregular patches of small native hard ferns, some low wood sorrel, brown frond tips, loose dead leaves and soft, mixed greens. Make the planting naturally established and slightly untidy. The bench and stepping stones stay clearly visible. Match the available shade and overcast Irish daylight. Use real-life botanical texture, individually varied fronds, restrained colours, believable ground contact, shadows and scale. Remove any plastic shine or stylistic repetition. No extras, people or redesign. Return one full garden composition at the same wide ratio.",
+      "reference_inputs": [
+        {
+          "what": "Earlier PlotNua AI-generated treehouse concept from this revision; no supplier image used.",
+          "filename": "exec-2849201d-88ae-4b25-bbc4-734711bee55c.png",
+          "sha256": "4a6cabdd90507c118c455bea580a98eb3de8a71c530805c016967e0788fde8e0"
+        }
+      ],
+      "original": {
+        "filename": "exec-d97a8f49-1346-4859-b092-a45fefb40fc8.png",
+        "sha256": "77fa1bb2e66c88b79da251fa61e8bcbec37f07a2f98da449f2c9511e9891433c",
+        "pixels": [
+          1699,
+          926
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 1408 × 768 and encoded as WebP.",
+        "sha256": "29a41ac521567a759dceec9d0cec1ce95abd4148b72517383c05e49bbbf1c40a"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the revised Above and Beyond hero with asymmetrical woodland planting for publication."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/treehouse-possible.jpg",
+      "sha256": "86c038ccbe77c551cea7a2b45a41cbc60397ac06049e734a4e20bf3024e2ba64",
+      "bytes": 361557,
+      "pixels": [
+        1408,
+        768
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua Above and Beyond Possible hero: raised timber treehouse and planted woodland den.",
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-HERO",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "A tightly localised photo edit to the supplied wide PlotNua treehouse image. Keep the rectangular cabin, roof, deck, posts, stairs, den bench, step stones, rear oak, and every part of framing, patio, house, lawn and background exactly registered for a Before/Possible slider. Edit only the planting within the existing raised-treehouse bed. Replace the matched pair of ornamental-looking tree ferns with two clearly different natural specimens: keep one mature Dicksonia antarctica on the left of the den, with rough brown fibrous slender trunk, loose uneven crown and a few older drooping fronds; replace the right specimen with a young fern below bench-back height, barely a visible stem, partly tucked beside the lower stair. Do not frame the den with matching plant shapes or put leaves across the stairs. Reduce the density of the uniform grassy tufts, open imperfect gaps with dark woodland leaf litter, mulch and the odd exposed stone, add a few irregular patches of small native hard ferns, some low wood sorrel, brown frond tips, loose dead leaves and soft, mixed greens. Make the planting naturally established and slightly untidy. The bench and stepping stones stay clearly visible. Match the available shade and overcast Irish daylight. Use real-life botanical texture, individually varied fronds, restrained colours, believable ground contact, shadows and scale. Remove any plastic shine or stylistic repetition. No extras, people or redesign. Return one full garden composition at the same wide ratio.",
+      "reference_inputs": [
+        {
+          "what": "Earlier PlotNua AI-generated treehouse concept from this revision; no supplier image used.",
+          "filename": "exec-2849201d-88ae-4b25-bbc4-734711bee55c.png",
+          "sha256": "4a6cabdd90507c118c455bea580a98eb3de8a71c530805c016967e0788fde8e0"
+        }
+      ],
+      "original": {
+        "filename": "exec-d97a8f49-1346-4859-b092-a45fefb40fc8.png",
+        "sha256": "77fa1bb2e66c88b79da251fa61e8bcbec37f07a2f98da449f2c9511e9891433c",
+        "pixels": [
+          1699,
+          926
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 1408 × 768 and encoded as JPEG.",
+        "sha256": "86c038ccbe77c551cea7a2b45a41cbc60397ac06049e734a4e20bf3024e2ba64"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the revised Above and Beyond hero with asymmetrical woodland planting for publication."
+      }
+    },
+    {
       "asset": "assets/img/ce807228f6b2344c.jpg",
       "sha256": "ce807228f6b2344c2996de456d23c1e35fbc4f5df8e901e8ce2616d66425befe",
       "bytes": 595021,
