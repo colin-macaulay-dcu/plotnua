@@ -53,7 +53,7 @@ PAGES = {
         "Your home",
         "Run the Property Check against your own home and your own year.",
         [("Start the property check", "disc005-home-exchange.html", True)]),
-    "discovery-house-as-power-station.html": (
+    "discovery-house-as-power-station-full-guide.html": (
         "Your home",
         "See what your own house could do today, and what it would be asked.",
         [("See what your home could do today", "disc026-power-station.html", True),

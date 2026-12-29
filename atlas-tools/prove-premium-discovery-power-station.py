@@ -33,6 +33,7 @@ from premium_discovery_header_exemption import strip_global_header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-house-as-power-station.html"
+FULL_GUIDE = "discovery-house-as-power-station-full-guide.html"
 BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "power-station-base.json")
 MAIN = '<main id="pn-main">'
 ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v=2">',
@@ -150,7 +151,7 @@ def main():
         page = subprocess.check_output(["git", "show", sys.argv[2] + ":" + PAGE], cwd=ROOT).decode("utf-8")
         f = facts(page); f.pop("main"); f["ref"] = sys.argv[2]
         json.dump(f, open(BASE, "w"), indent=1, ensure_ascii=False); print("base written from", sys.argv[2]); return
-    base = json.load(open(BASE)); page = strip_homeowner_answer(PAGE, strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read()))
+    base = json.load(open(BASE)); page = strip_homeowner_answer(PAGE, strip_journey_cta(open(os.path.join(ROOT, FULL_GUIDE), encoding="utf-8").read()))
     if sys.argv[1:2] == ["--diff"]:
         now = facts(page); want, used = expected_blocks(base); have = Counter(now["blocks"])
         print(json.dumps(list((have - want).elements()), ensure_ascii=False, indent=1))
