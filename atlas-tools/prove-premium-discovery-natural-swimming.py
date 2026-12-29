@@ -24,12 +24,20 @@ def check(files):
     hero = re.search(r'<figure class="pn-compare pn-compare--hero" id="nsHeroCompare".*?</figure>', overview, re.S)
     if not hero or sha256(hero[0].encode()).hexdigest() != HERO_SHA:
         problems.append("The approved Before/Possible slider changed")
-    main = overview.partition('<main class="ns-page" id="pn-main">')[2].partition("</main>")[0]
-    tiles = re.findall(r'<a class="ns-card" href="([^"]+)"', main)
+    main = overview.partition("<main")[2].partition("</main>")[0]
+    nav = re.search(r'<nav class="lg-gx-switch ns-category-switch"[\s\S]*?</nav>', main)
+    tiles = re.findall(r'href="([^"]+)"', nav[0]) if nav else []
     if tiles != [PAGES[topic] for topic in TOPICS]:
         problems.append("The four overview tiles must link directly to their own pages")
-    if len(re.findall(r"<section\b", main)) != 1 or PAGES["examples"] not in main:
-        problems.append("The overview must contain the introduction and links to the detail pages")
+    if "<img" in main or "Open page" in main or "ns-supplier-gallery" not in main:
+        problems.append("The overview needs text-only navigation above its supplier gallery")
+    for topic in TOPICS[:-1]:
+        detail = files[PAGES[topic]].partition("<main")[2].partition("</main>")[0]
+        if "ns-supplier-gallery" not in detail or "ns-detail__panel" in detail:
+            problems.append(f"{topic} needs its own supplier gallery and a link to Information")
+    info = files[PAGES["before-you-dig"]]
+    if "<h1>Information</h1>" not in info or PAGES["examples"] not in info or 'id="how-it-works"' not in info:
+        problems.append("The Information page must contain the guidance and link to built projects")
 
     urls = {node.text for node in ElementTree.fromstring(files["sitemap.xml"]).iterfind(".//{*}loc")}
     for page in PAGES.values():
@@ -42,7 +50,7 @@ def check(files):
 
     legacy = dict(re.findall(r"^  '?([\w-]+)'?: '([\w#-]+)',$", files[LEGACY], re.M))
     if legacy.get("the-space-it-needs") != "before-you-dig" or f'src="{LEGACY}?' not in overview:
-        problems.append("The original space-guide deep link must lead to Before you dig")
+        problems.append("The original space-guide deep link must lead to Information")
     for old, route in legacy.items():
         topic, _, anchor = route.partition("#")
         if topic not in PAGES or (anchor and f'id="{anchor}"' not in files[PAGES[topic]]):
@@ -72,6 +80,7 @@ def main():
         mutations = (
             (OVERVIEW, 'data-start="100"', 'data-start="0"'),
             (OVERVIEW, f'href="{PAGES["plant-led"]}"', 'href="#plant-led"'),
+            (OVERVIEW, "Plant-led ponds</span>", 'Plant-led ponds</span><img src="tile.jpg">'),
             (PAGES["hybrid"], f'class="ns-detail__back" href="{OVERVIEW}"', 'class="ns-detail__back" href="discoveries.html"'),
             (LEGACY, "'the-space-it-needs': 'before-you-dig'", "'the-space-it-needs': 'plant-led'"),
             (PAGES["examples"], "AI-generated illustration", "Project photograph"),

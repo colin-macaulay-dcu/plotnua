@@ -9,7 +9,6 @@
   "open_for_commissions": true,
   "open_to": [
    "exhibitions",
-   "living_gallery",
    "commissions"
   ],
   "portrait": null,
@@ -31,7 +30,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-16T16:15:25.421Z",
+  "approved_at": "2026-12-29T14:13:34.573Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-13T14:11:54.523Z",
   "licence_accepted_at": "2026-12-06T21:51:43.167Z",
@@ -39,7 +38,7 @@
   "permission_ref": "PA-PERM-ayd3bb5jh1d",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -47,7 +46,7 @@
    "ai_founder_decision": null,
    "ai_involvement": "none",
    "ai_note": null,
-   "availability": "available",
+   "availability": "sold",
    "d_cm": 4,
    "description": "In The Pink That Knows No Silence, raw emotion refuses to stay quiet. Thick, decisive palette-knife strokes of vivid pink, warm yellow, and crimson push against a deep dark-green ground, building a gaze that feels intense, exposed, and impossible to ignore.",
    "h_cm": 122,
