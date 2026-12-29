@@ -78,6 +78,7 @@ IDENTITY_PAGES = [
     "discovery-the-hidden-shelter.html",  # DISC-038 (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
     "ideas.html",                       # Idea Board (Phase 1 build, 1 Nov 2026; noindex; release pending)
     "borrowed-garden-board.html",       # The Borrowed Garden noticeboard (release candidate, 4 Nov 2026; noindex)
+    "borrowed-garden-information.html",
 ]
 GLOBAL_PAGES = [     # built by build-global-header.py
     "index.html", "search.html", "discovery-pods-and-unusual-spaces.html",
