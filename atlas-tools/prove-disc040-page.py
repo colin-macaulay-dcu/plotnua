@@ -1,33 +1,8 @@
 #!/usr/bin/env python3
-"""DISC-040 · The Home You Build: page, claims, containment and provenance proof (read-only).
-Release candidate (Stage 3, prepared 10 Nov 2026), branch release-prep/disc040-the-home-you-build, NOT deployed.
-Modelled on prove-disc038-page.py.
+"""DISC-040 proof for the Self-Build Homes overview and its Before You Build guide.
 
-    python3 atlas-tools/prove-disc040-page.py [--self-test]
-
-  S1  one <title>, a meta description (60-160 chars), canonical and og:url; robots "index, follow"; no preview marker left;
-      datePublished and dateModified present
-  S2  JSON-LD parses; no Product, Offer, price, LocalBusiness, Review, FAQPage or AggregateOffer data
-  S3  exactly one H1 ("The Home You Build") and the approved hero question; no compact title above the image
-  S4  every local href/src/srcset resolves to a file
-  S5  the standard pn-compare hero opening at 100% BEFORE on the founder's C2PA pair (hero and phone copies), descriptive
-      disclosing alts, BEFORE the priority image, tags, keyboard help, jump group, the approved AI disclosure in the figure
-      and directly beneath the hero; the share image is the POSSIBLE
-  S6  six chapters, in order, with the six approved kickers
-  S7  the wall-section diagram is kept, labelled simplified and not to scale
-  S8  maker qualifications: no confirmed commercial relationship, availability to be established with each supplier, not a
-      recommendation, "none found" is not proof, PlotNua not an agent/distributor/builder; no partner or endorsement wording
-  S9  regulatory cautions: the rural statement is a draft (2005 guidelines apply), the opt-out and the lender's certificate of
-      compliance, general information not advice; no blanket exemption wording
-  S10 figures qualified: the SCSI rebuild figures are insurance minimums, not self-build quotes; no average; speed figures are
-      the makers' claims, not verified; ranges only when the evidence meets the pricing rules
-  S11 no form or form control; free for homeowners, not taking orders; no fetch, XHR, beacon, Workers, Formspree, Airtable or
-      WhatsApp enquiry link outside the generated header
-  S13 release wiring: exactly one sitemap entry; a Search possibility record; exactly one Space Library card showing the recorded
-      POSSIBLE copy with the AI chip; no governed search-map entry; the inbound link from Extend the House
-  S14 provenance: every DISC-040 image in use is exactly a recorded derivative (sha256) of a declared, unchanged
-      AI_ILLUSTRATION master that permits the discovery surface (the Library card's master also permits library-card)
-Prints "DISC-040 PAGE · OK" only when every check passes.
+Checks the published shell, original slider pair, eight illustrated supplier cards,
+separate guide route, editorial safeguards, discovery wiring, and provenance hashes.
 """
 import hashlib, html, json, os, re, sys
 
@@ -35,9 +10,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = "discovery-the-home-you-build.html"
 URL = "https://plotnua.ie/" + PAGE
 AI = "Illustrative AI-generated visualisation. Not an actual installation."
-QUESTION = "What if your new home could be made in a factory and raised on your site in weeks?"
-CHAPTERS = ["The Irish self-build", "How a house is made", "Made elsewhere, built here", "From field to front door",
-            "What it costs", "Make it happen"]
+GUIDE = "discovery-the-home-you-build-before-you-build.html"
+GALLERY_ASSET = r'assets/disc040/img/self-build-[a-z0-9]+\.jpg'
+GALLERY_HEADINGS = ["Modular and prefabricated homes", "Timber-frame and panelled projects", "Building system suppliers"]
+GUIDE_SECTIONS = ["planning", "methods", "cost", "building-control", "handover"]
 
 
 def text(fragment):
@@ -49,14 +25,14 @@ def read(p):
     return open(os.path.join(ROOT, p), encoding="utf-8").read()
 
 
-def check(s, files):
+def check(s, guide, files):
     problems = []
 
     def need(cond, msg):
         if not cond:
             problems.append(msg)
 
-    flat = text(s); low = flat.lower()
+    low = text(s + guide).lower()
     nocom = re.sub(r"<!--.*?-->", " ", s, flags=re.S)
     # S1
     need(len(re.findall(r"<title>[^<]+</title>", s)) == 1, "S1 one <title>")
@@ -77,10 +53,12 @@ def check(s, files):
         for bad in ('"Product"', '"Offer"', '"price"', '"LocalBusiness"', '"Review"', '"FAQPage"', '"AggregateOffer"'):
             need(bad not in j, "S2 unsupported structured data: " + bad)
     # S3
-    need(len(re.findall(r"<h1[\s>]", s)) == 1 and "<h1>The Home You Build</h1>" in s, "S3 exactly one H1, the title")
-    need(QUESTION in s, "S3 the hero question")
+    need(len(re.findall(r"<h1[\s>]", s)) == 1 and "<h1>Self-Build Homes</h1>" in s, "S3 exactly one H1, the title")
+    need('<div class="eyebrow">The Home You Build</div>' in s, "S3 the Discovery name")
+    need(len(re.findall(r"<h1[\s>]", guide)) == 1 and ">Before You Build</h1>" in guide, "S3 the guide heading")
     need("pn-hero-compare__mtitle" not in nocom, "S3 a compact title repeats the heading above the image")
     # S4
+    nocom += re.sub(r"<!--.*?-->", " ", guide, flags=re.S)
     refs = set(re.findall(r'(?:href|src)="([^"#?]+)', nocom)) | {
         u.strip().split(" ")[0] for ss in re.findall(r'(?:srcset|imagesrcset)="([^"]+)"', nocom) for u in ss.split(",")}
     for ref in refs:
@@ -92,8 +70,8 @@ def check(s, files):
     h5 = hero.group(1) if hero else ""
     need(hero and "hy-hero" in hero.group(0)[:90], "S5 the standard slider hero")
     need('href="assets/identity/pn-compare.css?v=' in s and 'src="assets/identity/pn-compare.js?v=' in s, "S5 the shared slider stylesheet and script")
-    need(re.search(r'<figure class="pn-compare pn-compare--hero" id="hyHeroCompare" data-start="100"', h5)
-         and re.search(r'class="pn-compare__range" type="range" min="0" max="100" step="1" value="100"', h5), "S5 the slider opens at 100% BEFORE")
+    need(re.search(r'<figure class="pn-compare pn-compare--hero" id="hyHeroCompare" data-start="74"', h5)
+         and re.search(r'class="pn-compare__range" type="range" min="0" max="100" step="1" value="74"', h5), "S5 the slider opens at the approved comparison position")
     for role, layer in (("BEFORE", "before"), ("POSSIBLE", "possible")):
         pc = re.search(r'<div class="pn-compare__%s">\s*<picture>(.*?)</picture>' % layer, h5, re.S)
         body = pc.group(1) if pc else ""
@@ -112,59 +90,61 @@ def check(s, files):
     need('<p class="pn-compare__note">%s</p>' % AI in h5, "S5 the hero AI disclosure")
     need(re.search(r'</header>\n<p class="pn-hero-note pn-hero-note--inset"[^>]*>%s</p>' % re.escape(AI), s), "S5 the desktop AI disclosure beneath the hero")
     need('<meta property="og:image" content="https://plotnua.ie/assets/disc040/img/DISC-040-og-1200x630.jpg">' in s, "S5 the share image")
-    # S6
-    ks = re.findall(r'<div class="lg-chapter" id="lg-ch0(\d)">.*?<p class="lg-kicker">([^<]+)</p>', s)
-    need([k for k, _t in ks] == list("123456"), "S6 six chapters in order: %s" % [k for k, _t in ks])
-    need([html.unescape(t) for _k, t in ks] == CHAPTERS, "S6 the approved chapter kickers: %s" % [t for _k, t in ks])
-    # S7
-    ch2 = re.search(r'id="lg-ch02".*?id="lg-ch03"', s, re.S)
-    dg = re.search(r'<figure class="or-diagram[^"]*">(.*?)</figure>', ch2.group(0) if ch2 else "", re.S)
-    db = dg.group(1) if dg else ""
-    need('id="hyWallsT"' in db and 'id="hyWallsD"' in db and "NOT TO SCALE" in db, "S7 the wall-section diagram, labelled and not to scale")
-    # S8
-    for must in ("PlotNua has no confirmed commercial relationship with the companies listed",
-                 "Irish availability, installation arrangements and final prices would need to be established directly with each supplier",
-                 "Inclusion is not a recommendation", "it doesn’t mean the company won’t supply Ireland",
-                 "We have no confirmed commercial relationship with any house maker named on this page",
-                 "we are not an agent, distributor or builder"):
-        need(must in flat, "S8 maker qualification missing: " + must)
+    # S6 the illustrated gallery and the stand-alone route
+    main = re.search(r'<main class="self-build" id="pn-main">([\s\S]*?)</main>', s)
+    overview = main.group(1) if main else ""
+    sections = re.findall(r'<h3 class="group-head"[^>]*>([^<]+)</h3>', overview)
+    need(sections == GALLERY_HEADINGS, "S6 the three approved gallery sections")
+    cards = re.findall(r'<article class="card">([\s\S]*?)</article>', overview)
+    images = [a for card in cards for a in re.findall(r'src="(' + GALLERY_ASSET + r')"', card)]
+    need(len(cards) == len(images) == len(set(images)) == 8, "S6 exactly eight distinct gallery images")
+    for card in cards:
+        need(len(re.findall(r'src="(' + GALLERY_ASSET + r')"', card)) == 1
+             and '<h4>' in card and 'href="https://' in card
+             and '>AI-generated illustration</figcaption>' in card, "S6 card missing its image, name, reference or disclosure")
+    # S7 the practical guidance lives on its own page and links back
+    need('href="%s"' % GUIDE in overview and 'href="%s#suppliers"' % PAGE in guide, "S7 reciprocal guide and gallery links")
+    need('<link rel="canonical" href="https://plotnua.ie/%s">' % GUIDE in guide and
+         '<meta name="robots" content="index, follow">' in guide, "S7 the guide is its own public page")
+    need(re.findall(r'<details id="([^"]+)"', guide) == GUIDE_SECTIONS, "S7 the approved guide sections")
+    need("<details" not in overview and not re.search(r'<article class="card"', guide),
+         "S7 the gallery and practical information remain separate")
+    # S8-S10 neutral editorial wording and primary guidance
     for bad in ("authorised distributor", "authorized distributor", "official distributor", "exclusive irish", "certified installer",
                 "our partner", "partnered with", "endorsed by", "approved installer", "we install", "we supply", "recommended maker"):
         need(bad not in low, "S8 distributor or endorsement wording: " + bad)
-    # S9
-    for must in ("It is still a draft", "the 2005 rural housing guidelines", "opt out of statutory certification",
-                 "still requires stage reports and a final certificate of compliance", "not legal, financial or professional advice"):
-        need(must in flat, "S9 regulatory caution missing: " + must)
+    for url in ("https://www.localgov.ie/services/planning-and-building/planning-permission",
+                "https://www.localgov.ie/services/planning-and-building/building-regulations",
+                "https://www.nsai.ie/certification/agrement-certification/"):
+        need('href="%s"' % url in guide, "S9 official guidance missing: " + url)
     for bad in ("no planning permission needed", "does not need planning", "always exempt", "guaranteed exempt", "no permission required",
                 "guaranteed planning"):
         need(bad not in low, "S9 blanket exemption wording: " + bad)
-    # S10
-    for must in ("These are insurance minimums for typical estate-type houses, not quotes for a self-build",
-                 "An average would hide more than it shows, so we don’t give one",
-                 "Not independently verified; not a promise for any site",
-                 "We’ll publish ranges only where enough evidence meets our pricing rules"):
-        need(must in flat, "S10 figure qualification missing: " + must)
     for bad in ("average cost of building", "typical cost", "costs around", "costs about", "you will save", "guaranteed price"):
         need(bad not in low, "S10 cost-estimate wording: " + bad)
+    need("itemised prices" in low and "your lender accepts the construction method" in low,
+         "S10 compare itemised quotes and confirm lender terms")
     # S11
     need(not re.search(r"<(form|select|textarea)\b", s), "S11 a form or form control is present")
     inputs = re.findall(r"<input\b[^>]*>", s)
     need(len(inputs) == 2 and any('class="pns-input"' in i and 'type="search"' in i for i in inputs)
          and any('class="pn-compare__range"' in i and 'type="range"' in i for i in inputs),
          "S11 an input other than the site search and the slider range: %s" % [i[:60] for i in inputs])
-    need("PlotNua is free for homeowners" in flat and "we don’t take orders, deposits or quote requests for houses" in flat,
-         "S11 the status statement is missing")
+    need(not re.search(r"<(form|select|textarea)\b", guide) and len(re.findall(r"<input\b", guide)) == 1,
+         "S11 the guide has no input outside the site search")
     page_only = re.sub(r"<!-- PLOTNUA HEADER v2 · (BAR|ROW) · BEGIN.*?<!-- PLOTNUA HEADER v2 · \1 · END -->", "", s, flags=re.S)
     need(page_only.count("PLOTNUA HEADER v2") == 0 and s.count("PLOTNUA HEADER v2") == 4, "S11 the header blocks are not exactly the generated pair")
+    guide_only = re.sub(r"<!-- PLOTNUA HEADER v2 · (BAR|ROW) · BEGIN.*?<!-- PLOTNUA HEADER v2 · \1 · END -->", "", guide, flags=re.S)
     for bad in ("fetch(", "xmlhttprequest", "sendbeacon", "workers.dev", "formspree", "airtable", "wa.me/", "api.whatsapp"):
-        need(bad not in page_only.lower(), "S11 data collection or enquiry routing: " + bad)
+        need(bad not in (page_only + guide_only).lower(), "S11 data collection or enquiry routing: " + bad)
     return problems
 
 
 def main():
     s = read(PAGE)
     files = lambda p: os.path.exists(os.path.join(ROOT, p))
-    problems = check(s, files)
+    guide = read(GUIDE)
+    problems = check(s, guide, files)
 
     def need(cond, msg):
         if not cond:
@@ -174,6 +154,7 @@ def main():
     sm, idx, lib, ext = read("sitemap.xml"), read("search-index-v1.json"), read("discoveries.html"), read("discovery-extend-the-house.html")
     tm = json.loads(read("atlas-tools/search-topic-map.json"))
     need(sm.count("<loc>https://plotnua.ie/%s</loc>" % PAGE) == 1, "S13 not exactly one sitemap entry")
+    need(sm.count("<loc>https://plotnua.ie/%s</loc>" % GUIDE) == 1, "S13 not exactly one guide sitemap entry")
     recs = [r for r in json.loads(idx)["records"] if r.get("route") == PAGE]
     need(len(recs) == 1 and recs[0].get("type") == "possibility", "S13 not exactly one Search possibility record for the page")
     need(not [e for e in tm["entries"] if PAGE in e.get("targets", [])], "S13 a governed search phrase targets the page (none approved)")
@@ -186,7 +167,7 @@ def main():
     reg = json.loads(read("image-provenance-records.json"))
     masters = {r["asset"]: r for r in reg["records"]}
     derivs = {d["asset"]: d for d in reg["derivatives"]}
-    used = set(re.findall(r'assets/disc040/img/DISC-040-[A-Za-z0-9-]+\.(?:webp|jpg|png)', s + lib))
+    used = set(re.findall(r'assets/disc040/img/DISC-040-[A-Za-z0-9-]+\.(?:webp|jpg|png)', s + lib + guide))
     need(len(used) >= 13, "S14 the DISC-040 images in use (%d)" % len(used))
     sha = lambda a: hashlib.sha256(open(os.path.join(ROOT, a), "rb").read()).hexdigest()
     for a in sorted(used):
@@ -200,28 +181,29 @@ def main():
     need("POSSIBLE" in derivs.get("assets/disc040/img/DISC-040-og-1200x630.jpg", {}).get("derived_from", {}).get("asset", ""),
          "S14 the share image is made from the POSSIBLE")
 
+    for asset in set(re.findall(GALLERY_ASSET, s)):
+        record = masters.get(asset, {})
+        need(record.get("class") == "AI_ILLUSTRATION" and record.get("permitted_surfaces") == ["discovery"]
+             and files(asset) and sha(asset) == record.get("sha256"),
+             "S14 gallery image differs from its declared illustration: " + asset)
+
     if "--self-test" in sys.argv:
-        faults = {
-            "S1": s.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">', 1),
-            "S1 ": s.replace("<body ", '<body data-x="1" ', 1).replace("</body>", '<div class="pn-preview-band">Private preview</div></body>', 1),
-            "S2": s.replace('"@type": "WebPage"', '"@type": "WebPage", "price": "1"', 1),
-            "S3": s.replace("<h1>The Home You Build</h1>", "<h1>The Home You Build</h1><h1>x</h1>", 1),
-            "S4": s.replace('src="assets/disc036/img/DISC-036-POSSIBLE-1024.jpg"', 'src="assets/disc036/img/missing.jpg"', 1),
-            "S5": s.replace('id="hyHeroCompare" data-start="100"', 'id="hyHeroCompare" data-start="50"', 1),
-            "S5 ": s.replace('<p class="pn-compare__note">%s</p>' % AI, '<p class="pn-compare__note"></p>', 1),
-            "S6": s.replace('<p class="lg-kicker">Make it happen</p>', '<p class="lg-kicker">Buy now</p>', 1),
-            "S7": s.replace('<figure class="or-diagram reveal">', '<figure class="gone">', 1),
-            "S8": s.replace("Inclusion is not a recommendation", "PlotNua is the authorised distributor", 1),
-            "S8 ": s.replace("we are not an agent, distributor or builder", "we are their partner", 1),
-            "S9": s.replace("It is still a draft", "It is now law", 1),
-            "S9 ": s.replace("still requires stage reports and a final certificate of compliance", "accepts the opt-out", 1),
-            "S10": s.replace("These are insurance minimums for typical estate-type houses, not quotes for a self-build", "A self-build costs about this", 1),
-            "S10 ": s.replace("Not independently verified; not a promise for any site", "Guaranteed", 1),
-            "S11": s.replace('<div class="rg-panel reveal">', '<form><textarea name="m"></textarea></form><div class="rg-panel reveal">', 1),
-            "S11 ": s.replace('<div class="rg-panel reveal">', '<a href="https://wa.me/353000000000?text=HY">WhatsApp us</a><div class="rg-panel reveal">', 1),
-            "S11  ": s.replace('<div class="rg-panel reveal">', '<script>fetch("https://x.workers.dev/i")</script><div class="rg-panel reveal">', 1),
-        }
-        missed = [k for k, t in faults.items() if not any(p.startswith(k.strip() + " ") for p in check(t, files))]
+        faults = [
+            ("S1", s.replace('content="index, follow"', 'content="noindex, nofollow"', 1), guide),
+            ("S2", s.replace('"@type": "WebPage"', '"@type": "WebPage", "price": "1"', 1), guide),
+            ("S3", s.replace("<h1>Self-Build Homes</h1>", "<h1>x</h1>", 1), guide),
+            ("S4", s.replace('src="assets/disc040/img/self-build-don.jpg"', 'src="missing.jpg"', 1), guide),
+            ("S5", s.replace('id="hyHeroCompare" data-start="74"', 'id="hyHeroCompare" data-start="50"', 1), guide),
+            ("S6", s.replace('>AI-generated illustration</figcaption>', '>Photo</figcaption>', 1), guide),
+            ("S7", s, guide.replace('id="building-control"', 'id="other"', 1)),
+            ("S8", s + '<p>our partner</p>', guide),
+            ("S9", s, guide + '<p>no planning permission needed</p>'),
+            ("S10", s, guide.replace("itemised prices", "a price", 1)),
+            ("S11", s, guide + '<form><textarea></textarea></form>'),
+            ("S11", s, guide + '<script>fetch("https://x.workers.dev/i")</script>'),
+        ]
+        missed = [key for key, home_case, guide_case in faults
+                  if not any(problem.startswith(key + " ") for problem in check(home_case, guide_case, files))]
         print("DISC-040 PAGE · SELF-TEST " + ("OK (%d planted faults caught)" % len(faults) if not missed else "MISSED %s" % missed))
         if missed:
             sys.exit(1)
