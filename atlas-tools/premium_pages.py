@@ -44,6 +44,11 @@ PREMIUM_PAGES = {
     "contact.html",                          # Batch 3 · brand and conversion pages (founder direction 24 Oct 2026)
     "artist-register.html",                  # Batch 3 · brand and conversion pages (founder direction 24 Oct 2026)
     "discovery-house-as-power-station.html", # Batch 4 · signature Discoveries (Pass 1, 24 Oct 2026)
+    "discovery-house-as-power-station-solar-and-batteries.html",
+    "discovery-house-as-power-station-heat-pumps.html",
+    "discovery-house-as-power-station-ev-charging.html",
+    "discovery-house-as-power-station-future-energy.html",
+    "discovery-house-as-power-station-before-you-upgrade.html",
     "discovery-above-and-beyond.html",       # Batch 4 · signature Discoveries (Pass 1, 24 Oct 2026)
     "discovery-natural-swimming-garden.html",# DISC-031, built Premium from the start (founder build instruction, 26 Oct 2026)
     "discovery-hidden-flood-barrier.html",   # DISC-033, built Premium from the start (release candidate, 27 Oct 2026)

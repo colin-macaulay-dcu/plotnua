@@ -121,6 +121,11 @@ PAGES = {
     # DISC-015 The Underground Swimming Pool (founder Phase 2 build authorisation, 1 Nov 2026)
     "discovery-underground-swimming-pool.html": "dark",
     "discovery-underground-swimming-pool-before-you-build.html": "dark",
+    "discovery-house-as-power-station-solar-and-batteries.html": "dark",
+    "discovery-house-as-power-station-heat-pumps.html": "dark",
+    "discovery-house-as-power-station-ev-charging.html": "dark",
+    "discovery-house-as-power-station-future-energy.html": "dark",
+    "discovery-house-as-power-station-before-you-upgrade.html": "dark",
     # DISC-020 Stay in the House You Love (founder Phase 2 build authorisation, 4 Nov 2026)
     "discovery-stay-in-the-house-you-love.html": "dark",
     # DISC-034 The Water Wall (founder build authorisation, private preview only, 4 Nov 2026)
