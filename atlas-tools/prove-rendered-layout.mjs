@@ -53,6 +53,8 @@ const PAGES = (opt('--pages') ? opt('--pages').split(',') : ['index.html', 'plot
   'discovery-natural-swimming-garden-before-you-dig.html',
   'discovery-underground-swimming-pool.html',
   'discovery-underground-swimming-pool-before-you-build.html',
+  'discovery-the-home-you-build.html',
+  'discovery-the-home-you-build-before-you-build.html',
   'discovery-natural-swimming-garden-examples.html',
   ...firstArtist()]).filter(p => existsSync(path.join(ROOT, p)));
 const VIEWPORTS = [['desktop', 1440, 900], ['tablet', 820, 1180], ['mobile', 390, 844]];
@@ -146,6 +148,28 @@ for (const [vname, w, h] of VIEWPORTS) {
     check(`V5 ${at}: nothing pushed off the side`, !m.offside.length, m.offside.slice(0, 4).join(' | '));
     check(`V6 ${at}: no script error`, !errs.length, errs.slice(0, 2).join(' | '));
     if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `${p.replace(/[\/.]/g, '_')}-${vname}.png`), fullPage: false });
+    if (p === 'discovery-the-home-you-build.html') {
+      const images = await pg.locator('.self-build .card img').evaluateAll(imgs =>
+        Promise.all(imgs.map(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false))));
+      check(`DISC-040 ${at}: all eight gallery images decode`, images.length === 8 && images.every(Boolean));
+      const compact = await pg.locator('.self-build .card figure').evaluateAll(figures =>
+        figures.every(figure => figure.getBoundingClientRect().height <= 219));
+      check(`DISC-040 ${at}: gallery crops stay compact`, compact);
+      const slider = pg.locator('#hyHeroCompare input[type="range"]');
+      for (const [value, image] of [['0', 'possible'], ['100', 'before']]) {
+        await slider.press(value === '0' ? 'Home' : 'End');
+        await pg.waitForFunction(value =>
+          document.getElementById('hyHeroCompare').style.getPropertyValue('--pos') === value + '%', value);
+        const photo = pg.locator(`#hyHeroCompare .pn-compare__${image} img`);
+        check(`DISC-040 ${at}: slider reveals ${image}`,
+          await photo.evaluate(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false)));
+      }
+      await pg.getByRole('link', {name: /Before You Build/}).first().click();
+      await pg.waitForURL('**/discovery-the-home-you-build-before-you-build.html');
+      check(`DISC-040 ${at}: information opens its own page`,
+        await pg.locator('#pn-main h1').textContent() === 'Before You Build' &&
+        await pg.locator('#pn-main details').count() === 5);
+    }
     if (p === 'discovery-underground-swimming-pool.html') {
       const images = await pg.locator('[data-pool-project] img').evaluateAll(imgs =>
         Promise.all(imgs.map(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false))));

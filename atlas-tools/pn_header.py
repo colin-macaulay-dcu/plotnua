@@ -74,6 +74,7 @@ IDENTITY_PAGES = [
     "discovery-supper-club-at-home.html",
     "discovery-underground-swimming-pool.html",
     "discovery-underground-swimming-pool-before-you-build.html",
+    "discovery-the-home-you-build-before-you-build.html",
     "discovery-stay-in-the-house-you-love.html",  # DISC-020 (founder Phase 2 build authorisation, 4 Nov 2026)
     "discovery-the-water-wall.html",  # DISC-034 (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-downsize-without-moving.html",  # rebuilt on the Discovery shell (private preview, 28 Dec 2026; release approval required)

@@ -121,6 +121,7 @@ PAGES = {
     # DISC-015 The Underground Swimming Pool (founder Phase 2 build authorisation, 1 Nov 2026)
     "discovery-underground-swimming-pool.html": "dark",
     "discovery-underground-swimming-pool-before-you-build.html": "dark",
+    "discovery-the-home-you-build-before-you-build.html": "dark",
     # DISC-020 Stay in the House You Love (founder Phase 2 build authorisation, 4 Nov 2026)
     "discovery-stay-in-the-house-you-love.html": "dark",
     # DISC-034 The Water Wall (founder build authorisation, private preview only, 4 Nov 2026)
@@ -155,6 +156,7 @@ DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hid
         "discovery-natural-swimming-garden-plant-led.html",
         "discovery-supper-club-at-home.html", "discovery-underground-swimming-pool.html",
         "discovery-underground-swimming-pool-before-you-build.html",
+        "discovery-the-home-you-build-before-you-build.html",
         "discovery-stay-in-the-house-you-love.html", "discovery-the-water-wall.html",
         "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
 # Pages that also load the Premium component layer (I13, I14): the registry.

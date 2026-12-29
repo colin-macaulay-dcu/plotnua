@@ -1582,8 +1582,148 @@ const POOL_DISCOVERY_IMAGES = [
   }
 ];
 
-const ORIGINAL_CONCEPT_DECISIONS = [POOL_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+const SELF_BUILD_DISCOVERY_REVAMP = 'PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER';
+const SELF_BUILD_DISCOVERY_IMAGES = [
+  {
+    "sha256": "9661c8cc8d036810212fe11f462fe6c597d29a26d1c3af9d3cf91cb689d4c2cc",
+    "asset": "assets/disc040/img/self-build-don.jpg",
+    "original_sha256": "5b0ae55bff5b6ae140f7ef966c4d5ac0ff3017bc0203ae1428f906207b15d989",
+    "product_key": "don",
+    "organisation": "Don Modular Homes",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a compact anthracite-clad modular home on a rural plot.",
+    "reference": "https://donmodularhomes.ie/2-bed-modular-homes/",
+    "title": "View the two-bedroom range",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "65ed38356eb034c2b8062b9040eaf0f14ab0f5df85eca17fe5ea0fa3024dc6ee",
+    "asset": "assets/disc040/img/self-build-pod52.jpg",
+    "original_sha256": "f5423953332682c6336b65cb1ebe9c182658bcac0d2c3b7ad115320f7cae9fc4",
+    "product_key": "pod52",
+    "organisation": "The Pod Factory",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a single-storey modular home with pale render and dark framed glazing.",
+    "reference": "https://www.thepodfactory.ie/garden-office/pod-52-two-bed-modular-home-2/",
+    "title": "View Pod 52",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "d87e0b17b0ccffe52ac2451a95b4a63526425323c49b9bb25aace73a789d01de",
+    "asset": "assets/disc040/img/self-build-scanhome.jpg",
+    "original_sha256": "9f788f8dd67af574e13a1ceaefcb5ce51ea82dee8f1f96a033bf91e8cb349fb8",
+    "product_key": "scanhome",
+    "organisation": "Scandinavian Homes",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a pale timber-clad Scandinavian-style house with a simple pitched roof.",
+    "reference": "https://www.scanhome.ie/house-types/",
+    "title": "Browse house types",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "216a518a0b7205de9108416db4f9f5f8e335b46196e39f5dd176a865f0aab568",
+    "asset": "assets/disc040/img/self-build-sheridan.jpg",
+    "original_sha256": "27d3795bddc6cc9df680b00cb05cfbc9a58018dc53469b401bcdda0c297f2913",
+    "product_key": "sheridan",
+    "organisation": "The Timber Frame Company",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a rendered Irish family house with slate-coloured roofs.",
+    "reference": "https://www.ttfc.ie/portfolio/case-study-sheridan-house/",
+    "title": "See the Sheridan House case study",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "5fb60b0a8a6489ba9cc26caa0cb6e2651dda7dc6870b25af63d5cd06ec3bf72a",
+    "asset": "assets/disc040/img/self-build-huf.jpg",
+    "original_sha256": "76c06e391e7e8c3393d1e27450c85f6852b10fce9677aa05f3280e513ce25451",
+    "product_key": "huf",
+    "organisation": "HUF HAUS",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a dark timber post-and-beam house with large windows looking onto a garden.",
+    "reference": "https://denisbyrnearchitects.ie/huf-house-has-arrived/",
+    "title": "See the Malahide project",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "9b6351ab858127968d092eed9889ac6204707eece022642239385bdda17b7341",
+    "asset": "assets/disc040/img/self-build-heb.jpg",
+    "original_sha256": "9a8a5a0a288c8a4f1d6ffaa4b7c60120efd955c25cb44e52d7837ebca82c0f8a",
+    "product_key": "heb",
+    "organisation": "HebHomes",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of a larch-clad coastal longhouse with a glazed gable.",
+    "reference": "https://www.hebhomes.ie/gallery/lh402d-portuairk--ardnamurchan",
+    "title": "See the Portuairk Longhouse",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "9e1f656aa7d9c5110925dbf250fc8e786abb07b160613d62c16ffb002cbb49f8",
+    "asset": "assets/disc040/img/self-build-ecococon.jpg",
+    "original_sha256": "48d03ced1e0c9a3e00d6dbdff9e95556aab79530947a370eb70f7368f7d0f410",
+    "product_key": "ecococon",
+    "organisation": "Ecological Building Systems",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of timber wall panels with exposed compressed straw infill on a building site.",
+    "reference": "https://www.ecologicalbuildingsystems.com/post/ecococon-and-ecological-building-systems-join-forces",
+    "title": "View the panel system",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  },
+  {
+    "sha256": "d3dc61eb3f28e9a1f824b804f9fa114e9bd4f0ee7bd50ce072b4dbe9742c0fa2",
+    "asset": "assets/disc040/img/self-build-icf.jpg",
+    "original_sha256": "1281b100a46d3892f81f0aa5fdf484e90df009b580cb4b024ebf2ed04730ea3d",
+    "product_key": "icf",
+    "organisation": "Amvic ICF",
+    "caption": "AI-generated illustration",
+    "alt": "Illustration of insulating concrete formwork being assembled on a foundation.",
+    "reference": "https://amvicicf.com/about-us/",
+    "title": "View the ICF supplier",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-SELF-BUILD-HOMES-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-the-home-you-build.html"
+  }
+];
+
+const ORIGINAL_CONCEPT_DECISIONS = [SELF_BUILD_DISCOVERY_REVAMP, POOL_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...SELF_BUILD_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2984,6 +3124,24 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
               !article.includes('alt="AI illustration of ')) {
             missing.push(`${r.asset} on ${page}: the approved listing, link or disclosure changed`);
           }
+        }
+        continue;
+      }
+      if (cardException?.decision === SELF_BUILD_DISCOVERY_REVAMP) {
+        for (const page of onPages) {
+          if (page !== cardException.page) {
+            missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
+            continue;
+          }
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const asset = `src="${r.asset}"`;
+          const entries = html.match(/<article class="card">[\s\S]*?<\/article>/g) ?? [];
+          const card = entries.find(entry => entry.includes(asset));
+          const maker = cardException.organisation.replaceAll('&', '&amp;');
+          if (html.split(asset).length !== 2 || !card?.includes(`<h4>${maker}</h4>`) ||
+              !card.includes(`href="${cardException.reference}"`) || !card.includes(cardException.caption) ||
+              !card.includes(`alt="${cardException.alt}"`) || r.product_source !== cardException.reference)
+            missing.push(`${r.asset}: the self-build illustration needs its company, source and AI disclosure`);
         }
         continue;
       }
