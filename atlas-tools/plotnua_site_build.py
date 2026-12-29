@@ -17,6 +17,7 @@ Writes <out-dir>/.build-report.json (file count, bytes, the allowlist lines that
 import argparse, fnmatch, json, os, re, shutil, subprocess, sys
 
 from garden_wellness import render_garden_retreat
+from discovery_names import render_discovery_listing, render_discovery_name
 
 HIDDEN_PREFIXES = (".", "_", "#", "~")
 
@@ -202,10 +203,16 @@ def build(root, out, mode):
                 page.write(html)
         if f in ("index.html", "discoveries.html"):
             with open(dest, encoding="utf-8") as page:
-                html = render_home_wellness_listing(page.read(), library=f == "discoveries.html")
+                html = render_discovery_listing(
+                    render_home_wellness_listing(page.read(), library=f == "discoveries.html")
+                )
             with open(dest, "w", encoding="utf-8") as page:
                 page.write(html)
         if f in discoveries:
+            with open(dest, encoding="utf-8") as page:
+                html = render_discovery_name(page.read(), f)
+            with open(dest, "w", encoding="utf-8") as page:
+                page.write(html)
             add_discovery_image_info(dest)
             add_discovery_blocks(dest)
         total += os.path.getsize(dest)
