@@ -507,6 +507,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "olivia-jones": "portrait-600.webp",
     "paul-kerr": "portrait-600.webp",
     "pigsy": "portrait-600.webp",
+    "redmond-herrity": "portrait-600.webp",
     "ronan-bowes": "portrait-600.webp",
     "sophia-vigne-welsh": "portrait-600.webp",
     "steve-healy": "portrait-600.webp",
