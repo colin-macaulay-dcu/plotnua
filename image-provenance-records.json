@@ -69,122 +69,6 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
-      "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-MASTER.jpg",
-      "sha256": "ea1effe0868c60c233882822d70020cd77f1bbb81603b4ad425a232e7850be10",
-      "bytes": 533630,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "DISC-038 original visual concept. A curved shelter interior with a small kitchen, dining table and sofa.",
-      "generated": {
-        "tool": "OpenAI image_gen built-in image generation tool",
-        "date": "2026-12-29"
-      },
-      "prompt": "A single landscape 3:2 editorial photograph style illustration of an unbranded round prefabricated underground family shelter interior. Cylindrical shell with gently curved pale wall and ceiling, compact kitchenette and small table along opposite sides of the clear aisle, slim light strips, simple sofa bed at the far end, faint ventilation grilles, open solid interior door at edge of foreground. Human-scale, restrained pale oak and grey linoleum, plausible joints and small manufacturing imperfections. Eye-level view from the doorway, natural perspective with no fisheye. A room a family could really use, like a compact boat or camper interior, quietly contemporary. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Round-Family-Interior.",
-      "reference_inputs": [],
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-29",
-        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
-      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: f7f9724e402917476ef1b8fc333b5eea367ea19e847bca80b70ea66b0bb5f5d4."
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-DELIVERY-MASTER.jpg",
-      "sha256": "1e529b143b16ed1c8b2c34565bfaabd4bb631de13778cd80facdd7446ed2856c",
-      "bytes": 721538,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "DISC-038 original visual concept. A crane lifts a cylindrical shelter shell beside a rural Irish house.",
-      "generated": {
-        "tool": "OpenAI image_gen built-in image generation tool",
-        "date": "2026-12-29"
-      },
-      "prompt": "A single landscape 3:2 photoreal editorial construction photograph style illustration in rural Ireland. A plain dark grey cylindrical prefabricated shelter shell is being delivered on a professionally managed residential site, suspended only slightly above ground by neatly arranged lifting slings on a mobile crane beside a prepared excavation. One detached Irish house in the background, working field with hedgerow and slightly wet uneven soil, understated yellow crane, overcast mid-morning light, believable scale. Nobody under the load, no people needed. Shoot from outside the construction area at eye height as a site photographer would. Frame the shell clearly in the middle. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Delivery.",
-      "reference_inputs": [],
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-29",
-        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
-      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: 306c81e6bf433ae6c4c6afd522c6eda2547172d7e7dd5668c01e7619b7569337."
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-MASTER.jpg",
-      "sha256": "eb2dfe0e969dd5871297c8447498a2536864813d64fc8a21cfcdaf77cec9750d",
-      "bytes": 522536,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "DISC-038 original visual concept. A rectangular shelter interior with fold-down bunks, storage and bench seating.",
-      "generated": {
-        "tool": "OpenAI image_gen built-in image generation tool",
-        "date": "2026-12-29"
-      },
-      "prompt": "A single landscape 3:2 realistic architecture editorial photograph style illustration of a compact, rectangular, unbranded modular underground residential shelter interior. Clearly different from a cylindrical shelter. Matte off-white rectangular wall panels with credible seams, two practical fold-down bunks stacked along one wall, a small bench table and storage at opposite side, unbranded wall mounted air unit well to the side, and a closed solid grey door. Soft even lighting and usable aisle, muted paint, genuine fabric texture. Looks fabricated and modest, with signs of realistically chosen materials. Eye-level camera and straight walls, believable perspective. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Modular-Interior.",
-      "reference_inputs": [],
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-29",
-        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
-      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: 57ff3a8dec5a9f134719a49ee6bb8e574f8120ad67d0442ce1120bb75fd447de."
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-MASTER.jpg",
-      "sha256": "2cd065a94aae2d819a71161d7f6f666d6330b5609f65448721d271dce691c5fa",
-      "bytes": 891600,
-      "pixels": [
-        1536,
-        1024
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "DISC-038 original visual concept. A closed hatch set flush into a stone patio beside an Irish garden.",
-      "generated": {
-        "tool": "OpenAI image_gen built-in image generation tool",
-        "date": "2026-12-29"
-      },
-      "prompt": "A single landscape 3:2 photoreal contemporary Irish landscape editorial photograph style illustration. An ordinary detached Irish home with simple patio, cool cloudy daylight and a lawn that has slight clover, uneven colour and believable Irish garden planting. A low closed anthracite access hatch is visible beside patio stone, with a second smaller closed cover far away amid low planting. Use an eye-level viewpoint from the patio edge. A genuinely bland day and a handsome composition, no model-home perfection. Planting feels established and loosely varied, with grasses and low perennials and a natural hedge in the distance. Base the architecture on a contemporary Irish home with pale roughcast walls and timber-framed glazing. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Finished-Irish-Garden.",
-      "reference_inputs": [],
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-29",
-        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
-      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: c84506399d565197c3ed43d2c8bc8e5afe991c51f5a210ed70dab10bf4ae42ae."
-    },
-    {
       "asset": "assets/disc016/img/treehouse-possible-960.webp",
       "sha256": "a62ef864c70e05ceab53d6f7b042533cb96f988c28cb498ec43a1a9dc5400c3c",
       "bytes": 158930,
@@ -59423,6 +59307,122 @@
         "date": "2026-12-28",
         "attests": "Identified the uploaded paintings as his own, requested a separate work for the Live with art tile and approved the resulting preview for publication. The founder subsequently asked for this painting to appear in the hero comparison."
       }
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-MASTER.jpg",
+      "sha256": "ea1effe0868c60c233882822d70020cd77f1bbb81603b4ad425a232e7850be10",
+      "bytes": 533630,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "DISC-038 original visual concept. A curved shelter interior with a small kitchen, dining table and sofa.",
+      "generated": {
+        "tool": "OpenAI image_gen built-in image generation tool",
+        "date": "2026-12-29"
+      },
+      "prompt": "A single landscape 3:2 editorial photograph style illustration of an unbranded round prefabricated underground family shelter interior. Cylindrical shell with gently curved pale wall and ceiling, compact kitchenette and small table along opposite sides of the clear aisle, slim light strips, simple sofa bed at the far end, faint ventilation grilles, open solid interior door at edge of foreground. Human-scale, restrained pale oak and grey linoleum, plausible joints and small manufacturing imperfections. Eye-level view from the doorway, natural perspective with no fisheye. A room a family could really use, like a compact boat or camper interior, quietly contemporary. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Round-Family-Interior.",
+      "reference_inputs": [],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
+      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: f7f9724e402917476ef1b8fc333b5eea367ea19e847bca80b70ea66b0bb5f5d4."
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-DELIVERY-MASTER.jpg",
+      "sha256": "1e529b143b16ed1c8b2c34565bfaabd4bb631de13778cd80facdd7446ed2856c",
+      "bytes": 721538,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "DISC-038 original visual concept. A crane lifts a cylindrical shelter shell beside a rural Irish house.",
+      "generated": {
+        "tool": "OpenAI image_gen built-in image generation tool",
+        "date": "2026-12-29"
+      },
+      "prompt": "A single landscape 3:2 photoreal editorial construction photograph style illustration in rural Ireland. A plain dark grey cylindrical prefabricated shelter shell is being delivered on a professionally managed residential site, suspended only slightly above ground by neatly arranged lifting slings on a mobile crane beside a prepared excavation. One detached Irish house in the background, working field with hedgerow and slightly wet uneven soil, understated yellow crane, overcast mid-morning light, believable scale. Nobody under the load, no people needed. Shoot from outside the construction area at eye height as a site photographer would. Frame the shell clearly in the middle. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Delivery.",
+      "reference_inputs": [],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
+      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: 306c81e6bf433ae6c4c6afd522c6eda2547172d7e7dd5668c01e7619b7569337."
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-MASTER.jpg",
+      "sha256": "eb2dfe0e969dd5871297c8447498a2536864813d64fc8a21cfcdaf77cec9750d",
+      "bytes": 522536,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "DISC-038 original visual concept. A rectangular shelter interior with fold-down bunks, storage and bench seating.",
+      "generated": {
+        "tool": "OpenAI image_gen built-in image generation tool",
+        "date": "2026-12-29"
+      },
+      "prompt": "A single landscape 3:2 realistic architecture editorial photograph style illustration of a compact, rectangular, unbranded modular underground residential shelter interior. Clearly different from a cylindrical shelter. Matte off-white rectangular wall panels with credible seams, two practical fold-down bunks stacked along one wall, a small bench table and storage at opposite side, unbranded wall mounted air unit well to the side, and a closed solid grey door. Soft even lighting and usable aisle, muted paint, genuine fabric texture. Looks fabricated and modest, with signs of realistically chosen materials. Eye-level camera and straight walls, believable perspective. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Modular-Interior.",
+      "reference_inputs": [],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
+      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: 57ff3a8dec5a9f134719a49ee6bb8e574f8120ad67d0442ce1120bb75fd447de."
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-MASTER.jpg",
+      "sha256": "2cd065a94aae2d819a71161d7f6f666d6330b5609f65448721d271dce691c5fa",
+      "bytes": 891600,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "DISC-038 original visual concept. A closed hatch set flush into a stone patio beside an Irish garden.",
+      "generated": {
+        "tool": "OpenAI image_gen built-in image generation tool",
+        "date": "2026-12-29"
+      },
+      "prompt": "A single landscape 3:2 photoreal contemporary Irish landscape editorial photograph style illustration. An ordinary detached Irish home with simple patio, cool cloudy daylight and a lawn that has slight clover, uneven colour and believable Irish garden planting. A low closed anthracite access hatch is visible beside patio stone, with a second smaller closed cover far away amid low planting. Use an eye-level viewpoint from the patio edge. A genuinely bland day and a handsome composition, no model-home perfection. Planting feels established and loosely varied, with grasses and low perennials and a natural hedge in the distance. Base the architecture on a contemporary Irish home with pale roughcast walls and timber-framed glazing. This is an original PlotNua website concept, using a distinct setting and composition. Realistic material texture, subtle scuffing and grounded shadows, restrained colour grading, no HDR or artificial cinematic effects, no logos, captions, people, weapons, collage or graphic overlays. Filename concept: Hidden-Shelter-Finished-Irish-Garden.",
+      "reference_inputs": [],
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2026-12-29",
+        "attests": "Reviewed the four generated illustrations and approved their use on The Hidden Shelter."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration based on published shelter descriptions.",
+      "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: c84506399d565197c3ed43d2c8bc8e5afe991c51f5a210ed70dab10bf4ae42ae."
     }
   ],
   "legacy_undeclared": [
@@ -61892,110 +61892,6 @@
   ],
   "derivatives_note": "HASH-BOUND DERIVATIVES (SEO Phase 1b, 16 Oct 2026). Each entry is a re-encoding of ONE enumerated source file, bound to that source's exact sha256. A derivative inherits its source's provenance state, carries no class, label or rights field, and is not counted in legacy_undeclared, so the ratchet is unchanged. The guard (P12) refuses a derivative whose source changed, that crops or upscales, that is not WebP, or that appears on a page without its source as the fallback.",
   "derivatives": [
-    {
-      "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-1200.jpg",
-      "sha256": "c53a349b379e9b2014b5608658951a5201b5ba6b8a40c51f86dcab7af6da255c",
-      "bytes": 255682,
-      "pixels": [
-        1200,
-        800
-      ],
-      "derived_from": {
-        "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-MASTER.jpg",
-        "sha256": "ea1effe0868c60c233882822d70020cd77f1bbb81603b4ad425a232e7850be10"
-      },
-      "method": "optimise",
-      "edit": {
-        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
-        "operation": "sips -Z 1200, whole image with no crop or retouching",
-        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
-      },
-      "encoder": "macOS sips, JPEG quality 83",
-      "made": "2026-12-29",
-      "content_credentials": {
-        "source_file_embeds_c2pa": false,
-        "derivative_embeds_c2pa": false,
-        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
-      }
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-DELIVERY-1200.jpg",
-      "sha256": "58f67500b716b262c16d34d2a925defa929ccb33cafc48e7e6f351aa46ec78fb",
-      "bytes": 387052,
-      "pixels": [
-        1200,
-        800
-      ],
-      "derived_from": {
-        "asset": "assets/disc038/img/DISC-038-DELIVERY-MASTER.jpg",
-        "sha256": "1e529b143b16ed1c8b2c34565bfaabd4bb631de13778cd80facdd7446ed2856c"
-      },
-      "method": "optimise",
-      "edit": {
-        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
-        "operation": "sips -Z 1200, whole image with no crop or retouching",
-        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
-      },
-      "encoder": "macOS sips, JPEG quality 83",
-      "made": "2026-12-29",
-      "content_credentials": {
-        "source_file_embeds_c2pa": false,
-        "derivative_embeds_c2pa": false,
-        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
-      }
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-1200.jpg",
-      "sha256": "acdf11ef880a72d5928a4ef2734605b2da859512d165e28852dae1a8aedb4c4c",
-      "bytes": 258561,
-      "pixels": [
-        1200,
-        800
-      ],
-      "derived_from": {
-        "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-MASTER.jpg",
-        "sha256": "eb2dfe0e969dd5871297c8447498a2536864813d64fc8a21cfcdaf77cec9750d"
-      },
-      "method": "optimise",
-      "edit": {
-        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
-        "operation": "sips -Z 1200, whole image with no crop or retouching",
-        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
-      },
-      "encoder": "macOS sips, JPEG quality 83",
-      "made": "2026-12-29",
-      "content_credentials": {
-        "source_file_embeds_c2pa": false,
-        "derivative_embeds_c2pa": false,
-        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
-      }
-    },
-    {
-      "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-1200.jpg",
-      "sha256": "cc0cccf5e96a5b11a623a28d8d3023bf55eb1f3938bf707a67ee2228c685d0c8",
-      "bytes": 467993,
-      "pixels": [
-        1200,
-        800
-      ],
-      "derived_from": {
-        "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-MASTER.jpg",
-        "sha256": "2cd065a94aae2d819a71161d7f6f666d6330b5609f65448721d271dce691c5fa"
-      },
-      "method": "optimise",
-      "edit": {
-        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
-        "operation": "sips -Z 1200, whole image with no crop or retouching",
-        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
-      },
-      "encoder": "macOS sips, JPEG quality 83",
-      "made": "2026-12-29",
-      "content_credentials": {
-        "source_file_embeds_c2pa": false,
-        "derivative_embeds_c2pa": false,
-        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
-      }
-    },
     {
       "asset": "assets/img/45a270b7716e4a94-960w.webp",
       "sha256": "6079a69d5559bc70b4b668ce17b78a432d5bbc3dc54d1785b30f811ae99d220f",
@@ -69979,6 +69875,110 @@
       },
       "encoder": "Pillow 13.0.0, quality 82",
       "made": "2026-12-28"
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-1200.jpg",
+      "sha256": "c53a349b379e9b2014b5608658951a5201b5ba6b8a40c51f86dcab7af6da255c",
+      "bytes": 255682,
+      "pixels": [
+        1200,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/disc038/img/DISC-038-ROUND-INTERIOR-MASTER.jpg",
+        "sha256": "ea1effe0868c60c233882822d70020cd77f1bbb81603b4ad425a232e7850be10"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
+        "operation": "sips -Z 1200, whole image with no crop or retouching",
+        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
+      },
+      "encoder": "macOS sips, JPEG quality 83",
+      "made": "2026-12-29",
+      "content_credentials": {
+        "source_file_embeds_c2pa": false,
+        "derivative_embeds_c2pa": false,
+        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-DELIVERY-1200.jpg",
+      "sha256": "58f67500b716b262c16d34d2a925defa929ccb33cafc48e7e6f351aa46ec78fb",
+      "bytes": 387052,
+      "pixels": [
+        1200,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/disc038/img/DISC-038-DELIVERY-MASTER.jpg",
+        "sha256": "1e529b143b16ed1c8b2c34565bfaabd4bb631de13778cd80facdd7446ed2856c"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
+        "operation": "sips -Z 1200, whole image with no crop or retouching",
+        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
+      },
+      "encoder": "macOS sips, JPEG quality 83",
+      "made": "2026-12-29",
+      "content_credentials": {
+        "source_file_embeds_c2pa": false,
+        "derivative_embeds_c2pa": false,
+        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-1200.jpg",
+      "sha256": "acdf11ef880a72d5928a4ef2734605b2da859512d165e28852dae1a8aedb4c4c",
+      "bytes": 258561,
+      "pixels": [
+        1200,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/disc038/img/DISC-038-MODULAR-INTERIOR-MASTER.jpg",
+        "sha256": "eb2dfe0e969dd5871297c8447498a2536864813d64fc8a21cfcdaf77cec9750d"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
+        "operation": "sips -Z 1200, whole image with no crop or retouching",
+        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
+      },
+      "encoder": "macOS sips, JPEG quality 83",
+      "made": "2026-12-29",
+      "content_credentials": {
+        "source_file_embeds_c2pa": false,
+        "derivative_embeds_c2pa": false,
+        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
+    },
+    {
+      "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-1200.jpg",
+      "sha256": "cc0cccf5e96a5b11a623a28d8d3023bf55eb1f3938bf707a67ee2228c685d0c8",
+      "bytes": 467993,
+      "pixels": [
+        1200,
+        800
+      ],
+      "derived_from": {
+        "asset": "assets/disc038/img/DISC-038-FINISHED-GARDEN-MASTER.jpg",
+        "sha256": "2cd065a94aae2d819a71161d7f6f666d6330b5609f65448721d271dce691c5fa"
+      },
+      "method": "optimise",
+      "edit": {
+        "description": "Whole-frame resize to 1200 px wide, retaining the 3:2 aspect ratio.",
+        "operation": "sips -Z 1200, whole image with no crop or retouching",
+        "verified_by": "Dimensions and SHA-256 measured on the resulting file."
+      },
+      "encoder": "macOS sips, JPEG quality 83",
+      "made": "2026-12-29",
+      "content_credentials": {
+        "source_file_embeds_c2pa": false,
+        "derivative_embeds_c2pa": false,
+        "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
     }
   ],
   "derivative_holds": [
