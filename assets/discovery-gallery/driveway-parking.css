@@ -110,3 +110,7 @@
 @media (min-width: 720px) and (orientation: landscape) {
   body.pn-id.pn-pd .hc-hero.pn-hero-compare .d-hero-copy h1 { max-width: 19ch; }
 }
+
+.hc-property-illustration { width: min(100%, 410px); margin: 20px auto 16px; }
+.hc-property-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+.hc-property-illustration figcaption { margin-top: 6px; font-size: .75rem; }
