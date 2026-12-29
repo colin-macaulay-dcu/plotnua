@@ -1582,8 +1582,154 @@ const POOL_DISCOVERY_IMAGES = [
   }
 ];
 
-const ORIGINAL_CONCEPT_DECISIONS = [POOL_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+const ENERGY_DISCOVERY_REVAMP = 'PN-FDR-2026-12-29-POWER-STATION-REVAMP';
+const ENERGY_DISCOVERY_IMAGES = [
+  {
+    "asset": "assets/disc026/revamp/hero-possible.jpg",
+    "sha256": "85db8e70fb5c57bea791c0f7a529d92e8e68c391137179e7765081d02d60b6a1",
+    "original_sha256": "68f0727a237ff5deec9485faeefc7af8130a9158c43a5af180ad52342d86d6aa",
+    "product_key": "hero-possible",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Future energy concept",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [
+      {
+        "filename": "hero-possible.jpg",
+        "sha256": "7156e55cf189f5793ec381f4d62818a85a4ed155888b2fc41e7551598d3e794f",
+        "what": "PlotNua’s preceding AI-generated retrofit illustration, used as the camera and house reference."
+      }
+    ],
+    "page": "discovery-house-as-power-station.html",
+    "thumbnail": false,
+    "alt": null,
+    "organisation": "",
+    "reference": null
+  },
+  {
+    "asset": "assets/disc026/revamp/solar-carport.jpg",
+    "sha256": "3a30cf5e2ba784603be80ff4aebb22025f3cce2a1127ade98006bff6ecc65e12",
+    "original_sha256": "2a417547522b8b8ea4c6373b3584a6bb27f056d73538f1c292bfe7cdf9c0679b",
+    "product_key": "solar-carport",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-solar-and-batteries.html",
+    "thumbnail": false,
+    "alt": "A solar-panel canopy shelters an electric car on an Irish driveway",
+    "organisation": "Solar Carports Ireland",
+    "reference": "https://solarcarportsireland.ie/residential-carports/"
+  },
+  {
+    "asset": "assets/disc026/revamp/pinergy.jpg",
+    "sha256": "2927ecc3cc1901bde7a9f5bc5444b8460514d1e85369da8826ccfae7c4f882fc",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "pinergy",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-solar-and-batteries.html",
+    "thumbnail": true,
+    "alt": "Dark rooftop panels on a two-storey home behind a green hedge",
+    "organisation": "Pinergy",
+    "reference": "https://pinergy.ie/a-smarter-home-in-meath/"
+  },
+  {
+    "asset": "assets/disc026/revamp/solar-nrg.jpg",
+    "sha256": "ddfc466e5e2d6ebb2518cc63bd6dda9fd59d43f395feb6871f1eaad34aeec830",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "solar-nrg",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-solar-and-batteries.html",
+    "thumbnail": false,
+    "alt": "A modular battery and inverter on the wall of a domestic garage",
+    "organisation": "Solar NRG",
+    "reference": "https://www.solarnrg.ie/projects/"
+  },
+  {
+    "asset": "assets/disc026/revamp/superhomes.jpg",
+    "sha256": "5b5b347ff74f17f8ed7b7f5a5bb2532108107a2ebceb2a1b76818dc0ee341205",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "superhomes",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-heat-pumps.html",
+    "thumbnail": true,
+    "alt": "An outdoor air-source heat pump beside a rendered house",
+    "organisation": "Electric Ireland Superhomes",
+    "reference": "https://electricirelandsuperhomes.ie/case-study/1950s-home-transformed-to-a1-ber-with-electric-ireland-superhomes/"
+  },
+  {
+    "asset": "assets/disc026/revamp/eurotech.jpg",
+    "sha256": "9fd0ad1de45e76f9423b5a4df9027c483c9f07f7eff199f72b7b9068c41cda4c",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "eurotech",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-heat-pumps.html",
+    "thumbnail": false,
+    "alt": "A ground-source heat-pump cabinet with insulated pipes in a plant room",
+    "organisation": "Eurotech Renewables",
+    "reference": "https://eurotechrenewables.ie/projects/heritage-heating-system/"
+  },
+  {
+    "asset": "assets/disc026/revamp/ohme.jpg",
+    "sha256": "4d5b2eb89b6d9a37660bcc9eafdfb431a291488e8c34591361d9fa489bbc1951",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "ohme",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-ev-charging.html",
+    "thumbnail": false,
+    "alt": "A compact black EV charger with a screen and tethered cable mounted on light brick",
+    "organisation": "ePower · Ohme Home Pro",
+    "reference": "https://www.epower.ie/product-category/ev-chargers/"
+  },
+  {
+    "asset": "assets/disc026/revamp/zappi.jpg",
+    "sha256": "a05edf5888417a08e93d675c1f4abee6b929fdc52f1d9dab5ddc01f988671f8f",
+    "original_sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+    "product_key": "zappi",
+    "decision": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+    "caption": "AI-generated illustration · Approved photography pending.",
+    "surfaces": [
+      "discovery"
+    ],
+    "ai_inputs": [],
+    "page": "discovery-house-as-power-station-ev-charging.html",
+    "thumbnail": true,
+    "alt": "A screenless graphite EV charger beside a plugged-in car on a driveway",
+    "organisation": "myenergi · zappi GLO",
+    "reference": "https://www.myenergi.com/ie/product/zappi-glo/"
+  }
+];
+
+const ORIGINAL_CONCEPT_DECISIONS = [POOL_DISCOVERY_REVAMP, ENERGY_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...ENERGY_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -2842,9 +2988,15 @@ console.log('-'.repeat(74));
       // PlotArt's own exact calculator CTA is a destination, not a supplier reference.
       // Keep supplier names, every reference input and lookalike URLs subject to P6.
       .replace(/(^|[\s"'(])(?:https?:\/\/)?plotnua\.ie\/plotart\/art-size-calculator\.html(?=$|[\s"',)])/g, '$1[own calculator link]');
-    const excOrg = founderCardException(r)?.organisation.toLowerCase();
+    const card = founderCardException(r);
+    const excOrg = card?.organisation.toLowerCase();
+    // Exactly the approved six crops come from the same labelled generation sheet.
+    const energySheetNames = card?.decision === ENERGY_DISCOVERY_REVAMP
+      && card.original_sha256 === 'daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3'
+      && r.original?.sha256 === card.original_sha256
+      ? new Set(['pinergy', 'solar nrg', 'electric ireland superhomes', 'eurotech renewables', 'ohme', 'myenergi']) : new Set();
     for (const o of orgs) {
-      if (o === excOrg) continue;
+      if (o === excOrg || energySheetNames.has(o)) continue;
       if (o.length > 3 && prompt.includes(o)) {
         problems.push(`${id}: prompt names ${o}`);          // never excepted
       }
@@ -2984,6 +3136,32 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
               !article.includes('alt="AI illustration of ')) {
             missing.push(`${r.asset} on ${page}: the approved listing, link or disclosure changed`);
           }
+        }
+        continue;
+      }
+      if (cardException?.decision === ENERGY_DISCOVERY_REVAMP) {
+        for (const page of onPages) {
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const usage = html.split(`src="${r.asset}"`).length - 1;
+          const isHome = page === 'discovery-house-as-power-station.html';
+          if (usage !== 1 || (page !== cardException.page && !(isHome && cardException.thumbnail))) {
+            missing.push(`${r.asset}: unexpected usage on ${page}`);
+            continue;
+          }
+          if (cardException.product_key === 'hero-possible') {
+            const hero = html.match(/<figure class="pn-compare pn-compare--hero" id="psHeroCompare"[\s\S]*?<\/figure>/)?.[0];
+            if (!hero?.includes(`src="${r.asset}"`) || !hero.includes(cardException.caption))
+              missing.push(`${r.asset}: the approved energy hero and AI disclosure must appear together`);
+            continue;
+          }
+          const selector = page === cardException.page ? /<article class="supplier">[\s\S]*?<\/article>/g : /<a class="tile [^"]+">?[\s\S]*?<\/a>/g;
+          const card = (html.match(selector) || []).find(markup => markup.includes(`src="${r.asset}"`));
+          if (!card || (page === cardException.page &&
+              (!card.includes(`<h2>${cardException.organisation}</h2>`) ||
+               !card.includes(`href="${cardException.reference}"`) ||
+               !card.includes(`alt="${cardException.alt}"`) || !card.includes(cardException.caption) ||
+               r.product_source !== cardException.reference)))
+            missing.push(`${r.asset}: its approved supplier card, source or disclosure is missing`);
         }
         continue;
       }
