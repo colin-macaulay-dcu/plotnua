@@ -662,6 +662,49 @@
       }
     },
     {
+      "asset": "assets/img/bc161a7728cf5635.jpg",
+      "sha256": "bc161a7728cf563588aa952dd48fe3210eb4a55c3ab11adac7b79b0727818975",
+      "bytes": 458078,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Garden Retreat concept illustration for the round-window design shown by the supplier on Instagram. Model and Irish price are unconfirmed.",
+      "decision_ref": "PN-FDR-2026-12-29-GARDEN-RETREAT-ROUND-WINDOW-SAUNA",
+      "product_key": "gardenhouse24-round-window-sauna",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a photorealistic exterior architectural visualisation of a compact, contemporary outdoor garden sauna, landscape 4:3. Building geometry: a broad, low, rectangular box, about 1.65 times as wide as it is high across its facade, and a box depth about two-thirds the facade width. Flat monopitch roof looks level from the front with a slim dark-grey neat metal edge, a deliberately deep integrated rectangular porch recess across the FULL front width with a thick left plain side wall and a deep plain timber overhead soffit, timber posts built into either side flush with the roof edge. Pale honey natural Nordic spruce, fine horizontal boards across the whole front and left side, pale corners. On the flat recessed facade, ONE oversized circular single clear window on the LEFT, diameter about 62 percent of the elevation height, inset trimmed with a slim flush pale timber rim, through which two warm pale timber slatted bench levels are visible. On the RIGHT, exactly two adjacent equal-width, tall rectangular glazed sections, fine pale wood frames, one a hinged door with tiny brushed metal handle, the other fixed panel; both reach near floor height. The left side wall is solid, no windows. No chimney, no roof projection sideways, no signs, no graphics, no people. View from front left about 20 degrees off head-on with an architectural 45mm lens from standing eye level. Show entire building and a little generous garden around it, an understated stone terrace, native planting, mature leafy Irish garden and soft cloud-filtered daylight. Credible spruce grain, warm interior but no visible lighting strip, balanced exterior exposure and realistic light reflections. Product is the clear focal point and fits fully within a centred 4:3 image crop.",
+      "reference_inputs": [],
+      "product_source": "https://www.instagram.com/gardenhouse24.ie/",
+      "original": {
+        "filename": "exec-f133e793-85a3-4bd3-b0f9-1bbf6e7ca0f1.png",
+        "sha256": "c8b2c9f91021180318319d2f9f4710ad0dd93642f01a8da8004cc9f736fa22a4",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 1200 × 900, JPEG quality 80, full frame",
+        "sha256": "bc161a7728cf563588aa952dd48fe3210eb4a55c3ab11adac7b79b0727818975"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation using a written description of visible design features. No supplier image was used as an image input or published on this card."
+      },
+      "visible_caption": "Illustration by PlotNua. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested the preview on 29 December 2026. Production approval is recorded on the GitHub release candidate."
+    },
+    {
       "asset": "assets/img/ce807228f6b2344c.jpg",
       "sha256": "ce807228f6b2344c2996de456d23c1e35fbc4f5df8e901e8ce2616d66425befe",
       "bytes": 595021,

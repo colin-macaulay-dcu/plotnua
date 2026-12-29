@@ -187,7 +187,9 @@
   }
 
   function compareRepresentative(a, b) {
-    return Number(Boolean(b.image)) - Number(Boolean(a.image)) ||
+    const showPreview = !['low', 'high'].includes(sortSelect.value);
+    return (showPreview ? Number(Boolean(b.featuredPreview)) - Number(Boolean(a.featuredPreview)) : 0) ||
+      Number(Boolean(b.image)) - Number(Boolean(a.image)) ||
       Number(Boolean(b.productUrl)) - Number(Boolean(a.productUrl)) || byName(a, b);
   }
 
