@@ -3135,8 +3135,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
           }
           const html = readFileSync(join(ROOT, page), 'utf8');
           const asset = `src="${r.asset}"`;
-          const entries = html.match(/<article class="card">[\s\S]*?<\/article>/g) ?? [];
-          const card = entries.find(entry => entry.includes(asset));
+          const card = selfBuildIllustrationCard(html, cardException);
           const maker = cardException.organisation.replaceAll('&', '&amp;');
           if (html.split(asset).length !== 2 || !card?.includes(`<h4>${maker}</h4>`) ||
               !card.includes(`href="${cardException.reference}"`) || !card.includes(cardException.caption) ||
@@ -3555,6 +3554,12 @@ function podsIllustrationCard(html, card) {
   return article.includes(`data-pod-design="${card.product_key}"`) ? article : null;
 }
 
+function selfBuildIllustrationCard(html, card) {
+  const entries = html.match(/<article class="card">[\s\S]*?<\/article>/g) ?? [];
+  const matches = entries.filter(entry => entry.includes(`src="${card.asset}"`));
+  return matches.length === 1 ? matches[0] : null;
+}
+
 function associationText(html, asset) {
   const blocks = [];
   const re = /<script\b[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -3644,7 +3649,9 @@ function associationText(html, asset) {
               ? aboveIllustrationCard(html, card)
               : card.decision === FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION
                 ? hiddenShelterIllustrationCard(html, card)
-                : null
+                : card.decision === SELF_BUILD_DISCOVERY_REVAMP
+                  ? selfBuildIllustrationCard(html, card)
+                  : null
           : null;
         const win = pinnedCard || associationText(html, r.asset);
         if (win === null) continue;
