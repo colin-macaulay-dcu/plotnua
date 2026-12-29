@@ -35,7 +35,7 @@
     ],
     [
       "The garden as it could be: two timber pods raised above the lawn, joined in the air by a rope bridge, with a climbing net up to one and a curved slide down from the other.",
-      "Garden concept showing one raised timber treehouse with a dark roof, picture window and straight stair beside a mature oak."
+      "Garden concept showing a raised timber treehouse with a dark roof and straight stair, with tree ferns, stepping stones and a bench in a den beneath the deck."
     ],
     [
       "Compare the garden as it is and with raised timber pods above the lawn.",
@@ -76,7 +76,52 @@
   ],
   "revision": {
     "summary": "Lead with built examples and place the editorial guide behind Information.",
-    "hero": "AI-generated PlotNua concept. The existing Before image stays in the slider. The Possible image was generated from the existing Before garden and used the PlotNua homepage treehouse artwork as a design reference.",
-    "project_photographs": "The two previously published Forest Wild / Plan Eden photographs are reused within the same Discovery. Other projects are cited with text links."
+    "hero": "AI-generated PlotNua concept. The existing Before image stays in the slider. The Possible image now has woodland planting and an open den under the deck.",
+    "project_photographs": "The two previously published Forest Wild / Plan Eden photographs are reused within the same Discovery. Other projects are cited with text links.",
+    "hero_provenance": {
+      "review_status": "Revised illustration pending named human review.",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-12-29",
+      "reference": {
+        "what": "Earlier PlotNua AI-generated treehouse concept from this revision; no supplier image used.",
+        "filename": "exec-68fa25ee-c52c-476a-b6f7-66f031c25189.png",
+        "sha256": "f34b40c5da84616925d37d694176ef937d414949a894f77c82e96358a07cbe79"
+      },
+      "original": {
+        "filename": "exec-2849201d-88ae-4b25-bbc4-734711bee55c.png",
+        "sha256": "4a6cabdd90507c118c455bea580a98eb3de8a71c530805c016967e0788fde8e0",
+        "pixels": [
+          1698,
+          926
+        ]
+      },
+      "web_assets": [
+        {
+          "asset": "assets/disc016/img/treehouse-possible-960.webp",
+          "sha256": "0ef29648a72766ed9d44213eff314067dbc42e549dab14295d605d1e5117181a",
+          "pixels": [
+            960,
+            524
+          ]
+        },
+        {
+          "asset": "assets/disc016/img/treehouse-possible-1408.webp",
+          "sha256": "284c7083af29647c59d1b5616183eafc830d3d56efe0f4cf564aa6e5bbe400eb",
+          "pixels": [
+            1408,
+            768
+          ]
+        },
+        {
+          "asset": "assets/disc016/img/treehouse-possible.jpg",
+          "sha256": "7ca9965a122a9a9b1e2d9db0e3eb717dc4d1645f4c5cfdab70be1ce4708249a9",
+          "pixels": [
+            1408,
+            768
+          ]
+        }
+      ],
+      "prompt": "Make a tightly localised edit to this exact architectural garden photograph for a Before/Possible image slider. Maintain original wide aspect ratio and camera registration: keep house, windows, patio, lawn foreground, oak trunk/canopy, sky, rear hedges and rooftops, and entire contemporary treehouse roof, room, picture window, stair and railings in the exact same places and sizes. Edit only the ground immediately around and under the raised treehouse. Create a modest, inviting woodland den under its deck on the left of the stair, visibly nestled into soft planting and still airy, with a low natural timber bench with two muted cushions and a shallow deck or bark floor. No wall, ceiling renovation or separate building. Make it readable at small scale but believable within the shallow clearance under the cabin. Surround the posts on both sides with an irregular, layered planting bed of lush woodland ferns and sedges, two sculptural tree ferns with distinct airy arching fronds framing the den without hiding it, mossy planting at edges and two or three irregular flat stepping stones leading one or two steps off the existing lawn toward the den, plus a small log seat if it fits. Keep the existing stair uncluttered and all supports believable and visible. Scope the planting tightly to the treehouse and keep the lawn and the rest of the garden consistent. Irish cloudy daylight, photorealistic materials, subdued colour, convincing shadows, natural landscaping and no people. No glossy render, play equipment, lights or text. Return full garden composition."
+    }
   }
 }
