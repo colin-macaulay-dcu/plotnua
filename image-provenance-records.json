@@ -69,6 +69,334 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc016/img/woodland-lookout-concept.jpg",
+      "sha256": "9daa6105931cb0da12eed89ef04055bde467b37251a7dc13fd5d845d4ac46a40",
+      "bytes": 271941,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A contemporary woodland lookout on slim posts, seen across a fern-lined path.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A compact contemporary woodland lookout on independent dark steel posts, with a shallow single-pitch roof and one tall picture window. Set among wet birch and ash with natural Irish woodland ferns, viewed from the ground across a path. Right scene: A compact timber treehouse at a sheltered Irish coastal woodland edge, set between windswept trees on independent strong posts, with an understated side lookout deck looking toward grey water. View across rough grasses and rocks from inland. No ornate shapes. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-c487e09f-8e25-411f-82f6-745e6320e195.png",
+        "sha256": "61edab36caf21cb091544cb41a3f4173cac6221e3f133f709addbde3abaf58ee",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the left scene to 4:3 and encoded as JPEG.",
+        "sha256": "9daa6105931cb0da12eed89ef04055bde467b37251a7dc13fd5d845d4ac46a40"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/coastal-lookout-concept.jpg",
+      "sha256": "0d1f49ede816047f8d44213bcbabeaf68217e5bd2f66f3f81e24838740064ad6",
+      "bytes": 235694,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A raised timber lookout with an open deck at the edge of a coastal wood.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A compact contemporary woodland lookout on independent dark steel posts, with a shallow single-pitch roof and one tall picture window. Set among wet birch and ash with natural Irish woodland ferns, viewed from the ground across a path. Right scene: A compact timber treehouse at a sheltered Irish coastal woodland edge, set between windswept trees on independent strong posts, with an understated side lookout deck looking toward grey water. View across rough grasses and rocks from inland. No ornate shapes. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-c487e09f-8e25-411f-82f6-745e6320e195.png",
+        "sha256": "61edab36caf21cb091544cb41a3f4173cac6221e3f133f709addbde3abaf58ee",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the right scene to 4:3 and encoded as JPEG.",
+        "sha256": "0d1f49ede816047f8d44213bcbabeaf68217e5bd2f66f3f81e24838740064ad6"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/footbridge-retreat-concept.jpg",
+      "sha256": "ce8adecc7baf4da8c1a12a8d2f98b711693901ac12473150aec789dce94eb3ee",
+      "bytes": 230813,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A weathered timber cabin approached along a straight bridge through woodland.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A weathered timber guest retreat set into rising ground at a West Cork woodland edge, approached from higher ground along a short, straight pedestrian bridge with robust dark railings. Small rectangular cabin with a simple pitched roof. Photograph from the side so the approach is unambiguous. Right scene: A modest raised timber garden den in an Irish woodland. An existing broadleaf trunk passes through a generous opening in a separate timber deck beside the den with visible clearance and an appropriate guard. Simple square cabin, low roof, credible construction, delicate dappled light. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-338cc30d-c5cf-4752-b105-695675f9b4ad.png",
+        "sha256": "4117e6ffde92e1ae8002a0fbb3f49fe26aaa6125203ce7d44e42ebf41c6ae956",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the left scene to 4:3 and encoded as JPEG.",
+        "sha256": "ce8adecc7baf4da8c1a12a8d2f98b711693901ac12473150aec789dce94eb3ee"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/tree-through-deck-concept.jpg",
+      "sha256": "9d1fa14fdea1b1698e6ce4d32fb8a22aaa5e6fc9be35c6a2b57f0ab9aaf6183e",
+      "bytes": 236824,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A raised timber den with a mature tree growing through its deck.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A weathered timber guest retreat set into rising ground at a West Cork woodland edge, approached from higher ground along a short, straight pedestrian bridge with robust dark railings. Small rectangular cabin with a simple pitched roof. Photograph from the side so the approach is unambiguous. Right scene: A modest raised timber garden den in an Irish woodland. An existing broadleaf trunk passes through a generous opening in a separate timber deck beside the den with visible clearance and an appropriate guard. Simple square cabin, low roof, credible construction, delicate dappled light. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-338cc30d-c5cf-4752-b105-695675f9b4ad.png",
+        "sha256": "4117e6ffde92e1ae8002a0fbb3f49fe26aaa6125203ce7d44e42ebf41c6ae956",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the right scene to 4:3 and encoded as JPEG.",
+        "sha256": "9d1fa14fdea1b1698e6ce4d32fb8a22aaa5e6fc9be35c6a2b57f0ab9aaf6183e"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/woodland-suite-concept.jpg",
+      "sha256": "cad0e7652b6c1099924948ab21517b5f859fdd7ded4d469837d5689f3fc148e9",
+      "bytes": 269971,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A dark timber guest suite on posts above a planted woodland slope.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A restrained single-story timber guest suite on dark independent posts on a steep planted woodland hillside. A compact rectangular plan, charcoal siding, modest full-height glazing, straight terrace railing, discreet access walk. Slightly uphill view with damp autumn leaf litter and a mature canopy. Right scene: A handcrafted small raised timber retreat at the edge of a remote West Cork field, wrapped in irregular weathered, reclaimed timber boards, with a straightforward timber stair, small side porch and moderate-height posts. Wide rural hill view in the background under light Irish cloud. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-8d42034b-18da-4be2-87f8-2bb8e0df2122.png",
+        "sha256": "91913ba1a7e6a42b0bf467c86a87f13cb653f95978e09be739b53efa425b6c9a",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the left scene to 4:3 and encoded as JPEG.",
+        "sha256": "cad0e7652b6c1099924948ab21517b5f859fdd7ded4d469837d5689f3fc148e9"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/reclaimed-timber-retreat-concept.jpg",
+      "sha256": "5b5778192af72446bbd9b851d5d8fdf661b94e65b75fb26b2a54c02984e655a6",
+      "bytes": 175931,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A handcrafted timber retreat above meadow grass, with a porch and straight stair.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A restrained single-story timber guest suite on dark independent posts on a steep planted woodland hillside. A compact rectangular plan, charcoal siding, modest full-height glazing, straight terrace railing, discreet access walk. Slightly uphill view with damp autumn leaf litter and a mature canopy. Right scene: A handcrafted small raised timber retreat at the edge of a remote West Cork field, wrapped in irregular weathered, reclaimed timber boards, with a straightforward timber stair, small side porch and moderate-height posts. Wide rural hill view in the background under light Irish cloud. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-8d42034b-18da-4be2-87f8-2bb8e0df2122.png",
+        "sha256": "91913ba1a7e6a42b0bf467c86a87f13cb653f95978e09be739b53efa425b6c9a",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the right scene to 4:3 and encoded as JPEG.",
+        "sha256": "5b5778192af72446bbd9b851d5d8fdf661b94e65b75fb26b2a54c02984e655a6"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/woodland-bridge-retreat-concept.jpg",
+      "sha256": "452f50717174aad21710c2556f2d2df4d02ea4379b40c4008f4c97ac5194698e",
+      "bytes": 225175,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A small treetop room with a footbridge across a fern-lined hollow.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A tiny timber woodland hideaway perched on square posts between two mature trees, approached by a short hand-built footbridge with taut handrails over a shallow fern-filled hollow. Warm aged boards, plain rectangular architecture and a single small glazed window, Irish upland woodland. Right scene: A larger but simple raised guest retreat on posts in a South Armagh woodland setting, viewed obliquely from below through beech foliage. Dark timber gable end with a modest deck, separate engineered footbridge approaching from a rise, subdued daylight and natural rocky terrain. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-743aa464-1b09-45ce-9562-8a550792951a.png",
+        "sha256": "03b6a77dc61eaa7ab07705be06f76b569ba0f40ebf488fcb911b81595380a3a1",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the left scene to 4:3 and encoded as JPEG.",
+        "sha256": "452f50717174aad21710c2556f2d2df4d02ea4379b40c4008f4c97ac5194698e"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
+      "asset": "assets/disc016/img/upland-woodland-retreat-concept.jpg",
+      "sha256": "8dd9580d1478cc1b26cfb189c3b2d74ec23839212f25c2fde7861342057815b3",
+      "bytes": 224467,
+      "pixels": [
+        872,
+        654
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua design study. A raised dark timber retreat among beeches, with a footbridge from a nearby rise.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one wide landscape diptych with TWO DIFFERENT standalone photographic editorial renderings arranged left and right, equal halves with a clean straight vertical boundary at precisely 50% of width. No borders, dividers, text, letters or graphics. Each half must stand alone when cut as an independent image. Compose each design fully inside its own half, generously padded to survive a centred 4:3 crop. Left scene: A tiny timber woodland hideaway perched on square posts between two mature trees, approached by a short hand-built footbridge with taut handrails over a shallow fern-filled hollow. Warm aged boards, plain rectangular architecture and a single small glazed window, Irish upland woodland. Right scene: A larger but simple raised guest retreat on posts in a South Armagh woodland setting, viewed obliquely from below through beech foliage. Dark timber gable end with a modest deck, separate engineered footbridge approaching from a rise, subdued daylight and natural rocky terrain. Both are distinct original fictional design studies, not actual named buildings, and not replicas of any source project or existing photograph. Use photorealistic documentary architectural photography as the visual quality: honest construction, plausible railings and posts, varied established understory, natural colour, weathered timber, real Irish light and grounded scale. Avoid synthetic symmetry, HDR, over-saturation, camera flares, fantasy shapes and people. Slightly wide but natural lens without exaggerated perspective. Output only the two images side by side.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-743aa464-1b09-45ce-9562-8a550792951a.png",
+        "sha256": "03b6a77dc61eaa7ab07705be06f76b569ba0f40ebf488fcb911b81595380a3a1",
+        "pixels": [
+          1774,
+          887
+        ]
+      },
+      "derivative": {
+        "process": "Cropped the right scene to 4:3 and encoded as JPEG.",
+        "sha256": "8dd9580d1478cc1b26cfb189c3b2d74ec23839212f25c2fde7861342057815b3"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-29-ABOVE-AND-BEYOND-GALLERY-STUDIES",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved the eight labelled independent design studies in the Above and Beyond Gallery Preview for publication while original project photography permissions are pending."
+      }
+    },
+    {
       "asset": "assets/disc016/img/treehouse-possible-960.webp",
       "sha256": "a62ef864c70e05ceab53d6f7b042533cb96f988c28cb498ec43a1a9dc5400c3c",
       "bytes": 158930,
@@ -107,7 +435,9 @@
       },
       "visible_caption": "AI-generated illustration",
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "homepage",
+        "library-card"
       ],
       "human_review": {
         "reviewer": "Colin MacAulay",
@@ -201,7 +531,9 @@
       },
       "visible_caption": "AI-generated illustration",
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "homepage",
+        "library-card"
       ],
       "human_review": {
         "reviewer": "Colin MacAulay",
