@@ -1,0 +1,239 @@
+{
+ "artist": {
+  "bio": "Kelly Hood is an Irish socially engaged visual artist, arts educator and creative facilitator. Her practice explores the connections between art, nature, community and place. Working across painting, mixed media and participatory arts, she brings creativity, environmental awareness and storytelling together. Currently studying an MA in Art and Social Action at NCAD, Kelly is passionate about making art accessible, inclusive and meaningful.",
+  "county": "Wicklow",
+  "display_name": "Kelly Hood",
+  "founding": false,
+  "instagram": "kellyhoodartstudio",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "portrait": {
+   "alt": "Kelly Hood with her muses:)",
+   "aspect": 1.77489,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      600,
+      338
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    1640,
+    924
+   ],
+   "role": "portrait"
+  },
+  "practice": "Socially Engaged Visual Artist & Arts Educator",
+  "slug": "kelly-hood",
+  "statement": null,
+  "website": "https://kellyhood.com/"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "e3e3c86a0c2c2d0d",
+   "source_sha256": "89ce86cc622b0367b9e80e05a43a5c9422c411715a9d8ebf597e6703bcd66c51",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "403202001014084a",
+   "source_sha256": "fb64eda4857d1be355d0fb4e103874498970aa6bd344e24eccd5aa21af9242c9",
+   "stem": "kim-cowdashian-sandycove-1"
+  },
+  {
+   "dhash": "0e1606062d393ad9",
+   "source_sha256": "aee92fbafd7d7fd8d0927d383071dd5ae222f0348c761bc3b8188d6821183974",
+   "stem": "donkey-selfie-glendalough-1"
+  },
+  {
+   "dhash": "031953165881131b",
+   "source_sha256": "46f5c5d4359a1fd9c4f22a8504d05db03767c2b654ec85c3c7300ade993e6be0",
+   "stem": "moo-selfie-kilkenny-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-29T20:36:19.831Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-29T20:36:19.831Z",
+  "licence_accepted_at": "2026-12-17T14:20:23.320Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-a0nysvhexe3",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "A whimsical take on the traditional Irish coastal landscape, bringing together humour, colour and character. Against the familiar backdrop of Sandycove's Martello Tower, Kim Cowdashian adds a playful twist to an iconic seaside setting.",
+   "h_cm": 40,
+   "id": "wfxo3itmsbp",
+   "images": [
+    {
+     "alt": "“Kim Cowdashian @ Sandycove” is a playful celebration of Irish seaside life. With her bright yellow headscarf, colourful muzzle and delicious ice cream, Kim brings humour and personality to Sandycove's iconic coastline, blending expressive painting with a touch of glamour",
+     "aspect": 0.99856,
+     "derivatives": [
+      {
+       "file": "kim-cowdashian-sandycove-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        599,
+        600
+       ]
+      },
+      {
+       "file": "kim-cowdashian-sandycove-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1198,
+        1200
+       ]
+      },
+      {
+       "file": "kim-cowdashian-sandycove-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1997,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2079,
+      2082
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Gold leaf",
+   "medium": "Acrylic on Canvas",
+   "price_eur": 595,
+   "price_on_request": false,
+   "slug": "kim-cowdashian-sandycove",
+   "title": "KIM COWDASHIAN @ SANDYCOVE",
+   "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Nosey Neighbour:\nFramed by two gnarled trunks, an old round tower keeps watch over the woods while a curious donkey pushes into the scene, nose first and in no hurry to leave. Above them the autumn canopy breaks apart into flecks of amber, rust and gold, as if the whole sky is in the middle of falling. Texture does most of the talking here: rough bark, speckled leaves and a velvety muzzle. It's a bit of Irish folklore with a sense of humour, and it reminds me that the best views usually have someone peering in.",
+   "h_cm": 40,
+   "id": "w7rsftpb18n",
+   "images": [
+    {
+     "alt": "Some views come with a very curious photobomber.",
+     "aspect": 1.0,
+     "derivatives": [
+      {
+       "file": "donkey-selfie-glendalough-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        600
+       ]
+      },
+      {
+       "file": "donkey-selfie-glendalough-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1200
+       ]
+      },
+      {
+       "file": "donkey-selfie-glendalough-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      2000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Gold leaf, Natural raw pigments.",
+   "medium": "Acrylic on Canvas",
+   "price_eur": 595,
+   "price_on_request": false,
+   "slug": "donkey-selfie-glendalough",
+   "title": "DONKEY SELFIE @ GLENDALOUGH",
+   "w_cm": 40,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": "Moo Selfie @ Kilkenny\nA cheeky Highland cow steals the spotlight in this playful portrait of Kilkenny.\nWith its magnificent golden fringe and curious expression, our shaggy visitor takes centre stage against a beautifully atmospheric backdrop of Kilkenny Castle, historic buildings and their reflections in the River Nore.\nThe soft blues and muted greys of the cityscape contrast with the warm golden tones of the cow, creating a painting full of charm, character and gentle humour.\nPart of a playful exploration of Ireland's familiar landscapes through unexpected encounters, Moo Selfie @ Kilkenny invites us to see a well-loved place from a completely different perspective.\nAfter all, who doesn't love a good selfie?",
+   "h_cm": 40,
+   "id": "wa2p5jcvvq8",
+   "images": [
+    {
+     "alt": "Some views come with a very curious photobomber.",
+     "aspect": 0.99474,
+     "derivatives": [
+      {
+       "file": "moo-selfie-kilkenny-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        597,
+        600
+       ]
+      },
+      {
+       "file": "moo-selfie-kilkenny-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1194,
+        1200
+       ]
+      },
+      {
+       "file": "moo-selfie-kilkenny-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1989,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2268,
+      2280
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Gold leaf, Natural raw pigments.",
+   "medium": "Acrylic on Canvas",
+   "price_eur": 595,
+   "price_on_request": false,
+   "slug": "moo-selfie-kilkenny",
+   "title": "Moo Selfie @ Kilkenny",
+   "w_cm": 40,
+   "year": 2026
+  }
+ ]
+}

@@ -62460,6 +62460,316 @@
       "source_sha256": "15af009e2cd248b7b81481c31d792b7daa331d1d26d037b157fc5bb1da1c3b3a",
       "subject": "artwork",
       "work_slug": "do-i-look-all-right"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/portrait-600.webp",
+      "bytes": 51566,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        338
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "95225e997d775eeb91d28e5306d2683e1e2fe91a865e829a2f29faa86f0de896",
+      "source_sha256": "89ce86cc622b0367b9e80e05a43a5c9422c411715a9d8ebf597e6703bcd66c51",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/kim-cowdashian-sandycove-1-600.webp",
+      "bytes": 72448,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        599,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "57a96ffe5865e12cd3e6833d8a0c9945d5df205187f580be5285d9dde8917225",
+      "source_sha256": "fb64eda4857d1be355d0fb4e103874498970aa6bd344e24eccd5aa21af9242c9",
+      "subject": "artwork",
+      "work_slug": "kim-cowdashian-sandycove"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/kim-cowdashian-sandycove-1-1200.webp",
+      "bytes": 195496,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1198,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "533be1f15bfc7bbc609e114d14f6da2f64d3b3b51927c3c4b8c4b3d15e4bd51e",
+      "source_sha256": "fb64eda4857d1be355d0fb4e103874498970aa6bd344e24eccd5aa21af9242c9",
+      "subject": "artwork",
+      "work_slug": "kim-cowdashian-sandycove"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/kim-cowdashian-sandycove-1-2000.webp",
+      "bytes": 343936,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1997,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f991b36971b9e8d8b3046f7103b1c56c10900593a0f0896c10619f9efc9ac788",
+      "source_sha256": "fb64eda4857d1be355d0fb4e103874498970aa6bd344e24eccd5aa21af9242c9",
+      "subject": "artwork",
+      "work_slug": "kim-cowdashian-sandycove"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/donkey-selfie-glendalough-1-600.webp",
+      "bytes": 120966,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c0e4855cb403f408431edaa9d73adcdfbd07ac879eeda8aeaed8fd191178a23c",
+      "source_sha256": "aee92fbafd7d7fd8d0927d383071dd5ae222f0348c761bc3b8188d6821183974",
+      "subject": "artwork",
+      "work_slug": "donkey-selfie-glendalough"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/donkey-selfie-glendalough-1-1200.webp",
+      "bytes": 417790,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fa95b6c835bb283ea1762caa046c94b453ab5bf92bdec0dffb84882979c9bf7e",
+      "source_sha256": "aee92fbafd7d7fd8d0927d383071dd5ae222f0348c761bc3b8188d6821183974",
+      "subject": "artwork",
+      "work_slug": "donkey-selfie-glendalough"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/donkey-selfie-glendalough-1-2000.webp",
+      "bytes": 886620,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4feab2bbc6a45f9b6b22634caa5057012aa2c9c087d3dfd0bf633f95bde73aae",
+      "source_sha256": "aee92fbafd7d7fd8d0927d383071dd5ae222f0348c761bc3b8188d6821183974",
+      "subject": "artwork",
+      "work_slug": "donkey-selfie-glendalough"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/moo-selfie-kilkenny-1-600.webp",
+      "bytes": 43198,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        597,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5b228097276771c2a37af89214ad7c6d82b58977fedd81fa69ceb760e4672365",
+      "source_sha256": "46f5c5d4359a1fd9c4f22a8504d05db03767c2b654ec85c3c7300ade993e6be0",
+      "subject": "artwork",
+      "work_slug": "moo-selfie-kilkenny"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/moo-selfie-kilkenny-1-1200.webp",
+      "bytes": 89542,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1194,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e6c6f15856692a1fd91ab914682382175da9acdf335fd1a16375f25a6be5477d",
+      "source_sha256": "46f5c5d4359a1fd9c4f22a8504d05db03767c2b654ec85c3c7300ade993e6be0",
+      "subject": "artwork",
+      "work_slug": "moo-selfie-kilkenny"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "kelly-hood",
+      "asset": "plotart/artists/kelly-hood/img/moo-selfie-kilkenny-1-2000.webp",
+      "bytes": 160736,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-a0nysvhexe3",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1989,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "62c49b26ea37d312f04f0a5b84c6da6c51af7de8e26a09700567a69f4628ee4e",
+      "source_sha256": "46f5c5d4359a1fd9c4f22a8504d05db03767c2b654ec85c3c7300ade993e6be0",
+      "subject": "artwork",
+      "work_slug": "moo-selfie-kilkenny"
     }
   ],
   "legacy_undeclared": [
