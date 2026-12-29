@@ -9268,43 +9268,6 @@
       }
     },
     {
-      "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-      "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1",
-      "bytes": 2740316,
-      "pixels": [
-        1376,
-        768
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "DISC-015 hero POSSIBLE: the same garden restored, with a long, narrow glazed rooflight set into the lawn (founder's master; the page shows its prepared copies)",
-      "depicts_named_product": false,
-      "depicts_named_organisation": false,
-      "origin": {
-        "basis": "C2PA_EMBEDDED",
-        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-10T08:59:16+00:00; the credential chain records c2pa.created with digital source type trainedAlgorithmicMedia; 5 ingredient link(s), 5 credentialed; validation Valid.",
-        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
-      },
-      "generated": {
-        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
-        "date": "2026-08-10"
-      },
-      "prompt_status": "UNAVAILABLE",
-      "reference_disclosure": {
-        "status": "CREDENTIALED",
-        "statement": "The credential records 5 input image(s), each carrying its own signed credential."
-      },
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "content_credentials": {
-        "embeds_c2pa": true
-      },
-      "introduced": {
-        "date": "2026-11-01",
-        "subject": "DISC-015 The Underground Swimming Pool, founder Phase 2 build authorisation"
-      }
-    },
-    {
       "asset": "assets/disc015/img/DISC-015-02-CONSTRUCTION-MASTER.png",
       "sha256": "150005666143c9adefc30fab0cfbfa84249bc1a5d91ea3dd901439153f7656f1",
       "bytes": 3408927,
@@ -66134,136 +66097,6 @@
       }
     },
     {
-      "asset": "assets/disc015/img/DISC-015-POSSIBLE-768.webp",
-      "sha256": "e2e30c6848dd979c279a267e649bc0eb45a9c15f3a34f400493f616e838aa45e",
-      "bytes": 95168,
-      "pixels": [
-        768,
-        429
-      ],
-      "derived_from": {
-        "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-        "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 768 px wide.",
-        "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 768 px wide",
-        "verified_by": "atlas-tools/build-disc015-images.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-11-01",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc015/img/DISC-015-POSSIBLE-1024.webp",
-      "sha256": "1f4fafec48464837cfe4c2afdbdc1be6bf34aad66bb2807b3c00021e15bba20c",
-      "bytes": 159068,
-      "pixels": [
-        1024,
-        572
-      ],
-      "derived_from": {
-        "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-        "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide.",
-        "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide",
-        "verified_by": "atlas-tools/build-disc015-images.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-11-01",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc015/img/DISC-015-POSSIBLE-1376.webp",
-      "sha256": "3091d53b4ff8947b21dd69f2a3ff193033a750bae1da90e7939f3be47543cfd6",
-      "bytes": 264844,
-      "pixels": [
-        1376,
-        768
-      ],
-      "derived_from": {
-        "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-        "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then no resize.",
-        "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then no resize",
-        "verified_by": "atlas-tools/build-disc015-images.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-11-01",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc015/img/DISC-015-POSSIBLE-1024.jpg",
-      "sha256": "2aad1f4230a3e47ba5a33df8e3b19454cf9c2dfe50cac3a5d087e3a3d20d3619",
-      "bytes": 219421,
-      "pixels": [
-        1024,
-        572
-      ],
-      "derived_from": {
-        "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-        "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
-      },
-      "method": "artefact-removal",
-      "edit": {
-        "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide.",
-        "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide",
-        "verified_by": "atlas-tools/build-disc015-images.py --check"
-      },
-      "encoder": "Pillow 12.3.0, JPEG quality 88, progressive",
-      "made": "2026-11-01",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
-      "asset": "assets/disc015/img/DISC-015-POSSIBLE-M-614.webp",
-      "sha256": "72f82ab0341e6b6c5c60d7f86553477c3d0a9ce6e4d975c787c15c0270d12ede",
-      "bytes": 112636,
-      "pixels": [
-        614,
-        768
-      ],
-      "derived_from": {
-        "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
-        "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
-      },
-      "method": "crop",
-      "edit": {
-        "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then 4:5 crop x 579-1193 (the full height), no resize.",
-        "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then 4:5 crop x 579-1193 (the full height), no resize",
-        "verified_by": "atlas-tools/build-disc015-images.py --check"
-      },
-      "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
-      "made": "2026-11-01",
-      "content_credentials": {
-        "source_file_embeds_c2pa": true,
-        "derivative_embeds_c2pa": false,
-        "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
-      }
-    },
-    {
       "asset": "assets/disc015/img/DISC-015-CONSTRUCTION-768.webp",
       "sha256": "8f8cc032f5c04f351faa5b7dc30a9ee4026dab8c8f32ffc89e3546b6b8952dca",
       "bytes": 101258,
@@ -71951,6 +71784,176 @@
     }
   ],
   "superseded_records": [
+    {
+      "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+      "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1",
+      "bytes": 2740316,
+      "pixels": [
+        1376,
+        768
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "DISC-015 hero POSSIBLE: the same garden restored, with a long, narrow glazed rooflight set into the lawn (founder's master; the page shows its prepared copies)",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Embedded C2PA manifest, read with c2pa-python: issuer Google LLC, signed 2026-08-10T08:59:16+00:00; the credential chain records c2pa.created with digital source type trainedAlgorithmicMedia; 5 ingredient link(s), 5 credentialed; validation Valid.",
+        "declared_under": "Governance 2.0, Rule 2 (30 Oct 2026)"
+      },
+      "generated": {
+        "tool": "Google LLC generative AI, per the file's own signed C2PA credential",
+        "date": "2026-08-10"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "The credential records 5 input image(s), each carrying its own signed credential."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      },
+      "introduced": {
+        "date": "2026-11-01",
+        "subject": "DISC-015 The Underground Swimming Pool, founder Phase 2 build authorisation"
+      },
+      "superseded": "Replaced in the 29 December 2026 Underground Swimming Pool revamp. Master and former prepared copies are retained for rollback.",
+      "superseded_web_copies": [
+        {
+          "asset": "assets/disc015/img/DISC-015-POSSIBLE-768.webp",
+          "sha256": "e2e30c6848dd979c279a267e649bc0eb45a9c15f3a34f400493f616e838aa45e",
+          "bytes": 95168,
+          "pixels": [
+            768,
+            429
+          ],
+          "derived_from": {
+            "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+            "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
+          },
+          "method": "artefact-removal",
+          "edit": {
+            "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 768 px wide.",
+            "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 768 px wide",
+            "verified_by": "atlas-tools/build-disc015-images.py --check"
+          },
+          "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
+          "made": "2026-11-01",
+          "content_credentials": {
+            "source_file_embeds_c2pa": true,
+            "derivative_embeds_c2pa": false,
+            "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
+          }
+        },
+        {
+          "asset": "assets/disc015/img/DISC-015-POSSIBLE-1024.webp",
+          "sha256": "1f4fafec48464837cfe4c2afdbdc1be6bf34aad66bb2807b3c00021e15bba20c",
+          "bytes": 159068,
+          "pixels": [
+            1024,
+            572
+          ],
+          "derived_from": {
+            "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+            "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
+          },
+          "method": "artefact-removal",
+          "edit": {
+            "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide.",
+            "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide",
+            "verified_by": "atlas-tools/build-disc015-images.py --check"
+          },
+          "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
+          "made": "2026-11-01",
+          "content_credentials": {
+            "source_file_embeds_c2pa": true,
+            "derivative_embeds_c2pa": false,
+            "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
+          }
+        },
+        {
+          "asset": "assets/disc015/img/DISC-015-POSSIBLE-1376.webp",
+          "sha256": "3091d53b4ff8947b21dd69f2a3ff193033a750bae1da90e7939f3be47543cfd6",
+          "bytes": 264844,
+          "pixels": [
+            1376,
+            768
+          ],
+          "derived_from": {
+            "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+            "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
+          },
+          "method": "artefact-removal",
+          "edit": {
+            "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then no resize.",
+            "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then no resize",
+            "verified_by": "atlas-tools/build-disc015-images.py --check"
+          },
+          "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
+          "made": "2026-11-01",
+          "content_credentials": {
+            "source_file_embeds_c2pa": true,
+            "derivative_embeds_c2pa": false,
+            "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
+          }
+        },
+        {
+          "asset": "assets/disc015/img/DISC-015-POSSIBLE-1024.jpg",
+          "sha256": "2aad1f4230a3e47ba5a33df8e3b19454cf9c2dfe50cac3a5d087e3a3d20d3619",
+          "bytes": 219421,
+          "pixels": [
+            1024,
+            572
+          ],
+          "derived_from": {
+            "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+            "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
+          },
+          "method": "artefact-removal",
+          "edit": {
+            "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide.",
+            "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then Lanczos resize to 1024 px wide",
+            "verified_by": "atlas-tools/build-disc015-images.py --check"
+          },
+          "encoder": "Pillow 12.3.0, JPEG quality 88, progressive",
+          "made": "2026-11-01",
+          "content_credentials": {
+            "source_file_embeds_c2pa": true,
+            "derivative_embeds_c2pa": false,
+            "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
+          }
+        },
+        {
+          "asset": "assets/disc015/img/DISC-015-POSSIBLE-M-614.webp",
+          "sha256": "72f82ab0341e6b6c5c60d7f86553477c3d0a9ce6e4d975c787c15c0270d12ede",
+          "bytes": 112636,
+          "pixels": [
+            614,
+            768
+          ],
+          "derived_from": {
+            "asset": "assets/disc015/img/DISC-015-04-POSSIBLE-MASTER.png",
+            "sha256": "cf3552a6d4bbacbf5a2aaae25b37b54d7e919756c57742bf9967f14c04d472f1"
+          },
+          "method": "crop",
+          "edit": {
+            "description": "DISC-015 web copy (Governance 2.0, Rule 3): the visible generator mark removed (star mask at (1256, 648), radius 27), then 4:5 crop x 579-1193 (the full height), no resize.",
+            "operation": "the visible generator mark removed (star mask at (1256, 648), radius 27), then 4:5 crop x 579-1193 (the full height), no resize",
+            "verified_by": "atlas-tools/build-disc015-images.py --check"
+          },
+          "encoder": "Pillow 12.3.0, WebP quality 80, method 6",
+          "made": "2026-11-01",
+          "content_credentials": {
+            "source_file_embeds_c2pa": true,
+            "derivative_embeds_c2pa": false,
+            "note": "Editing and re-encoding remove the embedded C2PA credential. This copy carries NO signed credential; the master keeps it, and its record carries the AI classification."
+          }
+        }
+      ]
+    },
     {
       "asset": "assets/disc016/img/Above-and-Beyond-04-Two-Pod-Reveal.png",
       "sha256": "5555da5ffe50770303549cd8e15bfbfe1ffcf75e786bb091d25b059c95d8ff4b",
