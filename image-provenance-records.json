@@ -112,6 +112,126 @@
       "review_status": "Founder requested the preview on 29 December 2026. Production approval is recorded on the GitHub release candidate."
     },
     {
+      "asset": "assets/disc031/img/swim-carlingford.jpg",
+      "sha256": "473cd81cd4034314aab8d6cc0c9c4cec76be1408dd8c354774a91c8b2bbed91d",
+      "bytes": 354568,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Imagined garden based on the design approach in the linked carlingford case study.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial landscape photograph for an Irish garden design website. A credible reconstruction of this real-world design approach in an imagined garden: coastal Co Louth contemporary landscaped garden with a natural swimming pool surrounded by textured salt-tolerant prairie grasses, short stone-filled gabion retaining walls, a restrained dark garden gym partly screened by planting and a broad swim lane with a planted margin. Camera from the far corner at garden level facing a diagonal across the pool, planting looks wind-shaped and irregular. Create an original camera angle and site layout. Soft neutral daylight typical of Ireland, organic asymmetric planting, show real weight and texture in materials, water with small ripples and slightly imperfect reflections, greens restrained, no luxury resort styling, no blue chlorinated water, no faux lighting, no writing or watermark. Wide 3:2 composed to crop cleanly to 4:3 and wide cards, pool is main subject.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.acdesigns.ie/the-natural-swimming-garden",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved creation and use of realistic AI visuals based on published swimming garden examples pending permission to use original imagery."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated concept",
+      "processing": "Full-frame resize to 1200 x 800 and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-north-cork.jpg",
+      "sha256": "eca0ff6f0a0bfa70b6f0b1c3e01907d4204db21b5165dbc445dc7b840e6d990b",
+      "bytes": 366250,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Imagined garden based on the design approach in the linked north-cork case study.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial landscape photograph for an Irish garden design website. A credible reconstruction of this real-world design approach in an imagined garden: north Cork historic walled Irish garden with a rectilinear natural swimming pool within tall uneven weathered grey limestone walls and a curving mature cherry laurel tree over one end. Clearly distinguish deep, reflective open swim lane and a shallow planted shelf with emergent sedges and iris. Stone coping and a modest stone terrace, photograph shot from the edge through a single soft foreground plant. Create an original camera angle and site layout. Soft neutral daylight typical of Ireland, organic asymmetric planting, show real weight and texture in materials, water with small ripples and slightly imperfect reflections, greens restrained, no luxury resort styling, no blue chlorinated water, no faux lighting, no writing or watermark. Wide 3:2 composed to crop cleanly to 4:3 and wide cards, pool is main subject.",
+      "reference_inputs": [],
+      "editorial_source": "https://cathalomeara.com/portfolio-items/natural-swimming-pool/",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved creation and use of realistic AI visuals based on published swimming garden examples pending permission to use original imagery."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated concept",
+      "processing": "Full-frame resize to 1200 x 800 and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-laois.jpg",
+      "sha256": "307f310b80a6f15add346266587ee787a863d3cf1a8b5c1239425a88c42357a2",
+      "bytes": 346546,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Imagined garden based on the design approach in the linked laois case study.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial landscape photograph for an Irish garden design website. A credible reconstruction of this real-world design approach in an imagined garden: small informal natural swimming pond in rural County Laois, Ireland, in a shallow gently sloping meadow garden surrounded by native hedges. Broad visibly open water with curved edges, rushes and lilies occupying small separate shallow areas, weathered timber access deck and understated metal steps, occasional patches of unmown grass. Shot from the grassy bank, ordinary lived-in character. No people or recognisable private property. Create an original camera angle and site layout. Soft neutral daylight typical of Ireland, organic asymmetric planting, show real weight and texture in materials, water with small ripples and slightly imperfect reflections, greens restrained, no luxury resort styling, no blue chlorinated water, no faux lighting, no writing or watermark. Wide 3:2 composed to crop cleanly to 4:3 and wide cards, pool is main subject.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.irishtimes.com/life-style/2022/07/16/fionnuala-fallon-on-gardening/",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved creation and use of realistic AI visuals based on published swimming garden examples pending permission to use original imagery."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated concept",
+      "processing": "Full-frame resize to 1200 x 800 and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-vienna.jpg",
+      "sha256": "c9a9ab70616ca171f0077231488d9f07e1b38090afcf298ca92dd9860216ffe8",
+      "bytes": 353793,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Imagined garden based on the design approach in the linked vienna case study.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Wide landscape 3:2 highly photorealistic architectural garden photograph of a compact biologically filtered swimming pool concept inspired by real compact pools in Vienna. A narrow rectilinear pool with muted olive-grey water in a walled urban garden, one set of simple steps, pale weathered stone coping, neat naturalistic planting behind it, biological filter quietly integrated beneath a short slatted timber deck near the end. Show the complete pool in frame at a natural camera angle and overcast bright daylight, ordinary small garden footprint with convincing dimensions, realistic imperfect foliage and subtle water ripples. No people, no writing or signage. Original visualisation, not a particular private property or recreation of a photograph.",
+      "reference_inputs": [],
+      "editorial_source": "https://gb.bio.top/references/bio-pool-vienna-small-garden",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Approved creation and use of realistic AI visuals based on published swimming garden examples pending permission to use original imagery."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated concept",
+      "processing": "Full-frame resize to 1200 x 800 and JPEG encoding with macOS sips."
+    },
+    {
       "asset": "assets/disc016/img/woodland-lookout-concept.jpg",
       "sha256": "9daa6105931cb0da12eed89ef04055bde467b37251a7dc13fd5d845d4ac46a40",
       "bytes": 271941,
