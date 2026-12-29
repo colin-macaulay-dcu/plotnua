@@ -130,6 +130,11 @@ PAGES = {
     "discovery-house-as-power-station-full-guide.html": "dark",
     # DISC-020 Stay in the House You Love (founder Phase 2 build authorisation, 4 Nov 2026)
     "discovery-stay-in-the-house-you-love.html": "dark",
+    "discovery-stay-in-the-house-you-love-through-floor-lifts.html": "dark",
+    "discovery-stay-in-the-house-you-love-enclosed-and-glass-lifts.html": "dark",
+    "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html": "dark",
+    "discovery-stay-in-the-house-you-love-before-you-install.html": "dark",
+    "discovery-stay-in-the-house-you-love-full-guide.html": "dark",
     # DISC-034 The Water Wall (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-the-water-wall.html": "dark",
     # DISC-035 The Outdoor Room (founder build authorisation, private preview only, 4 Nov 2026)
@@ -170,6 +175,11 @@ DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hid
         "discovery-house-as-power-station-before-you-upgrade.html",
         "discovery-house-as-power-station-full-guide.html",
         "discovery-stay-in-the-house-you-love.html", "discovery-the-water-wall.html",
+        "discovery-stay-in-the-house-you-love-through-floor-lifts.html",
+        "discovery-stay-in-the-house-you-love-enclosed-and-glass-lifts.html",
+        "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html",
+        "discovery-stay-in-the-house-you-love-before-you-install.html",
+        "discovery-stay-in-the-house-you-love-full-guide.html",
         "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
 # Pages that also load the Premium component layer (I13, I14): the registry.
 PREMIUM = set(premium_pages.PREMIUM_PAGES)

@@ -69,6 +69,326 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc020/revamp/stiltz.jpg",
+      "sha256": "94087a6df6b2a90ead6e1045bc431f2d08f088d3997a7107ed11f1cc52b677a3",
+      "bytes": 76322,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A compact through-floor lift with a rounded glazed door in a sitting room.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Four separate ultra-realistic editorial installation photos, absolutely exact 2 columns and 2 rows, equal photo rectangles, no gutters, absolutely sharp straight boundaries at 50% x and y, canvas landscape 3:2. No text, logo, graphics, people, brand marks. Each cell 3:2 and individually usable. Actual Irish domestic scale and quiet luxury, natural light, honest accessibility design. 1 TOP LEFT: ivory compact freestanding two-guide domestic through-floor lift, rounded glazed front, in a light period sitting room, close enough to show the short cabin, twin upright rails and a tidy upstairs ceiling opening aligned directly over it; warm oak, pale walls. 2 TOP RIGHT: a compact cream three-sided through-floor unit with a solid lower door and clear upper glazing, on slim vertical guides in a lived-in mid-century Irish bungalow conversion with upper floor, terracotta chair, pale sage wall and warm timber; floor opening directly in alignment, headroom and clean clear approach. 3 BOTTOM LEFT: slim dark-graphite compact two-floor home elevator cabin with transparent door, upright side rails entering ceiling directly over it, in a modest Irish renovated hall with neutral carpet and open floor; eye-level architectural photograph. 4 BOTTOM RIGHT: fully enclosed rectangular glass residential platform lift with brushed pale metal frame and deep charcoal rear wall, visible tall glazed shaft built neatly next to an oak staircase in a modern Irish home; soft indirect light, recessed doorway, natural credible believability. All four clearly different, full principal equipment visible between 12% and 88% of each frame. Concept photographs of generic lift types, assume properly designed and finished and maintain plausible architectural details.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-89782797-8874-4553-b35e-fe2452f66e74.png",
+        "sha256": "4290298cc94485b06819c6c2c2dfe0a09762aaa2f6a5ec94223c6045e5d5966f",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "94087a6df6b2a90ead6e1045bc431f2d08f088d3997a7107ed11f1cc52b677a3"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/terry.jpg",
+      "sha256": "dc9750a11d68c4a104e48b5c5cf83f97d792b12c7681c0bf22aefc2e048de6cd",
+      "bytes": 78182,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A pale through-floor lift mounted on upright tracks in a sitting room.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Four separate ultra-realistic editorial installation photos, absolutely exact 2 columns and 2 rows, equal photo rectangles, no gutters, absolutely sharp straight boundaries at 50% x and y, canvas landscape 3:2. No text, logo, graphics, people, brand marks. Each cell 3:2 and individually usable. Actual Irish domestic scale and quiet luxury, natural light, honest accessibility design. 1 TOP LEFT: ivory compact freestanding two-guide domestic through-floor lift, rounded glazed front, in a light period sitting room, close enough to show the short cabin, twin upright rails and a tidy upstairs ceiling opening aligned directly over it; warm oak, pale walls. 2 TOP RIGHT: a compact cream three-sided through-floor unit with a solid lower door and clear upper glazing, on slim vertical guides in a lived-in mid-century Irish bungalow conversion with upper floor, terracotta chair, pale sage wall and warm timber; floor opening directly in alignment, headroom and clean clear approach. 3 BOTTOM LEFT: slim dark-graphite compact two-floor home elevator cabin with transparent door, upright side rails entering ceiling directly over it, in a modest Irish renovated hall with neutral carpet and open floor; eye-level architectural photograph. 4 BOTTOM RIGHT: fully enclosed rectangular glass residential platform lift with brushed pale metal frame and deep charcoal rear wall, visible tall glazed shaft built neatly next to an oak staircase in a modern Irish home; soft indirect light, recessed doorway, natural credible believability. All four clearly different, full principal equipment visible between 12% and 88% of each frame. Concept photographs of generic lift types, assume properly designed and finished and maintain plausible architectural details.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-89782797-8874-4553-b35e-fe2452f66e74.png",
+        "sha256": "4290298cc94485b06819c6c2c2dfe0a09762aaa2f6a5ec94223c6045e5d5966f",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "dc9750a11d68c4a104e48b5c5cf83f97d792b12c7681c0bf22aefc2e048de6cd"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/stannah.jpg",
+      "sha256": "ff72670e83fd0222f70a8a622841cfd5fa2b7dd59a893bba0523dcf942c282bc",
+      "bytes": 63182,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A graphite through-floor lift with glazing and tall guide rails in a hall.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Four separate ultra-realistic editorial installation photos, absolutely exact 2 columns and 2 rows, equal photo rectangles, no gutters, absolutely sharp straight boundaries at 50% x and y, canvas landscape 3:2. No text, logo, graphics, people, brand marks. Each cell 3:2 and individually usable. Actual Irish domestic scale and quiet luxury, natural light, honest accessibility design. 1 TOP LEFT: ivory compact freestanding two-guide domestic through-floor lift, rounded glazed front, in a light period sitting room, close enough to show the short cabin, twin upright rails and a tidy upstairs ceiling opening aligned directly over it; warm oak, pale walls. 2 TOP RIGHT: a compact cream three-sided through-floor unit with a solid lower door and clear upper glazing, on slim vertical guides in a lived-in mid-century Irish bungalow conversion with upper floor, terracotta chair, pale sage wall and warm timber; floor opening directly in alignment, headroom and clean clear approach. 3 BOTTOM LEFT: slim dark-graphite compact two-floor home elevator cabin with transparent door, upright side rails entering ceiling directly over it, in a modest Irish renovated hall with neutral carpet and open floor; eye-level architectural photograph. 4 BOTTOM RIGHT: fully enclosed rectangular glass residential platform lift with brushed pale metal frame and deep charcoal rear wall, visible tall glazed shaft built neatly next to an oak staircase in a modern Irish home; soft indirect light, recessed doorway, natural credible believability. All four clearly different, full principal equipment visible between 12% and 88% of each frame. Concept photographs of generic lift types, assume properly designed and finished and maintain plausible architectural details.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-89782797-8874-4553-b35e-fe2452f66e74.png",
+        "sha256": "4290298cc94485b06819c6c2c2dfe0a09762aaa2f6a5ec94223c6045e5d5966f",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "ff72670e83fd0222f70a8a622841cfd5fa2b7dd59a893bba0523dcf942c282bc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/evolution.jpg",
+      "sha256": "ad3a6ee62cf94f20333f5e2c5c658a9c36172a2c3ddf687a8f0f534bbd501ea4",
+      "bytes": 74897,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. An enclosed rectangular glass lift beside an oak staircase.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Four separate ultra-realistic editorial installation photos, absolutely exact 2 columns and 2 rows, equal photo rectangles, no gutters, absolutely sharp straight boundaries at 50% x and y, canvas landscape 3:2. No text, logo, graphics, people, brand marks. Each cell 3:2 and individually usable. Actual Irish domestic scale and quiet luxury, natural light, honest accessibility design. 1 TOP LEFT: ivory compact freestanding two-guide domestic through-floor lift, rounded glazed front, in a light period sitting room, close enough to show the short cabin, twin upright rails and a tidy upstairs ceiling opening aligned directly over it; warm oak, pale walls. 2 TOP RIGHT: a compact cream three-sided through-floor unit with a solid lower door and clear upper glazing, on slim vertical guides in a lived-in mid-century Irish bungalow conversion with upper floor, terracotta chair, pale sage wall and warm timber; floor opening directly in alignment, headroom and clean clear approach. 3 BOTTOM LEFT: slim dark-graphite compact two-floor home elevator cabin with transparent door, upright side rails entering ceiling directly over it, in a modest Irish renovated hall with neutral carpet and open floor; eye-level architectural photograph. 4 BOTTOM RIGHT: fully enclosed rectangular glass residential platform lift with brushed pale metal frame and deep charcoal rear wall, visible tall glazed shaft built neatly next to an oak staircase in a modern Irish home; soft indirect light, recessed doorway, natural credible believability. All four clearly different, full principal equipment visible between 12% and 88% of each frame. Concept photographs of generic lift types, assume properly designed and finished and maintain plausible architectural details.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-89782797-8874-4553-b35e-fe2452f66e74.png",
+        "sha256": "4290298cc94485b06819c6c2c2dfe0a09762aaa2f6a5ec94223c6045e5d5966f",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "ad3a6ee62cf94f20333f5e2c5c658a9c36172a2c3ddf687a8f0f534bbd501ea4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/bespoke.jpg",
+      "sha256": "72a4c828b79cdab0b60ff38c3937a974d34935c450de00387dc79695e689043e",
+      "bytes": 79066,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A bronze-framed glazed residential lift in a period hallway.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create an ultra-photoreal architectural CONTACT SHEET in landscape 3:2 composed of EXACTLY four separate evenly sized images in a strict 2-column 2-row grid, exact halves, no border no whitespace no gaps or overlaps. All equipment centred, full subject visible with margin, each frame distinct. No fonts, branding, logos, borders or people. Top left: a commissioned-looking glass residential domestic lift shaft in slim bronze framing integrated into a sophisticated refurbished Irish Georgian hall, beside a staircase, rectangular glazing and enclosed full-height door, subtle lighting, polished stone wall and wood flooring. Top right: the entire lower portion of a straight Irish residential staircase viewed diagonally from the hallway with a simple pale taupe seat stairlift with seat belt and footrest on one discreet rail following the exact straight slope, ordinary plaster walls and stair runner, no shaft. Bottom left: a realistic curved rail chair stairlift with folding seat and side controls following a visible change of direction in a small Irish oak quarter-turn staircase and landing, cream walls, clean installation, rail continuous along one edge. Bottom right: compact short-rise vertical wheelchair platform lift with obvious level loading space, protective solid gate, black framed guard panels and low landing adjoining an Irish front door with a three-step split-level entrance, cool overcast light, level paving and planting, show elevator platform and steps together. Original settings, type illustrations, no duplication of supplier photography. Professionally composed, practical plausible house layouts.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-3e2d8ce8-c890-4661-b123-14d7cdc1e4f7.png",
+        "sha256": "ef245025df58013f3e0742f8352f2fa4985dc62d8724f97e05e0a973b3628357",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "72a4c828b79cdab0b60ff38c3937a974d34935c450de00387dc79695e689043e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/straight.jpg",
+      "sha256": "bd1f2d1fa0a0a87a0b94cb7920c7a9cea8b2f92af690ee8889075fb47ede58c2",
+      "bytes": 70190,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A pale seated stairlift on a rail following a straight staircase.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create an ultra-photoreal architectural CONTACT SHEET in landscape 3:2 composed of EXACTLY four separate evenly sized images in a strict 2-column 2-row grid, exact halves, no border no whitespace no gaps or overlaps. All equipment centred, full subject visible with margin, each frame distinct. No fonts, branding, logos, borders or people. Top left: a commissioned-looking glass residential domestic lift shaft in slim bronze framing integrated into a sophisticated refurbished Irish Georgian hall, beside a staircase, rectangular glazing and enclosed full-height door, subtle lighting, polished stone wall and wood flooring. Top right: the entire lower portion of a straight Irish residential staircase viewed diagonally from the hallway with a simple pale taupe seat stairlift with seat belt and footrest on one discreet rail following the exact straight slope, ordinary plaster walls and stair runner, no shaft. Bottom left: a realistic curved rail chair stairlift with folding seat and side controls following a visible change of direction in a small Irish oak quarter-turn staircase and landing, cream walls, clean installation, rail continuous along one edge. Bottom right: compact short-rise vertical wheelchair platform lift with obvious level loading space, protective solid gate, black framed guard panels and low landing adjoining an Irish front door with a three-step split-level entrance, cool overcast light, level paving and planting, show elevator platform and steps together. Original settings, type illustrations, no duplication of supplier photography. Professionally composed, practical plausible house layouts.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-3e2d8ce8-c890-4661-b123-14d7cdc1e4f7.png",
+        "sha256": "ef245025df58013f3e0742f8352f2fa4985dc62d8724f97e05e0a973b3628357",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "bd1f2d1fa0a0a87a0b94cb7920c7a9cea8b2f92af690ee8889075fb47ede58c2"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/curved.jpg",
+      "sha256": "804635df885d00c5ed0c13f4ff80b8bc89508e1bf5037cef873cf5f0ac809d7c",
+      "bytes": 78215,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A seated stairlift on a curved rail beside a turning oak staircase.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create an ultra-photoreal architectural CONTACT SHEET in landscape 3:2 composed of EXACTLY four separate evenly sized images in a strict 2-column 2-row grid, exact halves, no border no whitespace no gaps or overlaps. All equipment centred, full subject visible with margin, each frame distinct. No fonts, branding, logos, borders or people. Top left: a commissioned-looking glass residential domestic lift shaft in slim bronze framing integrated into a sophisticated refurbished Irish Georgian hall, beside a staircase, rectangular glazing and enclosed full-height door, subtle lighting, polished stone wall and wood flooring. Top right: the entire lower portion of a straight Irish residential staircase viewed diagonally from the hallway with a simple pale taupe seat stairlift with seat belt and footrest on one discreet rail following the exact straight slope, ordinary plaster walls and stair runner, no shaft. Bottom left: a realistic curved rail chair stairlift with folding seat and side controls following a visible change of direction in a small Irish oak quarter-turn staircase and landing, cream walls, clean installation, rail continuous along one edge. Bottom right: compact short-rise vertical wheelchair platform lift with obvious level loading space, protective solid gate, black framed guard panels and low landing adjoining an Irish front door with a three-step split-level entrance, cool overcast light, level paving and planting, show elevator platform and steps together. Original settings, type illustrations, no duplication of supplier photography. Professionally composed, practical plausible house layouts.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-3e2d8ce8-c890-4661-b123-14d7cdc1e4f7.png",
+        "sha256": "ef245025df58013f3e0742f8352f2fa4985dc62d8724f97e05e0a973b3628357",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "804635df885d00c5ed0c13f4ff80b8bc89508e1bf5037cef873cf5f0ac809d7c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc020/revamp/short-rise.jpg",
+      "sha256": "97c1ac587d266e993406365c093ba8a0eb51b6db0c77b566a8db79bde57427a6",
+      "bytes": 104875,
+      "pixels": [
+        754,
+        498
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original domestic lift-type illustration. A gated short-rise platform lift beside steps at a front door.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create an ultra-photoreal architectural CONTACT SHEET in landscape 3:2 composed of EXACTLY four separate evenly sized images in a strict 2-column 2-row grid, exact halves, no border no whitespace no gaps or overlaps. All equipment centred, full subject visible with margin, each frame distinct. No fonts, branding, logos, borders or people. Top left: a commissioned-looking glass residential domestic lift shaft in slim bronze framing integrated into a sophisticated refurbished Irish Georgian hall, beside a staircase, rectangular glazing and enclosed full-height door, subtle lighting, polished stone wall and wood flooring. Top right: the entire lower portion of a straight Irish residential staircase viewed diagonally from the hallway with a simple pale taupe seat stairlift with seat belt and footrest on one discreet rail following the exact straight slope, ordinary plaster walls and stair runner, no shaft. Bottom left: a realistic curved rail chair stairlift with folding seat and side controls following a visible change of direction in a small Irish oak quarter-turn staircase and landing, cream walls, clean installation, rail continuous along one edge. Bottom right: compact short-rise vertical wheelchair platform lift with obvious level loading space, protective solid gate, black framed guard panels and low landing adjoining an Irish front door with a three-step split-level entrance, cool overcast light, level paving and planting, show elevator platform and steps together. Original settings, type illustrations, no duplication of supplier photography. Professionally composed, practical plausible house layouts.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-3e2d8ce8-c890-4661-b123-14d7cdc1e4f7.png",
+        "sha256": "ef245025df58013f3e0742f8352f2fa4985dc62d8724f97e05e0a973b3628357",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 7 px margin and encode as JPEG using FFmpeg.",
+        "sha256": "97c1ac587d266e993406365c093ba8a0eb51b6db0c77b566a8db79bde57427a6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation of a generic lift type. No supplier photograph was supplied as an input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the Home Lifts Discovery layout and illustrations on 29 December 2026."
+    },
+    {
       "asset": "assets/disc040/img/self-build-don.jpg",
       "sha256": "9661c8cc8d036810212fe11f462fe6c597d29a26d1c3af9d3cf91cb689d4c2cc",
       "pixels": [

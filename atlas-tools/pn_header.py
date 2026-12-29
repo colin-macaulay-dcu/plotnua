@@ -82,6 +82,11 @@ IDENTITY_PAGES = [
     "discovery-house-as-power-station-before-you-upgrade.html",
     "discovery-house-as-power-station-full-guide.html",
     "discovery-stay-in-the-house-you-love.html",  # DISC-020 (founder Phase 2 build authorisation, 4 Nov 2026)
+    "discovery-stay-in-the-house-you-love-through-floor-lifts.html",
+    "discovery-stay-in-the-house-you-love-enclosed-and-glass-lifts.html",
+    "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html",
+    "discovery-stay-in-the-house-you-love-before-you-install.html",
+    "discovery-stay-in-the-house-you-love-full-guide.html",
     "discovery-the-water-wall.html",  # DISC-034 (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-downsize-without-moving.html",  # rebuilt on the Discovery shell (private preview, 28 Dec 2026; release approval required)
     "discovery-the-outdoor-room.html",  # DISC-035 (founder build authorisation, private preview only, 4 Nov 2026)

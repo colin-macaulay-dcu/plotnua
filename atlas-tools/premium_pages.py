@@ -55,6 +55,11 @@ PREMIUM_PAGES = {
     "discovery-hidden-flood-barrier.html",   # DISC-033, built Premium from the start (release candidate, 27 Oct 2026)
     "discovery-underground-swimming-pool.html", # DISC-015, built Premium from the start (founder Phase 2 build authorisation, 1 Nov 2026)
     "discovery-stay-in-the-house-you-love.html", # DISC-020, built Premium from the start (founder Phase 2 build authorisation, 4 Nov 2026)
+    "discovery-stay-in-the-house-you-love-through-floor-lifts.html",
+    "discovery-stay-in-the-house-you-love-enclosed-and-glass-lifts.html",
+    "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html",
+    "discovery-stay-in-the-house-you-love-before-you-install.html",
+    "discovery-stay-in-the-house-you-love-full-guide.html",
     "discovery-the-water-wall.html", # DISC-034, built Premium from the start (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-extend-the-house.html", # DISC-036, built Premium from the start (PLOTNUA-BUILD-001 Stage 1, private preview only, 5 Nov 2026)
     "discovery-the-resourceful-garden.html", # DISC-037, built Premium from the start (Stage 3 private preview only, 8 Nov 2026)

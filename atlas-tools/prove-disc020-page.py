@@ -45,7 +45,7 @@ def read(p):
     return open(os.path.join(ROOT, p), encoding="utf-8").read()
 
 
-s = read(PAGE)
+s = read("discovery-stay-in-the-house-you-love-full-guide.html")
 txt = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", s, flags=re.S)
 flat = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", txt)))
 low = flat.lower()
