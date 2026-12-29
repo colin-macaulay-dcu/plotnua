@@ -1,154 +1,107 @@
 #!/usr/bin/env python3
-"""PLOTNUA · The Hidden Cars: Pass 2 editorial redesign content guard (3 Nov 2026).
+"""Verify the approved Car Stackers & Driveway Lifts gallery and stand-alone guide."""
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
-Presentation and narrative order only. Against a pinned snapshot of the production page at
-45eac1e (atlas-tools/premium-discovery/hidden-cars-base.json), so a shallow checkout suffices:
-
-  H  the head (SEO metadata, preload), JSON-LD, the hero slider and everything after <main>
-     (property check, related Discoveries, footer) are unchanged; the head may only gain the
-     declared stylesheets and the hero only the class pn-hero-onetitle;
-  C  inside <main>: every text block (paragraph, list item, heading, card cell, drawer) is present
-     verbatim, the same number of times -- blocks may be re-sequenced into the founder's narrative,
-     never edited, added or dropped; links, photographs (file and alt text), ids and governance
-     comments are the same multisets;
-  O  the order rules the page's own governance comments require still hold (the bridge follows
-     the revelation; the real-world proof follows the lift photograph and precedes the cautions;
-     "Keep exploring" points down the page; the pathway follows the property questions);
-  D  the only added words are the six chapter labels; drawings are aria-hidden and carry no words.
-
-  python3 atlas-tools/prove-premium-discovery-hidden-cars.py
-  python3 atlas-tools/prove-premium-discovery-hidden-cars.py --snapshot REF
-"""
-import hashlib, json, os, re, subprocess, sys
-from collections import Counter
-from html.parser import HTMLParser
-import sys as _jc_sys, os as _jc_os
-_jc_sys.path.insert(0, _jc_os.path.dirname(_jc_os.path.abspath(__file__)))
-from journey_cta_exemption import strip_journey_cta  # the one permitted addition (15 Nov 2026)
-from seo_search_focus_exemption import strip_search_focus  # search-focus batch 1 (6 Dec 2026), declared there
-from premium_discovery_header_exemption import strip_global_header
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = "discovery-hidden-cars.html"
-BASE = os.path.join(ROOT, "atlas-tools", "premium-discovery", "hidden-cars-base.json")
-CHAPTERS = ["The problem", "The possibility", "The revelation", "How it works", "Irish feasibility", "The homeowner decision"]
-ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v=2">',
-                '<link rel="stylesheet" href="assets/identity/pn-hc-editorial.css?v=2">',
-                '<script src="assets/identity/pn-editorial.js?v=1" defer></script>',
-                '<link rel="stylesheet" href="assets/identity/pn-hero-mobile-heading.css?v=1">']
-INLINE = {"strong", "em", "b", "i", "sup", "sub", "abbr", "a"}
-VOID = {"img", "br", "input", "source", "meta", "link", "hr", "wbr", "path", "rect", "circle"}
+ROOT = Path(__file__).resolve().parent.parent
+OVERVIEW = "discovery-hidden-cars.html"
+GUIDE = "discovery-hidden-cars-before-you-build.html"
+ORIGIN = "https://plotnua.ie/"
+AI_HERO = "Illustrative AI-generated visualisation. Not an actual property."
+GALLERY_ASSET = r"assets/disc022/img/driveway-[a-z]+\.jpg"
+SLIDER_ASSETS = ["PlotNua_Hidden_Cars_BEFORE.png", "PlotNua_Underground_Car_Lift_Possible.png"]
+MISSING = []
 
 
-class Read(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.stack = []; self.hidden = 0; self.blocks = []; self.buf = ""; self.links = []; self.imgs = []
-        self.ids = []; self.hidden_roots = []; self.hidden_text = []
-
-    def flush(self):
-        w = " ".join(self.buf.split())
-        if w: self.blocks.append(w)
-        self.buf = ""
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if a.get("id"): self.ids.append(a["id"])
-        if tag == "a": self.links.append(a.get("href"))
-        if tag == "img": self.imgs.append([a.get("src"), a.get("alt")])
-        if tag not in INLINE and not self.hidden: self.flush()
-        if tag in VOID: return
-        hid = a.get("aria-hidden") == "true"
-        if hid and not self.hidden: self.hidden_roots.append(tag + "." + (a.get("class") or ""))
-        self.stack.append((tag, hid))
-        if hid: self.hidden += 1
-
-    def handle_endtag(self, tag):
-        if tag in VOID: return
-        while self.stack:
-            t, hid = self.stack.pop()
-            if hid: self.hidden -= 1
-            if t == tag: break
-        if tag not in INLINE and not self.hidden: self.flush()
-
-    def handle_data(self, d):
-        if self.hidden:
-            w = " ".join(d.split())
-            if w: self.hidden_text.append(w)
-            return
-        self.buf += d
+def require(result, description):
+    if not result:
+        MISSING.append(description)
 
 
-def parts(html):
-    s = html.index('<main id="pn-main"'); e = html.index("</main>") + len("</main>")
-    head = html[:html.index("</head>")]
-    for l in ALLOWED_HEAD: head = head.replace("\n" + l, "")
-    pre = strip_global_header(html[html.index("</head>"):s]).replace(" pn-hero-onetitle", "")
-    return head, pre, html[s:e], html[e:]
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
 
 
-def h(x): return hashlib.sha256(x.encode("utf-8")).hexdigest()
-
-
-def facts(html):
-    head, pre, main, post = parts(html)
-    r = Read(); r.feed(main); r.flush()
-    return {"head": h(head), "pre_main": h(pre), "post_main": h(post),
-            "jsonld": [h(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)],
-            "blocks": r.blocks, "links": r.links, "imgs": r.imgs, "ids": r.ids,
-            "comments": re.findall(r"<!--.*?-->", main, re.S), "hidden_roots": r.hidden_roots,
-            "hidden_text": r.hidden_text, "main": main}
+def verify_document(page, title, source):
+    require(source.count("<h1") == 1 and title in source, f"{page}: approved heading")
+    require(f'<link rel="canonical" href="{ORIGIN}{page}">' in source
+            and '<meta name="robots" content="index, follow">' in source, f"{page}: canonical and index status")
+    require(len(re.findall(r"<title>[^<]+</title>", source)) == 1, f"{page}: one title")
+    require(not re.search(r"<(form|select|textarea)\b", source), f"{page}: no enquiry form")
+    require("assets/discovery-gallery/driveway-parking.css" in source, f"{page}: scoped Discovery styling")
+    markup = re.sub(r"<!--.*?-->", "", source, flags=re.S)
+    references = set(re.findall(r'(?:href|src)="([^"#?]+)', markup))
+    references.update(
+        value.strip().split()[0]
+        for srcset in re.findall(r'(?:srcset|imagesrcset)="([^"]+)', markup)
+        for value in srcset.split(",") if value.strip()
+    )
+    for reference in references:
+        if not urlsplit(reference).scheme and not reference.startswith("//"):
+            require((ROOT / reference.lstrip("/")).exists(), f"{page}: missing {reference}")
 
 
 def main():
-    if sys.argv[1:2] == ["--snapshot"]:
-        html = subprocess.check_output(["git", "show", sys.argv[2] + ":" + PAGE], cwd=ROOT).decode("utf-8")
-        f = facts(html)
-        for k in ("hidden_roots", "hidden_text", "main"): f.pop(k)
-        f["ref"] = sys.argv[2]
-        json.dump(f, open(BASE, "w"), indent=1, ensure_ascii=False); print("base written from", sys.argv[2]); return
-    base = json.load(open(BASE)); now = facts(strip_search_focus(PAGE, strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read())))
-    bad = []; ok = 0
-    def check(name, cond, why=""):
-        nonlocal ok
-        if cond: ok += 1; print("  ok   " + name)
-        else: bad.append(name); print("  FAIL " + name + (" · " + why if why else ""))
-    check("H1 head (title, meta, canonical, Open Graph, preload) unchanged but for the declared stylesheets", now["head"] == base["head"])
-    check("H2 structured data (JSON-LD) byte-identical", now["jsonld"] == base["jsonld"])
-    check("H3 hero, slider and disclosure unchanged (the approved one-title class aside)", now["pre_main"] == base["pre_main"])
-    check("H4 property check, related Discoveries and footer unchanged", now["post_main"] == base["post_main"])
-    blocks = Counter(now["blocks"])
-    for c in CHAPTERS:
-        check("D1 chapter label '%s' added once" % c, blocks[c] == 1 and c not in base["blocks"])
-        blocks[c] -= 1
-    blocks = +blocks; want = Counter(base["blocks"])
-    check("C1 every text block in <main> present verbatim, the same number of times (%d blocks)" % sum(want.values()),
-          blocks == want, "missing %s · extra %s" % (list((want - blocks).elements())[:2], list((blocks - want).elements())[:2]))
-    check("C2 links identical (same set, same counts)", Counter(now["links"]) == Counter(base["links"]))
-    check("C3 photographs identical (file and alt text)", sorted(map(tuple, now["imgs"])) == sorted(map(tuple, base["imgs"])))
-    check("C4 ids and anchors identical", sorted(now["ids"]) == sorted(base["ids"]))
-    check("C5 governance comments carried over verbatim", Counter(now["comments"]) == Counter(base["comments"]))
-    m = now["main"]
-    pos = lambda s: m.index(s)
-    check("O1 the bridge follows the four approaches and the real-world proof (the revelation has landed)",
-          pos('Where the cars could go') < pos('class="pn-bridge') and pos('Real homes. Real systems.') < pos('class="pn-bridge'))
-    check("O2 the real-world proof follows the lift photograph and precedes the cautions",
-          pos('assets/img/9aa6c362d5486001.jpg') < pos('Real homes. Real systems.') < pos('<ul class="dq-qual">'))
-    check("O3 'Keep exploring' points down the page", pos('href="#and-afterwards"') < pos('id="and-afterwards"'))
-    check("O4 the order of work follows the property questions", pos('id="v2-could-your-property"') < pos('id="v2-pathway"'))
-    check("O5 the property check link stays in the opening half (early entry kept)", pos('disc022-hidden-cars-check.html') < pos('id="v2-routes"'))
-    # the page's own aria-hidden arrow in "Keep exploring" (unchanged) is the one hidden word that was there before
-    hidden_words = [w for w in now["hidden_text"] if w != "\u2193"]
-    roots = Counter(now["hidden_roots"]); roots["span."] -= 1; roots = +roots
-    check("D2 drawings are aria-hidden and carry no words (chapter numerals 01-06 only)",
-          hidden_words == ["01", "02", "03", "04", "05", "06"] and now["hidden_text"].count("\u2193") == 1
-          and all(r in ("svg.hc-draw", "svg.hc-swapdraw", "span.pe-chapter-n", "span.pe-fold-icon") for r in roots),
-          repr(dict(roots)) + repr(hidden_words))
-    ap = m[m.index('hc-approaches'):]; ap = ap[:ap.index("</section>")]
-    check("D3 the four approach notes fold on phones only: native <details>, open in the markup (all visible without scripting)",
-          ap.count('<details class="pe-fold" open>') == 4 and ap.count("<details") == 4 and ap.count('<span class="dq-note">') == 4)
-    print("HIDDEN CARS EDITORIAL GUARD · %s — %d passed, %d failed" % ("OK" if not bad else "FAILED", ok, len(bad)))
-    sys.exit(1 if bad else 0)
+    home, guide = read(OVERVIEW), read(GUIDE)
+    verify_document(OVERVIEW, "<h1>Car Stackers &amp; Driveway Lifts</h1>", home)
+    verify_document(GUIDE, ">Before You Build</h1>", guide)
+
+    hero = re.search(r'<figure class="pn-compare pn-compare--hero" id="hcHeroCompare".*?</figure>', home, re.S)
+    slider = hero.group(0) if hero else ""
+    for asset in SLIDER_ASSETS:
+        require(f"assets/disc022/img/{asset}" in slider, f"Original slider image: {asset}")
+    for text in ('data-start="52"', 'type="range" min="0" max="100" step="1" value="52"',
+                 'id="hcHeroCompareKeys"', '>Before</p>', '>Possible</p>', AI_HERO):
+        require(text in slider, f"Interactive comparison markup: {text}")
+    require(AI_HERO in home[home.index("</header>"):home.index('<main id="pn-main"')], "Visible hero image disclosure")
+    require('href="disc022-hidden-cars-check.html?start=1"' in home, "Existing Property Check entry point")
+
+    overview = re.search(r'<main id="pn-main" class="driveway-parking">(.*?)</main>', home, re.S)
+    markup = overview.group(1) if overview else ""
+    require(f'href="{GUIDE}"' in markup and f'href="{OVERVIEW}#suppliers"' in guide, "Separate guide and return link")
+    require(re.findall(r'<h3 class="group-head"[^>]*>([^<]+)</h3>', markup) == [
+        "Car stackers", "Concealed parking and basement access", "Vehicle access and turning"
+    ], "Three gallery groups")
+    require(re.findall(r'<details id="([^"]+)"', guide) == [
+        "the-driveway", "planning", "quotes", "operation", "gallery-labels"
+    ], "Five guide sections")
+    require("<details" not in markup and not re.search(r'<article class="card"', guide),
+            "Practical guidance stays separate from the supplier gallery")
+    for url in ("https://www.localgov.ie/services/planning-and-building/planning-permission",
+                "https://www.localgov.ie/services/planning-and-building/building-regulations",
+                "https://www.floodinfo.ie/map/floodmaps/"):
+        require(f'href="{url}"' in guide, f"Official guidance link: {url}")
+
+    registry = json.loads(read("image-provenance-records.json"))
+    records = {record["asset"]: record for record in registry["records"]}
+    cards = re.findall(r'<article class="card">(.*?)</article>', markup, re.S)
+    images = []
+    for card in cards:
+        assets = re.findall(r'src="(' + GALLERY_ASSET + r')"', card)
+        require(len(assets) == 1 and '<h4>' in card and '>AI-generated illustration</figcaption>' in card,
+                "Each gallery card has its image, name and visible disclosure")
+        for asset in assets:
+            images.append(asset)
+            record = records.get(asset, {})
+            require(record.get("class") == "AI_ILLUSTRATION" and record.get("permitted_surfaces") == ["discovery"]
+                    and (ROOT / asset).exists()
+                    and hashlib.sha256((ROOT / asset).read_bytes()).hexdigest() == record.get("sha256"),
+                    f"Image fingerprint: {asset}")
+            require(f'href="{record.get("product_source")}"' in card, f"Supplier reference: {asset}")
+    require(len(cards) == len(images) == len(set(images)) == 7, "Seven different illustrated suppliers")
+
+    sitemap = ElementTree.fromstring(read("sitemap.xml"))
+    locations = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    for page in (OVERVIEW, GUIDE):
+        require(locations.count(ORIGIN + page) == 1, f"One sitemap entry for {page}")
+    if MISSING:
+        print("HIDDEN CARS DISCOVERY GUARD · FAILED")
+        raise SystemExit("\n".join(MISSING))
+    print("HIDDEN CARS DISCOVERY GUARD · OK")
 
 
 if __name__ == "__main__":

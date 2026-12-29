@@ -55,6 +55,8 @@ const PAGES = (opt('--pages') ? opt('--pages').split(',') : ['index.html', 'plot
   'discovery-underground-swimming-pool-before-you-build.html',
   'discovery-the-home-you-build.html',
   'discovery-the-home-you-build-before-you-build.html',
+  'discovery-hidden-cars.html',
+  'discovery-hidden-cars-before-you-build.html',
   'discovery-natural-swimming-garden-examples.html',
   ...firstArtist()]).filter(p => existsSync(path.join(ROOT, p)));
 const VIEWPORTS = [['desktop', 1440, 900], ['tablet', 820, 1180], ['mobile', 390, 844]];
@@ -167,6 +169,28 @@ for (const [vname, w, h] of VIEWPORTS) {
       await pg.getByRole('link', {name: /Before You Build/}).first().click();
       await pg.waitForURL('**/discovery-the-home-you-build-before-you-build.html');
       check(`DISC-040 ${at}: information opens its own page`,
+        await pg.locator('#pn-main h1').textContent() === 'Before You Build' &&
+        await pg.locator('#pn-main details').count() === 5);
+    }
+    if (p === 'discovery-hidden-cars.html') {
+      const images = await pg.locator('.driveway-parking .card img').evaluateAll(imgs =>
+        Promise.all(imgs.map(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false))));
+      check(`DISC-022 ${at}: all seven gallery images decode`, images.length === 7 && images.every(Boolean));
+      const compact = await pg.locator('.driveway-parking .card figure').evaluateAll(figures =>
+        figures.every(figure => figure.getBoundingClientRect().height <= 219));
+      check(`DISC-022 ${at}: gallery crops stay compact`, compact);
+      const slider = pg.locator('#hcHeroCompare input[type="range"]');
+      for (const [value, image] of [['0', 'possible'], ['100', 'before']]) {
+        await slider.press(value === '0' ? 'Home' : 'End');
+        await pg.waitForFunction(value =>
+          document.getElementById('hcHeroCompare').style.getPropertyValue('--pos') === value + '%', value);
+        const photo = pg.locator(`#hcHeroCompare .pn-compare__${image} img`);
+        check(`DISC-022 ${at}: slider reveals ${image}`,
+          await photo.evaluate(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false)));
+      }
+      await pg.getByRole('link', {name: /Before You Build/}).first().click();
+      await pg.waitForURL('**/discovery-hidden-cars-before-you-build.html');
+      check(`DISC-022 ${at}: information opens its own page`,
         await pg.locator('#pn-main h1').textContent() === 'Before You Build' &&
         await pg.locator('#pn-main details').count() === 5);
     }

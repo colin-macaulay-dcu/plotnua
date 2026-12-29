@@ -75,6 +75,7 @@ IDENTITY_PAGES = [
     "discovery-underground-swimming-pool.html",
     "discovery-underground-swimming-pool-before-you-build.html",
     "discovery-the-home-you-build-before-you-build.html",
+    "discovery-hidden-cars-before-you-build.html",
     "discovery-house-as-power-station-solar-and-batteries.html",
     "discovery-house-as-power-station-heat-pumps.html",
     "discovery-house-as-power-station-ev-charging.html",
