@@ -52,12 +52,10 @@
   min-width: 0;
   overflow: hidden;
 }
-.ns-supplier-card .ns-supplier-blank { aspect-ratio: 4 / 3; background: #222c25; }
 .ns-supplier-card .ns-supplier-copy { display: grid; gap: .45rem; padding: 16px; }
 .ns-supplier-card .ns-supplier-copy .dg-name { font-size: clamp(23px, 2.6vw, 32px); }
 .ns-supplier-copy .ns-supplier-role { font-size: .84rem; font-weight: 650; color: var(--ns-accent); }
 .ns-supplier-copy .dg-link { justify-self: start; color: var(--ns-accent); }
-.ns-supplier-slot { border-style: dashed; }
 .ns-page .ns-guide-link { margin-top: 18px; scroll-margin-top: 110px; }
 .ns-space-illustration { max-width: 540px; }
 .ns-detail__panel .ns-space-illustration { margin-top: 1rem; }

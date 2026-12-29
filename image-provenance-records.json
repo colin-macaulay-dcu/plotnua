@@ -69,6 +69,278 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc031/img/swim-supplier-carlingford-gym.jpg",
+      "sha256": "3ede0622776b9df2e67ecddc3798e440e8639f64b0bbd93c92b2a256d0985680",
+      "bytes": 270638,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Natural pool beside a glazed garden gym and lavender borders.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Coastal Irish natural swimming pool with a timber-decked contemporary garden gym, large bifold glazing, silvery lavender and prairie grasses lining the water, crisp edging with broad clear greenish water, short stone-filled gabion walls, white loungers set back. Show the swim water, deck and the garden gym from garden level, late afternoon Atlantic daylight. Keep the materials, water geometry and planting relationship faithful to the source description while making an original photograph-like visualisation. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.acdesigns.ie/the-natural-swimming-garden",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-carlingford-build.jpg",
+      "sha256": "41078c654247d383f4d9fb14ba3a3c5ce01bb16505977bf68652fe83836a0d59",
+      "bytes": 350955,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Natural pool framed by gabion walls, grasses and decking.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Visible natural swimming pond from the planting side of a coastal Irish garden, slightly elevated wide shot with the water at centre, sculpted layered grasses and lavender, curving stone-filled wire gabion walls, ash-toned composite deck and an understated modern garden exercise room partly visible beyond. Show gabion construction and the pool as the subjects. Natural diffused Atlantic sunlight, fine credible landscaping details. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.silverstreamlandscapes.com/bay-view",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-carlingford-edge.jpg",
+      "sha256": "3ff5e58312ce8e8e2d2e8d8ce94dfdfbbead5337c7049b54543a79126de98b22",
+      "bytes": 262491,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Decking meeting the water at the planted edge of a swimming pool.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Intimate architectural view of the completed natural swimming pool edge in the same known Irish coastal garden typology: look diagonally along the seam between a pale weathered composite deck and clear dark-green pool water, rows of softly irregular marginal planting opposite, gabion wall and an ash-clad garden gym fragment in the middle distance. Show the finished waterline and edging, without a cutaway or visible technical claims. No pool invalid anatomy. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.silverstreamlandscapes.com/landscaper-of-the-year",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-cork-walled.jpg",
+      "sha256": "bf8b417d81e5c864a1c8f34698fec1fd554290320dee59d3e5ca8129199d7703",
+      "bytes": 330216,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Rectangular pool and shallow planted shelf in a stone-walled garden.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial garden visualisation. Historic enclosed walled garden in rural north Cork, a geometrical natural swimming pool whose long edges echo the tall grey random limestone walls, a restrained straight strip of open deep green water and clearly distinct shallower planted shelf with fine gravel and loosely spaced iris and marginal planting. A mature contorted cherry laurel leans over one end, an understated 19th-century wrought-iron gate is half seen behind the planting. Weathered materials, humid soft daylight, place the water centrally, faithful to the published garden design. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage.",
+      "reference_inputs": [],
+      "editorial_source": "https://cathalomeara.com/portfolio-items/natural-swimming-pool/",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-pond-hobby.jpg",
+      "sha256": "9b945d8f746aba90dc6eb1e8a78d437c490b3b7e6486ef244030e3539112853c",
+      "bytes": 329194,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Aquatic plants in a long nursery trough inside a greenhouse.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Realistic close reproduction of the setup in an Irish aquatic plant nursery photograph: long tall-edged black shallow growing trough receding along the right, dozens of small pots of sedge, iris and marginal aquatic plants, corrugated transparent greenhouse wall catching cool sunlight, weathered warm timber posts and cross rails, concrete aisle along the far right. Photograph looking along the nursery bench at human height, tall reeds at the back, muted unobtrusive plant tags without lettering, no signage, no logo. This is a nursery plant display, not a swimming pool. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://pondhobby.squarespace.com/index",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-hampshire-hybrid.jpg",
+      "sha256": "d031ec2b83e361737714fad0ea554e4a0819703df8429e54d5144b77668357f0",
+      "bytes": 303854,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Oval natural pool with pale stone coping and a shallow gravel edge.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial garden visualisation of a documented natural swimming pool design in rural Hampshire. Broad simple oval pool, dark almost black liner and deep green reflections, one long continuous rim of flush pale buff stone coping, two low interruptions in the ring feeding a shallow surrounding pea-gravel wetland bed visible in the foreground and along the far-right edge, a few incipient marginal shoots just coming up. Fine short-cut grass behind the pool, a low old stone boundary wall behind the left half, tall clipped hedge behind the right half and scattered mature partly bare deciduous trees under pale blue English spring sky. Take an original composition from a position a little to the right of the near oval end, with water dominant. Faithful materials and geometry, restrained ordinary daylight, landscape orientation 4:3 crop-safe, no text, people, brands or watermarks.",
+      "reference_inputs": [],
+      "editorial_source": "https://waterco.eu/case-studies/pool-spa/fts-aquatics",
+      "editorial_photo_reference": "https://waterco.eu/waterco/case-studies/watertreatment/fts-aquatics/image-thumb__1752__auto_9bf2534b1f8251a0beb5339197e7e44f/img_4733.webp",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-vienna-compact.jpg",
+      "sha256": "5d5c7d3e1adecdfb76f7b6acf6db71630412f7a1cad1eb9462f20baf15710d4f",
+      "bytes": 275482,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Small rectangular pool with timber decking, a ladder and a tall hedge.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Small city-garden bio pool in Vienna, intimate rectangular clear emerald-green water with visible rectangular white skimmer opening just below the honey-brown timber coping, wraparound simple timber decking at water level, single stainless steel U-rail ladder near the right corner, dense tall untrimmed green hedge close behind the deck. Low garden-level view across the water from an adjacent corner. Keep the actual setup materials, proportions and planting strongly faithful to the reference project, an ordinary domestic garden, no people or toys. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://gb.bio.top/references/bio-pool-vienna-small-garden",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-germany-compact.jpg",
+      "sha256": "cdef2cb946d6643619e2318f49c357ec7e747a8050c166c971faac63fc73d369",
+      "bytes": 318584,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Rectangular pool set into timber decking beside a glazed garden room.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal landscape image for a specialist garden gallery. Architectural documentary realism, not stylised. Compact roughly 20-square-metre biological pool in a German garden courtyard. Rectangular turquoise-green water recessed flush into slim silver-grey timber decking. Left near corner metal pool ladder, fine horizontal steel terrace railing with flowering shrub along far side, wood-clad glazed garden room on right, two curved wooden loungers with muted mauve-grey cushions to the side and a rough-hewn stone cube by the terrace. Bright real midday daylight. Camera set at the side of the terrace so pool remains central at a 4:3 crop. A distinct original camera viewpoint, 4:3-friendly landscape composition with the main subject centred, true textures, credible water reflection and construction, no people, logos, text, watermarks or collage. This is an AI illustration of the documented design features.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.bionova.fr/fr/piscine-naturelle-allemagne",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
+      "asset": "assets/disc031/img/swim-supplier-thirsk-compact.jpg",
+      "sha256": "856f4792969f409e0d3c08aa9993593593a3233e8bda493102f2dfa71ce66ce4",
+      "bytes": 310496,
+      "pixels": [
+        1050,
+        787
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI visualisation. Compact plunge pool with timber decking beside a planted water shelf.",
+      "generated": {
+        "tool": "OpenAI image_gen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one highly photorealistic horizontal editorial landscape visualisation of a documented compact English garden pool design. The open swimming area is a precisely rectangular five metre by two and a half metre plunge pool with dark teal water, crisp slim dark inner edge, a timber rail for the steps, and a narrow curved adjoining planted water shelf with lily pads and submerged feathery weeds. A pale weathered timber sun deck wraps two edges, two distinctive curving wooden loungers with muted green cushions beside the corner of a modest vertical timber sauna cabin, a small round outdoor wood dining set beside a continuous clipped green hedge. Planting around the near edge includes airy tall grasses and seedheads. Mild partly cloudy daylight on natural surfaces, water in the middle of the frame, original slight garden-level corner viewpoint, 4:3 crop-safe, no text, logos, people or watermarks.",
+      "reference_inputs": [],
+      "editorial_source": "https://www.ellicar.co.uk/project-gallery/thirsk",
+      "editorial_photo_reference": "https://cdn.prod.website-files.com/5da1e6435ac6b028b81b2edc/68bed861a25652ff5ccbcf06_DSC07578-lowres%20copy.webp",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Requested temporary AI illustrations informed by published project photos pending image permission."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "label_on_page": "AI-generated illustration",
+      "processing": "Full-frame resize and JPEG encoding with macOS sips."
+    },
+    {
       "asset": "assets/disc031/img/swim-carlingford.jpg",
       "sha256": "473cd81cd4034314aab8d6cc0c9c4cec76be1408dd8c354774a91c8b2bbed91d",
       "bytes": 354568,

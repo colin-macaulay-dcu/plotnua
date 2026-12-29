@@ -29,12 +29,27 @@ def check(files):
     tiles = re.findall(r'href="([^"]+)"', nav[0]) if nav else []
     if tiles != [PAGES[topic] for topic in TOPICS]:
         problems.append("The four overview tiles must link directly to their own pages")
-    if "<img" in main or "Open page" in main or "ns-supplier-gallery" not in main:
+    if nav and (re.search(r"<(?:img|picture)\b", nav[0]) or "Open page" in nav[0]):
+        problems.append("The overview navigation tiles must remain text-only")
+    if not nav or main.find("ns-supplier-gallery") < nav.end():
         problems.append("The overview needs text-only navigation above its supplier gallery")
     for topic in TOPICS[:-1]:
         detail = files[PAGES[topic]].partition("<main")[2].partition("</main>")[0]
         if "ns-supplier-gallery" not in detail or "ns-detail__panel" in detail:
             problems.append(f"{topic} needs its own supplier gallery and a link to Information")
+    for page in (OVERVIEW, *(PAGES[topic] for topic in TOPICS[:-1])):
+        gallery = re.search(r'<section class="pn-dg ns-supplier-gallery"[^>]*>(.*?)</section>', files[page], re.S)
+        cards = re.findall(r'<li class="ns-supplier-card">(.*?)</li>', gallery[1], re.S) if gallery else []
+        if len(cards) != 3 or "ns-supplier-blank" in gallery[1]:
+            problems.append(f"{page} must show three filled gallery cards")
+        for card in cards:
+            image = re.search(r'<img src="(' + re.escape(IMAGE_PREFIX) + r'supplier-[^"]+)"', card)
+            links = re.findall(r'href="([^"]+)"', card)
+            if (not image or not (ROOT / image[1]).is_file() or
+                    "AI-generated illustration</figcaption>" not in card or
+                    not any(urlsplit(link).scheme == "https" for link in links)):
+                problems.append(f"{page} must show a labelled illustration and a source link on every card")
+
     info = files[PAGES["before-you-dig"]]
     if "<h1>Information</h1>" not in info or PAGES["examples"] not in info or 'id="how-it-works"' not in info:
         problems.append("The Information page must contain the guidance and link to built projects")
@@ -84,6 +99,8 @@ def main():
             (PAGES["hybrid"], f'class="ns-detail__back" href="{OVERVIEW}"', 'class="ns-detail__back" href="discoveries.html"'),
             (LEGACY, "'the-space-it-needs': 'before-you-dig'", "'the-space-it-needs': 'plant-led'"),
             (PAGES["examples"], "AI-generated illustration", "Project photograph"),
+            (PAGES["compact"], "AI-generated illustration", "Project photograph"),
+            (PAGES["hybrid"], 'src="assets/disc031/img/swim-supplier-pond-hobby.jpg"', 'src="missing.jpg"'),
         )
         for path, old, new in mutations:
             if old not in files[path] or not check({**files, path: files[path].replace(old, new, 1)}):
