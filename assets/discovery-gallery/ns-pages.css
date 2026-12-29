@@ -73,3 +73,10 @@
   .ns-examples-grid { grid-template-columns: 1fr; }
   .ns-detail__media img { aspect-ratio: 4 / 3; }
 }
+.ns-detail__diagram summary { cursor: pointer; font-weight: 650; }
+.ns-detail__diagram picture, .ns-detail__diagram img { display: block; width: 100%; height: auto; }
+.ns-detail__diagram picture { margin-top: 12px; }
+.ns-detail__diagram .ns-page__caption { margin-top: .5rem; }
+dialog.ns-detail__diagram { width: min(1120px, 94vw); max-height: 92vh; padding: 16px; }
+dialog.ns-detail__diagram::backdrop { background: rgb(0 0 0 / 80%); }
+.ns-diagram-button { display: inline-flex; align-items: center; min-height: 44px; margin-block: 4px; }

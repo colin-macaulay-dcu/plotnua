@@ -492,13 +492,26 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
       <p>A deeper area for swimming sits beside a shallow planted area that helps filter the water.</p>
     </header>
     <div class="ns-detail__body">
-<figure class="ns-detail__media">
-  <img src="assets/disc031/img/DISC-031-reveal-960.webp" width="960" height="640" alt="An open swimming pond beside reeds, a timber jetty and stone steps." decoding="async">
-  <figcaption class="ns-page__caption">AI-generated concept illustration.</figcaption>
+<figure class="ns-detail__media" aria-labelledby="nsExperienceCap">
+  <picture>
+    <source type="image/webp" srcset="assets/disc031/img/DISC-031-experience-960.webp 960w, assets/disc031/img/DISC-031-experience-1536.webp 1536w" sizes="(max-width:720px) 125vw, 100vw">
+    <img src="assets/disc031/img/DISC-031-experience-1536.jpg" srcset="assets/disc031/img/DISC-031-experience-960.jpg 960w, assets/disc031/img/DISC-031-experience-1536.jpg 1536w" sizes="(max-width:720px) 125vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Looking across a natural swimming pond towards a white house: still turquoise water over smooth stones, water lilies and reeds in the shallows, a timber deck with a sun lounger, and wildflowers in the foreground.">
+  </picture>
+  <figcaption class="ns-page__caption" id="nsExperienceCap">AI-generated illustration.</figcaption>
 </figure><section class="ns-detail__panel" id="how-it-works"><h2>How the water is treated</h2>
 <p>The planted shelf, often called the regeneration zone, is designed with the swim area. Aquatic plants and microorganisms are part of the treatment system. Some designs use a pump to circulate water.</p>
 <p>The planting needs seasonal care, and the water needs testing even when it looks clear. Ask the designer what monitoring and maintenance the proposed system requires.</p>
-</section><section class="ns-detail__panel"><h2>How much garden would it take?</h2>
+</section><details class="ns-detail__panel ns-detail__diagram"><summary>See the filtration diagrams</summary><picture class="ns-diagram-part">
+          <source type="image/webp" srcset="assets/disc031/img/DISC-031-how-it-works-top-1536.webp 1536w" sizes="(max-width:759px) 1200px, (min-width:1280px) 1200px, 100vw">
+          <img class="ns-diagram-top" src="assets/disc031/img/DISC-031-how-it-works-top-1536.jpg" width="1536" height="548" loading="lazy" decoding="async" alt="Diagram, part 1: how a natural swimming garden works. Water moves between a deeper swimming zone and a shallow planted regeneration zone, either naturally or with a small pump; plants and microorganisms clean it; the result is clear water in the swimming zone. The process is described above.">
+        </picture><picture class="ns-diagram-part">
+          <source type="image/webp" srcset="assets/disc031/img/DISC-031-how-it-works-bottom-1536.webp 1536w" sizes="(max-width:759px) 1200px, (min-width:1280px) 1200px, 100vw">
+          <img class="ns-diagram-bottom" src="assets/disc031/img/DISC-031-how-it-works-bottom-1536.jpg" width="1536" height="476" loading="lazy" decoding="async" alt="Diagram, part 2: three ways to bring natural swimming into your garden: a plant-led natural swimming pond, a hybrid natural swimming pond, and a compact biologically filtered swimming pool. The three approaches have their own pages in this Discovery.">
+        </picture><p class="ns-page__caption">AI-generated illustration.</p><a class="ns-diagram-button" id="nsDiagramOpen" href="assets/disc031/img/DISC-031-how-it-works-1536.jpg">Open full-size diagram</a></details><dialog class="ns-detail__diagram" id="nsLightbox" aria-label="Full-size filtration diagram">
+<form method="dialog"><button class="ns-diagram-button">Close</button></form>
+<img src="assets/disc031/img/DISC-031-how-it-works-1536.jpg" width="1536" height="1024" loading="lazy"
+     alt="How water circulates between a swimming zone and a planted filtration zone, and how the three swimming pool approaches differ.">
+</dialog><section class="ns-detail__panel"><h2>How much garden would it take?</h2>
 <p>Allow for both the swim area and the treatment area, plus access around the water. Start with the <a href="discovery-natural-swimming-garden-before-you-dig.html">space and site checks</a> before committing to a layout.</p>
 </section>
     </div>
@@ -557,6 +570,7 @@ body.pn-id.pn-pd .ns-hero.pn-hero-compare .pn-compare__before picture{ height:10
     <div class="footer-base">&copy; PlotNua.</div>
   </div>
 </footer>
+<script src="assets/discovery-gallery/ns-detail-diagram.js?v=1" defer></script>
 <script src="assets/identity/pn-premium.js" defer></script>
 </body>
 </html>

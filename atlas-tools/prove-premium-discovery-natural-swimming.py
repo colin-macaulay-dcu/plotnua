@@ -50,7 +50,7 @@ def check(files):
 
     examples = files[PAGES["examples"]]
     figures = re.findall(r'<figure>(.*?)</figure>', examples, re.S)
-    if len(figures) != 4 or any(IMAGE_PREFIX not in figure or "AI-generated concept" not in figure for figure in figures):
+    if len(figures) != 4 or any(IMAGE_PREFIX not in figure or "AI-generated illustration" not in figure for figure in figures):
         problems.append("Each documented example must show its labelled AI concept image")
     if any(not (ROOT / src).is_file()
            for src in re.findall(r'src="(' + re.escape(IMAGE_PREFIX) + r'[^"]+)"', examples)):
@@ -74,7 +74,7 @@ def main():
             (OVERVIEW, f'href="{PAGES["plant-led"]}"', 'href="#plant-led"'),
             (PAGES["hybrid"], f'class="ns-detail__back" href="{OVERVIEW}"', 'class="ns-detail__back" href="discoveries.html"'),
             (LEGACY, "'the-space-it-needs': 'before-you-dig'", "'the-space-it-needs': 'plant-led'"),
-            (PAGES["examples"], "AI-generated concept", "Project photograph"),
+            (PAGES["examples"], "AI-generated illustration", "Project photograph"),
         )
         for path, old, new in mutations:
             if old not in files[path] or not check({**files, path: files[path].replace(old, new, 1)}):
