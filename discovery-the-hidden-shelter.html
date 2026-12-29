@@ -600,10 +600,26 @@ body.pn-id.pn-pd .hs-front{ padding-block:clamp(26px,5vw,64px); }
 .hs-company-gallery a{
   flex:1;
   display:grid;
+  min-width:0;
+  align-content:start;
+  overflow:hidden;
+}
+.hs-company-image{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:cover;
+}
+.hs-company-copy{
+  position:relative;
+  display:grid;
   align-content:start;
   gap:6px;
-  padding:18px 39px 18px 17px;
+  padding:15px 34px 16px 15px;
 }
+.hs-company-model{ font-size:14px; }
+.hs-company-caption{ color:#d5c9bd; font-size:12px; line-height:1.4; }
 .hs-company-gallery a:hover,.hs-company-gallery a:focus-visible,
 .hs-information-tile:hover,.hs-information-tile:focus-visible{ border-color:#e4b18b; }
 .hs-company-gallery strong,.hs-information-tile strong{
@@ -612,7 +628,7 @@ body.pn-id.pn-pd .hs-front{ padding-block:clamp(26px,5vw,64px); }
   line-height:1.15;
 }
 .hs-company-gallery .hs-company-country,.hs-information-credit{ color:#e4b18b; font-size:12px; }
-.hs-company-gallery a > span:not(.hs-company-country):not(.hs-tile-arrow),.hs-information-copy > span{ font-size:14px; }
+.hs-information-copy > span{ font-size:14px; }
 .hs-gallery-note{ margin:12px 0 20px; font-size:14px; }
 .hs-tile-arrow{ position:absolute; inset:15px 15px auto auto; color:#e4b18b; }
 .hs-information-tile{
@@ -758,54 +774,102 @@ body:has(.hs-information:target,.hs-information :target) :is(.hs-hero,.pn-hero-n
 <section class="pd-wrap hs-front" aria-labelledby="hsCompaniesH">
   <h2 class="pd-h2" id="hsCompaniesH">Shelter companies</h2>
   <ul class="hs-company-gallery" role="list">
-    <li><a href="https://www.portugalbunkers.pt/catalog/bunkers_shelters/en-gb">
-      <span class="hs-company-country">Portugal</span>
-      <strong>Portugal Bunkers &amp; Shelters</strong>
-      <span>Modular and bespoke shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://www.burrowed.co.uk/underground-bunkers-structures/">
-      <span class="hs-company-country">United Kingdom</span>
-      <strong>Burrowed</strong>
-      <span>Prefabricated cylindrical shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://nuclearbunkercompany.com/bunkers">
-      <span class="hs-company-country">Sweden</span>
-      <strong>Nuclear Bunker Company</strong>
-      <span>Prefabricated family shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://protectedunderground.com/">
-      <span class="hs-company-country">Switzerland</span>
-      <strong>Protected Underground</strong>
-      <span>Modular underground shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://www.bunker-bssd.de/en/">
-      <span class="hs-company-country">Germany</span>
-      <strong>BSSD Defence</strong>
-      <span>Bespoke residential shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://www.bremertresor.de/bunker">
-      <span class="hs-company-country">Germany</span>
-      <strong>Bremer Tresor</strong>
-      <span>Underground and container shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://atlassurvivalshelters.com/">
-      <span class="hs-company-country">United States</span>
-      <strong>Atlas Survival Shelters</strong>
-      <span>Prefabricated steel shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
-    <li><a href="https://risingsbunkers.com/">
-      <span class="hs-company-country">United States</span>
-      <strong>Rising S Company</strong>
-      <span>Steel residential shelters</span>
-      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
-    </a></li>
+    <li data-maker="Portugal Bunkers &amp; Shelters">
+      <a href="https://www.portugalbunkers.pt/product/bunkers_shelters/underground_unker/tgb_basic_eng/en-gb">
+        <img class="hs-company-image" src="assets/img/49cc7560c9f96b56.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Compact olive-grey shelter module on a workshop floor.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">Portugal</span>
+          <strong>Portugal Bunkers &amp; Shelters</strong>
+          <span class="hs-company-model">Armatis The Good Bunker Basic</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Burrowed">
+      <a href="https://www.burrowed.co.uk/wp-content/uploads/2024/06/Burrowed-Bunker-Brochure.pdf#page=14">
+        <img class="hs-company-image" src="assets/img/db163a30b10c432d.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Curved shelter interior with a kitchenette and a sofa.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">United Kingdom</span>
+          <strong>Burrowed</strong>
+          <span class="hs-company-model">9 m fitted shelter</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Nuclear Bunker Company">
+      <a href="https://nuclearbunkercompany.com/bunker-m">
+        <img class="hs-company-image" src="assets/img/f567545ff0dfdb87.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Shelter living area with two wall-mounted bunks and a kitchenette.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">Sweden</span>
+          <strong>Nuclear Bunker Company</strong>
+          <span class="hs-company-model">Bunker M</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Protected Underground">
+      <a href="https://protectedunderground.com/">
+        <img class="hs-company-image" src="assets/img/b9dcb27cdb11d3bc.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Flush access hatch beside a house on a timber terrace.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">Switzerland</span>
+          <strong>Protected Underground</strong>
+          <span class="hs-company-model">S2 Top Entrance Compact</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="BSSD Defence">
+      <a href="https://www.bunker-bssd.de/en/shop/high-security-construction-projects/bunkers-shelters/house-bunker-safeoffice-autonomous-shelter-kopie-kopie/">
+        <img class="hs-company-image" src="assets/img/c59efdb0f21aa39a.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Concrete shelter room with shelves, a folding table and stowed cots.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">Germany</span>
+          <strong>BSSD Defence</strong>
+          <span class="hs-company-model">House-Bunker SafeOffice V1</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Bremer Tresor">
+      <a href="https://www.bremertresor.de/collections/bunker">
+        <img class="hs-company-image" src="assets/img/1c05ec7421ed33c4.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Compact grey shelter with a single door beside a garden hedge.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">Germany</span>
+          <strong>Bremer Tresor</strong>
+          <span class="hs-company-model">Aegis compact garden shelter</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Atlas Survival Shelters">
+      <a href="https://atlassurvivalshelters.com/gallery/">
+        <img class="hs-company-image" src="assets/img/ff9484c8b931dc83.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Curved steel shelter interior with wood cabinetry and a dining nook.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">United States</span>
+          <strong>Atlas Survival Shelters</strong>
+          <span class="hs-company-model">Round Culvert</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
+    <li data-maker="Rising S Company">
+      <a href="https://risingsbunkers.com/layouts-pricing-bunkers/survival-shelter-base-model-10x40/">
+        <img class="hs-company-image" src="assets/img/459fe61529c46f0f.jpg" width="960" height="640" loading="lazy" decoding="async" alt="Long graphite-grey shelter module outside a warehouse.">
+        <span class="hs-company-copy">
+          <span class="hs-company-country">United States</span>
+          <strong>Rising S Company</strong>
+          <span class="hs-company-model">10 × 40 ft Survival Shelter</span>
+          <span class="hs-company-caption">AI illustration based on the published model. Design details may vary.</span>
+          <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+    </li>
   </ul>
   <p class="hs-gallery-note">International manufacturers. Irish supply and installation are unconfirmed.</p>
   <a class="hs-information-tile" href="discovery-the-hidden-shelter.html?view=information#information">

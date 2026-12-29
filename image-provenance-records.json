@@ -59755,6 +59755,350 @@
       ],
       "label_on_page": "AI-generated illustration based on published shelter descriptions.",
       "processing": "Whole-frame JPEG master encoded from the 1536 × 1024 generated PNG without crop or retouching. The original is retained in the PlotNua Library. Original SHA-256: c84506399d565197c3ed43d2c8bc8e5afe991c51f5a210ed70dab10bf4ae42ae."
+    },
+    {
+      "asset": "assets/img/49cc7560c9f96b56.jpg",
+      "sha256": "49cc7560c9f96b56050a73806112d4cbb10ddb7baea805c60604fe9c84d0fb8e",
+      "bytes": 102498,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of Armatis The Good Bunker Basic (Portugal Bunkers & Shelters)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-portugal-bunkers",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show a tiny rectangular prefabricated shelter module, around 4.4 square metres of usable area, on a clean industrial show floor. Show the outside, from the end and one side: compact box proportions, understated matte olive-grey shell and one plain reinforced entrance closure. The shuttered workspace and neutral factory floor add scale. No exposed internal parts or assembly details. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://www.portugalbunkers.pt/product/bunkers_shelters/underground_unker/tgb_basic_eng/en-gb",
+      "original": {
+        "filename": "exec-18493074-5a66-440f-b4a5-9fb404b0b862.png",
+        "sha256": "117b98bb400bc99d70ad35f69496b5ca44994a0e7f16c4dff6aed470ef6114de",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "49cc7560c9f96b56050a73806112d4cbb10ddb7baea805c60604fe9c84d0fb8e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/db163a30b10c432d.jpg",
+      "sha256": "db163a30b10c432d627e8ef922de8ab74420d97282c536d166e289b688a1fa04",
+      "bytes": 135664,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of 9 m fitted shelter (Burrowed)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-burrowed",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show an interior photograph of the everyday habitable area in a nine-metre cylindrical polymer shelter. Shallow pale rounded walls transitioning into the ceiling, one compact light-oak kitchenette, two small seats and one neutral sofa bed, modest scale and simple LED lighting. View across the kitchenette toward the sofa, as if photographed from the edge of the living area. Pick restrained materials with minor wear and avoid a luxury showroom appearance. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://www.burrowed.co.uk/wp-content/uploads/2024/06/Burrowed-Bunker-Brochure.pdf#page=14",
+      "original": {
+        "filename": "exec-566a0f64-b403-4c62-8f1d-af70b55c5ddb.png",
+        "sha256": "7dd4d6484710934dbd88d889b58a06c3581f8824eef5f47eaa18b2a5bb549756",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "db163a30b10c432d627e8ef922de8ab74420d97282c536d166e289b688a1fa04"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/f567545ff0dfdb87.jpg",
+      "sha256": "f567545ff0dfdb878a5331afb6650f5a381b4cded0d7e3bc4a4b0d63bdcddb5f",
+      "bytes": 138945,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of Bunker M (Nuclear Bunker Company)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-nuclear-bunker-company",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show a clean rectangular steel family-shelter room based on the 27-square-metre Scandinavian Bunker M concept. Two slim fold-down bunks visible along a single pale wall, simple oak bench, compact kitchenette partly visible behind, matte grey flooring and restrained utilitarian lighting. At eye level three-quarter view from the living side, a coherent small room in neutral greys, no cutaway or floor plan. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://nuclearbunkercompany.com/bunker-m",
+      "original": {
+        "filename": "exec-3909e509-aef9-4a23-99d6-c76520252da6.png",
+        "sha256": "56af5e1df9cceae94251df3b146155db927bf55dabf71a5a9ec737c30cd16911",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "f567545ff0dfdb878a5331afb6650f5a381b4cded0d7e3bc4a4b0d63bdcddb5f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/b9dcb27cdb11d3bc.jpg",
+      "sha256": "b9dcb27cdb11d3bc6485e4ea97290d409f7201ed7cebaa813673c6b3098da3e4",
+      "bytes": 257709,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of S2 Top Entrance Compact (Protected Underground)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-protected-underground",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show an exterior architectural photograph style image of a modest closed flat shelter access hatch integrated flush into one corner of a warm weathered timber terrace, the shape inspired by the S2 compact top entrance published concept. Contemporary pale-rendered European home beside the terrace, planted borders beyond and believable daylight. Make the visible hatch clear at small card size. The underground structure is out of frame. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://protectedunderground.com/",
+      "original": {
+        "filename": "exec-a95979e6-5101-48bf-84b8-8f0b30f4644d.png",
+        "sha256": "563610365e65787fdc7c068816f93f8c1946a7db5f608da3e85f6dd30b1fe3cf",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "b9dcb27cdb11d3bc6485e4ea97290d409f7201ed7cebaa813673c6b3098da3e4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/c59efdb0f21aa39a.jpg",
+      "sha256": "c59efdb0f21aa39a835d76caae4713857cee7ae8536afeb84b93c93e849be7f7",
+      "bytes": 154608,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of House-Bunker SafeOffice V1 (BSSD Defence)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-bssd-defence",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show a simple single-compartment finished grey concrete room based on the SafeOffice V1's published basic equipment. Plain metal shelving with a few labelled-free supplies, a portable folded chair and plain folding table, and three compact folded cot units stored upright together. No weapons, windows, machinery cutaway, glossy finishes or military styling. Architectural editorial photograph at eye height. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://www.bunker-bssd.de/en/shop/high-security-construction-projects/bunkers-shelters/house-bunker-safeoffice-autonomous-shelter-kopie-kopie/",
+      "original": {
+        "filename": "exec-22b41bc1-f55f-4ee1-b91f-a4121bd05699.png",
+        "sha256": "d9ba029240d451712dd53666093484105564a369ad706a6f96754db38ec5c870",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "c59efdb0f21aa39a835d76caae4713857cee7ae8536afeb84b93c93e849be7f7"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/1c05ec7421ed33c4.jpg",
+      "sha256": "1c05ec7421ed33c4ec8c43ae037243ab9ad8116ff5f7390d2c9fbe6e9c61c9ec",
+      "bytes": 222933,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of Aegis compact garden shelter (Bremer Tresor)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-bremer-tresor",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show an exterior photograph of a small above-ground prefabricated garden shelter in a contemporary German suburban garden, based on the published Aegis compact above-ground option. Simple low rectangular mass in neutral pale grey, one unmarked solid door, well-scaled next to a hedge and paving. Frame three-quarter side view in diffuse daylight. A short neatly planted border visually grounds the scene. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://www.bremertresor.de/collections/bunker",
+      "original": {
+        "filename": "exec-95563e76-9f05-4f5b-8444-502bdb156685.png",
+        "sha256": "5bb21e66f82019b5b891cc28c89f201bbd0a4301d63ba5f660dad72f3d1a2155",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "1c05ec7421ed33c4ec8c43ae037243ab9ad8116ff5f7390d2c9fbe6e9c61c9ec"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/ff9484c8b931dc83.jpg",
+      "sha256": "ff9484c8b931dc830dff9813bc665bbc009c292517eaf0732fb44fc4c14aeb80",
+      "bytes": 160621,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of Round Culvert (Atlas Survival Shelters)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-atlas-survival-shelters",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show an original architectural photograph-style view of one living nook within a wide round steel culvert shelter. Curved volume is conspicuous, with a short band of visible corrugated metal high on one side. Pale plywood lining and simple wood cabinetry, a restrained bench and table, quiet practical ceiling light. Domestic atmosphere and no visible construction details, labels or equipment ratings. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://atlassurvivalshelters.com/gallery/",
+      "original": {
+        "filename": "exec-91294ca8-ddc0-47a3-a67b-2f6ae420fb3a.png",
+        "sha256": "5a0c96f71c2448c83d84438d7dc14367f1b4d8aeffc545fcdc6ab3cc3009baec",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "ff9484c8b931dc830dff9813bc665bbc009c292517eaf0732fb44fc4c14aeb80"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
+    },
+    {
+      "asset": "assets/img/459fe61529c46f0f.jpg",
+      "sha256": "459fe61529c46f0f6be613b0590f550dd878828fb783487d54f23b1434cc8fa5",
+      "bytes": 118898,
+      "pixels": [
+        960,
+        640
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Hidden Shelter illustration of 10 × 40 ft Survival Shelter (Rising S Company)",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-SHELTER-IMAGES",
+      "product_key": "hidden-shelter-rising-s-company",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original 3:2 landscape photorealistic editorial design study for PlotNua. Show a photoreal editorial view of the plain exterior of a long rectangular steel residential shelter module displayed on a tidy industrial yard, with proportions around 10 by 40 feet. Square flat roofline, dark graphite steel finish, no glass, simple very restrained fittings, and one pale warehouse wall behind. Use a medium-distance diagonal view giving a clear sense of length. No installation action, diagram or operational detail. Real materials, subtle surface texture, believable human scale, restrained colour grading. Place the main subject safely in the central area for a website card. Do not copy any company photo, composition, or marketing material. No logos, lettering, badges, watermark, people, imagery of conflict, safety ratings, labels or graphic overlays. The result is a hypothetical illustration, not a manufacturer photograph or a verified installation.",
+      "reference_inputs": [],
+      "product_source": "https://risingsbunkers.com/layouts-pricing-bunkers/survival-shelter-base-model-10x40/",
+      "original": {
+        "filename": "exec-917eb9f6-9404-4775-ba00-8d7ecf8905c4.png",
+        "sha256": "2a44beb08fcb8efba65d9a65b4d6145e4acbf9409b44f5ad2d36205e9755f731",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "macOS sips, resized to 960 × 640, JPEG quality 80, full frame",
+        "sha256": "459fe61529c46f0f6be613b0590f550dd878828fb783487d54f23b1434cc8fa5"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was provided as an image input or published on this card."
+      },
+      "visible_caption": "AI illustration based on the published model. Design details may vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved a labelled, text-based visualisation for each of the eight company cards on 29 December 2026."
     }
   ],
   "legacy_undeclared": [
