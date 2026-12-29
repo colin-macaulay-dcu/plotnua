@@ -136,11 +136,11 @@ def form():
             '</form></details>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
 
 
-def body(listings, gallery, empty_cards):
+def body(listings, gallery, empty_cards, guide):
     counties = sorted({l["county"] for l in listings})
     cards = "".join(card(l) for l in listings)
     preview = '<p class="gb-preview">Private preview &middot; not public</p>' if PREVIEW else ""
-    gallery = gallery.replace('href="borrowed-garden-board.html#', 'href="#').replace('href="#bg-sharing"', 'href="#board-information"')
+    gallery = gallery.replace('href="borrowed-garden-board.html#', 'href="#')
     empty_cards = empty_cards.replace('href="borrowed-garden-board.html#', 'href="#')
     return ('<main class="gb bg-notice" id="pn-main">\n'
             '<div class="bg-notice-heading">%s\n'
@@ -161,16 +161,10 @@ def body(listings, gallery, empty_cards):
             '  <p class="gb-empty" id="gbEmpty">No listings yet.</p>\n'
             '  %s\n' 
             '  </section>\n'
-            '  <details class="gb-limits" id="board-information"><summary>Information</summary>'
-            '<p>PlotNua reviews each listing. Only the general area is shown. Listings come down after 90 days. '
-            'You can browse by county and area. Contact through the noticeboard isn&rsquo;t open yet.</p>'
-            '<p><a href="discovery-the-borrowed-garden.html#bg-sharing">How garden sharing works</a> &middot; '
-            '<a href="discovery-the-borrowed-garden.html#bg-agree">What to agree before sharing</a> &middot; '
-            '<a href="privacy.html#borrowed-garden-noticeboard">Listing privacy</a> &middot; '
-            '<a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></details>\n'
+            '  %s\n'
             '  <span class="gb-route-anchor" id="post-have"></span><span class="gb-route-anchor" id="post-want"></span>\n'
             '  %s\n'
-            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, empty_cards, form()))
+            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, empty_cards, guide, form()))
 
 
 PAGE_CSS = """<style>
@@ -264,6 +258,12 @@ PAGE_JS = """<script>
       information.open = true;
       return;
     }
+    var target = document.getElementById(hash.slice(1));
+    if (target && information.contains(target)) {
+      information.open = true;
+      requestAnimationFrame(function () { target.scrollIntoView(); });
+      return;
+    }
     if (hash !== '#space-to-share' && hash !== '#looking-for-space' && hash && hash !== '#gb-results') return;
     kind = hash === '#space-to-share' ? 'have' : hash === '#looking-for-space' ? 'want' : 'all';
     heading.textContent = kind === 'have' ? 'Space to share' : kind === 'want' ? 'Looking for space' : 'All listings';
@@ -291,6 +291,10 @@ PAGE_JS = """<script>
     empty.textContent = cards.length ? 'No listings match these filters.' : 'No listings yet.';
     showing.textContent = cards.length ? 'Showing ' + n + ' of ' + cards.length + ' listing' + (cards.length === 1 ? '' : 's') + '.' : '';
   }
+  var infoTile = document.querySelector('.bg-gallery-tile[href="#board-information"]');
+  information.addEventListener('toggle', function () {
+    infoTile.setAttribute('aria-expanded', String(information.open));
+  });
   window.addEventListener('hashchange', selectSide);
   document.querySelector('.bg-notice').addEventListener('click', function (event) {
     var link = event.target.closest('a[href^="#"]');
@@ -341,11 +345,14 @@ def page(shell, listings):
     t = re.sub(r'<meta property="og:[^"]*" content="[^"]*">\n?|<meta name="twitter:[^"]*" content="[^"]*">\n?', "", t)
     gallery = re.search(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN GALLERY · END -->", t, re.S)
     slots = re.search(r"<!-- BORROWED GARDEN EMPTY CARDS · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN EMPTY CARDS · END -->", t, re.S)
-    if not gallery or not slots:
-        die("Discovery shell: Borrowed Garden gallery or blank cards missing")
-    i = t.index('<main class="bg-notice"')
+    guide = re.search(r"<!-- BORROWED GARDEN INFORMATION · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN INFORMATION · END -->", t, re.S)
+    if not gallery or not slots or not guide:
+        die("Discovery shell: Borrowed Garden gallery, blank cards or information missing")
+    i = t.index('<header class="d-hero bg-hero')
     j = t.index('<footer>', i)
-    t = t[:i] + body(listings, gallery.group(1), slots.group(1)) + "\n" + t[j:]
+    t = t[:i] + body(listings, gallery.group(1), slots.group(1), guide.group(1)) + "\n" + t[j:]
+    t = re.sub(r'^<link rel="(?:stylesheet" href="assets/identity/pn-compare|preload" as="image)[^\n]+\n', '', t, flags=re.M)
+    t = re.sub(r'^<script src="assets/identity/pn-compare[^\n]+\n', '', t, flags=re.M)
     t = t.replace("</head>", PAGE_CSS + "</head>", 1)
     k = t.rindex("</body>"); t = t[:k] + PAGE_JS + t[k:]
     banner = not H.has_own_banner(t[t.index("<body"):])
