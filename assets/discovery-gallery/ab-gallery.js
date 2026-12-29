@@ -2,32 +2,47 @@
   'use strict';
   const gallery = document.getElementById('raised-gallery');
   const choices = [...gallery.querySelectorAll('[data-raised-choice]')];
-  const panels = [...gallery.querySelectorAll('[data-raised-panel]')];
+  const panels = [...document.querySelectorAll('[data-raised-panel]')];
   const sort = document.getElementById('ab-sort-order');
   const grid = gallery.querySelector('#raised-ready .dg-grid');
   const cards = [...grid.children];
-  let activeChoice;
 
-  function categoryForHash() {
-    const hash = ['#raised-quote', '#raised-design'].includes(location.hash)
-      ? '#raised-custom' : location.hash;
-    return choices.find(choice => choice.hash === hash);
+  function panelFor(target) {
+    return target?.closest('[data-raised-panel]');
   }
 
-  function showCategory() {
-    const current = categoryForHash();
-    if (!current && location.hash && activeChoice) return;
-    const active = current || choices[0];
-    activeChoice = active;
+  function hashTarget() {
+    try {
+      return document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+      return null;
+    }
+  }
+
+  function showPanel(active) {
+    panels.forEach(panel => {
+      panel.hidden = panel !== active;
+    });
     choices.forEach(choice => {
-      const selected = choice === active;
+      const selected = choice.hash === '#' + active?.id;
       choice.classList.toggle('is-on', selected);
-      if (selected) choice.setAttribute('aria-current', 'true');
+      if (selected) choice.setAttribute('aria-current', 'location');
       else choice.removeAttribute('aria-current');
     });
-    panels.forEach(panel => {
-      panel.hidden = panel.dataset.raisedPanel !== active.dataset.raisedChoice;
-    });
+  }
+
+  function followHash() {
+    const target = hashTarget();
+    const panel = panelFor(target);
+    showPanel(panel);
+    if (!panel) return;
+    let details = target.parentElement.closest('details');
+    while (details) {
+      details.open = true;
+      details = details.parentElement.closest('details');
+    }
+    target.scrollIntoView({ block: 'start' });
   }
 
   sort.closest('.ab-sort').hidden = false;
@@ -40,20 +55,16 @@
     });
     grid.append(...sorted);
   });
+
   choices.forEach(choice => choice.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (location.hash !== choice.hash) history.pushState(null, '', choice.hash);
-    showCategory();
+    followHash();
+    hashTarget()?.focus({ preventScroll: true });
   }));
-  window.addEventListener('hashchange', showCategory);
-  window.addEventListener('popstate', showCategory);
-  showCategory();
-  if (categoryForHash()) {
-    window.addEventListener('load', () => {
-      const target = ['#raised-quote', '#raised-design'].includes(location.hash)
-        ? document.getElementById(location.hash.slice(1)) : gallery;
-      target?.scrollIntoView({ block: 'start' });
-    }, { once: true });
-  }
+
+  window.addEventListener('hashchange', followHash);
+  followHash();
+  if (panelFor(hashTarget())) window.addEventListener('load', followHash, { once: true });
 })();

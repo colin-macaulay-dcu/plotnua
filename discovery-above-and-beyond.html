@@ -1698,8 +1698,8 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
 <link rel="stylesheet" href="assets/identity/pn-ab-editorial.css?v=1">
 <link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">
 <link rel="stylesheet" href="assets/discovery-gallery/pn-discovery-gallery.css?v=2">
-<link rel="stylesheet" href="assets/discovery-gallery/ab-gallery.css?v=1">
-<script src="assets/discovery-gallery/ab-gallery.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/discovery-gallery/ab-gallery.css?v=2">
+<script src="assets/discovery-gallery/ab-gallery.js?v=2" defer></script>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -1761,18 +1761,13 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
 
 <header class="d-hero ab-hero ab-preview litg-hero pn-hero-compare pn-hero-compare--std">
   <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">Above and Beyond</span></div>
-  <!-- Pass 2 Release 3 (founder approval, 30 Oct 2026): the shared Before -> Possible component
-       pn-compare v1.2, hero standard. Same garden, one framing (0 px): as it is, then two pods.
-       The slider uses copies of the two legacy pictures with the faint visible mark removed
-       (atlas-tools/build-disc016-hero-mark-removal.py; routine edit, Governance 2.0 Rule 3,
-       governance/DISC-016-HERO-MARK-REMOVAL-2026-10-30.json). The sources and
-       their other uses on this page are unchanged. -->
-  <figure class="pn-compare pn-compare--hero" id="abHeroCompare" data-start="100" data-subject="the garden" data-line-fade-under="#dHeroCopy" style="--pnc-focus:65% 50%">
+  <!-- Shared Before/Possible slider with a new Possible concept for Above and Beyond. -->
+  <figure class="pn-compare pn-compare--hero" id="abHeroCompare" data-start="100" data-subject="the garden" data-line-fade-under="#dHeroCopy" style="--pnc-focus:62% 50%">
     <div class="pn-compare__stage">
       <div class="pn-compare__possible">
         <picture>
-          <source type="image/webp" srcset="assets/disc016/img/DISC-016-HERO-POSSIBLE-FINAL-960.webp 960w, assets/disc016/img/DISC-016-HERO-POSSIBLE-FINAL-1408.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
-          <img id="dHeroImg" class="on" src="assets/disc016/img/DISC-016-HERO-POSSIBLE-FINAL.jpg" width="1408" height="768" decoding="async" alt="The garden as it could be: two timber pods raised above the lawn, joined in the air by a rope bridge, with a climbing net up to one and a curved slide down from the other.">
+          <source type="image/webp" srcset="assets/disc016/img/treehouse-possible-960.webp 960w, assets/disc016/img/treehouse-possible-1408.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
+          <img id="dHeroImg" class="on" src="assets/disc016/img/treehouse-possible.jpg" width="1408" height="768" decoding="async" alt="Garden concept showing one raised timber treehouse with a dark roof, picture window and straight stair beside a mature oak.">
         </picture>
       </div>
       <div class="pn-compare__before">
@@ -1786,7 +1781,7 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
       <p class="pn-compare__tag is-before" aria-hidden="true">Before</p>
       <p class="pn-compare__tag is-possible" aria-hidden="true">Possible</p>
       <input class="pn-compare__range" type="range" min="0" max="100" step="1" value="100" aria-describedby="abHeroCompareKeys"
-             aria-label="Compare the garden as it is and with raised timber pods above the lawn. Higher values show more of the garden before."
+             aria-label="Compare the garden before and with a contemporary timber treehouse. Higher values show more of the garden before."
              aria-valuetext="Showing the garden before">
     </div>
     <div class="pn-compare__bar"><span>AI-generated illustration</span>
@@ -1802,16 +1797,16 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
   <div class="d-hero-copy in" id="dHeroCopy"><h1>Above and Beyond</h1></div></header>
 
 <main id="pn-main">
-<section id="raised-gallery" class="lg-gx ab-gallery" aria-labelledby="raised-gallery-title">
-  <h2 class="lg-gx-h" id="raised-gallery-title">Explore raised garden structures</h2>
-  <nav class="lg-gx-switch ab-gallery-switch" aria-label="Choose a raised garden structure route">
-    <a class="lg-gx-opt is-on" href="#raised-ready" aria-current="true" data-raised-choice="ready"><span class="lg-gx-t">Published models</span><span class="lg-gx-d">Treehouses and raised playhouses with listed prices.</span><span class="lg-gx-n">7 makers</span></a>
-    <a class="lg-gx-opt" href="#raised-custom" data-raised-choice="custom"><span class="lg-gx-t">Custom Treehouses</span><span class="lg-gx-d">Get a build quote or commission a design.</span><span class="lg-gx-n">2 ways to proceed</span></a>
-    <a class="lg-gx-opt lg-gx-opt--guide" href="#practical-questions"><span class="lg-gx-t">Before you build</span><span class="lg-gx-d">Check height, access, trees and planning.</span><span class="lg-gx-n">Read the guide <span aria-hidden="true">↓</span></span></a>
+<section id="raised-gallery" class="lg-gx ab-gallery" aria-label="Explore Above and Beyond">
+  <nav class="lg-gx-switch ab-gallery-switch" aria-label="Explore Above and Beyond">
+    <a class="lg-gx-opt" href="#raised-custom" aria-controls="raised-custom" data-raised-choice="custom"><span class="lg-gx-t">Custom Treehouses</span><span class="lg-gx-d">Bespoke designs and projects built in Ireland.</span></a>
+    <a class="lg-gx-opt" href="#raised-ready" aria-controls="raised-ready" data-raised-choice="ready"><span class="lg-gx-t">Raised Playhouses</span><span class="lg-gx-d">Ready-made and made-to-order play structures.</span></a>
+    <a class="lg-gx-opt lg-gx-opt--guide" href="#raised-information" aria-controls="raised-information" data-raised-choice="information"><span class="lg-gx-t">Information</span><span class="lg-gx-d">Trees, access, height and planning.</span></a>
   </nav>
 
   <div class="pn-dg lg-dg">
-    <section id="raised-ready" class="ab-gallery-panel" aria-label="Published models" data-raised-panel="ready">
+    <section id="raised-ready" class="ab-gallery-panel" aria-labelledby="raised-ready-label" data-raised-panel="ready" tabindex="-1">
+      <h2 class="ab-panel-title" id="raised-ready-label">Raised Playhouses</h2>
       <div class="dg-bar ab-sort" hidden><label for="ab-sort-order">Sort</label>
         <select class="dg-sel" id="ab-sort-order"><option value="maker">Maker A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select>
       </div>
@@ -1873,9 +1868,8 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
           <a class="dg-link" href="https://timbertrove.com/collections/playhouses-treehouses/products/hide-out-treehouse">View product</a>
         </article></li>
       </ul>
-    </section>
-    <section id="raised-custom" class="ab-gallery-panel" aria-label="Custom Treehouses" data-raised-panel="custom">
-      <div class="ab-custom-options">
+      <p class="lg-gx-foot">Prices are published examples and can change. Confirm price, delivery, fitting and availability with the maker.</p>
+      <div class="ab-custom-options ab-playhouse-quote">
         <section id="raised-quote" aria-labelledby="raised-quote-label">
           <h3 id="raised-quote-label" class="ab-custom-label">Build quote</h3>
           <article class="dg-tile">
@@ -1887,6 +1881,23 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
             <a class="dg-link" href="#who-builds-these">Read maker notes</a>
           </article>
         </section>
+      </div>
+    </section>
+    <section id="raised-custom" class="ab-gallery-panel" aria-labelledby="raised-custom-label" data-raised-panel="custom" tabindex="-1">
+      <h2 class="ab-panel-title" id="raised-custom-label">Custom Treehouses</h2>
+      <p class="ab-panel-intro">Explore treehouses and elevated retreats built in Ireland, from a private garden room to an architect-designed woodland hideaway.</p>
+      <div class="ab-custom-options ab-built-photos">
+        <section aria-labelledby="raised-garden-room-label">
+          <h3 id="raised-garden-room-label" class="ab-custom-label">Built in Ireland</h3>
+          <article class="dg-tile">
+            <figure class="dg-media"><img src="assets/img/de115143d8931901.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Raised timber garden room on posts with a wide deck, timber stairs and wire balustrade."><span class="dg-chip">Project photograph</span></figure>
+            <p class="dg-cap">Photograph courtesy of Forest Wild / Plan Eden</p>
+            <h4 class="dg-name">Raised Garden Room</h4>
+            <p class="dg-meta">Forest Wild / Plan Eden</p>
+            <p>A timber room and terrace on independent posts, with a full-width deck and a straight flight of steps.</p>
+            <a class="dg-link" href="#who-builds-these">Read maker notes</a>
+          </article>
+        </section>
         <section id="raised-design" aria-labelledby="raised-design-label">
           <h3 id="raised-design-label" class="ab-custom-label">Design only</h3>
           <article class="dg-tile">
@@ -1894,17 +1905,31 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
             <p class="dg-cap">Photograph courtesy of <a href="https://www.forestwildtreehouses.ie/">Forest Wild / Plan Eden</a></p>
             <h4 class="dg-name">Raised Retreat with Wraparound Deck</h4><p class="dg-meta">Forest Wild / Plan Eden</p>
             <div class="dg-row"><span class="dg-fig">From €30,000</span><span class="dg-scope">Indicative starting build budget for a basic structure</span></div>
-            <p>Commission a design from Forest Wild and arrange construction with a separate builder. The photo shows a previously built project.</p>
-            <a class="dg-link" href="https://www.forestwildtreehouses.ie/">Visit designer</a>
+            <p>An Irish example from Forest Wild / Plan Eden. Their current PlotNua listing is for design and consultancy, with construction arranged separately.</p>
+            <a class="dg-link" href="https://www.forestwildtreehouses.ie/">Visit Forest Wild</a>
           </article>
         </section>
       </div>
+      <h3 class="ab-reference-title">More projects built in Ireland</h3>
+      <ul class="ab-references" role="list">
+        <li><a href="https://www.fernwood.eco/stay/on-the-farm/stilt-house">The Stilt House, Connemara</a><p>MarMar Architects’ contemporary woodland cabin at Fernwood, raised on independent stilts. Hospitality case study.</p></li>
+        <li><a href="https://www.blueforest.com/treehouses/wild-atlantic-treehouse/">Wild Atlantic Treehouse</a><p>Blue Forest’s private Irish coastal commission, with a lookout deck and a glazed floor panel.</p></li>
+        <li><a href="https://www.cottagesforcouples.ie/our-cottages/treehouse-3-at-grove-house/">Grove House Treehouse 3, West Cork</a><p>A woodland guest retreat approached by footbridge. Hospitality case study.</p></li>
+        <li><a href="https://www.glampingireland.ie/accommodation/the-treehouse/">Teapot Lane Treehouse, Leitrim</a><p>An adults’ woodland retreat with a mature tree through the deck. Hospitality case study.</p></li>
+      </ul>
     </section>
   </div>
-
-  <p class="lg-gx-foot">One example per maker. Prices are published examples and can change. Confirm the price, delivery, fitting and availability with the maker.</p>
-  <p class="lg-gx-show ab-gallery-links"><a href="#garden-brief">Try the maker finder</a><a href="#who-builds-these">Read all maker notes</a></p>
 </section>
+<section id="raised-information" class="ab-information" aria-labelledby="raised-information-label" data-raised-panel="information" tabindex="-1">
+  <div class="article ab-information-intro">
+    <h2 class="ab-panel-title" id="raised-information-label">Information</h2>
+    <nav aria-label="Treehouse guide">
+      <a href="#practical-questions">Trees, safety and access</a>
+      <a href="#the-one-number">Height and planning</a>
+      <a href="#who-builds-these">Maker notes</a>
+      <a href="#garden-brief">Garden brief</a>
+    </nav>
+  </div>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">Can you build a treehouse in an Irish garden?</h2>
@@ -2889,8 +2914,6 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
   </section>
 
 </div>
-</main>
-
 <section class="pb-preview pd-close reveal" id="your-next-step" aria-labelledby="ab-routes-h">
   <div class="pd-close-card">
     <div class="lg-chapter" id="lg-ch06"><span class="lg-plot" aria-hidden="true"><span>06</span></span><p class="lg-kicker">Two ways to take the next step</p></div>
@@ -2915,6 +2938,9 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
     </div>
   </div>
 </section>
+
+</section>
+</main>
 
 <section class="related reveal">
   <h2>Related Discoveries</h2>
