@@ -48,7 +48,7 @@ SUBLINES = {
     "downsize-without-moving": "Reconfigure the home you already own",
 }
 
-CARD = re.compile(r'<a\b[^>]*\bclass="(?:home-discovery-card|lib-card)"[^>]*>.*?</a>', re.S)
+CARD = re.compile(r'<a\b[^>]*\bclass="(?:home-discovery-card|lib-card)(?: [^"]*)?"[^>]*>.*?</a>', re.S)
 ROUTE = re.compile(r'\bhref="(?:\./|/)?discovery-([a-z0-9-]+)\.html(?:#[^"]*)?"')
 CARD_TITLE = re.compile(r'(<span class="(?:home-discovery-name|lib-title)">).*?(</span>)', re.S)
 H1 = re.compile(r'(<h1\b[^>]*>).*?(</h1>)', re.S | re.I)
@@ -72,7 +72,7 @@ def render_discovery_listing(html):
                 card = library_line.sub(lambda tag: tag[1] + line + tag[2], card, count=1)
             else:
                 card = CARD_TITLE.sub(lambda tag: tag.group() +
-                                      '<span class="home-discovery-name discovery-card-subline" style="display:block;font-size:.72em;line-height:1.15">' +
+                                      '<span class="discovery-card-subline" style="display:block;font-size:.72em;line-height:1.15">' +
                                       line + '</span>', card, count=1)
         return card
     return CARD.sub(rename, html)
