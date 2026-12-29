@@ -1,0 +1,66 @@
+{
+  "decision": "PN-FDR-2026-12-29-LIVING-GARDEN-BIOBUILDS-EXTERIORS",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-29",
+  "page": "discovery-living-in-the-garden.html",
+  "statement": "ok i approve all four AI exteriors for Nest 24, Serenity, Sanctuary and Bloom. Submit them through the protected release and send me the GitHub run to approve.",
+  "scope": "Four exact AI exterior illustrations on their matching BIOBUILDS Garden Homes listings.",
+  "items": [
+    {
+      "asset": "assets/img/biobuilds-nest-24-exterior-ai.jpg",
+      "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42",
+      "atlas_product_id": "rec30WJRNrhVjDtkf",
+      "collection": "homes",
+      "organisation": "BIOBUILDS",
+      "product": "Nest 24",
+      "original_sha256": "1150100e6685fce857c936843d4e3694d0e5be5372ad417be7e649fd464ddf35",
+      "reference_inputs": [
+        "pn-bio-nest-yakisugi.2x37bppif_8-8.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 1835e056188aa259a1aa4cd712c69d8df2842d1c354a7ad7673914b3513df624)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/nest-yakisugi.2x37bppif_8-8.jpg",
+      "visible_caption": "AI concept illustration based on the published design. Details may vary."
+    },
+    {
+      "asset": "assets/img/biobuilds-serenity-exterior-ai.jpg",
+      "sha256": "0dc3cfd3f6b7a41d7048a6fc6d0d14495fe46c942e505b59907368c16f8be53f",
+      "atlas_product_id": "reczLG8Iw4k7TY2Nq",
+      "collection": "homes",
+      "organisation": "BIOBUILDS",
+      "product": "Serenity",
+      "original_sha256": "458d3234006efb1695005808470acddfab5cf3e3504a3b07c7c30531de1c4797",
+      "reference_inputs": [
+        "pn-bio-serenity-yakisugi.08kkbys8pu-cb.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 8abd20cb78d50966115a0ccd6179c4d74e5e4a9331ce1b57ad602c6756feaa7e)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/serenity-yakisugi.08kkbys8pu-cb.jpg",
+      "visible_caption": "AI concept illustration based on the published design. Details may vary."
+    },
+    {
+      "asset": "assets/img/biobuilds-sanctuary-exterior-ai.jpg",
+      "sha256": "302ae0dc1f1e7f5e7f6a862b7f152463e84f39b9246fdc6919db647dc16feddf",
+      "atlas_product_id": "recV5stNWzbeL1L7A",
+      "collection": "homes",
+      "organisation": "BIOBUILDS",
+      "product": "Sanctuary",
+      "original_sha256": "7707445f6c53ff428d05dcc051ad0866cf6b3fe8cd028e1665e95da6d1d636cd",
+      "reference_inputs": [
+        "pn-bio-sanctuary-yakisugi.3bmb90v7gly3d.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 0243b139d332aaa14134ab9abfa9aa9bc2d44247c766d149af63525494977de8)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/sanctuary-yakisugi.3bmb90v7gly3d.jpg",
+      "visible_caption": "AI concept illustration based on the published design. Details may vary."
+    },
+    {
+      "asset": "assets/img/biobuilds-bloom-exterior-ai.jpg",
+      "sha256": "1bf17351e18f35087a469ffbee04703d8ac90139e5ccd5d17a7de6a8dc33e99c",
+      "atlas_product_id": "recjdCtvV26NtbNA0",
+      "collection": "homes",
+      "organisation": "BIOBUILDS",
+      "product": "Bloom",
+      "original_sha256": "d77ecf24ae502ade38b6559063070229db3a9f630e00682ca3a959b02b09fa8c",
+      "reference_inputs": [
+        "pn-bio-bloom-yakisugi.0merehtb690zy.preview.jpg (downscaled BIOBUILDS supplier configurator exterior used as a geometry reference; SHA-256 a382e2505b743c9064bff9b998a32f6c72ab969b2fb35c6b56b28f90d972e564)"
+      ],
+      "reference_source": "https://www.biobuilds.com/_next/static/immutable/media/bloom-yakisugi.0merehtb690zy.jpg",
+      "visible_caption": "AI concept illustration based on the published design. Details may vary."
+    }
+  ]
+}
