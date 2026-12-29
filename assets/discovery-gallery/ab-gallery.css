@@ -195,3 +195,52 @@ body.pn-id.pn-pd .d-hero.ab-preview.pn-hero-compare .pn-compare__note { display:
 }
 
 @media (max-width:640px) { .ab-custom-options { grid-template-columns:1fr; } }
+
+/* Discovery entry and the three detail panels */
+body.pn-id.pn-pd .ab-gallery { padding-bottom:clamp(28px,4vw,56px); }
+body.pn-id.pn-pd .ab-gallery::after { content:none; }
+.ab-gallery .ab-gallery-switch { margin:0; }
+.ab-gallery .lg-gx-opt {
+  align-content:start;
+  gap:8px;
+  min-height:104px;
+  border-radius:8px;
+  box-shadow:inset 0 2px 0 var(--acc);
+}
+.ab-gallery .lg-gx-opt.is-on { box-shadow:inset 0 2px 0 var(--acc); }
+.ab-gallery .lg-gx-opt.is-on::after,
+.ab-gallery .lg-gx-t::before { content:none; }
+.ab-gallery .lg-gx-t { font-size:clamp(23px,3vw,34px); }
+.ab-gallery-panel, .ab-information { scroll-margin-top:85px; }
+.ab-gallery-panel { margin-top:clamp(28px,5vw,56px); }
+.ab-information[hidden] { display:none !important; }
+.ab-gallery .ab-panel-title, .ab-information .ab-panel-title {
+  margin:0 0 8px;
+  font:400 clamp(29px,4vw,46px)/1.08 var(--p4-serif, Georgia, serif);
+}
+.ab-gallery .ab-panel-title, .ab-reference-title { color:#F2EBE0; }
+.ab-panel-intro { max-width:64ch; margin:0 0 24px; color:#E7DED0; }
+.ab-gallery .ab-built-photos .dg-media img { object-fit:cover; }
+.ab-gallery .ab-playhouse-quote { margin-top:32px; }
+.ab-reference-title { margin:34px 0 12px; }
+.ab-references {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 28px;
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.ab-references li { border-top:1px solid #53675A; padding:14px 0; }
+.ab-references a { color:#F2EBE0; font-weight:600; text-underline-offset:.2em; }
+.ab-references p { margin:5px 0 0; color:#E7DED0; font-size:.9375rem; }
+.ab-information-intro { padding-top:clamp(24px,4vw,48px); }
+.ab-information-intro nav { display:flex; flex-wrap:wrap; gap:.65rem 1.25rem; }
+.ab-information-intro a { color:inherit; text-underline-offset:.2em; }
+.ab-information [id], .ab-gallery [id] { scroll-margin-top:85px; }
+
+@media (max-width:640px) {
+  .ab-gallery .ab-gallery-switch { grid-template-columns:1fr; }
+  .ab-gallery .lg-gx-opt { min-height:0; gap:4px; }
+  .ab-references { grid-template-columns:1fr; }
+}
