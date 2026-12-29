@@ -413,6 +413,357 @@
       "review_status": "Colin MacAulay approved the revised private preview for publication on 29 December 2026."
     },
     {
+      "asset": "assets/disc026/revamp/hero-possible.jpg",
+      "sha256": "85db8e70fb5c57bea791c0f7a529d92e8e68c391137179e7765081d02d60b6a1",
+      "bytes": 613207,
+      "pixels": [
+        1536,
+        837
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua’s future energy concept: integrated carport, wired-grid flow visualisation and a ground-source cutaway.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "hero-possible",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Edit the supplied single Irish home image into a spectacular near-future 'house as a power station' concept artwork, for the Possible layer of a matched before/after slider. Match existing house geometry, relative position of all architectural anchors, camera perspective, field of view, stone facade, garden path, people and hedgerows. Keep the wide ~1.835:1 shape. Architectural editorial realism with intentional high-end visual effects, at warm cinematic blue hour. The house feels extraordinary because you can trace the energy. Replace the bolt-on-looking freestanding canopy on the right with a much more integrated visually elegant built-to-fit solar carport: a low single-slope warm charcoal canopy whose inner edge clearly continues out from the existing brick wing's eaves, coherent with the lines of the main home, with a slender dark edge beam, warm timber soffit, and an outer support fixed to a low matching brick pier. Solar glass panels across its top. Leave the carport open with a silver EV charging under it and equipment tangible. Above house: keep broad solar arrays and add a compact and visible sculptural vertical-axis helical micro-wind turbine on the far right of the roof ridge, blades upright, futuristic experimental concept, with a tiny soft halo. Right horizon: show a distant recognisable slender electricity transmission pylon and a low faintly lit substation behind the hedge, clear against the sky, at about 84 percent across the image and 30 percent down, at realistic distant scale. Show a clearly legible glowing warm amber electricity route from the house's meter on the brick wing, branching to charger and solar carport, then over the hedge toward the distant pylon in one elegant rising luminous flow with a few transparent wave-like concentric pulses tracking along a thin luminous cable path. Make the pylon and energy reaching it one of the central graphic features, instantly legible even at thumbnail. Amber gold lines have bright core and subtle stand-out halo. In the lower centre foreground create a dramatic but clean X-RAY CUTAWAY below the intact lawn, like looking through transparent upper soil in a bounded window: rich soil cross section with a turquoise glowing serpentine horizontal geothermal pipe array and a warmer orange return flowing back to a compact ground-source heat-pump manifold in the utility garage, visibly separate from the electricity route. Remove the existing outdoor fan box, as the ground-source heat pump is indoors. Keep the ground loop in the central foreground with enough margin below the pipes so it is fully visible on mobile. Show slight coloured reflected light but no fire, lightning bolts or storm. Ensure the rooftop turbine blades have headroom and the pylon is away from the very edge. Balance the amber paths above ground and turquoise loops below so both read strongly. No text, titles, logos, floating UI, callout boxes, or extra panels. One cohesive image. Key concept is roof, underground and grid connected visually.",
+      "reference_inputs": [
+        {
+          "filename": "hero-possible.jpg",
+          "sha256": "7156e55cf189f5793ec381f4d62818a85a4ed155888b2fc41e7551598d3e794f",
+          "what": "PlotNua’s preceding AI-generated retrofit illustration, used as the camera and house reference."
+        }
+      ],
+      "original": {
+        "filename": "exec-1200f866-08d8-467c-856d-889b1fea5a74.png",
+        "sha256": "68f0727a237ff5deec9485faeefc7af8130a9158c43a5af180ad52342d86d6aa",
+        "pixels": [
+          1698,
+          926
+        ]
+      },
+      "derivative": {
+        "process": "Full-frame sips resize to 1536 × 837 with JPEG quality 87",
+        "sha256": "85db8e70fb5c57bea791c0f7a529d92e8e68c391137179e7765081d02d60b6a1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Input was PlotNua’s own AI illustration."
+      },
+      "visible_caption": "AI-generated illustration · Future energy concept",
+      "permitted_surfaces": [
+        "discovery",
+        "library-card",
+        "homepage"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc026/revamp/solar-carport.jpg",
+      "sha256": "3a30cf5e2ba784603be80ff4aebb22025f3cce2a1127ade98006bff6ecc65e12",
+      "bytes": 356140,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the Solar Carports Ireland listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "solar-carport",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Single landscape 4:3 photoreal editorial architectural photograph for a premium Irish home-energy gallery. A genuine looking residential solar carport as a residential solar product type, invented unbranded example based on common public descriptions, no duplication of any particular supplier photo. Frame slightly from above and front, standalone single-bay dark graphite steel and warm timber solar carport installed next to a modest contemporary Irish brick home. Clearly show blue-black photovoltaic glass panels as the canopy roof, tidy discreet gutters, quiet believable beams, one silver EV plugged into a compact wall charger under the canopy. Render realistic local materials, rain-darkened driveway, pleasant cloudy Irish daylight and a clipped garden hedge. Keep focus on the carport, enough edge margin for different crops. No people, text, logo, electric glow, graphic effects, watermarks or extra panels outside the canopy.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-d13fc294-7676-4a1d-b903-f7956478721f.png",
+        "sha256": "2a417547522b8b8ea4c6373b3584a6bb27f056d73538f1c292bfe7cdf9c0679b",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full-frame sips resize to 960 × 720 with JPEG quality 87",
+        "sha256": "3a30cf5e2ba784603be80ff4aebb22025f3cce2a1127ade98006bff6ecc65e12"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://solarcarportsireland.ie/residential-carports/"
+    },
+    {
+      "asset": "assets/disc026/revamp/pinergy.jpg",
+      "sha256": "2927ecc3cc1901bde7a9f5bc5444b8460514d1e85369da8826ccfae7c4f882fc",
+      "bytes": 81627,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the Pinergy listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "pinergy",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "2927ecc3cc1901bde7a9f5bc5444b8460514d1e85369da8826ccfae7c4f882fc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://pinergy.ie/a-smarter-home-in-meath/"
+    },
+    {
+      "asset": "assets/disc026/revamp/solar-nrg.jpg",
+      "sha256": "ddfc466e5e2d6ebb2518cc63bd6dda9fd59d43f395feb6871f1eaad34aeec830",
+      "bytes": 41968,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the Solar NRG listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "solar-nrg",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "ddfc466e5e2d6ebb2518cc63bd6dda9fd59d43f395feb6871f1eaad34aeec830"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://www.solarnrg.ie/projects/"
+    },
+    {
+      "asset": "assets/disc026/revamp/superhomes.jpg",
+      "sha256": "5b5b347ff74f17f8ed7b7f5a5bb2532108107a2ebceb2a1b76818dc0ee341205",
+      "bytes": 89541,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the Electric Ireland Superhomes listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "superhomes",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "5b5b347ff74f17f8ed7b7f5a5bb2532108107a2ebceb2a1b76818dc0ee341205"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://electricirelandsuperhomes.ie/case-study/1950s-home-transformed-to-a1-ber-with-electric-ireland-superhomes/"
+    },
+    {
+      "asset": "assets/disc026/revamp/eurotech.jpg",
+      "sha256": "9fd0ad1de45e76f9423b5a4df9027c483c9f07f7eff199f72b7b9068c41cda4c",
+      "bytes": 47743,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the Eurotech Renewables listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "eurotech",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "9fd0ad1de45e76f9423b5a4df9027c483c9f07f7eff199f72b7b9068c41cda4c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://eurotechrenewables.ie/projects/heritage-heating-system/"
+    },
+    {
+      "asset": "assets/disc026/revamp/ohme.jpg",
+      "sha256": "4d5b2eb89b6d9a37660bcc9eafdfb431a291488e8c34591361d9fa489bbc1951",
+      "bytes": 85059,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the ePower · Ohme Home Pro listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "ohme",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "4d5b2eb89b6d9a37660bcc9eafdfb431a291488e8c34591361d9fa489bbc1951"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://www.epower.ie/product-category/ev-chargers/"
+    },
+    {
+      "asset": "assets/disc026/revamp/zappi.jpg",
+      "sha256": "a05edf5888417a08e93d675c1f4abee6b929fdc52f1d9dab5ddc01f988671f8f",
+      "bytes": 49032,
+      "pixels": [
+        504,
+        504
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original editorial illustration accompanying the myenergi · zappi GLO listing.",
+      "decision_ref": "PN-FDR-2026-12-29-POWER-STATION-REVAMP",
+      "product_key": "zappi",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create a single photoreal architectural photography CONTACT SHEET in landscape ratio 3:2, made from EXACTLY six completely independent rectangular photographs in a rigid 3 columns by 2 rows grid. Equal exact thirds of total width, equal exact halves of total height. Edge-to-edge straight hard joins, absolutely no white gutters, no text, captions, logos, graphics, or overlapping / merged scenes. Each cell has the main subject centred, generous visual padding around it, usable on its own as a gallery image. Authentic Irish homes, achievable real domestic energy upgrades, striking but understated editorial photo realism, overcast natural daylight, real materials and scale. Row 1 left: modest two-storey County Meath detached house with slate pitched roof, a neat large rectangular array of modern black solar PV panels and natural green hedgerows, based on the type of solar-and-battery project Pinergy describes. Row 1 centre: useful close three-quarter view of a contemporary home battery in a tidy Dublin domestic garage, off-white vertically stacked battery and a distinct small inverter above, credible neat conduit and no exposed wires, based on the type of installation described by Solar NRG. Row 1 right: outdoor air-to-water heat pump unit with distinct dark fan grille, on equipment feet at the side of a modest renovated mid-century rendered Irish house, paving and greenery, based on the type of retrofit Electric Ireland Superhomes undertakes. Row 2 left: indoors in a country-house plant room, upright ground-source heat-pump cabinet with neat insulated pipework and closed loop manifold, inspired by a ground-source project from Eurotech Renewables (no actual brand shown). Row 2 centre: On light brick Irish driveway wall, a small black Ohme Home Pro-style smart EV wallbox with a muted tiny display in the upper half, tethered black cable neatly hung underneath, close enough to read as real hardware, parked car only glimpse. Row 2 right: compact screenless flat-faced graphite myenergi zappi GLO-style charger with softly rounded corners and restrained tiny light, dark grey EV plugged in on renovated contemporary Irish home driveway. Keep all six compositions materially and architecturally distinct. Based on public descriptions of the product types. These are fresh settings and independent editorial visualisations.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-85678f32-74e4-4261-9bd5-0d5a3fa2cf14.png",
+        "sha256": "daf27285aeafdad35ce8eb9653f2d0b65e3b9b5e82b36557dd02d3638f85abb3",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "derivative": {
+        "process": "Crop the corresponding grid cell with 4 px margin, export JPEG with FFmpeg quality factor 3",
+        "sha256": "a05edf5888417a08e93d675c1f4abee6b929fdc52f1d9dab5ddc01f988671f8f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original generation informed by public descriptions. No supplier photograph was supplied as an image input."
+      },
+      "visible_caption": "AI-generated illustration · Approved photography pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder approved publication of the final illustrated revamp on 29 December 2026.",
+      "product_source": "https://www.myenergi.com/ie/product/zappi-glo/"
+    },
+    {
       "asset": "assets/disc031/img/swim-supplier-carlingford-gym.jpg",
       "sha256": "3ede0622776b9df2e67ecddc3798e440e8639f64b0bbd93c92b2a256d0985680",
       "bytes": 270638,
