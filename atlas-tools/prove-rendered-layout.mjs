@@ -45,7 +45,14 @@ function firstArtist() {
   return [];
 }
 const PAGES = (opt('--pages') ? opt('--pages').split(',') : ['index.html', 'plotart/index.html', 'plotart/gallery/index.html', 'plotart/artworks/index.html',
-  'plotart/spaces/index.html', 'discoveries.html', ...firstArtist()]).filter(p => existsSync(path.join(ROOT, p)));
+  'plotart/spaces/index.html', 'discoveries.html',
+  'discovery-natural-swimming-garden.html',
+  'discovery-natural-swimming-garden-plant-led.html',
+  'discovery-natural-swimming-garden-hybrid.html',
+  'discovery-natural-swimming-garden-compact.html',
+  'discovery-natural-swimming-garden-before-you-dig.html',
+  'discovery-natural-swimming-garden-examples.html',
+  ...firstArtist()]).filter(p => existsSync(path.join(ROOT, p)));
 const VIEWPORTS = [['desktop', 1440, 900], ['tablet', 820, 1180], ['mobile', 390, 844]];
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',

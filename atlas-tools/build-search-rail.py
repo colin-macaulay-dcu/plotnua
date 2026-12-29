@@ -217,7 +217,8 @@ pages = sorted(set(pages + ["index.html"]))
 # 38 since DISC-040 The Home You Build (release candidate prepared 10 Nov 2026; founder release approval required).
 # 39 since garden-saunas-ireland.html, the Garden Saunas in Ireland guide (founder instruction, 12 Nov 2026;
 #    local build, founder release approval required), entered the sitemap.
-EXPECTED_PAGES = 39
+# 45 includes Downsize Without Moving and the five Natural Swimming Garden detail pages.
+EXPECTED_PAGES = 45
 if len(pages) != EXPECTED_PAGES:
     die("expected %d public pages, found %d — refusing to guess the rail scope. "
         "If a public page was added or removed, update EXPECTED_PAGES "
