@@ -132,10 +132,8 @@
     {
       "title": "The Borrowed Garden",
       "card": "discovery-the-borrowed-garden.html",
-      "image": "assets/img/75f721f0513e4f37.jpg",
-      "alt": "A grower crouching beside raised vegetable beds picking tomatoes into a basket, with the homeowner reading on the patio behind.",
-      "why": "The arrangement actually working: someone growing, the homeowner still enjoying their own garden. The previous card showed beds alone; the selector rule would have chosen 59d566ff7c3a50e8, the open lawn 'before anything is planted'.",
-      "previous": "assets/img/e5ecf61c22bb13db.jpg"
+      "textOnly": true,
+      "why": "The image-free Borrowed Garden noticeboard and its Library entry use text-only cards."
     },
     {
       "title": "A Home for Art",

@@ -62,11 +62,6 @@ PAGES = {
         "Your home",
         "Check this against your own door. No address required.",
         [("Could my home work?", "disc027-neighbourhood-parcel-house.html", True)]),
-    "discovery-the-borrowed-garden.html": (
-        "Your garden",
-        "Whether you have the ground or want to grow on it, check it in a few questions.",
-        [("Check your garden", "disc025-borrowed-garden-check.html?start=1", True),
-         ("Check your interest", "disc025-borrowed-garden-grower-check.html?start=1", False)]),
 }
 
 HERO_END = re.compile(r'(<header class="d-hero[^"]*"[\s\S]*?</header>)(\s*<p class="pn-hero-note[^"]*">[\s\S]*?</p>)?')
