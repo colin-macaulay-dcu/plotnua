@@ -1,0 +1,116 @@
+.driveway-parking {
+  --surface: #222f28;
+  --line: #425449;
+  --ink: #f3efe3;
+  --muted: #c0c9bd;
+  --leaf: #a1dbab;
+  --lime: #f2dc9b;
+  --aqua: #a7d8c6;
+  background: #1a231f;
+  color: var(--ink);
+  font: 16px/1.48 Arial, sans-serif;
+}
+.driveway-parking .wrap { width: min(1220px, calc(100% - 72px)); margin-inline: auto; }
+.driveway-parking :is(h1,h2,h3,h4,p,figure) { margin: 0; }
+.driveway-parking :is(h1,h2,h3,h4,summary) { font-family: Georgia, serif; font-weight: 400; line-height: 1.12; color: var(--ink); }
+.driveway-parking img { display: block; width: 100%; }
+.driveway-parking a:focus-visible, .driveway-parking summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.driveway-parking .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-block: 34px 30px; }
+.driveway-parking .action {
+  --accent: var(--leaf);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 96px;
+  padding: 16px 21px;
+  border: 1px solid var(--accent);
+  border-top-width: 3px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.driveway-parking .action:last-child { --accent: var(--lime); }
+.driveway-parking .action:hover { background: #2b3a31; }
+.driveway-parking .action strong { font-size: clamp(1.05rem, 2.1vw, 1.43rem); }
+.driveway-parking .action span { color: var(--accent); font-size: .86rem; }
+.driveway-parking .gallery { padding-bottom: 42px; scroll-margin-top: 85px; }
+.driveway-parking .gallery h2 { font-size: clamp(1.8rem, 3.8vw, 3rem); }
+.driveway-parking .gallery .group-head {
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  margin-bottom: 12px;
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.driveway-parking .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.driveway-parking .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.driveway-parking .card figure { position: relative; flex: none; aspect-ratio: 16/10; max-height: 218px; overflow: hidden; background: #172019; }
+.driveway-parking .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.driveway-parking .badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #151c19e8;
+  color: var(--ink);
+  font-size: .69rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.driveway-parking .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.driveway-parking .card-body h4 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.driveway-parking .card-body .meta { color: var(--leaf); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .67rem; }
+.driveway-parking .card-body .detail { color: var(--muted); font-size: .87rem; line-height: 1.4; }
+.driveway-parking .card-body .links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; padding-top: 2px; }
+.driveway-parking .card-body a { color: var(--ink); font-size: .85rem; text-decoration: underline; text-decoration-color: var(--aqua); text-underline-offset: 3px; }
+.driveway-parking .info { padding: 32px 0 74px; }
+.driveway-parking .back { display: inline-block; margin-bottom: 24px; color: var(--aqua); text-underline-offset: 4px; }
+.driveway-parking .info h1 { margin-bottom: 22px; font-size: clamp(2.1rem, 5vw, 4.2rem); }
+.driveway-parking .intro { color: var(--muted); max-width: 62ch; margin: -8px 0 24px; }
+.driveway-parking .info-hero { position: relative; overflow: hidden; margin-bottom: 20px; border-radius: 13px; }
+.driveway-parking .info-hero img { height: auto; aspect-ratio: 2.4; object-fit: cover; }
+.driveway-parking .info-hero .badge { top: auto; bottom: 12px; left: 12px; }
+.driveway-parking .guide { border: 1px solid var(--line); background: var(--surface); border-radius: 13px; }
+.driveway-parking .guide details { scroll-margin-top: 85px; }
+.driveway-parking .guide details + details { border-top: 1px solid var(--line); }
+.driveway-parking .guide summary { display: flex; justify-content: space-between; gap: 15px; padding: 17px 20px; cursor: pointer; font-size: 1.25rem; list-style: none; }
+.driveway-parking .guide summary::-webkit-details-marker { display: none; }
+.driveway-parking .guide summary::after { content: "+"; color: var(--lime); font: 1.3rem Arial, sans-serif; }
+.driveway-parking .guide details[open] summary::after { content: "−"; }
+.driveway-parking .panel { padding: 0 20px 20px; max-width: 88ch; color: #d5ddd1; }
+.driveway-parking .panel p + p { margin-top: 11px; }
+.driveway-parking .panel li { margin-bottom: 9px; }
+.driveway-parking .panel a { color: var(--aqua); }
+@media (max-width: 850px) {
+  .driveway-parking .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .driveway-parking .wrap { width: calc(100% - 32px); }
+  .driveway-parking .actions { gap: 9px; padding-block: 22px; }
+  .driveway-parking .action { min-height: 83px; padding: 12px 10px; }
+  .driveway-parking .action span { font-size: .77rem; }
+  .driveway-parking .cards { grid-template-columns: 1fr; }
+  .driveway-parking .card figure { aspect-ratio: 16/9; max-height: 210px; }
+  .driveway-parking .gallery .group-head { padding-top: 18px; }
+  .driveway-parking .info-hero img { aspect-ratio: 1.6; }
+}
+
+.driveway-parking .card-body .meta { color: var(--lime); }
+.driveway-parking .card img { object-position: 50% 54%; }
+@media (min-width: 720px) and (orientation: landscape) {
+  body.pn-id.pn-pd .hc-hero.pn-hero-compare .d-hero-copy h1 { max-width: 19ch; }
+}
+
+.hc-property-illustration { width: min(100%, 410px); margin: 20px auto 16px; }
+.hc-property-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+.hc-property-illustration figcaption { margin-top: 6px; font-size: .75rem; }

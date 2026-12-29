@@ -1870,8 +1870,131 @@ const SELF_BUILD_DISCOVERY_IMAGES = [
   }
 ];
 
-const ORIGINAL_CONCEPT_DECISIONS = [SELF_BUILD_DISCOVERY_REVAMP, POOL_DISCOVERY_REVAMP, ENERGY_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...SELF_BUILD_DISCOVERY_IMAGES, ...ENERGY_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+const DRIVEWAY_DISCOVERY_REVAMP = 'PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER';
+const DRIVEWAY_DISCOVERY_IMAGES = [
+  {
+    "sha256": "b5355f1ba713b94df11e54f46398132bb0c9f499c9eb5d4abe3d1876dcb5104a",
+    "asset": "assets/disc022/img/driveway-tudor.jpg",
+    "original_sha256": "a93d903070f3103bf87117f5d7a287bdfc40b85d2ebc6a6220d55bc24fa896cd",
+    "product_key": "tudor",
+    "organisation": "Tudor Engineers",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of a two-tier parking system with a car on the upper tray and a second car partly below floor level.",
+    "reference": "https://www.tudorengineers.ie/car-stackers/",
+    "title": "View the stacker range",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "92c5cf14e026332e8642904c294747e6d465d9bce5ea3a8df2e08a4a457871cc",
+    "asset": "assets/disc022/img/driveway-parkmatic.jpg",
+    "original_sha256": "9ad4cf6866919b8e85e4e4aedae49d9ac75c1fafce9823eea337400a3f444d5f",
+    "product_key": "parkmatic",
+    "organisation": "Parkmatic Ireland",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of one car raised on a steel platform above another in a covered parking bay.",
+    "reference": "https://www.parkmatic.ie/double-stacker-car-park-construction/",
+    "title": "View the Double Stacker",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "769c831cb8a60dc28a567f2264db2e448f4c0be20a95c67808c470ba810bf319",
+    "asset": "assets/disc022/img/driveway-premier.jpg",
+    "original_sha256": "dcc551e586e1baee7cde771bceaa985d7ee71e833a70f89d823bda7fff55b0fb",
+    "product_key": "premier",
+    "organisation": "Premier Lifts",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of a driveway platform rising from a recessed concrete lift chamber.",
+    "reference": "https://www.lifts.ie/vehicle-lifts",
+    "title": "View hidden garage lifts",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "d750cf8527298dcd58244895bccb522ccec3aaa4b27ecec312a82b11b02c0f8d",
+    "asset": "assets/disc022/img/driveway-cardok.jpg",
+    "original_sha256": "699a30587d17a9b4c62c5dce6257bf32d2c16d1ebf72880a00f96b4ff00f3705",
+    "product_key": "cardok",
+    "organisation": "Cardok",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of two cars on vertically stacked platforms, with the upper platform open to the sky.",
+    "reference": "https://cardok.com/wp-content/uploads/2025/02/CARDOK-Multi-3000-6000-EN.pdf",
+    "title": "View the Multi specification (PDF)",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "c2ba5e9a34ea0eb470c81072ba7b27e5b5900ed70b8439afa167e5a1774a232f",
+    "asset": "assets/disc022/img/driveway-idealpark.jpg",
+    "original_sha256": "63f8c7072ad9160034b1ac945b2d2e54bbdd4486e93f38e8c530f5ed743b3d72",
+    "product_key": "idealpark",
+    "organisation": "IdealPark",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of a closed vehicle lift cover blending into the stone forecourt of an Alpine farmhouse.",
+    "reference": "https://www.idealpark.com/Products/Projects/From-maso-to-luxury-residence-Italy/",
+    "title": "See the Alpine farmhouse project",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "6cf5ac70a3fede65808bcfaf6dc4969de02f28778f36dc08ae7b92118a0c02c5",
+    "asset": "assets/disc022/img/driveway-spr.jpg",
+    "original_sha256": "3d676166379233ddf9fd304f47f7ac857311e4910fea7920f1cf8617e35194a9",
+    "product_key": "spr",
+    "organisation": "Parking Lift Solutions",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of a vehicle platform between two parking levels in a compact courtyard.",
+    "reference": "https://www.parkingliftsolutions.co.uk/parking-lifts/spr-car-platform-lift",
+    "title": "View the SPR platform",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  },
+  {
+    "sha256": "de04b89596f48d04f6bb555004fd758dadef50d4037bfef5544eb4d4db5e51a4",
+    "asset": "assets/disc022/img/driveway-turntable.jpg",
+    "original_sha256": "412a60d1ed173c64bd884da07d289ce1872e411c29b14183e287dfe5720438da",
+    "product_key": "turntable",
+    "organisation": "Electro Automation",
+    "caption": "AI-generated illustration",
+    "alt": "AI illustration of an estate car on a circular turntable set flush into a paved driveway.",
+    "reference": "https://www.electroautomation.com/product/roi/vehicle-turntables",
+    "title": "View vehicle turntables",
+    "ai_inputs": [],
+    "decision": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-hidden-cars.html"
+  }
+];
+
+const ORIGINAL_CONCEPT_DECISIONS = [DRIVEWAY_DISCOVERY_REVAMP, SELF_BUILD_DISCOVERY_REVAMP, POOL_DISCOVERY_REVAMP, ENERGY_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...SELF_BUILD_DISCOVERY_IMAGES, ...DRIVEWAY_DISCOVERY_IMAGES, ...ENERGY_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -3313,7 +3436,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
-      if (cardException?.decision === SELF_BUILD_DISCOVERY_REVAMP) {
+      if (cardException?.decision === SELF_BUILD_DISCOVERY_REVAMP || cardException?.decision === DRIVEWAY_DISCOVERY_REVAMP) {
         for (const page of onPages) {
           if (page !== cardException.page) {
             missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
@@ -3321,12 +3444,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
           }
           const html = readFileSync(join(ROOT, page), 'utf8');
           const asset = `src="${r.asset}"`;
-          const card = selfBuildIllustrationCard(html, cardException);
+          const card = discoverySupplierIllustrationCard(html, cardException);
           const maker = cardException.organisation.replaceAll('&', '&amp;');
           if (html.split(asset).length !== 2 || !card?.includes(`<h4>${maker}</h4>`) ||
               !card.includes(`href="${cardException.reference}"`) || !card.includes(cardException.caption) ||
               !card.includes(`alt="${cardException.alt}"`) || r.product_source !== cardException.reference)
-            missing.push(`${r.asset}: the self-build illustration needs its company, source and AI disclosure`);
+            missing.push(`${r.asset}: the Discovery illustration needs its company, source and AI disclosure`);
         }
         continue;
       }
@@ -3740,7 +3863,7 @@ function podsIllustrationCard(html, card) {
   return article.includes(`data-pod-design="${card.product_key}"`) ? article : null;
 }
 
-function selfBuildIllustrationCard(html, card) {
+function discoverySupplierIllustrationCard(html, card) {
   const entries = html.match(/<article class="card">[\s\S]*?<\/article>/g) ?? [];
   const matches = entries.filter(entry => entry.includes(`src="${card.asset}"`));
   return matches.length === 1 ? matches[0] : null;
@@ -3835,8 +3958,8 @@ function associationText(html, asset) {
               ? aboveIllustrationCard(html, card)
               : card.decision === FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION
                 ? hiddenShelterIllustrationCard(html, card)
-                : card.decision === SELF_BUILD_DISCOVERY_REVAMP
-                  ? selfBuildIllustrationCard(html, card)
+                : (card.decision === SELF_BUILD_DISCOVERY_REVAMP || card.decision === DRIVEWAY_DISCOVERY_REVAMP)
+                  ? discoverySupplierIllustrationCard(html, card)
                   : null
           : null;
         const win = pinnedCard || associationText(html, r.asset);

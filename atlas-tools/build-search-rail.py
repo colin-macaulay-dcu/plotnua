@@ -218,7 +218,7 @@ pages = sorted(set(pages + ["index.html"]))
 # 39 since garden-saunas-ireland.html, the Garden Saunas in Ireland guide (founder instruction, 12 Nov 2026;
 #    local build, founder release approval required), entered the sitemap.
 # 46 includes Downsize Without Moving, the Borrowed Garden guide and five Natural Swimming Garden detail pages.
-EXPECTED_PAGES = 53  # Includes the five Power Station discovery detail pages.
+EXPECTED_PAGES = 54  # Includes the Car Stackers & Driveway Lifts guide.
 if len(pages) != EXPECTED_PAGES:
     die("expected %d public pages, found %d — refusing to guess the rail scope. "
         "If a public page was added or removed, update EXPECTED_PAGES "

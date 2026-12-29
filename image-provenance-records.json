@@ -69,6 +69,307 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc022/img/driveway-tudor.jpg",
+      "sha256": "b5355f1ba713b94df11e54f46398132bb0c9f499c9eb5d4abe3d1876dcb5104a",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 158154,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "tudor",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. An Irish modern private garage interior, eye-level from the entrance. An independent two-car pit stacker in the style of a WÖHR Parklift: dark galvanised steel uprights and silver corrugated trays, charcoal estate car on a raised tray with a second car visible on the lower tray partly below floor level in a properly lined concrete pit. Clear physical distinction between levels, both cars fully within the system. Reinforced concrete side walls, utilitarian realistic equipment.",
+      "reference_inputs": [],
+      "product_source": "https://www.tudorengineers.ie/car-stackers/",
+      "original": {
+        "filename": "exec-d5618473-5f86-4806-bef6-79b049893f37.png",
+        "sha256": "a93d903070f3103bf87117f5d7a287bdfc40b85d2ebc6a6220d55bc24fa896cd",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "b5355f1ba713b94df11e54f46398132bb0c9f499c9eb5d4abe3d1876dcb5104a"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-parkmatic.jpg",
+      "sha256": "92c5cf14e026332e8642904c294747e6d465d9bce5ea3a8df2e08a4a457871cc",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 161377,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "parkmatic",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. A compact Irish covered parking bay with a practical double parking stacker: above-ground steel frame, a single raised wheel platform carrying a small silver hatchback, and a dark saloon parked on the concrete slab directly below. Full front three-quarter view and visible steel support posts, low-key commercial garage lighting. No pit and no unrelated parked cars. This is a general visualisation of a double stacker.",
+      "reference_inputs": [],
+      "product_source": "https://www.parkmatic.ie/double-stacker-car-park-construction/",
+      "original": {
+        "filename": "exec-712d4b20-af00-4fab-9faa-754255c0a782.png",
+        "sha256": "9ad4cf6866919b8e85e4e4aedae49d9ac75c1fafce9823eea337400a3f444d5f",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "92c5cf14e026332e8642904c294747e6d465d9bce5ea3a8df2e08a4a457871cc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-premier.jpg",
+      "sha256": "769c831cb8a60dc28a567f2264db2e448f4c0be20a95c67808c470ba810bf319",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 184100,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "premier",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. A private modern Irish home with a concealed vehicle platform in the driveway. The lift platform is shown partway above the concrete-lined parking pit to reveal its function, with a single parked estate car on its deck and a matching hardscape roof cover on slender uprights. Keep cover supported and realistic. Wide driveway with paving and clipped hedges, soft overcast daylight. No people; no installed project claims.",
+      "reference_inputs": [],
+      "product_source": "https://www.lifts.ie/vehicle-lifts",
+      "original": {
+        "filename": "exec-069f3217-054a-47a5-986f-1ac4ece223b9.png",
+        "sha256": "dcc551e586e1baee7cde771bceaa985d7ee71e833a70f89d823bda7fff55b0fb",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "769c831cb8a60dc28a567f2264db2e448f4c0be20a95c67808c470ba810bf319"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-cardok.jpg",
+      "sha256": "d750cf8527298dcd58244895bccb522ccec3aaa4b27ecec312a82b11b02c0f8d",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 163404,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "cardok",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Original photoreal editorial architectural concept image, landscape 4:3. A two-deck hydraulic parking lift in a concrete-lined residential driveway well; the entire mechanism MUST have exactly two steel car decks, one above the other. The top deck doubles as the flush paved driveway panel when the lift is closed. In this scene the decks are raised to illustrate operation. A silver estate car sits on the exposed upper deck, open to the sky with absolutely NO roof or canopy above that car and no posts extending above the paved upper deck. Below it a second dark saloon on the lower steel deck is clearly visible at driveway height. Both cars point in the same direction. Visible credible steel supports between the two decks are limited to that gap. View from side at a slight perspective, full width of the assembly and both vehicles entirely in frame, generous room for cropping. Contemporary unbranded Irish private drive, cloudy natural light, no signs, logos, text, people or annotations. This is a new image, not a reconstruction of any supplier photo.",
+      "reference_inputs": [],
+      "product_source": "https://cardok.com/wp-content/uploads/2025/02/CARDOK-Multi-3000-6000-EN.pdf",
+      "original": {
+        "filename": "exec-86669e64-ac04-4252-b951-1590c67b1e4e.png",
+        "sha256": "699a30587d17a9b4c62c5dce6257bf32d2c16d1ebf72880a00f96b4ff00f3705",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "d750cf8527298dcd58244895bccb522ccec3aaa4b27ecec312a82b11b02c0f8d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-idealpark.jpg",
+      "sha256": "c2ba5e9a34ea0eb470c81072ba7b27e5b5900ed70b8439afa167e5a1774a232f",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 242474,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "idealpark",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. An underground parking access lift at a renovated traditional farmhouse in the Dolomites. Wide three-quarter exterior editorial view. Subtle flush, rectangular stone-paved lift hatch set into a textured rural forecourt, narrow precise perimeter seam and matching finish, covered lift closed, authentic Alpine farmhouse in weathered timber and stone behind, distant mountains, subdued alpine daylight. Inspired by a published case study, use a distinct composition.",
+      "reference_inputs": [],
+      "product_source": "https://www.idealpark.com/Products/Projects/From-maso-to-luxury-residence-Italy/",
+      "original": {
+        "filename": "exec-e1abce29-d5fc-4322-9969-0102248fd412.png",
+        "sha256": "63f8c7072ad9160034b1ac945b2d2e54bbdd4486e93f38e8c530f5ed743b3d72",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "c2ba5e9a34ea0eb470c81072ba7b27e5b5900ed70b8439afa167e5a1774a232f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-spr.jpg",
+      "sha256": "6cf5ac70a3fede65808bcfaf6dc4969de02f28778f36dc08ae7b92118a0c02c5",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 170557,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "spr",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. A short-travel vehicle platform lift connecting a lower parking level and a slightly higher courtyard. Show a single unoccupied compact car on a steel platform with side posts and safety barriers at the landing edges, the platform above the lower level and between two defined concrete landings. Small contemporary urban courtyard in Ireland, neutral colour palette, realistic lift installation concept.",
+      "reference_inputs": [],
+      "product_source": "https://www.parkingliftsolutions.co.uk/parking-lifts/spr-car-platform-lift",
+      "original": {
+        "filename": "exec-cda8ab3c-04b9-4ca2-a582-e0eb013d63f5.png",
+        "sha256": "3d676166379233ddf9fd304f47f7ac857311e4910fea7920f1cf8617e35194a9",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "6cf5ac70a3fede65808bcfaf6dc4969de02f28778f36dc08ae7b92118a0c02c5"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
+      "asset": "assets/disc022/img/driveway-turntable.jpg",
+      "sha256": "de04b89596f48d04f6bb555004fd758dadef50d4037bfef5544eb4d4db5e51a4",
+      "pixels": [
+        1050,
+        787
+      ],
+      "bytes": 210202,
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua original concept illustration of the parking arrangement linked in the Discovery.",
+      "decision_ref": "PN-FDR-2026-12-29-HIDDEN-CARS-MAKEOVER",
+      "product_key": "turntable",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Create one original photoreal editorial architectural illustration for an Irish parking design gallery. Landscape 4:3, generous composition that can crop to 16:10, true scale, matte daylight and physically coherent structures. Do not copy a supplier photograph. No words, badges or watermarks. A convincing flush circular automotive turntable integrated into a tight Irish residential courtyard, from a slightly elevated three-quarter angle. The circular galvanised deck with subtle concentric textures is fully visible around a compact dark estate car angled towards the exit. Contemporary pale paving, restrained house and plantings, matching ground level, clearly circular outline. No pit, no rotating motion effects.",
+      "reference_inputs": [],
+      "product_source": "https://www.electroautomation.com/product/roi/vehicle-turntables",
+      "original": {
+        "filename": "exec-3c9fb222-43f5-422f-b956-7004503015e7.png",
+        "sha256": "412a60d1ed173c64bd884da07d289ce1872e411c29b14183e287dfe5720438da",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame scaled to 1050 px wide and encoded as JPEG",
+        "sha256": "de04b89596f48d04f6bb555004fd758dadef50d4037bfef5544eb4d4db5e51a4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-only generation. No supplier photograph was used as an image input."
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Colin MacAulay approved the private preview for publication on 29 December 2026."
+    },
+    {
       "asset": "assets/disc040/img/self-build-don.jpg",
       "sha256": "9661c8cc8d036810212fe11f462fe6c597d29a26d1c3af9d3cf91cb689d4c2cc",
       "pixels": [
