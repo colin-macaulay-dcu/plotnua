@@ -563,9 +563,21 @@ body.pn-id.pn-pd #hs-questions{ margin-top:clamp(18px,2vw,28px); }
   body.pn-id.pn-pd .hs-hero .d-hero-copy .intro{ margin-top:10px; }
   body.pn-id.pn-pd .hs-hero .pn-compare--hero{ --pnc-focus:76% 55%; }
 }
-body.pn-id.pn-pd .hs-section{ margin:0; }
-body.pn-id.pn-pd .hs-section img{ display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--p4-line); }
-body.pn-id.pn-pd .hs-section figcaption{ margin-top:12px; }
+body.pn-id.pn-pd .hs-section,
+body.pn-id.pn-pd .hs-photo{ margin:0; }
+body.pn-id.pn-pd .hs-section img,
+body.pn-id.pn-pd .hs-photo img{ display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--p4-line); }
+body.pn-id.pn-pd .hs-section figcaption,
+body.pn-id.pn-pd .hs-photo figcaption{ margin-top:12px; }
+body.pn-id.pn-pd .hs-photo-pair{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,3vw,32px);
+}
+body.pn-id.pn-pd .hs-photo--garden{ margin-top:clamp(20px,4vw,48px); }
+@media(max-width:640px){
+  body.pn-id.pn-pd .hs-photo-pair{ grid-template-columns:minmax(0,1fr); }
+}
 </style>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
@@ -699,6 +711,10 @@ body.pn-id.pn-pd .hs-section figcaption{ margin-top:12px; }
         <p class="ns-turn">We have yet to verify a supplier that installs and services residential shelters in the Republic of Ireland. Here&rsquo;s what overseas manufacturers offer and what would determine whether a shelter could work on an Irish site.</p>
       </div>
     </div>
+    <figure class="hs-photo hs-photo--garden">
+      <img src="assets/disc038/img/DISC-038-FINISHED-GARDEN-1200.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A closed hatch set flush into a stone patio beside an Irish garden.">
+      <figcaption class="or-cap"><strong>A shelter entrance in a finished Irish garden.</strong> AI-generated illustration based on published shelter descriptions.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -765,6 +781,16 @@ body.pn-id.pn-pd .hs-section figcaption{ margin-top:12px; }
       </picture>
       <figcaption class="or-cap">In section: how a family shelter is laid out under a garden, from the entrance stair to the plant room and the escape hatch. AI-generated illustration (vector drawing made with Claude). Not to scale; not a specific product or installation.</figcaption>
     </figure>
+    <div class="hs-photo-pair">
+      <figure class="hs-photo">
+        <img src="assets/disc038/img/DISC-038-ROUND-INTERIOR-1200.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A curved shelter interior with a small kitchen, dining table and sofa.">
+        <figcaption class="or-cap"><strong>Round family shelter interior.</strong> AI-generated illustration based on published shelter descriptions.</figcaption>
+      </figure>
+      <figure class="hs-photo">
+        <img src="assets/disc038/img/DISC-038-MODULAR-INTERIOR-1200.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A rectangular shelter interior with fold-down bunks, storage and bench seating.">
+        <figcaption class="or-cap"><strong>Compact modular shelter interior.</strong> AI-generated illustration based on published shelter descriptions.</figcaption>
+      </figure>
+    </div>
     <figure class="or-diagram reveal">
       <svg viewBox="0 0 960 420" role="img" aria-labelledby="hsPlanT hsPlanD">
         <title id="hsPlanT">A generic plan of a family shelter for four to six people. Not to scale, and not any specific product.</title>
@@ -999,6 +1025,10 @@ body.pn-id.pn-pd .hs-section figcaption{ margin-top:12px; }
       <li><span class="rg-check-k">Neighbours</span><span class="rg-check-t">Deep excavation near a boundary can affect neighbouring walls and foundations. Talk early, and let the engineer plan the temporary works.</span></li>
     </ul>
     <p class="or-cap reveal">In practice, a shelter is most likely to suit a larger, well-drained site with good access, such as a rural house, a detached house with side access, or a new build where one can be designed in from the start.</p>
+    <figure class="hs-photo">
+      <img src="assets/disc038/img/DISC-038-DELIVERY-1200.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="A crane lifts a cylindrical shelter shell beside a rural Irish house.">
+      <figcaption class="or-cap"><strong>A prefabricated shelter arriving on site.</strong> AI-generated illustration based on published shelter descriptions.</figcaption>
+    </figure>
 
     <div class="pd-head reveal" style="margin-top:clamp(40px,5vw,72px)">
       <span class="pd-kicker">Indicative international prices</span>
