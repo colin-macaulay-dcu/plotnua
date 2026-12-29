@@ -13,7 +13,7 @@ telephone number, Eircode, house number or markup; dates only; only the allowed 
 No monetisation field is accepted: the snapshot cannot carry a tier, a featured date or an account, and listings are
 shown newest first, by date only.
 
-The shared gallery links to the two listing categories and to a separate information panel.
+The Discovery links to the two noticeboard views and a separate information page.
 Contact between participants is NOT switched on: listings carry a reference and the page says contact opens later.
 
   python3 atlas-tools/build-garden-board.py                build into the repository
@@ -122,7 +122,7 @@ def form():
             '<div class="gb-two"><div><label class="gb-l" for="gbType">Type of space</label><select id="gbType" name="space_type" required><option value="">Choose&hellip;</option>%s</select></div>'
             '<div><label class="gb-l" for="gbWhen">When</label><select id="gbWhen" name="availability" required><option value="">Choose&hellip;</option>%s</select></div></div>'
             '<label class="gb-l" for="gbText">A short description</label>'
-            '<textarea id="gbText" name="description" minlength="20" maxlength="400" required placeholder="What the space is like, or what you are looking for." aria-describedby="gbCount gbNo"></textarea>'
+            '<textarea id="gbText" name="description" minlength="20" maxlength="400" required placeholder="Describe your garden, or tell us a little about yourself and what you hope to grow." aria-describedby="gbCount gbNo"></textarea>'
             '<div class="gb-count" id="gbCount" aria-live="polite">0 / 400</div>'
             '<p class="gb-no" id="gbNo">Please leave out names, addresses, Eircodes, phone numbers and e-mail addresses.</p>'
             '<label class="gb-l" for="gbEmail">Your e-mail address (private)</label>'
@@ -133,38 +133,84 @@ def form():
             '<input type="hidden" name="t" value="">'
             '<button class="gb-btn" type="submit">Send for review</button>'
             '<p class="gb-result" id="gbResult" role="status" aria-live="polite" hidden></p>'
-            '</form></details>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
+            '</form><p class="gb-no"><a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></details>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
 
 
-def body(listings, gallery, empty_cards, guide):
+EXAMPLES = {
+    "have": (
+        ("Two raised beds", "South Dublin", "Two sunny beds beside the lawn are free this spring. There is a tap nearby and side-gate access by arrangement. I’d be happy for someone to grow vegetables and herbs here.",
+         "assets/img/faeb58a1d6a8ed1a-960w.webp"),
+        ("A corner of the lawn", "Co. Kildare", "I have a sunny patch that could take a small vegetable bed. Evenings or weekends suit for access. We could start with one growing season.", ""),
+    ),
+    "want": (
+        ("A first vegetable patch", "North Dublin", "I’m a beginner with a few pots on my balcony. I’d love a small patch for beans, lettuce and herbs within cycling distance. I can bring my own tools and visit at weekends.", ""),
+        ("Room to grow for the season", "Co. Wicklow", "I’ve grown vegetables for a few years and now live in a flat. I’m looking for a bed or two for potatoes and greens. I can visit a couple of evenings a week.", ""),
+    ),
+}
+
+
+def examples():
+    cards = []
+    for kind, notices in EXAMPLES.items():
+        for title, area, description, photo in notices:
+            image = ('<img class="bg-example-photo" src="%s" loading="lazy" decoding="async" width="960" height="524" '
+                     'alt="AI illustration of raised vegetable beds beside a lawn.">' % E(photo)) if photo else ""
+            cards.append(
+                '<li class="gb-card is-%s" data-example-kind="%s">%s'
+                '<p class="gb-kind">Example only</p><h3 class="gb-where">%s<span>%s</span></h3>'
+                '<p class="gb-text">%s</p></li>' % (kind, kind, image, E(title), E(area), E(description))
+            )
+    return ('<section class="bg-examples" aria-labelledby="gbExampleTitle">'
+            '<h2 class="gb-h2" id="gbExampleTitle">Example notices</h2>'
+            '<p>Fictional examples to help you write your own notice.</p>'
+            '<ul class="gb-list" role="list">%s</ul></section>' % "".join(cards))
+
+
+def add_cards():
+    return """<ul class="bg-card-grid" role="list" aria-label="Add a notice">
+      <li class="bg-slot" data-slot="have"><a href="#post-have">
+        <span class="bg-card-type">Space to share <span aria-hidden="true">+</span></span>
+        <span class="bg-card-fields"><span>General area</span><span>Type of space</span><span>Availability</span></span>
+        <strong>Offer a growing space &rarr;</strong>
+      </a></li>
+      <li class="bg-slot" data-slot="want"><a href="#post-want">
+        <span class="bg-card-type">Looking for space <span aria-hidden="true">+</span></span>
+        <span class="bg-card-fields"><span>General area</span><span>Space you need</span><span>Availability</span></span>
+        <strong>Post what you’re looking for &rarr;</strong>
+      </a></li>
+    </ul>"""
+
+
+def body(listings):
     counties = sorted({l["county"] for l in listings})
     cards = "".join(card(l) for l in listings)
     preview = '<p class="gb-preview">Private preview &middot; not public</p>' if PREVIEW else ""
-    gallery = gallery.replace('href="borrowed-garden-board.html#', 'href="#')
-    empty_cards = empty_cards.replace('href="borrowed-garden-board.html#', 'href="#')
     return ('<main class="gb bg-notice" id="pn-main">\n'
-            '<div class="bg-notice-heading">%s\n'
-            '  <h1>The Borrowed Garden</h1>\n'
-            '  <p>Share a garden patch or find somewhere nearby to grow.</p>\n'
-            '</div>\n%s\n'
+            '<header class="bg-notice-heading">%s\n'
+            '  <a class="bg-sub-back" href="discovery-the-borrowed-garden.html">← The Borrowed Garden</a>'
+            '  <h1 id="gbTitle">Garden noticeboard</h1>\n'
+            '</header>\n'
+            '<nav class="bg-board-links" aria-label="The Borrowed Garden pages">\n'
+            '  <a href="borrowed-garden-board.html?view=have" data-board-side="have">Space to share</a>\n'
+            '  <a href="borrowed-garden-board.html?view=want" data-board-side="want">Looking for space</a>\n'
+            '  <a href="borrowed-garden-information.html">Information</a>\n'
+            '</nav>\n'
             '<div class="gb-body">\n'
             '  <section id="gb-results" aria-labelledby="gbResultsTitle">\n'
-            '  <span class="gb-route-anchor" id="space-to-share"></span><span class="gb-route-anchor" id="looking-for-space"></span>\n'
-            '  <div class="gb-results-head"><h2 class="gb-h2" id="gbResultsTitle">All listings</h2>'
-            '<a id="gbAll" href="#gb-results" hidden>See all listings</a></div>\n'
-            '  <div class="gb-filters" role="group" aria-label="Filter the noticeboard">\n'
+            '  <div class="gb-results-head"><h2 class="gb-h2" id="gbResultsTitle">Live notices</h2></div>\n'
+            '  <div class="gb-filters" role="group" aria-label="Filter the noticeboard"%s>\n'
             '    <div><label class="gb-l" for="gbFCounty">County</label><select id="gbFCounty"><option value="">All counties</option>%s</select></div>\n'
             '    <div><label class="gb-l" for="gbFArea">Area</label><select id="gbFArea" disabled><option value="">All areas</option></select></div>\n'
             '  </div>\n'
             '  <p class="gb-showing" id="gbShowing" aria-live="polite"></p>\n'
             '  <ul class="gb-list" id="gbList" role="list">%s</ul>\n'
-            '  <p class="gb-empty" id="gbEmpty">No listings yet.</p>\n'
-            '  %s\n' 
+            '  <p class="gb-empty" id="gbEmpty">No live notices yet.</p>\n'
             '  </section>\n'
             '  %s\n'
-            '  <span class="gb-route-anchor" id="post-have"></span><span class="gb-route-anchor" id="post-want"></span>\n'
             '  %s\n'
-            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, empty_cards, guide, form()))
+            '  %s\n'
+            '</div>\n</main>\n' % (preview, "" if listings else " hidden", "".join("<option>%s</option>" % E(c) for c in counties),
+                                     cards, examples(), add_cards(), form()))
 
 
 PAGE_CSS = """<style>
@@ -173,8 +219,9 @@ body.pn-id.pn-pd .gb{ padding-bottom:clamp(56px,7vw,112px); }
 body.pn-id.pn-pd .gb-preview{ display:inline-block; margin:0 0 18px; padding:6px 10px; border:1px solid #CF8566; color:#F0C2A9; font:700 11px/1 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; }
 #post{ scroll-margin-top:90px; }
 body.pn-id.pn-pd .gb-body{ padding-top:0; }
-#gb-results, #board-information, .gb-route-anchor{ scroll-margin-top:100px; }
-.gb-route-anchor{ display:block; }
+#gb-results{ scroll-margin-top:100px; }
+.gb-filters[hidden]{ display:none; }
+.bg-examples{ margin-top:32px; }
 .gb-results-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 18px; margin-bottom:14px; }
 body.pn-id.pn-pd .gb-results-head a{ color:#CFE0B4; }
 body.pn-id.pn-pd .gb-limits summary{ cursor:pointer; font-weight:700; color:var(--p4-ivory); }
@@ -238,45 +285,44 @@ PAGE_JS = """<script>
 (function () {
   var list = document.getElementById('gbList'); if (!list) return;
   var cards = [].slice.call(list.querySelectorAll('.gb-card'));
-  var tiles = document.querySelectorAll('[data-board-side]');
-  var all = document.getElementById('gbAll'), heading = document.getElementById('gbResultsTitle');
-  var information = document.getElementById('board-information');
+  var links = document.querySelectorAll('[data-board-side]');
+  var slots = document.querySelectorAll('[data-slot]');
+  var examples = document.querySelectorAll('[data-example-kind]');
   var fc = document.getElementById('gbFCounty'), fa = document.getElementById('gbFArea');
   var showing = document.getElementById('gbShowing'), empty = document.getElementById('gbEmpty');
-  var slots = document.querySelectorAll('[data-slot]');
   var post = document.getElementById('post');
-  var kind = 'all';
-  function selectSide() {
-    var hash = window.location.hash;
-    if (hash === '#post' || hash === '#post-have' || hash === '#post-want') {
-      post.open = true;
-      var input = post.querySelector(hash === '#post-have' ? '[name="kind"][value="have"]' : '[name="kind"][value="want"]');
-      if (hash !== '#post' && input) input.checked = true;
-      return;
-    }
-    if (hash === '#board-information') {
-      information.open = true;
-      return;
-    }
-    var target = document.getElementById(hash.slice(1));
-    if (target && information.contains(target)) {
-      information.open = true;
-      requestAnimationFrame(function () { target.scrollIntoView(); });
-      return;
-    }
-    if (hash !== '#space-to-share' && hash !== '#looking-for-space' && hash && hash !== '#gb-results') return;
-    kind = hash === '#space-to-share' ? 'have' : hash === '#looking-for-space' ? 'want' : 'all';
-    heading.textContent = kind === 'have' ? 'Space to share' : kind === 'want' ? 'Looking for space' : 'All listings';
-    all.hidden = kind === 'all';
-    tiles.forEach(function (tile) {
-      if (tile.dataset.boardSide === kind) tile.setAttribute('aria-current', 'true');
-      else tile.removeAttribute('aria-current');
-    });
-    apply();
+  var view = new URLSearchParams(location.search).get('view');
+  var kind = view === 'have' || view === 'want' ? view : 'all';
+  var oldViews = { '#space-to-share': 'have', '#looking-for-space': 'want' };
+  if (Object.hasOwn(oldViews, location.hash)) kind = oldViews[location.hash];
+  if (/^#(?:board-information|short-answer|bg-[a-z-]+|explore-providers)$/.test(location.hash)) {
+    location.replace('borrowed-garden-information.html' + location.hash);
+    return;
+  }
+  var currentCards = cards.filter(function (card) { return kind === 'all' || card.dataset.kind === kind; });
+  var counties = [...new Set(currentCards.map(function (card) { return card.dataset.county; }))].sort();
+  fc.replaceChildren(new Option('All counties', ''), ...counties.map(function (county) { return new Option(county); }));
+  fc.closest('.gb-filters').hidden = !currentCards.length;
+  var title = kind === 'have' ? 'Space to share' : kind === 'want' ? 'Looking for space' : 'Garden noticeboard';
+  document.getElementById('gbTitle').textContent = title;
+  document.title = title + ' | The Borrowed Garden | PlotNua';
+  links.forEach(function (link) {
+    if (link.dataset.boardSide === kind) link.setAttribute('aria-current', 'page');
+  });
+  slots.forEach(function (slot) { slot.hidden = kind !== 'all' && slot.dataset.slot !== kind; });
+  examples.forEach(function (example) { example.hidden = kind !== 'all' && example.dataset.exampleKind !== kind; });
+  function openForm() {
+    var hash = location.hash;
+    if (hash !== '#post' && hash !== '#post-have' && hash !== '#post-want') return;
+    post.open = true;
+    var selected = hash === '#post-have' ? 'have' : hash === '#post-want' ? 'want' : kind;
+    var input = post.querySelector('[name="kind"][value="' + selected + '"]');
+    if (input) input.checked = true;
+    if (hash !== '#post') post.scrollIntoView();
   }
   function areas() {
     var c = fc.value, seen = {}, opts = ['<option value="">All areas</option>'];
-    cards.forEach(function (x) { if (c && x.dataset.county === c && !seen[x.dataset.area]) { seen[x.dataset.area] = 1; } });
+    currentCards.forEach(function (x) { if (c && x.dataset.county === c && !seen[x.dataset.area]) { seen[x.dataset.area] = 1; } });
     Object.keys(seen).sort().forEach(function (a) { var o = document.createElement('option'); o.textContent = a; opts.push(o.outerHTML); });
     fa.innerHTML = opts.join(''); fa.disabled = !c;
   }
@@ -286,24 +332,19 @@ PAGE_JS = """<script>
       var ok = (kind === 'all' || x.dataset.kind === kind) && (!c || x.dataset.county === c) && (!a || x.dataset.area === a);
       x.hidden = !ok; if (ok) n++;
     });
-    slots.forEach(function (slot) { slot.hidden = kind !== 'all' && slot.dataset.slot !== kind; });
     empty.hidden = n !== 0;
-    empty.textContent = cards.length ? 'No listings match these filters.' : 'No listings yet.';
-    showing.textContent = cards.length ? 'Showing ' + n + ' of ' + cards.length + ' listing' + (cards.length === 1 ? '' : 's') + '.' : '';
+    empty.textContent = currentCards.length ? 'No notices match these filters.' : 'No live notices yet.';
+    showing.textContent = currentCards.length ? 'Showing ' + n + ' of ' + currentCards.length + ' notice' + (currentCards.length === 1 ? '' : 's') + '.' : '';
   }
-  var infoTile = document.querySelector('.bg-gallery-tile[href="#board-information"]');
-  information.addEventListener('toggle', function () {
-    infoTile.setAttribute('aria-expanded', String(information.open));
-  });
-  window.addEventListener('hashchange', selectSide);
-  document.querySelector('.bg-notice').addEventListener('click', function (event) {
-    var link = event.target.closest('a[href^="#"]');
-    if (link && link.hash === window.location.hash) selectSide();
+  window.addEventListener('hashchange', openForm);
+  document.querySelector('.bg-card-grid').addEventListener('click', function (event) {
+    var link = event.target.closest('a');
+    if (link && link.hash === location.hash) openForm();
   });
   fc.addEventListener('change', function () { areas(); apply(); });
   fa.addEventListener('change', apply);
   apply();
-  selectSide();
+  openForm();
   var f = document.getElementById('gbForm'); if (!f) return;
   var t = f.querySelector('[name="t"]'); t.value = String(Date.now());
   var ta = document.getElementById('gbText'), cnt = document.getElementById('gbCount');
@@ -343,14 +384,9 @@ def page(shell, listings):
         t = re.sub(rx, lambda m: new, t, count=1)
     t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
     t = re.sub(r'<meta property="og:[^"]*" content="[^"]*">\n?|<meta name="twitter:[^"]*" content="[^"]*">\n?', "", t)
-    gallery = re.search(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN GALLERY · END -->", t, re.S)
-    slots = re.search(r"<!-- BORROWED GARDEN EMPTY CARDS · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN EMPTY CARDS · END -->", t, re.S)
-    guide = re.search(r"<!-- BORROWED GARDEN INFORMATION · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN INFORMATION · END -->", t, re.S)
-    if not gallery or not slots or not guide:
-        die("Discovery shell: Borrowed Garden gallery, blank cards or information missing")
     i = t.index('<header class="d-hero bg-hero')
     j = t.index('<footer>', i)
-    t = t[:i] + body(listings, gallery.group(1), slots.group(1), guide.group(1)) + "\n" + t[j:]
+    t = t[:i] + body(listings) + "\n" + t[j:]
     t = re.sub(r'^<link rel="(?:stylesheet" href="assets/identity/pn-compare|preload" as="image)[^\n]+\n', '', t, flags=re.M)
     t = re.sub(r'^<script src="assets/identity/pn-compare[^\n]+\n', '', t, flags=re.M)
     t = t.replace("</head>", PAGE_CSS + "</head>", 1)

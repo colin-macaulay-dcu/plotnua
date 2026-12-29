@@ -22,10 +22,10 @@
      "partner": false,
      "relationship": "",
      "offers": "A garden-share programme, Soil Mates, that pairs people who have a garden with people nearby who want to grow food. Each pairing receives a raised bed, compost, seeds and an online growing course.",
-     "where": "Dublin, where it has made pairings since 2022, with a programme in the Liberties, Dublin 8. Six local projects have been started through ChangeX, including Rush, Co. Dublin.",
+     "where": "Dublin, where it has made pairings since 2022, with a programme in the Liberties, Dublin 8.",
      "how": "A local volunteer coordinator matches garden owners with growers and introduces them at a pairing meeting.",
-     "evidence": "ChangeX and The Wheel (Community Roots job notice), checked 13 October 2026; ChangeX (Rush project), checked 16 September 2026",
-     "evidenceOldest": "2026-09-16"
+     "evidence": "ChangeX and The Wheel (Community Roots job notice), checked 13 October 2026",
+     "evidenceOldest": "2026-10-13"
     },
     {
      "code": "ORG-000203",
@@ -89,5 +89,13 @@
    ]
   }
  ],
- "review": []
+ "review": [
+  {
+   "org": "ORG-000202",
+   "field": "where",
+   "action": "WITHHELD",
+   "why": "time-sensitive; evidence 104 days old (> 90)",
+   "sentence": "Six local projects have been started through ChangeX, including Rush, Co. Dublin."
+  }
+ ]
 }
