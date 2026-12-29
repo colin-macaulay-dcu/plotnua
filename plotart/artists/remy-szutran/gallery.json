@@ -30,7 +30,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-29T14:13:44.711Z",
+  "approved_at": "2026-12-29T14:13:51.338Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-13T14:11:54.523Z",
   "licence_accepted_at": "2026-12-06T21:51:43.167Z",
@@ -38,7 +38,7 @@
   "permission_ref": "PA-PERM-ayd3bb5jh1d",
   "state": "approved",
   "test_note": null,
-  "version": "v5"
+  "version": "v6"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -102,7 +102,7 @@
    "ai_founder_decision": null,
    "ai_involvement": "none",
    "ai_note": null,
-   "availability": "available",
+   "availability": "sold",
    "d_cm": 4,
    "description": "Do I Look All Right? (120 × 100 cm) is a bold, multi-layered acrylic painting built up with palette knife impasto, drips, scrapes, and subtle gold accents. Centered around an expressive female face motif with a piercing gaze and hands with red nails, vibrant turquoise, pink, magenta, and red come together in a dynamic composition that shifts with natural and evening light. Painted by Irish-based artist and muralist Remy Szutran; comes ready to hang with painted edges and a signed Certificate of Authenticity.",
    "h_cm": 120,
