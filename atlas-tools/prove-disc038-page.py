@@ -16,7 +16,7 @@ Release candidate (Stage 6, prepared 10 Nov 2026), branch release-prep/disc038-h
   S7  the chapter 02 section illustration is kept, with a descriptive alt and its AI disclosure
   S8  supplier qualifications: no confirmed Irish supply, not a partner, no agreement, not a recommendation; no distributor,
       installer, certification, guarantee or endorsement wording
-  S9  planning and feasibility cautions: Class 3 excludes habitation, 30 m2, Section 5 (EUR 80), not legal advice,
+  S9  planning and feasibility cautions: Class 3 excludes habitation, 30 m2, Section 10 declaration (EUR 80; Section 5 until 26 Nov 2026), not legal advice,
       groundwater, radon; no blanket exemption wording
   S10 prices are advertised international prices, exclude delivery and installation, no maker has quoted, checked date
   S11 no form or form control (no-form route), the exploratory-status statement kept;
@@ -132,10 +132,16 @@ def check(s, files):
                 "our partner", "partnered with", "endorsed by", "approved installer", "we install", "we supply"):
         need(bad not in low, "S8 distributor or endorsement wording: " + bad)
     # S9
-    for must in ("not for human habitation", "30 m2", "Section 5 declaration", "€80", "not legal or planning advice", "Groundwater", "Radon"):
+    for must in ("not for human habitation", "30 m2", "Section 10 declaration", "€80", "not legal or planning advice", "Groundwater", "Radon"):
         need(must.replace("m2", "m²") in flat or must.replace("m2", "m 2") in flat, "S9 planning or feasibility caution missing: " + must)
     for bad in ("no planning permission needed", "does not need planning", "always exempt", "guaranteed exempt", "no permission required"):
         need(bad not in low, "S9 blanket exemption wording: " + bad)
+    # 29 Dec 2026 (founder instruction): Section 10 of the 2024 Act replaced Section 5 on 26 Nov 2026. The old route may be
+    # named once, only to say that it was replaced; building control must stay a separate caution.
+    need(low.count("section 5") <= 1 and "26 November 2026" in flat
+         and not re.search(r"(?:for|get|request|seek) an? section 5|section 5 fee", low),
+         "S9 the replaced Section 5 route is presented as current")
+    need("Building control is separate" in flat, "S9 the building control caution is missing")
     # Stage 11: Class 3A is mentioned only with the caution that neither class permits an underground shelter.
     need("Class 3A" in flat and "Neither class should be read as permitting an underground shelter" in flat,
          "S9 Class 3A context or its caution missing")
@@ -228,6 +234,8 @@ def main():
             "S8": s.replace("Inclusion is not a recommendation", "PlotNua is the authorised distributor", 1),
             "S9 ": s.replace("Neither class should be read as permitting an underground shelter", "Class 3A allows a shelter", 1),
             "S9": s.replace("not for human habitation", "fine for living in", 1),
+            "S9  ": s.replace("for a Section 10 declaration", "for a Section 5 declaration", 1),
+            "S9   ": s.replace("Building control is separate", "Building control", 1),
             "S10": s.replace("None of these figures is a quote for an Irish installation", "Irish price confirmed", 1),
             "S10 ": s.replace("about twice the worldwide average", "about twice the European level", 1),
             "S10  ": s.replace("A shelter may reduce some risks", "A shelter reduces some risks", 1),
