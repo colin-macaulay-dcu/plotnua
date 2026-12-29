@@ -94,8 +94,14 @@ def strip(s):
     return s
 
 
-def apply(s, spec):
+POWER_STATION_SLOT = "<!-- Power Station journey follows the Discovery cards -->"
+
+
+def apply(s, spec, page=None):
     s = strip(s)
+    if page == "discovery-house-as-power-station.html" and s.count(POWER_STATION_SLOT) == 1:
+        at = s.index(POWER_STATION_SLOT) + len(POWER_STATION_SLOT)
+        return s[:at] + "\n\n" + block(*spec) + s[at:]
     m = HERO_END.search(s)
     if not m:
         raise SystemExit("hero not found")
@@ -116,7 +122,7 @@ def main():
                 raise SystemExit("journey missing for %s: %s" % (name, href))
         if mode == "--revert":
             p.write_text(strip(s), encoding="utf-8"); continue
-        want = apply(s, spec)
+        want = apply(s, spec, name)
         if mode == "--check":
             if want != s:
                 print("NOT APPLIED:", name); bad += 1
