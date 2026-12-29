@@ -55,6 +55,8 @@
 <link rel="stylesheet" href="assets/identity/pn-premium-discovery.css">
 <link rel="stylesheet" href="assets/identity/pn-header.css">
 <!-- PLOTNUA IDENTITY v1 · HEAD · END -->
+<link rel="stylesheet" href="assets/identity/pn-compare.css?v=1.3">
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/disc025/img/DISC-025-HERO-BEFORE-960.webp 960w, assets/disc025/img/DISC-025-HERO-BEFORE-1408.webp 1408w" imagesizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)" fetchpriority="high">
 
 <!-- Open Graph -->
 <meta property="og:type" content="article">
@@ -834,7 +836,7 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 </style>
 <link rel="stylesheet" href="assets/identity/pn-bg-editorial.css?v=1">
 <link rel="stylesheet" href="assets/components/pn-two-route.css?v=1">
-<link rel="stylesheet" href="assets/components/pn-borrowed-gallery.css?v=2">
+<link rel="stylesheet" href="assets/components/pn-borrowed-gallery.css?v=1">
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -893,52 +895,72 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
 <nav class="pn-hdr-dest" aria-label="Main"><details class="pn-hdr-menu" data-pn-menu><summary class="pn-hdr-menu-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-menu-l1" d="M3.5 6h13"/><path class="pn-menu-l2" d="M3.5 10h13"/><path class="pn-menu-l3" d="M3.5 14h13"/></svg><span>Menu</span></summary><div class="pn-hdr-panel"><a class="pn-hdr-btn is-secondary is-art" href="plotart/"><img class="pn-hdr-art" src="/assets/brand/plotart-logo-stacked.svg" width="22" height="22" alt="" decoding="async"><span>PlotArt</span></a><a class="pn-hdr-btn is-secondary is-grid" href="gridnua/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M7.6 2.75v14.5M12.4 2.75v14.5M2.75 7.6h14.5M2.75 12.4h14.5"/><rect class="pn-grid-core" x="8.2" y="8.2" width="3.6" height="3.6" rx=".8" fill="currentColor" stroke="none"/></svg><span>GridNua</span></a><a class="pn-hdr-btn is-secondary is-myplot" href="your-plot.html?myplot=1" data-myplot aria-label="My Plot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="pn-heart" d="M10 16.6s-6.2-3.7-6.2-8.2A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.2 2.1c0 4.5-6.2 8.2-6.2 8.2Z"/></svg><span>My Plot</span><span class="pn-hdr-count" aria-hidden="true" hidden></span></a><p class="pn-hdr-panel-k">Talk to PlotNua</p><div class="pn-hdr-panel-contact"><a class="pn-hdr-pl pn-hdr-pl--wa" href="https://wa.me/353834036695" target="_blank" rel="noopener noreferrer" aria-label="Chat with PlotNua on WhatsApp (opens in a new tab)"><span class="pn-hdr-wa-ico" aria-hidden="true"><svg viewBox="0 0 80 80" focusable="false"><path d="M29 5h23a22 22 0 0 1 22 22v16a22 22 0 0 1-22 22H33L14 75l3-18A22 22 0 0 1 7 39V27A22 22 0 0 1 29 5Z" fill="#1F3B2E" stroke="#B39272" stroke-width="2.5" stroke-linejoin="round"/></svg><img src="assets/brand/plotnua-icon-transparent.svg" alt="" width="22" height="22"></span><span>WhatsApp</span></a><a class="pn-hdr-pl" href="contact.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg><span>Contact</span></a></div></div></details></nav>
 <!-- PLOTNUA HEADER v2 · ROW · END -->
 
-<main class="bg-notice" id="pn-main">
-  <header class="bg-notice-heading">
-    <h1>The Borrowed Garden</h1>
-    <p>Share a garden patch or find somewhere nearby to grow.</p>
-  </header>
-
-<!-- BORROWED GARDEN GALLERY · BEGIN -->
-  <nav class="bg-gallery" id="pn-route-gallery" aria-label="The Borrowed Garden gallery">
-    <div class="bg-gallery-grid">
-      <a class="bg-gallery-tile" href="borrowed-garden-board.html#space-to-share" data-board-side="have">
-        <span class="bg-gallery-title">Space to share <span aria-hidden="true">&rarr;</span></span>
-        <span class="bg-gallery-description">Browse growing spaces offered by local homeowners.</span>
-      </a>
-      <a class="bg-gallery-tile" href="borrowed-garden-board.html#looking-for-space" data-board-side="want">
-        <span class="bg-gallery-title">Looking for space <span aria-hidden="true">&rarr;</span></span>
-        <span class="bg-gallery-description">Browse people looking for somewhere to grow.</span>
-      </a>
-      <a class="bg-gallery-tile" href="#bg-sharing">
-        <span class="bg-gallery-title">Information <span aria-hidden="true">&rarr;</span></span>
-        <span class="bg-gallery-description">How to take part and what to agree before sharing.</span>
-      </a>
+<header class="d-hero bg-hero pn-hero-compare pn-hero-compare--std">
+  <div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">The Borrowed Garden</span></div>
+  <!-- Pass 2 Release 4 (founder development approval, 30 Oct 2026): the shared Before -> Possible
+       component, hero standard, opening on the complete BEFORE. Same garden, one framing: the open lawn, then
+       growing beds on part of it. The BEFORE is a copy of 59d566ff with PlotNua's own burned-in annotation
+       removed (atlas-tools/build-disc025-hero-before.py); the source and its later use on this page are unchanged. -->
+  <figure class="pn-compare pn-compare--hero" id="bgHeroCompare" data-start="100" data-subject="the garden" data-line-fade-under="#dHeroCopy" style="--pnc-focus:45% 50%">
+    <div class="pn-compare__stage">
+      <div class="pn-compare__possible">
+        <picture>
+          <source type="image/webp" srcset="assets/img/faeb58a1d6a8ed1a-960w.webp 960w, assets/img/faeb58a1d6a8ed1a.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
+          <img id="dHeroImg" class="on" src="assets/img/faeb58a1d6a8ed1a.jpg" width="1408" height="768" decoding="async" alt="The same garden as it could be: raised timber beds, gravel paths, herbs and vegetables on one side of the lawn, with the rest of the lawn and the patio unchanged.">
+        </picture>
+      </div>
+      <div class="pn-compare__before">
+        <picture>
+          <source type="image/webp" srcset="assets/disc025/img/DISC-025-HERO-BEFORE-960.webp 960w, assets/disc025/img/DISC-025-HERO-BEFORE-1408.webp 1408w" sizes="(max-width:1024px) and (orientation:portrait) 150vw, max(100vw, 132svh)">
+          <img fetchpriority="high" src="assets/disc025/img/DISC-025-HERO-BEFORE.jpg" width="1408" height="768" decoding="async" alt="Before: an Irish back garden with a wide striped lawn, one raised bed and a timber store by the wall, and a woman reading on the patio by the house.">
+        </picture>
+      </div>
+      <span class="pn-compare__line" aria-hidden="true"></span>
+      <span class="pn-compare__knob" aria-hidden="true"></span>
+      <p class="pn-compare__tag is-before" aria-hidden="true">Before</p>
+      <p class="pn-compare__tag is-possible" aria-hidden="true">Possible</p>
+      <input class="pn-compare__range" type="range" min="0" max="100" step="1" value="100" aria-describedby="bgHeroCompareKeys"
+             aria-label="Compare the garden with its open lawn and with raised growing beds on part of it. Higher values show more of the garden before."
+             aria-valuetext="Showing the garden before">
     </div>
-  </nav>
-<!-- BORROWED GARDEN GALLERY · END -->
+    <div class="pn-compare__bar">
+      <p class="pn-compare__help"><span class="pn-compare__help-touch" aria-hidden="true">Slide to discover what&rsquo;s possible.</span><span class="pn-compare__help-pointer" aria-hidden="true">Drag the handle, or use the arrow keys, to compare.</span><span class="pn-compare__sr" id="bgHeroCompareKeys">Use the left and right arrow keys to move the divider. Home shows the garden as it could be; End shows the garden before.</span></p>
+      <div class="pn-compare__jump" role="group" aria-label="Show">
+        <button type="button" data-to="100" aria-pressed="false">Before</button>
+        <button type="button" data-to="0" aria-pressed="false">Possible</button>
+      </div>
+    </div>
+  </figure>
+  <div class="d-hero-scrim"></div>
+  <div class="d-hero-copy in" id="dHeroCopy">
+    <div class="eyebrow">A PlotNua Discovery</div>
+    <h1>Where can you grow vegetables if you don&rsquo;t have a garden? <span class="d-h1-sub">The Borrowed Garden</span></h1>
+    <p class="subtitle">A corner of your garden could be exactly what somebody nearby is looking for.</p>
+    <p class="intro">Somebody a few streets away may be looking for ground to grow on.</p>
+  </div>
+</header>
 
-  <section class="bg-open-cards" aria-labelledby="bg-open-title" id="bg-board">
-    <h2 id="bg-open-title">Add your card</h2>
-<!-- BORROWED GARDEN EMPTY CARDS · BEGIN -->
-    <ul class="bg-card-grid" role="list">
-      <li class="bg-slot" data-slot="have"><a href="borrowed-garden-board.html#post-have">
-        <span class="bg-card-type">Space to share</span>
-        <span class="bg-card-fields"><span>General area</span><span>Type of space</span><span>Availability</span></span>
-        <strong>Offer a growing space <span aria-hidden="true">&rarr;</span></strong>
-      </a></li>
-      <li class="bg-slot" data-slot="want"><a href="borrowed-garden-board.html#post-want">
-        <span class="bg-card-type">Looking for space</span>
-        <span class="bg-card-fields"><span>General area</span><span>Space you need</span><span>Availability</span></span>
-        <strong>Post what you’re looking for <span aria-hidden="true">&rarr;</span></strong>
-      </a></li>
-    </ul>
-<!-- BORROWED GARDEN EMPTY CARDS · END -->
-  </section>
+<!-- PN-JOURNEY-CTA v1 · BEGIN · built by atlas-tools/build-discovery-journey-cta.py — do not hand-edit -->
+<link rel="stylesheet" href="assets/components/pn-journey-cta.css?v=1">
+<aside class="pn-jcta pn-jcta--two" aria-label="Check your own property">
+  <div class="pn-jcta-in">
+    <div class="pn-jcta-copy">
+      <p class="pn-jcta-k">Your garden</p>
+      <p class="pn-jcta-t">Whether you have the ground or want to grow on it, check it in a few questions.</p>
+    </div>
+    <div class="pn-jcta-acts">
+      <a class="pn-jcta-btn" href="disc025-borrowed-garden-check.html?start=1">Check your garden <span aria-hidden="true">&rarr;</span></a>
+      <a class="pn-jcta-btn is-alt" href="disc025-borrowed-garden-grower-check.html?start=1">Check your interest <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</aside>
+<!-- PN-JOURNEY-CTA v1 · END -->
 
-  <details class="bg-guidance" id="board-information">
-    <summary>Garden-sharing information</summary>
-    <div class="bg-guidance-body">
+<section class="spark reveal">
+  <p>The hardest thing to find, if you want to grow food, is somewhere to do it.</p>
+</section>
+
+<main id="pn-main">
 <!-- PN-SEARCH-FOCUS v1 · BEGIN · short answer, declared in atlas-tools/seo_search_focus_exemption.py -->
 <!-- SHORT ANSWER (search focus, 6 Dec 2026): answers the grower's question first, from this page's own evidence,
      and gives homeowners a direct path to the sharing guidance. No new claim, figure or route. -->
@@ -955,7 +977,57 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
   </section>
 </div>
 <!-- PN-SEARCH-FOCUS v1 · END -->
-<section class="article-section" id="bg-sharing">
+<!-- BORROWED GARDEN GALLERY · BEGIN -->
+<nav class="bg-gallery" aria-label="The Borrowed Garden gallery">
+  <div class="bg-gallery-grid">
+    <a class="bg-gallery-tile" href="borrowed-garden-board.html#space-to-share" data-board-side="have">
+      <img src="assets/img/faeb58a1d6a8ed1a.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      <span class="bg-gallery-copy"><span class="bg-gallery-title">Space to share <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">Browse growing spaces offered by local homeowners.</span></span>
+    </a>
+    <a class="bg-gallery-tile" href="borrowed-garden-board.html#looking-for-space" data-board-side="want">
+      <img src="assets/img/75f721f0513e4f37.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      <span class="bg-gallery-copy"><span class="bg-gallery-title">Looking for space <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">Browse people looking for somewhere to grow.</span></span>
+    </a>
+    <a class="bg-gallery-tile" href="#bg-sharing">
+      <img src="assets/disc025/img/DISC-025-HERO-BEFORE.jpg" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      <span class="bg-gallery-copy"><span class="bg-gallery-title">Information <span aria-hidden="true">&rarr;</span></span><span class="bg-gallery-description">How garden sharing works and what to agree before you start.</span></span>
+    </a>
+  </div>
+  <small>Concept illustrations</small>
+</nav>
+<!-- BORROWED GARDEN GALLERY · END -->
+
+<div class="article lg-ch-wrap">
+  <div class="lg-chapter" id="lg-ch01"><span class="lg-plot" aria-hidden="true"><span>01</span></span><p class="lg-kicker">The garden you already have</p></div>
+</div>
+<div class="article">
+
+  <section class="article-section reveal">
+    <div class="kicker">The Opportunity</div>
+    <h2>What if the quiet corner was the part somebody needed?</h2>
+    <p>Most gardens have a corner that is barely used. Somebody nearby may have been looking for exactly that.</p>
+  </section>
+
+</div>
+
+<section class="imagine-photo pa-frame reveal">
+  <!-- POTENTIAL ASSET. The annotation is burned into this JPEG, so the plate
+       carries .pa-frame and takes its height from the image at every width.
+       Nothing is cropped: not the label, not the leader, not the dot, and not
+       the lawn the whole picture is about. This is why it is not the hero. -->
+  <img src="assets/img/59d566ff7c3a50e8.jpg" width="1408" height="768" loading="lazy" decoding="async"
+       alt="The same Irish back garden before anything is planted: an open lawn running from the patio to the boundary, annotated by PlotNua as a potential asset.">
+  <div class="caption"><p>Cut every fortnight. Used twice a year.</p></div>
+</section>
+
+<div class="article lg-ch-wrap">
+  <div class="lg-chapter" id="lg-ch02"><span class="lg-plot" aria-hidden="true"><span>02</span></span><p class="lg-kicker">A different kind of sharing</p></div>
+  <h2 class="lg-title">Your ground, their growing.</h2>
+    <p class="lg-stand">Two people, two sides: somebody with ground they barely use, and somebody nearby without any.</p>
+</div>
+<div class="article">
+
+  <section class="article-section reveal" id="bg-sharing">
     <!-- 1 · THE CONTRAST. The page's single unbroken surface and highest
          elevation. Left figure: the homeowner's routine. Right figure: the
          verified scarcity. Neither is money, and the right-hand column keeps
@@ -985,7 +1057,68 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
          constructed, because no council publishes one. -->
     <p class="dq-note">Fingal County Council manages approximately 900 allotments across four sites, and did not accept new applications for Powerstown or Turvey for the 2026 season because those waiting lists were full. D&uacute;n Laoghaire-Rathdown is not accepting new applications for either of its sites &mdash; 136 plots at Goatstown, 95 at Shankill &mdash; under a council notice dated September 2024.</p>
   </section>
-<section class="article-section" id="bg-settle">
+
+</div>
+<div class="article lg-ch-wrap">
+  <div class="lg-chapter" id="lg-ch03"><span class="lg-plot" aria-hidden="true"><span>03</span></span><p class="lg-kicker">What could grow here?</p></div>
+  <h2 class="lg-title">More than a vegetable bed.</h2>
+    <p class="lg-stand">What a shared corner could become. None of these is a PlotNua service or an existing programme.</p>
+  <ul class="bg-grow" id="bg-grow" role="list">
+    <li><p class="bg-k">Vegetables</p><p class="bg-t">A raised bed or two, with a share of the harvest the commonest arrangement.</p><a class="bg-a" href="#bg-settle">Read more</a></li>
+    <li><p class="bg-k">Growing side by side</p><p class="bg-t">You keep using the garden and it stays your garden; the grower works the part you chose.</p><a class="bg-a" href="#bg-agree">Read more</a></li>
+    <li><p class="bg-k">Community growing</p><p class="bg-t">People already look for ground through community gardens, local growing groups and council lists, and some council lists are full.</p><a class="bg-a" href="#bg-sharing">Read more</a></li>
+    <li><p class="bg-k">Supported gardening</p><p class="bg-t">Some people may want to grow with help. Nothing of that kind is arranged here; supervision and safeguarding would have to be agreed first.</p><a class="bg-a" href="#bg-agree">Read more</a></li>
+    <li><p class="bg-k">Neighbours</p><p class="bg-t">The grower may live a few streets away. Neither of you currently knows the other exists.</p><a class="bg-a" href="#bg-sharing">Read more</a></li>
+  </ul>
+</div>
+
+<section class="imagine-photo reveal">
+  <!-- HUMAN / POSSIBILITY. What the arrangement actually looks like on an
+       ordinary afternoon: one person, working, and the homeowner where they
+       always were. -->
+  <img src="assets/img/75f721f0513e4f37.jpg" width="1408" height="768" loading="lazy" decoding="async"
+       alt="A grower crouching beside the raised beds picking tomatoes into a basket, with the homeowner reading on the patio in the background.">
+  <div class="caption"><p>One person, a few hours a week, a basket at the end of it.</p></div>
+</section>
+
+<div class="article">
+
+  <section class="article-section reveal">
+    <div class="kicker">And afterwards</div>
+    <h2>Three people are better off.</h2>
+    <!-- 4 · THE PAYOFF, at the quietest elevation on the page: no tile, no
+         background, no shadow, one hairline rule. It must not compete with
+         the contrast surface above. -->
+    <div class="dq-adv">
+      <span class="dq-cat dq-adv-cat">What everyone gets</span>
+      <ul class="dq-rows">
+        <li><span class="dq-fact"><strong>The grower.</strong> Ground now rather than a place on a list.</span></li>
+        <li><span class="dq-fact"><strong>You.</strong> A garden that is looked after, more interesting to stand in, and producing something.</span>
+            <span class="dq-note">The vegetables can be the smaller half of it.</span></li>
+        <li><span class="dq-fact"><strong>The road.</strong> Ground that produced nothing is producing something.</span></li>
+      </ul>
+    </div>
+
+    <p>Nothing has to continue past one season. But the beds are built by then, and next spring is a much shorter conversation.</p>
+  </section>
+
+</div>
+
+<section class="imagine-photo reveal">
+  <!-- OUTCOME. -->
+  <img src="assets/img/ba3fbcc7a04da889.jpg" width="1408" height="768" loading="lazy" decoding="async"
+       alt="The same garden in evening light with the beds in full growth and a basket of vegetables on the patio beside the homeowner.">
+  <div class="caption"><p>The garden did not get smaller. It got busier.</p></div>
+</section>
+
+<div class="article lg-ch-wrap">
+  <div class="lg-chapter" id="lg-ch04"><span class="lg-plot" aria-hidden="true"><span>04</span></span><p class="lg-kicker">Making it work responsibly</p></div>
+  <h2 class="lg-title">Settle it before anyone starts.</h2>
+    <p class="lg-stand">Which part, access, insurance, money, what is written down and how it ends are agreed before any growing begins. Where children or vulnerable adults would be involved, safeguarding needs its own arrangements, which this page does not cover.</p>
+</div>
+<div class="article">
+
+  <section class="article-section reveal" id="bg-settle">
     <!-- 2 · HOW IT WORKS. Four tiles carrying the six things, above the
          advisory in elevation, because this is the thing itself rather than
          a condition on it. The homeowner decides every one of them. -->
@@ -1015,7 +1148,8 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
       </ul>
     </div>
   </section>
-<section class="article-section" id="bg-agree">
+
+  <section class="article-section reveal" id="bg-agree">
     <div class="kicker">Before You Agree</div>
     <h2>Three things worth settling first.</h2>
 
@@ -1057,6 +1191,15 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
     </details>
 
   </section>
+
+</div>
+<div class="article lg-ch-wrap">
+  <div class="lg-chapter" id="lg-ch05"><span class="lg-plot" aria-hidden="true"><span>05</span></span><p class="lg-kicker">The possibility of a shared garden</p></div>
+  <h2 class="lg-title">What exists, and what does not yet.</h2>
+    <p class="lg-stand">Organisations already working on this, what PlotNua is exploring, and the two short checks. No arrangement has been made through PlotNua: the pictures on this page show the idea, not a real one.</p>
+</div>
+<div class="article">
+
   <!-- PLOTNUA-PROVIDER-EXPLORER-V1 · BEGIN · generated by atlas-tools/build-provider-explorer.py — do not hand-edit. Data: borrowed-garden-provider-universe-v1.json -->
   <section class="article-section reveal" id="explore-providers" data-pn-provider-explorer aria-labelledby="px-title">
     <div class="kicker">Organisations and Services</div>
@@ -1079,35 +1222,123 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
     <script src="provider-explorer.js"></script>
   </section>
   <!-- PLOTNUA-PROVIDER-EXPLORER-V1 · END -->
-      <section id="bg-checks" aria-labelledby="bg-check-title">
-        <h2 id="bg-check-title">Check whether it could work for you</h2>
-        <ul>
-          <li><a href="disc025-borrowed-garden-check.html?start=1">Check your garden</a></li>
-          <li><a href="disc025-borrowed-garden-grower-check.html?start=1">Check what you’re looking for</a></li>
-        </ul>
-        <p>PlotNua reviews listings before publication. Listings show a general area and expire after 90 days. Contact through the noticeboard is currently closed.</p>
-        <p><a href="privacy.html#borrowed-garden-noticeboard">Listing privacy</a> · <a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p>
-      </section>
+
+  <section class="article-section reveal" id="bg-future">
+    <div class="kicker">Where this could go</div>
+    <h2>What if PlotNua could help you find each other?</h2>
+    <p>Starting with an Eircode, a future version of PlotNua could identify whether a property has potentially shareable growing space, and show that people nearby are looking for somewhere to grow.</p>
+    <p>You would decide whether to explore it. If both sides were interested, PlotNua could help make a safe introduction.</p>
+    <p class="dq-note">This matching service is not live yet.</p>
+  </section>
+
+  <div class="bg-board" id="bg-board">
+    <p class="bg-board-k">The Borrowed Garden noticeboard</p>
+    <p class="bg-board-h">See who has space, and who is looking.</p>
+    <p class="bg-board-t">A free noticeboard for both sides: garden owners with ground to share, and people nearby who would like somewhere to grow. Every listing is read by PlotNua first and shows a general area only. Contact through the noticeboard isn&rsquo;t open yet.</p>
+    <p class="bg-board-a"><a class="bg-board-btn" href="borrowed-garden-board.html">Visit the noticeboard</a></p>
+  </div>
+
+  <div class="bg-checks pb-preview" id="bg-checks">
+    <!-- CLOSING JOURNEY PANEL. Prepared, not live. No form, no disabled
+         control, no matching. The three stages are described so the homeowner
+         knows what is coming; none of them is a control, and the third is an
+         introduction between two households rather than a route to a trade.
+         This Discovery has no specialist stage and must never grow one. -->
+    <div class="pn-wordmark">The Borrowed Garden</div>
+    <p class="kicker">Take part</p>
+    <h2 class="pb-headline">Two ways to take part</h2>
+    <p class="pb-subhead">Two short checks, one for each side. No address, and
+      nothing to measure.</p>
+    <!-- PLOTNUA-GROWER-ROUTES · two routes, one Discovery (founder direction 16 Oct 2026).
+         The same two-check component as A Home for Art. No form here; nothing is matched. -->
+    <div class="hfa-checks">
+      <div class="hfa-check"><h3>I have garden space to share</h3><p>Four short questions about the part you could share, how somebody would reach it, and how you&rsquo;d use it yourself.</p>
+        <a class="btn-primary" href="disc025-borrowed-garden-check.html?start=1">Check your garden <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="hfa-check"><h3>I&rsquo;m looking for somewhere to grow</h3><p>Four short questions about where you are, how far you&rsquo;d go, how much space and when.</p>
+        <a class="btn-primary" href="disc025-borrowed-garden-grower-check.html?start=1">Check your interest <span aria-hidden="true">&rarr;</span></a></div>
     </div>
-  </details>
+
+    <div class="pb-steps">
+      <div class="pb-step">
+        <div class="n">Property check &middot; live now</div>
+        <p>Which part could work, how somebody reaches it, and what you keep.</p>
+      </div>
+      <div class="pb-step">
+        <div class="n">Local matching &middot; not yet live</div>
+        <p>Whether anyone within walking distance is looking. PlotNua has not verified a live Irish route for this, and does not pretend to have one.</p>
+      </div>
+      <div class="pb-step">
+        <div class="n">Introductions &middot; not yet live</div>
+        <p>Only if both sides want one. Nothing would be shared before that.</p>
+      </div>
+    </div>
+
+    <p class="pb-note">Neither check sends your details anywhere. The Borrowed Garden is currently being explored. Registrations are not open at this stage, and nothing is matched or arranged.</p>
+  </div>
+
+</div>
 </main>
-<script>
-(() => {
-  const panel = document.getElementById('board-information');
-  function openGuidance() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target !== panel && panel.contains(target) && !panel.open) {
-      panel.open = true;
-      requestAnimationFrame(() => target.scrollIntoView());
-    }
-  }
-  document.querySelector('.bg-gallery-tile[href="#bg-sharing"]').addEventListener('click', () => {
-    if (location.hash === '#bg-sharing') openGuidance();
-  });
-  window.addEventListener('hashchange', openGuidance);
-  openGuidance();
-})();
-</script>
+
+<!-- CHAPTER 06 (founder approval, 4 Nov 2026: editorial makeover only). The two-route decision. Route B is the
+     existing WhatsApp conversation and nothing else: it registers nobody, matches nobody and introduces nobody.
+     The existing "Two ways to take part" block now sits in chapter 05, unchanged. -->
+<section class="pb-preview pd-close reveal" id="discover-your-property" aria-labelledby="bg-routes-h">
+  <div class="pd-close-card">
+    <div class="lg-chapter" id="lg-ch06"><span class="lg-plot" aria-hidden="true"><span>06</span></span><p class="lg-kicker">Two ways to take the next step</p></div>
+    <div class="pn-tr" data-two-route>
+    <h2 class="pn-tr-h" id="bg-routes-h">Curious whether it could work for you?</h2>
+    <div class="lg-routes">
+      <div class="lg-route is-a"><p class="lg-route-l" aria-hidden="true">A</p><p class="lg-route-k">Explore the idea yourself</p>
+        <p class="lg-route-t">Read what to settle first and who is already working on this, then decide whether it is for you.</p>
+        <ul class="lg-route-links" role="list">
+          <li><a href="#bg-sharing">Your ground, their growing</a></li>
+          <li><a href="#bg-settle">Six things to settle</a></li>
+          <li><a href="#bg-agree">Before you agree</a></li>
+          <li><a href="#explore-providers">Organisations already doing this</a></li>
+          <li><a href="borrowed-garden-board.html">The noticeboard: post or browse listings, free</a></li>
+          <li><a href="your-plot.html?myplot=1">My Plot: your saved Discoveries</a></li>
+        </ul></div>
+      <div class="lg-route is-b"><p class="lg-route-l" aria-hidden="true">B</p><p class="lg-route-k">Ask PlotNua about The Borrowed Garden</p>
+        <p class="lg-route-t">Ask PlotNua about the idea and your garden, and we&rsquo;ll talk it through with you, using what PlotNua has researched.</p>
+        <div class="pd-btn-row"><a class="pd-btn" href="https://wa.me/353834036695" data-tr-route target="_blank" rel="noopener noreferrer">Chat with PlotNua on WhatsApp<span class="ns-sr"> (opens in a new tab)</span></a></div>
+        <p class="lg-free">Free for homeowners.</p>
+        <p class="lg-route-n">The Borrowed Garden is an idea PlotNua is still exploring, not a service. Starting a conversation signs you up to nothing, and nobody is put in touch with anybody.</p></div>
+    </div>
+    </div>
+    <div class="cs-exits pd-exits">
+      <a class="cs-exit" href="discovery-living-in-the-garden.html">Explore What Could You Build in Your Garden? &rarr;</a>
+      <a class="cs-exit" href="discoveries.html">See all Discoveries &rarr;</a>
+      <a class="cs-exit is-home" href="/">Back to the homepage</a>
+    </div>
+    <p class="pb-independence"><strong>Recommendations cannot be bought, and payment never determines who appears or ranks more highly.</strong></p>
+  </div>
+</section>
+
+<section class="related reveal">
+  <div class="related-head">
+    <div class="kicker">Continue Exploring</div>
+    <h2>Related Discoveries</h2>
+  </div>
+  <div class="related-grid is-pair">
+    <a class="related-card" href="discovery-neighbourhood-parcel-house.html">
+      <div class="thumb"><img src="assets/img/8b20a0968b1fc5a1.jpg" loading="lazy" decoding="async" alt="An Irish house on a summer afternoon with a timber porch over the front door and a car in the gravel driveway."></div>
+      <div class="r-kicker">Neighbourhood</div>
+      <h3>The Neighbourhood Parcel House</h3>
+    </a>
+    <a class="related-card" href="discovery-living-in-the-garden.html">
+      <div class="thumb"><img src="assets/img/8c60a8f27eb9c697.jpg" loading="lazy" decoding="async" alt="An ordinary Irish back garden behind a suburban house, with a small single-storey home standing at the far end, its door open and a person visible ins"></div>
+      <div class="r-kicker">Room To Build</div>
+      <h3>What Could You Build in Your Garden?</h3>
+    </a>
+  </div>
+</section>
+
+
+<!-- Discovery SEO V1: selective contextual internal links -->
+<aside class="pn-related-discoveries" aria-labelledby="pn-related-title" style="max-width:1100px;margin:0 auto 56px;padding:30px 32px;border-top:1px solid rgba(31,68,53,.18);border-bottom:1px solid rgba(31,68,53,.18);">
+  <h2 id="pn-related-title" style="font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:600;color:#58715f;margin:0 0 16px;">Explore another possibility</h2>
+  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px;"><a href="discovery-neighbourhood-parcel-house.html" style="display:inline-block;padding:10px 14px;border:1px solid rgba(31,68,53,.24);border-radius:999px;color:#214635;text-decoration:none;font-family:Arial,sans-serif;font-size:.92rem;">Could your home help with neighbourhood parcels? →</a><a href="discovery-living-in-the-garden.html" style="display:inline-block;padding:10px 14px;border:1px solid rgba(31,68,53,.24);border-radius:999px;color:#214635;text-decoration:none;font-family:Arial,sans-serif;font-size:.92rem;">Explore what else your garden could do →</a></p>
+</aside>
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -1240,5 +1471,6 @@ body.pn-id.pn-pd .d-hero.pn-hero-compare .pn-compare__stage #dHeroImg{ object-po
   });
 })();
 </script>
+<script src="assets/identity/pn-compare.js?v=1.3" defer></script>
 </body>
 </html>

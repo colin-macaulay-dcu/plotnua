@@ -94,24 +94,25 @@ def nice(d):
 
 def card(l):
     kind = l["kind"]
-    return ('<li class="gb-card is-%s" data-kind="%s" data-county="%s" data-area="%s">'
+    photo = ('<img class="gb-photo" src="%s" alt="" loading="lazy" decoding="async">' % E(l["photo"])) if l.get("photo") else ""
+    return ('<li class="gb-card is-%s" data-kind="%s" data-county="%s" data-area="%s">%s'
             '<p class="gb-kind"><span class="gb-dot" aria-hidden="true"></span>%s</p>'
             '<h3 class="gb-where">%s<span>Co. %s</span></h3>'
             '<p class="gb-text">%s</p>'
             '<ul class="gb-facts" role="list"><li>%s</li><li>%s</li></ul>'
             '<p class="gb-meta"><span>%s</span><span>Posted %s</span><span>Listed until %s</span></p></li>'
-            % (kind, kind, E(l["county"]), E(l["area"]), E(KINDS[kind]), E(l["area"]), E(l["county"]), E(l["text"]),
+            % (kind, kind, E(l["county"]), E(l["area"]), photo, E(KINDS[kind]), E(l["area"]), E(l["county"]), E(l["text"]),
                E(SPACE[l["space_type"]]), E(AVAIL[l["availability"]]), E(l["ref"]), nice(l["posted"]), nice(l["expires"])))
 
 
 def form():
     if not ENDPOINT:
-        return ('<details class="gb-post" id="post"><summary class="gb-h2">Post a listing</summary>'
-                '<p class="gb-closed">The noticeboard isn&rsquo;t taking listings yet. Please come back soon.</p></details>')
+        return ('<section class="gb-post" id="post" aria-labelledby="gbPostH"><h2 id="gbPostH" class="gb-h2">Post a listing</h2>'
+                '<p class="gb-closed">The noticeboard isn&rsquo;t taking listings yet. Please come back soon.</p></section>')
     if not ENDPOINT_RE.match(ENDPOINT): die("the intake endpoint must be the noticeboard Worker's /v1/garden-listings address")
     opt = lambda d: "".join('<option value="%s">%s</option>' % (E(k), E(v)) for k, v in d.items())
     counties = "".join("<option>%s</option>" % c for c in COUNTIES)
-    return ('<details class="gb-post" id="post"><summary class="gb-h2">Post a listing</summary>'
+    return ('<section class="gb-post" id="post" aria-labelledby="gbPostH"><h2 id="gbPostH" class="gb-h2">Post a listing</h2>'
             '<p class="gb-sub">Free. PlotNua reads every listing before it appears, and never shows your name or contact details.</p>'
             '<form id="gbForm" method="post" action="%s">'
             '<fieldset class="gb-side"><legend class="gb-l">Which side are you on?</legend>'
@@ -133,21 +134,21 @@ def form():
             '<input type="hidden" name="t" value="">'
             '<button class="gb-btn" type="submit">Send for review</button>'
             '<p class="gb-result" id="gbResult" role="status" aria-live="polite" hidden></p>'
-            '</form></details>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
+            '</form></section>' % (E(ENDPOINT), counties, opt(SPACE), opt(AVAIL), E(CONSENT)))
 
 
-def body(listings, gallery, empty_cards):
+def body(listings, gallery):
     counties = sorted({l["county"] for l in listings})
     cards = "".join(card(l) for l in listings)
     preview = '<p class="gb-preview">Private preview &middot; not public</p>' if PREVIEW else ""
     gallery = gallery.replace('href="borrowed-garden-board.html#', 'href="#').replace('href="#bg-sharing"', 'href="#board-information"')
-    empty_cards = empty_cards.replace('href="borrowed-garden-board.html#', 'href="#')
-    return ('<main class="gb bg-notice" id="pn-main">\n'
-            '<div class="bg-notice-heading">%s\n'
-            '  <h1>The Borrowed Garden</h1>\n'
-            '  <p>Share a garden patch or find somewhere nearby to grow.</p>\n'
+    return ('<main class="gb" id="pn-main">\n'
+            '<div class="article lg-ch-wrap gb-top">%s\n'
+            '  <h1 class="lg-title">The Borrowed Garden</h1>\n'
+            '  <p class="lg-stand">Share a garden patch or find somewhere nearby to grow.</p>\n'
+            '  <div class="gb-act"><a class="gb-cta" href="#post">Post a free listing</a></div>\n'
             '</div>\n%s\n'
-            '<div class="gb-body">\n'
+            '<div class="article gb-body">\n'
             '  <section id="gb-results" aria-labelledby="gbResultsTitle">\n'
             '  <span class="gb-route-anchor" id="space-to-share"></span><span class="gb-route-anchor" id="looking-for-space"></span>\n'
             '  <div class="gb-results-head"><h2 class="gb-h2" id="gbResultsTitle">All listings</h2>'
@@ -158,8 +159,7 @@ def body(listings, gallery, empty_cards):
             '  </div>\n'
             '  <p class="gb-showing" id="gbShowing" aria-live="polite"></p>\n'
             '  <ul class="gb-list" id="gbList" role="list">%s</ul>\n'
-            '  <p class="gb-empty" id="gbEmpty">No listings yet.</p>\n'
-            '  %s\n' 
+            '  <p class="gb-empty" id="gbEmpty">No listings yet. <a href="#post">Post a free listing</a>.</p>\n'
             '  </section>\n'
             '  <details class="gb-limits" id="board-information"><summary>Information</summary>'
             '<p>PlotNua reviews each listing. Only the general area is shown. Listings come down after 90 days. '
@@ -168,15 +168,21 @@ def body(listings, gallery, empty_cards):
             '<a href="discovery-the-borrowed-garden.html#bg-agree">What to agree before sharing</a> &middot; '
             '<a href="privacy.html#borrowed-garden-noticeboard">Listing privacy</a> &middot; '
             '<a href="terms.html#borrowed-garden-noticeboard">Noticeboard terms</a></p></details>\n'
-            '  <span class="gb-route-anchor" id="post-have"></span><span class="gb-route-anchor" id="post-want"></span>\n'
             '  %s\n'
-            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, empty_cards, form()))
+            '</div>\n</main>\n' % (preview, gallery, "".join("<option>%s</option>" % E(c) for c in counties), cards, form()))
 
 
 PAGE_CSS = """<style>
 /* ==== The Borrowed Garden noticeboard (MVP, 4 Nov 2026) · page-local, on the Discovery's identity and pn-bg-editorial ==== */
 body.pn-id.pn-pd .gb{ padding-bottom:clamp(56px,7vw,112px); }
+body.pn-id.pn-pd .gb-top{ padding-top:clamp(40px,6vw,88px); }
+body.pn-id.pn-pd .gb-top .lg-plot > span{ font-size:22px; }
+body.pn-id.pn-pd .gb-top .lg-stand a{ color:#E8A88A; }
 body.pn-id.pn-pd .gb-preview{ display:inline-block; margin:0 0 18px; padding:6px 10px; border:1px solid #CF8566; color:#F0C2A9; font:700 11px/1 var(--p4-sans); letter-spacing:.16em; text-transform:uppercase; }
+.gb-act{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; margin:26px 0 0; }
+body.pn-id.pn-pd .gb-cta{ display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 28px; border-radius:999px; background:var(--p4-terra,#CF8566); color:var(--p4-anth,#1B1C1E); font:700 16px/1 var(--p4-sans); text-decoration:none; }
+body.pn-id.pn-pd .gb-cta:hover{ background:var(--p4-terra-hover,#E09A7C); }
+body.pn-id.pn-pd .gb-cta:focus-visible{ outline:2px solid var(--p4-ivory); outline-offset:3px; }
 #post{ scroll-margin-top:90px; }
 body.pn-id.pn-pd .gb-body{ padding-top:0; }
 #gb-results, #board-information, .gb-route-anchor{ scroll-margin-top:100px; }
@@ -197,6 +203,7 @@ body.pn-id.pn-pd .gb-showing{ margin:18px 0 0; font:500 14px/1.4 var(--p4-sans);
 body.pn-id.pn-pd .gb-card{ position:relative; display:flex; flex-direction:column; padding:20px 20px 18px; border:1px solid var(--bg-line,#37422D); border-top:3px solid #A3BE7E; border-radius:4px; background:var(--bg-field,#1F241B); }
 body.pn-id.pn-pd .gb-card.is-want{ border-top-color:#D2AE6E; background:#24211C; border-color:#3F382C; }
 body.pn-id.pn-pd .gb-card[hidden]{ display:none; }
+body.pn-id.pn-pd .gb-photo{ width:calc(100% + 40px); margin:-20px -20px 16px; height:180px; object-fit:cover; border-radius:3px 3px 0 0; }
 body.pn-id.pn-pd .gb-kind{ margin:0; font:700 12px/1.2 var(--p4-sans); letter-spacing:.18em; text-transform:uppercase; color:#CFE0B4; display:flex; align-items:center; gap:8px; }
 body.pn-id.pn-pd .is-want .gb-kind{ color:#E8CF9E; }
 .gb-dot{ width:9px; height:9px; border-radius:0 8px 0 8px; background:#A3BE7E; } .is-want .gb-dot{ border-radius:50%; background:#D2AE6E; }
@@ -233,6 +240,7 @@ body.pn-id.pn-pd .gb-result{ margin:16px 0 0; padding:12px 14px; border-radius:3
 body.pn-id.pn-pd .gb-result.is-bad{ background:rgba(207,133,102,.14); }
 @media (max-width:719px){
   .gb-list, .gb-two, .gb-side{ grid-template-columns:1fr; }
+  .gb-act{ flex-direction:column; align-items:stretch; } body.pn-id.pn-pd .gb-cta{ width:100%; }
   .gb-filters{ grid-template-columns:1fr; padding:14px; gap:12px; }
   body.pn-id.pn-pd .gb-card{ padding:18px 16px 16px; }
 }
@@ -249,17 +257,9 @@ PAGE_JS = """<script>
   var information = document.getElementById('board-information');
   var fc = document.getElementById('gbFCounty'), fa = document.getElementById('gbFArea');
   var showing = document.getElementById('gbShowing'), empty = document.getElementById('gbEmpty');
-  var slots = document.querySelectorAll('[data-slot]');
-  var post = document.getElementById('post');
   var kind = 'all';
   function selectSide() {
     var hash = window.location.hash;
-    if (hash === '#post' || hash === '#post-have' || hash === '#post-want') {
-      post.open = true;
-      var input = post.querySelector(hash === '#post-have' ? '[name="kind"][value="have"]' : '[name="kind"][value="want"]');
-      if (hash !== '#post' && input) input.checked = true;
-      return;
-    }
     if (hash === '#board-information') {
       information.open = true;
       return;
@@ -286,16 +286,11 @@ PAGE_JS = """<script>
       var ok = (kind === 'all' || x.dataset.kind === kind) && (!c || x.dataset.county === c) && (!a || x.dataset.area === a);
       x.hidden = !ok; if (ok) n++;
     });
-    slots.forEach(function (slot) { slot.hidden = kind !== 'all' && slot.dataset.slot !== kind; });
     empty.hidden = n !== 0;
-    empty.textContent = cards.length ? 'No listings match these filters.' : 'No listings yet.';
+    empty.firstChild.nodeValue = cards.length ? 'No listings match these filters. ' : 'No listings yet. ';
     showing.textContent = cards.length ? 'Showing ' + n + ' of ' + cards.length + ' listing' + (cards.length === 1 ? '' : 's') + '.' : '';
   }
   window.addEventListener('hashchange', selectSide);
-  document.querySelector('.bg-notice').addEventListener('click', function (event) {
-    var link = event.target.closest('a[href^="#"]');
-    if (link && link.hash === window.location.hash) selectSide();
-  });
   fc.addEventListener('change', function () { areas(); apply(); });
   fa.addEventListener('change', apply);
   apply();
@@ -339,13 +334,13 @@ def page(shell, listings):
         t = re.sub(rx, lambda m: new, t, count=1)
     t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
     t = re.sub(r'<meta property="og:[^"]*" content="[^"]*">\n?|<meta name="twitter:[^"]*" content="[^"]*">\n?', "", t)
+    # Replace everything from the hero to the closing panel with the noticeboard; the header row above and the related
+    # Discoveries and footer below stay exactly as the Discovery has them.
+    i = t.index('<header class="d-hero')
+    j = t.index('<section class="related reveal">')
     gallery = re.search(r"<!-- BORROWED GARDEN GALLERY · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN GALLERY · END -->", t, re.S)
-    slots = re.search(r"<!-- BORROWED GARDEN EMPTY CARDS · BEGIN -->\n(.*?)\n<!-- BORROWED GARDEN EMPTY CARDS · END -->", t, re.S)
-    if not gallery or not slots:
-        die("Discovery shell: Borrowed Garden gallery or blank cards missing")
-    i = t.index('<main class="bg-notice"')
-    j = t.index('<footer>', i)
-    t = t[:i] + body(listings, gallery.group(1), slots.group(1)) + "\n" + t[j:]
+    if not gallery: die("Discovery shell: Borrowed Garden gallery missing")
+    t = t[:i] + body(listings, gallery.group(1)) + "\n" + t[j:]
     t = t.replace("</head>", PAGE_CSS + "</head>", 1)
     k = t.rindex("</body>"); t = t[:k] + PAGE_JS + t[k:]
     banner = not H.has_own_banner(t[t.index("<body"):])
