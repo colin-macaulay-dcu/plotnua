@@ -578,7 +578,72 @@ body.pn-id.pn-pd .hs-photo--garden{ margin-top:clamp(20px,4vw,48px); }
 @media(max-width:640px){
   body.pn-id.pn-pd .hs-photo-pair{ grid-template-columns:minmax(0,1fr); }
 }
+body.pn-id.pn-pd .hs-front{ padding-block:clamp(26px,5vw,64px); }
+.hs-company-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));
+  gap:12px;
+  list-style:none;
+  margin:20px 0 0;
+  padding:0;
+}
+.hs-company-gallery li{ display:flex; }
+.hs-company-gallery a,.hs-information-tile{
+  position:relative;
+  border:1px solid var(--p4-line,#61544a);
+  border-top:2px solid #bf8d68;
+  border-radius:12px;
+  color:var(--p4-ink,#f2ebe0);
+  background:#262321;
+  text-decoration:none;
+}
+.hs-company-gallery a{
+  flex:1;
+  display:grid;
+  align-content:start;
+  gap:6px;
+  padding:18px 39px 18px 17px;
+}
+.hs-company-gallery a:hover,.hs-company-gallery a:focus-visible,
+.hs-information-tile:hover,.hs-information-tile:focus-visible{ border-color:#e4b18b; }
+.hs-company-gallery strong,.hs-information-tile strong{
+  font-family:var(--p4-serif,Georgia,serif);
+  font-size:clamp(20px,2.1vw,26px);
+  line-height:1.15;
+}
+.hs-company-gallery .hs-company-country,.hs-information-credit{ color:#e4b18b; font-size:12px; }
+.hs-company-gallery a > span:not(.hs-company-country):not(.hs-tile-arrow),.hs-information-copy > span{ font-size:14px; }
+.hs-gallery-note{ margin:12px 0 20px; font-size:14px; }
+.hs-tile-arrow{ position:absolute; inset:15px 15px auto auto; color:#e4b18b; }
+.hs-information-tile{
+  display:grid;
+  grid-template-columns:minmax(0,155px) minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  max-width:540px;
+  min-height:104px;
+  overflow:hidden;
+}
+.hs-information-tile img{ width:100%; height:100%; min-height:104px; object-fit:cover; }
+.hs-information-copy{ display:grid; gap:5px; padding:12px 30px 12px 0; }
+.hs-information-copy .hs-information-credit{ font-size:12px; }
+.hs-information{ display:none; }
+html.hs-info-view .hs-information,
+body:has(.hs-information:target,.hs-information :target) .hs-information{ display:block; }
+html.hs-info-view :is(.hs-hero,.pn-hero-note,.hs-front),
+body:has(.hs-information:target,.hs-information :target) :is(.hs-hero,.pn-hero-note,.hs-front){ display:none!important; }
+.hs-information-head{ padding-block:clamp(24px,5vw,60px) 12px; }
+.hs-information-head > a{ display:inline-block; margin-bottom:12px; color:inherit; }
+.hs-information :target,.hs-information:target{ scroll-margin-top:94px; }
+@media(max-width:500px){
+  .hs-information-tile{ grid-template-columns:minmax(0,108px) minmax(0,1fr); gap:12px; }
+}
 </style>
+<script>
+  if (new URLSearchParams(location.search).get('view') === 'information') {
+    document.documentElement.classList.add('hs-info-view');
+  }
+</script>
 </head>
 <body class="pn-id pn-id--dark pn-id--disc pn-pd pn-hdr-on">
 <a class="pn-skip" href="#pn-main">Skip to main content</a>
@@ -685,12 +750,79 @@ body.pn-id.pn-pd .hs-photo--garden{ margin-top:clamp(20px,4vw,48px); }
     <div class="eyebrow">A PlotNua Discovery</div>
     <h1>The Hidden Shelter</h1>
     <p class="subtitle">What if your family had a place to retreat when the unexpected happens?</p>
-    <p class="intro">Underground bunkers and family shelters in Ireland. Explore overseas prices, planning permission and what it takes to assess a shelter for your home.</p>
   </div>
 </header>
 <p class="pn-hero-note pn-hero-note--inset" style="--pnn-inset:4vw">Illustrative AI-generated visualisation. Not an actual installation.</p>
 
 <main id="pn-main">
+<section class="pd-wrap hs-front" aria-labelledby="hsCompaniesH">
+  <h2 class="pd-h2" id="hsCompaniesH">Shelter companies</h2>
+  <ul class="hs-company-gallery" role="list">
+    <li><a href="https://www.portugalbunkers.pt/catalog/bunkers_shelters/en-gb">
+      <span class="hs-company-country">Portugal</span>
+      <strong>Portugal Bunkers &amp; Shelters</strong>
+      <span>Modular and bespoke shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://www.burrowed.co.uk/underground-bunkers-structures/">
+      <span class="hs-company-country">United Kingdom</span>
+      <strong>Burrowed</strong>
+      <span>Prefabricated cylindrical shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://nuclearbunkercompany.com/bunkers">
+      <span class="hs-company-country">Sweden</span>
+      <strong>Nuclear Bunker Company</strong>
+      <span>Prefabricated family shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://protectedunderground.com/">
+      <span class="hs-company-country">Switzerland</span>
+      <strong>Protected Underground</strong>
+      <span>Modular underground shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://www.bunker-bssd.de/en/">
+      <span class="hs-company-country">Germany</span>
+      <strong>BSSD Defence</strong>
+      <span>Bespoke residential shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://www.bremertresor.de/bunker">
+      <span class="hs-company-country">Germany</span>
+      <strong>Bremer Tresor</strong>
+      <span>Underground and container shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://atlassurvivalshelters.com/">
+      <span class="hs-company-country">United States</span>
+      <strong>Atlas Survival Shelters</strong>
+      <span>Prefabricated steel shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+    <li><a href="https://risingsbunkers.com/">
+      <span class="hs-company-country">United States</span>
+      <strong>Rising S Company</strong>
+      <span>Steel residential shelters</span>
+      <span class="hs-tile-arrow" aria-hidden="true">&nearr;</span>
+    </a></li>
+  </ul>
+  <p class="hs-gallery-note">International manufacturers. Irish supply and installation are unconfirmed.</p>
+  <a class="hs-information-tile" href="discovery-the-hidden-shelter.html?view=information#information">
+    <img src="assets/disc038/img/DISC-038-FINISHED-GARDEN-1200.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="AI-generated illustration of a garden and patio with a shelter hatch.">
+    <span class="hs-information-copy">
+      <strong>Information</strong>
+      <span>Planning, prices, engineering and questions to ask</span>
+      <span class="hs-information-credit">AI-generated illustration</span>
+    </span>
+    <span class="hs-tile-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</section>
+<div class="hs-information" id="information">
+  <div class="pd-wrap hs-information-head">
+    <a href="discovery-the-hidden-shelter.html">&larr; The Hidden Shelter</a>
+    <h2 class="pd-h2" role="heading" aria-level="1">Shelter information</h2>
+  </div>
 <div class="article">
 <section class="article-section pn-brief" id="homeowner-answer" aria-labelledby="homeowner-answer-heading">
   <h2 id="homeowner-answer-heading">Can you build an underground bunker at home in Ireland?</h2>
@@ -1105,8 +1237,6 @@ body.pn-id.pn-pd .hs-photo--garden{ margin-top:clamp(20px,4vw,48px); }
   </div>
 </section>
 
-</main>
-
 <section class="pb-preview pd-close reveal" id="your-next-step" aria-labelledby="hsNextH">
   <div class="pd-close-card">
     <div class="pd-close-head">
@@ -1165,6 +1295,9 @@ body.pn-id.pn-pd .hs-photo--garden{ margin-top:clamp(20px,4vw,48px); }
     </a>
   </div>
 </section>
+
+</div>
+</main>
 
 <footer>
   <div class="footer-inner">
