@@ -277,7 +277,7 @@ FAULTS = [
     ("hero title edited", lambda s: s.replace("<h1>Above and Beyond</h1>", "<h1>Above the Garden</h1>", 1), "H"),
     ("custom gallery route renamed", lambda s: s.replace(">Custom Treehouses</span>", ">Treehouses</span>", 1), "H"),
     ("custom build quote option lost", lambda s: s.replace(">Build quote</h3>", ">Quote</h3>", 1), "H"),
-    ("custom design-only option lost", lambda s: s.replace(">Design only</h3>", ">Design and build</h3>", 1), "H"),
+    ("custom design-only option lost", lambda s: s.replace("design and consultancy, with construction arranged separately", "design and build", 1), "H"),
     ("undeclared stylesheet", lambda s: s.replace("</head>", '<link rel="stylesheet" href="x.css">\n</head>', 1), "H"),
 ]
 

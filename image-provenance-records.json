@@ -107,7 +107,9 @@
       },
       "visible_caption": "AI-generated illustration",
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "homepage",
+        "library-card"
       ],
       "human_review": {
         "reviewer": "Colin MacAulay",
@@ -201,7 +203,9 @@
       },
       "visible_caption": "AI-generated illustration",
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "homepage",
+        "library-card"
       ],
       "human_review": {
         "reviewer": "Colin MacAulay",
