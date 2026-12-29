@@ -51,6 +51,8 @@ const PAGES = (opt('--pages') ? opt('--pages').split(',') : ['index.html', 'plot
   'discovery-natural-swimming-garden-hybrid.html',
   'discovery-natural-swimming-garden-compact.html',
   'discovery-natural-swimming-garden-before-you-dig.html',
+  'discovery-underground-swimming-pool.html',
+  'discovery-underground-swimming-pool-before-you-build.html',
   'discovery-natural-swimming-garden-examples.html',
   ...firstArtist()]).filter(p => existsSync(path.join(ROOT, p)));
 const VIEWPORTS = [['desktop', 1440, 900], ['tablet', 820, 1180], ['mobile', 390, 844]];
@@ -144,6 +146,27 @@ for (const [vname, w, h] of VIEWPORTS) {
     check(`V5 ${at}: nothing pushed off the side`, !m.offside.length, m.offside.slice(0, 4).join(' | '));
     check(`V6 ${at}: no script error`, !errs.length, errs.slice(0, 2).join(' | '));
     if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `${p.replace(/[\/.]/g, '_')}-${vname}.png`), fullPage: false });
+    if (p === 'discovery-underground-swimming-pool.html') {
+      const images = await pg.locator('[data-pool-project] img').evaluateAll(imgs =>
+        Promise.all(imgs.map(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false))));
+      check(`DISC-015 ${at}: all 13 gallery images decode`, images.length === 13 && images.every(Boolean));
+      const slider = pg.locator('#upHeroCompare input[type="range"]');
+      const possible = await slider.evaluate(range => {
+        range.value = '0';
+        range.dispatchEvent(new Event('input'));
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const figure = range.closest('figure');
+          const photo = figure.querySelector('.pn-compare__possible img');
+          resolve(figure.style.getPropertyValue('--pos') === '0%' && photo.naturalWidth > 0);
+        })));
+      });
+      check(`DISC-015 ${at}: slider reveals the renovated garden`, possible);
+      await pg.locator('.up-revamp .actions a').last().click();
+      await pg.waitForURL('**/discovery-underground-swimming-pool-before-you-build.html');
+      check(`DISC-015 ${at}: information opens its own page`,
+        await pg.locator('#pn-main h1').textContent() === 'Before you build' &&
+        await pg.locator('[data-pool-project]').count() === 0);
+    }
     await pg.close();
   }
   await ctx.close();
