@@ -1143,8 +1143,10 @@
   ]
  },
   "podsAndUnusualSpaces": {
-    "coverImages": ["assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg"],
-    "why": "Founder approved publication of all eight designs with links to the original images.",
+    "coverImages": [
+      "assets/disc008/img/pods-unusual-spaces-cover-20261227.jpg"
+    ],
+    "why": "Founder approved the original eight designs and the TinyOne 1.0 listing with a labelled AI illustration.",
     "blocks": [
       "Pods & Unusual Spaces",
       "Explore arched timber pods, A-frame cabins and fabric-clad shelters that offer a different shape for a garden workspace or retreat.",
@@ -1223,7 +1225,13 @@
       "https://www.glamping-lushna.com/lushna-aframe-icon-cabin-glamping",
       "https://www2lushna.b-cdn.net/userfiles/images/post/medium/e5b24ef_Lushna_Aframe_Dolomiti_IT_\u0040giulia.giramondo21.jpg",
       "https://nollacabins.com/destinations/rantapuisto",
-      "https://cdn.sanity.io/images/kroly2jf/production/d048d712e2dc08c2fd091cd349faad6864000440-6516x4577.jpg?h=1024&q=80"
+      "https://cdn.sanity.io/images/kroly2jf/production/d048d712e2dc08c2fd091cd349faad6864000440-6516x4577.jpg?h=1024&q=80",
+      "https://www.t1house.com/"
+    ],
+    "entryCount": 9,
+    "illustrationDecisions": [
+      "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS",
+      "PN-FDR-2026-12-30-TINYONE-LISTINGS"
     ]
   },
   "podsLegacyLink": {

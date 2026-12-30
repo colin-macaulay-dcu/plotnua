@@ -1946,6 +1946,58 @@
         "note": "The supplier specifically approved the revised wording and both images as shown in the private preview."
       },
       "public_visibility": "PUBLISHABLE"
+    },
+    {
+      "organisation_record": "recIzmYDwR8wvPWNM",
+      "organisation_code": "ORG-COWLEY-TINT-PRIVACY",
+      "organisation_name": "Cowley Tint & Privacy",
+      "permission_outcome": "Granted with Conditions — Founder Confirmed",
+      "permitted_domain": "cowleytintandprivacy.ie",
+      "required_credit": "Cowley Tint & Privacy",
+      "conditions": [
+        "Use only the two listed supplier photographs in The Reinvented Interior on PlotNua.ie.",
+        "Credit Cowley Tint & Privacy and link to https://cowleytintandprivacy.ie/."
+      ],
+      "evidence": "Verbal supplier permission confirmed by the founder on 30 December 2026. Evidence reference PN-EVID-RIGHTS-ORG-COWLEY-TINT-PRIVACY-20261230.",
+      "atlas_permission_record": "recaFS26QwiL7FOnd",
+      "atlas_permission_ref": "IPO-COWLEY-TINT-PRIVACY-20261230",
+      "permission_date": "2026-12-30",
+      "supplied_files": [
+        {
+          "filename": "5583.jpg",
+          "sha256": "4129b5d8ad339c513c5d8fc2b1122b95063a356a2d0e85883dd35001e5d30920",
+          "state": "supplier-labelled before and after"
+        },
+        {
+          "filename": "6421.jpg",
+          "sha256": "bbf4fa29da99615393ccb737abc371890a41274018fb596f4af5a897d8f1d750",
+          "state": "exterior view after application"
+        }
+      ],
+      "note": "Use is limited to discovery-reinvented-interior.html#cowley-window-film. The before-and-after composite was supplied with its labels already applied.",
+      "permission": {
+        "state": "GRANTED",
+        "pre_live_review_requested": false,
+        "ref": "IPO-COWLEY-TINT-PRIVACY-20261230",
+        "record": "recaFS26QwiL7FOnd",
+        "date": "2026-12-30",
+        "scope": [
+          "feature",
+          "imagery",
+          "hosting"
+        ],
+        "conditions": [
+          "credit",
+          "link-back",
+          "named-images-only",
+          "remove-on-request"
+        ],
+        "founder_confirmed": "2026-12-30"
+      },
+      "listing_review": {
+        "state": "NOT_REQUIRED"
+      },
+      "public_visibility": "PUBLISHABLE"
     }
   ]
 }

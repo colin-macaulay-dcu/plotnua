@@ -69,6 +69,124 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc008/img/tinyone-1-b8950cc0747c.jpg",
+      "sha256": "b8950cc0747c0cd2f7e37241e7f65f6bf91804dc71d96b4028000ca580a26d57",
+      "bytes": 367198,
+      "pixels": [
+        1080,
+        810
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua concept illustration for the TinyOne 1.0 listing.",
+      "decision_ref": "PN-FDR-2026-12-30-TINYONE-LISTINGS",
+      "product_key": "tinyone-1",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Original photorealistic garden catalogue image of the TinyOne 1.0 based on supplier construction and a TinyOne installation reference described in text. Flat roof, reflective full-height glazing, black steel framing and warm timber return in an independent overcast Irish garden composition.",
+      "reference_inputs": [],
+      "product_source": "https://www.t1house.com/",
+      "original": {
+        "filename": "exec-d0b3eb3b-11cf-4e51-a7cf-8a6bbe50c6e6.png",
+        "sha256": "0bfec0e5b0253788ca0cc0425f606aa00834e6bf099f9e85af5b9118b0ba5c9f",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full-frame resize and JPEG encoding",
+        "sha256": "b8950cc0747c0cd2f7e37241e7f65f6bf91804dc71d96b4028000ca580a26d57"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used as an image input or published."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier photo permission pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested publication with AI illustrations. Production approval is recorded on the protected release."
+    },
+    {
+      "asset": "assets/img/tinyone-sauna-s-708ca4669f5f.jpg",
+      "sha256": "708ca4669f5f1d20207035aadce801c955bf718df8ff5855f7b04be055faf25b",
+      "bytes": 274854,
+      "pixels": [
+        1080,
+        810
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua concept illustration for the TinyOne Sauna S listing.",
+      "decision_ref": "PN-FDR-2026-12-30-TINYONE-LISTINGS",
+      "product_key": "tinyone-sauna-s",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Original photorealistic garden catalogue image of the TinyOne Sauna S using documented compact size, reflective triple glazing, steel frame and timber cladding. Fresh composition in an Irish garden with tiered timber benches visible.",
+      "reference_inputs": [],
+      "product_source": "https://www.t1house.com/",
+      "original": {
+        "filename": "exec-26fe3886-cd0a-445c-8a36-ba3c0c05e13d.png",
+        "sha256": "503b8ae4bff510677a6ad5082fb348ead045134378277f2207db38fe199806a6",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full-frame resize and JPEG encoding",
+        "sha256": "708ca4669f5f1d20207035aadce801c955bf718df8ff5855f7b04be055faf25b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used as an image input or published."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier photo permission pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested publication with AI illustrations. Production approval is recorded on the protected release."
+    },
+    {
+      "asset": "assets/suppliers/cowley-tint-privacy/conservatory-before-after.jpg",
+      "sha256": "70db743e2c6d4d355ec16cdf76b28a51923960057a99a620743c90093ab02090",
+      "bytes": 152967,
+      "pixels": [
+        760,
+        1014
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-COWLEY-TINT-PRIVACY",
+        "atlas_permission_ref": "IPO-COWLEY-TINT-PRIVACY-20261230"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided 5583.jpg (supplier-labelled before and after). Resized without cropping and re-encoded as JPEG. Metadata removed."
+    },
+    {
+      "asset": "assets/suppliers/cowley-tint-privacy/reflective-patio-glazing.jpg",
+      "sha256": "b25fdb0343ae8d0458b32a38292fd7d1e4d815c393230a89356392e782230929",
+      "bytes": 282762,
+      "pixels": [
+        900,
+        1200
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-COWLEY-TINT-PRIVACY",
+        "atlas_permission_ref": "IPO-COWLEY-TINT-PRIVACY-20261230"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided 6421.jpg (exterior view after application). Resized without cropping and re-encoded as JPEG. Metadata removed."
+    },
+    {
       "asset": "assets/img/biobuilds-nest-24-exterior-ai.jpg",
       "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42",
       "bytes": 396920,

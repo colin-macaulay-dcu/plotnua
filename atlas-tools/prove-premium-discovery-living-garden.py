@@ -237,14 +237,16 @@ def check_gallery(full):
         bad.append("G Garden Rooms must be followed by the guide and its homeowner answer")
     pods_page = "discovery-pods-and-unusual-spaces.html"
     listing = json.load(open(ADDED_FILE, encoding="utf-8"))
-    expected_links = listing["podsAndUnusualSpaces"]["entryLinks"]
+    pods_approval = listing["podsAndUnusualSpaces"]
+    expected_links = pods_approval["entryLinks"]
     page = open(os.path.join(ROOT, pods_page), encoding="utf-8").read()
     entries = re.findall(r'<article class="lg-pods-entry(?: lg-pods-entry--illustrated)?"([^>]*)>(.*?)</article>', page, re.S)
-    if len(entries) != 8 or [url for _, entry in entries for url in parse(entry).links] != expected_links:
-        bad.append("G the dedicated Pods page must keep all eight model and original image links")
+    if len(entries) != pods_approval["entryCount"] or [url for _, entry in entries for url in parse(entry).links] != expected_links:
+        bad.append("G the dedicated Pods page must keep every approved model and original-image link")
     with open(os.path.join(ROOT, "image-provenance-records.json"), encoding="utf-8") as handle:
         approved = {r["product_key"]: r["asset"] for r in json.load(handle)["records"]
-                    if r.get("decision_ref") == "PN-FDR-2026-12-27-PODS-GALLERY-ILLUSTRATIONS"}
+                    if r.get("decision_ref") in pods_approval["illustrationDecisions"]
+                    and r["asset"].startswith("assets/disc008/img/")}
     shown = {}
     for attrs, entry in entries:
         design = re.fullmatch(r' data-pod-design="([a-z0-9-]+)"', attrs)
