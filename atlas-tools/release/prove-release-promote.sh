@@ -218,7 +218,7 @@ ok "pages-build.sh records the confirmation for the exact commit main points at 
 # 47714163602, 6 Dec 2026, where the live check compared the release with a Worker still serving the old files). The
 # Worker wait (WORKER_CMD) replaces the Pages build: purge and the byte-for-byte check only once the Worker serves the
 # exact commit; pending, rejected, failed and superseded deploys are reported as NOT LIVE, never as content failures.
-printf '#!/bin/bash\necho "worker $* w=${WORKER_WAIT_MINUTES:-}" >> "%s/order"\n[ -z "${MOVE_MAIN:-}" ] || { rm -rf "%s/mv"; git clone -q -b main "%s/origin.git" "%s/mv" 2>/dev/null; cd "%s/mv" && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved && git rev-parse HEAD >> "%s/checks-passed" && git push -q origin HEAD:main; }\nexit ${WRC:-0}\n' "$T" "$T" "$T" "$T" "$T" "$T" > "$T/wk"; chmod +x "$T/wk"
+printf '#!/bin/bash\nif [ "${2:-}" = --reconcile ]; then echo "reconcile $1" >> "%s/order"; exit ${RECONCILE_RC:-4}; fi\necho "worker $* w=${WORKER_WAIT_MINUTES:-}" >> "%s/order"\n[ -z "${MOVE_MAIN:-}" ] || { rm -rf "%s/mv"; git clone -q -b main "%s/origin.git" "%s/mv" 2>/dev/null; cd "%s/mv" && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m moved && git rev-parse HEAD >> "%s/checks-passed" && git push -q origin HEAD:main; }\nexit ${WRC:-0}\n' "$T" "$T" "$T" "$T" "$T" "$T" "$T" > "$T/wk"; chmod +x "$T/wk"
 P7() { : > "$T/order"; : > "$T/sum7"; GITHUB_STEP_SUMMARY="$T/sum7" PAGES_CMD="$T/pg" PURGE_CMD="$T/pu" HEALTH_CMD="$T/hp" WORKER_CMD="$T/wk" "$@"; }
 git fetch -q origin; git checkout -q -B tmp7 origin/main; mkdir -p atlas-tools/release
 echo '{"plotnua_host": "pages"}' > atlas-tools/release/flags.json; git add -A; git commit -qm pages-host; git checkout -q -B release/auto/w7p; git push -q -f origin release/auto/w7p; S=$(git rev-parse HEAD); gate release/auto/w7p
@@ -232,18 +232,22 @@ for c in "3 pending" "4 rejected" "5 failed"; do set -- $c; K=$2
   O=$(mktemp); WRC=$1 PROMOTE_OUT="$O" P7 bash "$P" "$S" "release/auto/w7$2" > "$T/out7" 2>&1; rc=$?
   git fetch -q origin; R=$(git rev-parse "origin/release/auto/rollback-w7$2" 2>/dev/null || echo none)
   ok "worker: $2 deploy: no purge and NO live check, reported as not live (not a content failure), worker_not_live=$2" '[ $rc = 2 ] && [ "$(cat "$T/order")" = "worker $S w=30" ] && grep -q "not a live-content failure" "$T/sum7" && grep -q "NOT LIVE on the Worker: $K" "$T/out7" && ! grep -q "live check FAILED" "$T/out7" && grep -qx "worker_not_live=$K" "$O"'
-  ok "worker: $2 deploy: the release is still reverted (main must match what plotnua.ie serves), content as before" '[ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
+  if [ "$1" = 3 ]; then
+    ok "worker: pending approval releases queue without synthesizing a rollback" '! git ls-remote origin | grep -q "rollback-w7pending" && [ "$(main)" = "$S" ]'
+  else
+    ok "worker: genuine $2 deploy still creates exact-content rollback candidate" '[ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
+  fi
 done
 git fetch -q origin; M0=$(main); S=$(rel w7s v7s); gate release/auto/w7s
 WRC=6 MOVE_MAIN=1 P7 bash "$P" "$S" release/auto/w7s >/dev/null 2>&1; rc=$?
 git fetch -q origin
-ok "worker: stale commit (main moved on, the Worker superseded it): reported, NOT reverted, no live check" '[ $rc = 2 ] && [ "$(main)" != "$S" ] && ! git ls-remote origin | grep -q "rollback-w7s" && grep -q "superseded" "$T/sum7" && grep -q "NOT reverted automatically" "$T/sum7" && ! grep -q "^health" "$T/order"'
+ok "worker: stale commit (main moved on, the Worker superseded it): reported, NOT reverted, no live check" '[ $rc = 2 ] && [ "$(main)" != "$S" ] && ! git ls-remote origin | grep -q "rollback-w7s" && grep -q "superseded" "$T/sum7" && grep -q "no rollback" "$T/sum7" && ! grep -q "^health" "$T/order"'
 git fetch -q origin; B=$(main); S=$(rel w7r BROKEN7); gate release/auto/w7r
 BAD=$S P7 bash "$P" "$S" release/auto/w7r >/dev/null 2>&1; rc=$?
 git fetch -q origin; RB=release/auto/rollback-w7r; R=$(git rev-parse "origin/$RB" 2>/dev/null || echo none)
 ok "worker: Worker deployed but the byte-for-byte check failed -> live check FAILED -> automatic revert created" '[ $rc = 2 ] && [ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ] && grep -q "^health $S" "$T/order"'
 WRC=10 P7 bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
-ok "worker: rollback: the Worker wait is told the failed release (--rollback-of); not needed -> purge -> live check of the revert" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "worker %s --rollback-of %s w=30\npurge %s %s\nhealth %s" "$R" "$S" "$S" "$R" "$R")" ]'
+ok "worker: rollback: the Worker wait is told the failed release (--rollback-of); not needed -> purge -> live check of the revert" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "reconcile %s\nworker %s --rollback-of %s w=30\npurge %s %s\nhealth %s" "$S" "$R" "$S" "$S" "$R" "$R")" ]'
 git fetch -q origin; S=$(rel w7q BROKEN7q); gate release/auto/w7q
 BAD=$S P7 bash "$P" "$S" release/auto/w7q >/dev/null 2>&1
 git fetch -q origin; RB=release/auto/rollback-w7q; R=$(git rev-parse "origin/$RB")
@@ -255,6 +259,74 @@ ok "worker: the wait ends in time for the App token (minted 50 min ago -> at mos
 git fetch -q origin; S=$(rel w7u v7u); gate release/auto/w7u
 RELEASE_TOKEN_T0=$(date +%s) WORKER_WAIT_MINUTES=20 P7 bash "$P" "$S" release/auto/w7u >/dev/null 2>&1
 ok "worker: a fresh token keeps the configured window (WORKER_WAIT_MINUTES)" 'grep -q "^worker $S w=20$" "$T/order"'
+# Regression 30 Dec: a late success should never be reverted after its rollback gate.
+git fetch -q origin; B=$(main); S=$(rel late BROKEN-LATE); gate release/auto/late
+BAD=$S P7 bash "$P" "$S" release/auto/late > "$T/late-initial" 2>&1; rc=$?
+ok "late original genuinely fails initial content check and creates rollback" '[ $rc = 2 ] && grep -q "live check FAILED" "$T/late-initial"'
+[ $rc = 2 ] || cat "$T/late-initial"
+git fetch -q origin; RB=release/auto/rollback-late; R=$(git rev-parse "origin/$RB")
+O=$(mktemp); RECONCILE_RC=0 PROMOTE_OUT="$O" P7 bash "$P" "$R" "$RB" > "$T/lateout" 2>&1; rc=$?
+ok "late success after rollback gate: actual exact Worker + full health pass, no revert or tag" '[ $rc = 0 ] && [ "$(main)" = "$S" ] && grep -q "LATE SUCCESS" "$T/lateout" && grep -qx "rollback_skipped_late_success=$S" "$O" && ! git ls-remote --tags origin | grep -q "prod/.*-${R:0:7}" && [ "$(cat "$T/order")" = "$(printf "reconcile %s\nhealth %s" "$S" "$S")" ]'
+for code in 3 6 7; do
+  RECONCILE_RC=$code P7 bash "$P" "$R" "$RB" > "$T/lateout" 2>&1; rc=$?
+  ok "rollback held when original result is unresolved/superseded ($code)" '[ $rc = 1 ] && [ "$(main)" = "$S" ] && ! git ls-remote --tags origin | grep -q "prod/.*-${R:0:7}"'
+done
+RECONCILE_RC=0 BAD=$S WRC=10 P7 bash "$P" "$R" "$RB" > "$T/lateout" 2>&1; rc=$?
+ok "late original actual deploy but still fails full health: genuine rollback retained" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && grep -q "conclusive failed live health" "$T/lateout"'
+# Exercise the actual gate-wait entrypoint too: its nested late success must not claim a rollback was released.
+git fetch -q origin; S=$(rel late-after-gate LATE-GATE); gate release/auto/late-after-gate
+printf '#!/bin/bash\nif [ ! -e "%s/late-seen" ]; then touch "%s/late-seen"; exit 1; fi\nexit 0\n' "$T" "$T" > "$T/late-health"; chmod +x "$T/late-health"
+O=$(mktemp)
+RECONCILE_RC=0 GITHUB_OUTPUT="$O" HEALTH_CMD="$T/late-health" WORKER_CMD="$T/wk" PURGE_CMD="$T/pu" bash "$PA" "$S" release/auto/late-after-gate > "$T/lateout" 2>&1; rc=$?
+ok "actual promote-after-gate entrypoint: late-success skips gated revert, leaves original main, no false rollback result" '[ $rc = 0 ] && [ "$(main)" = "$S" ] && grep -q "ROLLBACK SKIPPED" "$T/lateout" && ! grep -q "ROLLBACK RELEASED" "$T/lateout" && ! grep -q "^rollback_sha=" "$O"'
+git fetch -q origin; B=$(main); S=$(rel unknown UNKNOWN); gate release/auto/unknown
+WRC=7 P7 bash "$P" "$S" release/auto/unknown > "$T/lateout" 2>&1; rc=$?
+ok "unknown Worker timeout: original candidate remains main, no automatic rollback" '[ $rc = 2 ] && [ "$(main)" = "$S" ] && ! git ls-remote origin | grep -q "rollback-unknown"'
+git fetch -q origin; B=$(main); S=$(rel worker-hang HANGING); gate release/auto/worker-hang
+O=$(mktemp)
+HEALTH_CMD="$T/hang" # replace the old hang fixture's expected SHA
+printf '#!/bin/bash\nsleep 30\n' > "$T/whang"; chmod +x "$T/whang"
+HEALTH_MAX_SECONDS=1 HEALTH_CMD="$T/whang" WORKER_CMD="$T/wk" PURGE_CMD="$T/pu" PROMOTE_OUT="$O" bash "$P" "$S" release/auto/worker-hang > "$T/lateout" 2>&1; rc=$?
+unset HEALTH_CMD
+ok "Worker health deadline: inconclusive, no rollback" '[ $rc = 2 ] && [ "$(main)" = "$S" ] && grep -q "HEALTH TIMED OUT" "$T/lateout" && ! git ls-remote origin | grep -q "rollback-worker-hang"'
+git fetch -q origin; git checkout -q -B release/auto/no-op origin/main; git commit -q --allow-empty -m no-op; S=$(git rev-parse HEAD); git push -q origin release/auto/no-op; gate release/auto/no-op
+B=$(main); P7 bash "$P" "$S" release/auto/no-op > "$T/lateout" 2>&1; rc=$?
+ok "ahead but identical tree: no production ref or tag change" '[ $rc = 0 ] && [ "$(main)" = "$B" ] && ! git ls-remote --tags origin | grep -q "prod/.*-${S:0:7}" && grep -q "tree equals current main" "$T/lateout"'
+O=$(mktemp); GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$S" release/auto/no-op > "$T/preview-noop" 2>&1; rc=$?
+ok "ahead but identical tree: preview offers no duplicate approval" '[ $rc = 0 ] && grep -qx "release=false" "$O" && ! grep -qx "release=true" "$O" && grep -q "tree equals current main" "$T/preview-noop"'
+# Intentional founder rollback, named exactly by the manual template. It
+# may revert healthy content, but only with the exact protected approval.
+git fetch -q origin; B=$(main); MB="release/auto/rollback-${B:0:7}"
+git checkout -q -B "$MB" "$B"; git revert --no-edit "$B" >/dev/null
+MS=$(git rev-parse HEAD); git push -q origin "$MB"; gate "$MB"
+O=$(mktemp)
+ACTOR=colin-macaulay-dcu EVENT=push GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$MS" "$MB" > "$T/manual-preview" 2>&1; rc=$?
+ok "manual founder branch is offered for protected approval, never routine" '[ $rc = 0 ] && grep -qx "release=true" "$O" && ! grep -qx "routine=true" "$O" && grep -q "intentional founder manual rollback" "$T/manual-preview"'
+ACTOR=not-founder EVENT=push GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$MS" "$MB" >/dev/null 2>&1; rc=$?
+ok "manual lookalike branch from another actor is refused in preview" '[ $rc = 1 ]'
+cat > "$T/manual-gh" <<'MANUAL_GH'
+#!/bin/bash
+case "$2" in
+  */deployment-branch-policies*) echo '{"total_count":1,"branch_policies":[{"name":"main","type":"branch"}]}' ;;
+  */environments/*) echo '{"name":"website-production","can_admins_bypass":false,"protection_rules":[{"type":"required_reviewers","prevent_self_review":false,"reviewers":[{"type":"User","reviewer":{"login":"colin-macaulay-dcu"}}]},{"type":"branch_policy"}],"deployment_branch_policy":{"custom_branch_policies":true,"protected_branches":false}}' ;;
+  */approvals) if [ -n "${DENY_MANUAL:-}" ]; then echo '[]'; else echo '[{"state":"approved","user":{"login":"colin-macaulay-dcu"},"environments":[{"name":"website-production"}]}]'; fi ;;
+  *) exit 1 ;;
+esac
+MANUAL_GH
+chmod +x "$T/manual-gh"
+event_fixture() { printf '{"repository":{"full_name":"colin-macaulay-dcu/plotnua"},"workflow_run":{"workflow_id":367810080,"id":41,"head_sha":"%s","head_branch":"%s","event":"push","status":"completed","conclusion":"success","actor":{"login":"%s"}}}\n' "$1" "$MB" "$2" > "$T/manual-event"; }
+manual() { GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH="$T/manual-event" GITHUB_RUN_ID=123 GH_CMD="$T/manual-gh" PUBLIC_API="/bin/false " RECONCILE_RC=0 P7 bash "$P" "$MS" "$MB" > "$T/manualout" 2>&1; }
+event_fixture "$MS" not-founder; manual; rc=$?
+ok "manual lookalike branch cannot bypass automatic check: exact push gate actor wrong" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+event_fixture "$B" colin-macaulay-dcu; manual; rc=$?
+ok "manual lookalike branch cannot bypass automatic check: wrong gate SHA" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+event_fixture "$MS" colin-macaulay-dcu; DENY_MANUAL=1 manual; rc=$?
+ok "manual founder branch without exact protected review cannot push" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+manual; rc=$?
+ok "manual founder exact gate and protected review can intentionally revert otherwise healthy content" '[ $rc = 0 ] && [ "$(main)" = "$MS" ] && grep -q "Intentional founder-approved manual rollback" "$T/manualout" && ! grep -q "^reconcile" "$T/order"'
+# Once main advances, the original manual rollback cannot be carried.
+git fetch -q origin; bash "$(dirname "$P")/carry-promote.sh" "$MS" "$MB" > "$T/manualcarry" 2>&1; rc=$?
+ok "stale manual rollback cannot be carried; request again directly on current main" '[ $rc = 1 ] && grep -q "manual rollback no longer directly reverts current main" "$T/manualcarry"'
 echo; python3 "$(dirname "$P")/prove-worker-release-wait.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "Worker release wait proof passes (prove-worker-release-wait.py)" '[ $rc = 0 ]'
 echo; python3 "$(dirname "$P")/prove-cf-purge.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "targeted Cloudflare purge proof passes (prove-cf-purge.py)" '[ $rc = 0 ]'
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately

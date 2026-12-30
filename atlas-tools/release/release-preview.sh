@@ -22,6 +22,21 @@ if git merge-base --is-ancestor "$SHA" "$MAIN"; then
   { echo "### Nothing to release"; echo "- main \`${MAIN:0:7}\` already contains \`${SHA:0:7}\`: no approval is needed and nothing will change"; } >> "$SUM"
   echo "release=false" >> "$OUT"; exit 0
 fi
+if [ "$(git rev-parse "$MAIN^{tree}")" = "$(git rev-parse "$SHA^{tree}")" ]; then
+  echo "nothing to release: candidate tree equals current main; no approval needed"
+  echo "- **no content changes against main: no approval offered**" >> "$SUM"
+  echo "release=false" >> "$OUT"; exit 0
+fi
+# The founder's typed-confirmation rollback template intentionally names the
+# original SHA prefix, unlike an automatic rollback's topic + candidate hash.
+MANUAL_ROLLBACK=0
+if [[ "$BRANCH" =~ ^release/auto/rollback-[0-9a-f]{7}$ ]]; then
+  [ "$BRANCH" = "release/auto/rollback-${MAIN:0:7}" ] &&
+    [ "$(git rev-list --parents -n1 "$SHA")" = "$SHA $MAIN" ] &&
+    [ "${ACTOR:-}" = colin-macaulay-dcu ] && [ "${EVENT:-}" = push ] ||
+      refuse "manual rollback must be the founder's exact push directly on current main; request again"
+  MANUAL_ROLLBACK=1
+fi
 if ! git merge-base --is-ancestor "$MAIN" "$SHA"; then
   # Freshness v2 (29 Nov 2026, after run #813): a stale candidate that has already been replaced (a later automatic refresh
   # of its topic, or a candidate of its topic that contains main) is SUPERSEDED: nothing is offered, nothing is refreshed,
@@ -59,7 +74,8 @@ fi
 # classifier copied from main (never the candidate's own), is promoted by job "promote-routine" without approval; that job
 # classifies it again, fail closed, before anything reaches main. MATERIAL or uncertain candidates wait for the founder.
 # NO_ROUTINE=1 (used only by the proofs of the approval path) can only make this STRICTER: everything waits for approval.
-if [ "${NO_ROUTINE:-}" = 1 ]; then CLS="routine route switched off (NO_ROUTINE=1)"; ROUTINE=0
+if [ "$MANUAL_ROLLBACK" = 1 ]; then CLS="intentional founder manual rollback requires explicit website-production approval"; ROUTINE=0
+elif [ "${NO_ROUTINE:-}" = 1 ]; then CLS="routine route switched off (NO_ROUTINE=1)"; ROUTINE=0
 else CLS=$(python3 "$(cd "$(dirname "$0")" && pwd)/risk-classify.py" "$MAIN" "$SHA" 2>&1) && ROUTINE=1 || ROUTINE=0; fi
 if [ "$ROUTINE" = 1 ]; then
   { echo "## Routine release: promoted automatically (governance policy, 29 Nov 2026)"

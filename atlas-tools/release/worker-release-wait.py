@@ -237,6 +237,61 @@ def wait(sha, gh, minutes, poll, clock=time.monotonic, sleep=time.sleep):
         sleep(poll)
 
 
+def reconcile(sha, gh):
+    """Single read before committing a gated revert. A green wrapper alone never counts."""
+    def terminal(word, why):
+        # A failed/rejected latest attempt may be a retry of a commit that
+        # actually deployed earlier. Do not let a later failure override an
+        # independent live record of that exact SHA (or unknown live state).
+        live, lines = gh.live_commit()
+        for line in lines:
+            print("  " + line)
+        if not live or live == sha:
+            return finish("unknown", "terminal attempt does not establish that the original commit is not live")
+        return finish(word, why)
+
+    try:
+        if gh.main_head() != sha:
+            return finish("superseded", "main no longer names the original release")
+        run = find_run(gh, sha)
+        if run is None:
+            return finish("unknown", "no exact production run record yet")
+        jobs = gh.jobs(run["id"])
+        if not isinstance(jobs, list):
+            return finish("unknown", "job records unreadable")
+        by_name = {j.get("name"): j for j in jobs}
+        host, appr, prod = by_name.get("host"), by_name.get("approval"), by_name.get("production")
+        if prod and prod.get("status") != "completed":
+            return finish("pending", "exact Worker production still running")
+        if prod and prod.get("status") == "completed":
+            kind, why = gh.effect(prod)
+            if kind == "deployed" and prod.get("conclusion") == "success":
+                live, lines = gh.live_commit()
+                for line in lines:
+                    print("  " + line)
+                if live == sha and gh.main_head() == sha:
+                    return finish("live", "exact Worker deploy and independent live record agree")
+                return finish("unknown", "actual deploy record does not agree with live/main")
+            if kind == "none" and "superseded" in why:
+                return finish("superseded", why)
+            if kind == "none" and prod.get("conclusion") == "failure":
+                return terminal("failed", why)
+            if prod.get("conclusion") not in ("skipped",):
+                return finish("unknown", "no conclusive deployed or failed production result: " + why)
+        why = rejected(gh, run["id"])
+        if why:
+            return terminal("rejected", why)
+        if appr and appr.get("status") != "completed":
+            return finish("pending", "exact Worker approval is still pending")
+        if host and host.get("status") == "completed" and host.get("conclusion") == "failure":
+            return terminal("failed", "exact Worker authority job conclusively failed")
+        if appr and appr.get("status") == "completed" and appr.get("conclusion") == "failure":
+            return terminal("rejected", "exact approval job concluded failure")
+        return finish("unknown", "exact Worker has no conclusive terminal outcome")
+    except Exception as exc:
+        return finish("unknown", "record unreadable (%s)" % type(exc).__name__)
+
+
 def main(argv, gh=None, clock=time.monotonic, sleep=time.sleep):
     args = [a for a in argv if not a.startswith("--")]
     rb = argv[argv.index("--rollback-of") + 1] if "--rollback-of" in argv else None
@@ -246,6 +301,10 @@ def main(argv, gh=None, clock=time.monotonic, sleep=time.sleep):
         print("usage: worker-release-wait.py <40-hex commit> [--rollback-of <40-hex commit>]")
         return 2
     sha, gh = args[0], gh or GitHub()
+    if "--reconcile" in argv:
+        if rb is not None:
+            return 2
+        return reconcile(sha, gh)
     minutes = float(os.environ.get("WORKER_WAIT_MINUTES") or 30)
     poll = float(os.environ.get("WORKER_POLL_SECONDS") or 30)
     if rb:

@@ -142,6 +142,10 @@ case "$MODE" in
   fi
   for BR in "$@"; do
     valid "$BR" || { echo "skipping $BR: not a release/auto/ branch"; continue; }
+    if [[ "$BR" =~ ^release/auto/rollback-[0-9a-f]{7}$ ]]; then
+      echo "$BR: explicit manual rollback is not carried/refreshed; founder must request again on exact current main"
+      continue
+    fi
     HEAD=$(git ls-remote origin "refs/heads/$BR" | cut -f1); [ -n "$HEAD" ] || continue
     git fetch -q origin "$HEAD"
     if git merge-base --is-ancestor "$MAIN" "$HEAD"; then echo "$BR already contains main"; continue; fi
@@ -163,6 +167,8 @@ case "$MODE" in
       NEW=$(git -C "$WT" rev-parse HEAD); NBR="release/auto/${TOPIC}-rf$((GEN + 1))-${NEW:0:7}"
       if SUP=$(cand_superseded_by "$BR" "$HEAD" "$MAIN"); then
         echo "$BR: $SUP appeared while refreshing; nothing pushed"
+      elif [ "$(git rev-parse "$MAIN^{tree}")" = "$(git -C "$WT" rev-parse "$NEW^{tree}")" ]; then
+        echo "$BR: refreshed tree exactly equals main; no replacement gate or approval (review any still-intended reverted content separately)"
       elif bash "$HERE/push-release-branch.sh" "$NEW" "$NBR"; then
         alert "Release candidate refreshed: approval needed again" "Main moved to ${MAIN:0:7} while ${HEAD:0:7} ($BR) waited for approval, so that approval was cancelled before it could be approved in vain. Main was merged into it (nothing forced; main's newer work kept) and pushed as ${NEW:0:7} on $NBR. The Image rights gate now runs on it; if it passes, a new Release to production run will ask for approval."
       else

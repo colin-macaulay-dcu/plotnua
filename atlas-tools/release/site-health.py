@@ -29,6 +29,7 @@ else:
 STUDIO = "https://plotart-studio.colin-a41.workers.dev"
 IDEAS = "https://plotnua-ideas.colin-a41.workers.dev/v1/ideas"
 results = []
+unreadable = False
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -37,6 +38,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, method="GET", headers=None, data=None, follow=True):
+    global unreadable
     url = url + (("&" if "?" in url else "?") + "h=%d" % time.time_ns() if method == "GET" else "")
     req = urllib.request.Request(url, method=method, data=data, headers={"User-Agent": "PlotNua-health/1.0 (+https://plotnua.ie)", **(headers or {})})
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
@@ -50,6 +52,7 @@ def fetch(url, method="GET", headers=None, data=None, follow=True):
         except Exception:                                   # noqa: BLE001 - network blip: retry, then report
             if attempt < 2:
                 time.sleep(5)
+    unreadable = True
     return 0, b"", {}
 
 
@@ -140,4 +143,9 @@ bad = [r for r in results if not r["ok"]]
 print("\nSITE HEALTH · %s · %d checks, %d failed" % ("OK" if not bad else "FAIL", len(results), len(bad)))
 if arg("--json"):
     pathlib.Path(arg("--json")).write_text(json.dumps({"ok": not bad, "results": results}, indent=2), encoding="utf-8")
+# The trusted release caller opts into distinguishing a complete observed
+# failure from an exception, deadline, missing artifact or unreadable network.
+# Scheduled and manual consumers retain the existing 0/1 contract.
+if bad and "--distinguish-unresolved" in sys.argv:
+    sys.exit(21 if unreadable else 20)
 sys.exit(1 if bad else 0)

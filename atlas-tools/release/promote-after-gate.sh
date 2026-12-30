@@ -44,7 +44,17 @@ if [ "$rc" = 2 ]; then
   if [ -n "$RB" ] && [ -n "$RS" ]; then
     [[ "$RB" == release/auto/rollback-* ]] || { echo "REFUSED: unexpected rollback branch"; exit 2; }
     echo "releasing the automatic rollback ${RS:0:7} ($RB)"
-    : > "$OUT"; release "$RS" "$RB" && echo "ROLLBACK RELEASED ${RS:0:7}" || echo "ROLLBACK NOT RELEASED: see the summary"
+    : > "$OUT"
+    if release "$RS" "$RB"; then
+      if grep -q '^rollback_skipped_late_success=' "$OUT"; then
+        echo "ROLLBACK SKIPPED: original release verified healthy after the gate"
+        rc=0; RB=""; RS=""
+      else
+        echo "ROLLBACK RELEASED ${RS:0:7}"
+      fi
+    else
+      echo "ROLLBACK NOT RELEASED: see the summary"
+    fi
   fi
   [ -n "${GITHUB_OUTPUT:-}" ] && [ -n "${RB:-}" ] && printf 'rollback_branch=%s\nrollback_sha=%s\n' "$RB" "$RS" >> "$GITHUB_OUTPUT"
 fi
