@@ -202,9 +202,11 @@ ok("reconcile: unreadable API is unknown", rec(error=True)==7)
 ok("reconcile: exact run missing is unknown", rec(runs=[run(103,B)])==7)
 ok("reconcile: in-progress production is pending", rec(jobs={101:APPROVED_RUNNING})==3)
 ok("reconcile: pending approval is pending", rec(jobs={101:WAITING})==3)
-ok("reconcile: explicit terminal Worker failed deploy remains rollback eligible", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("none","deploy step failed"))==5)
+ok("reconcile: explicit terminal Worker failed deploy remains rollback eligible", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("none","deploy step failed"),live=(B,[]))==5)
+ok("reconcile: failed retry cannot override an independently live original SHA", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("none","deploy step failed"),live=(A,[]))==7)
+ok("reconcile: failed retry with unknown current live record cannot authorize rollback", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("none","deploy step failed"),live=(None,[]))==7)
 ok("reconcile: ambiguous failed deploy stays unknown", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("unknown","rollback failed"))==7)
-ok("reconcile: explicit rejection remains rollback eligible", rec(jobs={101:[job("host"),job("approval","completed","failure"),job("production","completed","skipped")]})==4)
+ok("reconcile: explicit rejection remains rollback eligible", rec(jobs={101:[job("host"),job("approval","completed","failure"),job("production","completed","skipped")]},live=(B,[]))==4)
 # Run the real health-check entrypoint without external requests. Verify the
 # production opt-in exit contract, independent of the legacy scheduled consumer.
 import json, runpy, tempfile, urllib.parse, urllib.request

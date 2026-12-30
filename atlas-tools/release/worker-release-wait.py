@@ -239,6 +239,17 @@ def wait(sha, gh, minutes, poll, clock=time.monotonic, sleep=time.sleep):
 
 def reconcile(sha, gh):
     """Single read before committing a gated revert. A green wrapper alone never counts."""
+    def terminal(word, why):
+        # A failed/rejected latest attempt may be a retry of a commit that
+        # actually deployed earlier. Do not let a later failure override an
+        # independent live record of that exact SHA (or unknown live state).
+        live, lines = gh.live_commit()
+        for line in lines:
+            print("  " + line)
+        if not live or live == sha:
+            return finish("unknown", "terminal attempt does not establish that the original commit is not live")
+        return finish(word, why)
+
     try:
         if gh.main_head() != sha:
             return finish("superseded", "main no longer names the original release")
@@ -264,18 +275,18 @@ def reconcile(sha, gh):
             if kind == "none" and "superseded" in why:
                 return finish("superseded", why)
             if kind == "none" and prod.get("conclusion") == "failure":
-                return finish("failed", why)
+                return terminal("failed", why)
             if prod.get("conclusion") not in ("skipped",):
                 return finish("unknown", "no conclusive deployed or failed production result: " + why)
         why = rejected(gh, run["id"])
         if why:
-            return finish("rejected", why)
+            return terminal("rejected", why)
         if appr and appr.get("status") != "completed":
             return finish("pending", "exact Worker approval is still pending")
         if host and host.get("status") == "completed" and host.get("conclusion") == "failure":
-            return finish("failed", "exact Worker authority job conclusively failed")
+            return terminal("failed", "exact Worker authority job conclusively failed")
         if appr and appr.get("status") == "completed" and appr.get("conclusion") == "failure":
-            return finish("rejected", "exact approval job concluded failure")
+            return terminal("rejected", "exact approval job concluded failure")
         return finish("unknown", "exact Worker has no conclusive terminal outcome")
     except Exception as exc:
         return finish("unknown", "record unreadable (%s)" % type(exc).__name__)
