@@ -1,0 +1,91 @@
+name: Isolated full privacy benchmark
+on:
+  push:
+    branches: [dev/dot-privacy-benchmark-20261230]
+    paths: ['.github/workflows/dot-privacy-benchmark.yml']
+# Test-only branch: no environment, no write permission, no credentials, no deployment.
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, parallel]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact local site and install matching browser
+        run: |
+          set -euo pipefail
+          python3 atlas-tools/plotnua_site_build.py . worker/plotnua-site/dist --mode live
+          npm install --prefix atlas-tools --no-save --no-package-lock --silent playwright@1.63.0
+          (cd atlas-tools && npx playwright install --with-deps chromium)
+      - name: Browser fixture proof (parallel variant only)
+        if: matrix.variant == 'parallel'
+        run: node atlas-tools/prove-privacy-parallel.mjs
+      - name: Time all real page and consent checks without deploying
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          mkdir -p privacy-benchmark
+          git show HEAD^:atlas-tools/prove-privacy.mjs > atlas-tools/.privacy-baseline.mjs
+          node atlas-tools/serve-site-local.mjs "$GITHUB_WORKSPACE/worker/plotnua-site/src/index.js" "$GITHUB_WORKSPACE/worker/plotnua-site/dist" index &
+          PID=$!; trap 'kill "$PID" 2>/dev/null || true' EXIT
+          sleep 2
+          if [ "$VARIANT" = baseline ]; then CMD=(node atlas-tools/.privacy-baseline.mjs); else CMD=(node atlas-tools/prove-privacy.mjs --jobs 4); fi
+          START=$(date +%s)
+          set +e
+          "${CMD[0]}" "${CMD[1]}" worker/plotnua-site/privacy.json http://127.0.0.1:8799 "${CMD[@]:2}" --pages-from worker/plotnua-site/dist --choice-pages 12 --report privacy-benchmark/report.json | tee privacy-benchmark/log.txt
+          result=${PIPESTATUS[0]}
+          set -e
+          END=$(date +%s)
+          printf '%s\n' "$((END-START))" > privacy-benchmark/seconds.txt
+          printf '%s\n' "$result" > privacy-benchmark/exit.txt
+          echo "$VARIANT: $((END-START)) seconds, exit $result" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privacy-bench-${{ matrix.variant }}
+          path: privacy-benchmark/
+          if-no-files-found: warn
+  compare:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: privacy-bench-*
+          path: reports
+      - name: Assert identical report coverage and findings; report timings
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          def get(name):
+              p = pathlib.Path('reports/privacy-bench-' + name)
+              r = json.loads((p/'report.json').read_text())
+              ex = int((p/'exit.txt').read_text())
+              seconds = int((p/'seconds.txt').read_text())
+              r['findings'] = sorted(r['findings'], key=lambda x: (x['page'], x['phase'], x['what']))
+              return r, ex, seconds, (p/'log.txt').read_text()
+          a, ax, at, al = get('baseline')
+          b, bx, bt, bl = get('parallel')
+          assert ax == bx == 0, 'a checker failed'
+          assert a == b, 'serial baseline and parallel reports differ'
+          assert f"CHECK before consent: {b['pages']}/{b['pages']} visits finished" in bl, 'parallel page coverage incomplete'
+          assert 'CHECK consent choices: 24/24 visits finished' in bl, 'parallel choice coverage incomplete'
+          print(f"Full privacy benchmark: {a['pages']} pages, 24 choice visits, {len(a['findings'])} findings; baseline {at}s, parallel {bt}s ({at/bt:.2f}x faster)")
+          PY
