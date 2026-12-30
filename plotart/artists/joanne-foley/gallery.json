@@ -7,6 +7,11 @@
   "instagram": "Joannefoleyart",
   "medium": "textiles",
   "open_for_commissions": true,
+  "open_to": [
+   "exhibitions",
+   "commissions",
+   "talks"
+  ],
   "portrait": null,
   "practice": "Contemporary artist working with wool and natural fibres",
   "slug": "joanne-foley",
@@ -21,7 +26,7 @@
   }
  ],
  "publication": {
-  "approved_at": "2026-12-30T09:36:37.173Z",
+  "approved_at": "2026-12-30T22:02:01.317Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-30T09:36:37.173Z",
   "licence_accepted_at": "2026-12-28T15:35:56.846Z",
@@ -29,7 +34,7 @@
   "permission_ref": "PA-PERM-axh6w79obct",
   "state": "approved",
   "test_note": null,
-  "version": "v1"
+  "version": "v2"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
