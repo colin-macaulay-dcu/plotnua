@@ -69,6 +69,38 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/suppliers/cowley-tint-privacy/conservatory-before-after.jpg",
+      "sha256": "70db743e2c6d4d355ec16cdf76b28a51923960057a99a620743c90093ab02090",
+      "bytes": 152967,
+      "pixels": [
+        760,
+        1014
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-COWLEY-TINT-PRIVACY",
+        "atlas_permission_ref": "IPO-COWLEY-TINT-PRIVACY-20261230"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided 5583.jpg (supplier-labelled before and after). Resized without cropping and re-encoded as JPEG. Metadata removed."
+    },
+    {
+      "asset": "assets/suppliers/cowley-tint-privacy/reflective-patio-glazing.jpg",
+      "sha256": "b25fdb0343ae8d0458b32a38292fd7d1e4d815c393230a89356392e782230929",
+      "bytes": 282762,
+      "pixels": [
+        900,
+        1200
+      ],
+      "class": "SUPPLIER_IMAGE",
+      "rights_ref": {
+        "organisation_code": "ORG-COWLEY-TINT-PRIVACY",
+        "atlas_permission_ref": "IPO-COWLEY-TINT-PRIVACY-20261230"
+      },
+      "supplier_label": "Photograph",
+      "source": "Supplier-provided 6421.jpg (exterior view after application). Resized without cropping and re-encoded as JPEG. Metadata removed."
+    },
+    {
       "asset": "assets/img/biobuilds-nest-24-exterior-ai.jpg",
       "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42",
       "bytes": 396920,
