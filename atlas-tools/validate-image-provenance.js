@@ -2131,8 +2131,130 @@ const FOUNDER_LG_BIOBUILDS_CARDS = [
 ].map(card => ({
   ...card, decision: FOUNDER_LG_BIOBUILDS_DECISION, surfaces: ['discovery'], page: 'discovery-living-in-the-garden.html'
 }));
-const ORIGINAL_CONCEPT_DECISIONS = [ZENTHERMA_DECISION, TINYONE_PODS_CARD.decision, DRIVEWAY_DISCOVERY_REVAMP, SELF_BUILD_DISCOVERY_REVAMP, POOL_DISCOVERY_REVAMP, ENERGY_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_BIOBUILDS_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
-const founderCardException = r => r && [...ZENTHERMA_CARDS, TINYONE_PODS_CARD, TINYONE_RETREAT_CARD, ...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_BIOBUILDS_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...SELF_BUILD_DISCOVERY_IMAGES, ...DRIVEWAY_DISCOVERY_IMAGES, ...ENERGY_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
+// Six founder-approved Home Extensions renders. Pin the exact assets, references and gallery pages.
+const HOME_EXTENSIONS_REVAMP = 'PN-FDR-2026-12-30-HOME-EXTENSIONS';
+const HOME_EXTENSIONS_IMAGES = [
+  {
+    "asset": "assets/disc036/img/extension-corbawn.jpg",
+    "sha256": "81dabac10a4d7ab3edde378ff5e2199089886434ca20190ad329daceb35c9761",
+    "original_sha256": "454551e1398bee1690bcdb33619b28d03bd29da6b36dac28bb9a5cf71329f0ff",
+    "product_key": "corbawn",
+    "organisation": "MHF Architects",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated kitchen and dining room at Corbawn Wood with rooflights and dark-framed garden glazing.",
+    "reference": "https://mhfarchitects.ie/project/corbawn/",
+    "source": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg",
+    "ai_inputs": [
+      "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-rear-extensions.html"
+  },
+  {
+    "asset": "assets/disc036/img/extension-pinewood.jpg",
+    "sha256": "9622f55240d9c9843ad59bed3ba1b06f8ab28d4310853ddd58b531f3871d8d8b",
+    "original_sha256": "285d4e70104c6c53a2088daa71b11f2bde46f866658ff3a66a3d21198eb4feac",
+    "product_key": "pinewood",
+    "organisation": "MHF Architects",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated rear extension on Pinewood Avenue with a dark projecting frame and broad glazing.",
+    "reference": "https://mhfarchitects.ie/project/pinewood-avenue/",
+    "source": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+    "ai_inputs": [
+      "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+      "https://mhfarchitects.ie/wp-content/uploads/2020/07/Untitled13-Rev-1.jpg"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-rear-extensions.html"
+  },
+  {
+    "asset": "assets/disc036/img/extension-side-1980.jpg",
+    "sha256": "c093ed0d5841842a64768cacc896e75e1574c50d40bf00eb261711f5ce17b134",
+    "original_sha256": "73522541d4d8941582c894c685ab020cdbd551b7ed114717b7bb617bbec368c2",
+    "product_key": "side-1980",
+    "organisation": "nineteeneighty",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated two-storey side extension with a rounded white upper volume over an exposed masonry base.",
+    "reference": "https://nineteeneighty.ie/?portfolio=side-extension",
+    "source": "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png",
+    "ai_inputs": [
+      "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-side-extensions.html"
+  },
+  {
+    "asset": "assets/disc036/img/extension-dunboyne.jpg",
+    "sha256": "b7c234081a752f1712c7b993cd357f771603f90b16676a57063eea69a5ce2dfb",
+    "original_sha256": "204415d61b706f4d0a28818a188f5d1839acd0fb78b463a79b16c9e1dbb3f6f6",
+    "product_key": "dunboyne",
+    "organisation": "CK Architecture",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated Dunboyne side extension with a white upper bay, tile-hung apron and red-brick lower storey.",
+    "reference": "https://www.ckarchitecture.ie/2%20Story%20Extension%20(Dunboyne).html",
+    "source": "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+    "ai_inputs": [
+      "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+      "https://www.ckarchitecture.ie/ck-details/img/167115e32b6fe1.webp"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-side-extensions.html"
+  },
+  {
+    "asset": "assets/disc036/img/extension-perrystown.jpg",
+    "sha256": "05e6489ab98c73c8f077021a9e1b272287cb71339b2c763f799a2019dcab8234",
+    "original_sha256": "8805ed92f1035a76e53eab717dd2f7fa1742f4e381ce07e472e37bce47400ea2",
+    "product_key": "perrystown",
+    "organisation": "MHF Architects",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated garden elevation of the Perrystown extension with dark framed glazing and a light projecting frame.",
+    "reference": "https://mhfarchitects.ie/project/perrystown/",
+    "source": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+    "ai_inputs": [
+      "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+      "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3716-1-2.jpg"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-wraparound-extensions.html"
+  },
+  {
+    "asset": "assets/disc036/img/extension-howth.jpg",
+    "sha256": "f455cda53a7076873ea0517d5373b14ee35730c811fb4fa9d9e3023452181c67",
+    "original_sha256": "28790a5ce06c98f5ba3f6ad20b203fab482ea06574636c65094d6be221f38d28",
+    "product_key": "howth",
+    "organisation": "RYAN+LAMB Architects",
+    "caption": "AI-generated illustration by PlotNua",
+    "alt": "Illustrated Howth Road extension with an olive-green overhang, dark glazing and a garden-facing window seat.",
+    "reference": "https://www.ryanandlamb.ie/private-houses/howth-road",
+    "source": "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+    "ai_inputs": [
+      "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+      "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/6b5a641d-61a6-4c0d-ba78-e611fa0a8ec0/HOWTH%2BROAD-002.jpg"
+    ],
+    "decision": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+    "surfaces": [
+      "discovery"
+    ],
+    "page": "discovery-extend-the-house-wraparound-extensions.html"
+  }
+];
+const ORIGINAL_CONCEPT_DECISIONS = [HOME_EXTENSIONS_REVAMP, ZENTHERMA_DECISION, TINYONE_PODS_CARD.decision, DRIVEWAY_DISCOVERY_REVAMP, SELF_BUILD_DISCOVERY_REVAMP, POOL_DISCOVERY_REVAMP, ENERGY_DISCOVERY_REVAMP, FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION, FOUNDER_ABOVE_WOODEVER.decision, FOUNDER_ABOVE_IMAGES_DECISION, RETREAT_ROCK_2.decision, RETREAT_ROUND_WINDOW.decision, RETREAT_IGLUCRAFT_SINGLE.decision, RETREAT_SANNA_DELUXE.decision, FOUNDER_RETREAT_COLD_PLUNGE_DECISION, FOUNDER_RETREAT_HOT_TUB_DECISION, FOUNDER_RETREAT_SAUNA_DECISION, FOUNDER_PODS_DECISION, FOUNDER_MID_BUDGET_DECISION, FOUNDER_COVERAGE_DECISION, FOUNDER_LOGHOUSE_DECISION, FOUNDER_STUDIO_SPROUT_DECISION, FOUNDER_ALLBANDS_DECISION, FOUNDER_HELDFIVE_DECISION, FOUNDER_BATCH1_DECISION, FOUNDER_SHEDIE_COMPACT_DECISION, FOUNDER_MYMODULAR_62_DECISION, FOUNDER_MODSOL_4X23_DECISION, FOUNDER_CONTAIN_20X8_DECISION, FOUNDER_LG_BATCH1_DECISION, FOUNDER_LG_BATCH2_DECISION, FOUNDER_LG_BATCH2C_DECISION, FOUNDER_LG_BATCH3_DECISION, FOUNDER_LG_C6_DECISION, FOUNDER_LG_BATCH4_DECISION, FOUNDER_LG_BATCH5_DECISION, FOUNDER_LG_BATCH6_DECISION, FOUNDER_LG_BATCH7_DECISION, FOUNDER_LG_BATCH8_DECISION, FOUNDER_LG_BATCH9_DECISION, FOUNDER_LG_BATCH10_DECISION, FOUNDER_LG_BATCH11_DECISION, FOUNDER_LG_BATCH12_DECISION, FOUNDER_LG_BATCH13_DECISION, FOUNDER_LG_BATCH14_DECISION, FOUNDER_LG_BATCH15_DECISION, FOUNDER_LG_BATCH16_DECISION, FOUNDER_LG_BATCH17_DECISION, FOUNDER_LG_BATCH18_DECISION, FOUNDER_LG_BATCH19_DECISION, FOUNDER_LG_BATCH23_DECISION, FOUNDER_LG_GPS_MEATH_DECISION, FOUNDER_LG_PROMPT_UNAVAILABLE_DECISION, FOUNDER_LG_LUKA_NEST_DECISION, FOUNDER_LG_MCD_APEX_DECISION, FOUNDER_LG_BATCH33_DECISION, FOUNDER_LG_BATCH34_DECISION, FOUNDER_LG_BIOBUILDS_DECISION, FOUNDER_LG_SIG36_DECISION, FOUNDER_LG_BATCH36_DECISION, FOUNDER_RETREAT_C11.decision];
+const founderCardException = r => r && [...ZENTHERMA_CARDS, TINYONE_PODS_CARD, TINYONE_RETREAT_CARD, ...FOUNDER_PODS_CARDS, FOUNDER_EXCEPTION_CABIN17, ...FOUNDER_MODERN_CARDS, ...FOUNDER_MID_BUDGET_CARDS, ...FOUNDER_COVERAGE_CARDS, ...FOUNDER_M1020_CARDS, ...FOUNDER_LOGHOUSE_CARDS, ...FOUNDER_STUDIO_SPROUT_CARDS, ...FOUNDER_ALLBANDS_CARDS, ...FOUNDER_HELDFIVE_CARDS, ...FOUNDER_BATCH1_CARDS, ...FOUNDER_SHEDIE_COMPACT_CARDS, ...FOUNDER_MYMODULAR_62_CARDS, ...FOUNDER_MODSOL_4X23_CARDS, ...FOUNDER_CONTAIN_20X8_CARDS, ...FOUNDER_LG_BATCH1_CARDS, ...FOUNDER_LG_BATCH2_CARDS, ...FOUNDER_LG_BATCH2C_CARDS, ...FOUNDER_LG_BATCH3_CARDS, ...FOUNDER_LG_C6_CARDS, ...FOUNDER_LG_BATCH4_CARDS, ...FOUNDER_LG_BATCH5_CARDS, ...FOUNDER_LG_BATCH6_CARDS, ...FOUNDER_LG_BATCH7_CARDS, ...FOUNDER_LG_BATCH8_CARDS, ...FOUNDER_LG_BATCH9_CARDS, ...FOUNDER_LG_BATCH10_CARDS, ...FOUNDER_LG_BATCH11_CARDS, ...FOUNDER_LG_BATCH12_CARDS, ...FOUNDER_LG_BATCH13_CARDS, ...FOUNDER_LG_BATCH14_CARDS, ...FOUNDER_LG_BATCH15_CARDS, ...FOUNDER_LG_BATCH16_CARDS, ...FOUNDER_LG_BATCH17_CARDS, ...FOUNDER_LG_BATCH18_CARDS, ...FOUNDER_LG_BATCH19_CARDS, ...FOUNDER_LG_BATCH23_CARDS, ...FOUNDER_LG_GPS_MEATH_CARDS, ...FOUNDER_LG_PROMPT_UNAVAILABLE_CARDS, ...FOUNDER_LG_LUKA_NEST_CARDS, ...FOUNDER_LG_MCD_APEX_CARDS, ...FOUNDER_LG_BATCH33_CARDS, ...FOUNDER_LG_BATCH34_CARDS, ...FOUNDER_LG_BIOBUILDS_CARDS, ...FOUNDER_LG_SIG36_CARDS, ...FOUNDER_LG_BATCH36_CARDS, FOUNDER_RETREAT_C11, ...FOUNDER_RETREAT_SAUNA_CARDS, ...FOUNDER_RETREAT_HOT_TUB_CARDS, ...FOUNDER_RETREAT_COLD_PLUNGE_CARDS, RETREAT_SANNA_DELUXE, RETREAT_ROCK_2, RETREAT_IGLUCRAFT_SINGLE, RETREAT_ROUND_WINDOW, ...FOUNDER_HIDDEN_SHELTER_IMAGES_CARDS, ...POOL_DISCOVERY_IMAGES, ...SELF_BUILD_DISCOVERY_IMAGES, ...DRIVEWAY_DISCOVERY_IMAGES, ...HOME_EXTENSIONS_IMAGES, ...ENERGY_DISCOVERY_IMAGES, ...FOUNDER_ABOVE_IMAGES_CARDS, FOUNDER_ABOVE_WOODEVER].find(card =>
   r.sha256 === card.sha256 && r.asset === card.asset && r.decision_ref === card.decision
   && (card.product_key
     ? r.product_key === card.product_key && !r.atlas_product_id
@@ -3590,6 +3712,23 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
         }
         continue;
       }
+      if (cardException?.decision === HOME_EXTENSIONS_REVAMP) {
+        for (const page of onPages) {
+          const html = readFileSync(join(ROOT, page), 'utf8');
+          const asset = `src="${r.asset}"`;
+          const card = discoverySupplierIllustrationCard(html, cardException);
+          const maker = cardException.organisation.replaceAll('&', '&amp;');
+          if (page !== cardException.page || html.split(asset).length !== 2 ||
+              !card?.includes(`<h4 class="practice">${maker}</h4>`) ||
+              !card.includes(`href="${cardException.reference}"`) ||
+              !card.includes(`href="${cardException.source}"`) ||
+              !card.includes(cardException.caption) ||
+              !card.includes(`alt="${cardException.alt}"`) || r.product_source !== cardException.reference) {
+            missing.push(`${r.asset}: illustration must keep its approved gallery, company, AI disclosure and both source links`);
+          }
+        }
+        continue;
+      }
       if (cardException?.decision === SELF_BUILD_DISCOVERY_REVAMP || cardException?.decision === DRIVEWAY_DISCOVERY_REVAMP) {
         for (const page of onPages) {
           if (page !== cardException.page) {
@@ -4119,7 +4258,7 @@ function associationText(html, asset) {
               ? aboveIllustrationCard(html, card)
               : card.decision === FOUNDER_HIDDEN_SHELTER_IMAGES_DECISION
                 ? hiddenShelterIllustrationCard(html, card)
-                : (card.decision === SELF_BUILD_DISCOVERY_REVAMP || card.decision === DRIVEWAY_DISCOVERY_REVAMP)
+                : (card.decision === SELF_BUILD_DISCOVERY_REVAMP || card.decision === DRIVEWAY_DISCOVERY_REVAMP || card.decision === HOME_EXTENSIONS_REVAMP)
                   ? discoverySupplierIllustrationCard(html, card)
                   : null
           : null;

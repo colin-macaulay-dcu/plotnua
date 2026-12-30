@@ -58,6 +58,10 @@ IDENTITY_PAGES = [
     "about.html", "contact.html", "privacy.html", "terms.html", "cookie-policy.html",
     "artist-register.html", "404.html", "thanks.html", "discoveries.html",
     "discovery-hidden-bins.html", "discovery-living-in-the-garden.html",
+    "discovery-hidden-bins-freestanding-bin-stores.html",
+    "discovery-hidden-bins-built-in-bin-screens.html",
+    "discovery-hidden-bins-underground-bin-lifts.html",
+    "discovery-hidden-bins-before-you-build.html",
     "discovery-the-borrowed-garden.html", "discovery-driveway-income.html",
     "discovery-hidden-cars.html", "discovery-home-exchange.html",
     "discovery-neighbourhood-parcel-house.html", "discovery-your-home-on-screen.html",
@@ -93,6 +97,10 @@ IDENTITY_PAGES = [
     "discovery-downsize-without-moving.html",  # rebuilt on the Discovery shell (private preview, 28 Dec 2026; release approval required)
     "discovery-the-outdoor-room.html",  # DISC-035 (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-extend-the-house.html",  # DISC-036 (PLOTNUA-BUILD-001 Stage 1, private preview only, 5 Nov 2026)
+    "discovery-extend-the-house-rear-extensions.html",
+    "discovery-extend-the-house-side-extensions.html",
+    "discovery-extend-the-house-wraparound-extensions.html",
+    "discovery-extend-the-house-before-you-build.html",
     "discovery-the-resourceful-garden.html",  # DISC-037 (Stage 3 private preview only, 8 Nov 2026)
     "discovery-the-home-you-build.html",  # DISC-040 (release candidate prepared 10 Nov 2026; founder release approval required)
     "discovery-the-hidden-shelter.html",  # DISC-038 (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
