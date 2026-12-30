@@ -151,7 +151,7 @@ def main():
             problems.append(msg)
 
     # S13 containment and wiring
-    sm, idx, lib, ext = read("sitemap.xml"), read("search-index-v1.json"), read("discoveries.html"), read("discovery-extend-the-house.html")
+    sm, idx, lib, ext = read("sitemap.xml"), read("search-index-v1.json"), read("discoveries.html"), read("discovery-extend-the-house-before-you-build.html")
     tm = json.loads(read("atlas-tools/search-topic-map.json"))
     need(sm.count("<loc>https://plotnua.ie/%s</loc>" % PAGE) == 1, "S13 not exactly one sitemap entry")
     need(sm.count("<loc>https://plotnua.ie/%s</loc>" % GUIDE) == 1, "S13 not exactly one guide sitemap entry")
@@ -162,7 +162,7 @@ def main():
     need(len(cards) == 1 and cards[0][0] == "Space" and "assets/disc040/img/DISC-040-POSSIBLE-1024.jpg" in cards[0][1]
          and '<span class="lib-aichip">AI-generated illustration</span>' in cards[0][1] and "BEFORE" not in cards[0][1],
          "S13 the Library card (one, Space, the POSSIBLE copy, with the AI chip)")
-    need(ext.count('href="%s"' % PAGE) == 1, "S13 the inbound link from Extend the House")
+    need(ext.count('href="%s"' % PAGE) == 1, "S13 the inbound link from the Home Extensions build guide")
     # S14 provenance by hash
     reg = json.loads(read("image-provenance-records.json"))
     masters = {r["asset"]: r for r in reg["records"]}
