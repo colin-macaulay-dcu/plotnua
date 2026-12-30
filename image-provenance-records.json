@@ -69,6 +69,356 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc036/img/extension-corbawn.jpg",
+      "sha256": "81dabac10a4d7ab3edde378ff5e2199089886434ca20190ad329daceb35c9761",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 198524,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "corbawn",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Create an architecturally faithful photoreal visualisation of the Corbawn Wood rear-extension interior documented in the reference. Preserve its actual slab roof with broad square skylights and boxed beam, dark-framed garden glazing on adjacent walls, warm timber floor, cream walls and pale cabinetry with dark countertop. Show how the extension opens to the garden. Move the camera about a metre to the left and change table styling and plants, in natural bright overcast Irish daylight. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg",
+          "reference_copy_sha256": "93f0d8d8be1323a360ce9475a40e27a40695aea802b38c3f32db67f4fe065e1a"
+        }
+      ],
+      "original": {
+        "filename": "exec-96ae6518-dd3e-46f1-9113-669d41fb8396.png",
+        "sha256": "454551e1398bee1690bcdb33619b28d03bd29da6b36dac28bb9a5cf71329f0ff",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "81dabac10a4d7ab3edde378ff5e2199089886434ca20190ad329daceb35c9761"
+      },
+      "product_source": "https://mhfarchitects.ie/project/corbawn/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-pinewood.jpg",
+      "sha256": "9622f55240d9c9843ad59bed3ba1b06f8ab28d4310853ddd58b531f3871d8d8b",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 271590,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "pinewood",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Visualise the actual Pinewood Avenue rear extension. Keep the wide single-storey charcoal-brick projecting frame, inset black-framed glass doors, white returns, original taller rendered house and roofline, side wings and paving relationship. Show an unobstructed three-quarter garden view in quiet overcast daylight, with different unbranded patio furniture and planting. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/Untitled13-Rev-1.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+          "reference_copy_sha256": "6dcc9244dd55d42fe5e08d78b46bc7574cd0f7c8e2a99a0f9f3eaf6960f0fd27"
+        },
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/Untitled13-Rev-1.jpg",
+          "reference_copy_sha256": "aadb0af7a8f1f20f8f74a2b676022d5b405f871fc06dd0c9ee132be38f9e1a32"
+        }
+      ],
+      "original": {
+        "filename": "exec-ab7b4b13-ebd5-4163-be72-b71f6c9f14dd.png",
+        "sha256": "285d4e70104c6c53a2088daa71b11f2bde46f866658ff3a66a3d21198eb4feac",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "9622f55240d9c9843ad59bed3ba1b06f8ab28d4310853ddd58b531f3871d8d8b"
+      },
+      "product_source": "https://mhfarchitects.ie/project/pinewood-avenue/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-side-1980.jpg",
+      "sha256": "c093ed0d5841842a64768cacc896e75e1574c50d40bf00eb261711f5ce17b134",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 276390,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "side-1980",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architecturally faithful visualisation of this two-storey side extension. Preserve the distinctive smooth white-render upper volume with softly rounded corners and thin dark coping, the unpainted masonry ground-floor plinth with the adjacent recessed glazing, and the original white house with its dark trim. View from a slightly shifted position along the path with different shrubs and overcast Irish daylight, keeping visible massing and window arrangement. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png"
+      ],
+      "reference_files": [
+        {
+          "url": "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png",
+          "reference_copy_sha256": "1dac7622fdded318f776ad2fc822d19030ac3a323cd758302193dfb123900e91"
+        }
+      ],
+      "original": {
+        "filename": "exec-28d54c59-f3fa-482f-bc21-e397334466d6.png",
+        "sha256": "73522541d4d8941582c894c685ab020cdbd551b7ed114717b7bb617bbec368c2",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "c093ed0d5841842a64768cacc896e75e1574c50d40bf00eb261711f5ce17b134"
+      },
+      "product_source": "https://nineteeneighty.ie/?portfolio=side-extension",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-dunboyne.jpg",
+      "sha256": "b7c234081a752f1712c7b993cd357f771603f90b16676a57063eea69a5ce2dfb",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 320049,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "dunboyne",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Landscape 4:3 photoreal editorial visualisation of the same Dunboyne two-storey side extension shown in the two documentation photos. Show the real features faithfully: white pebble-dash over red facing brick, the white framed upper bay with red tile-hung apron under it, smaller ground floor window below, white fascia, low boundary wall and the relationship to the original front elevation. Render in newly framed slightly wider three-quarter perspective, with a different pot and planting, quiet overcast daylight. No date stamp, text, watermarks or people.",
+      "reference_inputs": [
+        "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+        "https://www.ckarchitecture.ie/ck-details/img/167115e32b6fe1.webp"
+      ],
+      "reference_files": [
+        {
+          "url": "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+          "reference_copy_sha256": "bcc60b3d4d4334f09f280c7a4a45206d10f0b277fbc31740601c6c02cced1fc7"
+        },
+        {
+          "url": "https://www.ckarchitecture.ie/ck-details/img/167115e32b6fe1.webp",
+          "reference_copy_sha256": "2f8bc1ea42cde54336214a3ff40ab96a3cfaa580611b107b7d4642af98b08a47"
+        }
+      ],
+      "original": {
+        "filename": "exec-14137a22-38f6-45e1-a2d8-e8839e514144.png",
+        "sha256": "204415d61b706f4d0a28818a188f5d1839acd0fb78b463a79b16c9e1dbb3f6f6",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "b7c234081a752f1712c7b993cd357f771603f90b16676a57063eea69a5ce2dfb"
+      },
+      "product_source": "https://www.ckarchitecture.ie/2%20Story%20Extension%20(Dunboyne).html",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-perrystown.jpg",
+      "sha256": "05e6489ab98c73c8f077021a9e1b272287cb71339b2c763f799a2019dcab8234",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 290864,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "perrystown",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architectural visualisation of the same single-storey Perrystown rear-and-side extension geometry represented in the references. The garden elevation combines a wide black frame with large glazing and a smaller adjacent matching glazed opening, a light rendered projecting quadrant, pale patio and grey two-storey original house behind. Keep roof junctions, setbacks, materials and aperture proportions. Photograph from a modest garden-side oblique viewpoint in daylight with new planting and no people. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3716-1-2.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+          "reference_copy_sha256": "835d7ed67767db835d93b11141b065d6d88296836094b840916654b373ea6b6a"
+        },
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3716-1-2.jpg",
+          "reference_copy_sha256": "338608aca44f10daf80e7026f320c73fa43cbe3476184aa8d30dcedf850c650b"
+        }
+      ],
+      "original": {
+        "filename": "exec-9bf695a9-d75c-4d31-95ba-af92b7cbc116.png",
+        "sha256": "8805ed92f1035a76e53eab717dd2f7fa1742f4e381ce07e472e37bce47400ea2",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "05e6489ab98c73c8f077021a9e1b272287cb71339b2c763f799a2019dcab8234"
+      },
+      "product_source": "https://mhfarchitects.ie/project/perrystown/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-howth.jpg",
+      "sha256": "f455cda53a7076873ea0517d5373b14ee35730c811fb4fa9d9e3023452181c67",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 216951,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "howth",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architecturally faithful, realistic rendering of the Howth Road side-and-rear addition: broad very slim charcoal roof line over a deep olive-green soffit, olive-green end return and low built-in green window seat, continuous dark-framed garden glazing, raised pale terrace with garden steps and rectangular lawn stepping stones. Preserve structural proportions, colour and glazing arrangement from both references. Use a new low garden three-quarter camera angle and overcast late-afternoon light rather than blue-hour. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+        "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/6b5a641d-61a6-4c0d-ba78-e611fa0a8ec0/HOWTH%2BROAD-002.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+          "reference_copy_sha256": "fa9a23004b5ac36faf84387551117f6648826bb890ac3ad52d7f19717def7bb5"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/6b5a641d-61a6-4c0d-ba78-e611fa0a8ec0/HOWTH%2BROAD-002.jpg",
+          "reference_copy_sha256": "22ddf44ddd0f7b4456b0e00afa3064b109a6442deac64c5615310dd8470de163"
+        }
+      ],
+      "original": {
+        "filename": "exec-518c7284-89f7-43e3-b4aa-ab5dcae29f11.png",
+        "sha256": "28790a5ce06c98f5ba3f6ad20b203fab482ea06574636c65094d6be221f38d28",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "f455cda53a7076873ea0517d5373b14ee35730c811fb4fa9d9e3023452181c67"
+      },
+      "product_source": "https://www.ryanandlamb.ie/private-houses/howth-road",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
       "asset": "assets/img/biobuilds-nest-24-exterior-ai.jpg",
       "sha256": "4ee3e3389ef9288ca100cb4a05a438a43ae3a5df49d8b0dcbf4006b240087a42",
       "bytes": 396920,
