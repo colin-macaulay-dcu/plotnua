@@ -1,0 +1,76 @@
+name: Isolated generated health artifact integration
+on:
+  push:
+    branches: [dev/dot-rendered-health-artifact-test-20261230]
+    paths: ['.github/workflows/dot-rendered-health-artifact-test.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prove and generate exact manifest
+        run: |
+          set -euo pipefail
+          python3 atlas-tools/release/prove-rendered-h5.py
+          python3 atlas-tools/release/rendered-h5.py generate --sha "$GITHUB_SHA" --out "$RUNNER_TEMP/h5-manifest.json"
+          python3 atlas-tools/plotnua_site_build.py . "$RUNNER_TEMP/site" --mode live
+          node worker/plotnua-site/test/prove-site.mjs "$RUNNER_TEMP/site" "$GITHUB_WORKSPACE" | tail -3
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])
+          m=json.loads((p/'h5-manifest.json').read_text())
+          for path, want in m['files'].items():
+              b=(p/'site'/path).read_bytes()
+              assert len(b)==want['size'] and hashlib.sha256(b).hexdigest()==want['sha256'], path
+          print('Full built site and exact expected manifest match', len(m['files']), 'paths')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-h5-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/h5-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+  consume:
+    needs: produce
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read actual GitHub artifact metadata and zip using the proposed code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util,os,pathlib,sys
+          root=pathlib.Path.cwd()
+          sys.path.insert(0,str(root/'atlas-tools/release'))
+          spec=importlib.util.spec_from_file_location('h5',root/'atlas-tools/release/rendered-h5.py')
+          h5=importlib.util.module_from_spec(spec);spec.loader.exec_module(h5)
+          sha=os.environ['GITHUB_SHA'];branch=os.environ['GITHUB_REF_NAME'];rid=int(os.environ['GITHUB_RUN_ID'])
+          prefix=f"repos/{h5.REPO}/actions"
+          run=h5.decode(h5.api(f"{prefix}/runs/{rid}"))
+          assert run['id']==rid and run['head_sha']==sha and run['head_branch']==branch and run['event']=='push'
+          # Only the isolated test substitutes its own workflow ID and successful producer status;
+          # the entire workflow cannot be completed while this consumer is executing.
+          assert run['status']=='in_progress'
+          h5.WORKFLOW_ID=run['workflow_id']
+          successful=dict(run,status='completed',conclusion='success')
+          listing=h5.decode(h5.api(f"{prefix}/runs/{rid}/artifacts?per_page=100"))
+          assert listing['total_count']==len(listing['artifacts'])
+          a=h5.select_artifact(successful,listing['artifacts'],branch,sha)
+          raw=h5.archive_payload(a,h5.api(f"{prefix}/artifacts/{a['id']}/zip"))
+          paths=h5.h5_paths(root,sha)
+          h5.validate(raw,sha,paths)
+          print("REAL GITHUB ARTIFACT PROOF OK:",len(paths),"paths, exact zip digest, metadata and archive accepted")
+          PY
