@@ -51,6 +51,10 @@ WHATSAPP_LABEL = "Chat with PlotNua on WhatsApp (opens in a new tab)"
 # property checks / journeys keep their own focused interfaces and are excluded.
 IDENTITY_PAGES = [
     "discovery-reinvented-interior.html",   # built by build-identity-stage1.py
+    "discovery-reinvented-interior-windows-and-privacy.html",
+    "discovery-reinvented-interior-walls-and-surfaces.html",
+    "discovery-reinvented-interior-space-saving-furniture.html",
+    "discovery-reinvented-interior-before-you-start.html",
     "shomera-garden-rooms.html", # noindex review draft
     "concept-modular-garden-offices.html", "all-in-one-cabins-garden-rooms.html",
     "garden-offices-ireland.html",   # SEO GR7-GR14 garden offices guide, live 9 Nov 2026 (founder approval, 9 Nov 2026)

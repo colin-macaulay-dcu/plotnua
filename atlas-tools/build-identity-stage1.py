@@ -84,6 +84,10 @@ CHECK = "--check" in sys.argv
 # dark-only. The three legal pages read on a Warm Ivory sheet; the rest are dark.
 PAGES = {
     "discovery-reinvented-interior.html": "dark",
+    "discovery-reinvented-interior-before-you-start.html": "dark",
+    "discovery-reinvented-interior-space-saving-furniture.html": "dark",
+    "discovery-reinvented-interior-walls-and-surfaces.html": "dark",
+    "discovery-reinvented-interior-windows-and-privacy.html": "dark",
     "shomera-garden-rooms.html": "dark", # noindex review draft; presentation only
     "concept-modular-garden-offices.html": "dark", "all-in-one-cabins-garden-rooms.html": "dark",
     "garden-offices-ireland.html": "dark",   # SEO GR7-GR14 garden offices guide (founder approval, 9 Nov 2026)
@@ -164,7 +168,12 @@ PAGES = {
     "borrowed-garden-board.html": "dark",
     "borrowed-garden-information.html": "dark",
 }
-DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hidden-bins.html", "discovery-living-in-the-garden.html",
+DISC = {"discovery-reinvented-interior.html",
+        "discovery-reinvented-interior-before-you-start.html",
+        "discovery-reinvented-interior-space-saving-furniture.html",
+        "discovery-reinvented-interior-walls-and-surfaces.html",
+        "discovery-reinvented-interior-windows-and-privacy.html",
+        "discoveries.html", "discovery-hidden-bins.html", "discovery-living-in-the-garden.html",
         "discovery-hidden-bins-freestanding-bin-stores.html",
         "discovery-hidden-bins-built-in-bin-screens.html",
         "discovery-hidden-bins-underground-bin-lifts.html",
