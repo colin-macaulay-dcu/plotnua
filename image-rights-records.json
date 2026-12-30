@@ -1994,6 +1994,9 @@
         ],
         "founder_confirmed": "2026-12-30"
       },
+      "listing_review": {
+        "state": "NOT_REQUIRED"
+      },
       "public_visibility": "PUBLISHABLE"
     }
   ]
