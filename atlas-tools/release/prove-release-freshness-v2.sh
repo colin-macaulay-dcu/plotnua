@@ -110,6 +110,14 @@ git checkout -q main; git pull -q origin main 2>/dev/null; echo theirs > shared.
 run --refresh "$KB" > "$T/o15" 2>&1
 ok "conflict: nothing is pushed and a manual rebase is requested" '[ "$(count "topic-k-*")" = 1 ] && grep -q "manual rebase needed" "$T/alerts.log"'
 
+echo "5b · original candidate already in history but its content reverted"
+N=$(cand topic-noop n noop.html); NB="release/auto/topic-noop-${N:0:7}"
+git checkout -q main; git pull -q origin main 2>/dev/null
+git fetch -q origin "$N"; git merge -q --ff-only "$N"
+git revert --no-edit "$N" >/dev/null; git push -q origin HEAD:main 2>/dev/null
+run --refresh "$NB" > "$T/o-noop" 2>&1
+ok "zero-diff refreshed ancestor creates no replacement gate/approval" '[ "$(count "topic-noop-*")" = 1 ] && grep -q "refreshed tree exactly equals main" "$T/o-noop"'
+
 echo "6 · GitHub's new installation token format (~520 characters, ghs_<app>_<JWT>)"
 LONG="ghs_123456_$(head -c 380 /dev/urandom | base64 | tr -d '\n=+/' | head -c 170).$(head -c 380 /dev/urandom | base64 | tr -d '\n=+/' | head -c 250).$(head -c 120 /dev/urandom | base64 | tr -d '\n=+/' | head -c 86)"
 N=$(cand topic-tok t t.html)

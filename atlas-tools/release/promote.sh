@@ -9,12 +9,12 @@
 # Env (GitHub Actions): RELEASE_PUSH_TOKEN, the 1-hour "PlotNua Release" App token minted by the calling job from the
 # release-automation environment (main only); main and the prod/ tag are pushed with it. RELEASE_PUSH_REMOTE (proof only).
 # Exit 0 = released and verified (or nothing to do); 1 = refused (nothing changed) ; 2 = released, then not verified live
-# (live check failed, or the Worker did not serve it: approval pending or rejected, deploy failed, superseded), rolled back.
+# (live check failed, or the Worker did not serve it: approval pending or rejected, deploy failed, superseded); only conclusive Worker failure is rollback-eligible.
 set -euo pipefail
 SHA="$1"; BRANCH="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CUSTOM_HEALTH_CMD="${HEALTH_CMD:-}"
-HEALTH_CMD="${HEALTH_CMD:-python3 $HERE/site-health.py --expect-commit}"
+HEALTH_CMD="${HEALTH_CMD:-python3 $HERE/site-health.py --distinguish-unresolved --expect-commit}"
 PAGES_CMD="${PAGES_CMD:-bash $HERE/pages-build.sh}"
 PURGE_CMD="${PURGE_CMD:-python3 $HERE/cf-purge.py}"
 # WORKER_CMD (gets the released commit, and --rollback-of <failed release> for an automatic rollback): used instead of the
@@ -26,6 +26,9 @@ WORKER_CMD="${WORKER_CMD:-python3 $HERE/worker-release-wait.py}"
 PUSH_CMD="${PUSH_CMD:-bash $HERE/push-release-branch.sh}"
 SUM="${GITHUB_STEP_SUMMARY:-/dev/null}"
 refuse() { echo "REFUSED: $*"; echo "- **refused:** $*" >> "$SUM"; exit 1; }
+conclusive_health_failure() {
+  [ "$1" = 20 ] || { [ -n "$CUSTOM_HEALTH_CMD" ] && [ "$1" = 1 ]; }
+}
 [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || refuse "bad commit id"
 [[ "$BRANCH" == release/auto/* ]] || refuse "not a release/auto/ branch"
 # Stage 2 (founder approval to prepare, 21 Nov 2026): main and its prod/ tag are pushed as the "PlotNua Release" GitHub
@@ -59,6 +62,13 @@ BEFORE=$(git rev-parse origin/main)
 [ "$(git rev-parse "origin/$BRANCH")" = "$SHA" ] || refuse "$BRANCH has moved since its checks ran"
 if [ "$BEFORE" = "$SHA" ]; then echo "nothing to release: main is already ${SHA:0:7}"; exit 0; fi
 git merge-base --is-ancestor "$BEFORE" "$SHA" || refuse "${SHA:0:7} does not contain the current main ${BEFORE:0:7}"
+# A carry/refreshed branch may be an ahead-by-N but byte-identical merge.
+# Do not create a prod tag or start a Worker merely to publish the same tree.
+if [ "$(git rev-parse "$BEFORE^{tree}")" = "$(git rev-parse "$SHA^{tree}")" ]; then
+  echo "nothing to release: candidate tree equals current main"
+  echo "- **no content changes against main: no production push**" >> "$SUM"
+  exit 0
+fi
 # Retrieve exact generated-byte expectations before publication. A historical release
 # candidate without this gate artifact must be refreshed, never published unchecked.
 HOST=$(git show "$SHA:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null || echo pages)
@@ -69,6 +79,50 @@ if [ "$HOST" = worker ] && [ -z "$CUSTOM_HEALTH_CMD" ]; then
 fi
 # Refuse before pushing if an aged App token cannot support verification and a revert.
 python3 "$HERE/run-bounded-health.py" --check-budget || refuse "too little time for the live check and rollback"
+# The original release may have finished during the rollback's own gate wait.
+# Reconcile immediately before the rollback's main push, not when it is created.
+if [[ "$BRANCH" == release/auto/rollback-* ]]; then
+  ORIGINAL_HOST=$(git show "$BEFORE:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null || echo pages)
+  if [ "$ORIGINAL_HOST" = worker ]; then
+    [ "$(git rev-list --parents -n1 "$SHA")" = "$SHA $BEFORE" ] || refuse "rollback is not directly on the original release"
+    set +e; $WORKER_CMD "$BEFORE" --reconcile; original_rc=$?; set -e
+    case "$original_rc" in
+      0)
+        # Exact original artifact, not the revert's artifact. The trusted checker
+        # validates the original SHA and full path set again, and runs H1–H6.
+        hrc=0
+        if [ -z "$CUSTOM_HEALTH_CMD" ]; then
+          ORIGINAL_MANIFEST=$(mktemp)
+          ORIGINAL_BRANCH="release/auto/${BRANCH#release/auto/rollback-}"
+          if ! python3 "$HERE/rendered-h5.py" retrieve --sha "$BEFORE" --branch "$ORIGINAL_BRANCH" --out "$ORIGINAL_MANIFEST"; then
+            rm -f "$ORIGINAL_MANIFEST"
+            refuse "cannot verify original release artifact before rollback; no main push"
+          fi
+          PN_H5_MANIFEST="$ORIGINAL_MANIFEST" python3 "$HERE/run-bounded-health.py" $HEALTH_CMD "$BEFORE" || hrc=$?
+          rm -f "$ORIGINAL_MANIFEST"
+        else
+          python3 "$HERE/run-bounded-health.py" $HEALTH_CMD "$BEFORE" || hrc=$?
+        fi
+        if [ "$hrc" = 0 ]; then
+          git fetch -q origin main
+          [ "$(git rev-parse origin/main)" = "$BEFORE" ] || refuse "main advanced during original health verification"
+          echo "LATE SUCCESS: original release ${BEFORE:0:12} is deployed and passes full health; revert not released"
+          echo "- **late success:** original release ${BEFORE:0:12} passed complete health; rollback not pushed to main" >> "$SUM"
+          printf "rollback_skipped_late_success=%s\n" "$BEFORE" >> "${PROMOTE_OUT:-${GITHUB_OUTPUT:-/dev/null}}"
+          exit 0
+        fi
+        conclusive_health_failure "$hrc" || refuse "original health check inconclusive (exit $hrc); rollback held"
+        echo "Original release has a conclusive failed live health check; rollback remains necessary."
+        ;;
+      4|5) echo "Original release has a conclusive rejected/failed Worker deploy; rollback remains necessary." ;;
+      *) refuse "original release outcome is unresolved or superseded (exit $original_rc); rollback held" ;;
+    esac
+    # Main must still be the original target after the independent health probe.
+    git fetch -q origin main
+    [ "$(git rev-parse origin/main)" = "$BEFORE" ] || refuse "main advanced during rollback reconciliation"
+    python3 "$HERE/run-bounded-health.py" --check-budget || refuse "too little time remains for rollback verification"
+  fi
+fi
 { echo "### Release ${SHA:0:7} from \`$BRANCH\`"; echo "- main before: \`$BEFORE\`"; echo "- files changed:"; git diff --name-only "$BEFORE" "$SHA" | sed 's/^/  - `/; s/$/`/'; } >> "$SUM"
 T="prod/$(date -u +%Y%m%d-%H%M%S)-${SHA:0:7}"; git tag "$T" "$SHA"
 # fast-forward only (no force); main's rulesets still require the gate on $SHA and refuse a non-fast-forward
@@ -97,7 +151,7 @@ if [ "$HOST" = worker ]; then
   # which goes live only through its own production job (plotnua-site-deploy.yml, started by the push of main; a material
   # range waits for the founder in plotnua-site-production). Wait for THAT deploy of this exact commit and for the
   # existing live-commit verification, then purge and run the unchanged byte-for-byte check. Not deployed is not a
-  # content failure: it is reported as what it is, and the release is still reverted so that main matches the live site.
+  # content failure: unresolved observations hold the candidate; only terminal failures can request a revert.
   echo "- host: plotnua-site Worker (\`plotnua_host: worker\`); waiting for its production deploy of \`${SHA:0:7}\`" >> "$SUM"
   # The App token (1 hour, minted at RELEASE_TOKEN_T0) must still push the revert if the live check fails: the wait ends
   # at least 25 minutes before it expires (the byte-for-byte check retries for up to about 16 minutes).
@@ -143,12 +197,28 @@ if [ -z "$NOT_LIVE" ]; then
   hrc=0
   python3 "$HERE/run-bounded-health.py" $HEALTH_CMD "$SHA" || hrc=$?
   if [ "$hrc" = 0 ]; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
-  echo "- **live check did not verify the release (exit $hrc)**; rollback handling follows" >> "$SUM"
+  echo "- **live check did not verify the release (exit $hrc)**" >> "$SUM"
+  if [ "$HOST" = worker ] && ! conclusive_health_failure "$hrc"; then
+    echo "UNRESOLVED: Worker health did not finish conclusively; no rollback created"
+    echo "- **unresolved health verification: no rollback; recheck the exact deployment**" >> "$SUM"
+    exit 2
+  fi
 fi
 if [ -n "$NOT_LIVE" ]; then
   echo "NOT LIVE on the Worker: $NOT_LIVE (not a live-content failure: the live check was not run)"
   echo "- **not live on the Worker: $NOT_LIVE.** This is not a live-content failure; the byte-for-byte check was not run." >> "$SUM"
   printf 'worker_not_live=%s\n' "${NOT_LIVE%%:*}" >> "${PROMOTE_OUT:-${GITHUB_OUTPUT:-/dev/null}}"
+  # No evidence of bad content when approval/deploy is pending, still
+  # running, unreadable or superseded. Release the queue without a revert.
+  if [ "$wrc" != 4 ] && [ "$wrc" != 5 ]; then
+    if [[ "$BRANCH" == release/auto/rollback-* ]]; then
+      echo "FOUNDER ATTENTION: rollback deployment remains unresolved"
+      echo "- **rollback deployment remains unresolved: FOUNDER ATTENTION**" >> "$SUM"
+    fi
+    echo "UNRESOLVED: no terminal Worker failure; NOT reverted automatically"
+    echo "- **unresolved or superseded Worker result: no rollback; recheck exact run**" >> "$SUM"
+    exit 2
+  fi
   if [[ "$BRANCH" == release/auto/rollback-* ]]; then
     echo "- **the rollback \`${SHA:0:7}\` is not live on the Worker: FOUNDER ATTENTION** (approve or check its plotnua-site-deploy run)" >> "$SUM"; exit 2
   fi

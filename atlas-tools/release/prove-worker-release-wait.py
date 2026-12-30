@@ -188,6 +188,65 @@ ok("rollback: live commit unknown -> fail closed: wait for the revert's Worker d
 # 10 usage
 ok("usage: a short or missing commit is refused (exit 2)", W.main(["abc"], gh=Fake([{}])) == 2 and W.main([], gh=Fake([{}])) == 2)
 ok("usage: --rollback-of needs a full commit", W.main([A, "--rollback-of", "xyz"], gh=Fake([{}])) == 2)
+# 11 pre-rollback snapshot: actual successful deployment AND exact independent live/main record required.
+def rec(**kw):
+    frame = {"runs": [run(101,A)], "jobs": {101: DONE}, "main": A, "live":(A,[]) }
+    frame.update(kw)
+    return go([frame], extra=["--reconcile"])[0]
+ok("reconcile: exact actual deploy and exact live commit -> healthy candidate for full health check", rec()==0)
+ok("reconcile: green skipped wrapper never counts as deployment", rec(effect=("none","superseded during the checks"))==6)
+ok("reconcile: green job missing deploy records is unknown even if old live record names SHA", rec(effect=("unknown","missing records"))==7)
+ok("reconcile: independent live commit mismatch is unknown", rec(live=(B,[]))==7)
+ok("reconcile: main advanced is superseded", rec(main=B)==6)
+ok("reconcile: unreadable API is unknown", rec(error=True)==7)
+ok("reconcile: exact run missing is unknown", rec(runs=[run(103,B)])==7)
+ok("reconcile: in-progress production is pending", rec(jobs={101:APPROVED_RUNNING})==3)
+ok("reconcile: pending approval is pending", rec(jobs={101:WAITING})==3)
+ok("reconcile: explicit terminal Worker failed deploy remains rollback eligible", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("none","deploy step failed"))==5)
+ok("reconcile: ambiguous failed deploy stays unknown", rec(jobs={101:[job("host"),job("approval"),job("production","completed","failure")]}, effect=("unknown","rollback failed"))==7)
+ok("reconcile: explicit rejection remains rollback eligible", rec(jobs={101:[job("host"),job("approval","completed","failure"),job("production","completed","skipped")]})==4)
+# Run the real health-check entrypoint without external requests. Verify the
+# production opt-in exit contract, independent of the legacy scheduled consumer.
+import json, runpy, tempfile, urllib.parse, urllib.request
+from unittest.mock import patch
+def health_run(mode, opt=True):
+    class Response:
+        def __init__(self,status,body=b"",headers=None):
+            self.status,self.body,self.headers=status,body,headers or {}
+        def read(self): return self.body
+        def __enter__(self): return self
+        def __exit__(self,*args): return False
+    class Opener:
+        def open(self,req,timeout=0):
+            u=urllib.parse.urlsplit(req.full_url)
+            if u.path=="/contact.html" and mode=="unreadable":
+                raise OSError("fixture: socket unreadable")
+            if u.path=="/contact.html" and mode=="bad":
+                return Response(500,b"failure")
+            if u.hostname=="plotart-studio.colin-a41.workers.dev":
+                return Response(302,b"",{"Location":"https://fixture.cloudflareaccess.com/"})
+            if u.hostname=="plotnua-ideas.colin-a41.workers.dev":
+                return Response(405 if req.method=="GET" else 403 if req.headers.get("Origin")=="https://evil.example" else 503)
+            if u.path in ("/discoveries","/discoveries.html"):
+                return Response(301,b"",{"Location":"https://plotnua.ie/#discover"})
+            return Response(200,b"PlotNua PlotArt Privacy Terms What Could Your Property Do?")
+    previous=Path.cwd()
+    with tempfile.TemporaryDirectory() as d:
+        path=Path(d)/"atlas-tools"/"release"
+        path.mkdir(parents=True)
+        (path/"flags.json").write_text(json.dumps({"plotart_address":"plotnua.ie","ideas_submissions_open":False}))
+        try:
+            os.chdir(d)
+            args=[str(HERE/"site-health.py")]+(["--distinguish-unresolved"] if opt else [])
+            with patch.object(sys,"argv",args), patch.object(urllib.request,"build_opener",lambda *a:Opener()), patch("time.sleep",lambda n:None), contextlib.redirect_stdout(io.StringIO()):
+                try: runpy.run_path(str(HERE/"site-health.py"),run_name="__main__")
+                except SystemExit as exc: return exc.code
+        finally:
+            os.chdir(previous)
+ok("real health entrypoint: completed healthy response exits 0",health_run("healthy")==0)
+ok("real health entrypoint: completed observed failure exits 20",health_run("bad")==20)
+ok("real health entrypoint: unreadable network exits unresolved 21",health_run("unreadable")==21)
+ok("real health entrypoint: legacy invocation retains failure exit 1",health_run("bad",False)==1)
 src = (HERE / "worker-release-wait.py").read_text()
 ok("read-only: it never deploys, approves, dispatches or pushes", not any(k in src for k in
    ("pending_deployments", "wrangler", "workflow run", "dispatches", "git push", "-X POST", "method=\"POST\"")))
