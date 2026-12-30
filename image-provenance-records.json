@@ -69,6 +69,102 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc039/interior-film-illustration.png",
+      "sha256": "68673400174dc87d57da5040eb44644657cbf447e5e92555362334cd120cb731",
+      "bytes": 2099583,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An installer applies a sage architectural film to an existing fitted cabinet.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc039/interior-acoustic-illustration.png",
+      "sha256": "3d06f96058550a5fe1c693030e565a33044e359f6d1937fdf03dd3d975c8ad3d",
+      "bytes": 2950277,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Three fabric-covered acoustic panels mounted as wall art in a contemporary sitting room.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc039/interior-print-illustration.png",
+      "sha256": "eb07bcf830437f16c6d13834a92fad229f6df2b95d4799790f211b04c4f0da41",
+      "bytes": 2665134,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A vertical wall printer applying a large fern mural to a plaster wall.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
       "asset": "assets/img/zentherma-solo-pod-24df381b0f45.jpg",
       "sha256": "24df381b0f454f342775b9b8cca565fb919f219c37bb668fc3a8f04b35554ef1",
       "bytes": 146831,

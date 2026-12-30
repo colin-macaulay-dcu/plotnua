@@ -13,7 +13,7 @@ NAMES = {
     "the-resourceful-garden": "Sustainable Garden Ideas",
     "the-borrowed-garden": "Garden Sharing",
     "the-home-you-build": "Self-Build Homes",
-    "reinvented-interior": "Space-Saving Interiors",
+    "reinvented-interior": "The Reinvented Interior",
     "stay-in-the-house-you-love": "Home Lifts",
     "downsize-without-moving": "Downsize Without Moving",
     "extend-the-house": "Home Extensions in Ireland",
@@ -30,6 +30,7 @@ NAMES = {
     "pods-and-unusual-spaces": "Garden Pods & Unusual Spaces",
 }
 SEARCH_TITLES = {
+    "reinvented-interior": "The Reinvented Interior",
     "living-in-the-garden": "Garden Rooms & Garden Homes in Ireland",
     "above-and-beyond": "Treehouses & Raised Playhouses in Ireland",
     "the-water-wall": "Rainwater Storage for Gardens in Ireland",
