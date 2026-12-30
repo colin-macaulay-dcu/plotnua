@@ -528,6 +528,13 @@ def artist_reel(a):
                 preload, poster_attr, E(a["display_name"]), E(slug))
 
 
+
+def sandstone_cable_reel():
+    return """<section class="pa-ag-works" aria-labelledby="sandstoneCableH"><div class="pa-wrap">
+  <div class="pa-ag-intro has-reel"><div class="pa-ag-head"><h2 id="sandstoneCableH">Sandstone Cable</h2></div><video class="pa-ag-reel" controls playsinline preload="auto" width="1080" height="1920" aria-labelledby="sandstoneCableH"><source src="../../assets/redmond-herrity-sandstone-cable.mp4" type="video/mp4"></video></div>
+</div></section>"""
+
+
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
     a = pkg["artist"]
     works = shown(pkg)
@@ -596,7 +603,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
 </div></section>
 %s
 %s
-<section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
+%s<section class="pa-ag-enq"><div class="pa-wrap pa-ag-enq-in">
   <p class="pa-ag-enq-t">Interested in %s's work?</p>
   <p class="pa-ag-enq-l">Send an enquiry through PlotArt and we'll put you in touch with the artist.</p>
   <a class="pa-btn pa-btn--solid" href="%s" data-pa-track="artist_enquiry"%s>Enquire through PlotArt</a>%s
@@ -613,6 +620,7 @@ def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):
        ("\n  " + artist_related_line(pkg)) if artist_related_line(pkg) else "",
        commission,
        cv,
+       sandstone_cable_reel() + "\n" if a["slug"] == "redmond-herrity" else "",
        name_words(name), E(enquiry_href(pkg)), " data-pa-enquire" if enquiry_endpoint else "", enquiry_form(pkg, None, enquiry_endpoint))
 
 
