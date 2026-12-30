@@ -23,13 +23,14 @@ NAMES = {
     "house-as-power-station": "Home Solar & Battery Storage",
     "hidden-bins": "Underground Bin Storage",
     "hidden-flood-barrier": "Flood Barriers for Homes",
-    "neighbourhood-parcel-house": "Neighbourhood Parcel Collection",
+    "neighbourhood-parcel-house": "The Neighbourhood Parcel House",
     "your-home-on-screen": "Film Location Hire",
     "driveway-income": "Rent Out Your Driveway",
     "supper-club-at-home": "Start a Supper Club at Home",
     "pods-and-unusual-spaces": "Garden Pods & Unusual Spaces",
 }
 SEARCH_TITLES = {
+    "neighbourhood-parcel-house": "The Neighbourhood Parcel House",
     "reinvented-interior": "The Reinvented Interior",
     "living-in-the-garden": "Garden Rooms & Garden Homes in Ireland",
     "above-and-beyond": "Treehouses & Raised Playhouses in Ireland",

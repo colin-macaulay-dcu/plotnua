@@ -69,6 +69,166 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc027/gallery/porch-concept.png",
+      "sha256": "813c096fbb97d0154aaba63ee84b0ecf77fcb67ba0ab9a30a7b67ace41619529",
+      "bytes": 2963812,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Illustrative parcel waiting in a sheltered porch",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc027/gallery/shop-concept.png",
+      "sha256": "58acf62909647036cd442d3c6967001d9259afbe295a26e52e9b717008cdccb5",
+      "bytes": 2110080,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Illustrative staffed parcel collection counter in a neighbourhood shop",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc027/gallery/locker-concept.png",
+      "sha256": "93fc026763d5b428e2bf491d8dce1a3bd128afe42b14693d762c8f46af7e9a4b",
+      "bytes": 2609648,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Illustrative unbranded parcel lockers near local shops",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc027/gallery/france-concept.png",
+      "sha256": "30eed9ae473d59499c9ae212577a0a9ffad6c0b16ff5f3b755bd11b38dcfac15",
+      "bytes": 2659844,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Illustrative residential parcel handover in France",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc027/gallery/singapore-concept.png",
+      "sha256": "a200198d1f2039bbd5751ec6d423980c06ddd9c27411dbe7870b3efa94d18af4",
+      "bytes": 2314146,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Illustrative residential parcel handover in Singapore",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
       "asset": "assets/disc033/gallery/doorway-concept.png",
       "sha256": "731a64f3bd68e2a0726710a42b1588b9fefd34465ad79f7e5b58983b29d9e1ff",
       "bytes": 3223318,
