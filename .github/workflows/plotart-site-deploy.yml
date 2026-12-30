@@ -207,6 +207,7 @@ jobs:
       - name: Live check (every PlotArt address on the Worker)
         id: live
         run: |
+          sleep 20
           python3 atlas-tools/prove-plotart-domain.py . site --base "$WORKERS_DEV" --indexing noindex --retry-new-image-base "$PLOTART_LIVE_BASE_SHA"
           # plotart.ie is checked as well once it is attached to this Worker (its responses carry the Worker's headers)
           if curl -fsSI --max-time 10 https://plotart.ie/robots.txt 2>/dev/null | grep -qi '^content-security-policy:.*plotart-enquiry.colin-a41.workers.dev'; then
