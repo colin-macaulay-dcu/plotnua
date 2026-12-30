@@ -62974,6 +62974,99 @@
       "source_sha256": "46f5c5d4359a1fd9c4f22a8504d05db03767c2b654ec85c3c7300ade993e6be0",
       "subject": "artwork",
       "work_slug": "moo-selfie-kilkenny"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/the-galway-ewe-1-600.webp",
+      "bytes": 79472,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Michelle Hickey",
+      "photographer": "other_with_permission",
+      "pixels": [
+        425,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "da400c6d7c59515276d7085623e7b7960c2309b4190f12f2f9de6dd02648ed37",
+      "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
+      "subject": "artwork",
+      "work_slug": "the-galway-ewe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/the-galway-ewe-1-1200.webp",
+      "bytes": 296524,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Michelle Hickey",
+      "photographer": "other_with_permission",
+      "pixels": [
+        851,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "482c206633f9e1a98e79b6f5436e647af2ca5c69c84b1ca5d9815f85400dd78a",
+      "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
+      "subject": "artwork",
+      "work_slug": "the-galway-ewe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/the-galway-ewe-1-2000.webp",
+      "bytes": 643784,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": "Michelle Hickey",
+      "photographer": "other_with_permission",
+      "pixels": [
+        1418,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4bdf6e20faa6074149e7df1a291dcef80f1518484d12ef5e1cc5ef5c4bae1358",
+      "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
+      "subject": "artwork",
+      "work_slug": "the-galway-ewe"
     }
   ],
   "legacy_undeclared": [
