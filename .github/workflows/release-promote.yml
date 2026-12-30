@@ -123,6 +123,7 @@ jobs:
     concurrency:
       group: production-site
       cancel-in-progress: false
+      queue: max  # keep every waiting promotion; only one is active
     runs-on: ubuntu-latest
     # The release App's key lives in this environment (deployment branches: main only). This workflow always runs on
     # main (workflow_run). deployment: false = the key is available but no deployment record is created.
@@ -228,6 +229,7 @@ jobs:
     concurrency:
       group: production-site
       cancel-in-progress: false
+      queue: max  # keep every waiting promotion; only one is active
     runs-on: ubuntu-latest
     # The release App's key lives in this environment (deployment branches: main only). This workflow always runs on
     # main (workflow_run). deployment: false = the key is available but no deployment record is created.
@@ -337,6 +339,7 @@ jobs:
     concurrency:
       group: production-site
       cancel-in-progress: false
+      queue: max  # keep every waiting promotion; only one is active
     runs-on: ubuntu-latest
     # The release App's key lives in this environment (deployment branches: main only). This workflow always runs on
     # main (workflow_run). deployment: false = the key is available but no deployment record is created.

@@ -66,6 +66,18 @@ ok "the revert is a new commit on its own release branch (rollback-<topic>), wit
 ok "the revert was PUSHED to its branch (its gate starts on that push; nothing is dispatched)" 'grep -qx "$R $RB" "$T/push-events"'
 HEALTH_CMD=true bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
 ok "the revert is then released like any other commit: main back to the previous content" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ -z "$(git diff "$B" "$(main)")" ]'
+# 2a a stalled check must time out inside the promoter, not cancel the protected job or bypass its rollback.
+git fetch -q origin; B=$(main); S=$(rel hung HANG); gate release/auto/hung
+printf '#!/bin/bash\n[ "$1" = "%s" ] || exit 1\nsleep 30\n' "$S" > "$T/hang"; chmod +x "$T/hang"
+START=$(date +%s); O=$(mktemp)
+HEALTH_MAX_SECONDS=1 HEALTH_CMD="$T/hang" PROMOTE_OUT="$O" bash "$P" "$S" release/auto/hung > "$T/hangout" 2>&1; rc=$?
+git fetch -q origin; RB=release/auto/rollback-hung; R=$(git rev-parse "origin/$RB" 2>/dev/null || echo none)
+ok "health timeout: hard deadline returns through normal rollback, not job cancellation" '[ $rc = 2 ] && [ $(($(date +%s) - START)) -lt 12 ] && grep -q "HEALTH TIMED OUT" "$T/hangout" && grep -q "live check FAILED" "$T/hangout" && grep -qx "rollback_sha=$R" "$O" && [ "$R" != none ] && [ -z "$(git diff "$B" "$R")" ]'
+HEALTH_MAX_SECONDS=1 HEALTH_CMD=true bash "$P" "$R" "$RB" > /dev/null 2>&1; rc=$?
+ok "health timeout: gated rollback restores exact prior content" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ -z "$(git diff "$B" "$(main)")" ]'
+git fetch -q origin; B=$(main); S=$(rel spent EXPIRED); gate release/auto/spent
+RELEASE_TOKEN_T0=$(($(date +%s) - 3200)) HEALTH_CMD=true bash "$P" "$S" release/auto/spent > "$T/spentout" 2>&1; rc=$?
+ok "health budget: aged App token is refused before main or its tag can move" '[ $rc = 1 ] && [ "$(main)" = "$B" ] && grep -q "no verification time remains" "$T/spentout" && ! git ls-remote --tags origin | grep -q "prod/.*-${S:0:7}"'
 # 2b a failing rollback release does not loop
 git fetch -q origin; S=$(rel three BROKEN2); gate release/auto/three
 printf '#!/bin/bash\nexit 1\n' > "$T/hx"; chmod +x "$T/hx"
@@ -197,7 +209,7 @@ ok "purge: a FAILED purge leaves the byte-for-byte live check in charge: it fail
 P6 bash "$P" "$R" "$RB" >/dev/null 2>&1; rc=$?
 ok "purge: the rollback release purges the same pages (bad release -> revert) before ITS live check, then restores main" '[ $rc = 0 ] && [ "$(main)" = "$R" ] && [ "$(cat "$T/order")" = "$(printf "pages\npurge %s %s\nhealth %s" "$S" "$R" "$R")" ] && [ -z "$(git diff "$B" "$(main)")" ]'
 n=$(grep -vE "^\s*#" "$P"); ln() { printf "%s\n" "$n" | grep -nF -- "$1" | cut -d: -f1; }
-PU=($(ln '$PURGE_CMD "$BEFORE" "$SHA"')); LW=$(ln '$WORKER_CMD "${WARGS[@]}"'); LP=$(printf "%s\n" "$n" | grep -n '^$PAGES_CMD' | cut -d: -f1); LH=$(ln 'if [ -z "$NOT_LIVE" ] && $HEALTH_CMD "$SHA"')
+PU=($(ln '$PURGE_CMD "$BEFORE" "$SHA"')); LW=$(ln '$WORKER_CMD "${WARGS[@]}"'); LP=$(printf "%s\n" "$n" | grep -n '^$PAGES_CMD' | cut -d: -f1); LH=$(ln 'python3 "$HERE/run-bounded-health.py" $HEALTH_CMD "$SHA"')
 ok "purge: promote.sh purges only after the host confirmed the commit (Worker wait, or Pages build) and before the live check (static order)" '[ ${#PU[@]} = 2 ] && [ "$LW" -lt "${PU[0]}" ] && [ "${PU[0]}" -lt "$LP" ] && [ "$LP" -lt "${PU[1]}" ] && [ "${PU[1]}" -lt "$LH" ]'
 mkdir -p "$T/fakecurl"; printf '#!/bin/bash\ncase "$*" in *"-X POST"*) exit 0;; esac\nprintf "{\\"status\\":\\"built\\",\\"commit\\":\\"%%s\\"}" "$(git ls-remote origin refs/heads/main | cut -f1)"\n' > "$T/fakecurl/curl"; chmod +x "$T/fakecurl/curl"
 : > "$T/pout"; o=$(PATH="$T/fakecurl:$PATH" PAGES_OUT="$T/pout" GITHUB_REPOSITORY=x/y GH_TOKEN=dummy bash "$(dirname "$P")/pages-build.sh" 2>&1); rc=$?

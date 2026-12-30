@@ -126,6 +126,7 @@ jobs:
     concurrency:
       group: production-site
       cancel-in-progress: false
+      queue: max  # keep every waiting promotion; only one is active
     env:
       SHA: ${{ needs.publish.outputs.sha }}
       BRANCH: ${{ needs.publish.outputs.branch }}
@@ -153,5 +154,6 @@ jobs:
           RELEASE_PUSH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           [[ "$BRANCH" == release/auto/ideas-* ]] || { echo "REFUSED: unexpected release branch"; exit 1; }
+          export RELEASE_TOKEN_T0=$(date +%s)  # App token minted immediately above
           git config user.name "PlotNua release automation"; git config user.email "hello@plotnua.ie"
           bash "$RUNNER_TEMP/release-tools/promote-after-gate.sh" "$SHA" "$BRANCH"

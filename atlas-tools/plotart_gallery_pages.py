@@ -507,7 +507,7 @@ ARTIST_SHOWCASE_POSTERS = {
     "olivia-jones": "portrait-600.webp",
     "paul-kerr": "portrait-600.webp",
     "pigsy": "portrait-600.webp",
-    "redmond-herrity": "portrait-600.webp",
+    "redmond-herrity": None,
     "ronan-bowes": "portrait-600.webp",
     "sophia-vigne-welsh": "portrait-600.webp",
     "steve-healy": "portrait-600.webp",
@@ -517,12 +517,15 @@ ARTIST_SHOWCASE_POSTERS = {
 
 def artist_reel(a):
     slug = a["slug"]
-    poster = ARTIST_SHOWCASE_POSTERS.get(slug)
-    if not poster:
+    if slug not in ARTIST_SHOWCASE_POSTERS:
         return ""
-    return ('<video class="pa-ag-reel" controls playsinline preload="none" width="480" height="854" poster="img/%s" '
+    poster = ARTIST_SHOWCASE_POSTERS[slug]
+    # Redmond’s title card is the opening frame of the reel.
+    preload = "none" if poster else "auto"
+    poster_attr = ' poster="img/%s"' % E(poster) if poster else ""
+    return ('<video class="pa-ag-reel" controls playsinline preload="%s" width="480" height="854"%s '
             'aria-label="%s’s artist showcase"><source src="../../assets/%s-showcase.mp4" type="video/mp4"></video>') % (
-                E(poster), E(a["display_name"]), E(slug))
+                preload, poster_attr, E(a["display_name"]), E(slug))
 
 
 def artist_body(pkg, blocks=None, preview=False, enquiry_endpoint=None):

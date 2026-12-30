@@ -41,19 +41,21 @@ def fetch(url, method="GET", headers=None, data=None, follow=True):
     req = urllib.request.Request(url, method=method, data=data, headers={"User-Agent": "PlotNua-health/1.0 (+https://plotnua.ie)", **(headers or {})})
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
     for attempt in range(3):
+        print(f"  CHECK {method} {url.split('?', 1)[0]} (attempt {attempt + 1}/3)", flush=True)
         try:
             with opener.open(req, timeout=30) as r:
                 return r.status, r.read(), dict(r.headers)
         except urllib.error.HTTPError as e:
             return e.code, e.read(), dict(e.headers)
         except Exception:                                   # noqa: BLE001 - network blip: retry, then report
-            time.sleep(5)
+            if attempt < 2:
+                time.sleep(5)
     return 0, b"", {}
 
 
 def check(name, ok, detail=""):
     results.append({"check": name, "ok": bool(ok), "detail": detail})
-    print(("  PASS  " if ok else "  FAIL  ") + name + (("  · " + detail) if detail else ""))
+    print(("  PASS  " if ok else "  FAIL  ") + name + (("  · " + detail) if detail else ""), flush=True)
 
 
 for path, mark in PAGES.items():
