@@ -144,6 +144,10 @@ PAGES = {
     "discovery-the-outdoor-room.html": "dark",
     # DISC-036 Extend the House (PLOTNUA-BUILD-001 Stage 1, founder development authorisation, private preview only, 5 Nov 2026)
     "discovery-extend-the-house.html": "dark",
+    "discovery-extend-the-house-rear-extensions.html": "dark",
+    "discovery-extend-the-house-side-extensions.html": "dark",
+    "discovery-extend-the-house-wraparound-extensions.html": "dark",
+    "discovery-extend-the-house-before-you-build.html": "dark",
     # DISC-037 The Resourceful Garden (Stage 3 private preview only, 8 Nov 2026)
     "discovery-the-resourceful-garden.html": "dark",
     # DISC-038 The Hidden Shelter (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
@@ -184,7 +188,7 @@ DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hid
         "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html",
         "discovery-stay-in-the-house-you-love-before-you-install.html",
         "discovery-stay-in-the-house-you-love-full-guide.html",
-        "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
+        "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-extend-the-house-rear-extensions.html", "discovery-extend-the-house-side-extensions.html", "discovery-extend-the-house-wraparound-extensions.html", "discovery-extend-the-house-before-you-build.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
 # Pages that also load the Premium component layer (I13, I14): the registry.
 PREMIUM = set(premium_pages.PREMIUM_PAGES)
 # Premium pages that are a Discovery's guide rather than a Discovery (no Discovery layer).

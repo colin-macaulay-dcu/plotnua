@@ -93,6 +93,10 @@ IDENTITY_PAGES = [
     "discovery-downsize-without-moving.html",  # rebuilt on the Discovery shell (private preview, 28 Dec 2026; release approval required)
     "discovery-the-outdoor-room.html",  # DISC-035 (founder build authorisation, private preview only, 4 Nov 2026)
     "discovery-extend-the-house.html",  # DISC-036 (PLOTNUA-BUILD-001 Stage 1, private preview only, 5 Nov 2026)
+    "discovery-extend-the-house-rear-extensions.html",
+    "discovery-extend-the-house-side-extensions.html",
+    "discovery-extend-the-house-wraparound-extensions.html",
+    "discovery-extend-the-house-before-you-build.html",
     "discovery-the-resourceful-garden.html",  # DISC-037 (Stage 3 private preview only, 8 Nov 2026)
     "discovery-the-home-you-build.html",  # DISC-040 (release candidate prepared 10 Nov 2026; founder release approval required)
     "discovery-the-hidden-shelter.html",  # DISC-038 (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
