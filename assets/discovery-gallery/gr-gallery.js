@@ -7,14 +7,12 @@
   const priceSelect = gallery.querySelector('[name="price"]');
   const sortSelect = gallery.querySelector('[name="sort"]');
   const count = gallery.querySelector('[data-results]');
-  const more = gallery.querySelector('[data-more]');
   const clear = gallery.querySelector('[data-clear]');
   const routeLinks = [...document.querySelectorAll('[data-category]')];
   const makers = JSON.parse(document.getElementById('retreat-maker-links').textContent);
   const keys = ['saunas', 'hot-tubs', 'cold-plunges'];
   const labels = ['Saunas', 'Hot tubs', 'Cold plunges'];
   const byName = (a, b) => a.name.localeCompare(b.name, 'en-IE');
-  const pageSize = 12;
   const bands = { under2: [0, 2000], '2to5': [2000, 5000], '5to10': [5000, 10000], '10plus': [10000, Infinity] };
   const collections = Object.fromEntries(config.tabs.map((tab, index) => {
     const products = tab.makers.flatMap(maker => maker.p.map(([id, name, type, status, price, extra]) => {
@@ -44,7 +42,6 @@
       .sort((a, b) => a.localeCompare(b, 'en-IE'));
   }
   let category = '';
-  let visible = pageSize;
 
   function link(href, label, className) {
     const element = document.createElement('a');
@@ -219,19 +216,17 @@
       if (sortSelect.value === 'high') return (b.amount ?? -Infinity) - (a.amount ?? -Infinity) || byName(a, b);
       return Number(Boolean(b.image)) - Number(Boolean(a.image)) || byName(a, b);
     });
-    grid.replaceChildren(...filtered.slice(0, visible).map(card));
+    grid.replaceChildren(...filtered.map(card));
     count.textContent = filtered.length
-      ? 'Showing ' + Math.min(filtered.length, visible) + ' of ' + filtered.length + (filtered.length === 1 ? ' maker' : ' makers')
+      ? 'Showing ' + filtered.length + (filtered.length === 1 ? ' maker' : ' makers')
       : 'No products match these filters.';
     clear.hidden = !makerSelect.value && !priceSelect.value;
-    more.hidden = visible >= filtered.length;
   }
 
   function applyRoute() {
     const state = route();
     if (!state.key && category) return;
     category = state.key || keys[0];
-    visible = pageSize;
     const collection = collections[category];
     makerSelect.replaceChildren(new Option('Maker', ''), ...collection.makers.map(name => new Option(name, name)));
     makerSelect.value = collection.makers.includes(state.maker) ? state.maker : '';
@@ -276,13 +271,6 @@
     priceSelect.value = '';
     setFilters();
     priceSelect.focus();
-  });
-  more.addEventListener('click', () => {
-    const previous = visible;
-    visible += pageSize;
-    render();
-    const firstNewLink = grid.children[previous]?.querySelector('.dg-link');
-    if (firstNewLink) firstNewLink.focus();
   });
   window.addEventListener('hashchange', applyRoute);
   applyRoute();
