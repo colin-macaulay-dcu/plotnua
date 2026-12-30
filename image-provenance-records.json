@@ -10126,7 +10126,9 @@
         "statement": "The credential records 1 input image(s), 1 without any credential, title or hash: not identifiable from the file."
       },
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "library-card",
+        "homepage"
       ],
       "content_credentials": {
         "embeds_c2pa": true
@@ -66720,6 +66722,614 @@
       "source_sha256": "27efae805aad1d2e0fad919680c7de6553c3fb51c3af264ecccc6ec117677856",
       "subject": "artwork",
       "work_slug": "disheveled"
+    },
+    {
+      "asset": "assets/disc036/img/extension-corbawn.jpg",
+      "sha256": "81dabac10a4d7ab3edde378ff5e2199089886434ca20190ad329daceb35c9761",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 198524,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "corbawn",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Create an architecturally faithful photoreal visualisation of the Corbawn Wood rear-extension interior documented in the reference. Preserve its actual slab roof with broad square skylights and boxed beam, dark-framed garden glazing on adjacent walls, warm timber floor, cream walls and pale cabinetry with dark countertop. Show how the extension opens to the garden. Move the camera about a metre to the left and change table styling and plants, in natural bright overcast Irish daylight. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3970-2-1.jpg",
+          "reference_copy_sha256": "93f0d8d8be1323a360ce9475a40e27a40695aea802b38c3f32db67f4fe065e1a"
+        }
+      ],
+      "original": {
+        "filename": "exec-96ae6518-dd3e-46f1-9113-669d41fb8396.png",
+        "sha256": "454551e1398bee1690bcdb33619b28d03bd29da6b36dac28bb9a5cf71329f0ff",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "81dabac10a4d7ab3edde378ff5e2199089886434ca20190ad329daceb35c9761"
+      },
+      "product_source": "https://mhfarchitects.ie/project/corbawn/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-pinewood.jpg",
+      "sha256": "9622f55240d9c9843ad59bed3ba1b06f8ab28d4310853ddd58b531f3871d8d8b",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 271590,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "pinewood",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Visualise the actual Pinewood Avenue rear extension. Keep the wide single-storey charcoal-brick projecting frame, inset black-framed glass doors, white returns, original taller rendered house and roofline, side wings and paving relationship. Show an unobstructed three-quarter garden view in quiet overcast daylight, with different unbranded patio furniture and planting. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/Untitled13-Rev-1.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC4234-1.jpg",
+          "reference_copy_sha256": "6dcc9244dd55d42fe5e08d78b46bc7574cd0f7c8e2a99a0f9f3eaf6960f0fd27"
+        },
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/Untitled13-Rev-1.jpg",
+          "reference_copy_sha256": "aadb0af7a8f1f20f8f74a2b676022d5b405f871fc06dd0c9ee132be38f9e1a32"
+        }
+      ],
+      "original": {
+        "filename": "exec-ab7b4b13-ebd5-4163-be72-b71f6c9f14dd.png",
+        "sha256": "285d4e70104c6c53a2088daa71b11f2bde46f866658ff3a66a3d21198eb4feac",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "9622f55240d9c9843ad59bed3ba1b06f8ab28d4310853ddd58b531f3871d8d8b"
+      },
+      "product_source": "https://mhfarchitects.ie/project/pinewood-avenue/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-side-1980.jpg",
+      "sha256": "c093ed0d5841842a64768cacc896e75e1574c50d40bf00eb261711f5ce17b134",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 276390,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "side-1980",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architecturally faithful visualisation of this two-storey side extension. Preserve the distinctive smooth white-render upper volume with softly rounded corners and thin dark coping, the unpainted masonry ground-floor plinth with the adjacent recessed glazing, and the original white house with its dark trim. View from a slightly shifted position along the path with different shrubs and overcast Irish daylight, keeping visible massing and window arrangement. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png"
+      ],
+      "reference_files": [
+        {
+          "url": "https://nineteeneighty.ie/wp-content/uploads/2025/03/SideExtension1.png",
+          "reference_copy_sha256": "1dac7622fdded318f776ad2fc822d19030ac3a323cd758302193dfb123900e91"
+        }
+      ],
+      "original": {
+        "filename": "exec-28d54c59-f3fa-482f-bc21-e397334466d6.png",
+        "sha256": "73522541d4d8941582c894c685ab020cdbd551b7ed114717b7bb617bbec368c2",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "c093ed0d5841842a64768cacc896e75e1574c50d40bf00eb261711f5ce17b134"
+      },
+      "product_source": "https://nineteeneighty.ie/?portfolio=side-extension",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-dunboyne.jpg",
+      "sha256": "b7c234081a752f1712c7b993cd357f771603f90b16676a57063eea69a5ce2dfb",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 320049,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "dunboyne",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Landscape 4:3 photoreal editorial visualisation of the same Dunboyne two-storey side extension shown in the two documentation photos. Show the real features faithfully: white pebble-dash over red facing brick, the white framed upper bay with red tile-hung apron under it, smaller ground floor window below, white fascia, low boundary wall and the relationship to the original front elevation. Render in newly framed slightly wider three-quarter perspective, with a different pot and planting, quiet overcast daylight. No date stamp, text, watermarks or people.",
+      "reference_inputs": [
+        "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+        "https://www.ckarchitecture.ie/ck-details/img/167115e32b6fe1.webp"
+      ],
+      "reference_files": [
+        {
+          "url": "https://www.ckarchitecture.ie/ck-details/img/1168d6a7239ba4.webp",
+          "reference_copy_sha256": "bcc60b3d4d4334f09f280c7a4a45206d10f0b277fbc31740601c6c02cced1fc7"
+        },
+        {
+          "url": "https://www.ckarchitecture.ie/ck-details/img/167115e32b6fe1.webp",
+          "reference_copy_sha256": "2f8bc1ea42cde54336214a3ff40ab96a3cfaa580611b107b7d4642af98b08a47"
+        }
+      ],
+      "original": {
+        "filename": "exec-14137a22-38f6-45e1-a2d8-e8839e514144.png",
+        "sha256": "204415d61b706f4d0a28818a188f5d1839acd0fb78b463a79b16c9e1dbb3f6f6",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "b7c234081a752f1712c7b993cd357f771603f90b16676a57063eea69a5ce2dfb"
+      },
+      "product_source": "https://www.ckarchitecture.ie/2%20Story%20Extension%20(Dunboyne).html",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-perrystown.jpg",
+      "sha256": "05e6489ab98c73c8f077021a9e1b272287cb71339b2c763f799a2019dcab8234",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 290864,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "perrystown",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architectural visualisation of the same single-storey Perrystown rear-and-side extension geometry represented in the references. The garden elevation combines a wide black frame with large glazing and a smaller adjacent matching glazed opening, a light rendered projecting quadrant, pale patio and grey two-storey original house behind. Keep roof junctions, setbacks, materials and aperture proportions. Photograph from a modest garden-side oblique viewpoint in daylight with new planting and no people. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+        "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3716-1-2.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3722-Rev.jpg",
+          "reference_copy_sha256": "835d7ed67767db835d93b11141b065d6d88296836094b840916654b373ea6b6a"
+        },
+        {
+          "url": "https://mhfarchitects.ie/wp-content/uploads/2020/07/DSC3716-1-2.jpg",
+          "reference_copy_sha256": "338608aca44f10daf80e7026f320c73fa43cbe3476184aa8d30dcedf850c650b"
+        }
+      ],
+      "original": {
+        "filename": "exec-9bf695a9-d75c-4d31-95ba-af92b7cbc116.png",
+        "sha256": "8805ed92f1035a76e53eab717dd2f7fa1742f4e381ce07e472e37bce47400ea2",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "05e6489ab98c73c8f077021a9e1b272287cb71339b2c763f799a2019dcab8234"
+      },
+      "product_source": "https://mhfarchitects.ie/project/perrystown/",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc036/img/extension-howth.jpg",
+      "sha256": "f455cda53a7076873ea0517d5373b14ee35730c811fb4fa9d9e3023452181c67",
+      "pixels": [
+        960,
+        720
+      ],
+      "bytes": 216951,
+      "class": "AI_ILLUSTRATION",
+      "what": "New PlotNua architectural illustration of the documented extension, generated from project photographs as references. The reference photographs are linked on the card.",
+      "decision_ref": "PN-FDR-2026-12-30-HOME-EXTENSIONS",
+      "product_key": "howth",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a new original landscape 4:3 photoreal editorial architectural visualisation for a private homeowner gallery. Reference images document this build; preserve the design and finishes while illustrating the project in a newly framed image. Architecturally faithful, realistic rendering of the Howth Road side-and-rear addition: broad very slim charcoal roof line over a deep olive-green soffit, olive-green end return and low built-in green window seat, continuous dark-framed garden glazing, raised pale terrace with garden steps and rectangular lawn stepping stones. Preserve structural proportions, colour and glazing arrangement from both references. Use a new low garden three-quarter camera angle and overcast late-afternoon light rather than blue-hour. No text, signs, people, brands or watermarks.",
+      "reference_inputs": [
+        "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+        "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/6b5a641d-61a6-4c0d-ba78-e611fa0a8ec0/HOWTH%2BROAD-002.jpg"
+      ],
+      "reference_files": [
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/51378eee-5af3-4e8f-8348-3059714d38cd/HOWTH%2BROAD-001.jpg",
+          "reference_copy_sha256": "fa9a23004b5ac36faf84387551117f6648826bb890ac3ad52d7f19717def7bb5"
+        },
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/63b82613d0c3437e853a9cd2/6b5a641d-61a6-4c0d-ba78-e611fa0a8ec0/HOWTH%2BROAD-002.jpg",
+          "reference_copy_sha256": "22ddf44ddd0f7b4456b0e00afa3064b109a6442deac64c5615310dd8470de163"
+        }
+      ],
+      "original": {
+        "filename": "exec-518c7284-89f7-43e3-b4aa-ab5dcae29f11.png",
+        "sha256": "28790a5ce06c98f5ba3f6ad20b203fab482ea06574636c65094d6be221f38d28",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Full frame resized to 960 pixels wide and encoded as JPEG",
+        "sha256": "f455cda53a7076873ea0517d5373b14ee35730c811fb4fa9d9e3023452181c67"
+      },
+      "product_source": "https://www.ryanandlamb.ie/private-houses/howth-road",
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Original project photographs are credited by link. No permission to host them is recorded."
+      },
+      "visible_caption": "AI-generated illustration by PlotNua",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Approved the private preview and authorised publication of the six AI illustrations."
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-timber.jpg",
+      "sha256": "3dccdda21f510d60487f9e0c2d5ea120aa3bb7246e47646deb4b0594384fd859",
+      "bytes": 201578,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic freestanding timber wheelie-bin store.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create one original photorealistic 4:3 landscape architectural photograph-style concept image for a generic freestanding timber wheelie-bin store. Three separated bays of untreated or lightly stained vertical timber slats, practical hinge doors (one ajar with a plain wheeled bin visible), lifting lids, placed against a restrained Irish suburban rendered house wall with clean gravel border and natural soft overcast daylight. Plausible scale and construction, full enclosure in frame, premium editorial photography, no people, branding, text or product-specific design. Independent imagined design of a general category, no reference photographs or named products.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "timber.png",
+        "sha256": "35aff49698e25b41ca2837f688735e0ed60b0595442d50d99b253a4175fc54b5",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "3dccdda21f510d60487f9e0c2d5ea120aa3bb7246e47646deb4b0594384fd859"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "3dccdda21f510d60487f9e0c2d5ea120aa3bb7246e47646deb4b0594384fd859"
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-steel.jpg",
+      "sha256": "ea877d28b5df822b6d9d2b3ca5769bc8bb81568e8046b124d373bf8efe484c89",
+      "bytes": 156546,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic freestanding metal wheelie-bin enclosure.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create one original photorealistic 4:3 landscape architectural photograph-style concept image for a generic freestanding powder-coated metal wheelie-bin enclosure. Two plain anthracite bays, one side-hinged access door open so one ordinary wheelie bin is clearly visible within, modest paved Irish side-return or driveway beside a neutral brick wall. Simple generic rectangular design, realistic seams and hinges, natural overcast daylight, full enclosure in frame, no people, brands, text or product-specific design. Independent imagined generic category illustration, no photographic references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "steel.png",
+        "sha256": "240db88b31d51b2526f2e760f0c51881218a9eeed0afee19af9f281bf063ead1",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "ea877d28b5df822b6d9d2b3ca5769bc8bb81568e8046b124d373bf8efe484c89"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "ea877d28b5df822b6d9d2b3ca5769bc8bb81568e8046b124d373bf8efe484c89"
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-screen.jpg",
+      "sha256": "7a8048e0bddf0a0c01c961753dc7b440cd40e4b2e08c72b699375b2a8ad94bed",
+      "bytes": 226886,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic integrated timber bin screen.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create one original photorealistic 4:3 landscape architectural editorial concept image of an imagined integrated bin-screen system in a modest Irish front garden. Horizontal natural timber slats, plain hinged access gate and two or three mostly hidden ordinary household bins, screen aligned with contemporary low boundary wall and understated real planting. Realistic practical clear access, eye-level three-quarter composition, natural cloudy daylight, authentic house materials, no people, branding, lettering or recognisable commercial product. Independent general system-type concept with no reference photographs.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "screen.png",
+        "sha256": "6847d9869cce4a2799538c9830d0615e9c704585b50c3bb98897ab479d4d61f2",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "7a8048e0bddf0a0c01c961753dc7b440cd40e4b2e08c72b699375b2a8ad94bed"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "7a8048e0bddf0a0c01c961753dc7b440cd40e4b2e08c72b699375b2a8ad94bed"
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-planter.jpg",
+      "sha256": "a4148840bd6609b4c3838ed6b0ba4ad74aa4730b0dacbe8c8014f2310695c6d3",
+      "bytes": 186920,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic planted-top bin enclosure.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create one original photorealistic 4:3 landscape architectural editorial concept image of a generic integrated wheelie-bin enclosure with a shallow planted roof, not a particular marketed product. Understated dark powder-coated or timber-and-metal frame, three plain doors, real sedum and grasses planted in a shallow tray above, sensible access clearance, positioned by a garden wall in a modest contemporary Irish home. Natural soft light, full enclosure visible, high-quality believable generic design, no people, brands, words or proprietary details. Original independently imagined general concept, no reference photographs.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "planter.png",
+        "sha256": "03dc5287d47eb2429ec4ec1a9cc8c5d7fe7faefda2bc69ca532d913a9555a91b",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "a4148840bd6609b4c3838ed6b0ba4ad74aa4730b0dacbe8c8014f2310695c6d3"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "a4148840bd6609b4c3838ed6b0ba4ad74aa4730b0dacbe8c8014f2310695c6d3"
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-two-bin-lift.jpg",
+      "sha256": "c913f445cbe1b8a31e8796cacaf7693bc7f383a8ba73b3a5f0595e97efada04b",
+      "bytes": 234166,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic two-bin recessed platform concept.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Create a single highly photorealistic 4:3 landscape architectural CONCEPT illustration of a generic two-wheelie-bin residential below-ground storage lift at a modest Irish townhouse. To make the idea unmistakable, show TWO ordinary black and green wheeled bins standing outdoors side by side on one flat simple raised rectangular steel platform ABOVE the surrounding stone paving. The platform is in the open, several steps visually above the paving, with an obviously visible dark rectangular recessed opening directly beneath the platform and a simple plain rectangular vertical lower skirt. Three-quarter wide angle from slightly elevated viewpoint so the opening and platform are clearly seen. House frontage in background, no alcove, no wall or lid hiding bins, no cutaway diagram. This is purely an architectural concept: no exact construction details, labels, dimensions, exposed mechanism, people, brands, text, product or reference photograph. Soft overcast daylight, authentic plausible stone and brick, whole scene uncropped.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "kensington-revised.png",
+        "sha256": "316f1dc691f40aa95a867e25726121d5be81f004ed9b498bd9bedb9749725e53",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "c913f445cbe1b8a31e8796cacaf7693bc7f383a8ba73b3a5f0595e97efada04b"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "c913f445cbe1b8a31e8796cacaf7693bc7f383a8ba73b3a5f0595e97efada04b"
+      }
+    },
+    {
+      "asset": "assets/disc029/img/bins-concept-four-bin-platform.jpg",
+      "sha256": "3311d7b930d1dfb152cfd7390ca72f9a946c202867a8142021dd721a582fc205",
+      "bytes": 166836,
+      "pixels": [
+        960,
+        720
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Original PlotNua concept illustration for the generic four-bin recessed platform concept.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Generate one original highly photorealistic 4:3 landscape architectural concept photograph-style illustration for a generic four-bin underground storage lift. In a wide paved domestic courtyard, show FOUR plain distinct wheeled household bins standing side by side on ONE flat rectangular raised platform lifted above the level of surrounding paving; a clearly visible dark recessed pit directly UNDER the platform, simple unbranded neutral grey vertical surround, platform above ground and visible in three-quarter perspective from slightly elevated viewpoint. This is an imagined residential storage concept, not engineering or a real product: no branded model, no people, no words, no reference photographs, no mechanical detail, no dimension or surface-load implication. Natural diffuse grey daylight, modest Irish-style home and low planting at the edges; uncluttered framing focuses on the raised platform and four bins. Make the vertical separation between raised platform and paving visually obvious.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "binup-revised.png",
+        "sha256": "8bff843925997647bbca71b8e313a8edd34695f89148eb9fe64656708cdb24bd",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "Pillow full-frame resize to 960 × 720, JPEG quality 89, no cropping or upscaling",
+        "sha256": "3311d7b930d1dfb152cfd7390ca72f9a946c202867a8142021dd721a582fc205"
+      },
+      "visible_caption": "AI-generated illustration of this general system type. Not a supplier photograph or exact product.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "decision_ref": "PN-FDR-2026-12-30-HIDDEN-BINS-RECOVERY-CONCEPTS",
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-30",
+        "attests": "Colin MacAulay explicitly approved the six exact independent generic illustrations shown in the Final Visual Review contact sheet on 30 December 2026 at 17:26:38 Dublin, as part of the specified recovery batch. They are concept visualisations only, not supplier photographs, real installations or exact supplier products; UK/German lift information is separate and Irish domestic availability and prices remain unverified.",
+        "reviewed_contact_sheet_sha256": "87278fbcb94253681df14569721792c8bf92dd0a0ce686d598ac3fc9b330a486",
+        "reviewed_asset_sha256": "3311d7b930d1dfb152cfd7390ca72f9a946c202867a8142021dd721a582fc205"
+      }
     }
   ],
   "legacy_undeclared": [
@@ -77145,6 +77755,33 @@
         "source_file_embeds_c2pa": false,
         "derivative_embeds_c2pa": false,
         "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
+    },
+    {
+      "asset": "assets/img/b221d2c683fe2f41-480w.webp",
+      "sha256": "09894630189d00eb5c4e42a089c94a75b594bdb14efdfae9109d0cef255afc74",
+      "bytes": 22662,
+      "pixels": [
+        480,
+        262
+      ],
+      "derived_from": {
+        "asset": "assets/img/b221d2c683fe2f41.jpg",
+        "sha256": "b221d2c683fe2f41ecb4f574ce8bd2770c2e85d14685085e59d4524df7d5ce2c"
+      },
+      "method": "webp-resize",
+      "encoder": "Pillow 13.0.0, WebP quality 80, method 6, Lanczos resize to 480px wide",
+      "fidelity": {
+        "ssim": 0.9514,
+        "psnr_db": 35.75,
+        "measured_against": "source at the same pixel size"
+      },
+      "made": "2026-12-30",
+      "lineage_basis": "Discovery Library and homepage card for Underground Bin Storage, exact existing Possible hero; hash-bound re-encoding only. Inherits the source provenance state (AI_ILLUSTRATION).",
+      "content_credentials": {
+        "source_file_embeds_c2pa": true,
+        "derivative_embeds_c2pa": false,
+        "note": "Card-sized delivery for the Discovery Library and homepage. A re-encoding bound to the registered master SHA256; inherits its provenance state and declares nothing. The derivative carries no signed credential; the source remains on the page as the fallback."
       }
     }
   ],

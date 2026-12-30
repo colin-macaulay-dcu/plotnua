@@ -95,6 +95,74 @@ def facts(html):
             "hidden_text": " ".join(r.hidden_text)}
 
 
+# DISC-029 December recovery. The October/November pinned facts are still
+# checked in full after reconstructing the one moved article + closing panel.
+# The restored source is assembled from the ACTUAL published child, never a
+# saved copy of the old source. The new landing/child routes are proved first.
+def restore_redesign(html):
+    prefix = "discovery-hidden-bins-"
+    routes = ["freestanding-bin-stores", "built-in-bin-screens", "underground-bin-lifts", "before-you-build"]
+    titles = ["Freestanding Bin Stores", "Built-In Bin Screens", "Underground Bin Lifts", "Before You Build"]
+    concepts = [["timber", "steel"], ["screen", "planter"], ["two-bin-lift", "four-bin-platform"], []]
+    source_links = [
+        ["https://timbertrove.com/collections/13-5-vat/products/wheelie-bin-storage", "https://www.biohort.com/ie-en/p/dustbin-box-alex"],
+        ["https://www.landscaping.ie/index.php/wheelie-bin-screens/", "https://cshfurniture.ie/shop/wheelie-bin-storage/triple-metal-wheelie-bin-shed-with-plantable-top/"],
+        ["https://edmolift.co.uk/case-study/underground-bin-storage-kensington/", "https://www.sieglift.de/BinUp:_:18.html"],
+        ["https://www.irishstatutebook.ie/eli/2026/si/341/made/en/print", "https://sdcc.ie/en/services/planning-building-control/exempted-development/", "https://www.wastesolutions.ie/recycling-products/specialist-bins/underground-bins", "https://midland-environmental.coredesign.ie/underground-recycle-bin-systems/underground-wheelie-bin-recycling"],
+    ]
+    if '<main id="pn-main" class="hb-redesign">' not in html:
+        return html
+    def require(condition, label):
+        if not condition:
+            raise ValueError("Hidden Bins redesign guard: " + label)
+    css = '<link rel="stylesheet" href="assets/discovery-gallery/hidden-bins-redesign.css?v=1">'
+    js = '<script src="assets/discovery-gallery/hidden-bins-links.js?v=1" defer></script>'
+    insertion = "\n" + css + "\n" + js + "\n</head>"
+    require(html.count(insertion) == 1, "exact scoped assets")
+    html = html.replace(insertion, "</head>", 1)
+    landing = re.search(r'<main id="pn-main" class="hb-redesign">.*?</main>', html, re.S)
+    require(landing is not None, "one overview main")
+    overview = landing.group()
+    require(overview.count('<a class="hb-tile ') == 4 and '<img' not in overview, "four text-only tiles")
+    require(overview.count('href="disc029-hidden-bins-check.html"') == 1, "own property route")
+    require('id="discover-your-property"' in overview, "legacy property check anchor")
+    for route, title, assets, sources in zip(routes, titles, concepts, source_links):
+        path = prefix + route + ".html"
+        require(overview.count('href="' + path + '"') == 1 and title in overview, path + " link")
+        child = open(os.path.join(ROOT, path), encoding="utf-8").read()
+        require(child.count('<main id="pn-main"') == 1 and child.count("<h1") == 1, path + " main")
+        require('rel="canonical" href="https://plotnua.ie/' + path + '"' in child, path + " canonical")
+        require('<h1>' + title + '</h1>' in child, path + " heading")
+        require('href="discovery-hidden-bins.html"' in child, path + " return")
+        for r in routes:
+            require('href="' + prefix + r + '.html"' in child, path + " route navigation")
+        for url in sources:
+            require(child.count('href="' + url + '"') == 1, path + " exact supplier/evidence link " + url)
+        if assets:
+            require('id="supplier-information"' in child and child.count('href="#supplier-information"') == 2, path + " concept/source separation")
+        for asset in assets:
+            img = 'assets/disc029/img/bins-concept-' + asset + '.jpg'
+            require(child.count('src="' + img + '"') == 1 and os.path.isfile(os.path.join(ROOT, img)), path + " image " + img)
+        require(child.count('AI-generated illustration of this general system type. Not a supplier photograph or exact product.') == len(assets), path + " visible concept labels")
+        if route == "underground-bin-lifts":
+            require("Irish domestic supply, installation and installed prices are unconfirmed" in child, "no Irish domestic supplier/price claim")
+        if route == "before-you-build":
+            guide = child
+    require('href="disc029-hidden-bins-check.html"' in guide, "guide property check route")
+    require("Class 62 covers above-ground structures, not excavated, powered lifts" in guide, "planning firewall")
+    require("No Irish domestic supplier or installed price has been verified" in guide, "Irish evidence firewall")
+    def moved(first, last):
+        a, b = '<!-- HB-LEGACY-' + first + '-BEGIN -->', '<!-- HB-LEGACY-' + first + '-END -->'
+        require(guide.count(a) == 1 and guide.count(b) == 1, "exact moved " + last)
+        return guide.split(a, 1)[1].split(b, 1)[0]
+    article = moved("MAIN", "article")
+    property_panel = moved("PANEL", "property panel")
+    require('id="discover-your-property"' in property_panel and 'href="disc029-hidden-bins-check.html"' in property_panel, "exact original property panel")
+    # Preserve the bespoke check code and local My Plot identity byte for byte.
+    require(hashlib.sha256(open(os.path.join(ROOT, "disc029-hidden-bins-check.html"), "rb").read()).hexdigest() == "dfb4dcd259f973e8e85e5818c6db2c342fabacc5239c1120f789347175ad64b1", "bespoke property checker unchanged")
+    return html[:landing.start()] + '<main id="pn-main">' + article + '</main>' + property_panel + html[landing.end():]
+
+
 def main():
     if sys.argv[1:2] == ["--snapshot"]:
         html = subprocess.check_output(["git", "show", sys.argv[2] + ":" + PAGE], cwd=ROOT).decode("utf-8")
@@ -102,7 +170,7 @@ def main():
         f["ref"] = sys.argv[2]
         os.makedirs(os.path.dirname(BASE), exist_ok=True)
         json.dump(f, open(BASE, "w"), indent=1, ensure_ascii=False); print("base written from", sys.argv[2]); return
-    base = json.load(open(BASE)); now = facts(strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read()))
+    base = json.load(open(BASE)); guarded_html = strip_journey_cta(restore_redesign(open(os.path.join(ROOT, PAGE), encoding="utf-8").read())); now = facts(guarded_html)
     bad = []; ok = 0
     def check(name, cond, why=""):
         nonlocal ok
@@ -129,7 +197,7 @@ def main():
     FIGS = ("3.5 m\u00b2 maximum area 1.4 m maximum height 0.6 m setback from the front wall "
             "\u00bd no reduction of the open front garden by more than half")
     check("D2 hidden additions carry no words but the Class 62 figures already stated beneath them", now["hidden_text"] == FIGS, repr(now["hidden_text"][:120]))
-    html = strip_journey_cta(open(os.path.join(ROOT, PAGE), encoding="utf-8").read())
+    html = guarded_html
     qs = html[html.index('id="practical-questions"'):]; qs = qs[:qs.index("</section>")]
     check("D5 nine question cards, every one open in the markup (all answers on view without scripting)",
           qs.count('<details class="faq-item hb-qa" open>') == 9 and qs.count("<details") == 9)

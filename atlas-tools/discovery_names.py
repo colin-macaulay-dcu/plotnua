@@ -16,7 +16,7 @@ NAMES = {
     "reinvented-interior": "Space-Saving Interiors",
     "stay-in-the-house-you-love": "Home Lifts",
     "downsize-without-moving": "Downsize Without Moving",
-    "extend-the-house": "Home Extensions",
+    "extend-the-house": "Home Extensions in Ireland",
     "hidden-cars": "Car Stackers & Driveway Lifts",
     "home-exchange": "Home Exchange",
     "a-home-for-art": "Original Art for Your Home",

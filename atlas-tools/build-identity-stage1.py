@@ -93,6 +93,10 @@ PAGES = {
     "artist-register.html": "dark", "404.html": "dark", "thanks.html": "dark",
     # Stage 2a, Discovery family pilot (founder approval 20 Oct 2026)
     "discoveries.html": "dark", "discovery-hidden-bins.html": "dark",
+    "discovery-hidden-bins-freestanding-bin-stores.html": "dark",
+    "discovery-hidden-bins-built-in-bin-screens.html": "dark",
+    "discovery-hidden-bins-underground-bin-lifts.html": "dark",
+    "discovery-hidden-bins-before-you-build.html": "dark",
     "discovery-living-in-the-garden.html": "dark",
     # Stage 2b, the six standard Discoveries (founder approval 22 Oct 2026,
     # Architectural Anthracite Batch 2 + Stage 2b)
@@ -144,6 +148,10 @@ PAGES = {
     "discovery-the-outdoor-room.html": "dark",
     # DISC-036 Extend the House (PLOTNUA-BUILD-001 Stage 1, founder development authorisation, private preview only, 5 Nov 2026)
     "discovery-extend-the-house.html": "dark",
+    "discovery-extend-the-house-rear-extensions.html": "dark",
+    "discovery-extend-the-house-side-extensions.html": "dark",
+    "discovery-extend-the-house-wraparound-extensions.html": "dark",
+    "discovery-extend-the-house-before-you-build.html": "dark",
     # DISC-037 The Resourceful Garden (Stage 3 private preview only, 8 Nov 2026)
     "discovery-the-resourceful-garden.html": "dark",
     # DISC-038 The Hidden Shelter (Stage 3/4 private preview only, noindex, unlinked, 8-10 Nov 2026)
@@ -157,6 +165,10 @@ PAGES = {
     "borrowed-garden-information.html": "dark",
 }
 DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hidden-bins.html", "discovery-living-in-the-garden.html",
+        "discovery-hidden-bins-freestanding-bin-stores.html",
+        "discovery-hidden-bins-built-in-bin-screens.html",
+        "discovery-hidden-bins-underground-bin-lifts.html",
+        "discovery-hidden-bins-before-you-build.html",
         "discovery-the-borrowed-garden.html", "discovery-driveway-income.html", "discovery-hidden-cars.html",
         "discovery-home-exchange.html", "discovery-neighbourhood-parcel-house.html", "discovery-your-home-on-screen.html",
         "discovery-a-home-for-art.html", "discovery-garden-retreat.html",
@@ -184,7 +196,7 @@ DISC = {"discovery-reinvented-interior.html", "discoveries.html", "discovery-hid
         "discovery-stay-in-the-house-you-love-stairlifts-and-platform-lifts.html",
         "discovery-stay-in-the-house-you-love-before-you-install.html",
         "discovery-stay-in-the-house-you-love-full-guide.html",
-        "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
+        "discovery-the-outdoor-room.html", "discovery-downsize-without-moving.html", "discovery-extend-the-house.html", "discovery-extend-the-house-rear-extensions.html", "discovery-extend-the-house-side-extensions.html", "discovery-extend-the-house-wraparound-extensions.html", "discovery-extend-the-house-before-you-build.html", "discovery-the-resourceful-garden.html", "discovery-the-hidden-shelter.html", "discovery-the-home-you-build.html", "ideas.html", "borrowed-garden-board.html", "borrowed-garden-information.html"}
 # Pages that also load the Premium component layer (I13, I14): the registry.
 PREMIUM = set(premium_pages.PREMIUM_PAGES)
 # Premium pages that are a Discovery's guide rather than a Discovery (no Discovery layer).

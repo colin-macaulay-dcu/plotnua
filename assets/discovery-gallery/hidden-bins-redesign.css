@@ -1,0 +1,58 @@
+/* DISC-029, limited to the four-tile overview and its standalone child routes. */
+body:has(.hb-redesign) #dHeroCopy .subtitle,
+body:has(.hb-redesign) > .pn-jcta { display:none!important; }
+.hb-redesign,.hb-child{--hb-panel:#243029;--hb-text:#f4efe4;--hb-muted:#c5c6b8;--hb-line:#45544a;--hb-accent:#d9e7a5;color:var(--hb-text)}
+.hb-redesign .rear,.hb-child.rear{--hb-accent:#a4d5ae}
+.hb-redesign .side,.hb-child.side{--hb-accent:#eaba83}
+.hb-redesign .wraparound,.hb-child.wraparound{--hb-accent:#a9c7e9}
+.hb-redesign .guide,.hb-child.guide{--hb-accent:#d9e7a5}
+.hb-redesign .hb-wrap,.hb-child .hb-wrap{width:min(1200px,calc(100% - 88px));margin-inline:auto}
+.hb-redesign .hb-directory{padding-block:26px 56px}
+.hb-redesign .hb-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.hb-redesign .hb-tile{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:110px;padding:17px 18px 15px;border:1px solid color-mix(in srgb,var(--hb-accent) 64%,#263129);border-top:4px solid var(--hb-accent);border-radius:13px;background:var(--hb-panel);box-shadow:0 4px 0 #111b15,0 11px 22px #0f181231;text-decoration:none;color:var(--hb-text)}
+.hb-redesign .hb-tile:hover{background:#2b3b31;translate:0 -2px}
+.hb-redesign .hb-tile strong{font-size:clamp(1.05rem,2vw,1.34rem);letter-spacing:-.024em;line-height:1.13}
+.hb-redesign .hb-tile small{font-weight:700;color:var(--hb-accent);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.hb-redesign .hb-property-check,.hb-child .property-check{display:inline-block;margin-top:22px;color:var(--hb-accent);text-decoration:underline;text-underline-offset:.2em}
+.hb-child .hb-page{padding-block:33px 64px}
+.hb-child .back{display:inline-block;font-size:.88rem;color:var(--hb-muted);margin-bottom:24px;text-decoration:underline}
+.hb-child .hb-page>header{border-top:3px solid var(--hb-accent);padding-block:19px 25px}
+.hb-child .hb-page>header h1{font-size:clamp(2.7rem,6.9vw,6.6rem);letter-spacing:-.05em;line-height:1.06;color:var(--hb-text);margin:0}
+.hb-child .lede,.hb-child .gallery-note{margin-top:14px;max-width:65ch;color:var(--hb-muted);line-height:1.5}
+.hb-child .gallery-note{padding:10px 0 15px;font-size:.88rem}
+.hb-child .examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hb-child .project-card{background:var(--hb-panel);border:1px solid var(--hb-line);border-radius:12px;overflow:hidden}
+.hb-child .project-card figure{position:relative;margin:0}
+.hb-child .project-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hb-child .project-card .image-credit{display:block;padding:10px 14px;background:#121b16;color:var(--hb-text);font-size:.8rem;line-height:1.4}
+.hb-child .project-copy{padding:18px}
+.hb-child .project-copy h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.1;margin:7px 0;color:var(--hb-text)}
+.hb-child .project-copy p{color:var(--hb-muted);font-size:.93rem;margin-top:7px;max-width:60ch}
+.hb-child .project-copy .practice{color:var(--hb-accent);font-size:.78rem;font-weight:700;margin:0}
+.hb-child .picture-source{display:inline-block;margin-top:12px;color:var(--hb-accent);font-size:.87rem;text-decoration:underline}
+.hb-child .route-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px;font-size:.86rem;color:var(--hb-muted)}
+.hb-child .route-nav a{border:1px solid var(--hb-line);border-radius:25px;padding:7px 13px;text-decoration:none}
+.hb-child .route-nav a:hover,.hb-child .route-nav a[aria-current=page]{border-color:var(--hb-accent);color:var(--hb-text)}
+.hb-child .guide-content{max-width:880px;border:1px solid var(--hb-line);border-radius:13px;background:var(--hb-panel)}
+.hb-child .guide-content details+details{border-top:1px solid var(--hb-line)}
+.hb-child .guide-content summary,.hb-child .hb-legacy>summary{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 20px;cursor:pointer;list-style:none;color:var(--hb-text);font-size:1.2rem}
+.hb-child .guide-content summary::-webkit-details-marker,.hb-child .hb-legacy>summary::-webkit-details-marker{display:none}
+.hb-child .guide-content summary:after,.hb-child .hb-legacy>summary:after{content:'+';color:var(--hb-accent)}
+.hb-child .guide-content details[open]>summary:after,.hb-child .hb-legacy[open]>summary:after{content:'−'}
+.hb-child .notes{padding:0 20px 20px;color:var(--hb-muted);max-width:74ch;line-height:1.55}
+.hb-child .notes p+p{margin-top:10px}
+.hb-child .notes a{color:var(--hb-accent);text-decoration:underline}
+.hb-child .hb-legacy{margin-top:32px;border:1px solid var(--hb-line);border-radius:13px}
+.hb-child .hb-legacy .article{width:auto;max-width:100%;padding-inline:clamp(12px,4vw,36px)}
+@media(max-width:850px){.hb-redesign .hb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hb-redesign .hb-wrap,.hb-child .hb-wrap{width:calc(100% - 32px)}.hb-redesign .hb-tiles{gap:10px}.hb-redesign .hb-tile{min-height:96px;padding:11px 11px 12px}.hb-redesign .hb-tile small{font-size:.62rem}.hb-child .examples{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hb-redesign .hb-tile{transition:none}}
+.hb-child .hb-source-jump{display:inline-block;margin-top:12px;color:var(--hb-accent);font-size:.87rem;text-decoration:underline}
+.hb-child .hb-supplier-sources{margin-top:42px;padding-top:24px;border-top:1px solid var(--hb-line);scroll-margin-top:100px}
+.hb-child .hb-supplier-sources h2{color:var(--hb-text);margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.4rem)}
+.hb-child .hb-supplier-sources>p{max-width:72ch;color:var(--hb-muted);line-height:1.55}
+.hb-child .hb-supplier-sources ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}
+.hb-child .hb-supplier-sources li{border:1px solid var(--hb-line);border-radius:12px;padding:18px;background:var(--hb-panel);color:var(--hb-text)}
+.hb-child .hb-supplier-sources h3{margin:0 0 8px;line-height:1.2;font-size:1.2rem}
+.hb-child .hb-supplier-sources p{color:var(--hb-muted);margin:0 0 8px}
+@media(max-width:600px){.hb-child .hb-supplier-sources ul{grid-template-columns:1fr}}

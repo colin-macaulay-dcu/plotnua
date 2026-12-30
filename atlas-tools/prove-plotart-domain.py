@@ -11,7 +11,7 @@
 Usage: python3 atlas-tools/prove-plotart-domain.py <repo-root> site --base https://plotart-site.colin-a41.workers.dev --indexing noindex
 Exit status 1 on any failure; prints one line per failure and a summary.
 """
-import argparse, concurrent.futures as cf, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = {"User-Agent": "PlotArt-domain-check/1"}
 INVENTORY = {   # plotnua.ie, public DNS, 26 Nov 2026 (dns.google). Must survive the nameserver move unchanged.
@@ -39,10 +39,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPEN = urllib.request.build_opener(NoRedirect)
 
 
-def fetch(url, method="GET"):
-    req = urllib.request.Request(url, method=method, headers=UA)
+def fetch(url, method="GET", fresh=False, timeout=30):
+    headers = dict(UA)
+    if fresh:
+        headers["Cache-Control"] = "no-cache"
+    req = urllib.request.Request(url, method=method, headers=headers)
     try:
-        with OPEN.open(req, timeout=30) as r:
+        with OPEN.open(req, timeout=timeout) as r:
             return r.status, dict(r.headers), r.read() if method == "GET" else b""
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), b""
@@ -140,6 +143,140 @@ def site(root, base, indexing):
                    + [moved(o, n, st) for o, n, st in sorted(forms)])
 
 
+# Cloudflare may briefly return 404 from its new asset store just after a successful upload.
+# Never retry missing pages, redirects, header errors, old assets, or other status codes.
+NEW_IMAGE = re.compile(r"artists/[a-z0-9-]+/img/[a-z0-9-]+\.(?:webp|jpe?g|png|avif)")
+
+def new_artist_images(root, before):
+    if not re.fullmatch(r"[0-9a-f]{40}", before or "") or before == "0" * 40:
+        return set()
+    # The deploy checkout is shallow. Fetch its immutable previous revision only after a retry is needed.
+    try:
+        exists = subprocess.run(["git", "cat-file", "-e", before + "^{commit}"], cwd=root,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
+        if exists.returncode:
+            subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", before], cwd=root,
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        raw = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=A", "-z",
+                                       before, "HEAD", "--", "plotart/artists/"], cwd=root, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return set()  # fail closed: without an exact previous revision, no retry is authorised
+    return {p[len("plotart/"):] for p in raw.decode("utf-8", errors="replace").split("\0")
+            if p.startswith("plotart/") and NEW_IMAGE.fullmatch(p[len("plotart/"):])}
+
+def previous_live_sha(api, current_run, current_sha=None):
+    """Find this serial deploy workflow's previous proven production version. Never trust a failed push's SHA.
+
+    `api` serves authenticated GitHub Actions metadata for the exact current repo and workflow. Missing or
+    ambiguous evidence disables retries rather than allowing a possibly old asset through the exception.
+    """
+    runs = api("actions/workflows/plotart-site-deploy.yml/runs?branch=main&per_page=50").get("workflow_runs", [])
+    ids = [r.get("id") for r in runs]
+    if ids.count(current_run) != 1:
+        return ""
+    current = runs[ids.index(current_run)]
+    if (current.get("head_branch") != "main" or current.get("status") != "in_progress" or
+            (current_sha is not None and current.get("head_sha") != current_sha)):
+        return ""
+    for r in runs[ids.index(current_run) + 1:]:
+        if r.get("head_branch") != "main" or r.get("status") != "completed" or not r.get("id"):
+            return ""
+        jobs = api(f"actions/runs/{r['id']}/jobs?per_page=100")
+        if jobs.get("total_count") != len(jobs.get("jobs", [])):
+            return ""
+        deploys = [j for j in jobs["jobs"] if j.get("name") == "deploy"]
+        if len(deploys) != 1:
+            return ""
+        job = deploys[0]
+        if job.get("status") != "completed":
+            return ""
+        steps = {x.get("name"): x.get("conclusion") for x in job.get("steps", [])}
+        deploy = steps.get("Deploy")
+        live = steps.get("Live check (every PlotArt address on the Worker)")
+        rollback = steps.get("Automatic rollback (live check failed)")
+        if job.get("conclusion") == "skipped" and deploy in (None, "skipped") and live in (None, "skipped"):
+            continue  # manual verify or disabled deploy; no production action
+        if deploy == "skipped" and live in (None, "skipped") and rollback in (None, "skipped"):
+            continue  # build/privacy failed before the deploy step began
+        if deploy == "success" and live == "success" and rollback == "skipped" and job.get("conclusion") == "success":
+            sha = r.get("head_sha", "")
+            return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else ""
+        if deploy == "success" and live == "failure" and rollback == "success":
+            continue  # rollback success is the proof that this run did not change the previous live version
+        return ""  # interrupted deploy, unknown version, failed rollback, or incomplete job: no exemption
+    return ""
+
+def github_live_baseline():
+    repo, run, sha, ref, workflow, token = (os.environ.get(k, "") for k in ("GITHUB_REPOSITORY", "GITHUB_RUN_ID",
+        "GITHUB_SHA", "GITHUB_REF", "GITHUB_WORKFLOW_REF", "GH_TOKEN"))
+    if (not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) or not run.isdigit() or not token or
+            not re.fullmatch(r"[0-9a-f]{40}", sha) or ref != "refs/heads/main" or
+            workflow != repo + "/.github/workflows/plotart-site-deploy.yml@refs/heads/main"):
+        return ""
+    def api(path):
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", headers={
+            "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "PlotArt-domain-check/1"})
+        with OPEN.open(req, timeout=10) as response:
+            return json.load(response)
+    try:
+        return previous_live_sha(api, int(run), sha)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return ""
+
+def site_after_deploy(root, base, indexing, before, *, delays=(10, 20, 40), pause=time.sleep):
+    # Run every accepted check first, without a fixed delay. No failure means no additional calls or wait.
+    items, fails = site(root, base, indexing)
+    if not fails or not before:
+        return items, fails
+    base = base.rstrip("/")
+    prefix = f"404 {base}/"
+    paths = [f[len(prefix):] for f in fails if f.startswith(prefix)]
+    if len(paths) != len(fails) or not all(NEW_IMAGE.fullmatch(p) for p in paths):
+        return items, fails
+    if not set(paths) <= new_artist_images(root, before):
+        return items, fails
+    # Check exact source bytes, not just 200 or an image-looking body. These images are copied unmodified
+    # by plotart_site_build.py. A 200 fallback page, corrupted data, or wrong noindex policy never passes.
+    expected = {}
+    try:
+        for p in paths:
+            with open(os.path.join(root, "plotart", p), "rb") as f:
+                expected[p] = hashlib.sha256(f.read()).digest()
+    except OSError:
+        return items, fails
+    pending = list(dict.fromkeys(paths))
+    deadline = time.monotonic() + 120
+    for delay in delays:
+        if time.monotonic() + delay >= deadline:
+            return items, fails
+        print(f"RETRY: {len(pending)} newly added image 404s; waiting {delay}s", flush=True)
+        pause(delay)
+        def probe(p):
+            budget = deadline - time.monotonic()
+            if budget <= 0:
+                return p, 0, {}, b""
+            return (p, *fetch(f"{base}/{p}?pn_asset_probe={time.time_ns()}", "GET", fresh=True,
+                              timeout=min(budget, 10)))
+        remaining = []
+        with cf.ThreadPoolExecutor(12) as ex:
+            responses = list(ex.map(probe, pending))
+        for p, status, headers, body in responses:
+            if status == 404:
+                remaining.append(p)
+                continue
+            tag = {k.lower(): v for k, v in headers.items()}.get("x-robots-tag", "")
+            if (status != 200 or hashlib.sha256(body).digest() != expected[p] or
+                    (indexing == "noindex" and "noindex" not in tag) or
+                    (indexing == "index" and "noindex" in tag)):
+                print(f"RETRY FAILED: invalid image response {status} /{p}", flush=True)
+                return items, fails
+        pending = remaining
+        if not pending:
+            # Never replace the original full proof by a green retry probe. All ordinary checks rerun.
+            print("RETRY: exact image bytes verified; repeating the complete live check", flush=True)
+            return site(root, base, indexing)
+    return items, fails
+
 def redirects(root):
     def job(p):
         def check():
@@ -217,9 +354,14 @@ def main():
     ap.add_argument("check", choices=("site", "redirects", "plotnua", "dns"))
     ap.add_argument("--base", default="https://plotart.ie")
     ap.add_argument("--indexing", choices=("noindex", "index", "any"), default="any")
+    ap.add_argument("--retry-new-image-base", default="", help="previous exact revision; bounded retries only for newly added artist-image 404s")
+    ap.add_argument("--print-live-baseline", action="store_true", help="before deployment, print the previous proven live commit (or empty)")
     a = ap.parse_args()
+    if a.print_live_baseline:
+        print(github_live_baseline())
+        return
     if a.check == "site":
-        items, fails = site(a.root, a.base, a.indexing)
+        items, fails = site_after_deploy(a.root, a.base, a.indexing, a.retry_new_image_base)
     elif a.check == "redirects":
         items, fails = redirects(a.root)
     elif a.check == "plotnua":
