@@ -16,12 +16,15 @@ const env = (x = {}) => ({ ASSETS, INDEXING: 'index', PLOTART_ADDRESS: 'plotnua.
 const get = (u, e = env(), method = 'GET') => handle(new Request(u, { method, redirect: 'manual' }), e);
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(x => x.isDirectory() ? walk(join(d, x.name)) : [join(d, x.name)]);
 
-// 1. every published file is served at its own path on plotnua.ie, byte-identical to the repository file
+// 1. every published file is served at its own path on plotnua.ie, byte-identical to the built publication file; unchanged paths also match the source
 const files = walk(dist).map(f => relative(dist, f).split('\\').join('/')).filter(f => !f.startsWith('.') && f !== '_headers');
 for (const rel of files) {
   if (rel === 'discoveries.html') continue; // retired URL is proved below
   const r = await get(`https://plotnua.ie/${encodeURI(rel)}`);
-  ok(r.status === 200 && Buffer.from(await r.arrayBuffer()).equals(readFileSync(join(root, rel))), `200 + bytes /${rel} (${r.status})`);
+  const expected = readFileSync(join(dist, rel));
+  ok(r.status === 200 && Buffer.from(await r.arrayBuffer()).equals(expected), `200 + built bytes /${rel} (${r.status})`);
+  if (rel !== 'index.html' && !/^discovery-[^/]+\.html$/.test(rel))
+    ok(expected.equals(readFileSync(join(root, rel))), `unchanged source /${rel}`);
   if (rel.endsWith('/index.html')) {
     const dir = rel.slice(0, -'index.html'.length);
     const n = await get(`https://plotnua.ie/${dir.slice(0, -1)}?q=1`);
