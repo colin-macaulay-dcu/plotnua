@@ -1,0 +1,1909 @@
+{
+ "artist": {
+  "bio": "Brian Hayes is a West Cork based painter. His works are abstract and he prefers to work in large scale format for greater impact. Being a native to Clonakilty on the wild atlantic way his work is largely informed by his environment and surrounds.\nHis works evoke both environmental  and elemental themes and the influence of the elements on everything around us. By using layering techniques, heavy texturing and an earthy muted palette consisting of hued browns, rusty reds, organic greens, subdued whites and atmospheric blues he endeavors to capture the weathered patina of coastal west cork in its truest form resulting in a  raw weathered natural aesthetic. \n\"what most interests me is imperfection, the effect nature, time and the elements have on everything around us, from coastline to landscape to buildings and structures. I try to capture the relentlessness of nature, constantly eroding and ravaging our habitat without mercy or restraint uncovering a more honest pared back beauty enriched with character and depth\"",
+  "county": "Cork",
+  "display_name": "brian hayes",
+  "founding": false,
+  "instagram": "brianhayesart",
+  "medium": "painting",
+  "open_for_commissions": true,
+  "open_to": [
+   "exhibitions",
+   "commissions"
+  ],
+  "portrait": {
+   "alt": "artist in the studio",
+   "aspect": 0.75021,
+   "derivatives": [
+    {
+     "file": "portrait-600.webp",
+     "long_edge": 600,
+     "pixels": [
+      450,
+      600
+     ]
+    }
+   ],
+   "photo_credit": null,
+   "pixels": [
+    883,
+    1177
+   ],
+   "role": "portrait"
+  },
+  "practice": "Painter",
+  "slug": "brian-hayes",
+  "statement": null,
+  "website": null
+ },
+ "provenance_sources": [
+  {
+   "dhash": "1f0f6347464ece27",
+   "source_sha256": "334d76f5491bdefafde8aab1c25600e2681f403dcd47825ac8863bfa12ad1895",
+   "stem": "portrait"
+  },
+  {
+   "dhash": "070e2ea6e25a2ae0",
+   "source_sha256": "7dfa292d5140a83b48ef1d21357c09a65d5e030e173ea5686ced7f46dee73db4",
+   "stem": "split-in-2-1"
+  },
+  {
+   "dhash": "666eeebed99f0c96",
+   "source_sha256": "a058a0c33b7c14335df0400d924d7fc49ea6e5971e1c223588c4d78a04fc4bab",
+   "stem": "split-in-2-2"
+  },
+  {
+   "dhash": "199ebcfcacb0fc3c",
+   "source_sha256": "dfa39d16ddff99adc1755075484bd923d9b89a763cddb49d4de83c367a9f4ef6",
+   "stem": "split-in-2-3"
+  },
+  {
+   "dhash": "8e8bcece8cce822b",
+   "source_sha256": "9a52cdad177de44aa3afd7ed74bfdb8af97c0c2f0cd077c6eafaf7dbecb668f9",
+   "stem": "split-in-2-4"
+  },
+  {
+   "dhash": "e7afa7a7a3cb363f",
+   "source_sha256": "696cec2af29d6330724b83f06b52945a9346d1c32150eb2a625efde26bd94b60",
+   "stem": "attrition-1"
+  },
+  {
+   "dhash": "989a1b91d151793f",
+   "source_sha256": "e331f2f4177c21bd7a6992e0db8354480f15c1ed5616c19d25676ff0b19a262f",
+   "stem": "attrition-2"
+  },
+  {
+   "dhash": "f08dddc8e2133fcb",
+   "source_sha256": "c140498dde5abe3b34fe80f456cae94997242779b8859278a46967d7bc7dabae",
+   "stem": "weary-1"
+  },
+  {
+   "dhash": "b1859f99dc3476fe",
+   "source_sha256": "ff6e55bedd04362822a5dcfc2e89b2749f8c024ad89eabb74196444b08573958",
+   "stem": "weary-2"
+  },
+  {
+   "dhash": "178f8f8cea9290e0",
+   "source_sha256": "716a44ef2539a741ceffaf0da313fcf6fa85107be449c2e6345f00f0b388cec1",
+   "stem": "weary-3"
+  },
+  {
+   "dhash": "f266e2c044088c8a",
+   "source_sha256": "f735a32b944140b5ce9d2e3eb5f120660f024013c7fefb7ee6c9b473f92fa1d5",
+   "stem": "weary-4"
+  },
+  {
+   "dhash": "93076311bf3e567e",
+   "source_sha256": "a6c65e74ad67183a973956dbbe5f61332b066fe15336cab74d0714229f1894c5",
+   "stem": "corrosion-1"
+  },
+  {
+   "dhash": "78509483c0666626",
+   "source_sha256": "4f66406e6e36be58944428695d5f29951ba958f6775385ed30dd7f60fb66a885",
+   "stem": "corrosion-2"
+  },
+  {
+   "dhash": "2707c3818eeeb6d2",
+   "source_sha256": "c83fb5807ac021e67ec7a6fd37e585e05df44333bbef8ac8711badca77b604fb",
+   "stem": "corrosion-3"
+  },
+  {
+   "dhash": "a686cedd8fcfce7e",
+   "source_sha256": "0b18ed8a2451bc2e0b872f8359377ff656bf975a56fd705aa118955ae3b77de7",
+   "stem": "vein-1"
+  },
+  {
+   "dhash": "6beffc8d234e677b",
+   "source_sha256": "00b66176c0e38d8ed47d7ebb40575dc33f6302b1cecc7d50365f35141ba780b9",
+   "stem": "vein-2"
+  },
+  {
+   "dhash": "0b8f93b5c3caaaae",
+   "source_sha256": "8f89b2682ce053c8fa9b936d494a82cb8ae25eaf653971c5f31af32c205685e0",
+   "stem": "surrounded-by-blue-1"
+  },
+  {
+   "dhash": "a18b9391e3ea363e",
+   "source_sha256": "c0a8ba578a5d84eeb62e2b844a989925a747ac9117d2840b9fd1d12ccd107f21",
+   "stem": "surrounded-by-blue-2"
+  },
+  {
+   "dhash": "1f33b2b18dcded67",
+   "source_sha256": "df2c6e79e9c3dcc6abc5287a686a1532dee296ee93e9cc023555328567e6d652",
+   "stem": "surrounded-by-blue-3"
+  },
+  {
+   "dhash": "a12727a7cde96e1f",
+   "source_sha256": "f4220b57f3cf1fced7072ae6f044b9d4220377029e6300879ef866bcf6fe9838",
+   "stem": "trilogy-1"
+  },
+  {
+   "dhash": "111394b336953f0f",
+   "source_sha256": "55e4dfbc7c128e2358e204078abc608205382e37c55c9cc747ad9ad1f43d24a3",
+   "stem": "trilogy-2"
+  },
+  {
+   "dhash": "67cf198372b65cdf",
+   "source_sha256": "1ccbe9effde941ac342cb2b4b9efdbd7bd91d4a0b9c252ca1ee7e8de1cf68e46",
+   "stem": "trilogy-3"
+  },
+  {
+   "dhash": "eda19f9f9dcd7f1f",
+   "source_sha256": "a950deb605a67e4a5ff7ed19021183fc3656c1504a5cf1a4057efd46daa7b303",
+   "stem": "fade-away-1"
+  },
+  {
+   "dhash": "98898fc3d3d2763f",
+   "source_sha256": "5359f1912101e6e8eecb89fc7a2b42e9b03dfdc519478b2c6965e4d0f7159def",
+   "stem": "fade-away-2"
+  },
+  {
+   "dhash": "032f0f0f9694a0e1",
+   "source_sha256": "d54fe03e33e3733732cb71f2ad31b8e8fb7a2614f45a2c31f26b3744dfc26476",
+   "stem": "fade-away-3"
+  },
+  {
+   "dhash": "b6d69696d6c41e03",
+   "source_sha256": "a20a6e710a7ed5afdba8f80343972a7f4db98838bb7fd473a10cdd7a3f17e2b1",
+   "stem": "old-blue-1"
+  },
+  {
+   "dhash": "2222232280808280",
+   "source_sha256": "8f73824132c1a03c41a41415093735ec048eec68acac130475c6a42c5d454446",
+   "stem": "old-blue-2"
+  },
+  {
+   "dhash": "e636369ebe8eccf6",
+   "source_sha256": "6cfeceffff3724bcdf47637bb0c984c3e3fe8fa4f61b3ec9257207c5e1feb6f7",
+   "stem": "old-blue-3"
+  },
+  {
+   "dhash": "0e0e1e46e3b4c0ca",
+   "source_sha256": "06c31626459a97c5caae2d23be609ae4ba70a659775fc3d82efef26dc65c921d",
+   "stem": "coastal-1"
+  },
+  {
+   "dhash": "337343232b28381a",
+   "source_sha256": "d9167694775513d4dc9b5b1c6764d614e7fef290eeb361bfad709bf3c243f5e0",
+   "stem": "coastal-2"
+  },
+  {
+   "dhash": "e686869696b6323e",
+   "source_sha256": "e72d53d5fd673f95253d790abc72e916210b7ce8538a58423fc9ee45165280e8",
+   "stem": "monolith-1"
+  },
+  {
+   "dhash": "181a5aa8a880f97d",
+   "source_sha256": "4d07290ff3ead0d6d0b16d7070fe2b718783054d2c123b82e8459054fefc1f49",
+   "stem": "monolith-2"
+  },
+  {
+   "dhash": "4fcf9fafdebffff7",
+   "source_sha256": "dfd046e529e736110ab4ed98c5e571e3131be80367602f76b89594d99a87e65c",
+   "stem": "monolith-3"
+  },
+  {
+   "dhash": "2022236123a28b89",
+   "source_sha256": "58d9c7c1cabbeed5cc871bef0b8d28fb88826983ea459a3759a486233be9f111",
+   "stem": "verdigris-1"
+  },
+  {
+   "dhash": "8686929280a0b6e2",
+   "source_sha256": "1b437b6f5be2392dacc6d88bd185b6a1eedc6c0061e35d579a9a51b85fc3d687",
+   "stem": "de-kooning-s-wall-1"
+  },
+  {
+   "dhash": "969e9642d8c87371",
+   "source_sha256": "5f72e607a2a0b6ca07898375d6b3039eb9416f2041c065e0b893f8c3d74c515a",
+   "stem": "whiteout-1"
+  },
+  {
+   "dhash": "86868686ae3e6ce0",
+   "source_sha256": "ac652a575441d732da1438984ae763df2357be9b11cc004d85d03e6269b8a69b",
+   "stem": "darkness-and-light-1"
+  },
+  {
+   "dhash": "e2d6c6ce1e0e2e7e",
+   "source_sha256": "aec9fccc8388b16d331c428ba4297782d843d0e7b67a777dc122c05f22293ab9",
+   "stem": "darkness-and-light-2"
+  },
+  {
+   "dhash": "4165753b0f07637b",
+   "source_sha256": "dfda5c97960f78cccad2dadb752205cc44ea0d3e7790b2f685665d9040e0ca27",
+   "stem": "darkness-and-light-3"
+  },
+  {
+   "dhash": "f59fdfb5a34979bf",
+   "source_sha256": "0d2fff5c87f24f6d5b282681feb4419f1b18e1b7c0482005c2a0540767831808",
+   "stem": "disheveled-1"
+  },
+  {
+   "dhash": "0e5c6cc96c2c8c8d",
+   "source_sha256": "76889c2af70a35003e4c5b218977365a4493f266f9f5c39ba7df988bddd9fdf4",
+   "stem": "disheveled-2"
+  },
+  {
+   "dhash": "cc0fa8cbcb8b8c92",
+   "source_sha256": "c17f85c66ef387b6a951d3388e685ad2e51e4dd63445422a5db104f07bb5cac0",
+   "stem": "disheveled-3"
+  },
+  {
+   "dhash": "8f97ddabe353793f",
+   "source_sha256": "27efae805aad1d2e0fad919680c7de6553c3fb51c3af264ecccc6ec117677856",
+   "stem": "disheveled-4"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-30T17:17:15.770Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-30T17:17:15.770Z",
+  "licence_accepted_at": "2026-12-20T23:00:47.125Z",
+  "licence_version": "PA-GPIL-2026-11-R2",
+  "permission_ref": "PA-PERM-ahgc8kfvz1q",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 103,
+   "id": "w206kyewa2k",
+   "images": [
+    {
+     "alt": "worn blue and white with black squares abstract textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "split-in-2-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "split-in-2-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "split-in-2-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "blue white abstract painting in surroundings",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "split-in-2-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "split-in-2-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      3000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of black square",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "split-in-2-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "split-in-2-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of textured squares",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "split-in-2-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "split-in-2-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      3000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2200,
+   "price_on_request": false,
+   "slug": "split-in-2",
+   "title": "split in 2",
+   "w_cm": 103,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 163,
+   "id": "wxwrsawqa8m",
+   "images": [
+    {
+     "alt": "large off white and black textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "attrition-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "attrition-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "attrition-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of large abstract textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "attrition-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "attrition-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 3800,
+   "price_on_request": false,
+   "slug": "attrition",
+   "title": "Attrition",
+   "w_cm": 123,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "framing_option": "unframed",
+   "h_cm": 80,
+   "id": "wzq7pb6v07y",
+   "images": [
+    {
+     "alt": "mottled off white and lead grey textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "weary-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "weary-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "weary-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "grey white texture painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "weary-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "weary-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "grey white  texture painting on wall",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "weary-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "weary-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of textured around black square",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "weary-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "weary-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2100,
+   "price_on_request": false,
+   "slug": "weary",
+   "title": "Weary",
+   "w_cm": 80,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 4,
+   "description": null,
+   "framing_option": "unframed",
+   "h_cm": 122,
+   "id": "wt5knjvyyca",
+   "images": [
+    {
+     "alt": "rust, white and green textured abstract  painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "corrosion-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "corrosion-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "corrosion-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of texture rust colour",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "corrosion-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "corrosion-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of texture rust colour",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "corrosion-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "corrosion-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "corrosion",
+   "title": "Corrosion",
+   "w_cm": 92,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 163,
+   "id": "wxw0d0lulj6",
+   "images": [
+    {
+     "alt": "large dark grey textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "vein-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "vein-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "vein-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of large grey texture",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "vein-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "vein-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 3800,
+   "price_on_request": false,
+   "slug": "vein",
+   "title": "Vein",
+   "w_cm": 123,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "reserved",
+   "d_cm": 5,
+   "description": null,
+   "h_cm": 163,
+   "id": "wxfzbqtclho",
+   "images": [
+    {
+     "alt": "large blue textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "surrounded-by-blue-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "surrounded-by-blue-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "surrounded-by-blue-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "large blue textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "surrounded-by-blue-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "surrounded-by-blue-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "surrounded-by-blue-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "surrounded-by-blue-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 4500,
+   "price_on_request": false,
+   "slug": "surrounded-by-blue",
+   "title": "Surrounded by blue",
+   "w_cm": 123,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 133,
+   "id": "we3c1e7ksud",
+   "images": [
+    {
+     "alt": "large textured abstract painting off white and slate grey",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "trilogy-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "trilogy-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "trilogy-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of large textured white and grey painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "trilogy-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "trilogy-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of large textured white and grey painting",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "trilogy-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "trilogy-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      3000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": "acrylic on canvas",
+   "medium": "acrylic on canvas",
+   "price_eur": 3800,
+   "price_on_request": false,
+   "slug": "trilogy",
+   "title": "Trilogy",
+   "w_cm": 153,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 123,
+   "id": "w17yzpkn726",
+   "images": [
+    {
+     "alt": "off white and black textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "fade-away-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "fade-away-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "fade-away-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "off white black textured painting in gallery",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "fade-away-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "fade-away-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "off white black textured painting in gallery",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "fade-away-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "fade-away-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2200,
+   "price_on_request": false,
+   "slug": "fade-away",
+   "title": "Fade Away",
+   "w_cm": 123,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 53,
+   "id": "w6mswwsqdz9",
+   "images": [
+    {
+     "alt": "large blue textured abstract painting",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "old-blue-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "old-blue-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        900
+       ]
+      },
+      {
+       "file": "old-blue-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      3000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of blue textured painting",
+     "aspect": 1.33333,
+     "derivatives": [
+      {
+       "file": "old-blue-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        450
+       ]
+      },
+      {
+       "file": "old-blue-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1500
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      4000,
+      3000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of blue textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "old-blue-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "old-blue-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2400,
+   "price_on_request": false,
+   "slug": "old-blue",
+   "title": "Old Blue",
+   "w_cm": 103,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 50,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 163,
+   "id": "wfll39878z8",
+   "images": [
+    {
+     "alt": "large blue textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "coastal-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "coastal-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "coastal-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of blue textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "coastal-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "coastal-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 3800,
+   "price_on_request": false,
+   "slug": "coastal",
+   "title": "Coastal",
+   "w_cm": 123,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 163,
+   "id": "wwetuos86ag",
+   "images": [
+    {
+     "alt": "large black grey textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "monolith-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "monolith-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "monolith-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "large grey black textured abstract painting close up",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "monolith-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "monolith-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of large textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "monolith-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "monolith-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 4200,
+   "price_on_request": false,
+   "slug": "monolith",
+   "title": "Monolith",
+   "w_cm": 123,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "sold",
+   "d_cm": 4,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 150,
+   "id": "wcjlwv5gesu",
+   "images": [
+    {
+     "alt": "green painting in gallery",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "verdigris-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "verdigris-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "verdigris-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "verdigris",
+   "title": "Verdigris",
+   "w_cm": 100,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 150,
+   "id": "w7n1vzq5zik",
+   "images": [
+    {
+     "alt": "large grey and Schreiber textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "de-kooning-s-wall-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "de-kooning-s-wall-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "de-kooning-s-wall-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2400,
+   "price_on_request": false,
+   "slug": "de-kooning-s-wall",
+   "title": "De Kooning's Wall",
+   "w_cm": 100,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 120,
+   "id": "wh5wuw3cdfl",
+   "images": [
+    {
+     "alt": "whit grey and red textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "whiteout-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "whiteout-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "whiteout-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 1800,
+   "price_on_request": false,
+   "slug": "whiteout",
+   "title": "Whiteout",
+   "w_cm": 92,
+   "year": 2024
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 163,
+   "id": "w6cvh31hi9l",
+   "images": [
+    {
+     "alt": "large monochrome textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "darkness-and-light-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "darkness-and-light-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "darkness-and-light-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of black white texture",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "darkness-and-light-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "darkness-and-light-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of black white texture",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "darkness-and-light-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "darkness-and-light-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 3800,
+   "price_on_request": false,
+   "slug": "darkness-and-light",
+   "title": "Darkness and Light",
+   "w_cm": 123,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": null,
+   "framing_option": "framed",
+   "h_cm": 80,
+   "id": "wjqq6wpdf9q",
+   "images": [
+    {
+     "alt": "pink textured abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "disheveled-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "disheveled-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        900,
+        1200
+       ]
+      },
+      {
+       "file": "disheveled-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "main"
+    },
+    {
+     "alt": "close up of pink abstract painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "disheveled-2-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "disheveled-2-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "close up of pink textured painting",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "disheveled-3-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "disheveled-3-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    },
+    {
+     "alt": "side view",
+     "aspect": 0.75,
+     "derivatives": [
+      {
+       "file": "disheveled-4-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        450,
+        600
+       ]
+      },
+      {
+       "file": "disheveled-4-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1500,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      3000,
+      4000
+     ],
+     "role": "view"
+    }
+   ],
+   "materials": null,
+   "medium": "acrylic on canvas",
+   "price_eur": 2200,
+   "price_on_request": false,
+   "slug": "disheveled",
+   "title": "Disheveled",
+   "w_cm": 80,
+   "year": 2026
+  }
+ ]
+}

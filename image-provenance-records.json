@@ -63589,6 +63589,3137 @@
       "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
       "subject": "artwork",
       "work_slug": "the-galway-ewe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/portrait-600.webp",
+      "bytes": 33500,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "87522d34eed8607614da31d7272f9ccdcd53e388e43e97e527ea267eff0c9358",
+      "source_sha256": "334d76f5491bdefafde8aab1c25600e2681f403dcd47825ac8863bfa12ad1895",
+      "subject": "portrait",
+      "work_slug": null
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-1-600.webp",
+      "bytes": 37844,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1915c2080b4644732ebca96f3daab3aa31d5f3b9402bddc07734a62658ccd47b",
+      "source_sha256": "7dfa292d5140a83b48ef1d21357c09a65d5e030e173ea5686ced7f46dee73db4",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-1-1200.webp",
+      "bytes": 180544,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "df60eeb912aef65267f8647fdae05480257dee7f161c5dd75f96e710fc44db63",
+      "source_sha256": "7dfa292d5140a83b48ef1d21357c09a65d5e030e173ea5686ced7f46dee73db4",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-1-2000.webp",
+      "bytes": 530500,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b28acbda984db3036a854c96ea3a20314cddef1d505eff547d29c276e9509892",
+      "source_sha256": "7dfa292d5140a83b48ef1d21357c09a65d5e030e173ea5686ced7f46dee73db4",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-2-600.webp",
+      "bytes": 49414,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "176272a08c09866bc6759f89283cc1e8f8ca0f4fc1621389f21d245d669753ac",
+      "source_sha256": "a058a0c33b7c14335df0400d924d7fc49ea6e5971e1c223588c4d78a04fc4bab",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-2-2000.webp",
+      "bytes": 616486,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c06496e5c86a3258fba8f49de6d198c69d8c5015f8d7f22b75dff55d07f82fe3",
+      "source_sha256": "a058a0c33b7c14335df0400d924d7fc49ea6e5971e1c223588c4d78a04fc4bab",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-3-600.webp",
+      "bytes": 77518,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dc9a3d867865d9326f1fa2e0f4ffd7cc7f4c9044b535c72c214b20b6a1d891f4",
+      "source_sha256": "dfa39d16ddff99adc1755075484bd923d9b89a763cddb49d4de83c367a9f4ef6",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-3-2000.webp",
+      "bytes": 457896,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4cf0d9be9aae93616b718eb10841eddd4dbddf758869c7ad954c6a1bf02fb71d",
+      "source_sha256": "dfa39d16ddff99adc1755075484bd923d9b89a763cddb49d4de83c367a9f4ef6",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-4-600.webp",
+      "bytes": 88982,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fc6eae1adc958a0bbe909df2c9650ab4e9f39f2f45851b36851392ec6d0d3831",
+      "source_sha256": "9a52cdad177de44aa3afd7ed74bfdb8af97c0c2f0cd077c6eafaf7dbecb668f9",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/split-in-2-4-2000.webp",
+      "bytes": 657442,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "69091370d6a5b70f40a1c440b9a29dcae81c4bc39d9dd0d2f6f0637fb7a38d41",
+      "source_sha256": "9a52cdad177de44aa3afd7ed74bfdb8af97c0c2f0cd077c6eafaf7dbecb668f9",
+      "subject": "artwork",
+      "work_slug": "split-in-2"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/attrition-1-600.webp",
+      "bytes": 61226,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6a454632f3cc0cec0918f04764d69e814b84526c081ebb1850caf1d5e5ed2610",
+      "source_sha256": "696cec2af29d6330724b83f06b52945a9346d1c32150eb2a625efde26bd94b60",
+      "subject": "artwork",
+      "work_slug": "attrition"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/attrition-1-1200.webp",
+      "bytes": 224400,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "452df1a397fcb323607b22bfa9f576a06b11a38ae9d15b3c5c3ada2d6382c18b",
+      "source_sha256": "696cec2af29d6330724b83f06b52945a9346d1c32150eb2a625efde26bd94b60",
+      "subject": "artwork",
+      "work_slug": "attrition"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/attrition-1-2000.webp",
+      "bytes": 551020,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f19008fa9b0fc248eb528ca129ab325e5fb25704680ebd3a98584469c899d2e6",
+      "source_sha256": "696cec2af29d6330724b83f06b52945a9346d1c32150eb2a625efde26bd94b60",
+      "subject": "artwork",
+      "work_slug": "attrition"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/attrition-2-600.webp",
+      "bytes": 68646,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d0f2f859a3c7b56d2a25ff6f1898266ab64208e5f6310bbfa5c321d323a07be1",
+      "source_sha256": "e331f2f4177c21bd7a6992e0db8354480f15c1ed5616c19d25676ff0b19a262f",
+      "subject": "artwork",
+      "work_slug": "attrition"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/attrition-2-2000.webp",
+      "bytes": 653274,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d41950641f25d9c299bd6bfec4453f75c28eb69e44f62d169b73e8fd516f0b85",
+      "source_sha256": "e331f2f4177c21bd7a6992e0db8354480f15c1ed5616c19d25676ff0b19a262f",
+      "subject": "artwork",
+      "work_slug": "attrition"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-1-600.webp",
+      "bytes": 77890,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6ecb835787e0d39c6fa7e62000be200bfcc3619c1544deb00fb4c98c56e30387",
+      "source_sha256": "c140498dde5abe3b34fe80f456cae94997242779b8859278a46967d7bc7dabae",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-1-1200.webp",
+      "bytes": 296732,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aea2c0792976a7f30a4904b6247057c6319c88f5198e3d42b57bba925822d189",
+      "source_sha256": "c140498dde5abe3b34fe80f456cae94997242779b8859278a46967d7bc7dabae",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-1-2000.webp",
+      "bytes": 752090,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "99695f0bc827d3f13bc4d6519ab17c966a20379d6b4397253ded95bdbfdefd07",
+      "source_sha256": "c140498dde5abe3b34fe80f456cae94997242779b8859278a46967d7bc7dabae",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-2-600.webp",
+      "bytes": 55654,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5676353570ff0d203a674779da3ee093070841853c54613a59a1718e8d74cc48",
+      "source_sha256": "ff6e55bedd04362822a5dcfc2e89b2749f8c024ad89eabb74196444b08573958",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-2-2000.webp",
+      "bytes": 460412,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "124b383b9c7a078df2db369812c8c78f54b76adddddad8939a53bdb0f6d58195",
+      "source_sha256": "ff6e55bedd04362822a5dcfc2e89b2749f8c024ad89eabb74196444b08573958",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-3-600.webp",
+      "bytes": 56504,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a6075049f5c4ced15edc226f9a6c355bff299cd2410d28c9d44b7ed3ef41f3ab",
+      "source_sha256": "716a44ef2539a741ceffaf0da313fcf6fa85107be449c2e6345f00f0b388cec1",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-3-2000.webp",
+      "bytes": 635730,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c29fa668bf9c719497689f3a8e97d6b85eff7a860cb25005fbb834cb31a1946d",
+      "source_sha256": "716a44ef2539a741ceffaf0da313fcf6fa85107be449c2e6345f00f0b388cec1",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-4-600.webp",
+      "bytes": 92356,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dfcea34616c97d8fc5a905cc43bf98af6bd422745947bfc944afc0598a335499",
+      "source_sha256": "f735a32b944140b5ce9d2e3eb5f120660f024013c7fefb7ee6c9b473f92fa1d5",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/weary-4-2000.webp",
+      "bytes": 995536,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "eac25787a931a6e361c65006027dc2f575d91fcd15063b70cf4cdb81a80f5c64",
+      "source_sha256": "f735a32b944140b5ce9d2e3eb5f120660f024013c7fefb7ee6c9b473f92fa1d5",
+      "subject": "artwork",
+      "work_slug": "weary"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-1-600.webp",
+      "bytes": 69690,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "afe35c81a0fcc040fee898f57de086e00acb382d163563b3ed160b4ef069ced7",
+      "source_sha256": "a6c65e74ad67183a973956dbbe5f61332b066fe15336cab74d0714229f1894c5",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-1-1200.webp",
+      "bytes": 278352,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "73c2f4609b2e0043fff4e83811a990015a29a1b67fec27185893e859b994f3ff",
+      "source_sha256": "a6c65e74ad67183a973956dbbe5f61332b066fe15336cab74d0714229f1894c5",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-1-2000.webp",
+      "bytes": 721364,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a4cd51b58df7fdd8d348cfd9e67d2a371cbcec7de36f18bd6edd6619d97757ba",
+      "source_sha256": "a6c65e74ad67183a973956dbbe5f61332b066fe15336cab74d0714229f1894c5",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-2-600.webp",
+      "bytes": 72212,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fe25e2a798ea8e9f3bfc4e6a5c5e49db6e34d2a298771c1688fd6c3457169d08",
+      "source_sha256": "4f66406e6e36be58944428695d5f29951ba958f6775385ed30dd7f60fb66a885",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-2-2000.webp",
+      "bytes": 659834,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ee141ba162d591081f0c3abefd07360beafe51bb93d69b2f7363e8a66a071d38",
+      "source_sha256": "4f66406e6e36be58944428695d5f29951ba958f6775385ed30dd7f60fb66a885",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-3-600.webp",
+      "bytes": 58838,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8ae25520591f72c00af2bf815ba1e43ab5a95d3bc8de9338adee47f3a2ee7826",
+      "source_sha256": "c83fb5807ac021e67ec7a6fd37e585e05df44333bbef8ac8711badca77b604fb",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/corrosion-3-2000.webp",
+      "bytes": 670016,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "45d621d03fd40acfc08df305d991b4d990b7370d937b0cd7ed6d81c6e9533135",
+      "source_sha256": "c83fb5807ac021e67ec7a6fd37e585e05df44333bbef8ac8711badca77b604fb",
+      "subject": "artwork",
+      "work_slug": "corrosion"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/vein-1-600.webp",
+      "bytes": 53666,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "21a76f9e0f0aa6551d689ac216168b1af18ecac537e7699e9cd1065b2e9f4411",
+      "source_sha256": "0b18ed8a2451bc2e0b872f8359377ff656bf975a56fd705aa118955ae3b77de7",
+      "subject": "artwork",
+      "work_slug": "vein"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/vein-1-1200.webp",
+      "bytes": 218588,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8cac286d355e9f46bf06e345342e5b21b8e027f4b2ec85d2f201fc6f58197d17",
+      "source_sha256": "0b18ed8a2451bc2e0b872f8359377ff656bf975a56fd705aa118955ae3b77de7",
+      "subject": "artwork",
+      "work_slug": "vein"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/vein-1-2000.webp",
+      "bytes": 608280,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "84cb44e674fa3097325426dccda9137e5229b8fcae147f5282a4c7c134c7efb1",
+      "source_sha256": "0b18ed8a2451bc2e0b872f8359377ff656bf975a56fd705aa118955ae3b77de7",
+      "subject": "artwork",
+      "work_slug": "vein"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/vein-2-600.webp",
+      "bytes": 56228,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9eeb7339149d45e027787482e58070f01e0b999297cd263ae092fa8e409ccdb3",
+      "source_sha256": "00b66176c0e38d8ed47d7ebb40575dc33f6302b1cecc7d50365f35141ba780b9",
+      "subject": "artwork",
+      "work_slug": "vein"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/vein-2-2000.webp",
+      "bytes": 616434,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "71ff509dd8105b37262a1f4864dcc71fe89fde1922bdb832b4abd7ba82ed02a3",
+      "source_sha256": "00b66176c0e38d8ed47d7ebb40575dc33f6302b1cecc7d50365f35141ba780b9",
+      "subject": "artwork",
+      "work_slug": "vein"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-1-600.webp",
+      "bytes": 39950,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7c68ecef1a2eec908a695e661e60303cc1a36e96a2cbb5c0f50634acfb4174cf",
+      "source_sha256": "8f89b2682ce053c8fa9b936d494a82cb8ae25eaf653971c5f31af32c205685e0",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-1-1200.webp",
+      "bytes": 161810,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d328636037605399185b3f1ca846dce966b46417ddb21e741e22d419fbff5959",
+      "source_sha256": "8f89b2682ce053c8fa9b936d494a82cb8ae25eaf653971c5f31af32c205685e0",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-1-2000.webp",
+      "bytes": 459968,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d3998afb605ffdd23b132ceed0ddd37f64e61a30087f54e5ec79df89175b3f23",
+      "source_sha256": "8f89b2682ce053c8fa9b936d494a82cb8ae25eaf653971c5f31af32c205685e0",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-2-600.webp",
+      "bytes": 48652,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0b5136d75f5c1d47d7ea71b9efc7cd7290a982752bb5ba61391b7ad2aa08e96",
+      "source_sha256": "c0a8ba578a5d84eeb62e2b844a989925a747ac9117d2840b9fd1d12ccd107f21",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-2-2000.webp",
+      "bytes": 562132,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4e5cfc3820e7b667ceaf4ff7957f1f33e056d38dbb8c8540b1a82fee4d63d32b",
+      "source_sha256": "c0a8ba578a5d84eeb62e2b844a989925a747ac9117d2840b9fd1d12ccd107f21",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-3-600.webp",
+      "bytes": 51052,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0bc7c5f5e2f3202cd4c952161010f51e44460d2257a67ea50cc95b4033b247f",
+      "source_sha256": "df2c6e79e9c3dcc6abc5287a686a1532dee296ee93e9cc023555328567e6d652",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/surrounded-by-blue-3-2000.webp",
+      "bytes": 648070,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0801f84842aff075b733a48ab34d7534525f7c161905f7764bbb0a61ffb9c1ba",
+      "source_sha256": "df2c6e79e9c3dcc6abc5287a686a1532dee296ee93e9cc023555328567e6d652",
+      "subject": "artwork",
+      "work_slug": "surrounded-by-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-1-600.webp",
+      "bytes": 54006,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8611a48363688e99721405c3337fcf10c3d80ad407efb3b666652de91083a12d",
+      "source_sha256": "f4220b57f3cf1fced7072ae6f044b9d4220377029e6300879ef866bcf6fe9838",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-1-1200.webp",
+      "bytes": 204696,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "e1fe4731e54927c50a81c014e26c4f93e63386801dadf32f4dfc7706bfce096b",
+      "source_sha256": "f4220b57f3cf1fced7072ae6f044b9d4220377029e6300879ef866bcf6fe9838",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-1-2000.webp",
+      "bytes": 556208,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ab539e5832badfe76fc8f30ac52dbec329e69e26d5ede4e5a86eac27f76cc8d8",
+      "source_sha256": "f4220b57f3cf1fced7072ae6f044b9d4220377029e6300879ef866bcf6fe9838",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-2-600.webp",
+      "bytes": 53422,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bd8da450f281c7bb3d1829005e661bbdd857d535687ad882761ed585e03518c5",
+      "source_sha256": "55e4dfbc7c128e2358e204078abc608205382e37c55c9cc747ad9ad1f43d24a3",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-2-2000.webp",
+      "bytes": 536828,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "97de6e051faa4b87701e3991338b85129ed207f1e945209d016f6c512f61284f",
+      "source_sha256": "55e4dfbc7c128e2358e204078abc608205382e37c55c9cc747ad9ad1f43d24a3",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-3-600.webp",
+      "bytes": 81430,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "81ff57de28b36c74587f7b7b59493a54de248e39da1a46da2e9db749fdbd260b",
+      "source_sha256": "1ccbe9effde941ac342cb2b4b9efdbd7bd91d4a0b9c252ca1ee7e8de1cf68e46",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/trilogy-3-2000.webp",
+      "bytes": 1093310,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a0bfe80f73b008120e1e76f0de43bb3ce327188e0ca5443acf0a969463df93cf",
+      "source_sha256": "1ccbe9effde941ac342cb2b4b9efdbd7bd91d4a0b9c252ca1ee7e8de1cf68e46",
+      "subject": "artwork",
+      "work_slug": "trilogy"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-1-600.webp",
+      "bytes": 65358,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "7984e9d8814c043d9f55075a2bcefc22e8f5ffde97e6c0717ab1c869cd96cb2e",
+      "source_sha256": "a950deb605a67e4a5ff7ed19021183fc3656c1504a5cf1a4057efd46daa7b303",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-1-1200.webp",
+      "bytes": 259202,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "73d778b4a04b0182edf53fe4099213d2b7af2340b249a41d28416b7d4f769dca",
+      "source_sha256": "a950deb605a67e4a5ff7ed19021183fc3656c1504a5cf1a4057efd46daa7b303",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-1-2000.webp",
+      "bytes": 662532,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "760fae9bb61c0965e36d3c32adfa3345aa18d7a3d2e89a60f49509954d84b92b",
+      "source_sha256": "a950deb605a67e4a5ff7ed19021183fc3656c1504a5cf1a4057efd46daa7b303",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-2-600.webp",
+      "bytes": 66772,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1063dff0f7e6cef1c0918ffcd2f7da1045d63e5f1de8c74c98c0b7a583c0152a",
+      "source_sha256": "5359f1912101e6e8eecb89fc7a2b42e9b03dfdc519478b2c6965e4d0f7159def",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-2-2000.webp",
+      "bytes": 760006,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b0d44e0d2011c651774193bac1a1cee476d7ff40f0560a3d1a51856089cbab55",
+      "source_sha256": "5359f1912101e6e8eecb89fc7a2b42e9b03dfdc519478b2c6965e4d0f7159def",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-3-600.webp",
+      "bytes": 35498,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "21b79a6475fd914be6faf42a1ff86d7bbbfa7b35871d7588b6e9ab38b830dc66",
+      "source_sha256": "d54fe03e33e3733732cb71f2ad31b8e8fb7a2614f45a2c31f26b3744dfc26476",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/fade-away-3-2000.webp",
+      "bytes": 405166,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "446657e50d2452de78148ec45b7cb379b0b4a0f3017c7144d9e56de7eae8d0ed",
+      "source_sha256": "d54fe03e33e3733732cb71f2ad31b8e8fb7a2614f45a2c31f26b3744dfc26476",
+      "subject": "artwork",
+      "work_slug": "fade-away"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-1-600.webp",
+      "bytes": 71676,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "85faa43c2ee173385488b8099d3b9b4f798c5e85ba2dae71630e6c031e02caf9",
+      "source_sha256": "a20a6e710a7ed5afdba8f80343972a7f4db98838bb7fd473a10cdd7a3f17e2b1",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-1-1200.webp",
+      "bytes": 302934,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        900
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "51941067d6b870b0108a3c7b0c212c07d7b66f233f0cd439619246c38f63d8db",
+      "source_sha256": "a20a6e710a7ed5afdba8f80343972a7f4db98838bb7fd473a10cdd7a3f17e2b1",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-1-2000.webp",
+      "bytes": 854236,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1fa12df5d4e754d253abcf71fe51ea4324a259d0d85312800cc968b8dea56cea",
+      "source_sha256": "a20a6e710a7ed5afdba8f80343972a7f4db98838bb7fd473a10cdd7a3f17e2b1",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-2-600.webp",
+      "bytes": 66504,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        450
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "40ee2fcf3e16ec1d4f02946919e42d63069c188d65e487139f64d322cefd6d91",
+      "source_sha256": "8f73824132c1a03c41a41415093735ec048eec68acac130475c6a42c5d454446",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-2-2000.webp",
+      "bytes": 455720,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1500
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "dff7c1d69641ca15a8d65ee5fb302c15318af1fa29f871d1fc48b4d3d6fc50e5",
+      "source_sha256": "8f73824132c1a03c41a41415093735ec048eec68acac130475c6a42c5d454446",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-3-600.webp",
+      "bytes": 71890,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b043718dcaf886011e0b79a36a01876939403e2e1ed4c982e1601bbf64e36167",
+      "source_sha256": "6cfeceffff3724bcdf47637bb0c984c3e3fe8fa4f61b3ec9257207c5e1feb6f7",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/old-blue-3-2000.webp",
+      "bytes": 876448,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d806f047110e87709c40de75729939e674d0c8bb904eae2083696250f6aef7a6",
+      "source_sha256": "6cfeceffff3724bcdf47637bb0c984c3e3fe8fa4f61b3ec9257207c5e1feb6f7",
+      "subject": "artwork",
+      "work_slug": "old-blue"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/coastal-1-600.webp",
+      "bytes": 57592,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bfbfcc07f9371177a734c46db3fe9b4b5f8934ae4aadecd9572ddeb4868c3eb5",
+      "source_sha256": "06c31626459a97c5caae2d23be609ae4ba70a659775fc3d82efef26dc65c921d",
+      "subject": "artwork",
+      "work_slug": "coastal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/coastal-1-1200.webp",
+      "bytes": 255074,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8f006560ecdf2ac549cadcf6f2081a244d28eeaf25025f0fd1bfcc0523ea9f72",
+      "source_sha256": "06c31626459a97c5caae2d23be609ae4ba70a659775fc3d82efef26dc65c921d",
+      "subject": "artwork",
+      "work_slug": "coastal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/coastal-1-2000.webp",
+      "bytes": 741800,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "aca15f12c76ca939ac344e16c4e44877da9647cc2982d8725aeb3e54838e5d43",
+      "source_sha256": "06c31626459a97c5caae2d23be609ae4ba70a659775fc3d82efef26dc65c921d",
+      "subject": "artwork",
+      "work_slug": "coastal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/coastal-2-600.webp",
+      "bytes": 75068,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d9ac3bfa4a617367aafe032a648111c63c483fe9999b2c4402d9eec926ddbe1b",
+      "source_sha256": "d9167694775513d4dc9b5b1c6764d614e7fef290eeb361bfad709bf3c243f5e0",
+      "subject": "artwork",
+      "work_slug": "coastal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/coastal-2-2000.webp",
+      "bytes": 681038,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cf7a21bad4af3587a6eb5653f801aba95d4bfd9aaacec7a978d5057fa8f4ef10",
+      "source_sha256": "d9167694775513d4dc9b5b1c6764d614e7fef290eeb361bfad709bf3c243f5e0",
+      "subject": "artwork",
+      "work_slug": "coastal"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-1-600.webp",
+      "bytes": 55984,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1333f36aa85b7dce04da1be5b12068c3c13ef3f1c9b675834f6f35f9a796c29a",
+      "source_sha256": "e72d53d5fd673f95253d790abc72e916210b7ce8538a58423fc9ee45165280e8",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-1-1200.webp",
+      "bytes": 230214,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "f26ad0371ecde23afaa77ba87f92776254f00679061b48d6c79a50d21d6517a9",
+      "source_sha256": "e72d53d5fd673f95253d790abc72e916210b7ce8538a58423fc9ee45165280e8",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-1-2000.webp",
+      "bytes": 656762,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6dcf18c34f0d7b75a18225519a0785bd578f0130d17d3299e09d1da5f9b02c52",
+      "source_sha256": "e72d53d5fd673f95253d790abc72e916210b7ce8538a58423fc9ee45165280e8",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-2-600.webp",
+      "bytes": 50190,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cb4a3321b1a44a8b7012607f94b6d1ff0192b719bb62530791dee9152ae0bfe1",
+      "source_sha256": "4d07290ff3ead0d6d0b16d7070fe2b718783054d2c123b82e8459054fefc1f49",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-2-2000.webp",
+      "bytes": 596874,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8d941d12248a84a73d695cfc3231490d843fa37ccf565be2968091d187f9826a",
+      "source_sha256": "4d07290ff3ead0d6d0b16d7070fe2b718783054d2c123b82e8459054fefc1f49",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-3-600.webp",
+      "bytes": 46660,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "1ef4b113db623db16b59e495bdef7e2eac2b83b393df62d17b8d61b86f022f26",
+      "source_sha256": "dfd046e529e736110ab4ed98c5e571e3131be80367602f76b89594d99a87e65c",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/monolith-3-2000.webp",
+      "bytes": 395310,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6cb914fa7850a8a2f1fe994604ef9954c22a1eddd9844536d45e5fe935affba2",
+      "source_sha256": "dfd046e529e736110ab4ed98c5e571e3131be80367602f76b89594d99a87e65c",
+      "subject": "artwork",
+      "work_slug": "monolith"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/verdigris-1-600.webp",
+      "bytes": 26588,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "c1e701c106dac37d6a460607f3bd4531caf98402e79ffdbbd1b9960731699d50",
+      "source_sha256": "58d9c7c1cabbeed5cc871bef0b8d28fb88826983ea459a3759a486233be9f111",
+      "subject": "artwork",
+      "work_slug": "verdigris"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/verdigris-1-1200.webp",
+      "bytes": 97006,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "a1fbf31dbd8f5303419971efd2e0c44380cb8e5bd454e0fa466fcf6b15a7a4e3",
+      "source_sha256": "58d9c7c1cabbeed5cc871bef0b8d28fb88826983ea459a3759a486233be9f111",
+      "subject": "artwork",
+      "work_slug": "verdigris"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/verdigris-1-2000.webp",
+      "bytes": 253478,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "9f8a2683e6620d030a22444a581b3816957218a619a04403c849ffe3c31baffb",
+      "source_sha256": "58d9c7c1cabbeed5cc871bef0b8d28fb88826983ea459a3759a486233be9f111",
+      "subject": "artwork",
+      "work_slug": "verdigris"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/de-kooning-s-wall-1-600.webp",
+      "bytes": 48900,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ade712be34c5c4cd8a5be4a7bcb190e14be976a51a44284b28f0ef1ccb0fe2fd",
+      "source_sha256": "1b437b6f5be2392dacc6d88bd185b6a1eedc6c0061e35d579a9a51b85fc3d687",
+      "subject": "artwork",
+      "work_slug": "de-kooning-s-wall"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/de-kooning-s-wall-1-1200.webp",
+      "bytes": 213624,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "ea0795916ac85f9121c89dbb2aee726dc603f639323d553df6f6ec6bc23f770c",
+      "source_sha256": "1b437b6f5be2392dacc6d88bd185b6a1eedc6c0061e35d579a9a51b85fc3d687",
+      "subject": "artwork",
+      "work_slug": "de-kooning-s-wall"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/de-kooning-s-wall-1-2000.webp",
+      "bytes": 589602,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "30cc69121e45de0beb4b39656f3fb252708165d16db80fa5d0d878c29167ad2a",
+      "source_sha256": "1b437b6f5be2392dacc6d88bd185b6a1eedc6c0061e35d579a9a51b85fc3d687",
+      "subject": "artwork",
+      "work_slug": "de-kooning-s-wall"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/whiteout-1-600.webp",
+      "bytes": 61256,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "40a1112dfc4892d8fff37e0056eaacd72f29a65f61b26bb5f1664691e266aefe",
+      "source_sha256": "5f72e607a2a0b6ca07898375d6b3039eb9416f2041c065e0b893f8c3d74c515a",
+      "subject": "artwork",
+      "work_slug": "whiteout"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/whiteout-1-1200.webp",
+      "bytes": 255000,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "bb6d63a2032d1f2cf7fe4b13800a41bc18e7f746d109dcaa1b532bb9cf351957",
+      "source_sha256": "5f72e607a2a0b6ca07898375d6b3039eb9416f2041c065e0b893f8c3d74c515a",
+      "subject": "artwork",
+      "work_slug": "whiteout"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/whiteout-1-2000.webp",
+      "bytes": 695582,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "d8e6552ef56bef3a2365d2a3993689132770b4ca3363bd9957b85e10598f89c9",
+      "source_sha256": "5f72e607a2a0b6ca07898375d6b3039eb9416f2041c065e0b893f8c3d74c515a",
+      "subject": "artwork",
+      "work_slug": "whiteout"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-1-600.webp",
+      "bytes": 35878,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4cd1dd1e13348c19a3ed829504f92048207d10d1a7c808422c00c10bf9b62707",
+      "source_sha256": "ac652a575441d732da1438984ae763df2357be9b11cc004d85d03e6269b8a69b",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-1-1200.webp",
+      "bytes": 140598,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cb051e5f230f1399e5c12310ff2469aeb62e8bbc58a874f5a2210693ae1bd11a",
+      "source_sha256": "ac652a575441d732da1438984ae763df2357be9b11cc004d85d03e6269b8a69b",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-1-2000.webp",
+      "bytes": 358488,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "42ff510fcfdb9c63f82ab8de1509319f92983c3b52d49d0e0612029cfbb4af2f",
+      "source_sha256": "ac652a575441d732da1438984ae763df2357be9b11cc004d85d03e6269b8a69b",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-2-600.webp",
+      "bytes": 46472,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "0fbc748f0c81ad316417fb4f85ae6b46956b784ae93010923d1a2d1e7543fb69",
+      "source_sha256": "aec9fccc8388b16d331c428ba4297782d843d0e7b67a777dc122c05f22293ab9",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-2-2000.webp",
+      "bytes": 489168,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "71d2ba7ba3d87d9701b5762ad88802068f3f807c603ab93491f5bf1965f58039",
+      "source_sha256": "aec9fccc8388b16d331c428ba4297782d843d0e7b67a777dc122c05f22293ab9",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-3-600.webp",
+      "bytes": 50882,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "cd435f40371d6faba7a5b16a9a8c0585f89fbd22818ef62ff41cce604ca36172",
+      "source_sha256": "dfda5c97960f78cccad2dadb752205cc44ea0d3e7790b2f685665d9040e0ca27",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/darkness-and-light-3-2000.webp",
+      "bytes": 474324,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8f1b1930682ffce618b3b6d551fc4f776bf37d3b140953edb40663ff72fd3050",
+      "source_sha256": "dfda5c97960f78cccad2dadb752205cc44ea0d3e7790b2f685665d9040e0ca27",
+      "subject": "artwork",
+      "work_slug": "darkness-and-light"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-1-600.webp",
+      "bytes": 88284,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "6f0d997198ca766aa7dc0c08ed13e70dbb3a4a39a1d62ca04e48c4ce979b75fe",
+      "source_sha256": "0d2fff5c87f24f6d5b282681feb4419f1b18e1b7c0482005c2a0540767831808",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-1-1200.webp",
+      "bytes": 359184,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        900,
+        1200
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "81044453266bb7ab56b6f1de262d0ef7dc684cfe682a16baae495a0d1a7328cb",
+      "source_sha256": "0d2fff5c87f24f6d5b282681feb4419f1b18e1b7c0482005c2a0540767831808",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-1-2000.webp",
+      "bytes": 933856,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "fb72f7aa6919c337507eac54e3b9b00fdc576d55bded9be49bca2e7b38710701",
+      "source_sha256": "0d2fff5c87f24f6d5b282681feb4419f1b18e1b7c0482005c2a0540767831808",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-2-600.webp",
+      "bytes": 110720,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "175b55e9ab352fc589b165b498d157c128f0c9d8ca0b431c2bae689f148ebd0e",
+      "source_sha256": "76889c2af70a35003e4c5b218977365a4493f266f9f5c39ba7df988bddd9fdf4",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-2-2000.webp",
+      "bytes": 1015882,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "841046a30ffbeb1a85a58b116acbc2f38d2d25fc58630f743928b4572ca733e0",
+      "source_sha256": "76889c2af70a35003e4c5b218977365a4493f266f9f5c39ba7df988bddd9fdf4",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-3-600.webp",
+      "bytes": 101034,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "5b07f79e27f67be4ec3d5878fd172b3327351dc1e278d36fd4dafe18ca98a49e",
+      "source_sha256": "c17f85c66ef387b6a951d3388e685ad2e51e4dd63445422a5db104f07bb5cac0",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-3-2000.webp",
+      "bytes": 962138,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "4a4f553bae7011d921c6f7265692a0e301b21b230e523497b5c146aef43bfc67",
+      "source_sha256": "c17f85c66ef387b6a951d3388e685ad2e51e4dd63445422a5db104f07bb5cac0",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-4-600.webp",
+      "bytes": 92982,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        450,
+        600
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "404b226bf773a22bcf1273506564ee901f9973d9bd982f6dd71576d214fbfb37",
+      "source_sha256": "27efae805aad1d2e0fad919680c7de6553c3fb51c3af264ecccc6ec117677856",
+      "subject": "artwork",
+      "work_slug": "disheveled"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "brian-hayes",
+      "asset": "plotart/artists/brian-hayes/img/disheveled-4-2000.webp",
+      "bytes": 1030864,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "sRGB (no embedded profile; treated as sRGB)",
+      "licence_version": "PA-GPIL-2026-11-R2",
+      "permission_ref": "PA-PERM-ahgc8kfvz1q",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1500,
+        2000
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "8c90f767caafa10f3e3a7e2cccab2dd650984d4d8958b9ca1fb61a2405497eb2",
+      "source_sha256": "27efae805aad1d2e0fad919680c7de6553c3fb51c3af264ecccc6ec117677856",
+      "subject": "artwork",
+      "work_slug": "disheveled"
     }
   ],
   "legacy_undeclared": [
