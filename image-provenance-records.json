@@ -10126,7 +10126,9 @@
         "statement": "The credential records 1 input image(s), 1 without any credential, title or hash: not identifiable from the file."
       },
       "permitted_surfaces": [
-        "discovery"
+        "discovery",
+        "library-card",
+        "homepage"
       ],
       "content_credentials": {
         "embeds_c2pa": true
@@ -77753,6 +77755,33 @@
         "source_file_embeds_c2pa": false,
         "derivative_embeds_c2pa": false,
         "note": "The JPEG encodings do not carry the generated PNG’s metadata. The generation and human review are recorded on the master."
+      }
+    },
+    {
+      "asset": "assets/img/b221d2c683fe2f41-480w.webp",
+      "sha256": "09894630189d00eb5c4e42a089c94a75b594bdb14efdfae9109d0cef255afc74",
+      "bytes": 22662,
+      "pixels": [
+        480,
+        262
+      ],
+      "derived_from": {
+        "asset": "assets/img/b221d2c683fe2f41.jpg",
+        "sha256": "b221d2c683fe2f41ecb4f574ce8bd2770c2e85d14685085e59d4524df7d5ce2c"
+      },
+      "method": "webp-resize",
+      "encoder": "Pillow 13.0.0, WebP quality 80, method 6, Lanczos resize to 480px wide",
+      "fidelity": {
+        "ssim": 0.9514,
+        "psnr_db": 35.75,
+        "measured_against": "source at the same pixel size"
+      },
+      "made": "2026-12-30",
+      "lineage_basis": "Discovery Library and homepage card for Underground Bin Storage, exact existing Possible hero; hash-bound re-encoding only. Inherits the source provenance state (AI_ILLUSTRATION).",
+      "content_credentials": {
+        "source_file_embeds_c2pa": true,
+        "derivative_embeds_c2pa": false,
+        "note": "Card-sized delivery for the Discovery Library and homepage. A re-encoding bound to the registered master SHA256; inherits its provenance state and declares nothing. The derivative carries no signed credential; the source remains on the page as the fallback."
       }
     }
   ],
