@@ -13,6 +13,7 @@
 set -euo pipefail
 SHA="$1"; BRANCH="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+CUSTOM_HEALTH_CMD="${HEALTH_CMD:-}"
 HEALTH_CMD="${HEALTH_CMD:-python3 $HERE/site-health.py --expect-commit}"
 PAGES_CMD="${PAGES_CMD:-bash $HERE/pages-build.sh}"
 PURGE_CMD="${PURGE_CMD:-python3 $HERE/cf-purge.py}"
@@ -58,6 +59,14 @@ BEFORE=$(git rev-parse origin/main)
 [ "$(git rev-parse "origin/$BRANCH")" = "$SHA" ] || refuse "$BRANCH has moved since its checks ran"
 if [ "$BEFORE" = "$SHA" ]; then echo "nothing to release: main is already ${SHA:0:7}"; exit 0; fi
 git merge-base --is-ancestor "$BEFORE" "$SHA" || refuse "${SHA:0:7} does not contain the current main ${BEFORE:0:7}"
+# Retrieve exact generated-byte expectations before publication. A historical release
+# candidate without this gate artifact must be refreshed, never published unchecked.
+HOST=$(git show "$SHA:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null || echo pages)
+if [ "$HOST" = worker ] && [ -z "$CUSTOM_HEALTH_CMD" ]; then
+  PN_H5_MANIFEST=$(mktemp); export PN_H5_MANIFEST
+  trap 'rm -f "$PN_H5_MANIFEST"' EXIT
+  python3 "$HERE/rendered-h5.py" retrieve --sha "$SHA" --branch "$BRANCH" --out "$PN_H5_MANIFEST" || refuse "missing or invalid rendered H5 gate artifact; refresh the candidate on current main"
+fi
 # Refuse before pushing if an aged App token cannot support verification and a revert.
 python3 "$HERE/run-bounded-health.py" --check-budget || refuse "too little time for the live check and rollback"
 { echo "### Release ${SHA:0:7} from \`$BRANCH\`"; echo "- main before: \`$BEFORE\`"; echo "- files changed:"; git diff --name-only "$BEFORE" "$SHA" | sed 's/^/  - `/; s/$/`/'; } >> "$SUM"

@@ -604,6 +604,21 @@ jobs:
           (cd atlas-tools && npx playwright install --with-deps chromium > /dev/null)
           node atlas-tools/prove-rendered-layout.mjs . --shots "${RUNNER_TEMP}/layout" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Rendered H5 manifest proof (offline)
+        run: python3 atlas-tools/release/prove-rendered-h5.py
+
+      - name: Generate the exact Worker health expectations (no credentials)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
+        run: python3 atlas-tools/release/rendered-h5.py generate --sha "$GITHUB_SHA" --out "${RUNNER_TEMP}/h5-manifest.json"
+      - name: Attach exact Worker health expectations to this gate attempt
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-h5-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/h5-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Summary
         if: always()
         run: |
