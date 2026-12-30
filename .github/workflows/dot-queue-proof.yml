@@ -1,0 +1,25 @@
+name: Isolated release queue proof
+on:
+  push:
+    branches: [dev/dot-queue-proof-20261230]
+    paths: ['.github/workflows/dot-queue-proof.yml']
+permissions: {}
+jobs:
+  harmless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        job: [one, two, three]
+    concurrency:
+      group: dot-queue-proof-${{ github.run_id }}
+      queue: max
+      cancel-in-progress: false
+    steps:
+      - name: Occupy only the isolated test queue briefly
+        run: |
+          echo "Starting ${{ matrix.job }} at $(date -u +%FT%TZ)"
+          sleep 40
+          echo "Finished ${{ matrix.job }} at $(date -u +%FT%TZ)"
