@@ -276,7 +276,7 @@ jobs:
           (cd atlas-tools && npx playwright install --with-deps chromium > /dev/null)
           node atlas-tools/serve-site-local.mjs "$GITHUB_WORKSPACE/worker/plotnua-site/src/index.js" "$GITHUB_WORKSPACE/worker/plotnua-site/dist" index &
           sleep 2
-          node atlas-tools/prove-privacy.mjs worker/plotnua-site/privacy.json http://127.0.0.1:8799 --pages-from worker/plotnua-site/dist --choice-pages 12 | tee -a "$GITHUB_STEP_SUMMARY"
+          node atlas-tools/prove-privacy.mjs worker/plotnua-site/privacy.json http://127.0.0.1:8799 --jobs 4 --pages-from worker/plotnua-site/dist --choice-pages 12 | tee -a "$GITHUB_STEP_SUMMARY"
           node atlas-tools/prove-plotnua-consent-events.mjs http://127.0.0.1:8799 | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Record the version live now (the rollback target), then re-check freshness and deploy
         id: deploy
