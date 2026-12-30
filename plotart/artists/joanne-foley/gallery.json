@@ -1,0 +1,94 @@
+{
+ "artist": {
+  "bio": "With a background in ceramic design, I have always loved the tactile qualities of materials and the physical process of making. Having also worked extensively in oils, I found in wool a medium that brings together the expressive possibilities of painting and the pleasure of working directly with my hands.\n\nBased in Galway, I work primarily with merino and Irish-grown wool, including wool from our native Galway sheep and the Belclare breed. I love the inherent qualities of wool — its warmth, texture, resilience and natural vitality — and the extraordinary creative possibilities held within such a humble, everyday material. Wool from different sheep breeds has its own particular qualities, bringing an element of unpredictability and discovery to the making process. Working with Irish wool has deepened my appreciation of its heritage and intimate connection to our landscape. Something of its origins remains inherent in the finished artwork, giving it a tangible sense of place.\n\nMy lifelong love of animals and the natural world has been a constant throughout my artistic practice. In recent years, my experiences of loss and a heightened awareness of the fragility of life have brought a more deeply personal dimension to my work. What interests me in a subject extends beyond its outward appearance — a sense of vulnerability, a quiet strength, a feeling of absence or the atmosphere of a particular place. Increasingly, my work explores loss, memory and the passing of time. Throughout our lives, we do countless everyday things without giving them much thought, yet there will be a last time for each of them, whether we are aware of it or not. It is the poignancy of these seemingly insignificant moments that I seek to explore through my work. What I find particularly meaningful about wool is its capacity to hold a physical trace of the subject itself. In a portrait of my late mother, I incorporated some of her hair directly into the fibres, allowing something of her to remain physically present within the artwork.\n\nI hold an honours degree in Ceramic Design and a Higher Diploma in Art and Design Teaching from Limerick School of Art and Design.  \nMy professional affiliations include Visual Artists Ireland (Professional Member), Feltmakers Ireland and Fibreshed Ireland.",
+  "county": "Galway",
+  "display_name": "Joanne Foley",
+  "founding": false,
+  "instagram": "Joannefoleyart",
+  "medium": "textiles",
+  "open_for_commissions": true,
+  "portrait": null,
+  "practice": "Contemporary artist working with wool and natural fibres",
+  "slug": "joanne-foley",
+  "statement": null,
+  "website": "https://www.joannefoleyart.com"
+ },
+ "provenance_sources": [
+  {
+   "dhash": "934e3cb4bc64e164",
+   "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
+   "stem": "the-galway-ewe-1"
+  }
+ ],
+ "publication": {
+  "approved_at": "2026-12-30T09:36:37.173Z",
+  "approved_by": "founder",
+  "first_approved_at": "2026-12-30T09:36:37.173Z",
+  "licence_accepted_at": "2026-12-28T15:35:56.846Z",
+  "licence_version": "PA-GPIL-2026-12-R3",
+  "permission_ref": "PA-PERM-axh6w79obct",
+  "state": "approved",
+  "test_note": null,
+  "version": "v1"
+ },
+ "schema": "plotnua.plotart.gallery-package.v1",
+ "works": [
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "I loved the wonderfully stubborn expression of this native Galway ewe — almost indignant, yet incredibly endearing. Creating her portrait using Galway sheep wool made the process particularly meaningful to me. I love the connection it creates between the animal, the Irish landscape and our heritage, allowing the material itself to become part of the story. For me, it was also a way of honouring the animal itself.",
+   "framing_option": "framed",
+   "h_cm": 69,
+   "id": "ww0yulk32sf",
+   "images": [
+    {
+     "alt": "A portrait of a native Galway ewe, created using Galway sheep wool and merino wool.",
+     "aspect": 0.70891,
+     "derivatives": [
+      {
+       "file": "the-galway-ewe-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        425,
+        600
+       ]
+      },
+      {
+       "file": "the-galway-ewe-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        851,
+        1200
+       ]
+      },
+      {
+       "file": "the-galway-ewe-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1418,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": "Michelle Hickey",
+     "pixels": [
+      1829,
+      2580
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": null,
+   "medium": "Native Galway sheep wool and merino wool",
+   "price_eur": 3100,
+   "price_on_request": false,
+   "slug": "the-galway-ewe",
+   "title": "The Galway Ewe",
+   "w_cm": 54,
+   "year": 2025
+  }
+ ]
+}
