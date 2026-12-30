@@ -2,7 +2,8 @@
 # PlotNua · promote a checked release commit to main, verify it live, and roll back automatically (automation v1).
 # Called by .github/workflows/release-promote.yml from a copy of the scripts taken from main (never from the release).
 #   bash promote.sh <40-char sha> <release branch>
-# Env (overridable for the local proof): HEALTH_CMD (gets the expected commit as its last argument), PAGES_CMD,
+# Env (overridable for the local proof): HEALTH_CMD (gets the expected commit as its last argument),
+# HEALTH_MAX_SECONDS (can shorten, never extend the 16-minute health deadline), PAGES_CMD,
 # PURGE_CMD (gets main-before and the released commit; cf-purge.py by default, CLOUDFLARE_PURGE_TOKEN from the caller),
 # WORKER_CMD (see below; WORKER_WAIT_MINUTES from the caller).
 # Env (GitHub Actions): RELEASE_PUSH_TOKEN, the 1-hour "PlotNua Release" App token minted by the calling job from the
@@ -57,6 +58,8 @@ BEFORE=$(git rev-parse origin/main)
 [ "$(git rev-parse "origin/$BRANCH")" = "$SHA" ] || refuse "$BRANCH has moved since its checks ran"
 if [ "$BEFORE" = "$SHA" ]; then echo "nothing to release: main is already ${SHA:0:7}"; exit 0; fi
 git merge-base --is-ancestor "$BEFORE" "$SHA" || refuse "${SHA:0:7} does not contain the current main ${BEFORE:0:7}"
+# Refuse before pushing if an aged App token cannot support verification and a revert.
+python3 "$HERE/run-bounded-health.py" --check-budget || refuse "too little time for the live check and rollback"
 { echo "### Release ${SHA:0:7} from \`$BRANCH\`"; echo "- main before: \`$BEFORE\`"; echo "- files changed:"; git diff --name-only "$BEFORE" "$SHA" | sed 's/^/  - `/; s/$/`/'; } >> "$SUM"
 T="prod/$(date -u +%Y%m%d-%H%M%S)-${SHA:0:7}"; git tag "$T" "$SHA"
 # fast-forward only (no force); main's rulesets still require the gate on $SHA and refuse a non-fast-forward
@@ -127,7 +130,12 @@ else
 fi
 rm -f "$PAGES_OUT"
 fi
-if [ -z "$NOT_LIVE" ] && $HEALTH_CMD "$SHA"; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
+if [ -z "$NOT_LIVE" ]; then
+  hrc=0
+  python3 "$HERE/run-bounded-health.py" $HEALTH_CMD "$SHA" || hrc=$?
+  if [ "$hrc" = 0 ]; then echo "- live check passed" >> "$SUM"; echo "RELEASED ${SHA:0:7}"; exit 0; fi
+  echo "- **live check did not verify the release (exit $hrc)**; rollback handling follows" >> "$SUM"
+fi
 if [ -n "$NOT_LIVE" ]; then
   echo "NOT LIVE on the Worker: $NOT_LIVE (not a live-content failure: the live check was not run)"
   echo "- **not live on the Worker: $NOT_LIVE.** This is not a live-content failure; the byte-for-byte check was not run." >> "$SUM"
