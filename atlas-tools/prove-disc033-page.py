@@ -39,9 +39,23 @@ def read(p):
 
 
 s = read(PAGE)
+SUBPAGES = (
+    "removable-barriers", "self-rising-barriers", "other-entry-points", "before-you-install",
+)
+pages = {PAGE: s, **{PAGE.removesuffix(".html") + "-" + part + ".html":
+                         read(PAGE.removesuffix(".html") + "-" + part + ".html") for part in SUBPAGES}}
+all_content = "\n".join(pages.values())
+for path, page in pages.items():
+    need(len(re.findall(r"<h1[\s>]", page)) == 1, "Exactly one H1: " + path)
+    if path != PAGE:
+        need('href="' + path + '"' in s, "A distinct landing tile links to " + path)
+        need('href="' + PAGE + '"' in page, "Return link on " + path)
+        need('rel="canonical" href="https://plotnua.ie/' + path + '"' in page, "Canonical on " + path)
+        need(("<loc>https://plotnua.ie/" + path + "</loc>") in read("sitemap.xml"), "Sitemap entry: " + path)
+
 
 # F1
-need(re.findall(r"<title>([^<]+)</title>", s) == ["Self-Rising Flood Barriers for Driveways in Ireland | PlotNua"], "F1 the approved <title>")
+need(re.findall(r"<title>([^<]+)</title>", s) == ["Flood Barriers for Homes in Ireland | PlotNua"], "F1 the approved <title>")
 for pat in (r'<meta name="description" content="[^"]{60,}"', r'<link rel="canonical" href="%s"' % re.escape(URL),
             r'<meta property="og:url" content="%s"' % re.escape(URL),
             r'<meta property="og:image" content="https://plotnua\.ie/assets/disc033/img/DISC-033-og-1200x630\.jpg"',
@@ -62,15 +76,15 @@ for b in blocks:
 
 # F3
 need(len(re.findall(r"<h1[\s>]", s)) == 1, "F3 exactly one H1")
-need(re.search(r'<div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">The Hidden Flood Barrier</span></div>', s), "F3 the stacked-layout title band (aria-hidden)")
+need(re.search(r'<div class="pn-hero-compare__mtitle" aria-hidden="true"><span class="pn-hero-compare__mkicker">A PlotNua Discovery</span><span class="pn-hero-compare__mname">Flood Barriers for Homes</span></div>', s), "F3 the stacked-layout title band (aria-hidden)")
 need(not re.search(r'<h[1-6][^>]*class="pn-hero-compare__m', s), "F3 the stacked-layout title band is never a heading")
 need(re.search(r"\.fb-hero \.d-hero-copy h1\{ position:absolute !important;.*?clip-path:inset\(50%\)", s, re.S)
      and "display:none" not in s.split(".d-hero-copy h1{ position:absolute")[0][-200:],
      "F3 the H1 is visually hidden on stacked layouts (not display:none), so the title shows once")
 
 # F4
-for ref in set(re.findall(r'(?:href|src)="([^"#?]+)', s)) | {
-        u.strip().split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', s) for u in ss.split(",")}:
+for ref in set(re.findall(r'(?:href|src)="([^"#?]+)', all_content)) | {
+        u.strip().split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', all_content) for u in ss.split(",")}:
     if ref.startswith(("http:", "https:", "mailto:", "tel:", "data:", "/")) or not ref:
         continue
     need(os.path.exists(os.path.join(ROOT, ref)), "F4 missing local file: " + ref)
@@ -89,9 +103,9 @@ need(re.search(r'<input class="pn-compare__range" type="range" min="0" max="100"
 need(re.search(r'<script src="assets/identity/pn-compare\.js[^"]*" defer></script>', s), "F6 the shared pn-compare script is loaded")
 
 # F7
-need(s.count("AI-generated illustration") + s.count("AI-generated visualisation") >= 3, "F7 illustration labels")   # the approved hero wording (31 Oct 2026) counts
-need('id="fbMech"' in s and '<svg class="fb-mech-svg"' in s, "F7 coded SVG mechanism")
-need("not to scale" in s.lower(), "F7 mechanism marked as simplified, not to scale")
+need(all_content.count("AI-generated illustration") + all_content.count("AI-generated visualisation") >= 3, "F7 illustration labels")   # the approved hero wording (31 Oct 2026) counts
+need('id="fbMech"' in all_content and '<svg class="fb-mech-svg"' in all_content, "F7 coded SVG mechanism")
+need("not to scale" in all_content.lower(), "F7 mechanism marked as simplified, not to scale")
 
 # F8
 need(("<loc>%s</loc>" % URL) in read("sitemap.xml"), "F8 sitemap entry")
@@ -100,7 +114,7 @@ need(re.search(r'<a class="lib-card" href="%s" data-cat="Frontage">' % re.escape
 need(('"%s"' % PAGE) in read("search-index-v1.json"), "F8 search-index entry")
 
 # F9
-txt = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", s, flags=re.S)
+txt = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", all_content, flags=re.S)
 txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", txt)))
 txt = txt.replace("’", "'")
 low = txt.lower()
@@ -126,10 +140,10 @@ for claim in (
     need(claim.lower() in low, "F9 approved claim missing: " + claim[:70])
 
 # F10 (manufacturer names are allowed only as attributions inside the Sources list)
-body = re.sub(r'<section class="pd-section" id="sources".*?</section>', " ", s, flags=re.S)
+body = re.sub(r'<section (?:class="pd-section" id="sources"|class="sources")[^>]*>.*?</section>', " ", all_content, flags=re.S)
 body = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", " ", body, flags=re.S)
 low = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).replace("\u2019", "'").lower()
-need("floodbreak" in read(PAGE).lower(), "F10 the manufacturer source is attributed in Sources")
+need("floodbreak" in all_content.lower(), "F10 the manufacturer source is attributed in Sources")
 need(not re.search(r"[€£$]\s?\d", txt), "F10 a price figure appears")
 for bad in ("flood-proof", "floodproof", "guaranteed", "complete protection", "protects your home", "certified",
             "our partner", "plotnua partner", "in partnership", "recommended supplier", "floodbreak", "aggéres", "aggeres",

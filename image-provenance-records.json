@@ -69,6 +69,134 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc033/gallery/doorway-concept.png",
+      "sha256": "731a64f3bd68e2a0726710a42b1588b9fefd34465ad79f7e5b58983b29d9e1ff",
+      "bytes": 3223318,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A removable aluminium panel across a terraced house front doorway",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc033/gallery/garage-concept.png",
+      "sha256": "335d68c365b6a3532cffcc688e403793a7209e70ca9505beacfa6689d8e5d830",
+      "bytes": 3122399,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A stack of removable aluminium panels spanning an Irish garage opening",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc033/gallery/flood-door-concept.png",
+      "sha256": "08271940440d4d15863d2031b740d68714fe3b21bed3e36c59b4dc208f633f86",
+      "bytes": 3424685,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A closed navy exterior door at the side of a rendered Irish bungalow",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc033/gallery/air-vent-concept.png",
+      "sha256": "fba272d39ecce1f3b5996c28acdcda5f30922438e199cdda7e328a3d1a72a6d8",
+      "bytes": 3114859,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An external airbrick with an illustrative removable cover beside it",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-30"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
       "asset": "assets/disc039/interior-film-illustration.png",
       "sha256": "68673400174dc87d57da5040eb44644657cbf447e5e92555362334cd120cb731",
       "bytes": 2099583,

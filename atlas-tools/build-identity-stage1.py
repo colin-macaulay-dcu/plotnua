@@ -124,6 +124,10 @@ PAGES = {
     "discovery-natural-swimming-garden-plant-led.html": "dark",
     # DISC-033 The Hidden Flood Barrier (release candidate, 27 Oct 2026)
     "discovery-hidden-flood-barrier.html": "dark",
+    "discovery-hidden-flood-barrier-removable-barriers.html": "dark",
+    "discovery-hidden-flood-barrier-self-rising-barriers.html": "dark",
+    "discovery-hidden-flood-barrier-other-entry-points.html": "dark",
+    "discovery-hidden-flood-barrier-before-you-install.html": "dark",
     # DISC-032 The Supper Club at Home (founder Phase 2 authorisation, 27 Oct 2026)
     "discovery-supper-club-at-home.html": "dark",
     # DISC-015 The Underground Swimming Pool (founder Phase 2 build authorisation, 1 Nov 2026)
@@ -183,6 +187,10 @@ DISC = {"discovery-reinvented-interior.html",
         "discovery-a-home-for-art.html", "discovery-garden-retreat.html",
         "discovery-house-as-power-station.html", "discovery-above-and-beyond.html",
         "discovery-natural-swimming-garden.html", "discovery-hidden-flood-barrier.html",
+        "discovery-hidden-flood-barrier-removable-barriers.html",
+        "discovery-hidden-flood-barrier-self-rising-barriers.html",
+        "discovery-hidden-flood-barrier-other-entry-points.html",
+        "discovery-hidden-flood-barrier-before-you-install.html",
         "discovery-natural-swimming-garden-before-you-dig.html",
         "discovery-natural-swimming-garden-compact.html",
         "discovery-natural-swimming-garden-examples.html",
