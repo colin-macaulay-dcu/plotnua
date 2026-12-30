@@ -77,6 +77,12 @@ _sd = WF["plotnua-site-deploy.yml"][1]["jobs"]
 _grp = lambda j: str((j.get("concurrency") or {}).get("group", "")) if isinstance(j.get("concurrency"), dict) else str(j.get("concurrency") or "")
 ok("the Worker deploy never takes the production-site lock that a waiting release holds (no deadlock)",
    all(_grp(j) != "production-site" for j in _sd.values()) and "production-site" not in str(WF["plotnua-site-deploy.yml"][1].get("concurrency", "")))
+# Every actual user of the shared production queue must opt into retaining waiting jobs.
+# Approval stays outside that queue; preserve the Worker's separate, deliberately superseding group above.
+_shared = [(f, j, job.get("concurrency")) for f, (_, y) in WF.items() for j, job in (y.get("jobs") or {}).items() if _grp(job) == "production-site"]
+ok("all five shared production promotion jobs retain waiting jobs, never cancel a running promotion",
+   len(_shared) == 5 and all(c.get("queue") == "max" and c.get("cancel-in-progress") is False for _, _, c in _shared)
+   and not rp["jobs"]["approval"].get("concurrency"))
 ok("the Worker approval job has no concurrency group (a waiting approval holds nothing up) and production needs only host and approval",
    not _sd["approval"].get("concurrency") and sorted(_sd["production"]["needs"]) == ["approval", "host"]
    and "workflow_run" not in str(WF["plotnua-site-deploy.yml"][1].get(True, WF["plotnua-site-deploy.yml"][1].get("on"))))
