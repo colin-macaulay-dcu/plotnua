@@ -167,6 +167,28 @@ def render_home_wellness_listing(html, *, library=False):
     return html
 
 
+def render_published_file(f, dest):
+    """Canonical output-only transformations; used by both the Worker build and the no-secret release gate."""
+    if f == "discovery-garden-retreat.html":
+        with open(dest, encoding="utf-8") as page:
+            html = render_garden_retreat(page.read())
+        with open(dest, "w", encoding="utf-8") as page:
+            page.write(html)
+    if f in ("index.html", "discoveries.html"):
+        with open(dest, encoding="utf-8") as page:
+            html = render_discovery_listing(
+                render_home_wellness_listing(page.read(), library=f == "discoveries.html")
+            )
+        with open(dest, "w", encoding="utf-8") as page:
+            page.write(html)
+    if f.startswith("discovery-") and f.endswith(".html") and "/" not in f:
+        with open(dest, encoding="utf-8") as page:
+            html = render_discovery_name(page.read(), f)
+        with open(dest, "w", encoding="utf-8") as page:
+            page.write(html)
+        add_discovery_image_info(dest)
+        add_discovery_blocks(dest)
+
 def build(root, out, mode):
     allow = allowlist(root)
     files = candidates(root)
@@ -196,25 +218,7 @@ def build(root, out, mode):
         dest = os.path.join(out, f)
         os.makedirs(os.path.dirname(dest) or out, exist_ok=True)
         shutil.copyfile(os.path.join(root, f), dest)
-        if f == "discovery-garden-retreat.html":
-            with open(dest, encoding="utf-8") as page:
-                html = render_garden_retreat(page.read())
-            with open(dest, "w", encoding="utf-8") as page:
-                page.write(html)
-        if f in ("index.html", "discoveries.html"):
-            with open(dest, encoding="utf-8") as page:
-                html = render_discovery_listing(
-                    render_home_wellness_listing(page.read(), library=f == "discoveries.html")
-                )
-            with open(dest, "w", encoding="utf-8") as page:
-                page.write(html)
-        if f in discoveries:
-            with open(dest, encoding="utf-8") as page:
-                html = render_discovery_name(page.read(), f)
-            with open(dest, "w", encoding="utf-8") as page:
-                page.write(html)
-            add_discovery_image_info(dest)
-            add_discovery_blocks(dest)
+        render_published_file(f, dest)
         total += os.path.getsize(dest)
     head = ["  X-Content-Type-Options: nosniff", "  Strict-Transport-Security: max-age=31536000"]
     if mode == "test":

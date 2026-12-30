@@ -13,7 +13,7 @@ Checks:
   H5  with --expect-commit: the live site serves the files of that commit (byte comparison of the checked pages).
 Exit 0 = healthy. Prints one line per check and a summary; --json writes the results for the workflow.
 """
-import hashlib, json, pathlib, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, importlib.util, json, os, pathlib, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from live_pages import SITE, PAGES, REDIRECTS, h5_paths   # noqa: E402  (shared with cf-purge.py)
@@ -109,16 +109,33 @@ else:
     check("H6 https://plotart.ie/ answers 200 with PlotArt", s == 200 and b"PlotArt" in body, "HTTP %s" % s)
 want = arg("--expect-commit")
 if want:
-    for path in h5_paths(ROOT, want):
-        src = subprocess.run(["git", "show", "%s:%s" % (want, path)], cwd=ROOT, capture_output=True).stdout
+    paths = h5_paths(ROOT, want)
+    rendered = None
+    if FLAGS.get("plotnua_host") == "worker":
+        try:
+            spec = importlib.util.spec_from_file_location("rendered_h5", pathlib.Path(__file__).with_name("rendered-h5.py"))
+            h5 = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(h5)
+            rendered = h5.validate(pathlib.Path(os.environ["PN_H5_MANIFEST"]).read_bytes(), want, paths)
+        except Exception as exc:
+            print("H5 Worker expectations refused:", type(exc).__name__)
+            sys.exit(1)
+    for path in paths:
+        if rendered is None:
+            src = subprocess.run(["git", "show", "%s:%s" % (want, path)], cwd=ROOT, capture_output=True, check=True).stdout
+            expected = {"sha256": hashlib.sha256(src).hexdigest(), "size": len(src)}
+        else:
+            expected = rendered[path]
+        def matches(s, body):
+            return s == 200 and len(body) == expected["size"] > 0 and hashlib.sha256(body).hexdigest() == expected["sha256"]
         live = b""
         for attempt in range(12):                           # GitHub Pages can take a few minutes to publish
             s, live, _ = fetch(SITE + "/" + path)
-            if live == src:
+            if matches(s, live):
                 break
             time.sleep(20)
-        check("H5 /%s is the file from %s" % (path, want[:7]), live == src and bool(src),
-              "live %s · commit %s" % (hashlib.sha256(live).hexdigest()[:12], hashlib.sha256(src).hexdigest()[:12]))
+        check("H5 /%s is the file from %s" % (path, want[:7]), matches(s, live),
+              "live %s · commit %s" % (hashlib.sha256(live).hexdigest()[:12], expected["sha256"][:12]))
 bad = [r for r in results if not r["ok"]]
 print("\nSITE HEALTH · %s · %d checks, %d failed" % ("OK" if not bad else "FAIL", len(results), len(bad)))
 if arg("--json"):

@@ -88,6 +88,7 @@ jobs:
           python-version: '3.12'
       - name: Build through the publication allowlist and prove it (nothing is deployed)
         run: |
+          set -o pipefail
           python3 atlas-tools/plotnua_site_build.py . worker/plotnua-site/dist --mode test
           node worker/plotnua-site/test/prove-site.mjs "$GITHUB_WORKSPACE/worker/plotnua-site/dist" "$GITHUB_WORKSPACE" | tail -3
       - name: Privacy regression test and consent events (nothing before consent or after Reject; measurement after Accept)
@@ -266,6 +267,7 @@ jobs:
       - name: Build through the publication allowlist and prove it
         if: steps.fresh.outputs.stale == 'false'
         run: |
+          set -o pipefail
           python3 atlas-tools/plotnua_site_build.py . worker/plotnua-site/dist --mode live
           node worker/plotnua-site/test/prove-site.mjs "$GITHUB_WORKSPACE/worker/plotnua-site/dist" "$GITHUB_WORKSPACE" | tail -3
       - name: Privacy regression test and consent events
