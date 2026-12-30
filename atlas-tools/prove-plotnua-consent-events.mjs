@@ -55,6 +55,11 @@ const CASES = [
     await t.locator('html[data-contact-proof="submitted"]').waitFor({ state: 'attached', timeout: 5000 });
   }],
   ['hidden_cars_brief_open', '/disc022-hidden-cars-check.html', t => t.evaluate(() => document.getElementById('hcBriefOpen').click())],
+  // 30 Dec 2026: the garden office comparison on Living in the Garden (assets/identity/pn-lg-compare.js). The maker link is
+  // the existing supplier_outbound_click, counted once although the page's shared listener sees the same click.
+  ['comparison_start', '/discovery-living-in-the-garden.html#compare-garden-offices', t => t.locator('.lgc-more').first().evaluate(a => { a.addEventListener('click', e => e.preventDefault()); a.click(); })],
+  ['shortlist_save', '/discovery-living-in-the-garden.html', t => t.evaluate(() => { const b = document.querySelector('.lgc-save'); b.click(); b.click(); })],
+  ['supplier_outbound_click', '/discovery-living-in-the-garden.html', t => t.evaluate(() => { const a = document.querySelector('.lgc-source a'); a.addEventListener('click', e => e.preventDefault()); a.click(); })],
   // garden_discovery_assessment_click: retired from this proof 21 Dec 2026 (founder instruction, draft PR #289).
   // Living in the Garden no longer links to the Your Plot Eircode journey, so the event has nothing to count on
   // that page; its listener stays in place (pinned page tail) and is inert. The other cases are unchanged.

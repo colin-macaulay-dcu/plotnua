@@ -74,6 +74,9 @@ ADDED_LINKS["#quote-checklist"] += 1
 # SEO-GR3: the hero's link to the method and the method's place in the in-page navigation; the new
 # section's navigation entry; its link to the additional costs.
 ADDED_LINKS.update({"#how-these-figures-were-made": 2, "#what-affects-prices": 1, "#outside-the-price": 1})
+# 30 Dec 2026 (founder instruction): the link beside the ranges to the garden office comparison on Living in the Garden.
+ADDED_LINKS["discovery-living-in-the-garden.html#compare-garden-offices"] += 1
+ADDED_TEXT["Compare garden office prices side by side \u2192"] = "founder instruction, 30 Dec 2026: link beside the pricing ranges"
 REMOVED_TEXT = {"Company": "footer heading renamed PlotNua (legal information, founder decision A1-a, 28 Oct 2026)"}
 
 # SEO-GR3 (founder approval 8 Nov 2026: "Garden Room Prices Ireland: search relevance and content
