@@ -142,6 +142,10 @@ case "$MODE" in
   fi
   for BR in "$@"; do
     valid "$BR" || { echo "skipping $BR: not a release/auto/ branch"; continue; }
+    if [[ "$BR" =~ ^release/auto/rollback-[0-9a-f]{7}$ ]]; then
+      echo "$BR: explicit manual rollback is not carried/refreshed; founder must request again on exact current main"
+      continue
+    fi
     HEAD=$(git ls-remote origin "refs/heads/$BR" | cut -f1); [ -n "$HEAD" ] || continue
     git fetch -q origin "$HEAD"
     if git merge-base --is-ancestor "$MAIN" "$HEAD"; then echo "$BR already contains main"; continue; fi

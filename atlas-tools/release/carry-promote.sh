@@ -27,6 +27,11 @@ CAND_LIB_DIR="$HERE"; . "$HERE/candidate-lib.sh"
 git fetch -q origin main "$BRANCH"
 [ "$(git rev-parse "origin/$BRANCH")" = "$SHA" ] || refuse "$BRANCH has moved since it was approved"
 MAIN=$(git rev-parse origin/main)
+if [[ "$BRANCH" =~ ^release/auto/rollback-[0-9a-f]{7}$ ]]; then
+  [ "$BRANCH" = "release/auto/rollback-${MAIN:0:7}" ] &&
+    [ "$(git rev-list --parents -n1 "$SHA")" = "$SHA $MAIN" ] ||
+      refuse "manual rollback no longer directly reverts current main: request again, never carry"
+fi
 if git merge-base --is-ancestor "$MAIN" "$SHA"; then exec $PROMOTE_CMD "$SHA" "$BRANCH"; fi
 
 TOPIC=$(cand_topic "$BRANCH")

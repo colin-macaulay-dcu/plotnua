@@ -292,6 +292,41 @@ ok "Worker health deadline: inconclusive, no rollback" '[ $rc = 2 ] && [ "$(main
 git fetch -q origin; git checkout -q -B release/auto/no-op origin/main; git commit -q --allow-empty -m no-op; S=$(git rev-parse HEAD); git push -q origin release/auto/no-op; gate release/auto/no-op
 B=$(main); P7 bash "$P" "$S" release/auto/no-op > "$T/lateout" 2>&1; rc=$?
 ok "ahead but identical tree: no production ref or tag change" '[ $rc = 0 ] && [ "$(main)" = "$B" ] && ! git ls-remote --tags origin | grep -q "prod/.*-${S:0:7}" && grep -q "tree equals current main" "$T/lateout"'
+O=$(mktemp); GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$S" release/auto/no-op > "$T/preview-noop" 2>&1; rc=$?
+ok "ahead but identical tree: preview offers no duplicate approval" '[ $rc = 0 ] && grep -qx "release=false" "$O" && ! grep -qx "release=true" "$O" && grep -q "tree equals current main" "$T/preview-noop"'
+# Intentional founder rollback, named exactly by the manual template. It
+# may revert healthy content, but only with the exact protected approval.
+git fetch -q origin; B=$(main); MB="release/auto/rollback-${B:0:7}"
+git checkout -q -B "$MB" "$B"; git revert --no-edit "$B" >/dev/null
+MS=$(git rev-parse HEAD); git push -q origin "$MB"; gate "$MB"
+O=$(mktemp)
+ACTOR=colin-macaulay-dcu EVENT=push GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$MS" "$MB" > "$T/manual-preview" 2>&1; rc=$?
+ok "manual founder branch is offered for protected approval, never routine" '[ $rc = 0 ] && grep -qx "release=true" "$O" && ! grep -qx "routine=true" "$O" && grep -q "intentional founder manual rollback" "$T/manual-preview"'
+ACTOR=not-founder EVENT=push GITHUB_OUTPUT="$O" bash "$(dirname "$P")/release-preview.sh" "$MS" "$MB" >/dev/null 2>&1; rc=$?
+ok "manual lookalike branch from another actor is refused in preview" '[ $rc = 1 ]'
+cat > "$T/manual-gh" <<'MANUAL_GH'
+#!/bin/bash
+case "$2" in
+  */deployment-branch-policies*) echo '{"total_count":1,"branch_policies":[{"name":"main","type":"branch"}]}' ;;
+  */environments/*) echo '{"name":"website-production","can_admins_bypass":false,"protection_rules":[{"type":"required_reviewers","prevent_self_review":false,"reviewers":[{"type":"User","reviewer":{"login":"colin-macaulay-dcu"}}]},{"type":"branch_policy"}],"deployment_branch_policy":{"custom_branch_policies":true,"protected_branches":false}}' ;;
+  */approvals) if [ -n "${DENY_MANUAL:-}" ]; then echo '[]'; else echo '[{"state":"approved","user":{"login":"colin-macaulay-dcu"},"environments":[{"name":"website-production"}]}]'; fi ;;
+  *) exit 1 ;;
+esac
+MANUAL_GH
+chmod +x "$T/manual-gh"
+event_fixture() { printf '{"repository":{"full_name":"colin-macaulay-dcu/plotnua"},"workflow_run":{"workflow_id":367810080,"id":41,"head_sha":"%s","head_branch":"%s","event":"push","status":"completed","conclusion":"success","actor":{"login":"%s"}}}\n' "$1" "$MB" "$2" > "$T/manual-event"; }
+manual() { GITHUB_EVENT_NAME=workflow_run GITHUB_EVENT_PATH="$T/manual-event" GITHUB_RUN_ID=123 GH_CMD="$T/manual-gh" PUBLIC_API="/bin/false " RECONCILE_RC=0 P7 bash "$P" "$MS" "$MB" > "$T/manualout" 2>&1; }
+event_fixture "$MS" not-founder; manual; rc=$?
+ok "manual lookalike branch cannot bypass automatic check: exact push gate actor wrong" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+event_fixture "$B" colin-macaulay-dcu; manual; rc=$?
+ok "manual lookalike branch cannot bypass automatic check: wrong gate SHA" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+event_fixture "$MS" colin-macaulay-dcu; DENY_MANUAL=1 manual; rc=$?
+ok "manual founder branch without exact protected review cannot push" '[ $rc = 1 ] && [ "$(main)" = "$B" ]'
+manual; rc=$?
+ok "manual founder exact gate and protected review can intentionally revert otherwise healthy content" '[ $rc = 0 ] && [ "$(main)" = "$MS" ] && grep -q "Intentional founder-approved manual rollback" "$T/manualout" && ! grep -q "^reconcile" "$T/order"'
+# Once main advances, the original manual rollback cannot be carried.
+git fetch -q origin; bash "$(dirname "$P")/carry-promote.sh" "$MS" "$MB" > "$T/manualcarry" 2>&1; rc=$?
+ok "stale manual rollback cannot be carried; request again directly on current main" '[ $rc = 1 ] && grep -q "manual rollback no longer directly reverts current main" "$T/manualcarry"'
 echo; python3 "$(dirname "$P")/prove-worker-release-wait.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "Worker release wait proof passes (prove-worker-release-wait.py)" '[ $rc = 0 ]'
 echo; python3 "$(dirname "$P")/prove-cf-purge.py" 2>/dev/null | tail -1; rc=${PIPESTATUS[0]}; ok "targeted Cloudflare purge proof passes (prove-cf-purge.py)" '[ $rc = 0 ]'
 # founder approval checkpoint (Stage 1, 20 Nov 2026): the preview and the fail-closed approval check, proved separately

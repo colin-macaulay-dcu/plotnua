@@ -83,7 +83,36 @@ python3 "$HERE/run-bounded-health.py" --check-budget || refuse "too little time 
 # Reconcile immediately before the rollback's main push, not when it is created.
 if [[ "$BRANCH" == release/auto/rollback-* ]]; then
   ORIGINAL_HOST=$(git show "$BEFORE:atlas-tools/release/flags.json" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("plotnua_host","pages"))' 2>/dev/null || echo pages)
-  if [ "$ORIGINAL_HOST" = worker ]; then
+  # Preserve only the deliberately named, explicitly approved manual route.
+  # A branch name alone is not sufficient: verify GitHub's exact trigger
+  # record and the actual founder review of this workflow run again.
+  if [[ "$BRANCH" =~ ^release/auto/rollback-[0-9a-f]{7}$ ]]; then
+    [ "$BRANCH" = "release/auto/rollback-${BEFORE:0:7}" ] &&
+      [ "$(git rev-list --parents -n1 "$SHA")" = "$SHA $BEFORE" ] ||
+        refuse "manual rollback is not directly on the original release"
+    python3 - "$SHA" "$BRANCH" <<'PY_AUTH' || refuse "manual rollback lacks the exact founder push gate trigger"
+import json, os, re, sys
+try:
+    sha, branch = sys.argv[1:]
+    event = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+    run = event["workflow_run"]
+    if not (os.environ["GITHUB_EVENT_NAME"] == "workflow_run"
+            and re.fullmatch(r"[1-9][0-9]{0,19}", os.environ["GITHUB_RUN_ID"])
+            and event["repository"]["full_name"] == "colin-macaulay-dcu/plotnua"
+            and run["workflow_id"] == 367810080 and type(run["id"]) is int and run["id"] > 0
+            and run["head_sha"] == sha and run["head_branch"] == branch
+            and run["event"] == "push" and run["status"] == "completed" and run["conclusion"] == "success"
+            and run["actor"]["login"] == "colin-macaulay-dcu"):
+        sys.exit(1)
+except Exception:
+    sys.exit(1)
+PY_AUTH
+    FOUNDER=colin-macaulay-dcu APPROVAL_ENV=website-production REPO=colin-macaulay-dcu/plotnua \
+      bash "$HERE/verify-founder-approval.sh" "$GITHUB_RUN_ID" ||
+      refuse "manual rollback requires this exact run's protected founder approval"
+    echo "Intentional founder-approved manual rollback; automatic late-success safeguard does not override this explicit decision."
+    echo "- **explicit manual rollback:** exact founder push and website-production review verified" >> "$SUM"
+  elif [ "$ORIGINAL_HOST" = worker ]; then
     [ "$(git rev-list --parents -n1 "$SHA")" = "$SHA $BEFORE" ] || refuse "rollback is not directly on the original release"
     set +e; $WORKER_CMD "$BEFORE" --reconcile; original_rc=$?; set -e
     case "$original_rc" in
