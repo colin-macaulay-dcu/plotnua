@@ -69,6 +69,135 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/zentherma-solo-pod-24df381b0f45.jpg",
+      "sha256": "24df381b0f454f342775b9b8cca565fb919f219c37bb668fc3a8f04b35554ef1",
+      "bytes": 146831,
+      "pixels": [
+        1080,
+        810
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua concept illustration for the ZenTherma Solo Pod Indoor Infrared Sauna.",
+      "decision_ref": "PN-FDR-2026-12-30-ZENTHERMA-LISTINGS",
+      "product_key": "zentherma-solo-pod",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Original highly photorealistic catalogue photograph-style illustration for a compact ZenTherma Solo Pod indoor one-person infrared sauna, accurately depict published 900 mm × 900 mm footprint and 1950 mm tall, distinctly upright square rectangular shape, pale natural Canadian hemlock boards, single almost full-height clear glass entry door in timber surround, a plain timber handle, one rear hemlock bench and subtle dark infrared panels seen through glass. Modest contemporary Irish home wellness room with simple warm off-white walls, oak floor and subdued window light, no gym clutter. 4:3 landscape image, entire vertical unit uncropped, low saturation and realistic glass, natural exposure, no words or logos. Fresh original framing, no served reference photograph.",
+      "reference_inputs": [],
+      "product_source": "https://zenthermaonline.com/products/solo-pod-sauna",
+      "original": {
+        "filename": "exec-6db2fa41-9f9c-4930-9ca8-d5fba28c7a18.png",
+        "sha256": "13d2e1fe16e5afeccfbb58788a9a2c39e9ee3b7c8328f54c68c75f51f6e48ea6",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full-frame resize and JPEG encoding",
+        "sha256": "24df381b0f454f342775b9b8cca565fb919f219c37bb668fc3a8f04b35554ef1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used as an image input or published."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier photo permission pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested site listings with labelled AI illustrations. Supplier photo permission requested and pending."
+    },
+    {
+      "asset": "assets/img/zentherma-outdoor-sauna-c2f325dcd386.jpg",
+      "sha256": "c2f325dcd3867770a22cf2ac6f39d115aebb1d6ee7fc8816935fef98ef95ed65",
+      "bytes": 285835,
+      "pixels": [
+        1080,
+        810
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua concept illustration for the ZenTherma 4–6 Person Outdoor Sauna.",
+      "decision_ref": "PN-FDR-2026-12-30-ZENTHERMA-LISTINGS",
+      "product_key": "zentherma-outdoor-sauna",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "Original highly photorealistic architectural catalogue illustration of a ZenTherma Garden Pod 4–6 person outdoor sauna. Standalone outdoor timber garden sauna sized realistically for two rows of benches, warm brown weathered thermowood envelope, compact contemporary pod form, gently rounded upper roof corners with dark weatherproof roof skin, broad dark-framed glazed entrance revealing tiered timber benches, neutral minimal door trim. Natural soft light on a modest Irish garden, paving slabs and low green planting. Full exterior 3/4 front view framed for 4:3 website card, no people, smoke, words, logos or watermark. Fresh original scene, no exact heater configuration depicted. Model materials and size reflect documented specs.",
+      "reference_inputs": [],
+      "product_source": "https://zenthermaonline.com/products/four-six-person-outdoor-sauna",
+      "original": {
+        "filename": "exec-fee1877f-9bf0-4f16-8bd5-eca014d732d3.png",
+        "sha256": "638e21321be6fbe340e0a50c55947f2e353d9b49acc0ad7f7f3687708c265bff",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full-frame resize and JPEG encoding",
+        "sha256": "c2f325dcd3867770a22cf2ac6f39d115aebb1d6ee7fc8816935fef98ef95ed65"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used as an image input or published."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier photo permission pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested site listings with labelled AI illustrations. Supplier photo permission requested and pending."
+    },
+    {
+      "asset": "assets/img/zentherma-solo-ice-bath-a563f453c166.jpg",
+      "sha256": "a563f453c1661ff8377e34fc2d7e8da0c2b61fd8ceb27f04c9a435ad4074a75e",
+      "bytes": 247963,
+      "pixels": [
+        1080,
+        810
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "PlotNua concept illustration for the ZenTherma Solo Ice Bath.",
+      "decision_ref": "PN-FDR-2026-12-30-ZENTHERMA-LISTINGS",
+      "product_key": "zentherma-solo-ice-bath",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-30"
+      },
+      "prompt": "One original photorealistic catalogue image illustrating the round configuration of ZenTherma Solo Ice Bath: single-person upright cylindrical barrel, around 850 mm diameter and 1 metre tall, closely spaced vertical thermowood staves in warm mid-brown, visibly brushed stainless steel interior with circular upper rim and one built-in seat, a small matching wooden access step beside it. Simple Irish patio with muted stone and ferns and contemporary back garden. Natural cloudy light, accurate reflective metal, no visible chiller because it is optional, no people no text no labels. Full compact tub and step in a low 3/4 angle, 4:3 landscape safe framing.",
+      "reference_inputs": [],
+      "product_source": "https://zentherma.com/solo-ice-bath/",
+      "original": {
+        "filename": "exec-946d422c-0559-44f2-a50f-b854ad4f2cc8.png",
+        "sha256": "18295191980bde84a64f2d19a94b17690e5a2a00e618cc9c8f6f9c0fdf2f7212",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "derivative": {
+        "process": "sips full-frame resize and JPEG encoding",
+        "sha256": "a563f453c1661ff8377e34fc2d7e8da0c2b61fd8ceb27f04c9a435ad4074a75e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "Text-to-image generation. No supplier photograph was used as an image input or published."
+      },
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier photo permission pending.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "Founder requested site listings with labelled AI illustrations. Supplier photo permission requested and pending."
+    },
+    {
       "asset": "assets/disc008/img/tinyone-1-b8950cc0747c.jpg",
       "sha256": "b8950cc0747c0cd2f7e37241e7f65f6bf91804dc71d96b4028000ca580a26d57",
       "bytes": 367198,

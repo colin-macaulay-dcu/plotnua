@@ -28,7 +28,6 @@
     }));
     return [keys[index], { label: labels[index], products, makers: tab.makers.map(maker => maker.m) }];
   }));
-  const editorialSaunas = JSON.parse(document.getElementById('retreat-editorial-saunas').textContent);
   const saunaIllustrations = JSON.parse(document.getElementById('retreat-sauna-illustrations')?.textContent || '[]');
   const hotTubIllustrations = JSON.parse(document.getElementById('retreat-hot-tub-illustrations')?.textContent || '[]');
   const coldPlungeImages = JSON.parse(document.getElementById('retreat-cold-plunge-images')?.textContent || '[]');
@@ -37,9 +36,13 @@
     const illustration = illustrationByProduct.get(product.id);
     if (illustration) product.image = illustration;
   }
-  collections.saunas.products.push(...editorialSaunas);
-  collections.saunas.makers = [...new Set(collections.saunas.products.map(product => product.maker))]
-    .sort((a, b) => a.localeCompare(b, 'en-IE'));
+  for (const key of ['saunas', 'cold-plunges']) {
+    const collection = collections[key];
+    const editorial = document.getElementById('retreat-editorial-' + key);
+    collection.products.push(...JSON.parse(editorial?.textContent || '[]'));
+    collection.makers = [...new Set(collection.products.map(product => product.maker))]
+      .sort((a, b) => a.localeCompare(b, 'en-IE'));
+  }
   let category = '';
   let visible = pageSize;
 

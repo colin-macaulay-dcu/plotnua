@@ -1,5 +1,7 @@
 """Build the approved Home Wellness routes from the current Garden Retreat catalogue."""
+import json
 import re
+from html import escape
 
 
 def render_garden_retreat(s):
@@ -20,6 +22,22 @@ def render_garden_retreat(s):
     def room_image(i):
         url,alt=indoor_images[i]
         return f'<figure data-image-info-managed><img src="{url}" alt="{alt}">{chip("Photograph","Supplier photograph courtesy of AromaBuff.")}</figure>'
+    indoor_listing = re.search(r'<script type="application/json" id="wellness-editorial-indoors">([^<]+)</script>', s)
+    indoor_products = json.loads(indoor_listing[1]) if indoor_listing else []
+    indoor_cards = []
+    for product in indoor_products:
+        image = product["image"]
+        indoor_cards.append(f'''<article class="wl-feature wl-editorial" id="{escape(product["id"])}">
+          <figure data-image-info-managed>
+            <img src="{escape(image["src"])}" alt="{escape(image["alt"])}" width="1080" height="810" loading="lazy" decoding="async">
+            {chip(image["kind"], escape(image["credit"]))}
+          </figure>
+          <div><p class="wl-kicker">{escape(product["maker"])} · Indoor infrared sauna</p>
+            <h2>{escape(product["name"])}</h2><p>{escape(product["figure"])} · {escape(product["terms"])}</p>
+            <p class="wl-credit">{escape(image["credit"])}</p>
+            <a class="wl-action" href="{escape(product["productUrl"])}">View the sauna ↗</a>
+          </div>
+        </article>''')
     home_panel=f'''
     <section class="wl-shell wl-view" data-view="home">
       <header class="wl-heading"><h1>Home Wellness</h1><p>From a quiet room inside to a retreat in the garden.</p></header>
@@ -30,13 +48,14 @@ def render_garden_retreat(s):
     </section>
     <section class="wl-shell wl-view" data-view="indoors" hidden>
       <a class="wl-back" href="#/home">← Home Wellness</a>
-      <header class="wl-heading"><h1>Indoor Wellness</h1><p>Start with a compact one-person steam sauna.</p></header>
+      <header class="wl-heading"><h1>Indoor Wellness</h1><p>Explore compact steam and infrared saunas for the home.</p></header>
       <article class="wl-feature">
         {room_image(0)}
         <div><p class="wl-kicker">Indoor steam sauna</p><h2>AromaBuff Fitosauna</h2><p>A one-person steam sauna with a wooden seat and separate steam generator. AromaBuff describes its footprint as roughly one square metre.</p><a class="wl-action" href="https://aromabuff.com/collections/saunas">View the Fitosauna range ↗</a></div>
       </article>
       <div class="wl-support">{room_image(1)}{room_image(2)}</div>
       <p class="wl-credit">Photographs courtesy of AromaBuff.</p>
+      {"".join(indoor_cards)}
     </section>
     '''
     showcase=f'''
@@ -75,7 +94,7 @@ def render_garden_retreat(s):
     .wl-routes,.wl-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .wl-route,.wl-feature,.wl-support figure{background:#26332b;border:1px solid #ffffff24;border-radius:20px;overflow:hidden}
     .wl-route{position:relative;min-height:clamp(280px,34vw,420px);isolation:isolate;display:grid;align-items:end}.wl-route>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.wl-route:first-child>img{object-position:center 55%}.wl-route:last-child>img{object-position:72% center}.wl-route>a{min-height:100%;display:grid;align-content:end;text-decoration:none;padding:26px;background:linear-gradient(180deg,transparent 25%,#101812e8 88%);color:#e2efa5}.wl-route>a:hover p{text-decoration:underline}.wl-route h2{font-size:clamp(46px,6vw,78px)}.wl-route p{margin:9px 0 0}
-    .wl-back,.wl-action{color:#dce99c!important;text-underline-offset:5px;font-weight:600}.wl-back{display:inline-block;margin:0 0 18px}.wl-feature{display:grid;grid-template-columns:1.04fr 1fr}.wl-feature figure,.wl-support figure{margin:0;position:relative;min-width:0}.wl-feature figure img,.wl-support img{width:100%;height:100%;object-fit:cover;display:block}.wl-feature figure img{height:clamp(250px,33vw,390px)}.wl-feature>div{align-self:center;padding:clamp(20px,4vw,48px)}.wl-feature h2,.wl-feature h3{font-size:clamp(40px,6vw,69px)}.wl-feature p{color:#d4d7cb;margin:.7rem 0 1.1rem}.wl-feature .wl-kicker{color:#e7bc9a;text-transform:uppercase;letter-spacing:.13em;font-size:.73rem;font-weight:700}.wl-support{margin-top:16px}.wl-support img{height:clamp(185px,28vw,330px);object-position:center 54%}.wl-credit{margin-top:12px;color:#cad0c4}
+    .wl-back,.wl-action{color:#dce99c!important;text-underline-offset:5px;font-weight:600}.wl-back{display:inline-block;margin:0 0 18px}.wl-feature{display:grid;grid-template-columns:1.04fr 1fr}.wl-feature figure,.wl-support figure{margin:0;position:relative;min-width:0}.wl-feature figure img,.wl-support img{width:100%;height:100%;object-fit:cover;display:block}.wl-feature figure img{height:clamp(250px,33vw,390px)}.wl-feature>div{align-self:center;padding:clamp(20px,4vw,48px)}.wl-feature h2,.wl-feature h3{font-size:clamp(40px,6vw,69px)}.wl-feature p{color:#d4d7cb;margin:.7rem 0 1.1rem}.wl-feature .wl-kicker{color:#e7bc9a;text-transform:uppercase;letter-spacing:.13em;font-size:.73rem;font-weight:700}.wl-support{margin-top:16px}.wl-editorial{margin-top:24px}.wl-support img{height:clamp(185px,28vw,330px);object-position:center 54%}.wl-credit{margin-top:12px;color:#cad0c4}
     .wl-info{position:absolute;top:10px;left:10px;z-index:2;max-width:calc(100% - 20px);color:#f3ebdd;font:500 .78rem/1.35 system-ui}.wl-info summary{list-style:none;padding:5px 9px;border-radius:999px;background:#17231feb;border:1px solid #fff5;cursor:pointer;width:max-content}.wl-info summary::-webkit-details-marker{display:none}.wl-info p{display:none;margin:0;background:#17231f;border:1px solid #fff5;padding:8px 10px;border-radius:9px;max-width:min(230px,65vw);color:#f3ebdd}.wl-info:hover p,.wl-info[open] p,.wl-info:focus-within p{display:block}
     .wl-collection-title{font-size:clamp(42px,6vw,78px);margin:24px 0 18px;scroll-margin-top:90px}.wl-feature+ .gr-gallery-controls{margin-top:20px}.wl-guide{padding-top:32px}.wl-guide [id],#explore-makers{scroll-margin-top:85px}
     @media(max-width:680px){.wl-shell{width:calc(100% - 32px)}.wl-routes,.wl-feature{grid-template-columns:1fr}.wl-route>a{padding:18px}.wl-route{min-height:248px}.wl-feature figure img{height:260px}}
