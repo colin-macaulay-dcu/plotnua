@@ -273,6 +273,222 @@
       }
     },
     {
+      "asset": "assets/disc014/img/listing-yourparkingspace.jpg",
+      "sha256": "4ccfb6b550ac029c277156048f941f2a5ee4a499e28eff842c4aec96b2de5e7b",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 261135,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of a car parked on a red-brick home's private driveway, clear of the pavement. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-1144bbbc-db8d-4b3e-b808-27a31d5f819a.png",
+        "sha256": "8e0e72a1adb598d5145e2ea4c77d9070e0e5594b85c074243646d25d38d88b3d"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "4ccfb6b550ac029c277156048f941f2a5ee4a499e28eff842c4aec96b2de5e7b"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
+      "asset": "assets/disc014/img/listing-freespace.jpg",
+      "sha256": "3fb02cd774230d1824cfccdcdf8cd377063af8e91d4b8876e802c6ca10c39842",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 210061,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of a small hatchback in a private parking bay beside a contemporary Irish home. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-81d01115-29e0-40e4-8f8b-cce13d457987.png",
+        "sha256": "4cea338fb9fcb5e5f6af5573f3e0c9eeca6aa524c8228033b7769f138c0d341a"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "3fb02cd774230d1824cfccdcdf8cd377063af8e91d4b8876e802c6ca10c39842"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
+      "asset": "assets/disc014/img/listing-parkpnp.jpg",
+      "sha256": "746a19c0d8bb4fe6c89f987fe7ad54884aaa2f0569e9d8303813572a7a0b8d82",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 202521,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of a parked car in a suburban driveway near a commuter rail line. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-e11ad883-818f-472c-87ec-99b013d32f2a.png",
+        "sha256": "5863b28a100b1cd1219c28f6fec1c134b7464d6b80a8577659518524105a6a18"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "746a19c0d8bb4fe6c89f987fe7ad54884aaa2f0569e9d8303813572a7a0b8d82"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
+      "asset": "assets/disc014/img/listing-daft.jpg",
+      "sha256": "81c465eb078c524292dfdb258725a7d2cec04bd454af941b6f39c5bdad55343f",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 219096,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of an empty marked parking bay beside a residential building. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-5b0dc7f0-0dc5-406a-83e1-b69f75b26617.png",
+        "sha256": "77651652a4d6f90c4aacb6082b66511aa6f936564e0150bb9b1110433ae26018"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "81c465eb078c524292dfdb258725a7d2cec04bd454af941b6f39c5bdad55343f"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
+      "asset": "assets/disc014/img/listing-rent.jpg",
+      "sha256": "40362786207b16adc5117c0b4de18e2fa8427aeab1af9a0db79011e54dffcf87",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 211251,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of a quiet private parking space beside a terraced home in an Irish town. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-bfd9dd01-d930-4fef-91bc-caffc299716c.png",
+        "sha256": "890742e9d744ef8f520d00f55e0a3b9044d31072ec25cf96f04dab96ef40d1c4"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "40362786207b16adc5117c0b4de18e2fa8427aeab1af9a0db79011e54dffcf87"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
+      "asset": "assets/disc014/img/listing-private.jpg",
+      "sha256": "3d6520a23d7b7b7debd4392faa9c904695e90bd98e0dbc197d895383a01c09ec",
+      "pixels": [
+        900,
+        674
+      ],
+      "bytes": 242430,
+      "class": "AI_ILLUSTRATION",
+      "what": "Original AI illustration of a generic parking space. It does not show a real listing.",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-29"
+      },
+      "prompt": "Summary of the text brief: original photoreal editorial illustration of a generic Irish parking space. AI illustration of a car parked on a gravel drive off a quiet residential street. No supplier image references.",
+      "reference_inputs": [],
+      "original": {
+        "filename": "exec-d41f00f5-e0f0-4f71-9b82-e4312691f370.png",
+        "sha256": "452a6ee609584b0a3b49965ac0c48d260b72e50702a6ef6f1dfff8b67c2f7717"
+      },
+      "derivative": {
+        "process": "Scaled to 900 pixels wide and encoded as JPEG",
+        "sha256": "3d6520a23d7b7b7debd4392faa9c904695e90bd98e0dbc197d895383a01c09ec"
+      },
+      "visible_caption": "AI-generated illustration",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "human_review": {
+        "reviewer": "Colin MacAulay",
+        "date": "2026-12-29",
+        "attests": "Reviewed and approved the private preview for publication."
+      }
+    },
+    {
       "asset": "assets/disc020/revamp/stiltz.jpg",
       "sha256": "94087a6df6b2a90ead6e1045bc431f2d08f088d3997a7107ed11f1cc52b677a3",
       "bytes": 76322,
