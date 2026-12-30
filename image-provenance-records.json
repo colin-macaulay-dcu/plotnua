@@ -67426,6 +67426,99 @@
       "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
       "subject": "artwork",
       "work_slug": "the-galway-ewe"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/my-mother-s-last-winter-1-600.webp",
+      "bytes": 53434,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        600,
+        565
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "3ea79378176b95297dba8e179db663831e18ac64b1b6fcfa3f8ea48db2cd53dd",
+      "source_sha256": "9ff44418d1f14a532f3edc16547bbac5b9fbf41bff90211709bbd10496bad07e",
+      "subject": "artwork",
+      "work_slug": "my-mother-s-last-winter"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/my-mother-s-last-winter-1-1200.webp",
+      "bytes": 119690,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        1200,
+        1130
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "b3844580f6c47d09bb3482125013954330868cd49b20efa6f8d9cb6ed19d973d",
+      "source_sha256": "9ff44418d1f14a532f3edc16547bbac5b9fbf41bff90211709bbd10496bad07e",
+      "subject": "artwork",
+      "work_slug": "my-mother-s-last-winter"
+    },
+    {
+      "ai_involvement": "none",
+      "artist_slug": "joanne-foley",
+      "asset": "plotart/artists/joanne-foley/img/my-mother-s-last-winter-1-2000.webp",
+      "bytes": 223510,
+      "class": "ARTIST_SUPPLIED_ARTWORK",
+      "colour": "converted to sRGB from the embedded profile (sRGB)",
+      "licence_version": "PA-GPIL-2026-12-R3",
+      "permission_ref": "PA-PERM-axh6w79obct",
+      "permitted_surfaces": [
+        "plotart-artist-gallery",
+        "plotart-virtual-gallery"
+      ],
+      "photo_credit": null,
+      "photographer": "self",
+      "pixels": [
+        2000,
+        1883
+      ],
+      "processing": [
+        "camera rotation (EXIF orientation) applied",
+        "colour converted to sRGB where a profile was embedded",
+        "all metadata removed (EXIF, GPS, XMP, ICC)",
+        "never cropped or upscaled",
+        "WebP quality 84 at up to 600/1200/2000 px on the long edge"
+      ],
+      "sha256": "94ef20e11fdd214a10eaa1883a148067bb2117b8d90215afa42e6d25c9df633a",
+      "source_sha256": "9ff44418d1f14a532f3edc16547bbac5b9fbf41bff90211709bbd10496bad07e",
+      "subject": "artwork",
+      "work_slug": "my-mother-s-last-winter"
     }
   ],
   "legacy_undeclared": [

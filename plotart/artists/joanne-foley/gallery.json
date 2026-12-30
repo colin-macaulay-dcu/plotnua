@@ -23,10 +23,15 @@
    "dhash": "934e3cb4bc64e164",
    "source_sha256": "1cd01cec88c9a562e90d5f63b29f25567ecdc7ff4535320efd1d357137590ec5",
    "stem": "the-galway-ewe-1"
+  },
+  {
+   "dhash": "19a18080c0808081",
+   "source_sha256": "9ff44418d1f14a532f3edc16547bbac5b9fbf41bff90211709bbd10496bad07e",
+   "stem": "my-mother-s-last-winter-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-30T22:02:01.317Z",
+  "approved_at": "2026-12-30T22:17:22.801Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-30T09:36:37.173Z",
   "licence_accepted_at": "2026-12-28T15:35:56.846Z",
@@ -34,7 +39,7 @@
   "permission_ref": "PA-PERM-axh6w79obct",
   "state": "approved",
   "test_note": null,
-  "version": "v2"
+  "version": "v3"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -93,6 +98,62 @@
    "slug": "the-galway-ewe",
    "title": "The Galway Ewe",
    "w_cm": 54,
+   "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "not_for_sale",
+   "d_cm": 5,
+   "description": "During my mother's final weeks in hospice care, I took many photographs of quiet, unposed moments that I wanted to hold on to.\n\nAfter she died, one photograph in particular stayed with me. What moved me was the almost instinctive gesture of my mother reaching out to my dog, Freddie. There was something almost private about that moment — two beings completely absorbed in one another, unaware of everything around them, without words or expectations.\n\nPerhaps because that moment was so fleeting, I wanted to give it permanence, to create something tangible that I could hold on to. I recreated it in wool, incorporating strands of my mother's own hair, hoping to preserve something of her very essence. The process became an act of holding memory and mending.\n\nOne of the beautiful possibilities of working with wool is that it allows me to incorporate a physical trace of the subject itself, whether human hair or an animal's fur, allowing a little part of someone we love to remain physically present within the artwork.\n\nThis piece reflects something I believe in as an artist: that some of life's most meaningful moments are the quiet, ordinary ones we might otherwise overlook.",
+   "h_cm": 55,
+   "id": "wlvjtjy22um",
+   "images": [
+    {
+     "alt": "An intimate portrait of my late mother, created in merino wool and incorporating strands of her own hair.",
+     "aspect": 1.06213,
+     "derivatives": [
+      {
+       "file": "my-mother-s-last-winter-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        565
+       ]
+      },
+      {
+       "file": "my-mother-s-last-winter-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1130
+       ]
+      },
+      {
+       "file": "my-mother-s-last-winter-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1883
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2000,
+      1883
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Merino wool incorporating strands of my mother's own hair",
+   "medium": "Wool and Natural fibres",
+   "price_eur": null,
+   "price_on_request": false,
+   "slug": "my-mother-s-last-winter",
+   "title": "My Mother’s Last Winter",
+   "w_cm": 55,
    "year": 2025
   }
  ]
