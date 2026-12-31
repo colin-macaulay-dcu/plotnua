@@ -3627,6 +3627,26 @@ function compositeLabels(r, b) {
 }
 const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
+/* A Discovery's standalone supplier gallery keeps the original approval.
+   Only these exact destinations are included; card and label checks still apply. */
+function approvedDiscoveryGalleryPage(page, card) {
+  if (!card) return false;
+  if (page === card.page) return true;
+  switch (card.decision) {
+    case DRIVEWAY_DISCOVERY_REVAMP:
+      return page === 'discovery-hidden-cars-suppliers-and-projects.html';
+    case SELF_BUILD_DISCOVERY_REVAMP:
+      return page === 'discovery-the-home-you-build-suppliers-and-projects.html';
+    case POOL_DISCOVERY_REVAMP:
+      return card.product_key !== 'possible' && page === 'discovery-underground-swimming-pool-suppliers-and-projects.html';
+    case FOUNDER_ABOVE_IMAGES_DECISION:
+    case FOUNDER_ABOVE_WOODEVER.decision:
+      return page === 'discovery-above-and-beyond-raised-playhouses.html';
+    default:
+      return false;
+  }
+}
+
 /* ── P8 · a declared AI illustration carries its visible label ────────── */
 {
   /* The founder held the page captions back until records exist. So this
@@ -3731,7 +3751,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       }
       if (cardException?.decision === SELF_BUILD_DISCOVERY_REVAMP || cardException?.decision === DRIVEWAY_DISCOVERY_REVAMP) {
         for (const page of onPages) {
-          if (page !== cardException.page) {
+          if (!approvedDiscoveryGalleryPage(page, cardException)) {
             missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
             continue;
           }
@@ -3748,7 +3768,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       }
       if (cardException?.decision === POOL_DISCOVERY_REVAMP) {
         for (const page of onPages) {
-          if (page !== cardException.page) {
+          if (!approvedDiscoveryGalleryPage(page, cardException)) {
             missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
             continue;
           }
@@ -3795,7 +3815,7 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
       }
       if (cardException?.decision === FOUNDER_ABOVE_IMAGES_DECISION || cardException === FOUNDER_ABOVE_WOODEVER) {
         for (const page of onPages) {
-          if (page !== cardException.page) {
+          if (!approvedDiscoveryGalleryPage(page, cardException)) {
             missing.push(`${r.asset}: shown on ${page}, outside its approved gallery`);
             continue;
           }
@@ -3807,9 +3827,12 @@ const pageText = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/
             ? card?.includes(`<p class="dg-meta">${cardException.maker}</p>`)
             : card?.startsWith(`<li data-maker="${cardException.maker}"`);
           const heading = customQuote ? 'h4' : 'h3';
+          const source = customQuote && page !== cardException.page
+            ? cardException.page + cardException.reference
+            : cardException.reference;
           if (!card || usages !== 1 || !matchesMaker ||
               !card.includes(`<${heading} class="dg-name">${cardException.title}</${heading}>`) ||
-              !card.includes(`href="${cardException.reference}"`) ||
+              !card.includes(`href="${source}"`) ||
               !card.includes(`alt="${cardException.alt}"`) ||
               !card.includes('<span class="dg-chip">AI illustration</span>') ||
               !card.includes(`<p class="dg-cap">${cardException.caption}</p>`)) {
@@ -4251,7 +4274,7 @@ function associationText(html, asset) {
            a window around the asset reference rather than the whole page, so
            a supplier mentioned elsewhere on a long page is not a violation. */
         const card = founderCardException(r);
-        const pinnedCard = page === card?.page
+        const pinnedCard = approvedDiscoveryGalleryPage(page, card)
           ? (card.decision === FOUNDER_PODS_DECISION || card === TINYONE_PODS_CARD)
             ? podsIllustrationCard(html, card)
             : card.decision === FOUNDER_ABOVE_IMAGES_DECISION || card === FOUNDER_ABOVE_WOODEVER

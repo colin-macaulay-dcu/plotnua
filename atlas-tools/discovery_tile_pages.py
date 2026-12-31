@@ -200,6 +200,9 @@ def render(doc, source, slug, label, content, scripts):
     header, footer = doc.chrome()
     target_ids = set(re.findall(r'\bid="([^"]+)"', content))
     # Keep links to supporting sections when those sections belong to the parent.
+    if source in {'discovery-the-resourceful-garden', 'discovery-the-water-wall'}:
+        content = content.replace('<span class="dg-chip">AI concept illustration</span>',
+                                  '<span class="dg-chip">AI-generated illustration</span>')
     content = re.sub(r'href="#([^"]+)"', lambda m: m[0] if m[1] in target_ids
                      or m[1].startswith('/') else f'href="{parent}#{m[1]}"', content)
     return filename, f'''<!doctype html>
