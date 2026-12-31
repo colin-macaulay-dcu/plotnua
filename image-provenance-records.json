@@ -69,6 +69,63 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/img/uniproof-sauna-exterior-ai.png",
+      "sha256": "e27cbef3e957ff6998fb036e4064ef2ccde6b9ad9d715c3bc0ed965ad0cf1cf4",
+      "bytes": 3182375,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Independently generated garden sauna exterior concept",
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-31"
+      },
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Unmodified PNG with embedded C2PA trainedAlgorithmicMedia metadata."
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Text-generated concept. No supplier photograph or project image was supplied to the tool."
+      },
+      "visible_caption": "AI-generated illustration — not a real installation.",
+      "permitted_surfaces": [
+        "discovery",
+        "supplier-showcase"
+      ]
+    },
+    {
+      "asset": "assets/img/uniproof-sauna-interior-ai.png",
+      "sha256": "06a36b39790723f0cec0c015e676515d039de8e205ce362a2f12b1666e2ab41c",
+      "bytes": 2471279,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Independently generated garden sauna interior concept",
+      "generated": {
+        "tool": "OpenAI ImageGen",
+        "date": "2026-12-31"
+      },
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Unmodified PNG with embedded C2PA trainedAlgorithmicMedia metadata."
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Text-generated concept. No supplier photograph or project image was supplied to the tool."
+      },
+      "visible_caption": "AI-generated illustration — not a real installation.",
+      "permitted_surfaces": [
+        "supplier-showcase"
+      ]
+    },
+    {
       "asset": "assets/disc032/gallery/chef-prep-concept.png",
       "sha256": "09d80b65eda4d6280324b6fe9396a72aba0107b4b9310d61e112b30d97d107f8",
       "bytes": 2367408,

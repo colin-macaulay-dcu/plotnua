@@ -37,7 +37,11 @@
   for (const key of ['saunas', 'cold-plunges']) {
     const collection = collections[key];
     const editorial = document.getElementById('retreat-editorial-' + key);
-    collection.products.push(...JSON.parse(editorial?.textContent || '[]'));
+    const byId = new Map(collection.products.map(product => [product.id, product]));
+    for (const product of JSON.parse(editorial?.textContent || '[]')) {
+      byId.set(product.id, product);
+    }
+    collection.products = [...byId.values()];
     collection.makers = [...new Set(collection.products.map(product => product.maker))]
       .sort((a, b) => a.localeCompare(b, 'en-IE'));
   }

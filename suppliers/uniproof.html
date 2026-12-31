@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8">
+<script data-cookieconsent="ignore">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied', functionality_storage: 'denied',
+    personalization_storage: 'denied', security_storage: 'granted',
+    wait_for_update: 500 });
+  gtag('set', 'ads_data_redaction', true);
+</script>
+<script data-cookieconsent="ignore">
+/* PlotNua intention events: supplier_outbound_click, whatsapp_click, email_click. Analytics consent only; no personal data. */
+(function(){
+  var SUP=/(^|\.)(arcticwellness\.ie|donmodularhomes\.ie|elmlandscaping\.ie|gardenroomireland\.ie|gardenhouse24\.ie|nookprefab\.com|superiorpergola\.ie|themobilepods\.ie|thepodfactory\.ie|shomera\.ie|irishsaunacompany\.com|polaris-sauna\.ie|summerhouse24\.ie|pineca\.ie|ognyx\.com|conceptmodular\.ie|allinonecabins\.ie|triqbriq\.de|timbertrove\.com|oodhouse\.com|powersheds\.com|yardbox\.co\.uk|apexverandas\.ie|accesslifts\.ie|tanktribe\.ie)$/i;
+  var NOT=/(^|\.)(plotnua\.ie|facebook\.com|instagram\.com|linkedin\.com|tiktok\.com|pinterest\.com|x\.com|twitter\.com|youtube\.com|google\.com|googleapis\.com|gstatic\.com|cookiebot\.com|gov\.ie|irishstatutebook\.ie)$/i;
+  document.addEventListener('click',function(e){
+    try{
+      var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+      if(!a||typeof gtag!=='function'||!(window.siteConsent&&siteConsent.statistics))return;
+      var p=location.pathname,u=new URL(a.getAttribute('href'),location.href);
+      if(u.protocol==='mailto:'){gtag('event','email_click',{page:p});return;}
+      var h=u.hostname.toLowerCase().replace(/^www\./,'');
+      if(h==='wa.me'||/(^|\.)whatsapp\.com$/.test(h)){gtag('event','whatsapp_click',{page:p});return;}
+      if(!/^https?:$/.test(u.protocol)||u.hostname===location.hostname||NOT.test(h)||a.hasAttribute('data-outbound'))return;
+      if(/^\/suppliers\//.test(p)||SUP.test(h))gtag('event','supplier_outbound_click',{supplier_domain:h,page:p});
+    }catch(_){}
+  },true);
+})();
+</script>
+<link rel="stylesheet" href="/assets/consent/site-consent.css?v=1">
+<script src="/assets/consent/site-consent.js?v=1" data-site="PlotNua" data-key="pn-consent" data-version="PN-CK-2026-12" data-ga="G-PKKJ0RK6N8" data-domain="plotnua.ie" data-policy="/cookie-policy.html" data-content-group="PlotNua"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniproof wood-fired garden sauna | PlotNua</title>
+<meta name="description" content="See what Uniproof's wood-fired Auroom Arti garden sauna project involved, with PlotNua concept illustrations and practical details to check before ordering.">
+<link rel="canonical" href="https://plotnua.ie/suppliers/uniproof.html">
+<meta name="theme-color" content="#27282A">
+<link rel="icon" href="/assets/brand/plotnua-mark-master.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/pn-fonts.css?v=1">
+<link rel="stylesheet" href="../assets/identity/pn-identity.css">
+<link rel="stylesheet" href="../assets/identity/pn-premium-discovery.css">
+<style>
+.aw{ --ink:var(--p4-ivory,#F2EBE0); --soft:var(--p4-lime,#E7DED0); --stone:var(--p4-stone,#C2BDB5);
+  --bronze:var(--p4-bronze-text,#B39272); --line:var(--p4-line2,#4A4B4F); --card:var(--p4-deep,#2C2E30);
+  --well:var(--p4-well,#2D2E31); --serif:var(--p4-serif,'Instrument Serif',Georgia,serif);
+  --sans:var(--p4-sans,'Hanken Grotesk',system-ui,sans-serif); color:var(--soft); font-family:var(--sans); }
+.aw *{ box-sizing:border-box; }
+.aw-w{ max-width:1280px; margin:0 auto; padding:0 clamp(18px,3.4vw,48px); }
+.aw-bar{ border-bottom:1px solid var(--line); }
+.aw-bar .aw-w{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:16px; padding-bottom:16px; flex-wrap:wrap; }
+.aw-brand{ font-family:var(--serif); font-size:26px; color:var(--ink); text-decoration:none; }
+.aw-back{ display:flex; gap:18px; flex-wrap:wrap; }
+.aw-back a{ font-size:14px; color:var(--soft); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+.aw-back a:hover, .aw-brand:hover{ color:var(--ink); }
+.aw-k{ margin:0 0 16px; font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--bronze); }
+.aw-hero{ padding:clamp(36px,6vw,84px) 0 clamp(30px,4vw,56px); }
+.aw-hero .aw-w{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:clamp(28px,4.5vw,72px); align-items:end; }
+.aw-h1{ font-family:var(--serif); font-weight:400; color:var(--ink); font-size:clamp(44px,5.4vw,80px); line-height:1; letter-spacing:-.015em; overflow-wrap:anywhere; margin:0 0 22px; }
+.aw-lede{ font-size:clamp(17px,1.45vw,20px); line-height:1.6; margin:0 0 26px; color:var(--ink); max-width:36ch; }
+.aw-meta{ list-style:none; margin:0; padding:18px 0 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 24px; font-size:13.5px; color:var(--stone); }
+
+.aw-fig { margin: 0; }
+.aw-fig img { display: block; width: 100%; height: auto; }
+.aw-cap { margin: 10px 0 0; color: var(--stone); font-size: 13px; line-height: 1.5; }
+.aw-sec { padding: clamp(36px, 6vw, 84px) 0; border-top: 1px solid var(--line); }
+.aw-sec .aw-w { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 72px); }
+.aw-h2 { margin: 0 0 16px; color: var(--ink); font: 400 clamp(32px, 4vw, 54px)/1.08 var(--serif); }
+.aw-p { font-size: 17px; line-height: 1.7; }
+.aw-details { margin: 22px 0; }
+.aw-details div { padding: 10px 0; border-top: 1px solid var(--line); }
+.aw-details dt { font-weight: 700; }
+.aw-details dd { margin: 2px 0 0; color: var(--soft); }
+.aw-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.aw-links a { color: var(--ink); text-underline-offset: .22em; }
+@media (max-width: 760px) {
+  .aw-hero .aw-w, .aw-sec .aw-w { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="pn-id pn-id--dark pn-pd">
+<main id="pn-main" class="aw">
+  <nav class="aw-bar" aria-label="PlotNua"><div class="aw-w">
+    <a class="aw-brand" href="../">PlotNua</a>
+    <div class="aw-back"><a href="../discovery-garden-retreat-saunas.html"><span aria-hidden="true">&larr;</span> Back to saunas</a></div>
+  </div></nav>
+  <section class="aw-hero" aria-labelledby="aw-h1"><div class="aw-w">
+    <div>
+      <p class="aw-k">Uniproof · Home &amp; Garden Wellness</p>
+      <h1 class="aw-h1" id="aw-h1">A wood-fired garden sauna</h1>
+      <p class="aw-lede">Uniproof supplied, delivered and installed this Auroom Arti outdoor sauna, using a crane to lift it into the garden.</p>
+      <ul class="aw-meta"><li>Auroom Arti</li><li>3–4 people</li><li>Wood-burning stove</li></ul>
+    </div>
+    <figure class="aw-fig">
+      <img src="../assets/img/uniproof-sauna-exterior-ai.png" alt="AI illustration of a charcoal timber wood-fired garden sauna in a planted garden" width="1536" height="1024" fetchpriority="high">
+      <figcaption class="aw-cap">AI-generated illustration — not a real installation.</figcaption>
+    </figure>
+  </div></section>
+  <section class="aw-sec" aria-labelledby="aw-h2"><div class="aw-w">
+    <div>
+      <h2 class="aw-h2" id="aw-h2">What to ask before ordering</h2>
+      <p class="aw-p">The Arti is a compact cross-laminated timber sauna with thermally treated Nordic spruce cladding. It can be supplied flat-packed or fully assembled. Ask Uniproof which delivery option suits your garden access.</p>
+      <dl class="aw-details">
+        <div><dt>Listed price</dt><dd>From €37,535, including delivery within the Republic of Ireland. The heater is sold separately.</dd></div>
+        <div><dt>Installation</dt><dd>Ask whether installation is available at your address and what the quote includes for the base, crane and stove fitting.</dd></div>
+      </dl>
+      <p class="aw-links"><a href="https://shop.uniproof.ie/blogs/blog/wood-burner-sauna-project">Read Uniproof’s project report</a><a href="https://shop.uniproof.ie/products/auroom-arti-outdoor-sauna">Check product specifications</a></p>
+    </div>
+    <figure class="aw-fig">
+      <img src="../assets/img/uniproof-sauna-interior-ai.png" alt="AI illustration of timber sauna benches and a wood-burning stove" width="1536" height="1024" loading="lazy" decoding="async">
+      <figcaption class="aw-cap">AI-generated illustration — not a real installation.</figcaption>
+    </figure>
+  </div></section>
+</main>
+</body>
+</html>
