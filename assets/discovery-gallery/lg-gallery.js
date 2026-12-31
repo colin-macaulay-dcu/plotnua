@@ -80,17 +80,17 @@
   const roomsOrder = (a, b) => roomsGroup(a) - roomsGroup(b) || fnv(a.g.key) - fnv(b.g.key) || a.g.name.localeCompare(b.g.name);
   const partnerNote = 'Makers marked \u201cPlotNua partner\u201d have an active commercial arrangement with PlotNua and are shown first; PlotNua may receive a referral fee. ';
 
-  /* THE ACTION ROW (22 Dec 2026). The maker's own page for this product (the verified product address, otherwise the maker's
-     site). "Get a quote through PlotNua" leads only for a product its supplier has agreed in writing to receive
-     introductions for, while those introductions are switched on (D.intro, from Package N); the maker link then sits beside
-     it. "Get a PlotNua discount" appears only for a confirmed, live homeowner saving with a PlotNua route to claim it
-     (D.offers). Otherwise the maker link stands alone. */
   function specifications(p){
     if (!p.specs) return '';
     const rows = Object.entries(p.specs).map(([label, value]) => '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>');
     return '<div class="dg-sec"><h4>Building specifications</h4><dl>' + rows.join('') + '</dl></div>';
   }
 
+  /* THE ACTION ROW (22 Dec 2026). The maker's own page for this product (the verified product address, otherwise the maker's
+     site). "Get a quote through PlotNua" leads only for a product its supplier has agreed in writing to receive
+     introductions for, while those introductions are switched on (D.intro, from Package N); the maker link then sits beside
+     it. "Get a PlotNua discount" appears only for a confirmed, live homeowner saving with a PlotNua route to claim it
+     (D.offers). Otherwise the maker link stands alone. */
   function acts(p, g, website, extra){
     const href = p.url || website || '', q = INTRO && INTRO.products[p.id], o = OFFERS[g.key];
     const offer = o && (!o.products || o.products.indexOf(p.id) >= 0) ? o : null;
@@ -240,9 +240,12 @@
   /* A range, a detail or a choice opens at the gallery: at its switch where the switch is in the gallery (desktop),
      otherwise at the collection's filters (phones, where the choices sit under the page title). */
   const anchor = () => { const d = document.getElementById('lg-gx-switch'); return d && d.offsetParent !== null ? d : root; };
+  const standalone = Boolean(root.closest('.pn-tile-page'));
+  const routePrefix = 'discovery-living-in-the-garden-';
   PNDiscoveryGallery.mountInline(root, {
-    collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
-    top: () => anchor().getBoundingClientRect().top + window.scrollY - off()
+    collections: { rooms: ROOMS, homes: HOMES }, first: root.dataset.startCollection || 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
+    destination: (view, collection) => routePrefix + (view === 'gallery' ? 'garden-' + collection : view) + '.html',
+    top: () => standalone ? 0 : anchor().getBoundingClientRect().top + window.scrollY - off()
   });
   /* The guide card (21 Dec 2026): a link to #before-you-build. The page moves straight to the guide's heading (under the
      sticky header, by its scroll-margin), the address becomes #before-you-build and keyboard focus moves to the heading.
@@ -322,7 +325,7 @@
   });
 
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide');
+    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide[href="#before-you-build"]');
     if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const t = document.getElementById('before-you-build'); if (!t) return;
     e.preventDefault();

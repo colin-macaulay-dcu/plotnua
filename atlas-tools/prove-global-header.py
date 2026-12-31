@@ -40,6 +40,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 ROOT = Path(sys.argv[sys.argv.index("--dir") + 1]).resolve() if "--dir" in sys.argv else TOOLS.parent
 sys.path.insert(0, str(TOOLS))
+import discovery_tile_pages  # noqa: E402
 import pn_header as H  # noqa: E402
 import plotart_seo as SEO  # noqa: E402
 
@@ -51,6 +52,13 @@ def block(t, k):
 
 def main():
     pages = sorted(p.name for p in ROOT.glob("*.html"))
+    # Standalone Discovery pages inherit the exact approved header of their
+    # parent. The generator enumerates the destinations, not a filename glob.
+    tile_parents = {
+        name: re.search(r'from (discovery-[\w-]+\.html)\.', markup).group(1)
+        for name, markup in discovery_tile_pages.outputs(ROOT)
+    }
+    header_pages = set(H.HEADER_PAGES) | set(tile_parents)
     # G1 coverage
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = [l or "index.html" for l in re.findall(r"<loc>https://plotnua\.ie/([^<]*)</loc>", sitemap)]
@@ -61,27 +69,29 @@ def main():
             if not f.exists(): bad("G1 sitemap page %s is missing" % l)
             elif "PLOTNUA HEADER v2" in f.read_text(encoding="utf-8"): bad("G1 %s keeps its own navigation and must not carry the global header" % l)
             continue
-        if l not in H.HEADER_PAGES: bad("G1 sitemap page %s has no place in the global header's page list" % l)
+        if l not in header_pages: bad("G1 sitemap page %s has no place in the global header's page list" % l)
     for name in pages:
         t = (ROOT / name).read_text(encoding="utf-8", errors="replace")
         carries = "PLOTNUA HEADER v2" in t
-        if name in H.HEADER_PAGES and not carries: bad("G1 %s must carry the global header" % name)
-        if name not in H.HEADER_PAGES and carries: bad("G1 %s carries the global header but is not an approved page" % name)
+        if name in header_pages and not carries: bad("G1 %s must carry the global header" % name)
+        if name not in header_pages and carries: bad("G1 %s carries the global header but is not an approved page" % name)
     for name in H.EXCLUDED:
         if (ROOT / name).exists() and "PLOTNUA HEADER v2" in (ROOT / name).read_text(encoding="utf-8"):
             bad("G1 %s is excluded and must keep its own interface" % name)
 
     css_link = H.href  # noqa
-    for name in H.HEADER_PAGES:
+    for name in header_pages:
         p = ROOT / name
         if not p.exists(): bad("G1 %s is listed but missing" % name); continue
         t = p.read_text(encoding="utf-8")
         bars, rows = block(t, "BAR"), block(t, "ROW")
         if len(bars) != 1 or len(rows) != 1: bad("G3 %s: expected one BAR and one ROW (%d, %d)" % (name, len(bars), len(rows))); continue
         has_search = H.RAIL_BEGIN in t
-        body = t[t.index("<body"):]
+        template_name = tile_parents.get(name, name)
+        template = (ROOT / template_name).read_text(encoding="utf-8") if name in tile_parents else t
+        body = template[template.index("<body"):]
         banner = not H.has_own_banner(body)
-        want_bar, want_row = H.bar(name, has_search, banner), H.row(name)
+        want_bar, want_row = H.bar(template_name, has_search, banner), H.row(template_name)
         if bars[0].rstrip("\n") != want_bar.rstrip("\n"): bad("G2 %s: the header bar differs from pn_header.py's rendering" % name)
         if rows[0].rstrip("\n") != want_row.rstrip("\n"): bad("G2 %s: the header row differs from pn_header.py's rendering" % name)
         # G3 order around the rail
@@ -168,7 +178,7 @@ def main():
     print("GLOBAL HEADER · OK — %d pages carry the one header (%d identity, %d global), byte-identical to pn_header.py; "
           "rail order, retired headers, WhatsApp, destinations, homepage (i), stylesheet scope, one renderer and the read-only My Plot script verified; "
           "%d sitemap pages covered; My Plot (your-plot.html) and the property checks excluded; My Plot script read-only"
-          % (len(H.HEADER_PAGES), len(H.IDENTITY_PAGES), len(H.GLOBAL_PAGES), len(locs)))
+          % (len(header_pages), len(H.IDENTITY_PAGES), len(H.GLOBAL_PAGES), len(locs)))
     return 0
 
 if __name__ == "__main__":

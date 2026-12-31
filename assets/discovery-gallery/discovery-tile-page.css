@@ -1,0 +1,16 @@
+.pn-tile-page-intro {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: clamp(36px, 7vw, 94px) 20px;
+}
+.pn-tile-page-intro a { color: inherit; }
+.pn-tile-page-intro h1 {
+  font: 400 clamp(2.5rem, 6vw, 5rem)/1.02 var(--p4-serif, Georgia, serif);
+  margin: .35em 0 0;
+}
+.pn-tile-page .hfa-route, .pn-tile-load {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto 48px;
+}
+.pn-tile-page .hfa-route .dialog-body { padding-inline: 0; }
+.pn-tile-page .ab-gallery-panel, .pn-tile-page .rain-panel { scroll-margin-top: 85px; }

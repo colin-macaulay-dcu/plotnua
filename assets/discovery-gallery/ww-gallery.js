@@ -5,7 +5,7 @@
   let activeChoice = choices[0];
 
   function choiceFromHash() {
-    return choices.find(choice => choice.hash === location.hash);
+    return choices.find(choice => location.hash === '#rain-' + choice.dataset.rainChoice);
   }
 
   function showCategory() {
@@ -17,16 +17,10 @@
       else choice.removeAttribute('aria-current');
     });
     panels.forEach(panel => {
-      panel.hidden = "#" + panel.id !== activeChoice.hash;
+      panel.hidden = panel.id !== 'rain-' + activeChoice.dataset.rainChoice;
     });
   }
 
-  choices.forEach(choice => choice.addEventListener('click', event => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== choice.hash) history.pushState(null, '', choice.hash);
-    showCategory();
-  }));
   window.addEventListener('hashchange', showCategory);
   window.addEventListener('popstate', showCategory);
   showCategory();

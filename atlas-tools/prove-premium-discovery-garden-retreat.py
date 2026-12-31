@@ -354,7 +354,7 @@ FAULTS = [
     ("hero start moved to POSSIBLE", lambda s: s.replace('data-start="100" data-subject="the garden"', 'data-start="0" data-subject="the garden"', 1), "S"),
     ("hero title edited", lambda s: s.replace("<h1>Garden Retreat</h1>", "<h1>Garden</h1>", 1), "H"),
     ("gallery removed from below the hero", lambda s: s.replace('<section class="lg-gx gr-gallery"', '<section class="gr-gallery"', 1), "H"),
-    ("guide destination changed", lambda s: s.replace('href="#before-you-install"', 'href="#compare"', 1), "H"),
+    ("guide destination changed", lambda s: s.replace('href="discovery-garden-retreat-before-you-install.html"', 'href="#compare"', 1), "H"),
     ("a price edited", lambda s: s.replace("&euro;1,699 &mdash; Timbertrove", "&euro;1,599 &mdash; Timbertrove", 1), "C"),
     ("the referral disclosure removed", lambda s: s.replace("Current commercial relationship: TimberIN", "TimberIN", 1), "G"),
     ("a gallery card reordered", lambda s: s.replace('data-sg-placement="editorial"', 'data-sg-placement="lead"', 1), "G"),

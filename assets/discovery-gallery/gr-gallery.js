@@ -226,7 +226,7 @@
   function applyRoute() {
     const state = route();
     if (!state.key && category) return;
-    category = state.key || keys[0];
+    category = state.key || gallery.dataset.startCategory || keys[0];
     const collection = collections[category];
     makerSelect.replaceChildren(new Option('Maker', ''), ...collection.makers.map(name => new Option(name, name)));
     makerSelect.value = collection.makers.includes(state.maker) ? state.maker : '';
@@ -250,20 +250,11 @@
     location.hash = '#/retreat/' + category + (params.size ? '?' + params : '');
   }
 
-  const scrollToGallery = () => gallery.querySelector('.gr-gallery-controls').scrollIntoView({ block: 'start' });
   routeLinks.forEach(element => {
     const collection = collections[element.dataset.category];
     const caption = element.querySelector('.lg-gx-n');
     if (caption) caption.textContent = collection.products.length + ' ' + collection.label.toLowerCase() + ' · ' + collection.makers.length + ' makers';
-    element.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (!gallery.contains(element)) {
-        requestAnimationFrame(() => {
-          scrollToGallery();
-          gallery.querySelector('.gr-gallery-controls').focus({ preventScroll: true });
-        });
-      }
-    });
+
   });
   [priceSelect, makerSelect, sortSelect].forEach(select => select.addEventListener('change', setFilters));
   clear.addEventListener('click', () => {
@@ -274,5 +265,4 @@
   });
   window.addEventListener('hashchange', applyRoute);
   applyRoute();
-  if (route().key && !document.getElementById('wl-products')) requestAnimationFrame(scrollToGallery);
 })();
