@@ -78,6 +78,8 @@
       ],
       "class": "AI_ILLUSTRATION",
       "what": "Independently generated garden sauna exterior concept",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
       "generated": {
         "tool": "OpenAI ImageGen",
         "date": "2026-12-31"
@@ -93,8 +95,7 @@
       },
       "visible_caption": "AI-generated illustration — not a real installation.",
       "permitted_surfaces": [
-        "discovery",
-        "supplier-showcase"
+        "discovery"
       ]
     },
     {
@@ -107,6 +108,8 @@
       ],
       "class": "AI_ILLUSTRATION",
       "what": "Independently generated garden sauna interior concept",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
       "generated": {
         "tool": "OpenAI ImageGen",
         "date": "2026-12-31"
@@ -122,7 +125,7 @@
       },
       "visible_caption": "AI-generated illustration — not a real installation.",
       "permitted_surfaces": [
-        "supplier-showcase"
+        "discovery"
       ]
     },
     {
