@@ -549,6 +549,12 @@ def render(ev, ex):
         '\n<p class="pr-small pr-makers-link">See the garden rooms PlotNua publishes, with '
         'their makers, specifications and prices. <a href="%s#explore-makers">Compare garden '
         'rooms in Ireland by maker&nbsp;&rarr;</a></p>' % PARENT_HREF)
+    # 30 Dec 2026 (founder instruction): a prominent link beside the ranges to the like-for-like comparison under the
+    # Living in the Garden hero. No name and no count (R4, R6).
+    _r = regions["LEAD"].index('<p class="pr-answer-note">')
+    regions["LEAD"] = (regions["LEAD"][:_r] +
+        '<p class="pr-compare-cta"><a class="pd-btn" href="%s#compare-garden-offices">Compare garden office prices side by side&nbsp;&rarr;</a></p>\n'
+        % PARENT_HREF + regions["LEAD"][_r:])
     # Stage 2 item 1: the check dates, visible near the top of the page. SEO-GR3: with the
     # research totals and the snapshot date, so the first screen says what the figures are.
     # The snapshot date and the check dates stay separate statements: the prices were not

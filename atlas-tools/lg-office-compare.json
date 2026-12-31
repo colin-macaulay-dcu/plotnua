@@ -1,0 +1,71 @@
+{
+ "schema": "plotnua.lg-office-compare.v1",
+ "what_this_is": "The garden office comparison directly under the Living in the Garden hero (founder instruction, 30 Dec 2026). One building per maker, about 10 to 15 m2, insulated, each an eligible Atlas record with a verified euro price and no presentation hold. Prices come from Atlas; the wording of each inclusion is taken from the Atlas record and the maker's own page, re-read on the 'checked' date. Built by atlas-tools/build-lg-office-compare.py, which refuses a row that no longer agrees with the published universe.",
+ "rows": [
+  {
+   "productId": "recX7MXMp0JZ0U02A", "gallery": "pineca-ireland",
+   "model": "Garden Room LAYLA Insulated 4 × 3 m", "maker": "Pineca", "kind": "kit", "kindLabel": "Kit",
+   "size": "10.15 m² floor", "sizeNote": "4.14 × 3.44 m outside. The maker names it 10 m².",
+   "insulation": "100 mm walls, 150 mm roof, 50 mm floor", "insulationNote": "The maker describes it as optimised for seasonal use.",
+   "atlasPrice": 9133, "from": true, "priceNote": "Sliding doors and windows as standard; upgrades extra.",
+   "vat": ["inc", ""],
+   "delivery": ["inc", "Offloading included too. €650 extra to parts of Donegal and Northern Ireland."],
+   "installation": ["no", "Assembly is priced on request, or build it yourself."],
+   "foundations": ["no", "A timber base frame is a priced option."],
+   "electrics": ["unk", "Not in the maker’s list of what is included."],
+   "checked": "2026-12-30", "read": "WebFetch of the maker's product page: 'Price now' 9,133.00; VAT, delivery and offloading included; assembly 'Price upon request'."
+  },
+  {
+   "productId": "rech7TfmJLA8n4Jj9", "gallery": "loghouse",
+   "model": "ECO Garden Room 4.0 × 3.0 m", "maker": "Loghouse", "kind": "shell", "kindLabel": "Installed shell",
+   "size": "12 m²", "sizeNote": "4.0 × 3.0 m, as published.",
+   "insulation": "100 mm walls, 150 mm roof, 100 mm floor", "insulationNote": "",
+   "atlasPrice": 16380, "from": true, "priceNote": "Timber finish. The rendered finish is €22,920.",
+   "vat": ["inc", ""],
+   "delivery": ["part", "Free in Leinster. Elsewhere €1.70 per km from Rathcoole."],
+   "installation": ["inc", "Fitting is in the price."],
+   "foundations": ["part", "Ground screws and insulated floor, where ground conditions suit."],
+   "electrics": ["no", "Can be arranged. Painting and plumbing are extra too."],
+   "checked": "2026-12-30", "read": "Built-in browser, 30 Dec 2026 21:09 UTC: variations 16,380 (internal T&G, external Thermowood) and 22,920 (plasterboard, rendering), 'inc. VAT'."
+  },
+  {
+   "productId": "rectk6hnN6eQRZ0rZ", "gallery": "teachnua-modular-living",
+   "model": "20ft Garden Room", "maker": "TeachNua", "kind": "shell", "kindLabel": "Shell, placed by crane",
+   "size": "About 12.8 m²", "sizeNote": "5.8 × 2.2 m outside.",
+   "insulation": "100 mm walls, roof and floor", "insulationNote": "",
+   "atlasPrice": 25465, "from": false, "priceNote": "Air conditioning is in the price.",
+   "vat": ["inc", ""],
+   "delivery": ["inc", "Delivery area not stated: confirm for your county."],
+   "installation": ["part", "Crane hire is included. Other work on site is not stated."],
+   "foundations": ["no", "Base and site preparation are extra."],
+   "electrics": ["unk", "Internal wiring is not stated. Connecting it to the house is extra."],
+   "checked": "2026-12-30", "read": "WebFetch of the maker's product page: 25,465 'Including VAT & delivery'; 5,800 x 2,200 x 2,450 mm; 100 mm PU; crane hire included; site preparation, foundations and utility connections excluded."
+  },
+  {
+   "productId": "recXi7u4Hv7tTcB80", "gallery": "adman-steel-sheds",
+   "model": "Multiroom Garden Room 3 × 4.2 m", "maker": "Adman Steel Sheds", "kind": "finished", "kindLabel": "Finished room, base extra",
+   "size": "12.6 m²", "sizeNote": "3 × 4.2 m nominal.",
+   "insulation": "40 mm walls and roof, 25 mm floor", "insulationNote": "",
+   "atlasPrice": 11250, "from": false, "priceNote": "One door, two windows and timber-lined walls.",
+   "vat": ["unk", "The maker does not say whether VAT is in the price."],
+   "delivery": ["inc", "The maker states free nationwide delivery."],
+   "installation": ["inc", "Assembled by the maker’s team."],
+   "foundations": ["no", "A concrete base is required."],
+   "electrics": ["inc", "Certified wiring inside. Connection to the house not confirmed."],
+   "checked": "2026-12-30", "read": "WebFetch of the maker's product page: 3m x 4.2m 11,250; no VAT statement; delivery and professional assembly; certified electrical work; concrete base required. Base exclusion as Atlas records it."
+  },
+  {
+   "productId": "recm4ShGKIAWDlgg9", "gallery": "modular-house",
+   "model": "The Compact 15 m²", "maker": "Modular House", "kind": "finished", "kindLabel": "Finished room",
+   "size": "15 m²", "sizeNote": "5.0 × 3.0 m.",
+   "insulation": "About 200 mm", "insulationNote": "",
+   "atlasPrice": 32450, "from": false, "priceNote": "Sale price. The maker shows €40,000 before.",
+   "vat": ["unk", "The maker does not say whether VAT is in the price."],
+   "delivery": ["unk", "Not itemised by the maker."],
+   "installation": ["inc", "Built and finished on site."],
+   "foundations": ["inc", "Foundation works are in the price."],
+   "electrics": ["inc", "Wiring, lights and sockets. Connection to the house not confirmed."],
+   "checked": "2026-12-30", "read": "WebFetch of the maker's garden rooms page (copy retrieved 30 Dec 2026 18:33 UTC): Compact 32,450, was 40,000; no VAT wording; FAQ lists foundations, internal wiring, lighting, sockets and flooring in the quoted price."
+  }
+ ]
+}

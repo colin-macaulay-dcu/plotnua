@@ -435,7 +435,14 @@
     ]
   ]
 };
-  if (!match || !Object.hasOwn(routes, match[1])) return;
+  // These are the only parents that still render the dynamic section cards.
+  // Use real child pages, never a same-page fragment. Parents with their own
+  // editorial tiles keep those tiles; the legacy anchors remain untouched.
+  const standalone = {
+    "the-hidden-shelter": ["life-below", "international-examples", "where-ireland-stands", "before-you-enquire"],
+    "home-exchange": ["what-you-exchange", "types-of-exchange", "before-you-commit", "check-your-own-plans"]
+  };
+  if (!match || !Object.hasOwn(routes, match[1]) || !Object.hasOwn(standalone, match[1])) return;
 
   const hero = document.querySelector('header.d-hero .pn-compare--hero')?.closest('header') ||
     document.getElementById('interiorCompare')?.closest('.ri-hero');
@@ -464,7 +471,7 @@
     if (!targets[index].id) targets[index].id = id;
     const item = create('li');
     const card = create('a', 'pn-route-card');
-    card.href = '#' + id;
+    card.href = 'discovery-' + match[1] + '-' + standalone[match[1]][index] + '.html';
     card.append(create('span', 'pn-route-label', label), create('span', 'pn-route-description', description));
     item.append(card);
     list.append(item);

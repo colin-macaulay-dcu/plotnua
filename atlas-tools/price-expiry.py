@@ -89,6 +89,7 @@ def main():
         env = dict(os.environ, PLOTNUA_PRICE_AS_OF=t.isoformat())
         # 21 Dec 2026: Living in the Garden's on-page gallery (it replaced that page's Maker Explorer) drops lapsed figures too.
         for cmd in (["python3", "atlas-tools/build-maker-explorer.py", "--apply"], ["python3", "atlas-tools/lg_gallery_expiry.py", t.isoformat()],
+                    ["python3", "atlas-tools/build-lg-office-compare.py"],
                     ["python3", "atlas-tools/build-search-index.py"]):
             if "build-search-index.py" in cmd[1]:
                 # the index stamps its build time: rebuild it only when its content would change as of today

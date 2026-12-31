@@ -1,0 +1,57 @@
+/* PlotNua · Living in the Garden: the garden office comparison under the hero (30 Dec 2026). Loaded on this page only.
+   One table. Phones and tablets: a card per building. Wide screens: buildings side by side, one line per question. */
+.lgc{ padding:clamp(44px,5vw,76px) clamp(20px,5vw,84px) clamp(30px,4vw,56px); scroll-margin-top:84px; }
+body.pn-id.pn-pd .lgc h2{ font-family:var(--p4-serif); font-weight:400; font-size:clamp(32px,3.6vw,52px); line-height:1.08; letter-spacing:-.01em; color:var(--p4-ivory); margin:0; max-width:none; text-transform:none; }
+body.pn-id.pn-pd .lgc-lead{ font:400 clamp(17px,1.3vw,19px)/1.6 var(--p4-sans); color:var(--p4-lime); max-width:64ch; margin:14px 0 0; }
+.lgc-key{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 28px; margin:24px 0 0; font:400 15px/1.5 var(--p4-sans); color:var(--p4-stone); }
+.lgc-key dt{ font-weight:700; color:var(--p4-ivory); }
+.lgc-key dd{ margin:0; }
+.lgc-t{ display:block; margin:28px 0 0; font:400 15px/1.5 var(--p4-sans); color:var(--p4-stone); }
+.lgc-t caption{ display:block; text-align:left; font-size:15px; line-height:1.55; max-width:80ch; padding:0 0 16px; }
+.lgc-t thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.lgc-t tbody{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px; }
+.lgc-t tr{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; border:1px solid var(--p4-line,#4A4B4F); border-radius:14px; padding:18px 18px 4px; }
+.lgc-t tr > *{ min-width:0; text-align:left; font-weight:400; overflow-wrap:break-word; }
+.lgc-t tbody th{ grid-column:1/-1; padding:0 0 14px; }
+.lgc-t td{ padding:10px 12px 10px 0; border-top:1px solid var(--p4-line,#4A4B4F); }
+.lgc-t td::before{ content:attr(data-l); display:block; font-size:13px; color:var(--p4-stone); }
+.lgc-t td b{ font-weight:600; color:var(--p4-ivory); }
+.lgc-price{ order:-1; } .lgc-t tbody th{ order:-2; }
+.lgc-price{ grid-column:1/-1; }
+.lgc-kind{ display:inline-block; font-size:13px; font-weight:700; line-height:1.3; padding:4px 10px; border-radius:99px; border:1px solid currentColor; color:var(--lg-sage-2,#A9C4A4); }
+.is-kit .lgc-kind{ color:#D8B475; } .is-finished .lgc-kind{ color:#F2EBE0; }
+.lgc-model{ display:block; margin-top:12px; font-family:var(--p4-serif); font-size:22px; line-height:1.2; color:var(--p4-ivory); }
+.lgc-maker{ display:block; margin-top:3px; }
+.lgc-t td b.lgc-fig{ display:block; font-family:var(--p4-serif); font-weight:400; font-size:30px; line-height:1.15; }
+.lgc-t td b.lgc-fig.is-off{ font-size:19px; }
+.lgc-n{ display:block; font-size:14px; line-height:1.45; }
+.lgc-t td b.lgc-s.is-inc{ color:#A9C4A4; } .lgc-t td b.lgc-s.is-unk{ color:#E6B98F; }
+.lgc-s.is-unk::before{ content:"? "; } .lgc-s.is-inc::before{ content:"✓ "; }
+.lgc a{ color:var(--p4-ivory); text-decoration:underline; text-underline-offset:4px; }
+.lgc-source > a{ display:inline-block; padding:6px 0; }
+.lgc-acts:not([hidden]){ display:flex; flex-wrap:wrap; align-items:center; gap:2px 18px; margin:8px 0 0; }
+.lgc-save{ font:600 15px/1.2 var(--p4-sans); min-height:44px; padding:10px 14px; border-radius:99px; border:1px solid var(--p4-ivory); background:transparent; color:var(--p4-ivory); cursor:pointer; }
+.lgc-save:hover{ background:var(--p4-ivory); color:#27282A; }
+.lgc-save[disabled]{ border-color:transparent; padding-inline:0; color:#A9C4A4; background:none; cursor:default; }
+.lgc-more{ display:inline-flex; align-items:center; min-height:44px; }
+.lgc a:focus-visible, .lgc-save:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
+body.pn-id.pn-pd .lgc-status{ font:500 16px/1.5 var(--p4-sans); color:var(--p4-ivory); margin:18px 0 0; }
+.lgc-status:empty{ display:none; }
+body.pn-id.pn-pd .lgc-foot{ font:400 15px/1.6 var(--p4-sans); color:var(--p4-stone); margin:18px 0 0; max-width:80ch; }
+.lgc-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:720px){ .lgc-key{ grid-template-columns:1fr; } }
+@media (max-width:379px){ .lgc-source{ grid-column:1/-1; } }
+@media (min-width:1180px){
+  /* the same table, turned: each building becomes a column */
+  .lgc-t{ display:grid; grid-template-columns:128px repeat(var(--lgc-n,5),minmax(0,1fr)); grid-template-rows:auto repeat(10,auto); grid-auto-flow:column; }
+  .lgc-t caption{ grid-column:1/-1; grid-row:1; }
+  .lgc-t thead, .lgc-t tbody, .lgc-t tr{ display:contents; }
+  .lgc-t thead th, .lgc-t tbody th, .lgc-t td{ order:0; grid-column:auto; padding:14px 18px 14px 0; border-top:1px solid var(--p4-line,#4A4B4F); }
+  .lgc-t thead th{ font-weight:600; color:var(--p4-ivory); white-space:normal; }
+  .lgc-t td::before{ content:none; }
+  .lgc-t tbody th{ padding-top:18px; }
+  .lgc-t td b.lgc-fig{ font-size:28px; }
+  .lgc-source > a{ overflow-wrap:anywhere; }
+}
+/* While one maker or product is open in the gallery, the comparison steps aside, as the guide does. */
+html[data-lg-view="range"] .lgc, html[data-lg-view="detail"] .lgc{ display:none; }
