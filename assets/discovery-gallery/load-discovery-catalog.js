@@ -24,7 +24,7 @@
     }
     if (buildings) {
       await loadScript('pn-discovery-gallery.js?v=5');
-      await loadScript('lg-gallery.js?v=9');
+      await loadScript('lg-gallery.js?v=10');
     } else {
       await loadScript('gr-gallery.js?v=12');
     }
