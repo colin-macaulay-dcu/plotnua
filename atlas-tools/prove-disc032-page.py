@@ -36,7 +36,8 @@ LAUNCH = "--launch" in sys.argv
 QUESTION = "What if your home could become someone else’s favourite restaurant?"
 H1 = "How to host a supper club at home in Ireland"
 TITLE = "How to Host a Supper Club at Home in Ireland | PlotNua"
-NAME = "The Supper Club at Home"
+NAME = "Supper Club at Home"
+SUBPAGES = ("the-chefs-own-table", "host-a-visiting-chef", "organise-your-own-evening", "before-the-first-ticket")
 PROHIBITED = ("exempt from", "no permission needed", "doesn’t need planning", "does not need planning",
               "our partner", "plotnua partner", "verified partner", "official partner", "you could earn",
               "earn up to", "guaranteed", "matching service", "we match", "we’ll introduce", "we will introduce",
@@ -64,7 +65,12 @@ def visible(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
-def check(s, sitemap, library, index, others):
+def route_path(route):
+    return PAGE.removesuffix(".html") + "-" + route + ".html"
+
+
+def check(s, sitemap, library, index, others, pages):
+    all_pages = "\n".join((s, *pages.values()))
     P = []
     need = lambda c, m: None if c else P.append(m)
     # S1
@@ -96,8 +102,8 @@ def check(s, sitemap, library, index, others):
     hero = re.search(r'<div class="d-hero-copy[^"]*" id="dHeroCopy">.*?</header>', s, re.S)
     need(hero and QUESTION in visible(hero.group(0)), "S3 the Discovery question is no longer in the hero")
     # S4
-    refs = set(re.findall(r'(?:href|src)="([^"#?]+)', s)) | {
-        u.strip().split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', s) for u in ss.split(",")}
+    refs = set(re.findall(r'(?:href|src)="([^"#?]+)', all_pages)) | {
+        u.strip().split(" ")[0] for ss in re.findall(r'srcset="([^"]+)"', all_pages) for u in ss.split(",")}
     for ref in refs:
         if ref.startswith(("http:", "https:", "mailto:", "tel:", "data:")) or not ref:
             continue
@@ -119,7 +125,7 @@ def check(s, sitemap, library, index, others):
     need(re.search(r'href="assets/identity/pn-compare\.css(\?v=[\d.]+)?"', s) and
          re.search(r'src="assets/identity/pn-compare\.js(\?v=[\d.]+)?"', s), "S5 component not linked")
     # S6
-    v = visible(s)
+    v = visible(all_pages)
     need(v.count("AI-generated illustration") >= 1, "S6 no AI-generated illustration label")
     need("AI-generated illustrations of a fictional home" in v, "S6 the fictional-home statement")
     # S7
@@ -130,7 +136,7 @@ def check(s, sitemap, library, index, others):
         need(not any(listed), "S7 ISOLATION: the release candidate is listed (sitemap, Library or search index)")
         need(not others, "S7 ISOLATION: linked from %s" % ", ".join(sorted(others))[:200])
     # S8
-    need("<form" not in s.lower(), "S8 a form")
+    need("<form" not in all_pages.lower(), "S8 a form")
     need(len(re.findall(r"<input\b", s)) == 2, "S8 inputs other than the search field and the comparison range")
     # the page body, from <body> to the shared footer (whose contact address is site-wide), scripts
     # excluded: the site-wide analytics script names the mailto: protocol to classify clicks
@@ -144,28 +150,40 @@ def check(s, sitemap, library, index, others):
     for claim in REQUIRED:
         need(claim in v, "S9 required caution missing: " + claim[:60])
     need(v.count("Registration isn’t open yet.") == 2, "S9 registration closed, both cards")
-    need(len(re.findall(r"Still being confirmed|Open question", v)) >= 6, "S9 the six provisional notes")
+    guide_text = visible(pages["before-the-first-ticket"])
+    for topic in ("Food business registration", "Written allergen information", "Planning, fire safety",
+                  "Insurance and who may use", "Drinks, ticket terms and income"):
+        need(topic in guide_text, "S9 practical caution missing: " + topic)
     # S10
     for n in NAMED:
         need(n not in v, "S10 a real supper club or person named without recorded permission: " + n)
     # S11
-    for i in ("scWay1", "scWay2", "scWay3"):
-        need(('id="%s"' % i) in s, "S11 model card " + i)
-    need(s.find('id="scWay2"') < s.find('id="scWay1"') and 'is-primary pd-s-7" aria-labelledby="scWay2"' in s,
-         "S11 model 2 (the homeowner-chef partnership) is not first and primary")
+    expected = [route_path(route) for route in SUBPAGES]
+    landing = s[s.index('<main id="pn-main">'):s.index("</main>")]
+    need(re.findall(r'<a class="tile [^"]+" href="([^"]+)">', landing) == expected
+         and "<img" not in landing, "S11 exactly four text-only landing tiles in the approved order")
+    for route, page in pages.items():
+        path = route_path(route)
+        page_main = re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)
+        body = page_main[1] if page_main else ""
+        count = 0 if route == "before-the-first-ticket" else 2
+        need(len(re.findall(r"<h1[\s>]", body)) == 1 and f'href="{PAGE}"' in body,
+             "S11 heading and return route: " + path)
+        need(f'rel="canonical" href="https://plotnua.ie/{path}"' in page, "S11 canonical: " + path)
+        if LAUNCH:
+            need(f"<loc>https://plotnua.ie/{path}</loc>" in sitemap, "S11 sitemap: " + path)
+        need(len(re.findall(r"<img\b", body)) == count and body.count("AI-generated illustration by PlotNua") == count,
+             "S11 verified illustration placement: " + path)
+    need('href="https://wa.me/353834036695"' in pages["before-the-first-ticket"], "S11 PlotNua contact")
     # S12
-    ans = re.search(r'<section class="pd-section" id="short-answer".*?</section>', s, re.S)
-    need(ans, "S12 no short-answer section")
-    if ans:
-        a = ans.group(0)
-        need(s.find('id="short-answer"') < s.find('aria-labelledby="scOpenH"') and
-             s.find('<main id="pn-main">') < s.find('id="short-answer"'), "S12 the short answer is not first in <main>")
-        need(len(re.findall(r"<li>", re.search(r"<ol class=\"sc-steps\">.*?</ol>", a, re.S).group(0)
-                            if re.search(r"<ol class=\"sc-steps\">.*?</ol>", a, re.S) else "")) >= 5,
-             "S12 the first-steps checklist")
-        for t in ("#three-ways", "#room-work", "#who-brings-what", "#before-the-first-ticket"):
-            need('href="%s"' % t in a, "S12 the short answer does not link to " + t)
-        need("not legal, tax or insurance advice" in visible(a), "S12 the advice qualification")
+    ans = re.search(r'<section class="wrap" id="short-answer".*?</section>', s, re.S)
+    need(ans and 'href="' + route_path("before-the-first-ticket") + '"' in ans[0],
+         "S12 quick answer links directly to the practical guide")
+    guide = pages["before-the-first-ticket"]
+    for source in ("www.fsai.ie/business-advice/starting-a-food-business/register",
+                   "about.hse.ie/environmental-health/notify-the-hse-about-starting-a-food-business/",
+                   "allergen-information-for-non-prepacked-food"):
+        need(source in guide, "S12 official guidance route missing: " + source)
     return P
 
 
@@ -181,25 +199,25 @@ def inputs():
                 t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
                 if re.search(r'href="(?:/|\.\./)?%s' % re.escape(PAGE), t):
                     others.add(os.path.relpath(os.path.join(dp, f), ROOT))
-    return s, read("sitemap.xml"), read("discoveries.html"), read("search-index-v1.json"), others
+    return s, read("sitemap.xml"), read("discoveries.html"), read("search-index-v1.json"), others, {route: read(route_path(route)) for route in SUBPAGES}
 
 
 def prove():
-    s, sm, lib, idx, others = inputs()
+    s, sm, lib, idx, others, pages = inputs()
     if LAUNCH:
         faults = [
             ("robots back to noindex", lambda a: (a[0].replace('content="index, follow"', 'content="noindex, follow"'),) + a[1:]),
             ("sitemap entry missing", lambda a: (a[0], a[1].replace("<loc>%s</loc>" % URL, "")) + a[2:]),
             ("Library card missing", lambda a: (a[0], a[1], a[2].replace('href="%s"' % PAGE, 'href="x.html"')) + a[3:]),
-            ("search-index entry missing", lambda a: a[:3] + (a[3].replace('"%s"' % PAGE, '"x.html"'), a[4])),
+            ("search-index entry missing", lambda a: a[:3] + (a[3].replace('"%s"' % PAGE, '"x.html"'),) + a[4:]),
         ]
     else:
         faults = [
             ("robots flipped to index", lambda a: (a[0].replace('content="noindex, follow"', 'content="index, follow"'),) + a[1:]),
             ("sitemap entry", lambda a: (a[0], a[1] + "<loc>%s</loc>" % URL) + a[2:]),
             ("Library card", lambda a: (a[0], a[1], a[2] + '<a href="%s">' % PAGE) + a[3:]),
-            ("search index", lambda a: a[:3] + (a[3] + '"%s"' % PAGE, a[4])),
-            ("linked from a live page", lambda a: a[:4] + ({"discovery-a-home-for-art.html"},)),
+            ("search index", lambda a: a[:3] + (a[3] + '"%s"' % PAGE,) + a[4:]),
+            ("linked from a live page", lambda a: a[:4] + ({"discovery-a-home-for-art.html"}, a[5])),
         ]
     faults += [
         ("a mailto booking link", lambda a: (a[0].replace("</main>", '<a href="mailto:x@y.ie">Book</a></main>'),) + a[1:]),
@@ -208,13 +226,13 @@ def prove():
         ("an exemption claim", lambda a: (a[0].replace("</main>", "<p>Occasional dinners are exempt from planning.</p></main>"),) + a[1:]),
         ("a partner claim", lambda a: (a[0].replace("</main>", "<p>Our partner chefs.</p></main>"),) + a[1:]),
         ("a named supper club", lambda a: (a[0].replace("</main>", "<p>Landlover</p></main>"),) + a[1:]),
-        ("licensing caution removed", lambda a: (a[0].replace("doesn&rsquo;t settle every licensing question", "settles it"),) + a[1:]),
-        ("Model 2 caution removed", lambda a: (a[0].replace("We haven&rsquo;t yet found a verified example", "We found an example"),) + a[1:]),
+        ("licensing caution removed", lambda a: a[:5] + ({**a[5], "before-the-first-ticket": a[5]["before-the-first-ticket"].replace("doesn’t settle every licensing question", "settles it")},)),
+        ("Model 2 caution removed", lambda a: a[:5] + ({**a[5], "host-a-visiting-chef": a[5]["host-a-visiting-chef"].replace("We haven’t yet found a verified example", "We found an example")},)),
         ("H1 reverted to the hero question", lambda a: (a[0].replace("<h1>How to host a supper club at home in Ireland", "<h1>What if your home could become someone else&rsquo;s favourite restaurant?"),) + a[1:]),
         ("hero question removed", lambda a: (a[0].replace('<p class="intro">What if your home could become someone else&rsquo;s favourite restaurant? ', '<p class="intro">'),) + a[1:]),
         ("search title reverted", lambda a: (a[0].replace("<title>How to Host a Supper Club at Home in Ireland | PlotNua</title>", "<title>Home Supper Clubs | PlotNua</title>"),) + a[1:]),
         ("short answer removed", lambda a: (a[0].replace('id="short-answer"', 'id="x-answer"'),) + a[1:]),
-        ("checklist link to the practical guide removed", lambda a: (a[0].replace('(<a href="#before-the-first-ticket">what to confirm first</a>)', ''),) + a[1:]),
+        ("checklist link to the practical guide removed", lambda a: (a[0].replace('href="' + route_path("before-the-first-ticket") + '">What to check', 'href="/">What to check'),) + a[1:]),
         ("a body mailto outside scripts", lambda a: (a[0].replace('<main id="pn-main">', '<main id="pn-main"><a href="mailto:x@y.ie">Email</a>'),) + a[1:]),
         ("second H1", lambda a: (a[0].replace("</main>", "<h1>x</h1></main>"),) + a[1:]),
         ("Event structured data", lambda a: (a[0].replace('"@type": "WebPage"', '"@type": "Event"'),) + a[1:]),
@@ -223,12 +241,12 @@ def prove():
         ("AI label removed", lambda a: (a[0].replace("AI-generated illustration", "Illustration"),) + a[1:]),
         ("registration opened", lambda a: (a[0].replace("Registration isn&rsquo;t open yet.", "Register below.", 1),) + a[1:]),
     ]
-    clean = check(s, sm, lib, idx, others)
+    clean = check(s, sm, lib, idx, others, pages)
     if clean:
         print("DISC-032 PAGE PROOF · the clean page fails: %s" % clean[0]); sys.exit(1)
     missed = []
     for name, f in faults:
-        if not check(*f((s, sm, lib, idx, others))):
+        if not check(*f((s, sm, lib, idx, others, pages))):
             missed.append(name)
     if missed:
         print("DISC-032 PAGE PROOF · NOT CAUGHT: " + ", ".join(missed)); sys.exit(1)
