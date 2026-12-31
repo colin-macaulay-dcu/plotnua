@@ -58,6 +58,13 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=4">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=5">',
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=9">']
+ALLOWED_HEAD += ['<link rel="stylesheet" href="assets/identity/pn-lg-compare.css?v=1">']   # 30 Dec 2026: the garden office comparison
+# Declared head corrections (30 Dec 2026, founder instruction): each exact new line, and the snapshot line it replaces.
+HEAD_CORRECTIONS = [
+    ('<title>Garden Rooms Ireland \u2013 Compare Prices &amp; Suppliers | PlotNua</title>',
+     '<title>Garden Rooms in Ireland: Makers, Prices &amp; Rules | PlotNua</title>'),
+    ('"dateModified": "2026-12-30"', '"dateModified": "2026-11-07"')]
+COMPARE_BEGIN, COMPARE_END = "<!-- PN-LG-COMPARE v1 \u00b7 BEGIN", "<!-- PN-LG-COMPARE v1 \u00b7 END -->"
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
 GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=4"></script>',
@@ -223,6 +230,36 @@ def strip_gallery(full):
     return full[:a] + full[z:].lstrip("\n")
 
 
+def compare_region(full):
+    if full.count(COMPARE_BEGIN) != 1 or full.count(COMPARE_END) != 1: return None
+    return full.index(COMPARE_BEGIN), full.index(COMPARE_END) + len(COMPARE_END)
+
+
+def strip_compare(full):
+    r = compare_region(full)
+    return full if not r else full[:r[0]] + full[r[1]:].lstrip("\n")
+
+
+def check_compare(full):
+    """Rule P (30 Dec 2026, founder instruction): the garden office comparison, directly under the hero. It must be exactly
+    what atlas-tools/build-lg-office-compare.py writes from the published Atlas universe (its own rules and planted faults
+    run with --faults), be readable without JavaScript, and ask for nothing."""
+    r = compare_region(full)
+    if not r: return ["P the garden office comparison is missing (or repeated)"]
+    g, bad = full[r[0]:r[1]], []
+    if full[full.index(MAIN) + len(MAIN):r[0]].strip(): bad.append("P the comparison must open <main>, directly under the hero")
+    if re.search(r"<form\b|<input\b|<textarea\b|<noscript|eircode|your-plot\.html", g, re.I): bad.append("P the comparison carries a form, an input or an Eircode route")
+    if re.findall(r"<script\b[^>]*>", g) != ['<script src="assets/identity/pn-lg-compare.js?v=1" defer>']: bad.append("P the comparison runs an undeclared script")
+    if len(re.findall(r"<table\b", g)) != 1 or not 3 <= g.count('<tr role="row" class="is-') <= 6: bad.append("P one table of three to six buildings is required")
+    import importlib.util as iu
+    sp = iu.spec_from_file_location("lg_compare", os.path.join(ROOT, "atlas-tools", "build-lg-office-compare.py"))
+    m = iu.module_from_spec(sp); sp.loader.exec_module(m)
+    _p, rows, uni, holds, listed = m.load()
+    bad += ["P " + x for x in m.problems(rows, uni, holds, listed)]
+    if not bad and m.region(rows, uni, m.as_of()).rstrip("\n") != g: bad.append("P the comparison is not the builder's own output: run atlas-tools/build-lg-office-compare.py")
+    return bad
+
+
 def check_gallery(full):
     """Rule G: the on-page gallery as a unit."""
     bad = []
@@ -231,7 +268,8 @@ def check_gallery(full):
     a, z = r
     g = full[a:z]
     main = full.index(MAIN) + len(MAIN)
-    if full[main:a].strip(): bad.append("G the gallery must open <main>, before the homeowner answer")
+    # 30 Dec 2026: the declared comparison (rule P) comes first; nothing else may sit between the hero and the gallery.
+    if strip_compare(full[main:a]).strip(): bad.append("G the gallery must open <main> after the comparison, before the homeowner answer")
     byb, ans = full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
     if not (z < byb < ans):
         bad.append("G Garden Rooms must be followed by the guide and its homeowner answer")
@@ -396,7 +434,7 @@ def check_wanderlust(full):
 def check(src, base, full=None):
     bad = []
     if full is not None:
-        bad += check_gallery(full)
+        bad += check_gallery(full) + check_compare(full)
     added, added_imgs = load_added()
     try:
         head, body, post = regions(src)
@@ -404,6 +442,9 @@ def check(src, base, full=None):
         return ["H the guarded region markers are missing"]
     # H
     bh = base["head"]
+    for new, old in HEAD_CORRECTIONS:
+        if head.count(new) != 1: bad.append("H a declared head line is missing: " + new)
+        head = head.replace(new, old)
     for l in ALLOWED_HEAD:
         head = head.replace(l + "\n", "").replace(l, "")
     if re.sub(r"\s+", "", head) != re.sub(r"\s+", "", bh):
@@ -554,6 +595,13 @@ def check(src, base, full=None):
 
 
 FAULTS = [
+    ("the comparison removed", strip_compare, "P"),
+    ("the comparison moved below the gallery", lambda s: strip_compare(s).replace(GALLERY_END, GALLERY_END + "\n" + s[compare_region(s)[0]:compare_region(s)[1]], 1), "P"),
+    ("a comparison price edited by hand", lambda s: s.replace('<b class="lgc-fig">\u20ac11,250</b>', '<b class="lgc-fig">\u20ac10,250</b>', 1), "P"),
+    ("an unconfirmed VAT position shown as included", lambda s: s.replace('class="lgc-s is-unk">Not confirmed', 'class="lgc-s is-inc">Included', 1), "P"),
+    ("an Eircode route added to the comparison", lambda s: s.replace(COMPARE_END, '<a href="your-plot.html">x</a>' + COMPARE_END, 1), "P"),
+    ("something else placed between the comparison and the gallery", lambda s: s.replace(COMPARE_END, COMPARE_END + "<p>x</p>", 1), "G"),
+    ("the search title changed", lambda s: s.replace("Compare Prices &amp; Suppliers | PlotNua</title>", "x</title>", 1), "H"),
     ("the Pods cards point to a section on the Garden Buildings page again",
      lambda s: s.replace('class="lg-gx-opt lg-gx-opt--pods" href="discovery-pods-and-unusual-spaces.html"',
                          'class="lg-gx-opt lg-gx-opt--pods" href="#pods"'), "G"),
@@ -646,16 +694,22 @@ def main():
         return snapshot(sys.argv[sys.argv.index("--snapshot") + 1])
     base = json.load(open(BASE, encoding="utf-8"))
     full = open(os.path.join(ROOT, PAGE), encoding="utf-8").read()
-    src = strip_homeowner_answer(PAGE, strip_gallery(full))
+    src = strip_homeowner_answer(PAGE, strip_compare(strip_gallery(full)))
     if "--faults" in sys.argv:
         if check(src, base, full):
             print("FAULTS · the real page must pass first"); return 1
         missed = 0
         for name, fn, code in FAULTS:
             m = fn(full)
-            hit = m != full and any(b.startswith(code) for b in check(strip_homeowner_answer(PAGE, strip_gallery(m)) if gallery_region(m) else m, base, m))
+            hit = m != full and any(b.startswith(code) for b in check(strip_homeowner_answer(PAGE, strip_compare(strip_gallery(m))) if gallery_region(m) else m, base, m))
             print("  %s  %s" % ("CAUGHT" if hit else "MISSED", name)); missed += 0 if hit else 1
         print("DISC-008 GUARD FAULTS · %s — %d/%d caught" % ("OK" if not missed else "FAILED", len(FAULTS) - missed, len(FAULTS)))
+        # 30 Dec 2026: the garden office comparison's own check and planted faults, run here so that the gate's existing call
+        # covers them (the release App cannot push a workflow file).
+        import subprocess
+        for flag in ("--check", "--faults"):
+            if subprocess.run([sys.executable, os.path.join(ROOT, "atlas-tools", "build-lg-office-compare.py"), flag]).returncode:
+                print("LG OFFICE COMPARE %s · FAILED" % flag); missed += 1
         return 1 if missed else 0
     bad = check(src, base, full)
     if "--diff" in sys.argv:
@@ -664,7 +718,7 @@ def main():
     if bad:
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
-    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery first (two equal collections and the guide "
+    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the garden office comparison, then the on-page gallery (two equal collections and the guide "
           "card, its anchors, no carousel or inner scroll), the Wanderlust media only in its own product view, every other text block, link, "
           "image and id, the guide in order with its answers and next steps, one decision with Route A and no Eircode entry "
           "point, no placeholders, illustrative plan, balanced markup")

@@ -32,7 +32,7 @@ NAMES = {
 SEARCH_TITLES = {
     "neighbourhood-parcel-house": "The Neighbourhood Parcel House",
     "reinvented-interior": "The Reinvented Interior",
-    "living-in-the-garden": "Garden Rooms & Garden Homes in Ireland",
+    "living-in-the-garden": "Garden Rooms Ireland – Compare Prices & Suppliers",  # founder instruction, 30 Dec 2026
     "above-and-beyond": "Treehouses & Raised Playhouses in Ireland",
     "the-water-wall": "Rainwater Storage for Gardens in Ireland",
     "the-resourceful-garden": "Sustainable Garden Ideas for Irish Homes",
