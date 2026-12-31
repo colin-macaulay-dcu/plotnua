@@ -2080,6 +2080,226 @@ body.pn-id.pn-pd .ab-hero.pn-hero-compare .pn-compare__before .pa-annot svg{ dis
   </div>
 </footer>
 <script src="assets/identity/pn-premium.js" defer></script>
+<script>
+/* ===========================================================================
+   DISC-016 · FOUR QUESTIONS, ONE ROUTE
+   ---------------------------------------------------------------------------
+   Reads four answers, shows one of three route blocks, says why in the
+   homeowner's own terms, and filters the option cards already in the page.
 
+   WHAT IT DOES NOT DO, and G-NO-SEND proves it rather than trusting it:
+     no fetch, no XMLHttpRequest, no beacon, no form, nothing submitted;
+     no localStorage, sessionStorage, IndexedDB or cookie;
+     no My Plot write, no supplier contact, no enquiry queue;
+     no planning claim, no score, no rating, no suitability, no eligibility;
+     nothing inferred about a particular tree, foundation or load.
+
+   THE ROUTE RULE, so it can be read rather than trusted:
+     C  purpose is workspace or ambitious AND space is a small corner.
+     B  otherwise, purpose is workspace or ambitious, or route is designed.
+     A  otherwise.
+
+   WHY IT FILTERS RATHER THAN RENDERS. The cards are in the document, inside the
+   same cost firewall as every other figure on the page, and visible to a reader
+   with no JavaScript. This script hides the ones that do not fit. It never
+   writes a price.
+   =========================================================================== */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-gb]");
+  if (!root) { return; }
+
+  var qSet = root.querySelector("[data-questions]");
+  var res = root.querySelector("[data-result]");
+  var errEl = root.querySelector("[data-err]");
+  var blocks = root.querySelectorAll("[data-route-block]");
+  var cards = root.querySelectorAll(".jo");
+  var noneEl = root.querySelector("[data-opt-none]");
+  var ledeEl = root.querySelector("[data-opt-lede]");
+
+  var LABEL = {
+    play: "somewhere for children to play",
+    retreat: "a retreat or a hideaway",
+    workspace: "a workspace or a studio",
+    ambitious: "something more ambitious",
+    exploring: "a look at what is possible",
+    corner: "a small corner",
+    part: "a reasonable part of the garden",
+    plenty: "plenty of room",
+    yes: "a tree where it would go",
+    no: "no tree there"
+  };
+
+  function pick(n) {
+    var el = root.querySelector('input[name="jq-' + n + '"]:checked');
+    return el ? el.value : "";
+  }
+
+  function read() {
+    return { purpose: pick("purpose"), tree: pick("tree"),
+             space: pick("space"), route: pick("route") };
+  }
+
+  function routeOf(a) {
+    var big = (a.purpose === "workspace" || a.purpose === "ambitious");
+    if (big && a.space === "corner") { return 2; }
+    if (big || a.route === "designed") { return 1; }
+    return 0;
+  }
+
+  /* ---- why, in the homeowner's own words ------------------------------- */
+  function why(a, r) {
+    var L = [];
+    if (r === 0) {
+      L.push("You said " + (LABEL[a.purpose] || "you are exploring")
+        + (a.space && LABEL[a.space] ? ", with " + LABEL[a.space] : "")
+        + ". That is squarely what the Irish market publishes, so there are "
+        + "named products at named prices below.");
+      if (a.route === "ready") {
+        L.push("You also said you would rather see things you could actually "
+          + "order, which is what this route is.");
+      }
+      if (a.tree === "no" || a.tree === "unsure") {
+        L.push("No tree is needed for any of them. Everything below stands on "
+          + "its own legs.");
+      } else if (a.tree === "yes") {
+        L.push("There is a tree where it would go. None of the options below "
+          + "needs to touch it, but if you want it built around the tree, that "
+          + "is a conversation with an arborist first.");
+      }
+    } else if (r === 1) {
+      L.push("You said " + (LABEL[a.purpose] || "you want something designed")
+        + ". No Irish supplier we found publishes a catalogue product for that, "
+        + "so the next step is a maker rather than a basket.");
+      if (a.purpose === "workspace") {
+        L.push("A room you can work in through an Irish winter needs insulation "
+          + "and glazing, and that is the part nobody publishes a price for.");
+      }
+      if (a.purpose === "ambitious") {
+        L.push("At that scale the height question starts to bite: three metres "
+          + "overall is the figure for a structure of this kind, so a maker "
+          + "will design to it rather than around it.");
+      }
+      if (a.route === "designed") {
+        L.push("You also said you would rather have something designed for your "
+          + "garden, which is the same route.");
+      }
+      if (a.tree === "yes") {
+        L.push("With a tree on the site, bring an arborist into the "
+          + "conversation early. It changes the method, not the possibility.");
+      }
+    } else {
+      L.push("You said " + (LABEL[a.purpose] || "something substantial")
+        + ", and a small corner. Those two do not sit together yet.");
+    }
+    return L;
+  }
+
+  /* ---- show ------------------------------------------------------------ */
+  function show() {
+    var a = read();
+    var missing = [];
+    if (!a.purpose) { missing.push("what you would like it for"); }
+    if (!a.tree) { missing.push("whether there is a tree there"); }
+    if (!a.space) { missing.push("how much space you have"); }
+    if (!a.route) { missing.push("which route feels closer"); }
+    if (missing.length) {
+      errEl.textContent = "Still to answer: " + missing.join("; ") + ".";
+      return;
+    }
+    errEl.textContent = "";
+
+    var r = routeOf(a);
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = (blocks[i].getAttribute("data-route-block")
+        !== String(r));
+    }
+    var tgt = root.querySelector('[data-route-block="' + r + '"]');
+    var box = tgt.querySelector(".jr-why");
+    if (box) {
+      box.innerHTML = "";
+      var ul = document.createElement("ul");
+      why(a, r).forEach(function (t) {
+        var li = document.createElement("li");
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+
+    // Filter the cards that are already here. Route C shows none, because the
+    // honest answer there is to settle the question first.
+    var wantRoute = (r === 0) ? "ready" : (r === 1 ? "designed" : null);
+    var shown = 0;
+    for (var j = 0; j < cards.length; j++) {
+      var c = cards[j];
+      var ok = false;
+      if (wantRoute && c.getAttribute("data-route") === wantRoute) {
+        var ps = (c.getAttribute("data-purpose") || "").split(/\s+/);
+        ok = (a.purpose === "exploring") || ps.indexOf(a.purpose) > -1;
+        // A ready-made card still fits someone who has not decided the route.
+        if (!ok && a.route === "unsure" && ps.indexOf(a.purpose) > -1) {
+          ok = true;
+        }
+      }
+      c.hidden = !ok;
+      if (ok) { shown++; }
+    }
+    if (noneEl) { noneEl.hidden = (shown > 0 || r === 2); }
+    if (ledeEl) { ledeEl.hidden = (shown === 0); }
+
+    qSet.hidden = true;
+    res.hidden = false;
+    var h = res.querySelector("h3");
+    if (h && h.focus) { h.focus(); }
+  }
+
+  function change() {
+    res.hidden = true;
+    qSet.hidden = false;
+    var f = qSet.querySelector("legend");
+    if (f && f.scrollIntoView) { f.scrollIntoView({ block: "center" }); }
+  }
+
+  function reset() {
+    var ins = root.querySelectorAll('input[type="radio"]');
+    for (var i = 0; i < ins.length; i++) { ins[i].checked = false; }
+    for (var j = 0; j < blocks.length; j++) { blocks[j].hidden = true; }
+    for (var k = 0; k < cards.length; k++) { cards[k].hidden = false; }
+    if (noneEl) { noneEl.hidden = true; }
+    if (ledeEl) { ledeEl.hidden = false; }
+    errEl.textContent = "";
+    change();
+  }
+
+  /* Route C must not be a dead end: reveal the ready-made cards with an
+     honest framing, without claiming the thing to check is now settled. */
+  function checkOptions() {
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].hidden = (cards[i].getAttribute("data-route") !== "ready");
+    }
+    if (noneEl) { noneEl.hidden = true; }
+    if (ledeEl) { ledeEl.hidden = false; }
+  }
+
+  root.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || t.nodeName !== "BUTTON") { return; }
+    if (t.hasAttribute("data-check-options")) { checkOptions(); return; }
+    if (t.hasAttribute("data-show")) { show(); return; }
+    if (t.hasAttribute("data-change")) { change(); return; }
+    if (t.hasAttribute("data-reset")) { reset(); return; }
+  });
+
+  /* Enter anywhere in the question set shows the result. There is no form and
+     nothing to submit, so Enter cannot post. */
+  root.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") { return; }
+    if (!qSet || qSet.hidden) { return; }
+    ev.preventDefault();
+    show();
+  });
+})();
+</script>
 </body>
 </html>

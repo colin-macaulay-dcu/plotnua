@@ -152,7 +152,9 @@ def route_pages(stem, doc):
                                    ('raised-playhouses', 'Raised Playhouses', 'ready')]:
             yield slug, label, gallery(doc.by_id('raised-' + panel), 'ab-gallery'), '<script src="assets/discovery-gallery/ab-gallery.js?v=3" defer></script>'
         content = ''.join(doc.by_id(i) for i in ('practical-questions', 'the-one-number', 'who-builds-these', 'your-garden-brief'))
-        yield 'information', 'Treehouse Information', article(content), ''
+        tool = next(doc.html(e) for e in doc.elements if e.tag == 'script'
+                    and 'var root = document.querySelector("[data-gb]");' in doc.html(e))
+        yield 'information', 'Treehouse Information', article(content), tool
     if stem == 'discovery-the-resourceful-garden':
         for slug, label, panel in [('grow-food', 'Grow Food', 'food'), ('make-compost', 'Make Compost', 'soil'),
                                    ('store-the-harvest', 'Store the Harvest', 'store'),
