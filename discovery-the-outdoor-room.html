@@ -699,15 +699,15 @@ body.pn-id.pn-pd .or-gallery-card h4{font-size:clamp(26px,2.4vw,36px)}
 <section class="or-gallery" aria-labelledby="or-gallery-title">
   <div class="or-gallery-wrap">
     <h2 id="or-gallery-title">Explore outdoor rooms</h2>
-    <div class="or-gallery-options" role="group" aria-label="Filter installers by type" hidden>
-      <button class="or-gallery-option" type="button" data-or-category="covered" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Covered patios</strong><span>Verandas and fixed roofs</span></button>
-      <button class="or-gallery-option" type="button" data-or-category="louvred" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Louvred pergolas</strong><span>Adjustable shade and shelter</span></button>
-      <button class="or-gallery-option" type="button" data-or-category="glass" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Glass rooms</strong><span>Shelter with sliding glass sides</span></button>
-      <button class="or-gallery-option" type="button" data-or-category="kitchen" aria-pressed="false" aria-controls="or-installer-gallery"><strong>Outdoor kitchens</strong><span>Space to cook and eat outside</span></button>
+    <div class="or-gallery-options" role="navigation" aria-label="Explore outdoor room types">
+      <a class="or-gallery-option" href="discovery-the-outdoor-room-covered-patios.html"><strong>Covered patios</strong><span>Verandas and fixed roofs</span></a>
+      <a class="or-gallery-option" href="discovery-the-outdoor-room-louvred-pergolas.html"><strong>Louvred pergolas</strong><span>Adjustable shade and shelter</span></a>
+      <a class="or-gallery-option" href="discovery-the-outdoor-room-glass-rooms.html"><strong>Glass rooms</strong><span>Shelter with sliding glass sides</span></a>
+      <a class="or-gallery-option" href="discovery-the-outdoor-room-outdoor-kitchens.html"><strong>Outdoor kitchens</strong><span>Space to cook and eat outside</span></a>
     </div>
     <div class="or-gallery-heading">
       <h3 id="or-installers-title">Meet the installers</h3>
-      <a href="#lg-ch03">Before you build</a>
+      <a href="discovery-the-outdoor-room-before-you-build.html">Before you build</a>
     </div>
     <p class="or-gallery-intro">Browse by what each installer offers. Each card features one installation from their portfolio.</p>
     <div class="or-gallery-controls">
@@ -1429,44 +1429,6 @@ body.pn-id.pn-pd .or-gallery-card h4{font-size:clamp(26px,2.4vw,36px)}
 </script>
 <script src="assets/identity/pn-compare.js?v=1.3" defer></script>
 <script src="assets/identity/pn-premium.js" defer></script>
-<script id="or-gallery-script">
-(function () {
-  const gallery = document.querySelector('.or-gallery');
-  const controls = gallery.querySelector('.or-gallery-options');
-  const buttons = Array.from(controls.querySelectorAll('[data-or-category]'));
-  const installers = Array.from(gallery.querySelectorAll('[data-or-services]'));
-  const reset = gallery.querySelector('.or-gallery-reset');
-  const count = gallery.querySelector('.or-gallery-count');
-  let activeCategory = '';
 
-  function selectCategory(category) {
-    activeCategory = category;
-    buttons.forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.orCategory === category));
-    });
-    let shown = 0;
-    installers.forEach(card => {
-      const match = !category || card.dataset.orServices.split(' ').includes(category);
-      card.hidden = !match;
-      shown += Number(match);
-    });
-    count.textContent = shown + (shown === 1 ? ' installer' : ' installers');
-    reset.hidden = !category;
-  }
-
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const category = button.dataset.orCategory;
-      selectCategory(category === activeCategory ? '' : category);
-    });
-  });
-  reset.addEventListener('click', () => {
-    const active = buttons.find(button => button.dataset.orCategory === activeCategory);
-    selectCategory('');
-    if (active) active.focus();
-  });
-  controls.hidden = false;
-}());
-</script>
 </body>
 </html>

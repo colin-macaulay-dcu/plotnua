@@ -56,6 +56,7 @@
   function mount(root, C, o){
     o = o || {};
     const base = o.base || '', H = p => '#' + base + p, MORE = 'dg-more' + base;
+    const destination = (view, hash) => o.destination ? o.destination(view, base.slice(1)) + hash : hash;
     listen();
     /* EMBEDDED (21 Dec 2026): a gallery inside a longer page. o.h = heading tags { view, tile } (default h1, h2) so the page
        keeps its one h1; o.top() = the page position a range or detail opens at (default the top of the page);
@@ -215,7 +216,7 @@
         '<p class="dg-status" aria-live="polite">' + (active(s) ? '<span>' + tiles.length + ' ' + (tiles.length === 1 ? C.words.group : C.words.groups) + ' \u00B7 ' + live.length + ' ' + (live.length === 1 ? C.words.item : C.words.items) + '</span><button type="button" class="dg-clear">Clear filters</button>' : '') + '</p>' +
         (tiles.length ? '<ul class="dg-grid">' + tiles.map(t => {
           const v = C.tile(t.rep, t.g, s);
-          const href = H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id }), lc = linkedCredit(t.rep);
+          const href = destination('maker', H('/g/') + esc(t.g.key) + query(s, { sel: t.rep.id })), lc = linkedCredit(t.rep);
           const body = '<div class="dg-row"><span class="dg-item">' + esc(v.itemName) + '</span><span class="dg-price">' + priceHtml(v.price) + '</span></div>' +
             '<' + HT + ' class="dg-name">' + esc(t.g.name) + '</' + HT + '>' + (v.meta ? '<p class="dg-meta">' + v.meta + '</p>' : '') + (v.note ? '<p class="dg-note">' + v.note + '</p>' : '');
           const go = esc(C.words.viewRange) + ' <span aria-hidden="true">\u2192</span>';
@@ -237,11 +238,11 @@
       let list = g.items.map(id => items.get(id));
       const sel = st.sel && items.get(st.sel) && items.get(st.sel).group === g.key ? st.sel : null;
       if (sel) list = [items.get(sel)].concat(list.filter(i => i.id !== sel));
-      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + destination('gallery', H('/') + q) + '">\u2190 ' + esc(C.words.allLink) + '</a></nav>' +
         '<' + HV + ' class="dg-h1">' + esc(g.name) + '</' + HV + '><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
-          const href = H('/g/') + esc(g.key) + '/' + esc(it.id) + q, rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
+          const href = destination('building', H('/g/') + esc(g.key) + '/' + esc(it.id) + q), rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
           return linkedCredit(it) || (C.imageTooltips && TYPE[it.img?.kind])
             ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<' + HT + ' class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></' + HT + '>' + rest + '</div></li>'
             : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<' + HT + ' class="dg-name">' + esc(v.itemName) + '</' + HT + '>' + rest + '</a></li>';
@@ -253,7 +254,7 @@
       if (!g || !it || it.group !== g.key) { location.replace(H('/')); return; }
       const s = st.s, q = query(s), ids = g.items, i = ids.indexOf(it.id);
       const prev = i > 0 ? items.get(ids[i - 1]) : null, next = i < ids.length - 1 ? items.get(ids[i + 1]) : null;
-      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + H('/') + q + '">' + esc(C.words.allLink) + '</a> / <a href="' + H('/g/') + esc(g.key) + query(s, { sel: it.id }) + '">' + esc(g.name) + '</a></nav>' +
+      root.innerHTML = '<nav class="dg-crumb" aria-label="Breadcrumb"><a href="' + destination('gallery', H('/') + q) + '">' + esc(C.words.allLink) + '</a> / <a href="' + destination('maker', H('/g/') + esc(g.key) + query(s, { sel: it.id })) + '">' + esc(g.name) + '</a></nav>' +
         '<div class="dg-detail' + (hasImg(it) ? '' : ' is-noimg') + '">' + (hasImg(it) ? '<div>' + media(it, true) + '</div>' : '') + '<div>' + C.detail(it, g, s) +
         '<div class="dg-pn">' + (prev ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(prev.id) + q + '">\u2190 ' + esc(prev.name) + '</a>' : '<span></span>') +
         (next ? '<a href="' + H('/g/') + esc(g.key) + '/' + esc(next.id) + q + '">' + esc(next.name) + ' \u2192</a>' : '') + '</div></div></div>';
@@ -314,7 +315,7 @@
      the address) and its scroll position (kept per address, as on a gallery page). */
   function mountInline(root, X){
     const ctl = {}, keys = Object.keys(X.collections);
-    keys.forEach(k => { ctl[k] = mount(root, X.collections[k], { base: '/' + k, controlled: true, h: X.h, top: X.top, noTitle: true }); });
+    keys.forEach(k => { ctl[k] = mount(root, X.collections[k], { base: '/' + k, controlled: true, destination: X.destination, h: X.h, top: X.top, noTitle: true }); });
     /* X.switcher: one or more switches (a page may show a different one per layout, one at a time). A switch marked
        data-go="gallery" also takes the visitor down to the collection's filters and tiles. */
     const sws = [].concat(X.switcher || []).filter(Boolean);

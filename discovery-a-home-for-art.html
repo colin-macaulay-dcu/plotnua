@@ -490,18 +490,18 @@ body.pn-id.pn-pd #hfaHeroCompare .hfa-hero-art{
   <section class="hfa-options" aria-labelledby="options-title">
     <h2 id="options-title">Ways to make room for art</h2>
     <div class="cards" data-image-info-managed>
-      <button class="tile" type="button" data-option="open-your-home-to-art" aria-haspopup="dialog" aria-controls="host-panel">
+      <a class="tile" href="discovery-a-home-for-art-open-your-home-to-art.html">
         <img loading="lazy" decoding="async" src="assets/img/dfb125ba9dd7cd87.jpg" alt=""><span class="tile-info"><span class="tile-title">Open your home to art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Offer an artist a wall, storage space or an occasional viewing.</span></span>
-      </button>
-      <button class="tile" type="button" data-option="live-with-art" aria-haspopup="dialog" aria-controls="live-panel">
+      </a>
+      <a class="tile" href="discovery-a-home-for-art-live-with-art.html">
         <img loading="lazy" decoding="async" src="assets/disc023/img/art-room-possible.webp" alt="Colin MacAulay’s abstract painting above a sofa in an illustrative room."><span class="tile-info"><span class="tile-title">Live with art</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Explore a home trial, a private viewing or a short rental.</span></span>
-      </button>
-      <button class="tile" type="button" data-option="discover-and-own" aria-haspopup="dialog" aria-controls="own-panel">
+      </a>
+      <a class="tile" href="discovery-a-home-for-art-discover-and-own.html">
         <img loading="lazy" decoding="async" src="assets/img/6442d19ec2dd1df0.jpg" alt=""><span class="tile-info"><span class="tile-title">Discover &amp; own</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Find, buy or commission original Irish art for your home.</span></span>
-      </button>
-      <button class="tile" type="button" data-option="before-anything-arrives" aria-haspopup="dialog" aria-controls="guide-panel">
+      </a>
+      <a class="tile" href="discovery-a-home-for-art-before-anything-arrives.html">
         <img loading="lazy" decoding="async" src="assets/disc023/img/art-room-before.jpg" alt=""><span class="tile-info"><span class="tile-title">Practical guide</span><span class="tile-arrow" aria-hidden="true">↗</span><span class="tile-summary">Agree access, care, insurance and costs before art arrives.</span></span>
-      </button>
+      </a>
     </div>
   </section>
 <dialog class="hfa-panel" id="host-panel" aria-labelledby="host-title">
@@ -627,41 +627,19 @@ body.pn-id.pn-pd #hfaHeroCompare .hfa-hero-art{
 </script>
 <script>
 (() => {
-const tiles = [...document.querySelectorAll('.hfa-layout [data-option]')];
-function openTile(tile) {
-  const panel = document.getElementById(tile.getAttribute('aria-controls'));
-  if (!panel.open) {
-    panel.showModal();
-    panel.scrollTop = 0;
-  }
-}
-for (const tile of tiles) {
-  const panel = document.getElementById(tile.getAttribute('aria-controls'));
-  tile.addEventListener('click', () => openTile(tile));
-  panel.querySelector('.dismiss').addEventListener('click', () => panel.close());
-  panel.addEventListener('close', () => {
-    if (linkedOption() === tile) history.replaceState(null, '', location.pathname + location.search);
-    if (tile.getBoundingClientRect().top >= 0 && tile.getBoundingClientRect().bottom <= innerHeight) tile.focus({preventScroll:true});
-  });
-}
-function linkedOption() {
   const aliases = {
-    '#discover-your-property': '#open-your-home-to-art',
-    '#hfa-checks-top': '#open-your-home-to-art',
-    '#homeowner-answer': '#live-with-art'
+    'discover-your-property': 'open-your-home-to-art',
+    'hfa-checks-top': 'open-your-home-to-art',
+    'homeowner-answer': 'live-with-art'
   };
-  return tiles.find(item => '#' + item.dataset.option === (aliases[location.hash] || location.hash));
-}
-function openLinkedOption() {
-  const tile = linkedOption();
-  if (tile) {
-    const current = document.querySelector('dialog[open]');
-    if (current && current.id !== tile.getAttribute('aria-controls')) current.close();
-    openTile(tile);
+  const routes = new Set(['open-your-home-to-art', 'live-with-art', 'discover-and-own', 'before-anything-arrives']);
+  function openLegacyLink() {
+    const hash = location.hash.slice(1);
+    const route = aliases[hash] || hash;
+    if (routes.has(route)) location.replace('discovery-a-home-for-art-' + route + '.html');
   }
-}
-window.addEventListener('hashchange', openLinkedOption);
-openLinkedOption();
+  window.addEventListener('hashchange', openLegacyLink);
+  openLegacyLink();
 })();
 </script>
 <script src="assets/identity/pn-compare.js?v=1.3" defer></script>

@@ -109,7 +109,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--no-sandbox"])
     for page_html, label in [(raw, "actual"), (fixture(raw), "fixture")]:
         rendered = render_garden_retreat(page_html)
-        assert "gr-gallery.js?v=11" in rendered
+        assert "gr-gallery.js?v=12" in rendered
         for width, height in [(1280, 900), (390, 844)]:
             run(browser, rendered, label, {"width": width, "height": height})
     browser.close()

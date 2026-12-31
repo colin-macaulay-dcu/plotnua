@@ -1,11 +1,13 @@
 (() => {
   'use strict';
-  const gallery = document.getElementById('raised-gallery');
+  const gallery = document.getElementById('raised-gallery') || document.querySelector('.pn-tile-page .ab-gallery');
+  if (!gallery) return;
+  const standalone = Boolean(gallery.closest('.pn-tile-page'));
   const choices = [...gallery.querySelectorAll('[data-raised-choice]')];
   const panels = [...document.querySelectorAll('[data-raised-panel]')];
   const sort = document.getElementById('ab-sort-order');
   const grid = gallery.querySelector('#raised-ready .dg-grid');
-  const cards = [...grid.children];
+  const cards = grid ? [...grid.children] : [];
 
   function panelFor(target) {
     return target?.closest('[data-raised-panel]');
@@ -45,8 +47,8 @@
     target.scrollIntoView({ block: 'start' });
   }
 
-  sort.closest('.ab-sort').hidden = false;
-  sort.addEventListener('change', () => {
+  if (sort) sort.closest('.ab-sort').hidden = false;
+  sort?.addEventListener('change', () => {
     const mode = sort.value;
     const direction = mode === 'high' ? -1 : 1;
     const sorted = cards.slice().sort((a, b) => {
@@ -55,6 +57,8 @@
     });
     grid.append(...sorted);
   });
+
+  if (standalone) return;
 
   choices.forEach(choice => choice.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -70,6 +70,7 @@ import hashlib, os, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pn_header  # the one canonical header (global header v2, 23 Oct 2026)
+import discovery_tile_pages
 import premium_pages  # the one Premium page registry (23 Oct 2026)
 
 # PN_ROOT lets the capability proof run this exact builder against a scratch copy.
@@ -417,8 +418,18 @@ def main():
     prot_before = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in PROTECTED if (ROOT / f).exists()}
     # I6 homepage untouched by this layer
     if "PLOTNUA IDENTITY" in home or "pn-identity.css" in home: die("I6 index.html must not carry the identity layer")
+    # Tile destinations inherit the approved identity of their parent and are
+    # verified against the separate content renderer before scope checks.
+    tile_pages = dict(discovery_tile_pages.outputs(ROOT))
+    if ROOT == discovery_tile_pages.ROOT:
+        for name, expected in tile_pages.items():
+            path = ROOT / name
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+                die("I7 %s is missing or stale; run atlas-tools/discovery_tile_pages.py" % name)
     # I7 coverage
     for f in sorted(ROOT.glob("*.html")):
+        if f.name in tile_pages:
+            continue
         if f.name not in PAGES and "PLOTNUA IDENTITY v1" in f.read_text(encoding="utf-8", errors="replace"):
             die("I7 %s carries the identity markers but is not a Stage 1 page" % f.name)
         txt = f.read_text(encoding="utf-8", errors="replace")

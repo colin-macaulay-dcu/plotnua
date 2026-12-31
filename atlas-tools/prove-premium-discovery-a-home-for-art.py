@@ -98,8 +98,8 @@ def load_base():
 
 
 APPROVED_HERO = "a105bc3351a61514e0d2549e74fee88233ef3e1695f5f743215637072126a6f7"
-APPROVED_TILES = "ce3d0a284d9b0b814df28a73546cb43b86defe4086ecc421d1efe4f1d01a6369"
-APPROVED_BEHAVIOUR = "028c3fbd601a383ebe9d2374c32856bbc25da1fcf2d7304b1c13a9a49d3ed031"
+APPROVED_TILES = "0491382cbbe3ed2b4dff248ae76221078c9a118f5e68210480ad9816a199d2f3"
+APPROVED_BEHAVIOUR = "44f5d492baee1c60a6a55e29e5ee69388943b48408973427b0df1db3628bb71d"
 APPROVED_STYLE = "56f477878805695b8c981a188c017cb594fee4b02e105df4de58fe9b77f8a4e8"
 
 def pin(s, pattern, expected, label):
@@ -126,7 +126,7 @@ def main():
                 die("P1 head changed: " + key)
         pin(new, r'<header class="d-hero hfa-hero[\s\S]*?</header>', APPROVED_HERO, "P2 comparison")
         pin(new, r'<main id="pn-main">[\s\S]*?</main>', APPROVED_TILES, "P3 tile content")
-        pin(new, r'<script>\n\(\(\) => \{\nconst tiles =[\s\S]*?</script>', APPROVED_BEHAVIOUR, "P4 tile interaction")
+        pin(new, r'<script>\n\(\(\) => \{\n  const aliases =[\s\S]*?</script>', APPROVED_BEHAVIOUR, "P4 tile interaction")
         pin(new, r'<style>\n\.hfa-options\{[\s\S]*?</style>', APPROVED_STYLE, "P5 tile layout")
         tail = re.sub(r'<script\b[^>]*>[\s\S]*?</script>', '', new.split('</main>', 1)[1])
         if tail.strip() != '</body>\n</html>':

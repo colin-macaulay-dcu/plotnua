@@ -564,7 +564,7 @@ def guards(page, before=None):
     if gallery_layout:
         choices = re.search(r'<nav class="lg-gx-switch gr-gallery-switch".*?</nav>', gallery[1], re.S) if gallery else None
         routes = re.findall(r'<a class="lg-gx-opt(?: lg-gx-opt--guide)?" href="([^"]+)"', choices[0]) if choices else []
-        expected_routes = ["#/retreat/saunas", "#/retreat/hot-tubs", "#/retreat/cold-plunges", "#before-you-install"]
+        expected_routes = ["discovery-garden-retreat-" + slug + ".html" for slug in ("saunas", "hot-tubs", "cold-plunges", "before-you-install")]
         if routes != expected_routes or not guide or page.count('id="retreat-gallery"') != 1:
             errs.append("GR2 the gallery must follow the hero and offer the three categories and the installation guide")
         if re.search(r'<a class="is-(primary|secondary)"', hero):
