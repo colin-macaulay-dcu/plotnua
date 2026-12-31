@@ -26,7 +26,7 @@ NAMES = {
     "neighbourhood-parcel-house": "The Neighbourhood Parcel House",
     "your-home-on-screen": "Your Home On Screen",
     "driveway-income": "Rent Out Your Driveway",
-    "supper-club-at-home": "Start a Supper Club at Home",
+    "supper-club-at-home": "Supper Club at Home",
     "pods-and-unusual-spaces": "Garden Pods & Unusual Spaces",
 }
 SEARCH_TITLES = {

@@ -69,6 +69,166 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc032/gallery/chef-prep-concept.png",
+      "sha256": "09d80b65eda4d6280324b6fe9396a72aba0107b4b9310d61e112b30d97d107f8",
+      "bytes": 2367408,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined chef plating food in a home kitchen beside the dining room",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc032/gallery/host-room-concept.png",
+      "sha256": "4125a098db65bc8518840f8237e3068238d3541ddbc911a92f206b1db523b06f",
+      "bytes": 2277795,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined homeowner showing a visiting chef the route between the kitchen and table",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc032/gallery/visiting-chef-concept.png",
+      "sha256": "d6b20df5969be61540fb4dad6289b556dc60f231d0d5906573f2186e68c2efeb",
+      "bytes": 2540721,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined visiting chef finishing a dish while a homeowner sets the table",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc032/gallery/ticketed-table-concept.png",
+      "sha256": "5709f6535fe5ba5be3a841eda84e6c8d84943628cf8c883404393cefe83bf228",
+      "bytes": 2458143,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined homeowner setting a small dining table before a community supper",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc032/gallery/organised-evening-concept.png",
+      "sha256": "bca985a49123790d9f3be7485e9d67618ba251a0f56c85c7532b9b5eefbb1392",
+      "bytes": 2408629,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined chef and homeowner discussing the evening before guests arrive",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
       "asset": "assets/disc021/gallery/advert-concept.png",
       "sha256": "624c81b020a4a0d833f6949c3dc9e5b32eaac3ec97ea55de5506128b8f5701ca",
       "bytes": 2099420,
