@@ -232,9 +232,12 @@
   /* A range, a detail or a choice opens at the gallery: at its switch where the switch is in the gallery (desktop),
      otherwise at the collection's filters (phones, where the choices sit under the page title). */
   const anchor = () => { const d = document.getElementById('lg-gx-switch'); return d && d.offsetParent !== null ? d : root; };
+  const standalone = Boolean(root.closest('.pn-tile-page'));
+  const routePrefix = 'discovery-living-in-the-garden-';
   PNDiscoveryGallery.mountInline(root, {
-    collections: { rooms: ROOMS, homes: HOMES }, first: 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
-    top: () => anchor().getBoundingClientRect().top + window.scrollY - off()
+    collections: { rooms: ROOMS, homes: HOMES }, first: root.dataset.startCollection || 'rooms', switcher: sws, h: { view: 'h3', tile: 'h4' },
+    destination: (view, collection) => routePrefix + (view === 'gallery' ? 'garden-' + collection : view) + '.html',
+    top: () => standalone ? 0 : anchor().getBoundingClientRect().top + window.scrollY - off()
   });
   /* The guide card (21 Dec 2026): a link to #before-you-build. The page moves straight to the guide's heading (under the
      sticky header, by its scroll-margin), the address becomes #before-you-build and keyboard focus moves to the heading.
@@ -314,7 +317,7 @@
   });
 
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide');
+    const a = e.target.closest && e.target.closest('a.lg-gx-opt--guide[href="#before-you-build"]');
     if (!a || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const t = document.getElementById('before-you-build'); if (!t) return;
     e.preventDefault();

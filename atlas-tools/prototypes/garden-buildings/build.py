@@ -579,18 +579,18 @@ def write_living(data):
     nR, nH = len(data['products']), len(data['homes']['products'])
     def az(title, makers, base, word):
         return ('<div class="lg-gx-azcol"><h3>%s</h3><ul>' % html.escape(title)) + ''.join(
-            '<li><a href="#/%s/g/%s">%s</a> <span>%d %s</span></li>' % (base, html.escape(m['key']), html.escape(m['name']), len(m['products']),
+            '<li><a href="discovery-living-in-the-garden-maker.html#/%s/g/%s">%s</a> <span>%d %s</span></li>' % (base, html.escape(m['key']), html.escape(m['name']), len(m['products']),
                                                                          word if len(m['products']) == 1 else word + 's')
             for m in sorted(makers, key=lambda m: m['name'].lower())) + '</ul></div>'
     for _, pg in SHOWCASE_LINE:
         assert (ROOT / pg).is_file(), pg
     show = 'Makers with their own PlotNua showcase: ' + ', '.join('<a href="%s">%s</a>' % (pg, html.escape(n)) for n, pg in SHOWCASE_LINE) + '.'
-    choices = ('    <a class="lg-gx-opt is-on" href="#/rooms/" data-k="rooms" aria-current="true"><span class="lg-gx-t">Garden Rooms</span>'
+    choices = ('    <a class="lg-gx-opt" href="discovery-living-in-the-garden-garden-rooms.html"><span class="lg-gx-t">Garden Rooms</span>'
                '<span class="lg-gx-d">For work or leisure: offices, studios and extra space.</span><span class="lg-gx-n">%ROOMS_N%</span></a>\n'
-               '    <a class="lg-gx-opt" href="#/homes/" data-k="homes"><span class="lg-gx-t">Garden Homes</span>'
+               '    <a class="lg-gx-opt" href="discovery-living-in-the-garden-garden-homes.html"><span class="lg-gx-t">Garden Homes</span>'
                '<span class="lg-gx-d">Self-contained buildings designed for living.</span><span class="lg-gx-n">%HOMES_N%</span></a>\n'
                '    <a class="lg-gx-opt lg-gx-opt--pods" href="discovery-pods-and-unusual-spaces.html"><span class="lg-gx-t">Pods &amp; Unusual Spaces</span><span class="lg-gx-d">Glamping pods, A-frames and unusual garden retreats.</span><span class="lg-gx-n">Explore 9 designs<span aria-hidden="true"> \u2192</span></span></a>\n'
-               '    <a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build"><span class="lg-gx-t">Before you build</span>'
+               '    <a class="lg-gx-opt lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html"><span class="lg-gx-t">Before you build</span>'
                '<span class="lg-gx-d">Planning rules, costs and what to check.</span><span class="lg-gx-n">Read the guide<span aria-hidden="true"> \u2193</span></span></a>')
     sec = sec.replace('%CHOICES%', choices)
     mob = (pathlib.Path(__file__).parent / 'living-choices-m.html').read_text(encoding='utf-8').replace('%CHOICES%', choices)

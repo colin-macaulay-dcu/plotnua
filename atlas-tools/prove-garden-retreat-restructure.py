@@ -48,9 +48,9 @@ case("GR1 the comparison moved below the maker directory",
      lambda s: s.replace('id="compare"', 'id="compare-x"', 1).replace('id="could-it-work"', 'id="compare"', 1))
 if 'gr-preview litg-hero' in SRC:
     case("GR2 a product category is removed",
-         sub('class="lg-gx-opt" href="#/retreat/saunas"', 'class="other-option" href="#/retreat/saunas"'))
+         sub('class="lg-gx-opt" href="discovery-garden-retreat-saunas.html"', 'class="other-option" href="discovery-garden-retreat-saunas.html"'))
     case("GR2 a gallery card points off the page",
-         sub('href="#before-you-install"', 'href="your-plot.html"'))
+         sub('href="discovery-garden-retreat-before-you-install.html"', 'href="your-plot.html"'))
     case("GR2 the category block is no longer immediately below the hero",
          sub('<main id="pn-main">', '<main id="pn-main"><p>The gallery is further down.</p>'))
     case("GR6 the gallery UI accumulates prose",

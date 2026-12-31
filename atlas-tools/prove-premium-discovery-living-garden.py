@@ -60,8 +60,8 @@ ALLOWED_HEAD = ['<link rel="stylesheet" href="assets/identity/pn-editorial.css?v
                 '<link rel="stylesheet" href="assets/identity/pn-lg-editorial.css?v=9">']
 GALLERY_BEGIN, GALLERY_END = "<!-- PN-LG-GALLERY v1 · BEGIN", "<!-- PN-LG-GALLERY v1 · END -->"
 GALLERY_ANCHORS = ["explore-makers", "suppliers", "sg-track", "maker-index", "garden-rooms-at-a-glance"]
-GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=4"></script>',
-                   '<script src="assets/discovery-gallery/lg-gallery.js?v=7"></script>']
+GALLERY_SCRIPTS = ['<script type="application/json" id="dg-data">', '<script src="assets/discovery-gallery/pn-discovery-gallery.js?v=5"></script>',
+                   '<script src="assets/discovery-gallery/lg-gallery.js?v=9"></script>']
 GALLERY_CSS = [os.path.join(ROOT, "assets", "identity", "pn-lg-editorial.css"), os.path.join(ROOT, "assets", "discovery-gallery", "pn-discovery-gallery.css")]
 ROUTES = ["your-plot.html?discovery=garden-room", "your-plot.html?discovery=residential"]
 INBOUND = ["explore-makers", "maker-index", "planning-conditions", "discover-your-property", "suppliers", "sg-track",
@@ -281,7 +281,7 @@ def check_gallery(full):
     if full.count('class="lg-gx-opt') != 8 or full.count('<nav class="lg-gx-switch') != 2:
         bad.append("G the page must carry exactly one set of four cards per layout")
     hero = full[full.find('id="dHeroCopy"'):full.find('</header>', full.find('id="dHeroCopy"'))] if 'id="dHeroCopy"' in full else ""
-    swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*data-go="gallery"[^>]*>(.*?)</nav>', hero, re.S)
+    swm = re.search(r'<nav class="lg-gx-switch lg-gx-switch--m"[^>]*>(.*?)</nav>', hero, re.S)
     if not swm: bad.append("G the phone choices are not in the hero copy")
     else:
         # directly under the page title: nothing but the builder's marker comment between the title and the cards
@@ -293,22 +293,22 @@ def check_gallery(full):
     css = open(GALLERY_CSS[0], encoding="utf-8").read()
     if ".lg-gx-switch--m{ display:none; }" not in css or ".lg-gx-switch--d{ display:none; }" not in css:
         bad.append("G the styles do not show exactly one pair per layout")
-    opts = re.findall(r'<a class="lg-gx-opt[^"]*" href="([^"]*)" data-k="([^"]*)"[^>]*>(.*?)</a>', sw.group(1), re.S) if sw else []
-    if [(h, k) for h, k, _ in opts] != [("#/rooms/", "rooms"), ("#/homes/", "homes")]:
-        bad.append("G the switch must be exactly two choices, Garden Rooms (#/rooms/) then Garden Homes (#/homes/)")
-    elif sw and parse(sw.group(1)).links != ["#/rooms/", "#/homes/", pods_page, "#before-you-build"]:
-        bad.append("G the switch must show Garden Rooms, Garden Homes, Pods and the guide in order")
-    else:
-        shape = [re.sub(r">[^<]*<", "><", t) for _, _, t in opts]
-        if shape[0] != shape[1]: bad.append("G the two choices are not equally weighted (different markup)")
-        if "Garden Rooms" not in opts[0][2] or "Garden Homes" not in opts[1][2]: bad.append("G the choices are not labelled Garden Rooms and Garden Homes")
-        # the last card is the guide: a plain in-page link, last, to the guide's heading; never a collection (no data-k)
-        gd = re.findall(r'<a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build">(.*?)</a>', sw.group(1), re.S)
-        if len(gd) != 1 or "Before you build" not in gd[0] or "Planning rules, costs and what to check." not in gd[0]:
-            bad.append("G the last card must be the guide, linking to #before-you-build")
-        elif not sw.group(1).rstrip().endswith("</a>") or sw.group(1).rfind("lg-gx-opt--guide") < sw.group(1).rfind('data-k="homes"'):
-            bad.append("G the guide card must follow the two collections")
-        if re.search(r'lg-gx-opt--guide"[^>]*data-k=', sw.group(1)): bad.append("G the guide card must not be a collection")
+    links = parse(sw.group(1)).links if sw else []
+    expected = ["discovery-living-in-the-garden-garden-rooms.html",
+                "discovery-living-in-the-garden-garden-homes.html", pods_page,
+                "discovery-living-in-the-garden-before-you-build.html"]
+    if links != expected:
+        bad.append("G the four choices must link to the standalone pages in order")
+    elif sw:
+        opts = re.findall(r'<a class="lg-gx-opt" href="[^"]+">(.*?)</a>', sw.group(1), re.S)
+        shape = [re.sub(r">[^<]*<", "><", text) for text in opts]
+        if len(shape) != 2 or shape[0] != shape[1]:
+            bad.append("G the two choices are not equally weighted (different markup)")
+        elif "Garden Rooms" not in opts[0] or "Garden Homes" not in opts[1]:
+            bad.append("G the choices are not labelled Garden Rooms and Garden Homes")
+        gd = re.findall(r'<a class="lg-gx-opt lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html">(.*?)</a>', sw.group(1), re.S)
+        if len(gd) != 1 or "Planning rules, costs and what to check." not in gd[0]:
+            bad.append("G the last card must be the standalone guide")
         if full.count('id="before-you-build"') != 1 or not re.search(r'<h2 class="lg-byb-h" id="before-you-build">Before you build</h2>', full):
             bad.append("G the guide card's target must be the guide's heading, once")
     if re.search(r"<form\b|<input\b|<textarea\b|workers\.dev|fetch\s*\(", g, re.I): bad.append("G the gallery carries a form, input or request")
@@ -331,7 +331,7 @@ def check_gallery(full):
     az = re.search(r'<details class="lg-gx-az" id="maker-index">(.*?)</details>', g, re.S)
     if not az: bad.append("G the A-Z index is missing")
     else:
-        got = re.findall(r'<a href="#/(rooms|homes)/g/([^"]+)">', az.group(1))
+        got = re.findall(r'<a href="discovery-living-in-the-garden-maker.html#/(rooms|homes)/g/([^"]+)">', az.group(1))
         want = [("rooms", m_["key"]) for m_ in sorted(D["makers"], key=lambda m_: m_["name"].lower())] + \
                [("homes", m_["key"]) for m_ in sorted(D["homes"]["makers"], key=lambda m_: m_["name"].lower())]
         if got != want: bad.append("G the A-Z index does not list the gallery's own makers")
@@ -355,7 +355,7 @@ def check_gallery(full):
         ids = {p_["id"] for p_ in prods}
         if len(ids) != len(prods): bad.append("G %s: a building is listed twice" % kind)
         if {i for m_ in makers for i in m_["products"]} != ids: bad.append("G %s: makers and buildings disagree" % kind)
-        if not re.search(r'data-k="%s"[^>]*>.*?%d garden %s' % (kind, len(prods), "rooms" if kind == "rooms" else "homes"), g, re.S):
+        if not re.search(r'href="discovery-living-in-the-garden-garden-%s.html"[^>]*>.*?%d garden %s' % (kind, len(prods), "rooms" if kind == "rooms" else "homes"), g, re.S):
             bad.append("G %s: the choice's count is not the gallery's own" % kind)
     return bad
 
@@ -593,16 +593,16 @@ FAULTS = [
     ("the two choices made unequal", lambda s: s.replace('<span class="lg-gx-t">Garden Homes</span>', '<span class="lg-gx-t">Garden Homes</span><b>New</b>', 1), "G"),
     ("a carousel put in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg"', '<div class="pn-sg-track"></div><div class="pn-dg lg-dg"', 1), "G"),
     ("an inner scroll panel in the gallery", lambda s: s.replace('<div class="pn-dg lg-dg" id="lg-dg"', '<div class="pn-dg lg-dg" id="lg-dg" style="max-height:600px;overflow-y:auto"', 1), "G"),
-    ("a maker dropped from the A-Z index", lambda s: re.sub(r'<li><a href="#/rooms/g/[^"]+">[^<]*</a> <span>[^<]*</span></li>', '', s, count=1), "G"),
+    ("a maker dropped from the A-Z index", lambda s: re.sub(r'<li><a href="discovery-living-in-the-garden-maker.html#/rooms/g/[^"]+">[^<]*</a> <span>[^<]*</span></li>', '', s, count=1), "G"),
     ("the #suppliers anchor removed", lambda s: s.replace('<span class="lg-gx-anchor" id="suppliers"></span>', '', 1), "G"),
     ("a research note in a public name", lambda s: s.replace('"name":"The Scannal"', '"name":"The Scannal (listed under Two Bed)"', 1), "G"),
     ("a second pair of choices on phones", lambda s: s.replace('<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END -->', '<!-- PN-LG-GALLERY v1 · MOBILE CHOICES · END --><nav class="lg-gx-switch"><a class="lg-gx-opt" href="#/rooms/">Rooms</a><a class="lg-gx-opt" href="#/homes/">Homes</a></nav>', 1), "G"),
     ("the phone choices moved below the slider", lambda s: _move_mobile(s), "G"),
     ("the phone choices reworded", lambda s: s.replace('For work or leisure: offices', 'For work, leisure or living: offices', 1), "G"),
     # 21 Dec 2026 (draft follow-up): the third card, the Wanderlust feature and the guide
-    ("the guide card dropped from the desktop set", lambda s: re.sub(r'\n    <a class="lg-gx-opt lg-gx-opt--guide" href="#before-you-build">.*?</a>', '', s, count=1, flags=re.S), "G"),
-    ("the guide card pointed elsewhere", lambda s: s.replace('lg-gx-opt--guide" href="#before-you-build"', 'lg-gx-opt--guide" href="#planning-conditions"', 2), "G"),
-    ("the guide card made a collection", lambda s: s.replace('lg-gx-opt--guide" href="#before-you-build"', 'lg-gx-opt--guide" href="#before-you-build" data-k="guide"', 2), "G"),
+    ("the guide card dropped from the desktop set", lambda s: re.sub(r'\n    <a class="lg-gx-opt lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html">.*?</a>', '', s, count=1, flags=re.S), "G"),
+    ("the guide card pointed elsewhere", lambda s: s.replace('lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html"', 'lg-gx-opt--guide" href="#planning-conditions"', 2), "G"),
+    ("the guide card made a collection", lambda s: s.replace('lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html"', 'lg-gx-opt--guide" href="discovery-living-in-the-garden-before-you-build.html" data-k="guide"', 2), "G"),
     ("the guide's heading renamed", lambda s: s.replace('id="before-you-build">Before you build</h2>', 'id="guide">Before you build</h2>', 1), "G"),
     ("the phone cards moved below the title's subtitle", lambda s: s.replace('<h1>Garden Rooms in Ireland</h1>', '<h1>Garden Rooms in Ireland</h1>\n    <p class="subtitle">x</p>', 1), "G"),
     ("Wanderlust moved below the guide", lambda s: _move_wl(s), "W"),
