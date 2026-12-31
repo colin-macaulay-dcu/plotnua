@@ -548,9 +548,43 @@ def display_names():
     return {k: v['display'] for k, v in mx.DISPLAY_NAME_BY_ID.items()}
 
 
+MODEL_DETAILS = pathlib.Path(__file__).with_name('lg-model-details.json')
+
+
+def apply_model_details(data):
+    """Add specifications from Atlas and exact-model supplier checks to the existing public gallery."""
+    editorial = json.loads(MODEL_DETAILS.read_text(encoding='utf-8'))
+    universe = json.loads((ROOT / 'garden-room-recommendation-universe-v1.json').read_text(encoding='utf-8'))
+    features_by_id = {p['id']: p.get('features') or {} for p in universe['products']}
+    for p in data['products'] + data['homes']['products']:
+        features = features_by_id.get(p['id'], {})
+        specs = {}
+        area = features.get('floorArea') or {}
+        if (area.get('status') == 'Verified' and area.get('feature') == 'Internal Floor Area'
+                and type(area.get('number')) in (int, float) and area['number'] > 0 and area.get('unit') == 'm²'):
+            specs['Internal floor area'] = f"{area['number']:g} m²"
+        dimensions = features.get('externalDimensions') or {}
+        size = dimensions.get('text') or ''
+        if dimensions.get('status') in ('Verified', 'Published') and re.fullmatch(
+                r'\d+(?:\.\d+)?\s*(?:cm|mm|m|ft)?\s*[x×]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m|ft)(?: exterior)?', size):
+            specs['External dimensions'] = re.sub(r'\s*[x×]\s*', ' × ', size)
+        model = editorial.get(p['id'], {})
+        if model:
+            specs.pop('External dimensions', None)
+            if 'Supplier-listed floor area' in model['specs']:
+                specs.pop('Internal floor area', None)
+            specs.update(model['specs'])
+            p['url'] = model['source']
+            if model.get('image') and not p['img']:
+                p['img'] = model['image']
+        if specs:
+            p['specs'] = specs
+
+
 def write_living(data):
     """Write the on-page gallery into Living in the Garden, directly after <main>, replacing the previous build."""
     data = {k: v for k, v in data.items() if k != 'choices'}
+    apply_model_details(data)
     names = display_names()
     for p in data['products'] + data['homes']['products']:
         if p['id'] in names:

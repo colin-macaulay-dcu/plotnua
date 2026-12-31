@@ -85,6 +85,12 @@
      introductions for, while those introductions are switched on (D.intro, from Package N); the maker link then sits beside
      it. "Get a PlotNua discount" appears only for a confirmed, live homeowner saving with a PlotNua route to claim it
      (D.offers). Otherwise the maker link stands alone. */
+  function specifications(p){
+    if (!p.specs) return '';
+    const rows = Object.entries(p.specs).map(([label, value]) => '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>');
+    return '<div class="dg-sec"><h4>Building specifications</h4><dl>' + rows.join('') + '</dl></div>';
+  }
+
   function acts(p, g, website, extra){
     const href = p.url || website || '', q = INTRO && INTRO.products[p.id], o = OFFERS[g.key];
     const offer = o && (!o.products || o.products.indexOf(p.id) >= 0) ? o : null;
@@ -149,6 +155,7 @@
         Object.entries(p.ev).map(([k, v]) => '<dt>' + esc(k) + '</dt>' + ['f', 'm', 'l'].filter(x => v[x]).map(x => '<dd>' + esc(v[x]) + '</dd>').join('')).join('');
       return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h3 class="dg-dname">' + esc(p.name) + '</h3>' +
         '<p class="dg-dprice">' + esc(pr.fig) + '</p>' + (pr.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(pr.scope) + '</p>' : '') +
+        specifications(p) +
         (c.inc.length ? sec('Price includes', '<ul>' + c.inc.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '') +
         (c.add.length ? sec('Additional costs', '<ul>' + c.add.map(x => '<li>' + esc(x.l) + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</li>').join('') + '</ul>') : '') +
         (c.ns.length ? sec('Not stated by the maker', '<ul>' + c.ns.map(x => '<li>' + esc(x) + '</li>').join('') + '<li><span>Confirm before comparing totals.</span></li></ul>') : '') +
@@ -206,6 +213,7 @@
       const rd = r => r ? ['f', 'm', 'l'].filter(x => r[x]).map(x => '<p>' + esc(r[x]) + '</p>').join('') : '';
       return '<p class="dg-eyebrow">' + esc(g.name) + '</p><h3 class="dg-dname">' + esc(p.name) + '</h3>' +
         '<p class="dg-dprice">' + esc(p.price.fig) + '</p>' + (p.price.scope ? '<p class="dg-scope" style="margin:0 0 16px">' + esc(p.price.scope) + '</p>' : '') +
+        specifications(p) +
         (p.signals.length ? sec('Recorded as a home', '<ul>' + p.signals.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>') : '') +
         sec('What the price covers', '<p>Not recorded for this home. Confirm delivery, installation, base and connections with the maker before comparing totals.</p>') +
         (p.area || p.areaNote ? sec('Floor area', p.area ? '<p>' + esc(p.area) + '</p>' : rd(p.areaNote)) : '') +
