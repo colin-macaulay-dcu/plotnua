@@ -174,6 +174,7 @@ def route_pages(stem, doc):
             ('glass-rooms', 'Glass Rooms', 'glass'), ('outdoor-kitchens', 'Outdoor Kitchens', 'kitchen'),
         ]:
             cards = ''.join(doc.html(e) for e in grid.children if category in e.attrs.get('data-or-services', '').split())
+            cards = cards.replace('<p class="or-gallery-credit">Photograph &copy; Superior Pergola Ireland</p>', '<p class="or-gallery-credit">Image: Superior Pergola Ireland</p>')
             content = '<section class="or-gallery"><div class="or-gallery-wrap"><h2>Installer examples</h2><div class="or-gallery-grid">' + cards + '</div></div></section>'
             yield slug, label, content, ''
 
