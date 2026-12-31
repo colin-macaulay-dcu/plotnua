@@ -69,6 +69,102 @@
   "legacy_undeclared_note": "THE RATCHET. Every asset below is enumerated by path and sha256. The guard refuses any local image on a published page that is in neither records nor this list, so no NEW undeclared image can be added. The count is printed on every CI run and only ever goes down. A legacy entry is NOT a declaration, is NOT verified, is NOT authorised supplier imagery, and may not reach a product card or a supplier context.",
   "records": [
     {
+      "asset": "assets/disc021/gallery/advert-concept.png",
+      "sha256": "624c81b020a4a0d833f6949c3dc9e5b32eaac3ec97ea55de5506128b8f5701ca",
+      "bytes": 2099420,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined commercial crew using a camera and lighting in a domestic kitchen",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc021/gallery/editorial-concept.png",
+      "sha256": "6f701f07a86a5efda56e4087002f342fa6467dde99c0d50677f1b7daf4fde66f",
+      "bytes": 2698467,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "An imagined still-life shoot arranged on a dining table",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
+      "asset": "assets/disc021/gallery/listing-concept.png",
+      "sha256": "4044f8d623ef586da1b96a9e506467592615215ca9cded84d6ea4477e7b15475",
+      "bytes": 2329707,
+      "pixels": [
+        1536,
+        1024
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "A homeowner photographing a sitting room from the doorway for a location listing",
+      "depicts_named_product": false,
+      "depicts_named_organisation": false,
+      "origin": {
+        "basis": "C2PA_EMBEDDED",
+        "evidence": "Original PNG embeds a C2PA manifest identifying trainedAlgorithmicMedia."
+      },
+      "generated": {
+        "tool": "OpenAI ChatGPT image generation",
+        "date": "2026-12-31"
+      },
+      "prompt_status": "UNAVAILABLE",
+      "reference_disclosure": {
+        "status": "CREDENTIALED",
+        "statement": "Generated from text without supplied reference images. Original credential retained in the published file."
+      },
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "content_credentials": {
+        "embeds_c2pa": true
+      }
+    },
+    {
       "asset": "assets/disc027/gallery/porch-concept.png",
       "sha256": "813c096fbb97d0154aaba63ee84b0ecf77fcb67ba0ab9a30a7b67ace41619529",
       "bytes": 2963812,

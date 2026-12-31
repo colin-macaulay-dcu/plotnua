@@ -24,7 +24,7 @@ NAMES = {
     "hidden-bins": "Underground Bin Storage",
     "hidden-flood-barrier": "Flood Barriers for Homes",
     "neighbourhood-parcel-house": "The Neighbourhood Parcel House",
-    "your-home-on-screen": "Film Location Hire",
+    "your-home-on-screen": "Your Home On Screen",
     "driveway-income": "Rent Out Your Driveway",
     "supper-club-at-home": "Start a Supper Club at Home",
     "pods-and-unusual-spaces": "Garden Pods & Unusual Spaces",
@@ -41,7 +41,7 @@ SEARCH_TITLES = {
     "stay-in-the-house-you-love": "Home Lifts in Ireland: Costs, Grants & Types",
     "downsize-without-moving": "Downsize Without Moving: Reconfigure Your Home",
     "house-as-power-station": "Home Solar & Battery Storage in Ireland",
-    "your-home-on-screen": "Film Location Hire: List Your Home in Ireland",
+    "your-home-on-screen": "Your Home On Screen | Film Location Hire in Ireland",
     "driveway-income": "Rent Out Your Driveway: Driveway Income in Ireland",
     "supper-club-at-home": "How to Start a Supper Club at Home in Ireland",
 }
