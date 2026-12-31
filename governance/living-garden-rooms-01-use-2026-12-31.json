@@ -1,0 +1,408 @@
+{
+  "decision": "PN-FDR-2026-12-31-LIVING-GARDEN-ROOMS-01",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2026-12-31",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Twenty private, visually reviewed, original text-only OpenAI ImageGen concepts. Exact reviewed PDF SHA-256 b4821b18618de35f48a534da2b4e23bdf1ccfe38bbec0db515d84e3d74c82a3b; frozen candidate manifest SHA-256 9e2bdf87da3230b53da2e295c5342e41fc7864e49e0163c8c62fd813eb156383. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers; no cryptographic validation claimed.",
+  "statement": "At 19:51:57 Dublin on 31 December 2026, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 20 labelled concepts as one batch, keeping the existing gallery and listing information unchanged? I’ll continue working on the next supplier ranges either way.”",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-01-01",
+      "asset": "assets/img/1c6da4ab281f07fa.webp",
+      "sha256": "1c6da4ab281f07fac4945f02da5b645c1cccf4ec106ee2e237b4e4af79ba9ceb",
+      "atlas_product_id": "recMhESTgmvdDlR1L",
+      "collection": "rooms",
+      "organisation": "MCD Garden Sheds",
+      "product": "MCD Apex Combo",
+      "source_file": "exec-95cb1e5c-7c61-49d4-bc32-02c533e5eb14.png",
+      "original_file": "exec-95cb1e5c-7c61-49d4-bc32-02c533e5eb14.png",
+      "original_sha256": "76382da6b74ee54aa4c15b5c6e100928f00707ee9860be35b1745815eb028f79",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://mcdgardensheds.ie/apex-combo/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-02",
+      "asset": "assets/img/b348ac0ba534bf12.webp",
+      "sha256": "b348ac0ba534bf12d54f5c38086c2eda2838d551610627e938e0ad834d7b5170",
+      "atlas_product_id": "recBpLvyTixYDkdOe",
+      "collection": "rooms",
+      "organisation": "MCD Garden Sheds",
+      "product": "MCD Pent Cabin",
+      "source_file": "exec-84bbc20e-62af-4d2b-83e0-79df2ec06135.png",
+      "original_file": "exec-84bbc20e-62af-4d2b-83e0-79df2ec06135.png",
+      "original_sha256": "a9ad0c414a27ed0846eb13c7f2c771fa77bcbdf41ea398a6709f957cb743d385",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://mcdgardensheds.ie/pent-cabin/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-03",
+      "asset": "assets/img/4591a788418ab32e.webp",
+      "sha256": "4591a788418ab32eb1e765bc9417bb4f0f0f341bfb3d2a5dc26a1528324ff636",
+      "atlas_product_id": "recp4V794QSSHuM3j",
+      "collection": "rooms",
+      "organisation": "MCD Garden Sheds",
+      "product": "MCD Pent Combo",
+      "source_file": "exec-9230a43c-8f55-4651-96da-39fc51c320d7.png",
+      "original_file": "exec-9230a43c-8f55-4651-96da-39fc51c320d7.png",
+      "original_sha256": "6507afc4eac277e3e7f0cc36bc919d37582a58c59d782efafb31cc2b9ea3a340",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://mcdgardensheds.ie/pent-combo/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-04",
+      "asset": "assets/img/3a0b63a73898e778.webp",
+      "sha256": "3a0b63a73898e778ee53fb3232cf4116a0934ddc328a7d08547fd4ea667c2e70",
+      "atlas_product_id": "recAn8tKcQ79cym3o",
+      "collection": "rooms",
+      "organisation": "Jeszara Farm & Timber Products",
+      "product": "Jeszara Insulated Garden Room 10ft x 8ft — Deluxe",
+      "source_file": "exec-93f461b4-ade9-4911-bd48-17134ad456c9.png",
+      "original_file": "exec-93f461b4-ade9-4911-bd48-17134ad456c9.png",
+      "original_sha256": "d94faab252d7d9b4ee84a1174904efc0dfbb4bedebd2669e5233ab18b1ec2475",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://jeszaratimberproducts.ie/product/garden-room/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-05",
+      "asset": "assets/img/75dd62bc21729687.webp",
+      "sha256": "75dd62bc217296878c1357d8c673cbe385a67dc10883cf15962bc68655cb5a44",
+      "atlas_product_id": "recq454i8b37nHj3J",
+      "collection": "rooms",
+      "organisation": "MyModular",
+      "product": "Garden Room 15",
+      "source_file": "exec-106989d8-3930-4f34-84d5-0c49c05fd928.png",
+      "original_file": "exec-106989d8-3930-4f34-84d5-0c49c05fd928.png",
+      "original_sha256": "ed469934e6c0494ec3d249ef6a878d61fd7295885854a71a9da37b5bd447bed2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://mymodular.ie/models/garden-room-15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Published display dimensions are inconsistent; the concept makes no exact dimensional claim."
+      ]
+    },
+    {
+      "id": "GR-01-06",
+      "asset": "assets/img/e35ba45b747fd06f.webp",
+      "sha256": "e35ba45b747fd06f96984a3223c70dc67e4d62ebd266272a39df25ae716d6ab0",
+      "atlas_product_id": "recjnpx59YMsUPLkc",
+      "collection": "rooms",
+      "organisation": "Total Garden Rooms",
+      "product": "Total Garden Rooms — The Sperrin",
+      "source_file": "exec-e38a2346-a67f-4544-a81f-421305f81722.png",
+      "original_file": "exec-e38a2346-a67f-4544-a81f-421305f81722.png",
+      "original_sha256": "e95a73d6eb708a845d72ea4c0d87ee2ff2193d590e7e2d1b32bb79b306521ca9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.totalgardenrooms.com/rooms/the-sperrin-garden-room/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-07",
+      "asset": "assets/img/56c9fad3c3c91991.webp",
+      "sha256": "56c9fad3c3c91991c952e9cdef7a1718b3f9fa3fe0238ae76ff017d57d6f3681",
+      "atlas_product_id": "recRcFIkZKj31McmU",
+      "collection": "rooms",
+      "organisation": "Shanette Sheds",
+      "product": "Shanette Gold Range Home Gym — 6.2m × 4m",
+      "source_file": "exec-d6e0d1c1-4229-48bf-9b55-ae4cfbbff219.png",
+      "original_file": "exec-d6e0d1c1-4229-48bf-9b55-ae4cfbbff219.png",
+      "original_sha256": "3907764a8ac3855915d034b8fb103616ae4b212fc7b44e8590fc93f7e7936382",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://shanettesheds.ie/service/gold-range-garden-sheds/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-08",
+      "asset": "assets/img/5c76811a57e508d4.webp",
+      "sha256": "5c76811a57e508d49eef87739bb7b36f3f030c4c9ae5541b1ccd6e69337be0c0",
+      "atlas_product_id": "reccXg30m5yYP1Fon",
+      "collection": "rooms",
+      "organisation": "Iglucraft",
+      "product": "Igluoffice 2",
+      "source_file": "exec-b1c2e1ba-01ca-4c41-864d-92f567710b13.png",
+      "original_file": "exec-b1c2e1ba-01ca-4c41-864d-92f567710b13.png",
+      "original_sha256": "50ad44cdfeb2c3d2352f552e5a9a4331319e23cee5cbb89a8a0113f97c9b92ee",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://iglucraft.com/en/bespoke/office-2",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-09",
+      "asset": "assets/img/5bfe8bd8d97d529c.webp",
+      "sha256": "5bfe8bd8d97d529c057f8876e77dd9e25e6426b8a657c5d81f0dfe29a4f46998",
+      "atlas_product_id": "recbwAaAUFUWj5OvT",
+      "collection": "rooms",
+      "organisation": "Modular House",
+      "product": "Modular House — The Studio 25m²",
+      "source_file": "exec-572d08a0-d6ea-4da7-806b-d2cd76c60d3c.png",
+      "original_file": "exec-572d08a0-d6ea-4da7-806b-d2cd76c60d3c.png",
+      "original_sha256": "028f23936cfd98b39a60e1617a74f4e272e735002ebfd2adf08680ea0cafed30",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://modularhouse.ie/garden-rooms/configure/studio-25",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-10",
+      "asset": "assets/img/9092ced3629e4452.webp",
+      "sha256": "9092ced3629e445263c0c8091cd3938788e6151a85fec1b6dba796fa8b366608",
+      "atlas_product_id": "recKMy1t1NZCWrbjG",
+      "collection": "rooms",
+      "organisation": "Modular Solutions",
+      "product": "Site / Portable Office Cabin 6 × 2.3 m (RAL 7016)",
+      "source_file": "exec-1d7a72a6-606f-4f0d-8b92-0d4448c6220f.png",
+      "original_file": "exec-1d7a72a6-606f-4f0d-8b92-0d4448c6220f.png",
+      "original_sha256": "a54f010eb0b91162d7c2b60391af27c16e0c0cf97528a5737573b08976d788f3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.donedeal.ie/plantmachinery-for-sale/6m-x-2-3m-site-office-portable-office-cabin/42346391?campaign=8",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Illustration follows available product information, not an exact size or depicted installation claim."
+      ]
+    },
+    {
+      "id": "GR-01-11",
+      "asset": "assets/img/1683f26ab9ef6bb1.webp",
+      "sha256": "1683f26ab9ef6bb126d172c8dfc71a77cd33bfb108755afcc416038d8287b582",
+      "atlas_product_id": "recUBD8StpbB2OIcz",
+      "collection": "rooms",
+      "organisation": "Osses Group",
+      "product": "Garden Room – Model XXI",
+      "source_file": "exec-7f21a9e2-7665-4207-9fcc-0628988af3eb.png",
+      "original_file": "exec-7f21a9e2-7665-4207-9fcc-0628988af3eb.png",
+      "original_sha256": "b41e9b80506f7e1b731d56001b0ae66ee76cf1753863e55220124325594f4d8b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ossesgroup.eu/available-immediately",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Illustration follows available product information, not an exact size or depicted installation claim."
+      ]
+    },
+    {
+      "id": "GR-01-12",
+      "asset": "assets/img/9e00b9858038501b.webp",
+      "sha256": "9e00b9858038501b95134bead2205c4eba3b1992182606df9362a9e5fc653962",
+      "atlas_product_id": "recJSRoTiZ7nXLGOq",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod Garden Room 3.0 x 2.0 m - standard anthracite panel",
+      "source_file": "sprout-anthracite-3x2-concept.png",
+      "original_file": "sprout-anthracite-3x2-concept.png",
+      "original_sha256": "d9b5a9d85f773ea9c20471fe831992bcb1447a435618ada50190bca18d9d9b44",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://quote.sproutpod.ie/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-13",
+      "asset": "assets/img/2c2b0b311903912a.webp",
+      "sha256": "2c2b0b311903912a5c7de8d4791990dc9bde2f12807dce46b3b3406df7afebc5",
+      "atlas_product_id": "recS4ar9jaIFmsb8A",
+      "collection": "rooms",
+      "organisation": "Shomera",
+      "product": "Shomera Classic Range",
+      "source_file": "exec-5f85fd7a-bd46-4f50-98f3-2a37814948b9.png",
+      "original_file": "exec-5f85fd7a-bd46-4f50-98f3-2a37814948b9.png",
+      "original_sha256": "c51c6849247a5cbd137bc7e1117abc2e6790ada70292adaa9df67e28b5f4c680",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.shomera.ie/garden-rooms/classic-range",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-01-14",
+      "asset": "assets/img/42c5a19436fd1a50.webp",
+      "sha256": "42c5a19436fd1a50b46b41f5d0c72a770b4259306772e8ac421e1e2a6150e3b1",
+      "atlas_product_id": "recz1YQYHAmVy54tq",
+      "collection": "rooms",
+      "organisation": "Shomera",
+      "product": "Shomera For Life — Golf Studio",
+      "source_file": "exec-a90909a1-6418-42f2-99c0-e5dec0ba23a3.png",
+      "original_file": "exec-a90909a1-6418-42f2-99c0-e5dec0ba23a3.png",
+      "original_sha256": "46fd05a92e299ebf0b37a8bd03482b46a9246138cefc9664d41606751d779ab0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.shomera.ie/garden-rooms/shomera-for-life",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Interior-use concept only; no model-specific exterior geometry inferred."
+      ]
+    },
+    {
+      "id": "GR-01-15",
+      "asset": "assets/img/614958f03d13f305.webp",
+      "sha256": "614958f03d13f3052a29aa10a72af2efbafa26366b09186734ed5c5f2bc1fc65",
+      "atlas_product_id": "rechOR32AnF0SaxWD",
+      "collection": "rooms",
+      "organisation": "Shomera",
+      "product": "Shomera For Life — Spin Studio",
+      "source_file": "exec-99ee41b0-2c19-4949-8520-bc8d2881b59f.png",
+      "original_file": "exec-99ee41b0-2c19-4949-8520-bc8d2881b59f.png",
+      "original_sha256": "a6c58994060426167446c237c66a30cd4eb90659089393504de657eafbac3280",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.shomera.ie/garden-rooms/shomera-for-life",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Interior-use concept only; no model-specific exterior geometry inferred."
+      ]
+    },
+    {
+      "id": "GR-01-16",
+      "asset": "assets/img/34f1e2758496672c.webp",
+      "sha256": "34f1e2758496672c1720364804597657b759a20ddeb3f52c993685db12c2263e",
+      "atlas_product_id": "recKMPyGLGijfoF7Z",
+      "collection": "rooms",
+      "organisation": "Shomera",
+      "product": "Shomera For Life — Cinema Studio",
+      "source_file": "exec-9b36b87c-05fb-4fab-a89f-b19721b65380.png",
+      "original_file": "exec-9b36b87c-05fb-4fab-a89f-b19721b65380.png",
+      "original_sha256": "c30ac3d24bff2cdf972964ee69bccf9f8e6a6e756eb04d8e4658ff120116ae91",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.shomera.ie/garden-rooms/shomera-for-life",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Interior-use concept only; no model-specific exterior geometry inferred."
+      ]
+    },
+    {
+      "id": "GR-01-17",
+      "asset": "assets/img/2bd9d3f95573ab32.webp",
+      "sha256": "2bd9d3f95573ab32575fb98fa4ea54dbf7f8c49b37e0651711a1b9ac3656ced7",
+      "atlas_product_id": "recehpri9hsMl3Vyn",
+      "collection": "rooms",
+      "organisation": "Elm Landscaping (Garden Rooms)",
+      "product": "Elm Doughmore Studio Eco Garden Room",
+      "source_file": "exec-a7b22590-b1bc-4860-8bdf-ba1fe1eb1cce.png",
+      "original_file": "exec-a7b22590-b1bc-4860-8bdf-ba1fe1eb1cce.png",
+      "original_sha256": "8c88c566f7b135809847f2ce2d87e5cfd3632e7065aed2f8576bdaf881f0b264",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf#page=48",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Manufacturer brochure was consulted for product attributes only; underlying photo ownership is not established, so no brochure imagery is reused."
+      ]
+    },
+    {
+      "id": "GR-01-18",
+      "asset": "assets/img/6b9b21f312eb3e15.webp",
+      "sha256": "6b9b21f312eb3e151586d2953115c2a586ed9910d9af4cfb3294a7262d5f1ea2",
+      "atlas_product_id": "rec6AILkzDIDHZcO8",
+      "collection": "rooms",
+      "organisation": "Elm Landscaping (Garden Rooms)",
+      "product": "Elm Quin Contemporary Log Cabin",
+      "source_file": "exec-40c92b96-c839-4b61-9185-ec335860efae.png",
+      "original_file": "exec-40c92b96-c839-4b61-9185-ec335860efae.png",
+      "original_sha256": "ed397152b093b875e08850506dace8b1ee2af40f37506b7fe9cbb08e100d0d79",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf#page=17",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Manufacturer brochure was consulted for product attributes only; underlying photo ownership is not established, so no brochure imagery is reused."
+      ]
+    },
+    {
+      "id": "GR-01-19",
+      "asset": "assets/img/1f587864da9e9cea.webp",
+      "sha256": "1f587864da9e9ceab44123342de4a57657411ca99baede42b9ba42a0eed5654e",
+      "atlas_product_id": "recQxXVefJDxeGWZz",
+      "collection": "rooms",
+      "organisation": "Elm Landscaping (Garden Rooms)",
+      "product": "Elm Ruan Eco Garden Room",
+      "source_file": "exec-0dafbcfd-75ff-459f-a9c8-585d149f7aa5.png",
+      "original_file": "exec-0dafbcfd-75ff-459f-a9c8-585d149f7aa5.png",
+      "original_sha256": "7230862c03b2d14285fbd4a659d8a4fbe1c6a1162c771c0458b838e9330acf2a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf#page=43",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Manufacturer brochure was consulted for product attributes only; underlying photo ownership is not established, so no brochure imagery is reused."
+      ]
+    },
+    {
+      "id": "GR-01-20",
+      "asset": "assets/img/17e496de93ed4de4.webp",
+      "sha256": "17e496de93ed4de467fcdf9b91b483b3d18271d8dd1ec75cd2cd0642b82ebab1",
+      "atlas_product_id": "recN9555CIihkgea4",
+      "collection": "rooms",
+      "organisation": "Elm Landscaping (Garden Rooms)",
+      "product": "Elm Tulla Contemporary Log Cabin",
+      "source_file": "exec-31cd7796-1323-4237-9a9e-4236ea120215.png",
+      "original_file": "exec-31cd7796-1323-4237-9a9e-4236ea120215.png",
+      "original_sha256": "d72f0f562206a8901a43afdb57c13df80392f3a4b2384ad99a259fb926fb951d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://elmlandscaping.ie/wp-content/uploads/2025/07/Elm-Landscaping-Log-Cabin-Brochure-2025.pdf#page=18",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Manufacturer brochure was consulted for product attributes only; underlying photo ownership is not established, so no brochure imagery is reused."
+      ]
+    }
+  ]
+}

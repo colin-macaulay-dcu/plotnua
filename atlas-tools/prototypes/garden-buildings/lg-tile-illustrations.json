@@ -854,6 +854,272 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2026-12-31-LIVING-GARDEN-ROOMS-01",
+      "record": "governance/living-garden-rooms-01-use-2026-12-31.json",
+      "items": [
+        {
+          "id": "GR-01-01",
+          "atlas_product_id": "recMhESTgmvdDlR1L",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1c6da4ab281f07fa.webp",
+            "alt": "AI concept of a warm timber garden room and separate shed under a low dark gable roof, with French doors, narrow glazed windows and a solid storage door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-02",
+          "atlas_product_id": "recBpLvyTixYDkdOe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b348ac0ba534bf12.webp",
+            "alt": "AI concept of a warm horizontal timber single-room cabin with a dark mono-pitch roof, glazed French doors and tall narrow windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-03",
+          "atlas_product_id": "recp4V794QSSHuM3j",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4591a788418ab32e.webp",
+            "alt": "AI concept of a timber garden room and separate solid-door storage bay under a dark mono-pitch roof",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-04",
+          "atlas_product_id": "recAn8tKcQ79cym3o",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3a0b63a73898e778.webp",
+            "alt": "AI concept of a compact timber garden room with white glazed French doors and two white windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-05",
+          "atlas_product_id": "recq454i8b37nHj3J",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/75dd62bc21729687.webp",
+            "alt": "AI concept of an elongated grey insulated-panel garden room with black framing, two white barred windows and a solid entrance door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-06",
+          "atlas_product_id": "recjnpx59YMsUPLkc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e35ba45b747fd06f.webp",
+            "alt": "AI concept of a dark contemporary garden room with a recessed glazed frontage behind a deep side-enclosed canopy and timber decking",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-07",
+          "atlas_product_id": "recRcFIkZKj31McmU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/56c9fad3c3c91991.webp",
+            "alt": "AI concept of a light-grey steel panel garden room with dark low apex roof, solid entrance door and optional top-opening windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-08",
+          "atlas_product_id": "reccXg30m5yYP1Fon",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5c76811a57e508d4.webp",
+            "alt": "AI concept of a compact elongated rounded garden office with ebony timber shingles, a glazed arched door and a rounded window",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-09",
+          "atlas_product_id": "recbwAaAUFUWj5OvT",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5bfe8bd8d97d529c.webp",
+            "alt": "AI concept of a square dark composite-clad flat-roof garden studio with broad glazed doors",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-10",
+          "atlas_product_id": "recKMy1t1NZCWrbjG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9092ced3629e4452.webp",
+            "alt": "AI concept of a long anthracite portable garden office with a solid end door and two white windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-11",
+          "atlas_product_id": "recUBD8StpbB2OIcz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1683f26ab9ef6bb1.webp",
+            "alt": "AI concept of a rectangular dark panel garden room with timber accent cladding and three tall glazed bays",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-12",
+          "atlas_product_id": "recJSRoTiZ7nXLGOq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9e00b9858038501b.webp",
+            "alt": "AI concept illustration of a compact anthracite-panel garden room in a possible glazed-door and window configuration",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-13",
+          "atlas_product_id": "recS4ar9jaIFmsb8A",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2c2b0b311903912a.webp",
+            "alt": "AI concept of a possible teak-effect timber-clad Classic garden studio with recessed glazed entry",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-14",
+          "atlas_product_id": "recz1YQYHAmVy54tq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/42c5a19436fd1a50.webp",
+            "alt": "AI concept of a golf studio interior with impact screen, strike mat and projector",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-15",
+          "atlas_product_id": "rechOR32AnF0SaxWD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/614958f03d13f305.webp",
+            "alt": "AI concept of a spin studio interior with two indoor cycling bikes and large wall display",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-16",
+          "atlas_product_id": "recKMPyGLGijfoF7Z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/34f1e2758496672c.webp",
+            "alt": "AI concept of a private garden cinema interior with two-tier seating, acoustic panels and projector",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-17",
+          "atlas_product_id": "recehpri9hsMl3Vyn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2bd9d3f95573ab32.webp",
+            "alt": "AI concept of thermowood-clad garden studio with projecting dark metal canopy, glazed double doors and two tall narrow windows",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-18",
+          "atlas_product_id": "rec6AILkzDIDHZcO8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6b9b21f312eb3e15.webp",
+            "alt": "AI concept of a pale vertical timber cabin with a shallow steel roof, glazed double doors and separate solid storage door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-19",
+          "atlas_product_id": "recQxXVefJDxeGWZz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1f587864da9e9cea.webp",
+            "alt": "AI concept of a compact thermowood garden office with bold projecting timber surround and recessed grey glazed double doors",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-01-20",
+          "atlas_product_id": "recN9555CIihkgea4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/17e496de93ed4de4.webp",
+            "alt": "AI concept of pale vertical timber cabin with low shallow steel roof, two tall glazed windows and a glazed door",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
