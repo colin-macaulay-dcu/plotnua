@@ -241,13 +241,16 @@ def strip_compare(full):
 
 
 def check_compare(full):
-    """Rule P (30 Dec 2026, founder instruction): the garden office comparison, directly under the hero. It must be exactly
+    """Rule P (31 Dec 2026, founder instruction): the garden office comparison, after the gallery and guide at the end of <main>. It must be exactly
     what atlas-tools/build-lg-office-compare.py writes from the published Atlas universe (its own rules and planted faults
     run with --faults), be readable without JavaScript, and ask for nothing."""
     r = compare_region(full)
     if not r: return ["P the garden office comparison is missing (or repeated)"]
     g, bad = full[r[0]:r[1]], []
-    if full[full.index(MAIN) + len(MAIN):r[0]].strip(): bad.append("P the comparison must open <main>, directly under the hero")
+    start = full.index(MAIN) + len(MAIN)
+    end = full.index("</main>", start)
+    if not (start <= r[0] < r[1] < end) or full[r[1]:end].strip():
+        bad.append("P the comparison must close <main>, after the gallery and guide")
     if re.search(r"<form\b|<input\b|<textarea\b|<noscript|eircode|your-plot\.html", g, re.I): bad.append("P the comparison carries a form, an input or an Eircode route")
     if re.findall(r"<script\b[^>]*>", g) != ['<script src="assets/identity/pn-lg-compare.js?v=1" defer>']: bad.append("P the comparison runs an undeclared script")
     if len(re.findall(r"<table\b", g)) != 1 or not 3 <= g.count('<tr role="row" class="is-') <= 6: bad.append("P one table of three to six buildings is required")
@@ -268,8 +271,8 @@ def check_gallery(full):
     a, z = r
     g = full[a:z]
     main = full.index(MAIN) + len(MAIN)
-    # 30 Dec 2026: the declared comparison (rule P) comes first; nothing else may sit between the hero and the gallery.
-    if strip_compare(full[main:a]).strip(): bad.append("G the gallery must open <main> after the comparison, before the homeowner answer")
+    # 31 Dec 2026: nothing may sit between the hero and the gallery; comparison (rule P) follows the guide.
+    if full[main:a].strip(): bad.append("G the gallery must open <main>, directly under the hero and before the homeowner answer")
     byb, ans = full.find('id="before-you-build"'), full.find('id="homeowner-answer"')
     if not (z < byb < ans):
         bad.append("G Garden Rooms must be followed by the guide and its homeowner answer")
@@ -596,11 +599,14 @@ def check(src, base, full=None):
 
 FAULTS = [
     ("the comparison removed", strip_compare, "P"),
-    ("the comparison moved below the gallery", lambda s: strip_compare(s).replace(GALLERY_END, GALLERY_END + "\n" + s[compare_region(s)[0]:compare_region(s)[1]], 1), "P"),
+    ("the comparison moved above the gallery", lambda s: strip_compare(s).replace(MAIN, MAIN + "\n" + s[compare_region(s)[0]:compare_region(s)[1]], 1), "P"),
+    ("the comparison moved before the guide", lambda s: strip_compare(s).replace(GALLERY_END, GALLERY_END + "\n" + s[compare_region(s)[0]:compare_region(s)[1]], 1), "P"),
+    ("the comparison moved outside main", lambda s: strip_compare(s).replace("</main>", "</main>\n" + s[compare_region(s)[0]:compare_region(s)[1]], 1), "P"),
     ("a comparison price edited by hand", lambda s: s.replace('<b class="lgc-fig">\u20ac11,250</b>', '<b class="lgc-fig">\u20ac10,250</b>', 1), "P"),
     ("an unconfirmed VAT position shown as included", lambda s: s.replace('class="lgc-s is-unk">Not confirmed', 'class="lgc-s is-inc">Included', 1), "P"),
     ("an Eircode route added to the comparison", lambda s: s.replace(COMPARE_END, '<a href="your-plot.html">x</a>' + COMPARE_END, 1), "P"),
-    ("something else placed between the comparison and the gallery", lambda s: s.replace(COMPARE_END, COMPARE_END + "<p>x</p>", 1), "G"),
+    ("something else placed between the hero and the gallery", lambda s: s.replace(MAIN, MAIN + "<p>x</p>", 1), "G"),
+    ("something else placed after the comparison in main", lambda s: s.replace(COMPARE_END, COMPARE_END + "<p>x</p>", 1), "P"),
     ("the search title changed", lambda s: s.replace("Compare Prices &amp; Suppliers | PlotNua</title>", "x</title>", 1), "H"),
     ("the Pods cards point to a section on the Garden Buildings page again",
      lambda s: s.replace('class="lg-gx-opt lg-gx-opt--pods" href="discovery-pods-and-unusual-spaces.html"',
@@ -718,9 +724,9 @@ def main():
     if bad:
         for b in bad[:60]: print("FAIL " + b)
         print("DISC-008 CONTENT GUARD · REFUSED — %d problem(s)" % len(bad)); return 2
-    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the garden office comparison, then the on-page gallery (two equal collections and the guide "
+    print("DISC-008 CONTENT GUARD · OK — head, hero slider, the on-page gallery (two equal collections and the guide "
           "card, its anchors, no carousel or inner scroll), the Wanderlust media only in its own product view, every other text block, link, "
-          "image and id, the guide in order with its answers and next steps, one decision with Route A and no Eircode entry "
+          "image and id, the guide in order with its answers and next steps, then the garden office comparison, one decision with Route A and no Eircode entry "
           "point, no placeholders, illustrative plan, balanced markup")
     return 0
 

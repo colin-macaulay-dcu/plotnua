@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LIVING IN THE GARDEN · the garden office comparison directly under the hero (founder instruction, 30 Dec 2026).
+"""LIVING IN THE GARDEN · the garden office comparison at the end of the main content (founder instruction, 31 Dec 2026).
 
 Plain HTML in the page: readable without JavaScript and without an Eircode. One <table>, one row per building, laid out
 by pn-lg-compare.css as cards on phones and as side-by-side columns on wide screens.
@@ -132,11 +132,17 @@ def region(rows, uni, today):
 
 
 def put(page, reg):
-    if BEGIN in page:
-        a, z = page.index(BEGIN), page.index(END) + len(END) + 1
-        return page[:a] + reg + page[z:]
-    assert page.count(MAIN) == 1
-    return page.replace(MAIN, MAIN + reg, 1)
+    # 31 Dec 2026: the founder wants the gallery directly under the hero;
+    # retain the full comparison after the gallery and guide, inside <main>.
+    assert page.count(MAIN) == 1 and page.count('</main>') == 1
+    if BEGIN in page or END in page:
+        assert page.count(BEGIN) == 1 and page.count(END) == 1
+        a, z = page.index(BEGIN), page.index(END) + len(END)
+        assert a < z
+        if page[z:z + 1] == "\n": z += 1
+        page = page[:a] + page[z:]
+    end = page.index('</main>', page.index(MAIN))
+    return page[:end] + reg + page[end:]
 
 
 def main():

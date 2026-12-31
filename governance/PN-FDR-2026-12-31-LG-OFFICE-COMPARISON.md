@@ -1,10 +1,11 @@
 # PN-FDR-2026-12-31-LG-OFFICE-COMPARISON
 
-**Decision:** put the insulated garden office price comparison directly under the Living in the Garden hero (pull request #352).
+**Decision:** retain the insulated garden office price comparison (pull request #352) at the bottom of Living in the Garden's main content, after the image gallery and guide. The founder's later instruction on 31 December 2026 supersedes the earlier position directly under the hero.
 
 **Founder instructions**
 - 30 December 2026: make the garden-room comparison the top SEO priority. Three to six similarly sized insulated garden offices from different makers, from verified Atlas records, readable in the HTML and usable without an Eircode. New search title. Links from the price guide, homepage and Discovery Library.
 - 31 December 2026: prepare the approved comparison in #352 for the protected production release, preserving the five offices and the mobile cards, with every release check kept and production waiting for the founder's approval.
+- 31 December 2026 (after seeing the live release): “If this is to do with the SEO analytics, stick it at the bottom, not the top. This ruins the whole visual of the page”. Keep the image gallery directly below the hero; move the complete comparison after the guide, preserving the SEO anchor, data, links, and mobile cards.
 
 **Rows:** Pineca LAYLA, Loghouse ECO 4 × 3, TeachNua 20ft, Adman Multiroom 3 × 4.2, Modular House Compact. Evidence, record ids and the date each maker's page was read: `atlas-tools/lg-office-compare.json`.
 

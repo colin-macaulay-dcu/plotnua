@@ -1,6 +1,6 @@
 {
  "schema": "plotnua.lg-office-compare.v1",
- "what_this_is": "The garden office comparison directly under the Living in the Garden hero (founder instruction, 30 Dec 2026). One building per maker, about 10 to 15 m2, insulated, each an eligible Atlas record with a verified euro price and no presentation hold. Prices come from Atlas; the wording of each inclusion is taken from the Atlas record and the maker's own page, re-read on the 'checked' date. Built by atlas-tools/build-lg-office-compare.py, which refuses a row that no longer agrees with the published universe.",
+ "what_this_is": "The garden office comparison at the end of the Living in the Garden main content, after the image gallery and guide (superseding founder instruction, 31 Dec 2026). One building per maker, about 10 to 15 m2, insulated, each an eligible Atlas record with a verified euro price and no presentation hold. Prices come from Atlas; the wording of each inclusion is taken from the Atlas record and the maker's own page, re-read on the 'checked' date. Built by atlas-tools/build-lg-office-compare.py, which refuses a row that no longer agrees with the published universe.",
  "rows": [
   {
    "productId": "recX7MXMp0JZ0U02A", "gallery": "pineca-ireland",
