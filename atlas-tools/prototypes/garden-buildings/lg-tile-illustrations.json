@@ -1120,6 +1120,298 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "record": "governance/living-garden-rooms-02-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-02-01",
+          "atlas_product_id": "recYMOmbQ6p4ht9JX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b8e94400d5ecb5a4.webp",
+            "alt": "AI concept of a compact dark timber garden office with flat roof, glazed entrance and large picture window.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-02",
+          "atlas_product_id": "rec3ihCsTPfQZMXXI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4fe6e5caebc68e04.webp",
+            "alt": "AI concept of a hexagonal dark-clad glazed garden pavilion with a prominent six-sided glass lantern roof.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-03",
+          "atlas_product_id": "rec6SnouLSiZcaW6f",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/15eb05e2115f362f.webp",
+            "alt": "AI concept of a compact timber-effect garden office with one glazed door and two separate windows.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-04",
+          "atlas_product_id": "recTL63qX90OIDx4Z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c1fce260a7fbe312.webp",
+            "alt": "AI concept of a broad dark-clad garden room with two distinct sliding glass door groups.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-05",
+          "atlas_product_id": "rec8RsIScoKYgv8Xm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/23f3221b35bf6ab7.webp",
+            "alt": "AI concept of a rectangular timber-effect garden room with broad partly opened bifold door and return windows.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-06",
+          "atlas_product_id": "recpYA6pQlRsFUfIm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a3b15243761e842e.webp",
+            "alt": "AI interior concept of an unfurnished compact finished office with neutral walls, wood-effect floor, and aluminium-framed glazing.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-07",
+          "atlas_product_id": "rec0lmoob3jo4FfNg",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5ce2b752d77e2bda.webp",
+            "alt": "AI interior concept of a compact fitted office with desk, chair, integrated cabinetry, sofa and translucent privacy glazing.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-08",
+          "atlas_product_id": "recc97FOzHnBWS3CX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f6982036e64fa475.webp",
+            "alt": "AI concept illustration of Nora E (G0129) timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-09",
+          "atlas_product_id": "recerRglqc8u2qxkL",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7a414eb913b8195a.webp",
+            "alt": "AI concept illustration of Lucas B (G0131) timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-10",
+          "atlas_product_id": "recZX63NBfrzmkghd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c9603d9e702272ac.webp",
+            "alt": "AI concept illustration of Jacob E (G0139) timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-11",
+          "atlas_product_id": "recEZ2nnKMBzuHnQ6",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b5c678bff245227d.webp",
+            "alt": "AI concept illustration of Olivia (G0367) timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-12",
+          "atlas_product_id": "recP9G0xFJ6R0ic4W",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/eec76c7bf70b6082.webp",
+            "alt": "AI concept illustration of OAK 44 mm timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-13",
+          "atlas_product_id": "rec7j3UAWh2YlI5yY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d2c5d2f94a7fb943.webp",
+            "alt": "AI concept illustration of CLOCKHOUSE 34 mm timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-14",
+          "atlas_product_id": "recSZs9cj2ied4PUZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/05da2c4afa381e36.webp",
+            "alt": "AI concept illustration of DEVON 34 mm timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-15",
+          "atlas_product_id": "recNaU2YoNF4hwr81",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4cdff03185769fd6.webp",
+            "alt": "AI concept illustration of DEVON 44 mm timber garden room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-16",
+          "atlas_product_id": "recXLEgmjPEE8UIOP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8e7221f2e388c31d.webp",
+            "alt": "AI concept illustration of Loghouse Ashford 4 × 3 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-17",
+          "atlas_product_id": "rechhovW3DNf2MNKu",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a01e5d12f06616fb.webp",
+            "alt": "AI concept illustration of Loghouse Ashford 4 × 4 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-18",
+          "atlas_product_id": "rec8j5fyNSgYAbKVh",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5c1b71f9965c2e62.webp",
+            "alt": "AI concept illustration of Loghouse Mila 5 × 3 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-19",
+          "atlas_product_id": "recM0LKUQr7kCVIJm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/34771e551ce4da66.webp",
+            "alt": "AI concept illustration of Loghouse Mila 6 × 3 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-20",
+          "atlas_product_id": "recc9Z4pbHa79a232",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3c5beaa5828f8e2b.webp",
+            "alt": "AI concept illustration of Loghouse Ava 4 × 3 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-21",
+          "atlas_product_id": "recio3vgWqV6E6nWP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f9c6dff600eccff1.webp",
+            "alt": "AI concept illustration of Loghouse Ava 5 × 3 m timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-02-22",
+          "atlas_product_id": "recTtoSx6LPDVshuk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/82077e3af4f4583a.webp",
+            "alt": "AI concept illustration of Loghouse Anya 6 × 4 m (nominal) timber garden cabin.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
