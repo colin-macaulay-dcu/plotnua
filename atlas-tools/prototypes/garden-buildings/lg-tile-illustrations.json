@@ -3495,6 +3495,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-10",
+      "record": "governance/living-garden-rooms-10-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-10-01",
+          "atlas_product_id": "reccBngfWSjD3vMR9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a5a1abbb127bad14.webp",
+            "alt": "AI concept illustration of Sprout Pod 6m Teak \u2014 3m Sliding Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-02",
+          "atlas_product_id": "recGQnRl8rdrb10OT",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3ed8c055855b340c.webp",
+            "alt": "AI concept illustration of Sprout Pod 7m Composite Navy \u2014 Hidden Store, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-03",
+          "atlas_product_id": "rec24lUlKe85rkQZr",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b217c0ebdd09903d.webp",
+            "alt": "AI concept illustration of Sprout Pod 7m Siberian Larch \u2014 3m French Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-04",
+          "atlas_product_id": "recUl20yByFnlGf3c",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/581d0b03e6a55fd1.webp",
+            "alt": "AI concept illustration of Sprout Pod 7m Siberian Larch \u2014 Door + Picture Window, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-05",
+          "atlas_product_id": "rec23XrAeAQXjZOhP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/255444a5e99a86ac.webp",
+            "alt": "AI concept illustration of Sprout Pod 7m Teak \u2014 French Doors + Window, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-06",
+          "atlas_product_id": "rechjA8DWp9vpkQCU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/27622e1003497769.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Solid 3.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-07",
+          "atlas_product_id": "recQQla3qVqvygPGW",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a5ea1cad75b6483c.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Glazed 3.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-08",
+          "atlas_product_id": "rech1bMcgWKvoGOSC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d1e6d6f50edb933b.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Dwarf 3.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-09",
+          "atlas_product_id": "recbJJoG6XfPVmQaw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e29bc283d7dcd8b1.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Glazed 4.5 \u00d7 3.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-10",
+          "atlas_product_id": "recNmbK35U3CuKSGZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/653479968ebe1d4e.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Solid 4.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-11",
+          "atlas_product_id": "recPfsCrGVQPRqhDa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5996cdf4f0ae3e79.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Solid 5.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-12",
+          "atlas_product_id": "recX7QAMiJrBxhQlN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e792696b4b42a1bf.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Solid 5.5 \u00d7 3.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-13",
+          "atlas_product_id": "recUJaJaAzeZHOezH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/78dbf096823a2bb5.webp",
+            "alt": "AI concept illustration of Dominator Pressure Treated Office \u2014 Solid 7.5 \u00d7 3.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-14",
+          "atlas_product_id": "rec7C36FNJeiQYgfn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a7ee4a9ad7ccbeef.webp",
+            "alt": "AI concept illustration of Dominator Composite Pent Office \u2014 Solid 3.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-15",
+          "atlas_product_id": "recOD7UXF4dq0uDuq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6810d7e4eb61ad6b.webp",
+            "alt": "AI concept illustration of Dominator Composite Pent Office \u2014 Solid 7.5 \u00d7 3.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-16",
+          "atlas_product_id": "rec6K2sgykCb8MJkS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6fbc1ef18d39221a.webp",
+            "alt": "AI concept illustration of Dominator Classic Office with Side Canopy 5.5 \u00d7 2.5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-17",
+          "atlas_product_id": "recOBCPZVp10Sih6d",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bceda18adfc4ef30.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 3.0 x 3.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-18",
+          "atlas_product_id": "recQeFJIxr82ld90H",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/726c15ebad2170ee.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 4.0 x 2.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-19",
+          "atlas_product_id": "rec3Ef709wq0wsUN9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ee1e1c74471f861b.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 4.0 x 3.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-20",
+          "atlas_product_id": "rec1IAgtmO6bsqnBv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8d6bad2d01ec0e55.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 5.0 x 3.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-21",
+          "atlas_product_id": "rec65Ty3MUeC4ymAn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bfb821bf4b10410b.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 6.0 x 3.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-22",
+          "atlas_product_id": "recF6TUlG04EkjZAs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e7cd84d7e460fb18.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 6.0 x 4.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-23",
+          "atlas_product_id": "rec8vsGqSdavbumir",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b2a0b7cb29ffe715.webp",
+            "alt": "AI concept illustration of Sprout Pod Garden Room 7.0 x 3.0 m - standard anthracite panel, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-24",
+          "atlas_product_id": "recDzCduv5x3q1MIS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d4c829ccdcb962ca.webp",
+            "alt": "AI concept illustration of PREMIUM Garden Office 7 \u00d7 4 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-25",
+          "atlas_product_id": "recX34lTvJT2y9CVY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bb765f6e94a8e808.webp",
+            "alt": "AI concept illustration of Contemporary Garden House Grace ALU, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-26",
+          "atlas_product_id": "recLg4z2cQydV02Ky",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/082960b872f55036.webp",
+            "alt": "AI concept illustration of Corner Garden House Hansa B with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-27",
+          "atlas_product_id": "recsgMN8y8DV2On4I",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cfb4fa2f7622c70b.webp",
+            "alt": "AI concept illustration of Garden Room with Shed & Porch Super Jacob E, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-28",
+          "atlas_product_id": "recP4MFfAPeQfrRvG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5af5972dac40038c.webp",
+            "alt": "AI concept illustration of Large Corner Summer House Hansa Deluxe B, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-29",
+          "atlas_product_id": "recAq2NceovXy5f1P",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/22baa000904eac88.webp",
+            "alt": "AI concept illustration of Large Garden Room D, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-30",
+          "atlas_product_id": "rec77bRmubsyg6yOL",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9594d0d175648668.webp",
+            "alt": "AI concept illustration of Garden Office Ryan 1, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-31",
+          "atlas_product_id": "recs0H7XsOVufI4ap",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b69f8e58a526b48c.webp",
+            "alt": "AI concept illustration of Garden Room Barbados, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-32",
+          "atlas_product_id": "rec5lkqEoNRHGuXn3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/511e31e2614f20c1.webp",
+            "alt": "AI concept illustration of Modern Garden Room Trinity, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-33",
+          "atlas_product_id": "recT2DoASzrfwSgDm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6c5c18f5f572b046.webp",
+            "alt": "AI concept illustration of Corner Summer House Fargo A, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-34",
+          "atlas_product_id": "recFj5XNkQlgAdgQo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a0acb75b745959ef.webp",
+            "alt": "AI concept illustration of Garden Golf Simulator Room Sim 1, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-35",
+          "atlas_product_id": "recZKjt6uyincLYdW",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/581267acda0769c3.webp",
+            "alt": "AI concept illustration of Garden Golf Simulator Room Sim 2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-36",
+          "atlas_product_id": "recdxtMLemYPmia3L",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8341ea2c6ac8c9da.webp",
+            "alt": "AI concept illustration of Garden Gym Room Roland 2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-37",
+          "atlas_product_id": "recps04FNsKlopszs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/78fda996f1fecb50.webp",
+            "alt": "AI concept illustration of Garden Gym Room Roland 3, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-38",
+          "atlas_product_id": "recI5kYLShcneUIs8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e5a7264a3859353a.webp",
+            "alt": "AI concept illustration of Garden House Dean with WC and Side Shed, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-39",
+          "atlas_product_id": "recdFhlMLdM8H81Ij",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/73ec67edbdd34374.webp",
+            "alt": "AI concept illustration of Garden House Hansa Studio XXL with Spacious Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-40",
+          "atlas_product_id": "recXte1rzrrNGFLf4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bf0f9fde2c236a60.webp",
+            "alt": "AI concept illustration of Garden House Mark, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-41",
+          "atlas_product_id": "recLxYfzOghqV7Er8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fc5440b7e5d26995.webp",
+            "alt": "AI concept illustration of Garden House Martin 1 with Porch and Toilet, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-42",
+          "atlas_product_id": "recJw2eZmsMUZOCKh",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/22aa3eb38be966fc.webp",
+            "alt": "AI concept illustration of Garden House Mia 1 with Shower and Toilet, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-43",
+          "atlas_product_id": "recBo2syeTpdt1pq8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/19b06d3c89bfb8cc.webp",
+            "alt": "AI concept illustration of Garden House Paradise A with Porch and Terrace, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-44",
+          "atlas_product_id": "recKEvzfeojtRYUeB",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a433d8a500b900c2.webp",
+            "alt": "AI concept illustration of Garden House Paradise B with Large Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-45",
+          "atlas_product_id": "recr3iKcGfovQ89IX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d523f0da8c974755.webp",
+            "alt": "AI concept illustration of Garden Log Cabin Sweden A with Shower Room, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-46",
+          "atlas_product_id": "recXjnThLhyeZxRH4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a1dcbcec00a8f43b.webp",
+            "alt": "AI concept illustration of Garden Office Room Roland 1, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-47",
+          "atlas_product_id": "recbdz0iT8UJbK9Dp",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6f2fc1dbaf135a35.webp",
+            "alt": "AI concept illustration of Garden Room Aruba, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-48",
+          "atlas_product_id": "recTRD5b10gxD2yDP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9fad993b322c0046.webp",
+            "alt": "AI concept illustration of Garden Room Hansa Lounge XXL Pool Edition, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-49",
+          "atlas_product_id": "recU4arbWMrit65S9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/02bc82c510829c42.webp",
+            "alt": "AI concept illustration of Garden Room Liam Plus with Side Shed, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-10-50",
+          "atlas_product_id": "recsMmTBKHHyMt0Sn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/460fae8443ac9e22.webp",
+            "alt": "AI concept illustration of Garden Summer House Armin with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
