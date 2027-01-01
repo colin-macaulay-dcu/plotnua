@@ -1,0 +1,318 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifteen private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 9feb4eadba6c3646080c0dc566ffdb9c31e2f18940f6664d4208e60fbdd3191f; frozen candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-08-01",
+      "asset": "assets/img/98e253b85a1527d1.webp",
+      "sha256": "98e253b85a1527d17ef16ef2e9fdfb2272e0ffb92544cda84daaefdc576578fa",
+      "atlas_product_id": "recsgAs9snaK2MAfa",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 3m x 5.2m",
+      "source_file": "exec-c57f7ed2-2754-478f-842a-3b4f1df1174b.png",
+      "original_file": "exec-c57f7ed2-2754-478f-842a-3b4f1df1174b.png",
+      "original_sha256": "a1a2c0d13185c35036695c14de568a30916fb09d23e51b97a7c8308ce56b9939",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-02",
+      "asset": "assets/img/ea2fb2bd64cd468d.webp",
+      "sha256": "ea2fb2bd64cd468dbf8d889672b3fbe6cecc7a5a87034c636f5e01fdf52a7559",
+      "atlas_product_id": "recA0HnNkzltWWhzi",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 4m x 4.2m",
+      "source_file": "exec-db4ac382-79e2-4d65-9a11-7454071d59d7.png",
+      "original_file": "exec-db4ac382-79e2-4d65-9a11-7454071d59d7.png",
+      "original_sha256": "e34cdbdc632702413bc0b13eafcbb6eb1d9cd6aa5bb1e3707c2dd1b1fba50a76",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-03",
+      "asset": "assets/img/1176dbd51d9a2c45.webp",
+      "sha256": "1176dbd51d9a2c453c223e546fddf1302e18392120fc7712f4ca965cb7616096",
+      "atlas_product_id": "recnbJjoXIbfxOgk2",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 3m x 6.2m",
+      "source_file": "exec-6105cbe4-28b6-4062-8caa-df5f47fbb5ac.png",
+      "original_file": "exec-6105cbe4-28b6-4062-8caa-df5f47fbb5ac.png",
+      "original_sha256": "e2dd34dfd587600557a8adaaab899f99dc84a28971ef5c0a80020ae55abb6078",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-04",
+      "asset": "assets/img/0b523e3c50e20eba.webp",
+      "sha256": "0b523e3c50e20eba6e807dd085b6fdd57fe762cc774dbb2509f0a98a436e397f",
+      "atlas_product_id": "rechMRoBym2H90To9",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 4m x 5.2m",
+      "source_file": "exec-4db67a1a-44e9-4831-9d15-efea3b3dadcc.png",
+      "original_file": "exec-4db67a1a-44e9-4831-9d15-efea3b3dadcc.png",
+      "original_sha256": "88d4ccaff28c87b33859addc4c863c4a0aa64a4e08a4b7c3766c102e78730634",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-05",
+      "asset": "assets/img/21a057434bf6770c.webp",
+      "sha256": "21a057434bf6770c052231012a1c8ae06963ee393820a627a4d4c4b8a11cd01a",
+      "atlas_product_id": "recWPmFXg8981XQtw",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 4m x 6.2m",
+      "source_file": "exec-00bc0527-0025-44de-8873-9d56381f8488.png",
+      "original_file": "exec-00bc0527-0025-44de-8873-9d56381f8488.png",
+      "original_sha256": "c0322f776f86f9ed2b3485cf1481593b44fc05f3cdb3b6ee44e0d5e3fae1b635",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-06",
+      "asset": "assets/img/a018cc00ed732ba4.webp",
+      "sha256": "a018cc00ed732ba4376e75c68f54bce4b56a6f971feef2d696961a5e1bb8b928",
+      "atlas_product_id": "recaGNRHjWWXqcX52",
+      "collection": "rooms",
+      "organisation": "Adman Steel Sheds",
+      "product": "Multiroom Garden Room 3m x 9.2m",
+      "source_file": "exec-3e3e7f7a-19ad-4ab3-8185-b5f14104829f.png",
+      "original_file": "exec-3e3e7f7a-19ad-4ab3-8185-b5f14104829f.png",
+      "original_sha256": "6874a54d3ad4c1d940c95ad49b065fa3d20b3f7ead4a6fb69495dbcf78fe463a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://admansteelsheds.com/sheds/garden-room/; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=14; https://admansteelsheds.com/wp-content/uploads/2023/12/Adman-Brochure-ROI-OCT-2026-Low-Res.pdf#page=15",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal size, standard one pedestrian door and two or three windows, tile-effect roof, gable height and material from October 2026 ROI catalogue; placement and colours are flexible configuration choices, not exact supplier photographs."
+      ]
+    },
+    {
+      "id": "GR-08-07",
+      "asset": "assets/img/ff5f8d2866425220.webp",
+      "sha256": "ff5f8d286642522037272e85deb00ac614e231fa03f7e8705c149085e4d81cfd",
+      "atlas_product_id": "recMklMPlZN6DAmwc",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Premium Composite Garden Room 4m \u00d7 3m",
+      "source_file": "exec-ce7dd578-ace1-44cb-9aef-cd97c9f0e610.png",
+      "original_file": "exec-ce7dd578-ace1-44cb-9aef-cd97c9f0e610.png",
+      "original_sha256": "18a05f48d6d077a52054bd957cc68abbb5f068e6de8d36294b048d400c1a271f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-3.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-08",
+      "asset": "assets/img/71018d1f90cbc136.webp",
+      "sha256": "71018d1f90cbc136bbf8e3166b84b80fdb5f058e7af11d4f6daf96406790786c",
+      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Premium Composite Garden Room 5m \u00d7 3m",
+      "source_file": "exec-49289ed6-10be-4202-a762-1a363006356a.png",
+      "original_file": "exec-49289ed6-10be-4202-a762-1a363006356a.png",
+      "original_sha256": "2f9444bab542629d769de4e0e9b1fcc2bfacf21dd6afe9b5dcdd981de3da742c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-3.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-09",
+      "asset": "assets/img/650ea06015173c37.webp",
+      "sha256": "650ea06015173c37aac8070785d4343332b0c108dbfc65d0e248c2f6eb9f6246",
+      "atlas_product_id": "rec8hgSQtX38xqHdZ",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Premium Composite Garden Room 5m \u00d7 4m",
+      "source_file": "exec-f91946a3-7419-4df3-b05e-ad952b15959b.png",
+      "original_file": "exec-f91946a3-7419-4df3-b05e-ad952b15959b.png",
+      "original_sha256": "19d3274fe6ac5f84bf4c5d095cebf5719f37a32f061020bb512e0b32e3ff5dfd",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-3.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-10",
+      "asset": "assets/img/3fb0e5a806f013d5.webp",
+      "sha256": "3fb0e5a806f013d5eac3e018fb4b311b357e3accef9c3a048ab17fd4fad8fb2b",
+      "atlas_product_id": "rechrLK9CR0ukDXrY",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Premium Composite Garden Room 5m \u00d7 5m",
+      "source_file": "exec-60f2e1c7-058b-4e0e-9459-38ec1720acb8.png",
+      "original_file": "exec-60f2e1c7-058b-4e0e-9459-38ec1720acb8.png",
+      "original_sha256": "b7c59310fd8f0bc619932d22e6418e5bb791340041064b95121d1e987676ace0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-3.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-11",
+      "asset": "assets/img/3869e7fec5078eea.webp",
+      "sha256": "3869e7fec5078eea569c920808be76527542fa7712955e0c5f31d1128e469ef6",
+      "atlas_product_id": "recCF6Fdi2i1Qo04Z",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Value Timber Garden Room 3m \u00d7 3m",
+      "source_file": "exec-e05b59ae-52be-4764-ae29-fa82374a3a3f.png",
+      "original_file": "exec-e05b59ae-52be-4764-ae29-fa82374a3a3f.png",
+      "original_sha256": "35818b46b42432e499bcb4b0825459cb9125dd3fd43f6056ad4d6ccbe5913077",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-1-1024x683.png; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-9.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-12",
+      "asset": "assets/img/2073ec56f1054bf3.webp",
+      "sha256": "2073ec56f1054bf38fc6f450c5a517cd037bf96ba2019e68e05839a00cb7d9b1",
+      "atlas_product_id": "recXNnHMEexJKnLGA",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Value Timber Garden Room 4m \u00d7 3m",
+      "source_file": "exec-b956b0b2-ec12-4146-acc4-b98e98866a84.png",
+      "original_file": "exec-b956b0b2-ec12-4146-acc4-b98e98866a84.png",
+      "original_sha256": "e601122d05144ced6bf9263649bfc42d8549d036bf34e9ae51aa64af3e5b0a44",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-1-1024x683.png; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-9.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-13",
+      "asset": "assets/img/06645b583eaf2e83.webp",
+      "sha256": "06645b583eaf2e83b41c2317b26406d89b203a600eb360411d36799e44c21943",
+      "atlas_product_id": "reccTIKHePHQoK7XX",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Value Timber Garden Room 5m \u00d7 3m",
+      "source_file": "exec-a8a6a40b-f980-4d1c-bd5e-16a44a459ae3.png",
+      "original_file": "exec-a8a6a40b-f980-4d1c-bd5e-16a44a459ae3.png",
+      "original_sha256": "a8f17d48dd05822a15a8d9310762b2cd9b2cf11f9c2e8b1aa59cde9332b03504",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-1-1024x683.png; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-9.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-14",
+      "asset": "assets/img/bd570b937cf8f7db.webp",
+      "sha256": "bd570b937cf8f7dbf4764632f466e18c459b563ea83eba966683822524e190c0",
+      "atlas_product_id": "reclM4VYSSq9lsMtp",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Value Timber Garden Room 5m \u00d7 4m",
+      "source_file": "exec-03449292-043c-4ea9-9e02-ead7e22729ea.png",
+      "original_file": "exec-03449292-043c-4ea9-9e02-ead7e22729ea.png",
+      "original_sha256": "436c7d449091757b560bff3e125fba369faa7f594b02683c6c5427b6b6f178a4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-1-1024x683.png; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-9.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    },
+    {
+      "id": "GR-08-15",
+      "asset": "assets/img/21b1121cd9604096.webp",
+      "sha256": "21b1121cd96040966083d65f0301ad0d3b37ce2d3612a81e84c898dd876d76ac",
+      "atlas_product_id": "rec7SV0aGZjcDYmF7",
+      "collection": "rooms",
+      "organisation": "East Coast Carpentry",
+      "product": "Value Timber Garden Room 5m \u00d7 5m",
+      "source_file": "exec-be53da4d-6f30-41b0-8ff3-7c561bf05669.png",
+      "original_file": "exec-be53da4d-6f30-41b0-8ff3-7c561bf05669.png",
+      "original_sha256": "33282886046873514a648d5bd358fb0095cd8fc9be68c5392541faebcf3f4547",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://eastcoastcarpentry.ie/services/garden-rooms/; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-1-1024x683.png; https://eastcoastcarpentry.ie/wp-content/uploads/2026/07/garden-room-9.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Model-specific nominal footprint, standard door/window counts and the specified exterior finish from the maker's range table; actual photographed installation illustrates family material and shape, exact position/size of glazing and finish may vary in bespoke builds. No optional shed doors or extras included."
+      ]
+    }
+  ]
+}

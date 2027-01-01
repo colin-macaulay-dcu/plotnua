@@ -75491,6 +75491,831 @@
         "date": "2027-01-01",
         "attests": "At 12:11:31 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 17 images\u201d in reply to the question: \u201cApprove these 17 new illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/39ed0bdf69adb133.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
       }
+    },
+    {
+      "asset": "assets/img/98e253b85a1527d1.webp",
+      "sha256": "98e253b85a1527d17ef16ef2e9fdfb2272e0ffb92544cda84daaefdc576578fa",
+      "bytes": 165448,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-01): Adman Steel Sheds \u2014 Multiroom Garden Room 3m x 5.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recsgAs9snaK2MAfa",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. 3 metre gable end width, 5.2 metre long rectangular side wall, 2.7m roof ridge and 2.1m eaves, modest pitch. Goosewing light-grey horizontal ribbed metal cladding and charcoal roof. Two windows exactly: one narrow window on visible gabled short end, one rectangular vertical window beside single pedestrian entrance on long wall. Show left-front oblique angle.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-c57f7ed2-2754-478f-842a-3b4f1df1174b.png",
+        "sha256": "a1a2c0d13185c35036695c14de568a30916fb09d23e51b97a7c8308ce56b9939",
+        "bytes": 2549331,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "98e253b85a1527d17ef16ef2e9fdfb2272e0ffb92544cda84daaefdc576578fa"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recsgAs9snaK2MAfa on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/98e253b85a1527d1.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/ea2fb2bd64cd468d.webp",
+      "sha256": "ea2fb2bd64cd468dbf8d889672b3fbe6cecc7a5a87034c636f5e01fdf52a7559",
+      "bytes": 202748,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-02): Adman Steel Sheds \u2014 Multiroom Garden Room 4m x 4.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recA0HnNkzltWWhzi",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. Nearly square four metre gable width and 4.2m long, 2.9m ridge/2.1m eaves so clearly higher pitched roof. Merlin medium cool grey horizontal profiled metal siding with dark corners, two windows exactly: one vertical window in visible gable end, one on the long wall toward left of single entry door. Shallow rightward angle.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-db4ac382-79e2-4d65-9a11-7454071d59d7.png",
+        "sha256": "e34cdbdc632702413bc0b13eafcbb6eb1d9cd6aa5bb1e3707c2dd1b1fba50a76",
+        "bytes": 2748126,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "ea2fb2bd64cd468dbf8d889672b3fbe6cecc7a5a87034c636f5e01fdf52a7559"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recA0HnNkzltWWhzi on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/ea2fb2bd64cd468d.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/1176dbd51d9a2c45.webp",
+      "sha256": "1176dbd51d9a2c453c223e546fddf1302e18392120fc7712f4ca965cb7616096",
+      "bytes": 161672,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-03): Adman Steel Sheds \u2014 Multiroom Garden Room 3m x 6.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recnbJjoXIbfxOgk2",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. Narrow elongated 3m gable end and 6.2m long wall, 2.7m ridge and 2.1m eaves. Goosewing pale grey siding and charcoal tile-effect roof. One rectangular window in gable end, one on long side left of single part glazed door. Rest of long wall solid. Entire structure from right-front oblique.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-6105cbe4-28b6-4062-8caa-df5f47fbb5ac.png",
+        "sha256": "e2dd34dfd587600557a8adaaab899f99dc84a28971ef5c0a80020ae55abb6078",
+        "bytes": 2690044,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "1176dbd51d9a2c453c223e546fddf1302e18392120fc7712f4ca965cb7616096"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recnbJjoXIbfxOgk2 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/1176dbd51d9a2c45.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/0b523e3c50e20eba.webp",
+      "sha256": "0b523e3c50e20eba6e807dd085b6fdd57fe762cc774dbb2509f0a98a436e397f",
+      "bytes": 159908,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-04): Adman Steel Sheds \u2014 Multiroom Garden Room 4m x 5.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "rechMRoBym2H90To9",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. Four metre gable end width, length 5.2m, ridge height 2.9m, wall height 2.1m. Anthracite horizontal PVC coated steel siding, dark tile-effect roof. One rectangular window beside single pedestrian entry on long side, one window on near short gabled end, no other openings. Eye-level front-left perspective.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-4db67a1a-44e9-4831-9d15-efea3b3dadcc.png",
+        "sha256": "88d4ccaff28c87b33859addc4c863c4a0aa64a4e08a4b7c3766c102e78730634",
+        "bytes": 2576321,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "0b523e3c50e20eba6e807dd085b6fdd57fe762cc774dbb2509f0a98a436e397f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rechMRoBym2H90To9 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/0b523e3c50e20eba.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/21a057434bf6770c.webp",
+      "sha256": "21a057434bf6770c052231012a1c8ae06963ee393820a627a4d4c4b8a11cd01a",
+      "bytes": 156460,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-05): Adman Steel Sheds \u2014 Multiroom Garden Room 4m x 6.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recWPmFXg8981XQtw",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. Four metre gabled short end, 6.2m long, 2.9m ridge, 2.1m wall. Light grey Goosewing steel siding and anthracite roof and trims. Two windows exactly: one on gable end, one long side opposite single part glazed door, visibly elongated 6.2 metres. Natural private garden, shallow front-right angle.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-00bc0527-0025-44de-8873-9d56381f8488.png",
+        "sha256": "c0322f776f86f9ed2b3485cf1481593b44fc05f3cdb3b6ee44e0d5e3fae1b635",
+        "bytes": 2610084,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "21a057434bf6770c052231012a1c8ae06963ee393820a627a4d4c4b8a11cd01a"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recWPmFXg8981XQtw on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/21a057434bf6770c.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/a018cc00ed732ba4.webp",
+      "sha256": "a018cc00ed732ba4376e75c68f54bce4b56a6f971feef2d696961a5e1bb8b928",
+      "bytes": 164536,
+      "pixels": [
+        1200,
+        614
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-06): Adman Steel Sheds \u2014 Multiroom Garden Room 3m x 9.2m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recaGNRHjWWXqcX52",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Independent ultra-photorealistic architectural concept image for a real Irish steel garden room size, grounded in manufacturer product and catalogue details, an original scene not a supplier photograph. Full building visible in a modest realistic Irish back garden, human eye-level three-quarter view, credible scale, natural cloudy daylight, authentic profiled PVC-coated horizontal steel wall panels (not woodgrain or rendered walls), charcoal tile-effect pressed metal pitched gable roof with dark gable edge trim and gutters/downpipe, anthracite PVC windows with upper small transoms, one single dark PVC pedestrian entrance door part-glazed above solid lower. Low simple raised concrete plinth. No extra porch, terrace, doors/windows, logo, people, text, furnishing. The standard size has a flexible arrangement, one possible configuration. Extremely elongated slender 3m gable end and 9.2m long wall, modest 2.7m ridge and 2.1m wall, entire length must be visible. Medium Merlin Grey horizontal steel siding. Exactly THREE vertical windows: one on nearest gable end, two separate windows widely spaced along the long wall with the single part-glazed pedestrian door in middle region. No extra apertures. Front-left wide three-quarter angle, subtle natural hedge.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://admansteelsheds.com/sheds/garden-room/",
+      "original": {
+        "filename": "exec-3e3e7f7a-19ad-4ab3-8185-b5f14104829f.png",
+        "sha256": "6874a54d3ad4c1d940c95ad49b065fa3d20b3f7ead4a6fb69495dbcf78fe463a",
+        "bytes": 2791981,
+        "pixels": [
+          1752,
+          897
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "a018cc00ed732ba4376e75c68f54bce4b56a6f971feef2d696961a5e1bb8b928"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recaGNRHjWWXqcX52 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/a018cc00ed732ba4.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/ff5f8d2866425220.webp",
+      "sha256": "ff5f8d286642522037272e85deb00ac614e231fa03f7e8705c149085e4d81cfd",
+      "bytes": 140720,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-07): East Coast Carpentry \u2014 Premium Composite Garden Room 4m \u00d7 3m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recMklMPlZN6DAmwc",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. 4m front by 3m depth, exterior anthracite grey vertical castellated narrow-rib composite cladding, dark fascia and matching composite step. Exactly one single anthracite entry door with glazed upper half and solid lower panel to left, and ONE standard mid-height paired two-pane anthracite window on right, not floor to ceiling. Solid side walls. Front-right shallow three-quarter view.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-ce7dd578-ace1-44cb-9aef-cd97c9f0e610.png",
+        "sha256": "18a05f48d6d077a52054bd957cc68abbb5f068e6de8d36294b048d400c1a271f",
+        "bytes": 2545555,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "ff5f8d286642522037272e85deb00ac614e231fa03f7e8705c149085e4d81cfd"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recMklMPlZN6DAmwc on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/ff5f8d2866425220.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/71018d1f90cbc136.webp",
+      "sha256": "71018d1f90cbc136bbf8e3166b84b80fdb5f058e7af11d4f6daf96406790786c",
+      "bytes": 151644,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-08): East Coast Carpentry \u2014 Premium Composite Garden Room 5m \u00d7 3m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. 5m frontage by 3m depth, low roof, deep charcoal anthracite vertical castellated composite cladding. Exactly one paired anthracite glazed French entry double doors with two leaves centred on front, two separate standard-height rectangular windows one to left and one to right. Matching compact composite entrance step. No other door. Front-left shallow three-quarter view.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-49289ed6-10be-4202-a762-1a363006356a.png",
+        "sha256": "2f9444bab542629d769de4e0e9b1fcc2bfacf21dd6afe9b5dcdd981de3da742c",
+        "bytes": 2781310,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "71018d1f90cbc136bbf8e3166b84b80fdb5f058e7af11d4f6daf96406790786c"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recN0bJ1hnq0gaZ2R on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/71018d1f90cbc136.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/650ea06015173c37.webp",
+      "sha256": "650ea06015173c37aac8070785d4343332b0c108dbfc65d0e248c2f6eb9f6246",
+      "bytes": 123038,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-09): East Coast Carpentry \u2014 Premium Composite Garden Room 5m \u00d7 4m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "rec8hgSQtX38xqHdZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. 5m frontage and 4m side wall visible, anthracite grey narrow vertical castellated composite cladding, slim dark fascia and composite step. Exact: centrally placed pair of dark double glazed French doors, one medium-height anthracite window on front left, one on front right, no other openings. Side wall plain. More depth visible, front-right view.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-f91946a3-7419-4df3-b05e-ad952b15959b.png",
+        "sha256": "19d3274fe6ac5f84bf4c5d095cebf5719f37a32f061020bb512e0b32e3ff5dfd",
+        "bytes": 2496533,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "650ea06015173c37aac8070785d4343332b0c108dbfc65d0e248c2f6eb9f6246"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rec8hgSQtX38xqHdZ on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/650ea06015173c37.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/3fb0e5a806f013d5.webp",
+      "sha256": "3fb0e5a806f013d5eac3e018fb4b311b357e3accef9c3a048ab17fd4fad8fb2b",
+      "bytes": 208968,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-10): East Coast Carpentry \u2014 Premium Composite Garden Room 5m \u00d7 5m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "rechrLK9CR0ukDXrY",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Square 5m front and 5m deep garden studio, fluted narrow upstanding ribs of dark anthracite composite all walls, very low roof with dark fascia and gutters. Double dark framed glazed French doors near center, two medium-height rectangular windows separate: one on left of doors front, one on visible right side wall. No other windows or doors. Front-right perspective showing square depth, matching small step.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-60f2e1c7-058b-4e0e-9459-38ec1720acb8.png",
+        "sha256": "b7c59310fd8f0bc619932d22e6418e5bb791340041064b95121d1e987676ace0",
+        "bytes": 3007077,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "3fb0e5a806f013d5eac3e018fb4b311b357e3accef9c3a048ab17fd4fad8fb2b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rechrLK9CR0ukDXrY on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/3fb0e5a806f013d5.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/3869e7fec5078eea.webp",
+      "sha256": "3869e7fec5078eea569c920808be76527542fa7712955e0c5f31d1128e469ef6",
+      "bytes": 211810,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-11): East Coast Carpentry \u2014 Value Timber Garden Room 3m \u00d7 3m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recCF6Fdi2i1Qo04Z",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Compact square three metres by three metres. Natural light golden pressure-treated pine vertical TGV tongue and groove boards with visible grain and knots, NOT premium cedar, charcoal fascia. Exactly one dark single pedestrian door part-glazed upper and solid lower panel toward right, one narrow vertical full-height dark framed window toward left. Small simple timber step. Shallow front-right angle, no other opening.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-e05b59ae-52be-4764-ae29-fa82374a3a3f.png",
+        "sha256": "35818b46b42432e499bcb4b0825459cb9125dd3fd43f6056ad4d6ccbe5913077",
+        "bytes": 2942611,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "3869e7fec5078eea569c920808be76527542fa7712955e0c5f31d1128e469ef6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recCF6Fdi2i1Qo04Z on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/3869e7fec5078eea.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/2073ec56f1054bf3.webp",
+      "sha256": "2073ec56f1054bf38fc6f450c5a517cd037bf96ba2019e68e05839a00cb7d9b1",
+      "bytes": 193394,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-12): East Coast Carpentry \u2014 Value Timber Garden Room 4m \u00d7 3m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "recXNnHMEexJKnLGA",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Four metres broad front and three metres depth. Plain pressure treated golden pine vertical TGV boards, dark level fascia. Exact front: one single anthracite door partly glazed top, solid lower panel toward right; one standard rectangular anthracite window toward left. Solid side wall, simple full-width timber threshold step, restrained garden. Shallow front-left angle.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-b956b0b2-ec12-4146-acc4-b98e98866a84.png",
+        "sha256": "e601122d05144ced6bf9263649bfc42d8549d036bf34e9ae51aa64af3e5b0a44",
+        "bytes": 2811081,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "2073ec56f1054bf38fc6f450c5a517cd037bf96ba2019e68e05839a00cb7d9b1"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recXNnHMEexJKnLGA on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/2073ec56f1054bf3.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/06645b583eaf2e83.webp",
+      "sha256": "06645b583eaf2e83b41c2317b26406d89b203a600eb360411d36799e44c21943",
+      "bytes": 186818,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-13): East Coast Carpentry \u2014 Value Timber Garden Room 5m \u00d7 3m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "reccTIKHePHQoK7XX",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Elongated five metre front and three metre deep rectangle. Natural honey-coloured pressure-treated pine vertical TGV cladding with modest knots, black fascia and timber step. One pair of anthracite glazed double French doors centered, one separate standard-height rectangular window left and one right, distinct solid timber wall between openings. No other door, solid side wall. Front-right shallow angle.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-a8a6a40b-f980-4d1c-bd5e-16a44a459ae3.png",
+        "sha256": "a8f17d48dd05822a15a8d9310762b2cd9b2cf11f9c2e8b1aa59cde9332b03504",
+        "bytes": 2855734,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "06645b583eaf2e83b41c2317b26406d89b203a600eb360411d36799e44c21943"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record reccTIKHePHQoK7XX on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/06645b583eaf2e83.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/bd570b937cf8f7db.webp",
+      "sha256": "bd570b937cf8f7dbf4764632f466e18c459b563ea83eba966683822524e190c0",
+      "bytes": 190084,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-14): East Coast Carpentry \u2014 Value Timber Garden Room 5m \u00d7 4m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "reclM4VYSSq9lsMtp",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Five metre frontage, four metre deep side visibly longer. Natural light tan knotty vertical TGV pressure-treated pine boards, black fascia, small timber step. Two-leaf dark anthracite glazed French doors centered, two separate standard-height rectangular dark windows flanking entrance. Solid side walls, no extra shed door or canopy. Front-left three-quarter camera.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-03449292-043c-4ea9-9e02-ead7e22729ea.png",
+        "sha256": "436c7d449091757b560bff3e125fba369faa7f594b02683c6c5427b6b6f178a4",
+        "bytes": 2774277,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "bd570b937cf8f7dbf4764632f466e18c459b563ea83eba966683822524e190c0"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record reclM4VYSSq9lsMtp on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/bd570b937cf8f7db.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/21b1121cd9604096.webp",
+      "sha256": "21b1121cd96040966083d65f0301ad0d3b37ce2d3612a81e84c898dd876d76ac",
+      "bytes": 190760,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-08-15): East Coast Carpentry \u2014 Value Timber Garden Room 5m \u00d7 5m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "atlas_product_id": "rec7SV0aGZjcDYmF7",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Original independent ultra-photorealistic architectural concept for a specific garden room size, grounded in manufacturer product collection specifications and actual examples but not a photograph of the supplier's installation. Entire single-storey rectangular garden room visible, flat or very low pitch EPDM roof, plain modest dark charcoal fascia and black gutters, small matching entrance step only, lifelike material texture, honest Irish back garden scene, ordinary eye-level camera, no people, logos, text, furnishing or added optional shed door/porch. Square five metre wide and five metre deep. Light honey pressure-treated pine TGV boards vertical with knots, no premium cedar colour, slim charcoal fascia and gutters, timber entrance step. Exactly one pair of dark anthracite glazed double French doors centered on front, one standard rectangle window on left portion front, another centered on visible right side wall. No third window or extra door. Front-right three-quarter showing depth, quiet ordinary garden.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://eastcoastcarpentry.ie/services/garden-rooms/",
+      "original": {
+        "filename": "exec-be53da4d-6f30-41b0-8ff3-7c561bf05669.png",
+        "sha256": "33282886046873514a648d5bd358fb0095cd8fc9be68c5392541faebcf3f4547",
+        "bytes": 2730504,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 08; candidate manifest SHA-256 59775a7dd9d23bcfcf90ea1f1a38c47fe1d112ea6831de8e8da56d5769973ba6",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "21b1121cd96040966083d65f0301ad0d3b37ce2d3612a81e84c898dd876d76ac"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rec7SV0aGZjcDYmF7 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 14:18:29 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 15 images\u201d in reply to the question: \u201cApprove these 15 new Adman and East Coast Carpentry illustrations for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/21b1121cd9604096.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
     }
   ],
   "legacy_undeclared": [

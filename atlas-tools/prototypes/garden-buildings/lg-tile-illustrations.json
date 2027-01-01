@@ -2638,6 +2638,207 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-08",
+      "record": "governance/living-garden-rooms-08-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-08-01",
+          "atlas_product_id": "recsgAs9snaK2MAfa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/98e253b85a1527d1.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 3m x 5.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-02",
+          "atlas_product_id": "recA0HnNkzltWWhzi",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ea2fb2bd64cd468d.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 4m x 4.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-03",
+          "atlas_product_id": "recnbJjoXIbfxOgk2",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1176dbd51d9a2c45.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 3m x 6.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-04",
+          "atlas_product_id": "rechMRoBym2H90To9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0b523e3c50e20eba.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 4m x 5.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-05",
+          "atlas_product_id": "recWPmFXg8981XQtw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/21a057434bf6770c.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 4m x 6.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-06",
+          "atlas_product_id": "recaGNRHjWWXqcX52",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a018cc00ed732ba4.webp",
+            "alt": "AI concept illustration of Multiroom Garden Room 3m x 9.2m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-07",
+          "atlas_product_id": "recMklMPlZN6DAmwc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ff5f8d2866425220.webp",
+            "alt": "AI concept illustration of Premium Composite Garden Room 4m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-08",
+          "atlas_product_id": "recN0bJ1hnq0gaZ2R",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/71018d1f90cbc136.webp",
+            "alt": "AI concept illustration of Premium Composite Garden Room 5m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-09",
+          "atlas_product_id": "rec8hgSQtX38xqHdZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/650ea06015173c37.webp",
+            "alt": "AI concept illustration of Premium Composite Garden Room 5m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-10",
+          "atlas_product_id": "rechrLK9CR0ukDXrY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3fb0e5a806f013d5.webp",
+            "alt": "AI concept illustration of Premium Composite Garden Room 5m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-11",
+          "atlas_product_id": "recCF6Fdi2i1Qo04Z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3869e7fec5078eea.webp",
+            "alt": "AI concept illustration of Value Timber Garden Room 3m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-12",
+          "atlas_product_id": "recXNnHMEexJKnLGA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2073ec56f1054bf3.webp",
+            "alt": "AI concept illustration of Value Timber Garden Room 4m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-13",
+          "atlas_product_id": "reccTIKHePHQoK7XX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/06645b583eaf2e83.webp",
+            "alt": "AI concept illustration of Value Timber Garden Room 5m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-14",
+          "atlas_product_id": "reclM4VYSSq9lsMtp",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bd570b937cf8f7db.webp",
+            "alt": "AI concept illustration of Value Timber Garden Room 5m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-08-15",
+          "atlas_product_id": "rec7SV0aGZjcDYmF7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/21b1121cd9604096.webp",
+            "alt": "AI concept illustration of Value Timber Garden Room 5m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
