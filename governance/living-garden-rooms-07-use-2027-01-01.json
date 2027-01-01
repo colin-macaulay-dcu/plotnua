@@ -1,0 +1,358 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-07",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Seventeen private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 a73617f158f0a55b76a8019c428c7ef15b18559312fb1845650a1829f3f3fd2e; frozen candidate manifest SHA-256 2eacbeacf0d5423268a3d93d043349f4fe21dcaaebce46e5ac005e6ab45562b6. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 12:11:31 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 17 images\u201d in reply to the question: \u201cApprove these 17 new illustrations for one protected release, with all other listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-07-01",
+      "asset": "assets/img/832cc2a95280a66c.webp",
+      "sha256": "832cc2a95280a66cad4d1c79371d01c5d9cb8512f4d13f0a1c71854a3e74bc18",
+      "atlas_product_id": "recl5EAe5NeUxAbfW",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 4.0m \u00d7 3.0m \u2014 External Rendering finish",
+      "source_file": "exec-771613e7-5a99-46e5-8f59-df0453576bf2.png",
+      "original_file": "exec-771613e7-5a99-46e5-8f59-df0453576bf2.png",
+      "original_sha256": "d8c313d71d98064ab23c00503a8eb612baa55219c95866f19781ca80922d159b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=66",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-02",
+      "asset": "assets/img/5f511a6f99b77eaa.webp",
+      "sha256": "5f511a6f99b77eaa16ffec083d5c10683e3b979a56e37772a4b5746fce8568e6",
+      "atlas_product_id": "recsttJpvO8FKWGtk",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 4.0m \u00d7 4.0m \u2014 External Rendering finish",
+      "source_file": "exec-83d26991-10e6-4715-808e-15d51dd4bd26.png",
+      "original_file": "exec-83d26991-10e6-4715-808e-15d51dd4bd26.png",
+      "original_sha256": "307c1b6af39f48258844c8b21fd34c445a4d047abb48231a8af1d49626326314",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=66",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-03",
+      "asset": "assets/img/0adc06a2119f84cd.webp",
+      "sha256": "0adc06a2119f84cd34ec31529e5b0b8a197f90204fee28a0be218121457e79cc",
+      "atlas_product_id": "recZRWvTGx4FcQRz1",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 5.0m \u00d7 3.0m \u2014 External Rendering finish",
+      "source_file": "exec-61dcb376-f694-4bb5-be03-2c91f34e233c.png",
+      "original_file": "exec-61dcb376-f694-4bb5-be03-2c91f34e233c.png",
+      "original_sha256": "1b631edcf126aae58d29e65d1dbfcc5e01fd534dbd268723b35d674d1f0e712d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-04",
+      "asset": "assets/img/5054998a6a3f120c.webp",
+      "sha256": "5054998a6a3f120c6fb66ecfda68374e1ab6b572f1855b011172a8028f0e463d",
+      "atlas_product_id": "rec0NykprX7IahOTA",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 6.0m \u00d7 3.0m \u2014 External Rendering finish",
+      "source_file": "exec-e90f33d4-955c-466b-9e2d-68f8160b9bcd.png",
+      "original_file": "exec-e90f33d4-955c-466b-9e2d-68f8160b9bcd.png",
+      "original_sha256": "c823c245f7f1ce3fb9b92a2bf50edb887f2eb32f662c18e468bd08318cd0b114",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-05",
+      "asset": "assets/img/88938a80355e0f1f.webp",
+      "sha256": "88938a80355e0f1fa6976be89b6c473f2e9807428129bddc2d9da090ce78a711",
+      "atlas_product_id": "recHgANkNQvioppT5",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 5.0m \u00d7 4.0m \u2014 External Rendering finish",
+      "source_file": "exec-87ba197f-bab3-4fbb-9285-70f434610f69.png",
+      "original_file": "exec-87ba197f-bab3-4fbb-9285-70f434610f69.png",
+      "original_sha256": "b0249f457b4d2faa55310f87b9daaefabbeab3159d496c9ee56a49f474cbbda8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-06",
+      "asset": "assets/img/a4addfc6468ad01c.webp",
+      "sha256": "a4addfc6468ad01ce26d8327966e5110fc15b1b97fe8cf4212c1b1fc13d0bc0c",
+      "atlas_product_id": "recnOQWknqfbXkNyJ",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 6.0m \u00d7 4.0m \u2014 External Rendering finish",
+      "source_file": "exec-7648cdad-bb94-499e-8773-5ad2b8da3e75.png",
+      "original_file": "exec-7648cdad-bb94-499e-8773-5ad2b8da3e75.png",
+      "original_sha256": "c65169f113a00420427fe61b4dbbf4a69bb16a52272f7b9d55f1ddf40e8289b3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-07",
+      "asset": "assets/img/130201d326cf8696.webp",
+      "sha256": "130201d326cf869652cc2b920cdd085e241d16837fac77509c54a9ae4f045d9a",
+      "atlas_product_id": "rece0evO5DNtEsGOP",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Studio ECO Garden Room 5.2m \u00d7 4.7m \u2014 External Rendering finish",
+      "source_file": "exec-ba97749d-c315-4a1b-91bc-69d4ad1fbb58.png",
+      "original_file": "exec-ba97749d-c315-4a1b-91bc-69d4ad1fbb58.png",
+      "original_sha256": "e03241227a913ac9fb85a505fce033cf1dd05a3ea119a34073635843a175439b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/studio-eco-garden-room-5m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=68",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-08",
+      "asset": "assets/img/a5acefb6dceb78a0.webp",
+      "sha256": "a5acefb6dceb78a07e647e958986bf7ff11e72075ff49796bbbda57af8d5d070",
+      "atlas_product_id": "recf9STcuWf7eHa29",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Studio ECO Garden Room 6.2m \u00d7 4.7m \u2014 External Rendering finish",
+      "source_file": "exec-4c15c710-d4d3-4a38-b19f-35415de2a988.png",
+      "original_file": "exec-4c15c710-d4d3-4a38-b19f-35415de2a988.png",
+      "original_sha256": "f1b821b3f911cbcbed884a01bac15a3452a215458a1991569af5783be3c20278",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/studio-eco-garden-room-6m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/05/Loghouse-Booklet-2026-V2pdf.pdf#page=68",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The product page offers external rendering as a finish. Catalogue shows family-specific glazing and shape in timber, so white render colour is illustrative; actual supplier configuration may vary."
+      ]
+    },
+    {
+      "id": "GR-07-09",
+      "asset": "assets/img/392a762f0ae7ac4f.webp",
+      "sha256": "392a762f0ae7ac4f0f3114c710d861a28cb24293baba395030f77e6b0c8df6f6",
+      "atlas_product_id": "recUs4gexxlfkaiUj",
+      "collection": "rooms",
+      "organisation": "Garden Office Solutions",
+      "product": "Garden Office Solutions Garden Room 17.6m\u00b2",
+      "source_file": "exec-786f2756-bd42-4185-81de-ba42c260ed8b.png",
+      "original_file": "exec-786f2756-bd42-4185-81de-ba42c260ed8b.png",
+      "original_sha256": "f2d7da0f26d6dbee5479f5438375deb525ebe062c1601301132cc3555ad14df0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://gardenofficesolutions.ie/product/17-6m%C2%B2-garden-room/; https://gardenofficesolutions.ie/wp-content/uploads/2024/10/4.jpg; https://gardenofficesolutions.ie/garden-pods/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact product-specific supplier illustration visually inspected; dimensions sourced from live listing and supplier size guide. Product page explicitly bespoke; depicted geometry a possible configuration. No prices amended."
+      ]
+    },
+    {
+      "id": "GR-07-10",
+      "asset": "assets/img/e158a4d60463400b.webp",
+      "sha256": "e158a4d60463400b88d716361b3b73230ba62bce2bd4bcac39186df5b9acc7f0",
+      "atlas_product_id": "reciolethPMEn50gQ",
+      "collection": "rooms",
+      "organisation": "Garden Office Solutions",
+      "product": "Garden Office Solutions Garden Room 25m\u00b2",
+      "source_file": "exec-70b20e6e-e30d-40dd-9ffa-fdde033eac87.png",
+      "original_file": "exec-70b20e6e-e30d-40dd-9ffa-fdde033eac87.png",
+      "original_sha256": "6ce0e66d6230393b8475761aa0a95e63b061cd7dcc9fd9bc421f593f4431fd3d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://gardenofficesolutions.ie/product/garden-room-25m%C2%B2/; https://gardenofficesolutions.ie/wp-content/uploads/2024/10/3.jpg; https://gardenofficesolutions.ie/garden-room-cost/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact product-specific supplier illustration visually inspected; dimensions sourced from live listing and supplier size guide. Product page explicitly bespoke; depicted geometry a possible configuration. No prices amended."
+      ]
+    },
+    {
+      "id": "GR-07-11",
+      "asset": "assets/img/89210de688cfc409.webp",
+      "sha256": "89210de688cfc4097446060a05f97e81f25420c58d5f0c54e7003ef62e34c8bc",
+      "atlas_product_id": "recUnUAWq0TWkNO5C",
+      "collection": "rooms",
+      "organisation": "Garden Office Solutions",
+      "product": "Garden Office Solutions Garden Room 26.4m\u00b2",
+      "source_file": "exec-4141dab9-5fa7-4f33-bfa4-e9c4641e3a6e.png",
+      "original_file": "exec-4141dab9-5fa7-4f33-bfa4-e9c4641e3a6e.png",
+      "original_sha256": "17b286060ebafe8cfdcdc30046600ccba62133b7177a684acecd06fd4892d80f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://gardenofficesolutions.ie/product/26-4m%C2%B2-garden-room/; https://gardenofficesolutions.ie/wp-content/uploads/2024/10/2.jpg; https://gardenofficesolutions.ie/garden-room-cost/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact product-specific supplier illustration visually inspected; dimensions sourced from live listing and supplier size guide. Product page explicitly bespoke; depicted geometry a possible configuration. No prices amended."
+      ]
+    },
+    {
+      "id": "GR-07-12",
+      "asset": "assets/img/614d6e78e057ace8.webp",
+      "sha256": "614d6e78e057ace8d8713d50224f607a007c9e15dde6dec46d601b70d5de2175",
+      "atlas_product_id": "recnBe46LKTCzLJ3P",
+      "collection": "rooms",
+      "organisation": "Garden Rooms",
+      "product": "Ultimate Garden Room Range",
+      "source_file": "exec-80156471-1daf-47cf-b421-1cc108bd53bb.png",
+      "original_file": "exec-80156471-1daf-47cf-b421-1cc108bd53bb.png",
+      "original_sha256": "dd18067afc86b990dbf19f1fc09e0412c7a3e027c5a7a8c796fe387f0e28caa3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.gardenrooms.ie/designs/ultimate-range/; https://www.gardenrooms.ie/wp-content/uploads/2019/04/The-Ultimate-Range-Brochure-April-2019.pdf#page=10",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The manufacturer designs to order; range/example-level illustration with verified cedar, glazing, dark fascia and roof form, no fixed model or measured size claimed."
+      ]
+    },
+    {
+      "id": "GR-07-13",
+      "asset": "assets/img/89851a421bab216c.webp",
+      "sha256": "89851a421bab216c474eb6eef3dd4cd630001939b74b8f243b467d15dff9d3db",
+      "atlas_product_id": "recMYX68xsyrwVoR1",
+      "collection": "rooms",
+      "organisation": "Garden Rooms",
+      "product": "Bespoke Garden Room",
+      "source_file": "exec-f604f0de-cf57-48c1-bcd7-97a0079793ed.png",
+      "original_file": "exec-f604f0de-cf57-48c1-bcd7-97a0079793ed.png",
+      "original_sha256": "0d4ad8bddb6c828a6ffcc738639cc41f1e6526a1d5705bafc22fcecd01f3b5dc",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.gardenrooms.ie/designs/; https://www.gardenrooms.ie/wp-content/uploads/2019/04/The-Ultimate-Range-Brochure-April-2019.pdf#page=3",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "The manufacturer designs to order; range/example-level illustration with verified cedar, glazing, dark fascia and roof form, no fixed model or measured size claimed."
+      ]
+    },
+    {
+      "id": "GR-07-14",
+      "asset": "assets/img/0b250f5d1dba277a.webp",
+      "sha256": "0b250f5d1dba277af1da53707f0a88081fcaf7cb10a7fac86948416504b62143",
+      "atlas_product_id": "recQhafVxkW46trn6",
+      "collection": "rooms",
+      "organisation": "Modern Garden Rooms",
+      "product": "Modern Garden Gym",
+      "source_file": "exec-cdccf6e7-8e78-4153-92a1-94cedcd6de19.png",
+      "original_file": "exec-cdccf6e7-8e78-4153-92a1-94cedcd6de19.png",
+      "original_sha256": "1c370cac9d9a69a1e0b922ec0742f86890ec27657a226dff6adec9fd50117d59",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://moderngardenrooms.ie/garden-gym-rooms/; https://moderngardenrooms.ie/images/projects/home-gym-blackrock/01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Use-level bespoke range example, not an exact fixed model. Actual configuration and finish vary."
+      ]
+    },
+    {
+      "id": "GR-07-15",
+      "asset": "assets/img/4ab36c02538d2d69.webp",
+      "sha256": "4ab36c02538d2d6965e0db19c7f84f3a13ccc22b0bfcca1c2c94b2dca4d9a2dc",
+      "atlas_product_id": "recSpzyQeSlo8yylE",
+      "collection": "rooms",
+      "organisation": "Modern Garden Rooms",
+      "product": "Modern Garden Office",
+      "source_file": "exec-829c7e71-90dc-4cf8-a6d4-9790bee50882.png",
+      "original_file": "exec-829c7e71-90dc-4cf8-a6d4-9790bee50882.png",
+      "original_sha256": "0bf0806e32d3bf6bba088298d5253c244ecece1b6a9a694c73289f26ff1cc7e5",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://moderngardenrooms.ie/garden-office/; https://moderngardenrooms.ie/images/projects/garden-office-dublin-9/01.jpg; https://moderngardenrooms.ie/images/projects/garden-office-dublin-9/03.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Use-level bespoke range example, not an exact fixed model. Actual configuration and finish vary."
+      ]
+    },
+    {
+      "id": "GR-07-16",
+      "asset": "assets/img/2d43c2ed1c8b38e8.webp",
+      "sha256": "2d43c2ed1c8b38e8f0b1c13178ed611fa591c391fd33dddd8e1a2906ce3d5c03",
+      "atlas_product_id": "rec8yqq3yj2qFyU7T",
+      "collection": "rooms",
+      "organisation": "Modern Garden Rooms",
+      "product": "Modern Golf Simulator Room",
+      "source_file": "exec-bc08188b-9bd9-4a6c-a7d7-8686c964eed6.png",
+      "original_file": "exec-bc08188b-9bd9-4a6c-a7d7-8686c964eed6.png",
+      "original_sha256": "6426070ffbb62fbe0d46d1adc75d6dd778920d0a67a1e1b59c590206389f49d3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://moderngardenrooms.ie/golf-simulator-rooms/; https://moderngardenrooms.ie/images/projects/golf-simulator-swords/01.jpg; https://moderngardenrooms.ie/images/projects/golf-simulator-swords/04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Use-level bespoke example, not exact fixed model. Fitted simulator illustrates intended use only; equipment is not confirmed as included."
+      ]
+    },
+    {
+      "id": "GR-07-17",
+      "asset": "assets/img/39ed0bdf69adb133.webp",
+      "sha256": "39ed0bdf69adb133a893e974f24a90b5cee1461ef92f1c6ba0426a9dad971d37",
+      "atlas_product_id": "recGMPCzZKWL0MO10",
+      "collection": "rooms",
+      "organisation": "Modern Garden Rooms",
+      "product": "Modern Modular Garden Room",
+      "source_file": "exec-974151f8-3eff-497d-a4e8-e8c718e8fc74.png",
+      "original_file": "exec-974151f8-3eff-497d-a4e8-e8c718e8fc74.png",
+      "original_sha256": "f528991c4264c9b89039f34ba065fc5f7860683da7689e67201d4a2540e87142",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://moderngardenrooms.ie/modular-garden-rooms/; https://moderngardenrooms.ie/gallery/garden-room-lucan/; https://moderngardenrooms.ie/images/projects/garden-room-lucan/06.jpg; https://moderngardenrooms.ie/images/projects/garden-room-lucan/01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Use-level bespoke range example, not an exact fixed model. Actual configuration and finish vary."
+      ]
+    }
+  ]
+}

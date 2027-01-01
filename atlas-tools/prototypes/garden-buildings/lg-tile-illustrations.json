@@ -2411,6 +2411,233 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-07",
+      "record": "governance/living-garden-rooms-07-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-07-01",
+          "atlas_product_id": "recl5EAe5NeUxAbfW",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/832cc2a95280a66c.webp",
+            "alt": "AI concept illustration of ECO Garden Room 4.0m \u00d7 3.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-02",
+          "atlas_product_id": "recsttJpvO8FKWGtk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5f511a6f99b77eaa.webp",
+            "alt": "AI concept illustration of ECO Garden Room 4.0m \u00d7 4.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-03",
+          "atlas_product_id": "recZRWvTGx4FcQRz1",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0adc06a2119f84cd.webp",
+            "alt": "AI concept illustration of ECO Garden Room 5.0m \u00d7 3.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-04",
+          "atlas_product_id": "rec0NykprX7IahOTA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5054998a6a3f120c.webp",
+            "alt": "AI concept illustration of ECO Garden Room 6.0m \u00d7 3.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-05",
+          "atlas_product_id": "recHgANkNQvioppT5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/88938a80355e0f1f.webp",
+            "alt": "AI concept illustration of ECO Garden Room 5.0m \u00d7 4.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-06",
+          "atlas_product_id": "recnOQWknqfbXkNyJ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a4addfc6468ad01c.webp",
+            "alt": "AI concept illustration of ECO Garden Room 6.0m \u00d7 4.0m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-07",
+          "atlas_product_id": "rece0evO5DNtEsGOP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/130201d326cf8696.webp",
+            "alt": "AI concept illustration of Studio ECO Garden Room 5.2m \u00d7 4.7m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-08",
+          "atlas_product_id": "recf9STcuWf7eHa29",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a5acefb6dceb78a0.webp",
+            "alt": "AI concept illustration of Studio ECO Garden Room 6.2m \u00d7 4.7m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-09",
+          "atlas_product_id": "recUs4gexxlfkaiUj",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/392a762f0ae7ac4f.webp",
+            "alt": "AI concept illustration of Garden Office Solutions Garden Room 17.6m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-10",
+          "atlas_product_id": "reciolethPMEn50gQ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e158a4d60463400b.webp",
+            "alt": "AI concept illustration of Garden Office Solutions Garden Room 25m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-11",
+          "atlas_product_id": "recUnUAWq0TWkNO5C",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/89210de688cfc409.webp",
+            "alt": "AI concept illustration of Garden Office Solutions Garden Room 26.4m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-12",
+          "atlas_product_id": "recnBe46LKTCzLJ3P",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/614d6e78e057ace8.webp",
+            "alt": "AI concept illustration of Ultimate Garden Room Range, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-13",
+          "atlas_product_id": "recMYX68xsyrwVoR1",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/89851a421bab216c.webp",
+            "alt": "AI concept illustration of Bespoke Garden Room, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-14",
+          "atlas_product_id": "recQhafVxkW46trn6",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0b250f5d1dba277a.webp",
+            "alt": "AI concept illustration of Modern Garden Gym, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-15",
+          "atlas_product_id": "recSpzyQeSlo8yylE",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4ab36c02538d2d69.webp",
+            "alt": "AI concept illustration of Modern Garden Office, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-16",
+          "atlas_product_id": "rec8yqq3yj2qFyU7T",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2d43c2ed1c8b38e8.webp",
+            "alt": "AI concept illustration of Modern Golf Simulator Room, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-07-17",
+          "atlas_product_id": "recGMPCzZKWL0MO10",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/39ed0bdf69adb133.webp",
+            "alt": "AI concept illustration of Modern Modular Garden Room, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
