@@ -69223,6 +69223,1216 @@
         "date": "2026-12-31",
         "attests": "At 19:51:57 Dublin on 31 December 2026, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 20 labelled concepts as one batch, keeping the existing gallery and listing information unchanged? I’ll continue working on the next supplier ranges either way.” Approved exact reviewed derivative assets/img/17e496de93ed4de4.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model information; no supplier photograph used as an image input. Not an actual supplier installation or exact-model representation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Manufacturer brochure was consulted for product attributes only; underlying photo ownership is not established, so no brochure imagery is reused."
       }
+    },
+    {
+      "asset": "assets/img/b8e94400d5ecb5a4.webp",
+      "sha256": "b8e94400d5ecb5a4262b023998cc301b7b25a53acbd674ee9e2b115d4b80b31e",
+      "bytes": 240366,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-01): X-Gen Homes — X-Gen X-Micro Office; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recYMOmbQ6p4ht9JX",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Independent original photoreal architectural concept of a small near-square modular garden office, one-storey box with slim flat dark roof and black vertical thermowood cladding, a tall glazed sliding entrance group on one broad elevation, a large rectangular picture window and narrow additional glazed panel on a return, simple understated construction. Compose from a different angle in a bright modest Irish garden, open grass and light gravel threshold with a small row of lavender, not dense woodland, show whole room with generous margins, tasteful daylight, 4:3 landscape. No supplied photo, no logos, no text, no exact dimensions or real installation claim. One possible arrangement only.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.x-genhomes.com/product-page/x-micro-o-f-f-i-c-e",
+      "original": {
+        "filename": "exec-2f0bc195-0bd8-4c42-b1a5-67856ec6ad9c.png",
+        "sha256": "282bc0a5b523d04883c6426155a7e1a7473b7e8ef82e42b5474697b0ef1a3a69",
+        "bytes": 2921958,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "b8e94400d5ecb5a4262b023998cc301b7b25a53acbd674ee9e2b115d4b80b31e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recYMOmbQ6p4ht9JX on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/b8e94400d5ecb5a4.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/4fe6e5caebc68e04.webp",
+      "sha256": "4fe6e5caebc68e04cd7c6068b617f69eb8edc887031631dc7b08f64e9f340736",
+      "bytes": 250796,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-02): X-Gen Homes — X-Gen X-Hex; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec3ihCsTPfQZMXXI",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Create an original photoreal 4:3 architectural concept of a generous six-sided garden studio pavilion with a prominent low six-sided glazed pyramidal lantern roof, dark vertical timber cladding on narrow structural piers, wide aluminum-framed glazed door panels around its hexagonal plan. Show several facets and broad transparent openings, no actual manufacturer's image reference, no copy of composition, no logo. Set it in an open Irish wildflower garden with a modest simple stone threshold, no deck, hot tub, attached structure or people. A different independently composed view from slightly below roof height, natural spring daylight, entire pavilion visible and no written dimensions. One possible bespoke configuration, not a real installation.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.x-genhomes.com/product-page/x-hex",
+      "original": {
+        "filename": "exec-7391ab9c-3c03-43fa-8dd8-946419e6475b.png",
+        "sha256": "60a666181aabf7efd645b381b67e869710099492a7b3d3745723868012449cc5",
+        "bytes": 2911442,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "4fe6e5caebc68e04cd7c6068b617f69eb8edc887031631dc7b08f64e9f340736"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec3ihCsTPfQZMXXI on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/4fe6e5caebc68e04.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/15eb05e2115f362f.webp",
+      "sha256": "15eb05e2115f362fddd987a31502f2b2e2c19b54895feaff9153a98553ff8e75",
+      "bytes": 274376,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-03): Berko Pod Systems Ltd — Berko Pod Systems — The Belvedere Garden Room; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec6SnouLSiZcaW6f",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Photoreal original 4:3 concept for a near-square compact modular garden office loosely following 3.2 × 3.4 m footprint, warm timber-effect cladding, discreet low dark roof fascia, exactly one glass-panel entrance door and two separate double-glazed windows, understated trims and garden planting, full building visible from front three-quarter eye level, original scene, no logos or text, no claim of exact appearance or dimensions. The finish and glazing position are illustrative.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://berkopodsystems.com/the-belvedere-garden-room/",
+      "original": {
+        "filename": "exec-41184042-08a6-459e-abce-be705ca50e3b.png",
+        "sha256": "d980a0b9d36fe0922c4bec9b3c11eba0b64db78a139c7d47ec15e3e4183c4b3a",
+        "bytes": 3045897,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "15eb05e2115f362fddd987a31502f2b2e2c19b54895feaff9153a98553ff8e75"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec6SnouLSiZcaW6f on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/15eb05e2115f362f.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/c1fce260a7fbe312.webp",
+      "sha256": "c1fce260a7fbe312d58ad0d1215fc62b7f8a16a13691d1e05968748ac6ae57e4",
+      "bytes": 288908,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-04): Berko Pod Systems Ltd — Berko Pod Systems — The Valerie Garden Room; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recTL63qX90OIDx4Z",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Original photorealistic 4:3 landscape concept of a wide rectangular modern garden leisure room about twice as long as deep, slim metal roof trim, charcoal composite cladding chosen illustratively and two separate generous double-glazed sliding door units, simple blank side elevation. Two clear door groups, no hot tub, no deck or sauna advertised as part of base. Ordinary garden lawn and paved threshold, full building visible, natural light and original photography-style composition. No logos or words.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://berkopodsystems.com/the-valerie-garden-room/",
+      "original": {
+        "filename": "exec-16f8a585-db68-454a-8bff-280fbcb28ebe.png",
+        "sha256": "beb2670d0afd7a1dbb41af0261f748075b90813fd447923df5e1ee4da79f4afc",
+        "bytes": 3172045,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "c1fce260a7fbe312d58ad0d1215fc62b7f8a16a13691d1e05968748ac6ae57e4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recTL63qX90OIDx4Z on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/c1fce260a7fbe312.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/23f3221b35bf6ab7.webp",
+      "sha256": "23f3221b35bf6ab704479755b9d4c964a8f0bfd59e81f8fafb028ab62c772a7f",
+      "bytes": 279264,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-05): Berko Pod Systems Ltd — Berko Pod Systems — The Phoenix Garden Room; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec8RsIScoKYgv8Xm",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Original photorealistic 4:3 landscape concept for a compact modern rectangular garden office with a broad full-width framed glazed bifold door folded partly open, two separate windows on the return elevations where plausible, slim discreet aluminium roof trim, warm horizontal composite timber-effect cladding. Show whole building on a modest planted Irish garden site in quiet natural daylight, not a reconstruction of any source photograph. No logos, words, people or stated exact dimension. Door leaf count, side elevations, colour and setting illustrative.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://berkopodsystems.com/the-phoenix-garden-room/",
+      "original": {
+        "filename": "exec-d1aa8347-496a-4413-b13d-ecf90bfc225d.png",
+        "sha256": "a4431e874bb420fd55d57b6544e69af7e2e54ca041145798dee8276750f77842",
+        "bytes": 3032866,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "23f3221b35bf6ab704479755b9d4c964a8f0bfd59e81f8fafb028ab62c772a7f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec8RsIScoKYgv8Xm on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/23f3221b35bf6ab7.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/a3b15243761e842e.webp",
+      "sha256": "a3b15243761e842e0a2aa00f7d700deb6175b2e0df5a26b6c3573a53628a9786",
+      "bytes": 116298,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-06): Concept Modular — Concept Modular Standard Office; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recpYA6pQlRsFUfIm",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Photorealistic original 4:3 interior-focused architectural concept for a very small 7.5 m² finished, empty contemporary modular garden-office cabin. Clean simple aluminium-framed glazed opening admitting daylight, polished neutral walls and lightly textured realistic SPC floor, small professionally installed lighting and discreet outlets. Room is unfurnished and ready for its owner to furnish, so no fitted desks, seats, cabinetry or couch. Image shows the restrained interior and a little exterior garden through glazing, realistic modest compact proportions, not an exact floor plan, no logo, text, photo reference or size on image.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.conceptmodular.ie/showcase/standard-office",
+      "original": {
+        "filename": "exec-881eb211-9a1a-4cce-a125-549cd50ce72b.png",
+        "sha256": "40ce049beed7ed44a70c3cf0ad1729dcfdeff2df19a39ce143d5e79640d645a9",
+        "bytes": 2280061,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "a3b15243761e842e0a2aa00f7d700deb6175b2e0df5a26b6c3573a53628a9786"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recpYA6pQlRsFUfIm on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/a3b15243761e842e.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Interior furniture and finishes are illustrative; not a claim of included fittings or build specification."
+      }
+    },
+    {
+      "asset": "assets/img/5ce2b752d77e2bda.webp",
+      "sha256": "5ce2b752d77e2bda07bf1089b671068adacf8b22f498871d58b972d60a792e44",
+      "bytes": 133190,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-07): Concept Modular — Concept Modular Signature Office; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec0lmoob3jo4FfNg",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Photorealistic original 4:3 interior concept of a small modern fully fitted modular home office, very compact plausible 7.5 m² room, built-in compact desk with office chair, integrated understated cabinetry along one wall and a small couch fitted into the remaining space, premium light SPC flooring, neat integrated lighting, aluminium-framed privacy glazing that softly screens garden details. No extra rooms, no logo or text, no claim of actual floorplan/installation. Create a well-designed independent interior layout based solely on feature description, no reference photographs.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.conceptmodular.ie/showcase/signature-office",
+      "original": {
+        "filename": "exec-4f5515b6-6c81-41c4-825a-9a392b7d8221.png",
+        "sha256": "f4a13700cbae7ee44157c103adb93c7bcb7d8c7693fcd0a716c5752b7649464d",
+        "bytes": 2446029,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "5ce2b752d77e2bda07bf1089b671068adacf8b22f498871d58b972d60a792e44"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec0lmoob3jo4FfNg on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/5ce2b752d77e2bda.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Interior furniture and finishes are illustrative; not a claim of included fittings or build specification."
+      }
+    },
+    {
+      "asset": "assets/img/f6982036e64fa475.webp",
+      "sha256": "f6982036e64fa475e917859731399574e13f30b81e1ed52c357e99d4962a0dd4",
+      "bytes": 257692,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-08): Hansa24 Group — Small Garden House Nora E; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recc97FOzHnBWS3CX",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Compact roughly 3.18 m wide x 3.05 m deep natural unpainted Nordic spruce horizontal log board cabin, low 12 degree double-pitched dark roof with ridge parallel to front, partly glazed natural timber double sliding doors with solid timber lower panels, two fixed windows in a plausible configuration. Front slightly oblique, rustic modern quiet garden. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/garden-house-nora-e-g0129/",
+      "original": {
+        "filename": "exec-c1250985-4a8b-455b-ba8d-f31f0112658d.png",
+        "sha256": "7ed5cede231da4c504ddedd16f870405809c294c1fe82198f0e7a918ddded37d",
+        "bytes": 2961384,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "f6982036e64fa475e917859731399574e13f30b81e1ed52c357e99d4962a0dd4"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recc97FOzHnBWS3CX on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/f6982036e64fa475.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Source confirms a low pitched roof, but not the ridge orientation; the depiction is a possible configuration."
+      }
+    },
+    {
+      "asset": "assets/img/7a414eb913b8195a.webp",
+      "sha256": "7a414eb913b8195aa501d1063f09bc6412dd43724435237d524ad72d3b4c9f8b",
+      "bytes": 215200,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-09): Hansa24 Group — Small Garden Room Lucas B; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recerRglqc8u2qxkL",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Square 2.98 x 2.98 m untreated spruce horizontal-board cabin, flat roof slender dark fascia and modest 25 cm overhang, pair of partly glazed natural timber doors with solid timber lower panels, two tall narrow opening windows. Front right slightly oblique, natural meadow landscaping. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/garden-room-lucas-b-g0131/",
+      "original": {
+        "filename": "exec-7d9d1b49-816a-4113-8656-cd4d9a1e9919.png",
+        "sha256": "71908b14ece811fe6814bf87459e12ad9e6c4aa8586d22810488aa24ffe95c66",
+        "bytes": 2746566,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "7a414eb913b8195aa501d1063f09bc6412dd43724435237d524ad72d3b4c9f8b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recerRglqc8u2qxkL on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/7a414eb913b8195a.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/c9603d9e702272ac.webp",
+      "sha256": "c9603d9e702272ac1c395d47d92c3ec11f55cc31bcf94cadd215b607d5f901cc",
+      "bytes": 219480,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-10): Hansa24 Group — Garden Room Jacob E; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recZX63NBfrzmkghd",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Wide 4.18 m x 3.05 m low rectangular untreated pine/spruce horizontal log cabin, flat dark edged roof, natural timber double sliding entrance doors partly glazed in upper halves only, prominent solid timber bottom panels, not black or fully glazed doors. Two fixed windows, quiet simple garden, wide framing. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/garden-room-jacob-e-g0139/",
+      "original": {
+        "filename": "exec-955371bd-4fdf-48d0-ae24-22af569c55b7.png",
+        "sha256": "d8dd728df0f08bb38c0420a426463baee8b948e39aa92e3c578ce8a7c4890a28",
+        "bytes": 2738624,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "c9603d9e702272ac1c395d47d92c3ec11f55cc31bcf94cadd215b607d5f901cc"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recZX63NBfrzmkghd on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/c9603d9e702272ac.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/b5c678bff245227d.webp",
+      "sha256": "b5c678bff245227dea3a6fb70de5d4da44bc8dbb9c85704941bb2d0b0cb52776",
+      "bytes": 231184,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-11): Hansa24 Group — Contemporary Garden Office Pod Olivia; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recEZ2nnKMBzuHnQ6",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Nearly square roughly 3.85 x 3.85 m horizontal untreated spruce cabin with flat dark edged roof, double glazed double door, one wider tall opening window and two narrower tall opening windows in plausible configuration. Contemporary compact garden office in original garden composition. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://summerhouse24.ie/garden-office-pod-olivia-g0367/",
+      "original": {
+        "filename": "exec-87b0ff51-2f28-4025-a37f-b78696ef5f56.png",
+        "sha256": "a009280ee217876f9aeba276524b80ca35d2e1167d1b58a8e057f64ab1197f3f",
+        "bytes": 2840007,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "b5c678bff245227dea3a6fb70de5d4da44bc8dbb9c85704941bb2d0b0cb52776"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recEZ2nnKMBzuHnQ6 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/b5c678bff245227d.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/eec76c7bf70b6082.webp",
+      "sha256": "eec76c7bf70b608287784ff01d72679f87ea394489e9143496113dffd8c03235",
+      "bytes": 233968,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-12): Pineca Ireland — OAK Garden Office 6 × 3 m — 44 mm; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recP9G0xFJ6R0ic4W",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Long 6 m front, 3 m deep, pale untreated spruce garden room, horizontally interlocking log boards. Very shallow 11-degree dark pitched roof, long ridge runs PARALLEL to six metre long front facade, eaves run along front and rear; gable triangle visible only on short end wall. No front gable. Four classic square cross-bar windows in plausible configuration, double entrance door. Camera frontal oblique with long front dominant, simple gravel and lawn. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/log-cabin-oak-6m-x-3m-20x10-ft-44-mm.html",
+      "original": {
+        "filename": "exec-124aa7f1-f625-4cd8-bbc9-834031946653.png",
+        "sha256": "e85975aeb9a40a9d483b577c48d50a21fbc70cd43f6a36bcc747c586103d2256",
+        "bytes": 2900078,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "eec76c7bf70b608287784ff01d72679f87ea394489e9143496113dffd8c03235"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recP9G0xFJ6R0ic4W on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/eec76c7bf70b6082.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/d2c5d2f94a7fb943.webp",
+      "sha256": "d2c5d2f94a7fb9433ee43650e1f1ce69985e20d80fea21313c6fd894918db323",
+      "bytes": 264452,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-13): Pineca Ireland — Garden Office Shed CLOCKHOUSE 34 mm — 4 × 3 m, 12 m²; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec7j3UAWh2YlI5yY",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Traditional pale spruce cabin 4 m long frontage x 3 m deep, interlocking horizontal logs, high 30-degree pitched charcoal roof, long ridge parallel to the four metre front facade, triangular gable ONLY on short side wall, front elevation under straight horizontal eave. Four tall narrow glazed windows, glazed double entrance doors. Front oblique with long eave clear, neat garden. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/garden-office-shed-clockhouse-34-mm-4x3-m-13x10-12-m2.html",
+      "original": {
+        "filename": "exec-92dd12ba-dd7f-40bf-ace9-b3d80e4afd69.png",
+        "sha256": "068c0d637db10eabe2bbdc6b4cb090006da91ad9c56f409af68d9af9fd70981b",
+        "bytes": 3069720,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "d2c5d2f94a7fb9433ee43650e1f1ce69985e20d80fea21313c6fd894918db323"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec7j3UAWh2YlI5yY on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/d2c5d2f94a7fb943.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/05da2c4afa381e36.webp",
+      "sha256": "05da2c4afa381e3676d02794219a940414c57a84b345b34be94b731217a102f5",
+      "bytes": 217796,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-14): Pineca Ireland — Garden Room DEVON 34 mm — 6 × 4 m, 24 m²; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recSZs9cj2ied4PUZ",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Rectangular untreated warm pale spruce 6 m wide frontage 4 m deep, horizontal natural log boards, 12-degree low pitched dark roof with long ridge parallel to front, short side gable only, double entrance door, eight tall narrow windows total in plausible configuration around cabin. Show front and left return, plain lawn and shrubbery, architectural concept not exact window placement. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/garden-room-devon-34-mm-6x4-m-20x13-24-m2.html",
+      "original": {
+        "filename": "exec-b7ad3b1c-2929-4d9c-bb7c-5681a534ca2d.png",
+        "sha256": "1ef10c80e09458a7a00ce4ed4675891fa367a65e942e05c02fc06a2ae6d750b1",
+        "bytes": 2755874,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "05da2c4afa381e3676d02794219a940414c57a84b345b34be94b731217a102f5"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recSZs9cj2ied4PUZ on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/05da2c4afa381e36.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. A separate plausible design-family configuration, not a depiction of the wall thickness or precise measured elevations."
+      }
+    },
+    {
+      "asset": "assets/img/4cdff03185769fd6.webp",
+      "sha256": "4cdff03185769fd693b1343fc5113fdf059369fa83623fe99f98568320aa5593",
+      "bytes": 242450,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-15): Pineca Ireland — Garden Room DEVON 44 mm — 6 × 4 m, 24 m²; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recNaU2YoNF4hwr81",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Rectangular untreated warm pale spruce 6 m wide frontage 4 m deep, horizontal natural log boards, very shallow 12-degree pitched dark roof long ridge parallel to front, short side gable only, double entrance door, eight tall narrow windows distributed around cabin in plausible configuration. Front-right oblique with quiet garden setting and realistic material texture, distinct independent composition, not exact window placement. Create one independent photorealistic architectural concept from text alone, not a reconstruction or imitation of any supplier photos, plans or illustrations. Entire building with generous breathing space and margins, landscape 4:3 crop-friendly, realistic soft overcast Irish daylight, no people, no signage, no logos, no text, no watermarks, no elaborate furnishings or added extensions.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/garden-room-devon-6m-x-4m-20x13-ft-44-mm.html",
+      "original": {
+        "filename": "exec-7b9ddbbf-b939-4601-9d9d-8cb74cab2b01.png",
+        "sha256": "161b3522ca31b2f085739cb6f140982584afd91e61b5513b05175fc2e1650a34",
+        "bytes": 2879293,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "4cdff03185769fd693b1343fc5113fdf059369fa83623fe99f98568320aa5593"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recNaU2YoNF4hwr81 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/4cdff03185769fd6.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. A separate plausible design-family configuration, not a depiction of the wall thickness or precise measured elevations."
+      }
+    },
+    {
+      "asset": "assets/img/8e7221f2e388c31d.webp",
+      "sha256": "8e7221f2e388c31d8512e007c77f1c89277720b1a3388fb6d6c3c4e4740aa1de",
+      "bytes": 242792,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-16): Loghouse — Ashford Contemporary Log Cabin 4m × 3m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recXLEgmjPEE8UIOP",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Compact roughly four metre wide, three metre deep single-storey garden office, low subtly sloped steel roof with narrow dark edge, natural warm light-brown vertical timber cladding, large anthracite-frame glazed double doors on front, separate rectangular dark-framed side window. Original front-left three-quarter view, Irish coastal-town garden, concrete paving and greenery. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-3m/",
+      "original": {
+        "filename": "exec-1e08d6ef-4eff-4dbb-8bdd-4647f79bf810.png",
+        "sha256": "1a2e532ffda1fc33fff57f6dd090614f7d2935213d2772fbbd36fef4eacdd0d6",
+        "bytes": 2841582,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "8e7221f2e388c31d8512e007c77f1c89277720b1a3388fb6d6c3c4e4740aa1de"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recXLEgmjPEE8UIOP on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/8e7221f2e388c31d.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=29"
+      }
+    },
+    {
+      "asset": "assets/img/a01e5d12f06616fb.webp",
+      "sha256": "a01e5d12f06616fbb2660062d4cf91bdd0205c86ad8608ab082eb5bcd570f835",
+      "bytes": 292136,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-17): Loghouse — Ashford Contemporary Log Cabin 4m × 4m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rechhovW3DNf2MNKu",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Near square four-by-four metre single-storey garden office, low subtly sloped steel roof with narrow dark edge, vertical light warm timber cladding, large dark-framed glazed double entrance doors on front, separate single rectangular dark-framed side window, visibly deeper return than a compact rectangular cabin. Front-right three-quarter angle, original modest garden with gravel and tall grasses. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-4m/",
+      "original": {
+        "filename": "exec-be0eaae5-cd66-4233-91c5-55900a5f7026.png",
+        "sha256": "470bab98d12e691625d4b24980e3d4f0cb4103709bbfe9a4c18f8290b3e53d6c",
+        "bytes": 3264265,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "a01e5d12f06616fbb2660062d4cf91bdd0205c86ad8608ab082eb5bcd570f835"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rechhovW3DNf2MNKu on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/a01e5d12f06616fb.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=29"
+      }
+    },
+    {
+      "asset": "assets/img/5c1b71f9965c2e62.webp",
+      "sha256": "5c1b71f9965c2e62447f0c1bbc37fe4556c63325c230741f78df85de9c40284d",
+      "bytes": 269034,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-18): Loghouse — Mila Contemporary Log Cabin 5m × 3m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "rec8j5fyNSgYAbKVh",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Elongated five metre wide three metre deep warm reddish-brown vertical timber cabin with low-pitched steel roof and dark fascia. Front separate small rectangular anthracite window on left, pair of tall dark-framed glazed swing doors to right beneath a shallow timber shelter/recess, simple threshold. Wide framing in sheltered Irish suburban garden. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-5m-x-3m/",
+      "original": {
+        "filename": "exec-1d46e8f7-0559-4ea4-ba85-48c781b6a7b4.png",
+        "sha256": "a1ebea5933378651459e758ae82a85dd5f44b4a0c68f7fd09c71e7336b8dbb92",
+        "bytes": 3143197,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "5c1b71f9965c2e62447f0c1bbc37fe4556c63325c230741f78df85de9c40284d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record rec8j5fyNSgYAbKVh on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/5c1b71f9965c2e62.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Indexed official model page and official Loghouse booklet page 30 support family geometry; no site verification bypass. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=30"
+      }
+    },
+    {
+      "asset": "assets/img/34771e551ce4da66.webp",
+      "sha256": "34771e551ce4da668377e06b30dad4dba29b760d378fa585fc6e17a0c187486b",
+      "bytes": 294020,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-19): Loghouse — Mila Contemporary Log Cabin 6m × 3m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recM0LKUQr7kCVIJm",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Broad elongated six metre wide and three metre deep single-storey reddish vertical wood garden room, low-pitched steel roof dark grey edging; separate smaller rectangular dark-framed front window LEFT, dark glazed double doors to RIGHT in a shallow recessed entrance. Distinct broader proportion, simple gravel path, mature shrub background, front slightly right. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-6m-x-3m/",
+      "original": {
+        "filename": "exec-3c9418ae-534c-4a0f-b1a5-732c9b6a2c4a.png",
+        "sha256": "aeab70fd34550f29d4f9527c25058811b89daf2747abc4397cd162bc60966574",
+        "bytes": 3267368,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "34771e551ce4da668377e06b30dad4dba29b760d378fa585fc6e17a0c187486b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recM0LKUQr7kCVIJm on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/34771e551ce4da66.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=30"
+      }
+    },
+    {
+      "asset": "assets/img/3c5beaa5828f8e2b.webp",
+      "sha256": "3c5beaa5828f8e2b0fa631bad3e6017782744b902fee41e01008a63b2a21993b",
+      "bytes": 262572,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-20): Loghouse — Ava Contemporary Log Cabin 4m × 3m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recc9Z4pbHa79a232",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Compact four metre wide three metre deep rectangular two-space cabin, dark slim-edged low-pitched steel roof, vertical warm brown wood, front-facing full-height dark anthracite glazed door/window assembly towards left for main space, one separate narrow solid dark grey entrance door on right. Subtle plants and stepping stones, original rightward three-quarter angle. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-4m-x-3m/",
+      "original": {
+        "filename": "exec-8c8db866-3e1e-490b-8fd7-834a12864d4f.png",
+        "sha256": "574f96faa8946c4cf3b5f8a47b63dd05b31a3bf192fb27ee6c2b5e3088f5deb4",
+        "bytes": 3047816,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "3c5beaa5828f8e2b0fa631bad3e6017782744b902fee41e01008a63b2a21993b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recc9Z4pbHa79a232 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/3c5beaa5828f8e2b.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=31"
+      }
+    },
+    {
+      "asset": "assets/img/f9c6dff600eccff1.webp",
+      "sha256": "f9c6dff600eccff14bd4363c7a025df91580efe5e1493cb75c591c0e45102aa9",
+      "bytes": 242498,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-21): Loghouse — Ava Contemporary Log Cabin 5m × 3m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recio3vgWqV6E6nWP",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "Five metre wide three metre deep rectangular two-space garden structure, dark slim-edge low steel roof, vertical warm wooden cladding, broad left front multi-panel dark glazed assembly, separate narrow solid dark-grey door toward right. Wider rectangular frontage and simple threshold, quiet lawn landscaping, slightly left angle. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-5m-x-3m/",
+      "original": {
+        "filename": "exec-33a069ad-3752-48cc-a657-487fe0e79754.png",
+        "sha256": "13fb7b4559dda792913c232e0ae53c877bb39eae7e9f9404c938719042692383",
+        "bytes": 2928767,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "f9c6dff600eccff14bd4363c7a025df91580efe5e1493cb75c591c0e45102aa9"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recio3vgWqV6E6nWP on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/f9c6dff600eccff1.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=31"
+      }
+    },
+    {
+      "asset": "assets/img/82077e3af4f4583a.webp",
+      "sha256": "82077e3af4f4583a175e0e2b3e74dfe5bd10a24e602df311165e7c0c41d4a285",
+      "bytes": 300102,
+      "pixels": [
+        1200,
+        900
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-02-22): Loghouse — Anya Contemporary Log Cabin 6m × 4m; one possible configuration, not a replica",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+      "atlas_product_id": "recTtoSx6LPDVshuk",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2026-12-31"
+      },
+      "prompt": "One-storey broad-fronted approximately 6 by 4 metre rectangular garden cabin, low steel roof dark edging, vertical warm wood cladding, prominent broad multiple full-height glazed dark panels on left of front facade and separately located solid dark narrow door on right. Wider and deeper than compact variants. Original understated garden setting with mature greenery, no invented bathroom or kitchen. Independent original photorealistic architectural concept from text only, not a reconstruction or imitation of a supplier photo or render. Landscape 4:3 crop-friendly full building with breathing room, soft Irish daylight and realistic material texture. No people, signs, logos, text, watermarks or unnecessary extensions, furniture or included amenities.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.loghouse.ie/product/anya-contemporary-log-cabin-6m-x-4m/",
+      "original": {
+        "filename": "exec-d141f716-b28e-46c0-a8cb-e0a439d06a88.png",
+        "sha256": "41055fad5e38cfc3c2ebdb796d08c2d40a6f993c8363ca1d70fcc5591f3082ca",
+        "bytes": 3219007,
+        "pixels": [
+          1448,
+          1086
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 02; candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200×900, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately. Derivative does not carry the original credential.",
+        "sha256": "82077e3af4f4583a175e0e2b3e74dfe5bd10a24e602df311165e7c0c41d4a285"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 1 January 2027, for Atlas record recTtoSx6LPDVshuk on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?” Approved exact reviewed derivative assets/img/82077e3af4f4583a.webp with caption AI concept illustration of one possible configuration. Design details vary. Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data. Product name states nominal 6×4 m; current source table shows 6×4.4 m. No exact dimensions asserted by image. Supporting source: https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=32"
+      }
     }
   ],
   "legacy_undeclared": [

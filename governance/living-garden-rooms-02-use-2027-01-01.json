@@ -1,0 +1,443 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-02",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Twenty-two private, visually reviewed, original text-only OpenAI ImageGen concepts generated 31 December 2026. Delivered review PDF SHA-256 025e4bcdffea2c9700932e73fbc2864ec1550c0af73a3049f00429ef8482393b; frozen candidate manifest SHA-256 7c2bd6e7cfbddb7979370cee1bca5c9f0a92782000138f2cbd01f9cb4e53ef4c. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 00:33:11 Dublin on 1 January 2027, Colin MacAulay selected “Yes, approve this batch” in reply to the question: “Can I publish these 22 labelled concepts as one batch, keeping the existing gallery and listing information unchanged?”",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-02-01",
+      "asset": "assets/img/b8e94400d5ecb5a4.webp",
+      "sha256": "b8e94400d5ecb5a4262b023998cc301b7b25a53acbd674ee9e2b115d4b80b31e",
+      "atlas_product_id": "recYMOmbQ6p4ht9JX",
+      "collection": "rooms",
+      "organisation": "X-Gen Homes",
+      "product": "X-Gen X-Micro Office",
+      "source_file": "exec-2f0bc195-0bd8-4c42-b1a5-67856ec6ad9c.png",
+      "original_file": "exec-2f0bc195-0bd8-4c42-b1a5-67856ec6ad9c.png",
+      "original_sha256": "282bc0a5b523d04883c6426155a7e1a7473b7e8ef82e42b5474697b0ef1a3a69",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.x-genhomes.com/product-page/x-micro-o-f-f-i-c-e",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-02",
+      "asset": "assets/img/4fe6e5caebc68e04.webp",
+      "sha256": "4fe6e5caebc68e04cd7c6068b617f69eb8edc887031631dc7b08f64e9f340736",
+      "atlas_product_id": "rec3ihCsTPfQZMXXI",
+      "collection": "rooms",
+      "organisation": "X-Gen Homes",
+      "product": "X-Gen X-Hex",
+      "source_file": "exec-7391ab9c-3c03-43fa-8dd8-946419e6475b.png",
+      "original_file": "exec-7391ab9c-3c03-43fa-8dd8-946419e6475b.png",
+      "original_sha256": "60a666181aabf7efd645b381b67e869710099492a7b3d3745723868012449cc5",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.x-genhomes.com/product-page/x-hex",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-03",
+      "asset": "assets/img/15eb05e2115f362f.webp",
+      "sha256": "15eb05e2115f362fddd987a31502f2b2e2c19b54895feaff9153a98553ff8e75",
+      "atlas_product_id": "rec6SnouLSiZcaW6f",
+      "collection": "rooms",
+      "organisation": "Berko Pod Systems Ltd",
+      "product": "Berko Pod Systems — The Belvedere Garden Room",
+      "source_file": "exec-41184042-08a6-459e-abce-be705ca50e3b.png",
+      "original_file": "exec-41184042-08a6-459e-abce-be705ca50e3b.png",
+      "original_sha256": "d980a0b9d36fe0922c4bec9b3c11eba0b64db78a139c7d47ec15e3e4183c4b3a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://berkopodsystems.com/the-belvedere-garden-room/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-04",
+      "asset": "assets/img/c1fce260a7fbe312.webp",
+      "sha256": "c1fce260a7fbe312d58ad0d1215fc62b7f8a16a13691d1e05968748ac6ae57e4",
+      "atlas_product_id": "recTL63qX90OIDx4Z",
+      "collection": "rooms",
+      "organisation": "Berko Pod Systems Ltd",
+      "product": "Berko Pod Systems — The Valerie Garden Room",
+      "source_file": "exec-16f8a585-db68-454a-8bff-280fbcb28ebe.png",
+      "original_file": "exec-16f8a585-db68-454a-8bff-280fbcb28ebe.png",
+      "original_sha256": "beb2670d0afd7a1dbb41af0261f748075b90813fd447923df5e1ee4da79f4afc",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://berkopodsystems.com/the-valerie-garden-room/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-05",
+      "asset": "assets/img/23f3221b35bf6ab7.webp",
+      "sha256": "23f3221b35bf6ab704479755b9d4c964a8f0bfd59e81f8fafb028ab62c772a7f",
+      "atlas_product_id": "rec8RsIScoKYgv8Xm",
+      "collection": "rooms",
+      "organisation": "Berko Pod Systems Ltd",
+      "product": "Berko Pod Systems — The Phoenix Garden Room",
+      "source_file": "exec-d1aa8347-496a-4413-b13d-ecf90bfc225d.png",
+      "original_file": "exec-d1aa8347-496a-4413-b13d-ecf90bfc225d.png",
+      "original_sha256": "a4431e874bb420fd55d57b6544e69af7e2e54ca041145798dee8276750f77842",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://berkopodsystems.com/the-phoenix-garden-room/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-06",
+      "asset": "assets/img/a3b15243761e842e.webp",
+      "sha256": "a3b15243761e842e0a2aa00f7d700deb6175b2e0df5a26b6c3573a53628a9786",
+      "atlas_product_id": "recpYA6pQlRsFUfIm",
+      "collection": "rooms",
+      "organisation": "Concept Modular",
+      "product": "Concept Modular Standard Office",
+      "source_file": "exec-881eb211-9a1a-4cce-a125-549cd50ce72b.png",
+      "original_file": "exec-881eb211-9a1a-4cce-a125-549cd50ce72b.png",
+      "original_sha256": "40ce049beed7ed44a70c3cf0ad1729dcfdeff2df19a39ce143d5e79640d645a9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.conceptmodular.ie/showcase/standard-office",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Interior furniture and finishes are illustrative; not a claim of included fittings or build specification."
+      ]
+    },
+    {
+      "id": "GR-02-07",
+      "asset": "assets/img/5ce2b752d77e2bda.webp",
+      "sha256": "5ce2b752d77e2bda07bf1089b671068adacf8b22f498871d58b972d60a792e44",
+      "atlas_product_id": "rec0lmoob3jo4FfNg",
+      "collection": "rooms",
+      "organisation": "Concept Modular",
+      "product": "Concept Modular Signature Office",
+      "source_file": "exec-4f5515b6-6c81-41c4-825a-9a392b7d8221.png",
+      "original_file": "exec-4f5515b6-6c81-41c4-825a-9a392b7d8221.png",
+      "original_sha256": "f4a13700cbae7ee44157c103adb93c7bcb7d8c7693fcd0a716c5752b7649464d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.conceptmodular.ie/showcase/signature-office",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Interior furniture and finishes are illustrative; not a claim of included fittings or build specification."
+      ]
+    },
+    {
+      "id": "GR-02-08",
+      "asset": "assets/img/f6982036e64fa475.webp",
+      "sha256": "f6982036e64fa475e917859731399574e13f30b81e1ed52c357e99d4962a0dd4",
+      "atlas_product_id": "recc97FOzHnBWS3CX",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden House Nora E",
+      "source_file": "exec-c1250985-4a8b-455b-ba8d-f31f0112658d.png",
+      "original_file": "exec-c1250985-4a8b-455b-ba8d-f31f0112658d.png",
+      "original_sha256": "7ed5cede231da4c504ddedd16f870405809c294c1fe82198f0e7a918ddded37d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-nora-e-g0129/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Source confirms a low pitched roof, but not the ridge orientation; the depiction is a possible configuration."
+      ]
+    },
+    {
+      "id": "GR-02-09",
+      "asset": "assets/img/7a414eb913b8195a.webp",
+      "sha256": "7a414eb913b8195aa501d1063f09bc6412dd43724435237d524ad72d3b4c9f8b",
+      "atlas_product_id": "recerRglqc8u2qxkL",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Room Lucas B",
+      "source_file": "exec-7d9d1b49-816a-4113-8656-cd4d9a1e9919.png",
+      "original_file": "exec-7d9d1b49-816a-4113-8656-cd4d9a1e9919.png",
+      "original_sha256": "71908b14ece811fe6814bf87459e12ad9e6c4aa8586d22810488aa24ffe95c66",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-lucas-b-g0131/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-10",
+      "asset": "assets/img/c9603d9e702272ac.webp",
+      "sha256": "c9603d9e702272ac1c395d47d92c3ec11f55cc31bcf94cadd215b607d5f901cc",
+      "atlas_product_id": "recZX63NBfrzmkghd",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Jacob E",
+      "source_file": "exec-955371bd-4fdf-48d0-ae24-22af569c55b7.png",
+      "original_file": "exec-955371bd-4fdf-48d0-ae24-22af569c55b7.png",
+      "original_sha256": "d8dd728df0f08bb38c0420a426463baee8b948e39aa92e3c578ce8a7c4890a28",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-jacob-e-g0139/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-11",
+      "asset": "assets/img/b5c678bff245227d.webp",
+      "sha256": "b5c678bff245227dea3a6fb70de5d4da44bc8dbb9c85704941bb2d0b0cb52776",
+      "atlas_product_id": "recEZ2nnKMBzuHnQ6",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Contemporary Garden Office Pod Olivia",
+      "source_file": "exec-87b0ff51-2f28-4025-a37f-b78696ef5f56.png",
+      "original_file": "exec-87b0ff51-2f28-4025-a37f-b78696ef5f56.png",
+      "original_sha256": "a009280ee217876f9aeba276524b80ca35d2e1167d1b58a8e057f64ab1197f3f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-pod-olivia-g0367/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-12",
+      "asset": "assets/img/eec76c7bf70b6082.webp",
+      "sha256": "eec76c7bf70b608287784ff01d72679f87ea394489e9143496113dffd8c03235",
+      "atlas_product_id": "recP9G0xFJ6R0ic4W",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "OAK Garden Office 6 × 3 m — 44 mm",
+      "source_file": "exec-124aa7f1-f625-4cd8-bbc9-834031946653.png",
+      "original_file": "exec-124aa7f1-f625-4cd8-bbc9-834031946653.png",
+      "original_sha256": "e85975aeb9a40a9d483b577c48d50a21fbc70cd43f6a36bcc747c586103d2256",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/log-cabin-oak-6m-x-3m-20x10-ft-44-mm.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-13",
+      "asset": "assets/img/d2c5d2f94a7fb943.webp",
+      "sha256": "d2c5d2f94a7fb9433ee43650e1f1ce69985e20d80fea21313c6fd894918db323",
+      "atlas_product_id": "rec7j3UAWh2YlI5yY",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Shed CLOCKHOUSE 34 mm — 4 × 3 m, 12 m²",
+      "source_file": "exec-92dd12ba-dd7f-40bf-ace9-b3d80e4afd69.png",
+      "original_file": "exec-92dd12ba-dd7f-40bf-ace9-b3d80e4afd69.png",
+      "original_sha256": "068c0d637db10eabe2bbdc6b4cb090006da91ad9c56f409af68d9af9fd70981b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-shed-clockhouse-34-mm-4x3-m-13x10-12-m2.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-14",
+      "asset": "assets/img/05da2c4afa381e36.webp",
+      "sha256": "05da2c4afa381e3676d02794219a940414c57a84b345b34be94b731217a102f5",
+      "atlas_product_id": "recSZs9cj2ied4PUZ",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room DEVON 34 mm — 6 × 4 m, 24 m²",
+      "source_file": "exec-b7ad3b1c-2929-4d9c-bb7c-5681a534ca2d.png",
+      "original_file": "exec-b7ad3b1c-2929-4d9c-bb7c-5681a534ca2d.png",
+      "original_sha256": "1ef10c80e09458a7a00ce4ed4675891fa367a65e942e05c02fc06a2ae6d750b1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-devon-34-mm-6x4-m-20x13-24-m2.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "A separate plausible design-family configuration, not a depiction of the wall thickness or precise measured elevations."
+      ]
+    },
+    {
+      "id": "GR-02-15",
+      "asset": "assets/img/4cdff03185769fd6.webp",
+      "sha256": "4cdff03185769fd693b1343fc5113fdf059369fa83623fe99f98568320aa5593",
+      "atlas_product_id": "recNaU2YoNF4hwr81",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room DEVON 44 mm — 6 × 4 m, 24 m²",
+      "source_file": "exec-7b9ddbbf-b939-4601-9d9d-8cb74cab2b01.png",
+      "original_file": "exec-7b9ddbbf-b939-4601-9d9d-8cb74cab2b01.png",
+      "original_sha256": "161b3522ca31b2f085739cb6f140982584afd91e61b5513b05175fc2e1650a34",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-devon-6m-x-4m-20x13-ft-44-mm.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "A separate plausible design-family configuration, not a depiction of the wall thickness or precise measured elevations."
+      ]
+    },
+    {
+      "id": "GR-02-16",
+      "asset": "assets/img/8e7221f2e388c31d.webp",
+      "sha256": "8e7221f2e388c31d8512e007c77f1c89277720b1a3388fb6d6c3c4e4740aa1de",
+      "atlas_product_id": "recXLEgmjPEE8UIOP",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Ashford Contemporary Log Cabin 4m × 3m",
+      "source_file": "exec-1e08d6ef-4eff-4dbb-8bdd-4647f79bf810.png",
+      "original_file": "exec-1e08d6ef-4eff-4dbb-8bdd-4647f79bf810.png",
+      "original_sha256": "1a2e532ffda1fc33fff57f6dd090614f7d2935213d2772fbbd36fef4eacdd0d6",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-3m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=29",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-17",
+      "asset": "assets/img/a01e5d12f06616fb.webp",
+      "sha256": "a01e5d12f06616fbb2660062d4cf91bdd0205c86ad8608ab082eb5bcd570f835",
+      "atlas_product_id": "rechhovW3DNf2MNKu",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Ashford Contemporary Log Cabin 4m × 4m",
+      "source_file": "exec-be0eaae5-cd66-4233-91c5-55900a5f7026.png",
+      "original_file": "exec-be0eaae5-cd66-4233-91c5-55900a5f7026.png",
+      "original_sha256": "470bab98d12e691625d4b24980e3d4f0cb4103709bbfe9a4c18f8290b3e53d6c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/ashford-contemporary-log-cabin-4m-x-4m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=29",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-18",
+      "asset": "assets/img/5c1b71f9965c2e62.webp",
+      "sha256": "5c1b71f9965c2e62447f0c1bbc37fe4556c63325c230741f78df85de9c40284d",
+      "atlas_product_id": "rec8j5fyNSgYAbKVh",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Mila Contemporary Log Cabin 5m × 3m",
+      "source_file": "exec-1d46e8f7-0559-4ea4-ba85-48c781b6a7b4.png",
+      "original_file": "exec-1d46e8f7-0559-4ea4-ba85-48c781b6a7b4.png",
+      "original_sha256": "a1ebea5933378651459e758ae82a85dd5f44b4a0c68f7fd09c71e7336b8dbb92",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-5m-x-3m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=30",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Indexed official model page and official Loghouse booklet page 30 support family geometry; no site verification bypass."
+      ]
+    },
+    {
+      "id": "GR-02-19",
+      "asset": "assets/img/34771e551ce4da66.webp",
+      "sha256": "34771e551ce4da668377e06b30dad4dba29b760d378fa585fc6e17a0c187486b",
+      "atlas_product_id": "recM0LKUQr7kCVIJm",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Mila Contemporary Log Cabin 6m × 3m",
+      "source_file": "exec-3c9418ae-534c-4a0f-b1a5-732c9b6a2c4a.png",
+      "original_file": "exec-3c9418ae-534c-4a0f-b1a5-732c9b6a2c4a.png",
+      "original_sha256": "aeab70fd34550f29d4f9527c25058811b89daf2747abc4397cd162bc60966574",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/mila-contemporary-log-cabin-6m-x-3m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=30",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-20",
+      "asset": "assets/img/3c5beaa5828f8e2b.webp",
+      "sha256": "3c5beaa5828f8e2b0fa631bad3e6017782744b902fee41e01008a63b2a21993b",
+      "atlas_product_id": "recc9Z4pbHa79a232",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Ava Contemporary Log Cabin 4m × 3m",
+      "source_file": "exec-8c8db866-3e1e-490b-8fd7-834a12864d4f.png",
+      "original_file": "exec-8c8db866-3e1e-490b-8fd7-834a12864d4f.png",
+      "original_sha256": "574f96faa8946c4cf3b5f8a47b63dd05b31a3bf192fb27ee6c2b5e3088f5deb4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-4m-x-3m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=31",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-21",
+      "asset": "assets/img/f9c6dff600eccff1.webp",
+      "sha256": "f9c6dff600eccff14bd4363c7a025df91580efe5e1493cb75c591c0e45102aa9",
+      "atlas_product_id": "recio3vgWqV6E6nWP",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Ava Contemporary Log Cabin 5m × 3m",
+      "source_file": "exec-33a069ad-3752-48cc-a657-487fe0e79754.png",
+      "original_file": "exec-33a069ad-3752-48cc-a657-487fe0e79754.png",
+      "original_sha256": "13fb7b4559dda792913c232e0ae53c877bb39eae7e9f9404c938719042692383",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/ava-contemporary-log-cabin-5m-x-3m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=31",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-02-22",
+      "asset": "assets/img/82077e3af4f4583a.webp",
+      "sha256": "82077e3af4f4583a175e0e2b3e74dfe5bd10a24e602df311165e7c0c41d4a285",
+      "atlas_product_id": "recTtoSx6LPDVshuk",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Anya Contemporary Log Cabin 6m × 4m",
+      "source_file": "exec-d141f716-b28e-46c0-a8cb-e0a439d06a88.png",
+      "original_file": "exec-d141f716-b28e-46c0-a8cb-e0a439d06a88.png",
+      "original_sha256": "41055fad5e38cfc3c2ebdb796d08c2d40a6f993c8363ca1d70fcc5591f3082ca",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/anya-contemporary-log-cabin-6m-x-4m/ ; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=32",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified model/family information; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings, furniture and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Product name states nominal 6×4 m; current source table shows 6×4.4 m. No exact dimensions asserted by image."
+      ]
+    }
+  ]
+}
